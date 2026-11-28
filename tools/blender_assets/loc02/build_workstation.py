@@ -187,7 +187,7 @@ def build_duty_book():
         z = 0.015 + 0.007 * math.sin(ab * math.pi) + 0.003 * (1.0 - math.exp(-ab * 7.0))
         return (x, y, z)
 
-    objs.append(H.sculpted_grid("DutyOpenPages", 16, 10, page_fn, "print:lan_dutybook_spread", thickness=0.0022, print_uv=True))
+    objs.append(H.sculpted_grid("DutyOpenPages", 16, 10, page_fn, "print:lan_dutybook_spread", thickness=0.0, print_uv=True))
     return objs
 
 
@@ -422,7 +422,7 @@ def run():
     )
     H.export_hero_asset(
         "CTCC_PROP_CH01DutyBook", build_duty_book,
-        atlas_specs={"LOC02_DutyBook": {"res": 1024, "bake_r": False, "parts": None}},
+        atlas_specs={"LOC02_DutyBook": {"res": 2048, "bake_r": False, "parts": None, "print_boost": 2.8}},
         make_lods=False, separate_parts=False, cam_dir=(0.35, -1.2, 1.55), render=True, ao_samples=12,
     )
     H.export_hero_asset(

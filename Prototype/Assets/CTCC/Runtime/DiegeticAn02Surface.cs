@@ -201,7 +201,11 @@ namespace CTCC
             }
 
             worldRoot.gameObject.SetActive(true);
-            if (localDeskLight != null) localDeskLight.enabled = true;
+            if (localDeskLight != null)
+            {
+                localDeskLight.enabled = true;
+                localDeskLight.intensity = 0.22f * InspectionLightingRig.AmbientCompensation(worldRoot.position);
+            }
         }
 
         public void Close()
@@ -344,11 +348,11 @@ namespace CTCC
 
             f101SurfaceMat = new Material(lit) { name = "CTCC_An02F101LiveMat" };
             f101SurfaceMat.SetTexture("_BaseMap", f101Rt);
-            f101SurfaceMat.SetColor("_BaseColor", new Color(0.95f, 0.94f, 0.90f, 1f));
+            f101SurfaceMat.SetColor("_BaseColor", new Color(0.84f, 0.83f, 0.79f, 1f));
             f101SurfaceMat.SetFloat("_Metallic", 0f);
-            f101SurfaceMat.SetFloat("_Smoothness", 0.06f);
+            f101SurfaceMat.SetFloat("_Smoothness", 0.03f);
             f101SurfaceMat.SetTexture("_EmissionMap", f101Rt);
-            f101SurfaceMat.SetColor("_EmissionColor", new Color(0.28f, 0.27f, 0.25f, 1f));
+            f101SurfaceMat.SetColor("_EmissionColor", new Color(0.06f, 0.06f, 0.055f, 1f));
             f101SurfaceMat.EnableKeyword("_EMISSION");
 
             var f101Go = GameObject.CreatePrimitive(PrimitiveType.Quad);
@@ -406,33 +410,33 @@ namespace CTCC
 
             slipSurfaceMat = new Material(lit) { name = "CTCC_An02SideSlipLiveMat" };
             slipSurfaceMat.SetTexture("_BaseMap", slipRt);
-            slipSurfaceMat.SetColor("_BaseColor", new Color(0.96f, 0.95f, 0.91f, 1f));
+            slipSurfaceMat.SetColor("_BaseColor", new Color(0.85f, 0.83f, 0.78f, 1f));
             slipSurfaceMat.SetFloat("_Metallic", 0f);
-            slipSurfaceMat.SetFloat("_Smoothness", 0.06f);
+            slipSurfaceMat.SetFloat("_Smoothness", 0.03f);
             slipSurfaceMat.SetTexture("_EmissionMap", slipRt);
-            slipSurfaceMat.SetColor("_EmissionColor", new Color(0.28f, 0.27f, 0.24f, 1f));
+            slipSurfaceMat.SetColor("_EmissionColor", new Color(0.06f, 0.06f, 0.055f, 1f));
             slipSurfaceMat.EnableKeyword("_EMISSION");
 
             var slipGo = GameObject.CreatePrimitive(PrimitiveType.Quad);
             slipGo.name = "An02_MarginSlip_InteractiveSheet";
             slipGo.transform.SetParent(worldRoot, false);
-            // In worldRoot (facing -X, so local +X is +Z along wall = viewer's RIGHT, local -Z is +X into Room 101)
-            slipGo.transform.localPosition = new Vector3(0.242f, -0.004f, -0.014f);
-            slipGo.transform.localRotation = Quaternion.Euler(0f, -4f, -1.2f);
+            // Offset cleanly right & forward so the margin slip never overlaps or z-fights with clipped comparison sheets!
+            slipGo.transform.localPosition = new Vector3(0.262f, -0.004f, -0.020f);
+            slipGo.transform.localRotation = Quaternion.Euler(0f, -3.5f, -0.8f);
             slipGo.transform.localScale = new Vector3(SlipWidth, SlipHeight, 1f);
             slipQuadRenderer = slipGo.GetComponent<MeshRenderer>();
             slipQuadRenderer.sharedMaterial = slipSurfaceMat;
             slipQuadRenderer.shadowCastingMode = ShadowCastingMode.Off;
             slipQuadCollider = slipGo.GetComponent<MeshCollider>();
 
-            // Subtle warm ward reading fill light right above the clipboard
+            // Subtle warm ward reading fill light right above the clipboard (dynamically ambient-adapted on Open)
             var lGo = new GameObject("An02ClipLight");
             lGo.transform.SetParent(worldRoot, false);
-            lGo.transform.localPosition = new Vector3(0.11f, 0.22f, -0.34f);
+            lGo.transform.localPosition = new Vector3(0.12f, 0.24f, -0.38f);
             localDeskLight = lGo.AddComponent<Light>();
             localDeskLight.type = LightType.Point;
-            localDeskLight.range = 1.6f;
-            localDeskLight.intensity = 0.62f;
+            localDeskLight.range = 1.5f;
+            localDeskLight.intensity = 0.22f;
             localDeskLight.color = new Color(0.99f, 0.95f, 0.86f);
             localDeskLight.shadows = LightShadows.None;
         }
@@ -492,10 +496,10 @@ namespace CTCC
             f101ZeroCircle.gameObject.SetActive(false);
 
             // Lower diegetic ink-stamped decision & signature sheet section (cleanly covers bottom blank box y=[0.02..0.38])
-            var lowerBg = MakePanel(root, "DecisionBox", new Vector2(0.055f, 0.022f), new Vector2(0.945f, 0.382f), new Color(0.93f, 0.91f, 0.85f, 0.96f));
+            var lowerBg = MakePanel(root, "DecisionBox", new Vector2(0.055f, 0.022f), new Vector2(0.945f, 0.382f), new Color(0.87f, 0.84f, 0.77f, 0.98f));
             var lowerOut = lowerBg.gameObject.AddComponent<Outline>();
-            lowerOut.effectColor = new Color(0.24f, 0.22f, 0.19f, 0.82f);
-            lowerOut.effectDistance = new Vector2(2f, -2f);
+            lowerOut.effectColor = new Color(0.16f, 0.14f, 0.12f, 0.90f);
+            lowerOut.effectDistance = new Vector2(2.5f, -2.5f);
 
             f101StatusStamp = MakeText(RectOf(lowerBg.rectTransform, "RevLine", new Vector2(0.03f, 0.885f), new Vector2(0.97f, 0.975f)),
                 "KẾT LUẬN BÀN GIAO (BẤM TRỰC TIẾP Ô ĐỂ CHỌN — KHÔNG MẶC ĐỊNH)", 21, new Color(0.18f, 0.16f, 0.14f, 1f), TextAnchor.MiddleLeft, bold: true);
@@ -581,9 +585,9 @@ namespace CTCC
             scaler.matchWidthOrHeight = 0.5f;
 
             var root = cGo.GetComponent<RectTransform>();
-            var paper = MakePanel(root, "Paper", Vector2.zero, Vector2.one, new Color(0.93f, 0.89f, 0.77f, 1f));
+            var paper = MakePanel(root, "Paper", Vector2.zero, Vector2.one, new Color(0.87f, 0.83f, 0.72f, 1f));
             var border = paper.gameObject.AddComponent<Outline>();
-            border.effectColor = new Color(0.32f, 0.28f, 0.20f, 0.85f);
+            border.effectColor = new Color(0.22f, 0.19f, 0.14f, 0.92f);
             border.effectDistance = new Vector2(4f, -4f);
 
             // Top paper clip stripe + title

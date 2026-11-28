@@ -60,9 +60,16 @@ namespace CTCC
             public ParticleSystemRenderer Renderer;
         }
 
+        private struct TrackedDistantExteriorMesh
+        {
+            public ZoneRegion Owner;
+            public Renderer Renderer;
+        }
+
         private readonly List<TrackedCampusLight> trackedCampusLights = new();
         private readonly List<TrackedShadowLight> trackedShadowLights = new();
         private readonly List<TrackedExteriorParticle> trackedSouthExteriorParticles = new();
+        private readonly List<TrackedDistantExteriorMesh> trackedDistantExteriorMeshes = new();
         private RenderBudgetBucket activeRenderBucket = RenderBudgetBucket.None;
         private bool performanceBudgetSubscribed;
         private bool shadowsAblated;
@@ -142,6 +149,22 @@ namespace CTCC
                         OriginalIntensity = light.intensity,
                         CurrentFactor = 1f
                     });
+                }
+                // Track strictly occluded distant South/West campus exterior meshes (z < -9m or x < -5m)
+                // so enclosed Ward 101 / Emergency / Basement skip submitting invisible street/gate/west-wing geometry
+                // while preserving 100% of Inner Light Court foliage/walls visible through Room 101 windows!
+                foreach (var rend in region.GetComponentsInChildren<Renderer>(true))
+                {
+                    if (rend == null || rend is ParticleSystemRenderer) continue;
+                    var b = rend.bounds;
+                    if (b.max.z < -9.0f || b.max.x < -5.5f)
+                    {
+                        trackedDistantExteriorMeshes.Add(new TrackedDistantExteriorMesh
+                        {
+                            Owner = region,
+                            Renderer = rend
+                        });
+                    }
                 }
             }
             else if (string.Equals(region.zoneId, "LOC01", StringComparison.OrdinalIgnoreCase))
@@ -229,6 +252,7 @@ namespace CTCC
             trackedCampusLights.RemoveAll(e => e.Owner == region || e.Light == null);
             trackedShadowLights.RemoveAll(e => e.Owner == region || e.Light == null);
             trackedSouthExteriorParticles.RemoveAll(e => e.Owner == region || e.Renderer == null);
+            trackedDistantExteriorMeshes.RemoveAll(e => e.Owner == region || e.Renderer == null);
             activeRenderBucket = RenderBudgetBucket.None;
         }
 
@@ -367,6 +391,14 @@ namespace CTCC
                     if (psr != null && psr.enabled != showSouthParticles)
                         psr.enabled = showSouthParticles;
                 }
+                bool showDistantExterior = bucket is RenderBudgetBucket.Exterior or RenderBudgetBucket.Reception
+                    or RenderBudgetBucket.Corridor or RenderBudgetBucket.UpperFloor;
+                for (int i = 0; i < trackedDistantExteriorMeshes.Count; i++)
+                {
+                    var rend = trackedDistantExteriorMeshes[i].Renderer;
+                    if (rend != null && rend.enabled != showDistantExterior)
+                        rend.enabled = showDistantExterior;
+                }
             }
 
             // Configure URP SoftShadowQuality tier once per quality-level change (never mutating shadows to None on lit lamps!).
@@ -446,21 +478,20 @@ namespace CTCC
                 bool visible;
                 if (entry.IsCanopy)
                 {
-                    // Canopy spot at z=-8.65m is visible through front doors from Exterior, Reception, UpperFloor, and South Corridor (z < 7.5m).
+                    // Canopy spot at z=-8.65m is visible through front doors from Exterior, Reception, UpperFloor, and South Corridor (z < 4.5m).
                     visible = bucket is RenderBudgetBucket.Exterior or RenderBudgetBucket.Reception or RenderBudgetBucket.UpperFloor
-                        || (bucket == RenderBudgetBucket.Corridor && camPos.z < 7.5f);
+                        || (bucket == RenderBudgetBucket.Corridor && camPos.z < 4.5f);
                 }
                 else if (entry.IsWardWindow)
                 {
-                    // Room 101 window moonlight stays active everywhere indoors on ground floor (Ward, Corridor, Reception, Emergency).
-                    visible = bucket is RenderBudgetBucket.WardRoom or RenderBudgetBucket.Corridor
-                        or RenderBudgetBucket.Reception or RenderBudgetBucket.Emergency;
+                    // Room 101 window moonlight is only visible from WardRoom and Corridor near Room 101 doorway (prevents 5-shadow atlas overflow).
+                    visible = bucket == RenderBudgetBucket.WardRoom
+                        || (bucket == RenderBudgetBucket.Corridor && camPos.z > 1.2f && camPos.z < 12.5f);
                 }
                 else
                 {
-                    // Corridor doorway spill sits at Room 101 doorway (6.6, 2.45, 4.75) — MUST stay lit with shadows in Ward, Corridor, AND Reception!
-                    visible = bucket is RenderBudgetBucket.WardRoom or RenderBudgetBucket.Corridor
-                        or RenderBudgetBucket.Reception or RenderBudgetBucket.Emergency;
+                    // Corridor doorway spill sits at Room 101 doorway (6.6, 2.45, 4.75) — active in Ward & Corridor only.
+                    visible = bucket is RenderBudgetBucket.WardRoom or RenderBudgetBucket.Corridor;
                 }
 
                 float target = visible ? 1f : 0f;

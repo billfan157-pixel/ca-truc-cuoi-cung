@@ -22,14 +22,14 @@ FONTS_DIR = ROOT / "Prototype" / "Assets" / "CTCC" / "Art" / "Resources" / "CTCC
 DEST = ROOT / "Prototype" / "Assets" / "CTCC" / "Art" / "Textures"
 
 W, H = 1024, 1360
-INK_PRINT = (30, 44, 38)
-INK_SUB = (58, 68, 60)
-INK_RULE = (112, 114, 96)
-INK_RULE_FAINT = (148, 144, 122)
-INK_PEN = (26, 56, 118)       # Classic Vietnamese blue ballpoint (Thiên Long)
-INK_PENCIL = (68, 70, 64)     # Graphite pencil margin notes
-INK_STAMP_RED = (146, 44, 38) # Institutional red rubber stamp
-INK_STAMP_PUR = (86, 52, 118) # Secondary clerk stamp
+INK_PRINT = (22, 34, 28)
+INK_SUB = (46, 56, 48)
+INK_RULE = (100, 102, 86)
+INK_RULE_FAINT = (138, 134, 114)
+INK_PEN = (18, 44, 104)       # Classic Vietnamese blue ballpoint (Thiên Long)
+INK_PENCIL = (54, 56, 50)     # Graphite pencil margin notes
+INK_STAMP_RED = (142, 34, 28) # Institutional red rubber stamp
+INK_STAMP_PUR = (76, 44, 108) # Secondary clerk stamp
 
 
 def font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont:
@@ -182,12 +182,11 @@ def draw_vietnamese_handwriting(
         ang = base_angle + float(rng.uniform(-0.75, 0.75))
         if abs(ang) > 0.05:
             sheared = sheared.rotate(ang, resample=Image.Resampling.BICUBIC, expand=False)
-        # Paper-grain modulation on ink alpha so ink sits inside paper fibers
+        # Paper-grain modulation on ink alpha (keep strokes razor-crisp — zero Gaussian pre-blur!)
         s_arr = np.asarray(sheared, dtype=np.float32)
         grain = fbm_2d(cw, ch, (8, 22), seed=seed + idx * 31)
-        s_arr[..., 3] *= np.clip(0.72 + 0.36 * grain, 0.45, 1.0)
+        s_arr[..., 3] *= np.clip(0.84 + 0.24 * grain, 0.65, 1.0)
         sheared = Image.fromarray(np.uint8(np.clip(s_arr, 0, 255)), mode="RGBA")
-        sheared = sheared.filter(ImageFilter.GaussianBlur(0.28))
 
         dy = int(round(rng.uniform(-1.8, 1.8) + math.sin(idx * 0.55) * 1.1))
         img.paste(sheared, (cur_x - pad, base_y + dy - int(size * 0.45)), sheared)
@@ -282,8 +281,6 @@ def draw_handwritten(
     )
     if abs(angle_deg) > 0.05:
         sheared = sheared.rotate(angle_deg, resample=Image.Resampling.BICUBIC, expand=False)
-    # Slight ink pressure softness
-    sheared = sheared.filter(ImageFilter.GaussianBlur(0.35))
     img.paste(sheared, (pos[0] - 24, pos[1] - int(size * 0.45)), sheared)
 
 

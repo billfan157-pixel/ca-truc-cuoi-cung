@@ -408,8 +408,7 @@ def build_staff_utility_props(only: str | None = None):
         board.append(H.box("BSB_FrameB", (0.022, 0.0, -bh * 0.5 + 0.018), (0.034, bw + 0.01, 0.036), "wood_light", bevel=0.004, grain="Y"))
         board.append(H.box("BSB_FrameL", (0.022, -bw * 0.5 + 0.018, 0.0), (0.034, 0.036, bh - 0.072), "wood_light", bevel=0.004, grain="Z"))
         board.append(H.box("BSB_FrameR", (0.022, bw * 0.5 - 0.018, 0.0), (0.034, 0.036, bh - 0.072), "wood_light", bevel=0.004, grain="Z"))
-        bface = H.box("BSB_Print", (0.022, 0.0, 0.0), (0.005, bw - 0.074, bh - 0.074), "print:staff_bed_board", bevel=0.0)
-        H.set_planar_print_uv(bface, axis="X", uv_rect=(0.0, 0.0, 1.0, 1.0))
+        bface = H.print_quad("BSB_Print", (0.0245, 0.0, 0.0), (bw - 0.074, bh - 0.074), axis="X", kind="print:staff_bed_board", facing=1)
         board.append(bface)
         board.append(H.box("BSB_Tray", (0.056, 0.0, -bh * 0.5 + 0.012), (0.064, bw * 0.72, 0.012), "anodized_alu", bevel=0.002))
         board.append(H.box("BSB_Eraser", (0.058, -0.14, -bh * 0.5 + 0.030), (0.036, 0.11, 0.026), "wood", bevel=0.004))
@@ -500,7 +499,7 @@ def build_linen_bin():
 def run_split_fixes():
     HS.export_hs_asset(
         "CTCC_STAFF_BedStatusBoard", build_bed_status_board,
-        {"STAFF_BedBoard": {"res": 1024, "bake_r": True}},
+        {"STAFF_BedBoard": {"res": 2048, "bake_r": True, "print_boost": 2.8}},
         make_lods=False, cam_dir=(1.85, -0.75, 0.25), ao_samples=10,
     )
     HS.export_hs_asset(

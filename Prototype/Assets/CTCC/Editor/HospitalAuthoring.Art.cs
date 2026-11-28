@@ -592,6 +592,41 @@ namespace CTCC.Editor
             }
         }
 
+        private static bool IsTextBearingTexture(string fileName)
+        {
+            if (string.IsNullOrEmpty(fileName)) return false;
+            return fileName.StartsWith("Doc_", StringComparison.Ordinal)
+                || fileName.StartsWith("F101", StringComparison.Ordinal)
+                || fileName.StartsWith("ObsCard", StringComparison.Ordinal)
+                || fileName.StartsWith("Calendar2005", StringComparison.Ordinal)
+                || fileName.StartsWith("BedList", StringComparison.Ordinal)
+                || fileName.StartsWith("WardRules", StringComparison.Ordinal)
+                || fileName.StartsWith("ChartCard", StringComparison.Ordinal)
+                || fileName.StartsWith("Clock", StringComparison.Ordinal)
+                || fileName.StartsWith("Welcome", StringComparison.Ordinal)
+                || fileName.StartsWith("Room101", StringComparison.Ordinal)
+                || fileName.StartsWith("Emergency", StringComparison.Ordinal)
+                || fileName.StartsWith("Station", StringComparison.Ordinal)
+                || fileName.StartsWith("Demolition", StringComparison.Ordinal)
+                || fileName.StartsWith("Staff", StringComparison.Ordinal)
+                || fileName.StartsWith("Store", StringComparison.Ordinal)
+                || fileName.StartsWith("M31_", StringComparison.Ordinal)
+                || fileName.StartsWith("Sign_", StringComparison.Ordinal)
+                || fileName.StartsWith("LanBadge", StringComparison.Ordinal)
+                || fileName.StartsWith("Transfer", StringComparison.Ordinal)
+                || fileName.StartsWith("Drawing", StringComparison.Ordinal)
+                || fileName.StartsWith("LOC02_Notices", StringComparison.Ordinal)
+                || fileName.StartsWith("LOC02_RosterBoard", StringComparison.Ordinal)
+                || fileName.StartsWith("LOC02_DutyBook", StringComparison.Ordinal)
+                || fileName.StartsWith("LOC02_DeskProps", StringComparison.Ordinal)
+                || fileName.StartsWith("LOC02_WallClock", StringComparison.Ordinal)
+                || fileName.StartsWith("LOC01_DirectoryBoard", StringComparison.Ordinal)
+                || fileName.StartsWith("HALL_FloorMap", StringComparison.Ordinal)
+                || fileName.StartsWith("HALL_BladeSign", StringComparison.Ordinal)
+                || fileName.StartsWith("STAFF_BedBoard", StringComparison.Ordinal)
+                || fileName.StartsWith("STAFF_NursingDesk", StringComparison.Ordinal);
+        }
+
         private void ConfigureAssetImporters()
         {
             foreach (var f in Directory.GetFiles(Maps, "*.png"))
@@ -599,6 +634,7 @@ namespace CTCC.Editor
                 string path = f.Replace('\\', '/');
                 var importer = AssetImporter.GetAtPath(path) as TextureImporter;
                 if (importer == null) continue;
+                string fileName = Path.GetFileNameWithoutExtension(path);
                 bool normal = path.EndsWith("_Normal.png", StringComparison.Ordinal);
                 bool linearData = path.EndsWith("_Mask.png", StringComparison.Ordinal) ||
                                   path.EndsWith("_Flow.png", StringComparison.Ordinal);
@@ -611,25 +647,25 @@ namespace CTCC.Editor
                                        path.EndsWith("GatekeeperHair_Color.png", StringComparison.Ordinal) ||
                                        path.EndsWith("LanEyebrow_Color.png", StringComparison.Ordinal) ||
                                        path.EndsWith("LanEyelash_Color.png", StringComparison.Ordinal);
-                string family = Path.GetFileNameWithoutExtension(path).Split('_')[0];
-                bool clampedAtlas = leafOrHairAlpha || family is "LanSkin" or "AnSkin" or "GatekeeperSkin"
+                string family = fileName.Split('_')[0];
+                bool textBearing = !normal && !linearData && IsTextBearingTexture(fileName);
+                bool clampedAtlas = leafOrHairAlpha || textBearing || family is "LanSkin" or "AnSkin" or "GatekeeperSkin"
                     or "LanEye" or "LanTeeth" or "LanTongue" or "LanBadge" or "LanHair" or "AnHair"
                     or "GatekeeperHair" or "HairCards" or "LanEyebrow" or "LanEyelash" or "ObscuredFace"
                     or "ObsCard" or "F101" or "LOC01" or "LOC02" or "LOC03" or "HALL" or "STAFF";
                 bool heroAtlas = family is "LOC01" or "LOC02" or "LOC03" or "HALL" or "STAFF";
-                bool noStreamCloseupHero = path.Contains("LOC01_Mailbox") || path.Contains("LOC01_Gatehouse")
+                bool noStreamCloseupHero = textBearing || path.Contains("LOC01_Mailbox") || path.Contains("LOC01_Gatehouse")
                     || path.Contains("LOC01_Motorbike") || path.Contains("LOC01_KAGroundPrints")
                     || path.Contains("LOC01_TerrazzoBench") || path.Contains("LOC01_UtilityPole");
                 bool stream = repeat && (!clampedAtlas || heroAtlas) && !noStreamCloseupHero && family is not ("WaterRun" or "PaintLoss" or "DampFloor" or "RustRun" or "WallBaseGrime" or "SkinMicroPore" or "TubeYellowStain" or "StretcherDragTrack" or "TerrazzoRainSeep");
                 var wantedType = normal ? TextureImporterType.NormalMap : TextureImporterType.Default;
                 var wrap = repeat && !clampedAtlas ? TextureWrapMode.Repeat : TextureWrapMode.Clamp;
                 bool wantAlpha = !repeat || leafOrHairAlpha;
-                bool keepPaperSize = family is "Doc" or "F101" or "ObsCard" or "Calendar2005" or "BedList" or "Transfer" or "Drawing" or "DrawingPiece1" or "DrawingPiece2" or "DrawingPiece3" or "LanBadge" or "Sign";
-                var npotScale = keepPaperSize ? TextureImporterNPOTScale.None : importer.npotScale;
-                var wantFilter = (keepPaperSize || heroAtlas) ? FilterMode.Trilinear : FilterMode.Bilinear;
-                int wantAniso = (keepPaperSize || heroAtlas) ? 16 : 8;
-                float wantMipBias = keepPaperSize ? -0.5f : (heroAtlas ? -0.25f : 0f);
-                var wantComp = (keepPaperSize || heroAtlas) ? TextureImporterCompression.CompressedHQ : TextureImporterCompression.Compressed;
+                var npotScale = textBearing ? TextureImporterNPOTScale.None : importer.npotScale;
+                var wantFilter = (textBearing || heroAtlas) ? FilterMode.Trilinear : FilterMode.Bilinear;
+                int wantAniso = (textBearing || heroAtlas) ? 16 : 8;
+                float wantMipBias = textBearing ? -0.55f : (heroAtlas ? -0.25f : 0f);
+                var wantComp = (textBearing || heroAtlas) ? TextureImporterCompression.CompressedHQ : TextureImporterCompression.Compressed;
                 int wantPriority = heroAtlas ? 4 : 0;
                 if (importer.textureType == wantedType && importer.sRGBTexture == !linearData &&
                     importer.wrapMode == wrap && importer.anisoLevel == wantAniso && importer.maxTextureSize == 2048 &&

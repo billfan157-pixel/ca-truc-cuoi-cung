@@ -219,6 +219,10 @@ namespace CTCC
                     new ActionChoice("Nhạc nền · " + Mathf.RoundToInt(musVal * 100) + "%", () => Change(x => x.musicVolume = musVal >= 0.95f ? 0f : Mathf.Min(1f, musVal + 0.25f))),
                     new ActionChoice(current.monoAudio ? "Âm thanh · Mono" : "Âm thanh · Không gian 3D", () => Change(x => x.monoAudio = !x.monoAudio)),
                     new ActionChoice("Cỡ chữ · " + Mathf.RoundToInt(current.textScale * 100) + "%", () => Change(x => x.textScale = x.textScale >= 1.30f ? 1f : 1.30f)),
+                    new ActionChoice("Cỡ con trỏ & tâm ngắm · " + (current.cursorSize == 0 ? "Nhỏ" : current.cursorSize == 2 ? "Lớn" : "Vừa"),
+                        () => Change(x => x.cursorSize = (x.cursorSize + 1) % 3)),
+                    new ActionChoice(current.highContrastCursor ? "Tương phản con trỏ · Cao (Vàng sáng)" : "Tương phản con trỏ · Tiêu chuẩn",
+                        () => Change(x => x.highContrastCursor = !x.highContrastCursor)),
                     new ActionChoice(current.highContrastThoughtBox ? "Nền chữ suy nghĩ · Tương phản cao (80%)" : "Nền chữ suy nghĩ · Tiêu chuẩn (56%)", () => Change(x => x.highContrastThoughtBox = !x.highContrastThoughtBox)),
                     new ActionChoice("Thời lượng đọc chữ suy nghĩ · " + (current.thoughtReadDurationScale > 1.5f ? "1.6x" : current.thoughtReadDurationScale > 1.2f ? "1.35x" : "1.0x"),
                         () => Change(x => x.thoughtReadDurationScale = x.thoughtReadDurationScale < 1.2f ? 1.35f : x.thoughtReadDurationScale < 1.5f ? 1.6f : 1.0f)),
@@ -415,6 +419,7 @@ namespace CTCC
                     list.Add(new ActionChoice(eq ? "Cất lại vào ngăn giấy" : "Cầm tờ này ra tay", () =>
                         SaveCheckpoint(() => casework.EquipItemAsync(eq ? "" : stowDefId), () =>
                         {
+                            if (!eq) EnforceHandRulesForEquipped(stowDefId);
                             handPresenter?.SyncState(State, scene, hideViewModel: false);
                             if (!eq) Finish();
                             else refreshAfter();
@@ -481,6 +486,7 @@ namespace CTCC
                     bool eq = existing.status == BackpackItemStatus.Equipped;
                     SaveCheckpoint(() => casework.EquipItemAsync(eq ? "" : stowDefId), () =>
                     {
+                        if (!eq) EnforceHandRulesForEquipped(stowDefId);
                         handPresenter?.SyncState(State, scene, hideViewModel: false);
                         if (!eq) Finish();
                         else ShowStandaloneControls();

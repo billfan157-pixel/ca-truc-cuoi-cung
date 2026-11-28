@@ -103,13 +103,14 @@ namespace CTCC
             Require(mailboxTarget != null, "P25-B: MAILBOX target present in LOC01");
             player.Eye.transform.LookAt(mailboxTarget.Contact);
             UpdateMinimalWorldHud(mailboxTarget, null);
-            Require(!ui.LegacyCenterPromptVisible && ui.WorldMarkerVisible && ui.ActiveWorldMarkerKind == WorldMarkerKind.Interact,
-                "P25-B: Minimal HUD hides legacy 760x54 center banner and projects world diegetic marker");
+            Require(!ui.LegacyCenterPromptVisible && ui.WorldMarkerVisible &&
+                    ui.ActiveWorldMarkerKind is (WorldMarkerKind.Interact or WorldMarkerKind.OpenClose or WorldMarkerKind.Pickup),
+                "P25-B: Minimal HUD hides legacy 760x54 center banner and projects contextual interactive marker in reach");
             if (canCapture)
                 yield return CaptureQaShot("p25-minimal-hud");
             UpdateMinimalWorldHud(null, mailboxTarget);
-            Require(!ui.LegacyCenterPromptVisible && ui.WorldMarkerVisible && ui.ActiveWorldMarkerKind == WorldMarkerKind.FarApproach,
-                "P25-B: Distant target renders faint FarApproach dot only with zero title/clue spoilers");
+            Require(!ui.LegacyCenterPromptVisible && !ui.WorldMarkerVisible && ui.ActiveWorldMarkerKind == WorldMarkerKind.FarApproach,
+                "P25-B: Out-of-reach target never renders interactive crosshair ring or marker (Issue 11)");
             UpdateMinimalWorldHud(null, null);
             Require(!ui.WorldMarkerVisible && !ui.LegacyCenterPromptVisible,
                 "P25-B: No focus hides world marker cleanly");

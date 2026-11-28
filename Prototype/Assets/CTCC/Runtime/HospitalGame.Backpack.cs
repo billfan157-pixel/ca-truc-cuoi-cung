@@ -18,6 +18,55 @@ namespace CTCC
         internal bool IsPocketNoteOpen => pocketNoteOpen && ui != null && ui.IsModal;
 
         /// <summary>
+        /// Unified physical hand rule (Issue 03):
+        /// Papers, documents, drawings and the large kraft envelope occupy both hands when held out for reading/carrying
+        /// (cannot simultaneously hold the flashlight raised), whereas single-hand tools (keys, cassette tape, wristband)
+        /// stay in the right hand while the left off-hand operates the flashlight naturally.
+        /// </summary>
+        internal static bool IsTwoHandedItem(string itemDefId)
+        {
+            if (string.IsNullOrEmpty(itemDefId)) return false;
+            var def = BackpackCatalog.Get(itemDefId);
+            if (def == null) return false;
+            return def.Kind == ItemKind.LayerBoundPaper
+                || def.Compartment == BackpackCompartment.Papers
+                || def.Id == BackpackCatalog.E10aEnvelope;
+        }
+
+        private void EnforceHandRulesForEquipped(string nextItemDefId)
+        {
+            if (player != null && player.IsTorchOn && IsTwoHandedItem(nextItemDefId))
+            {
+                player.SetTorchEnabled(false);
+                scene.atmosphere?.From("doorLatch", player.Eye.transform.position, 0.36f);
+            }
+        }
+
+        private bool OnTorchToggleRequested(bool wantOn)
+        {
+            if (State == null || busy) return false;
+            // Strictly block toggling the world flashlight while inspecting, dragging, inside Inventory, phone, envelope, AN02 or menus.
+            if (ActiveInputContext != InputContext.Exploration)
+                return false;
+
+            if (wantOn)
+            {
+                var equipped = InventoryService.GetEquipped(State);
+                if (equipped != null && IsTwoHandedItem(equipped.itemDefId))
+                {
+                    var def = BackpackCatalog.Get(equipped.itemDefId);
+                    SaveCheckpoint(() => casework.EquipItemAsync(""), () =>
+                    {
+                        scene.atmosphere?.From("bagZip", player.Eye.transform.position + player.Eye.transform.forward * 0.28f, 0.38f);
+                        if (Options.captions && def != null)
+                            ui.Caption($"Đã cất {def.ShortLabel} vào ba lô để bật đèn pin.", 2.4f);
+                    });
+                }
+            }
+            return true;
+        }
+
+        /// <summary>
         /// Opens Inventory 2.0 (Đồ vật | Giấy tờ) with interactive 360-degree 3D preview.
         /// Note: BackpackCompartment.PocketNote routes cleanly to the decoupled Sổ tay nhỏ presentation!
         /// </summary>
@@ -150,6 +199,7 @@ namespace CTCC
             var def = BackpackCatalog.Get(id);
             SaveCheckpoint(() => casework.EquipItemAsync(nextId), () =>
             {
+                EnforceHandRulesForEquipped(nextId);
                 string sfx = nextId is (BackpackCatalog.GateKey or BackpackCatalog.WingCKey) ? "keyJingle"
                     : string.IsNullOrEmpty(nextId) ? "bagZip" : "paper";
                 scene.atmosphere?.From(sfx, player.Eye.transform.position + player.Eye.transform.forward * 0.3f, 0.42f);
@@ -174,6 +224,7 @@ namespace CTCC
             string nextId = curIdx + 1 < validIds.Count ? validIds[curIdx + 1] : "";
             SaveCheckpoint(() => casework.EquipItemAsync(nextId), () =>
             {
+                EnforceHandRulesForEquipped(nextId);
                 string sfx = nextId is (BackpackCatalog.GateKey or BackpackCatalog.WingCKey) ? "keyJingle"
                     : string.IsNullOrEmpty(nextId) ? "bagZip" : "paper";
                 scene.atmosphere?.From(sfx, player.Eye.transform.position + player.Eye.transform.forward * 0.3f, 0.40f);
@@ -307,12 +358,31 @@ namespace CTCC
                 if (selectedDef.Id == BackpackCatalog.Flashlight)
                 {
                     int pct = Mathf.RoundToInt(Mathf.Clamp01(player.BatterySeconds / 360f) * 100f);
-                    selBrief = $"Pin còn khoảng {pct}%.";
-                    actions.Add(new ActionChoice(player.IsTorchOn ? "Tắt đèn pin" : "Bật đèn pin", () =>
+                    selBrief = $"Pin còn khoảng {pct}%. Đèn cầm tay trái — đóng ba lô khi sử dụng (bấm [F] ngoài hiện trường).";
+                    bool isOn = player.IsTorchOn;
+                    actions.Add(new ActionChoice(isOn ? "Tắt đèn pin" : "Đóng ba lô & bật đèn pin", () =>
                     {
-                        player.SetTorchEnabled(!player.IsTorchOn);
-                        scene.atmosphere?.From("doorLatch", player.Eye.transform.position, 0.45f);
-                        DrawBackpack();
+                        if (isOn)
+                        {
+                            player.SetTorchEnabled(false);
+                            scene.atmosphere?.From("doorLatch", player.Eye.transform.position, 0.42f);
+                            DrawBackpack();
+                        }
+                        else
+                        {
+                            var eq = InventoryService.GetEquipped(State);
+                            void RaiseTorch()
+                            {
+                                backpackStage?.Close();
+                                CloseModal();
+                                player.SetTorchEnabled(true);
+                                scene.atmosphere?.From("doorLatch", player.Eye.transform.position, 0.50f);
+                            }
+                            if (eq != null && IsTwoHandedItem(eq.itemDefId))
+                                SaveCheckpoint(() => casework.EquipItemAsync(""), RaiseTorch);
+                            else
+                                RaiseTorch();
+                        }
                     }));
                 }
                 else if (selectedDef.Id == BackpackCatalog.MinhPhone)
@@ -398,6 +468,7 @@ namespace CTCC
                         actions.Add(new ActionChoice(eq ? "Cất khỏi tay" : "Cầm ra tay", () =>
                             SaveCheckpoint(() => casework.EquipItemAsync(eq ? "" : selectedDef.Id), () =>
                             {
+                                if (!eq) EnforceHandRulesForEquipped(selectedDef.Id);
                                 handPresenter?.SyncState(State, scene, hideViewModel: false);
                                 if (!eq) CloseModal();
                                 else DrawBackpack();
@@ -564,32 +635,74 @@ namespace CTCC
             _ => "Đặt tài liệu để đối chiếu."
         };
 
+        private static int PlaceablePreferenceScore(string surfaceId, string itemDefId)
+        {
+            if (surfaceId == WorldAnchors.SurfaceAn02Clip)
+                return itemDefId == BackpackCatalog.PaperObs101B ? 100 : itemDefId == BackpackCatalog.PaperShiftLog ? 80 : 50;
+            if (surfaceId == WorldAnchors.SurfaceWard101Table)
+                return itemDefId == BackpackCatalog.Ch02Wristband ? 100 : itemDefId == BackpackCatalog.Ch02Transfer ? 90 : 50;
+            if (surfaceId == WorldAnchors.SurfaceStaffDesk)
+                return itemDefId == BackpackCatalog.PaperShiftLog ? 100 : itemDefId == BackpackCatalog.PaperObs101B ? 85 : 50;
+            return 50;
+        }
+
+        private bool TryRetrieveFromComparisonSurface(string surfaceId)
+        {
+            if (State == null || busy) return false;
+            string[] slots = WorldAnchors.SlotsForSurface(surfaceId);
+            if (slots.Length == 0) return false;
+            // Retrieve the most recently populated slot (right -> left) directly without any modal menu!
+            for (int i = slots.Length - 1; i >= 0; i--)
+            {
+                var placed = InventoryService.GetPlacedAt(State, slots[i]);
+                if (placed == null) continue;
+                var def = BackpackCatalog.Get(placed.itemDefId);
+                string slotId = slots[i];
+                string sfx = surfaceId == WorldAnchors.SurfaceAn02Clip ? "clipSnap" : "paper";
+                SaveCheckpoint(() => casework.RetrieveItemFromAnchorAsync(slotId), () =>
+                {
+                    scene.atmosphere?.From(sfx, player.Feet + Vector3.up, 0.54f);
+                    handPresenter?.SyncState(State, scene, hideViewModel: false);
+                    ui.Caption($"Đã thu {def?.ShortLabel ?? "tài liệu"} về ba lô.", 2.6f);
+                });
+                return true;
+            }
+            return false;
+        }
+
         private void InteractComparisonSurface(string surfaceId)
         {
             if (State == null || busy) return;
             string[] slots = WorldAnchors.SlotsForSurface(surfaceId);
             if (slots.Length == 0) return;
 
+            string freeSlot = null;
+            string firstOccupiedSlot = null;
+            BackpackEntry firstPlaced = null;
+            for (int i = 0; i < slots.Length; i++)
+            {
+                var p = InventoryService.GetPlacedAt(State, slots[i]);
+                if (p == null) freeSlot ??= slots[i];
+                else if (firstPlaced == null) { firstPlaced = p; firstOccupiedSlot = slots[i]; }
+            }
+
+            // 1. Holding a compatible item -> snap physically onto surface immediately (zero modal!)
             var equipped = InventoryService.GetEquipped(State);
             if (equipped != null && WorldUseResolver.Resolve(State, equipped.itemDefId, surfaceId).Outcome == WorldUseOutcome.PlacePaperOnAnchor)
             {
-                string targetSlot = null;
-                for (int i = 0; i < slots.Length; i++)
-                {
-                    if (InventoryService.GetPlacedAt(State, slots[i]) == null) { targetSlot = slots[i]; break; }
-                }
-                targetSlot ??= slots[0];
+                string targetSlot = freeSlot ?? slots[0];
                 var def = BackpackCatalog.Get(equipped.itemDefId);
                 string sfx = surfaceId == WorldAnchors.SurfaceAn02Clip ? "clipSnap" : "paper";
                 SaveCheckpoint(() => casework.PlaceItemAtAnchorAsync(equipped.itemDefId, targetSlot), () =>
                 {
                     scene.atmosphere?.From(sfx, player.Feet + Vector3.up, 0.72f);
                     handPresenter?.SyncState(State, scene, hideViewModel: false);
-                    ui.Caption($"Đã đặt {def?.ShortLabel ?? "tài liệu"} lên {SurfaceHeading(surfaceId).ToLowerInvariant()}.", 3.2f);
+                    ui.Caption($"Đã đặt {def?.ShortLabel ?? "tài liệu"} lên {SurfaceHeading(surfaceId).ToLowerInvariant()}.", 2.8f);
                 });
                 return;
             }
 
+            // 2. Room 101 table with 3 CH02 drawing fragments -> assemble physically in-world (zero modal!)
             if (surfaceId == WorldAnchors.SurfaceWard101Table && InventoryService.CanAssembleCh02Drawing(State))
             {
                 SaveEvidence(EvidenceRegistry.Drawing, () =>
@@ -600,95 +713,68 @@ namespace CTCC
                 return;
             }
 
-            var choices = new List<ActionChoice>();
-            var sb = new StringBuilder();
-            sb.AppendLine(SurfaceShortNote(surfaceId));
-            sb.AppendLine();
-
-            int occupiedCount = 0;
-            for (int i = 0; i < slots.Length; i++)
+            // 3. Free slot + carrying compatible unplaced item(s) -> directly place preferred item physically (zero legacy menu!)
+            if (freeSlot != null)
             {
-                string slotId = slots[i];
-                var placed = InventoryService.GetPlacedAt(State, slotId);
-                if (placed == null) continue;
-                occupiedCount++;
-                var def = BackpackCatalog.Get(placed.itemDefId);
-                string title = def?.Title ?? placed.itemDefId;
-                sb.Append("• ").AppendLine(title);
+                BackpackItemDef bestDef = null;
+                int bestScore = int.MinValue;
+                foreach (var item in State.backpackItems)
+                {
+                    if (item.status == BackpackItemStatus.Placed || item.status == BackpackItemStatus.MemoryRef) continue;
+                    var def = BackpackCatalog.Get(item.itemDefId);
+                    if (def == null) continue;
+                    if (WorldUseResolver.Resolve(State, def.Id, surfaceId).Outcome != WorldUseOutcome.PlacePaperOnAnchor) continue;
+                    int score = PlaceablePreferenceScore(surfaceId, def.Id);
+                    if (score > bestScore) { bestScore = score; bestDef = def; }
+                }
+                if (bestDef != null)
+                {
+                    string sfx = surfaceId == WorldAnchors.SurfaceAn02Clip ? "clipSnap" : "paper";
+                    string verb = surfaceId == WorldAnchors.SurfaceAn02Clip ? "Đã kẹp" : "Đã đặt";
+                    SaveCheckpoint(() => casework.PlaceItemAtAnchorAsync(bestDef.Id, freeSlot), () =>
+                    {
+                        scene.atmosphere?.From(sfx, player.Feet + Vector3.up, 0.72f);
+                        handPresenter?.SyncState(State, scene, hideViewModel: false);
+                        ui.Caption($"{verb} {bestDef.ShortLabel} lên {SurfaceHeading(surfaceId).ToLowerInvariant()}. (Nhấn [Q] để thu lại)", 3.0f);
+                    });
+                    return;
+                }
+            }
 
+            // 4. Surface occupied -> directly lift placed sheet/item into standalone 0-sidebar 3D Physical Inspector (zero legacy menu!)
+            if (firstPlaced != null)
+            {
+                var def = BackpackCatalog.Get(firstPlaced.itemDefId);
                 if (def != null && !string.IsNullOrEmpty(def.LinkedObservationId) &&
                     ObservationRegistry.Get(def.LinkedObservationId) is ObservationSpec obsSpec)
                 {
-                    choices.Add(new ActionChoice($"Xem {def.ShortLabel}", () =>
-                        OpenObservationInspector(obsSpec, () => InteractComparisonSurface(surfaceId))));
+                    OpenObservationInspector(obsSpec, onReturn: null);
+                    return;
                 }
-                else if (def != null && !string.IsNullOrEmpty(def.FrontTexture))
+                var tmpl = ResolveInventory3DTemplate(def);
+                Texture tex = def != null && !string.IsNullOrEmpty(def.FrontTexture) ? Image(def.FrontTexture) : null;
+                if (tmpl != null && inspector != null && qaFolder == null)
                 {
-                    var tex = Image(def.FrontTexture);
-                    if (tex != null)
-                        choices.Add(new ActionChoice($"Xem {def.ShortLabel}", () => InspectBackpackPaper3D(def, tex)));
+                    InspectBackpackTool3D(def, tmpl);
+                    return;
                 }
-
-                choices.Add(new ActionChoice($"Rút {def?.ShortLabel ?? "tài liệu"} về ba lô", () =>
-                    SaveCheckpoint(() => casework.RetrieveItemFromAnchorAsync(slotId), () =>
-                    {
-                        scene.atmosphere?.From("paper", player.Feet + Vector3.up, 0.52f);
-                        handPresenter?.SyncState(State, scene, hideViewModel: false);
-                        CloseModal();
-                    })));
-            }
-
-            if (occupiedCount == 0)
-                sb.AppendLine("Hiện đang trống.");
-
-            var placeables = new List<BackpackItemDef>();
-            foreach (var item in State.backpackItems)
-            {
-                if (item.status == BackpackItemStatus.Placed || item.status == BackpackItemStatus.MemoryRef) continue;
-                var def = BackpackCatalog.Get(item.itemDefId);
-                if (def == null) continue;
-                if (WorldUseResolver.Resolve(State, def.Id, surfaceId).Outcome == WorldUseOutcome.PlacePaperOnAnchor)
-                    placeables.Add(def);
-            }
-
-            string freeSlot = null;
-            for (int i = 0; i < slots.Length; i++)
-                if (InventoryService.GetPlacedAt(State, slots[i]) == null) { freeSlot = slots[i]; break; }
-
-            if (freeSlot != null && placeables.Count > 0)
-            {
-                string verb = surfaceId == WorldAnchors.SurfaceAn02Clip ? "Kẹp" : "Đặt";
-                for (int i = 0; i < placeables.Count && i < 4; i++)
+                if (tex != null && inspector != null && qaFolder == null)
                 {
-                    var def = placeables[i];
-                    string sfx = surfaceId == WorldAnchors.SurfaceAn02Clip ? "clipSnap" : "paper";
-                    choices.Add(new ActionChoice($"{verb} {def.ShortLabel}", () =>
-                        SaveCheckpoint(() => casework.PlaceItemAtAnchorAsync(def.Id, freeSlot), () =>
-                        {
-                            scene.atmosphere?.From(sfx, player.Feet + Vector3.up, 0.72f);
-                            handPresenter?.SyncState(State, scene, hideViewModel: false);
-                            CloseModal();
-                        })));
+                    InspectBackpackPaper3D(def, tex);
+                    return;
                 }
+                // Fallback direct retrieve if no 3D view available
+                TryRetrieveFromComparisonSurface(surfaceId);
+                return;
             }
 
-            if (occupiedCount >= 2 && IsJournalAllowedInBackpack)
-            {
-                choices.Add(new ActionChoice("Soi song song hai tài liệu", () =>
-                {
-                    journalReturn = CloseModal;
-                    DrawJournal(JournalTab.Documents, pageTurn: !Options.reduceMotion);
-                }));
-            }
-
-            choices.Add(new ActionChoice("Đóng", CloseModal));
-            ui.Show(SurfaceHeading(surfaceId).ToUpperInvariant(), SurfaceHeading(surfaceId), sb.ToString().TrimEnd(), choices.ToArray(), CloseModal);
+            ui.Caption("Chưa có tài liệu nào trong ba lô để đặt lên mặt bàn này.", 2.8f);
         }
 
         /// <summary>
-        /// Core v3.6.2 / Phase 3 H08 Recovery at LOC08 Reality R:
-        /// Lets Minh place and inspect the carried E10a envelope and personal phone directly on the
-        /// Administrative Room desk to read any missing parts among the 4 independent sources.
+        /// Core v3.6.2 / Phase 3 H08 Recovery at LOC08 Reality R — Direct World-First physical blotter (zero legacy menu!):
+        /// - [E] / LMB places unplaced E10a envelope -> then phone -> or directly opens 3D Envelope / 3D Phone for unread sources.
+        /// - [Q] retrieves placed envelope / phone straight back into Minh's bag.
         /// Strictly preserves independence of all 4 parts — NEVER auto-reads or auto-completes!
         /// </summary>
         private void InteractLoc08RecoveryDesk()
@@ -705,89 +791,48 @@ namespace CTCC
             bool hasPhone = InventoryService.HasPhysical(State, BackpackCatalog.MinhPhone);
             bool envPlaced = InventoryService.GetPlacedAt(State, WorldAnchors.Loc08DeskEnvelope)?.itemDefId == BackpackCatalog.E10aEnvelope;
             bool phonePlaced = InventoryService.GetPlacedAt(State, WorldAnchors.Loc08DeskPhone)?.itemDefId == BackpackCatalog.MinhPhone;
-
-            bool rLetter = State.Happened(E10aParts.Letter);
-            bool rAppt = State.Happened(E10aParts.SignedAppointment);
-            bool rPostpone = State.Happened(E10aParts.PostponementSms);
-            bool rNews = State.Happened(E10aParts.PublicReportSummary);
             int readCount = E10aParts.ReadCount(State);
 
-            var sb = new StringBuilder();
-            sb.AppendLine("Mặt bàn Phòng Hành chính đủ sáng để trải lại phong bì chú Bảy gửi và điện thoại cá nhân, rà những nguồn chưa đọc trước khi kiểm tra báo cáo.");
-            sb.AppendLine();
-            sb.AppendLine($"• Trên mặt bàn: {(envPlaced ? "Đã đặt phong bì" : "Chưa đặt phong bì")}  ·  {(phonePlaced ? "Đã đặt điện thoại" : "Chưa đặt điện thoại")}");
-            sb.AppendLine($"• Nguồn đã đọc ({readCount}/4 — từng phần độc lập, chỉ ghi nhận khi tự mở đọc):");
-            sb.AppendLine($"   {(rLetter ? "✓" : "○")} Thư tay năm 2005 của Lan (trong phong bì)");
-            sb.AppendLine($"   {(rAppt ? "✓" : "○")} Giấy hẹn & tin nhắn hẹn ngày 16/11 (giấy ngoài phong bì + tin nhắn cũ)");
-            sb.AppendLine($"   {(rPostpone ? "✓" : "○")} Tin nhắn hoãn ca lúc 22:48 (trong điện thoại)");
-            sb.AppendLine($"   {(rNews ? "✓" : "○")} Mẩu báo công khai ngày 19/11/2005 (trong phong bì)");
-            if (readCount == 4)
+            if (hasEnv && !envPlaced)
             {
-                sb.AppendLine();
-                sb.Append("Tất cả bốn nguồn tài liệu ban đầu đã được kiểm chứng đầy đủ.");
+                SaveCheckpoint(() => casework.PlaceItemAtAnchorAsync(BackpackCatalog.E10aEnvelope, WorldAnchors.Loc08DeskEnvelope), () =>
+                {
+                    scene.atmosphere?.From("paper", player.Feet + Vector3.up, 0.56f);
+                    handPresenter?.SyncState(State, scene, hideViewModel: false);
+                    ui.Caption($"Đã trải phong bì chú Bảy lên bàn ({readCount}/4 nguồn đã đọc · [E] mở kiểm tra · [Q] thu về).", 3.6f, true);
+                });
+                return;
             }
 
-            var choices = new List<ActionChoice>();
+            if (hasEnv && (!State.Happened(E10aParts.Letter) || !State.Happened(E10aParts.PublicReportSummary) || !State.Happened(E10aParts.MailboxNoteViewed)))
+            {
+                OpenPhysicalEnvelope3D(returnToBackpack: false);
+                return;
+            }
+
+            if (hasPhone && !phonePlaced)
+            {
+                SaveCheckpoint(() => casework.PlaceItemAtAnchorAsync(BackpackCatalog.MinhPhone, WorldAnchors.Loc08DeskPhone), () =>
+                {
+                    scene.atmosphere?.From("doorLatch", player.Feet + Vector3.up, 0.42f);
+                    handPresenter?.SyncState(State, scene, hideViewModel: false);
+                    ui.Caption($"Đã đặt điện thoại lên bàn ({readCount}/4 nguồn đã đọc · [E] mở máy · [Q] thu về).", 3.4f, true);
+                });
+                return;
+            }
+
+            if (hasPhone && (!State.Happened(E10aParts.PostponementSms) || !State.Happened(E10aParts.SmsAppointmentViewed)))
+            {
+                OpenPhone(0, returnToBackpack: false);
+                return;
+            }
+
             if (hasEnv)
-            {
-                if (!envPlaced)
-                {
-                    choices.Add(new ActionChoice("Đặt phong bì lên mặt bàn", () =>
-                        SaveCheckpoint(() => casework.PlaceItemAtAnchorAsync(BackpackCatalog.E10aEnvelope, WorldAnchors.Loc08DeskEnvelope), () =>
-                        {
-                            scene.atmosphere?.From("paper", player.Feet + Vector3.up, 0.56f);
-                            handPresenter?.SyncState(State, scene, hideViewModel: true);
-                            InteractLoc08RecoveryDesk();
-                        })));
-                }
-                else
-                {
-                    choices.Add(new ActionChoice("Thu phong bì về ba lô", () =>
-                        SaveCheckpoint(() => casework.RetrieveItemFromAnchorAsync(WorldAnchors.Loc08DeskEnvelope), () =>
-                        {
-                            scene.atmosphere?.From("paper", player.Feet + Vector3.up, 0.48f);
-                            handPresenter?.SyncState(State, scene, hideViewModel: true);
-                            InteractLoc08RecoveryDesk();
-                        })));
-                }
-                choices.Add(new ActionChoice("Mở kiểm tra phong bì 3D", () =>
-                {
-                    CloseModal();
-                    OpenPhysicalEnvelope3D(returnToBackpack: false);
-                }));
-            }
-
-            if (hasPhone)
-            {
-                if (!phonePlaced)
-                {
-                    choices.Add(new ActionChoice("Đặt điện thoại lên mặt bàn", () =>
-                        SaveCheckpoint(() => casework.PlaceItemAtAnchorAsync(BackpackCatalog.MinhPhone, WorldAnchors.Loc08DeskPhone), () =>
-                        {
-                            scene.atmosphere?.From("doorLatch", player.Feet + Vector3.up, 0.42f);
-                            handPresenter?.SyncState(State, scene, hideViewModel: true);
-                            InteractLoc08RecoveryDesk();
-                        })));
-                }
-                else
-                {
-                    choices.Add(new ActionChoice("Thu điện thoại về túi", () =>
-                        SaveCheckpoint(() => casework.RetrieveItemFromAnchorAsync(WorldAnchors.Loc08DeskPhone), () =>
-                        {
-                            scene.atmosphere?.From("bagZip", player.Feet + Vector3.up, 0.42f);
-                            handPresenter?.SyncState(State, scene, hideViewModel: true);
-                            InteractLoc08RecoveryDesk();
-                        })));
-                }
-                choices.Add(new ActionChoice("Mở kiểm tra điện thoại", () =>
-                {
-                    CloseModal();
-                    OpenPhone(0, returnToBackpack: false);
-                }));
-            }
-
-            choices.Add(new ActionChoice("Đóng", CloseModal));
-            ui.Show("BÀN ĐỐI CHIẾU · PHÒNG HÀNH CHÍNH", "Kiểm lại phong bì & điện thoại", sb.ToString().TrimEnd(), choices.ToArray(), CloseModal);
+                OpenPhysicalEnvelope3D(returnToBackpack: false);
+            else if (hasPhone)
+                OpenPhone(0, returnToBackpack: false);
+            else
+                ui.Caption($"Đã kiểm tra đủ {readCount}/4 nguồn tài liệu ban đầu.", 3.2f, true);
         }
 
         private bool TryUseHeldTapeOnAn04()

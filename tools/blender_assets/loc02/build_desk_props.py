@@ -78,7 +78,7 @@ def build_desk_props_parts():
 
     # Rotate print UV 90 deg so horizontal text rows align cleanly with the spread spine
     spread_obj = H.sculpted_grid("LedgerOpenSpread", 20, 12, spread_fn, "print:an01_ledger_spread",
-                                 thickness=0.003, print_uv=True, uv_rect=(0.0, 0.0, 1.0, 1.0))
+                                 thickness=0.0, print_uv=True, uv_rect=(0.0, 0.0, 1.0, 1.0))
     # Map PRINT UV directly so left page = left half, right page = right half
     ledger.append(spread_obj)
 
@@ -324,7 +324,7 @@ def run():
         "CTCC_PROP_ReceptionWorking",
         build_desk_props_parts,
         atlas_specs={
-            "LOC02_DeskProps": {"res": 2048, "bake_r": True, "parts": None, "margin": 0.004},
+            "LOC02_DeskProps": {"res": 2048, "bake_r": True, "parts": None, "margin": 0.004, "print_boost": 2.2},
         },
         make_lods=False,
         separate_parts=True,

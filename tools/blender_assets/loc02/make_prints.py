@@ -92,25 +92,25 @@ def draw_red_stamp(draw_img: Image.Image, cx: int, cy: int, radius: int, top_txt
 def make_an01_ledger_spread():
     """2048x1024 open cloth-bound Vietnamese hospital duty ledger spread (AN01)."""
     w, h = 2048, 1024
-    img = Image.new("RGBA", (w, h), (229, 220, 194, 255))
+    img = Image.new("RGBA", (w, h), (218, 209, 182, 255))
     d = ImageDraw.Draw(img)
 
     # Center gutter shadow
     for dx in range(-48, 49):
         t = 1.0 - abs(dx) / 48.0
-        a = int((t ** 2.2) * 115)
-        d.line([(w // 2 + dx, 0), (w // 2 + dx, h)], fill=(45, 36, 26, a))
+        a = int((t ** 2.2) * 125)
+        d.line([(w // 2 + dx, 0), (w // 2 + dx, h)], fill=(42, 34, 24, a))
 
-    f_hdr = load_font(30, bold=True, serif=True)
-    f_sub = load_font(21, bold=True, serif=True)
-    f_col = load_font(18, bold=True)
-    f_hand = load_font(21, italic=True, serif=True)
-    f_small = load_font(16, serif=True)
+    f_hdr = load_font(32, bold=True, serif=True)
+    f_sub = load_font(22, bold=True, serif=True)
+    f_col = load_font(19, bold=True)
+    f_hand = load_font(22, italic=True, serif=True)
+    f_small = load_font(17, serif=True)
 
-    rule_col = (104, 126, 134, 155)
-    red_rule = (165, 68, 62, 165)
-    ink_blue = (34, 54, 102, 220)
-    ink_dark = (36, 40, 48, 215)
+    rule_col = (86, 106, 114, 185)
+    red_rule = (156, 52, 46, 195)
+    ink_blue = (20, 38, 86, 242)
+    ink_dark = (24, 28, 36, 238)
 
     for page_idx, x0 in enumerate((56, w // 2 + 52)):
         pw = w // 2 - 112
@@ -191,26 +191,26 @@ def make_an01_ledger_spread():
 
 
 def make_lan_dutybook_spread():
-    """1024x512 Lan's active open duty notebook resting right under her pen in B."""
-    w, h = 1024, 512
-    img = Image.new("RGBA", (w, h), (235, 229, 206, 255))
+    """2048x1024 Lan's active open duty notebook resting right under her pen in B."""
+    w, h = 2048, 1024
+    img = Image.new("RGBA", (w, h), (224, 217, 192, 255))
     d = ImageDraw.Draw(img)
-    for dx in range(-28, 29):
-        t = 1.0 - abs(dx) / 28.0
-        d.line([(w // 2 + dx, 0), (w // 2 + dx, h)], fill=(48, 40, 30, int((t ** 2) * 95)))
+    for dx in range(-56, 57):
+        t = 1.0 - abs(dx) / 56.0
+        d.line([(w // 2 + dx, 0), (w // 2 + dx, h)], fill=(46, 38, 28, int((t ** 2) * 105)))
 
-    f_hdr = load_font(20, bold=True, serif=True)
-    f_txt = load_font(17, italic=True, serif=True)
-    ink = (30, 52, 112, 225)
-    rule = (128, 152, 170, 145)
+    f_hdr = load_font(40, bold=True, serif=True)
+    f_txt = load_font(34, italic=True, serif=True)
+    ink = (20, 40, 96, 242)
+    rule = (112, 136, 154, 165)
 
-    for pi, x0 in enumerate((34, w // 2 + 28)):
-        pw = w // 2 - 64
-        for y in range(74, h - 32, 28):
-            d.line([(x0, y), (x0 + pw, y)], fill=rule, width=1)
-        d.line([(x0 + 58, 48), (x0 + 58, h - 32)], fill=(185, 92, 88, 150), width=2)
+    for pi, x0 in enumerate((68, w // 2 + 56)):
+        pw = w // 2 - 128
+        for y in range(148, h - 64, 56):
+            d.line([(x0, y), (x0 + pw, y)], fill=rule, width=2)
+        d.line([(x0 + 116, 96), (x0 + 116, h - 64)], fill=(176, 78, 74, 170), width=4)
         if pi == 0:
-            d.text((x0 + pw // 2, 46), "GHI CHÉP CA TRỰC · 17/11/2005", fill=(45, 48, 46, 220), font=f_hdr, anchor="mm")
+            d.text((x0 + pw // 2, 92), "GHI CHÉP CA TRỰC · 17/11/2005", fill=(32, 36, 34, 240), font=f_hdr, anchor="mm")
             lines = [
                 "19:30  Bàn giao dụng cụ y tế ca đêm",
                 "20:15  Phát thuốc P.101 (3 giường)",
@@ -222,7 +222,7 @@ def make_lan_dutybook_spread():
                 "02:10  Soát lại danh sách bệnh nhân",
             ]
         else:
-            d.text((x0 + pw // 2, 46), "PHIẾU BÀN GIAO SÁNG 18/11", fill=(45, 48, 46, 220), font=f_hdr, anchor="mm")
+            d.text((x0 + pw // 2, 92), "PHIẾU BÀN GIAO SÁNG 18/11", fill=(32, 36, 34, 240), font=f_hdr, anchor="mm")
             lines = [
                 "02:50  Điền sẵn mẫu F101 — P.101",
                 "03:05  Đánh dấu mục cần đối chiếu",
@@ -230,27 +230,27 @@ def make_lan_dutybook_spread():
                 "03:17  Chờ BS trực xác nhận ký...",
             ]
         for i, line in enumerate(lines):
-            d.text((x0 + 10, 80 + i * 28), line, fill=ink, font=f_txt)
+            d.text((x0 + 20, 160 + i * 56), line, fill=ink, font=f_txt)
 
-    img = add_paper_grain(img, seed=202, strength=0.7, foxing=False)
+    img = add_paper_grain(img, seed=202, strength=0.45, foxing=False)
     img.save(OUT / "lan_dutybook_spread.png")
 
 
 def make_partition_notices():
-    """1024x1024 atlas with 2 authentic Vietnamese hospital reception glass notices (top half + bottom half)."""
-    w, h = 1024, 1024
-    img = Image.new("RGBA", (w, h), (232, 226, 205, 255))
+    """2048x2048 crisp atlas with 2 authentic Vietnamese hospital reception glass notices (top + bottom halves)."""
+    w, h = 2048, 2048
+    img = Image.new("RGBA", (w, h), (222, 216, 194, 255))
     d = ImageDraw.Draw(img)
 
-    f_title = load_font(44, bold=True)
-    f_sub = load_font(28, bold=True)
-    f_body = load_font(25)
+    f_title = load_font(88, bold=True)
+    f_sub = load_font(56, bold=True)
+    f_body = load_font(50, bold=False)
 
-    # Top half: Notice A (XUẤT TRÌNH SỔ KHÁM BỆNH)
-    d.rectangle((28, 28, w - 28, h // 2 - 28), outline=(32, 72, 60, 235), width=6)
-    d.rectangle((40, 40, w - 40, h // 2 - 40), outline=(32, 72, 60, 175), width=2)
-    d.rectangle((40, 40, w - 40, 128), fill=(32, 76, 62, 235))
-    d.text((w // 2, 84), "QUY ĐỊNH TIẾP NHẬN NGOÀI GIỜ", fill=(238, 234, 218, 250), font=f_title, anchor="mm")
+    # Top half: Notice A (QUY ĐỊNH TIẾP NHẬN NGOÀI GIỜ)
+    d.rectangle((56, 56, w - 56, h // 2 - 56), outline=(24, 62, 50, 245), width=12)
+    d.rectangle((80, 80, w - 80, h // 2 - 80), outline=(24, 62, 50, 195), width=4)
+    d.rectangle((80, 80, w - 80, 256), fill=(26, 68, 54, 245))
+    d.text((w // 2, 168), "QUY ĐỊNH TIẾP NHẬN NGOÀI GIỜ", fill=(238, 234, 218, 255), font=f_title, anchor="mm")
     lines_a = [
         "1. Xuất trình Sổ khám bệnh và Thẻ BHYT tại ô cửa số 1.",
         "2. Giữ trật tự, ngồi ghế chờ theo thứ tự gọi tên.",
@@ -258,20 +258,21 @@ def make_partition_notices():
         "4. Không tự ý vào khu vực nội trú sau 21 giờ 00.",
     ]
     for i, ln in enumerate(lines_a):
-        d.text((78, 176 + i * 62), ln, fill=(32, 36, 34, 235), font=f_body)
-    d.text((w - 78, h // 2 - 72), "BAN GIÁM ĐỐC BỆNH VIỆN AN SINH", fill=(142, 36, 34, 220), font=f_sub, anchor="rm")
+        d.text((148, 352 + i * 124), ln, fill=(22, 26, 24, 250), font=f_body)
+    d.text((w - 148, h // 2 - 144), "BAN GIÁM ĐỐC BỆNH VIỆN AN SINH", fill=(138, 28, 26, 245), font=f_sub, anchor="rm")
 
-    # Bottom half: Notice B (GIỜ TRỰC ĐÊM)
+    # Bottom half: Notice B (THÔNG BÁO GIỜ TRỰC ĐÊM)
     y0 = h // 2
-    d.rectangle((28, y0 + 28, w - 28, h - 28), outline=(140, 38, 34, 230), width=6)
-    d.text((w // 2, y0 + 96), "THÔNG BÁO GIỜ TRỰC ĐÊM", fill=(148, 34, 30, 240), font=f_title, anchor="mm")
-    d.line([(96, y0 + 136), (w - 96, y0 + 136)], fill=(148, 34, 30, 200), width=3)
-    d.text((w // 2, y0 + 206), "CA ĐÊM: 19:00 – 07:00 SÁNG HÔM SAU", fill=(30, 34, 34, 240), font=f_sub, anchor="mm")
-    d.text((w // 2, y0 + 266), "Phụ trách tiếp nhận: Điều dưỡng trực tầng trệt", fill=(40, 44, 42, 230), font=f_body, anchor="mm")
-    d.text((w // 2, y0 + 322), "Cổng phụ đóng lúc 21:00 · Gọi bảo vệ số máy lẻ 100", fill=(40, 44, 42, 230), font=f_body, anchor="mm")
-    d.text((w // 2, y0 + 392), "KHU B TẠM DỪNG TIẾP NHẬN BAN ĐÊM", fill=(140, 42, 38, 225), font=f_sub, anchor="mm")
+    d.rectangle((56, y0 + 56, w - 56, h - 56), outline=(136, 30, 26, 245), width=12)
+    d.rectangle((80, y0 + 80, w - 80, h - 80), outline=(136, 30, 26, 175), width=4)
+    d.text((w // 2, y0 + 192), "THÔNG BÁO GIỜ TRỰC ĐÊM", fill=(142, 26, 22, 250), font=f_title, anchor="mm")
+    d.line([(188, y0 + 272), (w - 188, y0 + 272)], fill=(142, 26, 22, 220), width=6)
+    d.text((w // 2, y0 + 412), "CA ĐÊM: 19:00 – 07:00 SÁNG HÔM SAU", fill=(20, 24, 24, 250), font=f_sub, anchor="mm")
+    d.text((w // 2, y0 + 532), "Phụ trách tiếp nhận: Điều dưỡng trực tầng trệt", fill=(28, 32, 30, 245), font=f_body, anchor="mm")
+    d.text((w // 2, y0 + 644), "Cổng phụ đóng lúc 21:00 · Gọi bảo vệ số máy lẻ 100", fill=(28, 32, 30, 245), font=f_body, anchor="mm")
+    d.text((w // 2, y0 + 784), "KHU B TẠM DỪNG TIẾP NHẬN BAN ĐÊM", fill=(138, 32, 28, 245), font=f_sub, anchor="mm")
 
-    img = add_paper_grain(img, seed=303, strength=0.9, foxing=True)
+    img = add_paper_grain(img, seed=303, strength=0.45, foxing=True)
     img.save(OUT / "partition_notices.png")
 
 
@@ -342,26 +343,26 @@ def make_clock_dials():
 
 
 def make_roster_board():
-    """1024x1024 wall-mounted Vietnamese hospital shift roster & notices board (BẢNG PHÂN CÔNG TRỰC)."""
-    w, h = 1024, 1024
+    """2048x2048 crisp wall-mounted Vietnamese hospital shift roster & notices board (BẢNG PHÂN CÔNG TRỰC)."""
+    w, h = 2048, 2048
     # Green baize backing
-    img = Image.new("RGBA", (w, h), (38, 76, 62, 255))
+    img = Image.new("RGBA", (w, h), (34, 70, 56, 255))
     d = ImageDraw.Draw(img)
-    f_hdr = load_font(38, bold=True)
-    f_sub = load_font(24, bold=True)
-    f_txt = load_font(19)
-    f_sm = load_font(16)
+    f_hdr = load_font(76, bold=True)
+    f_sub = load_font(48, bold=True)
+    f_txt = load_font(38)
+    f_sm = load_font(32)
 
     # Top title banner strip
-    d.rectangle((32, 26, w - 32, 114), fill=(24, 52, 42, 255), outline=(212, 198, 152, 220), width=3)
-    d.text((w // 2, 70), "BẢNG PHÂN CÔNG TRỰC · KHOA NỘI TRÚ", fill=(238, 232, 204, 250), font=f_hdr, anchor="mm")
+    d.rectangle((64, 52, w - 64, 228), fill=(22, 48, 38, 255), outline=(212, 198, 152, 235), width=6)
+    d.text((w // 2, 140), "BẢNG PHÂN CÔNG TRỰC · KHOA NỘI TRÚ", fill=(242, 236, 210, 255), font=f_hdr, anchor="mm")
 
     # Left pinned sheet: Shift Roster Nov 2005
-    sx0, sy0, sx1, sy1 = 48, 146, 560, 820
-    d.rectangle((sx0 + 6, sy0 + 8, sx1 + 6, sy1 + 8), fill=(15, 26, 22, 140))
-    d.rectangle((sx0, sy0, sx1, sy1), fill=(234, 228, 206, 255), outline=(140, 134, 118, 255), width=2)
-    d.text(((sx0 + sx1) // 2, sy0 + 36), "LỊCH TRỰC THÁNG 11 / 2005", fill=(32, 38, 36, 240), font=f_sub, anchor="mm")
-    d.text(((sx0 + sx1) // 2, sy0 + 68), "Ca đêm: 19:00 – 07:00", fill=(140, 38, 34, 230), font=f_txt, anchor="mm")
+    sx0, sy0, sx1, sy1 = 96, 292, 1120, 1640
+    d.rectangle((sx0 + 12, sy0 + 16, sx1 + 12, sy1 + 16), fill=(15, 26, 22, 145))
+    d.rectangle((sx0, sy0, sx1, sy1), fill=(226, 220, 198, 255), outline=(128, 122, 108, 255), width=4)
+    d.text(((sx0 + sx1) // 2, sy0 + 72), "LỊCH TRỰC THÁNG 11 / 2005", fill=(22, 28, 26, 250), font=f_sub, anchor="mm")
+    d.text(((sx0 + sx1) // 2, sy0 + 136), "Ca đêm: 19:00 – 07:00", fill=(138, 30, 26, 245), font=f_txt, anchor="mm")
     rows = [
         ("14/11", "BS. Hải", "ĐDV. Hương", "Bảy"),
         ("15/11", "BS. Minh", "ĐDV. Lan", "Hùng"),
@@ -371,24 +372,24 @@ def make_roster_board():
         ("19/11", "BS. Hải", "ĐDV. Hương", "Hùng"),
         ("20/11", "BS. Tuấn", "ĐDV. Mai", "Bảy"),
     ]
-    ty = sy0 + 104
-    d.rectangle((sx0 + 20, ty, sx1 - 20, ty + 480), outline=(65, 70, 68, 220), width=2)
+    ty = sy0 + 208
+    d.rectangle((sx0 + 40, ty, sx1 - 40, ty + 960), outline=(56, 62, 60, 235), width=4)
     for i, (dt, bs, ddv, bv) in enumerate(rows):
-        ry = ty + 32 + i * 64
+        ry = ty + 64 + i * 128
         if dt in ("17/11", "18/11"):
-            d.rectangle((sx0 + 22, ry - 26, sx1 - 22, ry + 30), fill=(242, 226, 178, 175))
+            d.rectangle((sx0 + 44, ry - 52, sx1 - 44, ry + 60), fill=(238, 220, 170, 195))
         if i > 0:
-            d.line([(sx0 + 20, ry - 28), (sx1 - 20, ry - 28)], fill=(120, 126, 122, 180), width=1)
-        d.text((sx0 + 40, ry), dt, fill=(32, 36, 36, 240), font=f_txt)
-        d.text((sx0 + 140, ry), bs, fill=(32, 36, 36, 240), font=f_txt)
-        d.text((sx0 + 266, ry), ddv, fill=(34, 52, 108, 240), font=f_txt)
-        d.text((sx0 + 408, ry), bv, fill=(40, 44, 42, 230), font=f_txt)
+            d.line([(sx0 + 40, ry - 56), (sx1 - 40, ry - 56)], fill=(108, 114, 110, 200), width=2)
+        d.text((sx0 + 78, ry), dt, fill=(22, 26, 26, 250), font=f_txt)
+        d.text((sx0 + 278, ry), bs, fill=(22, 26, 26, 250), font=f_txt)
+        d.text((sx0 + 530, ry), ddv, fill=(22, 42, 102, 250), font=f_txt)
+        d.text((sx0 + 816, ry), bv, fill=(30, 34, 32, 245), font=f_txt)
 
     # Right top sheet: Safety / Fire Memo
-    rx0, ry0, rx1, ry1 = 602, 162, 976, 540
-    d.rectangle((rx0 + 6, ry0 + 8, rx1 + 6, ry1 + 8), fill=(15, 26, 22, 140))
-    d.rectangle((rx0, ry0, rx1, ry1), fill=(238, 229, 200, 255), outline=(140, 130, 114, 255), width=2)
-    d.text(((rx0 + rx1) // 2, ry0 + 36), "QUY CHẾ BÀN GIAO", fill=(148, 36, 32, 235), font=f_sub, anchor="mm")
+    rx0, ry0, rx1, ry1 = 1204, 324, 1952, 1080
+    d.rectangle((rx0 + 12, ry0 + 16, rx1 + 12, ry1 + 16), fill=(15, 26, 22, 145))
+    d.rectangle((rx0, ry0, rx1, ry1), fill=(230, 222, 194, 255), outline=(128, 120, 104, 255), width=4)
+    d.text(((rx0 + rx1) // 2, ry0 + 72), "QUY CHẾ BÀN GIAO", fill=(142, 28, 24, 250), font=f_sub, anchor="mm")
     for i, ln in enumerate([
         "- Kiểm đếm đủ hồ sơ nội trú.",
         "- Đối chiếu mẫu F101 trước 07:00.",
@@ -396,13 +397,13 @@ def make_roster_board():
         "- Khoá cửa Khu B lúc 21:00.",
         "- Báo trực lãnh đạo nếu quá tải.",
     ]):
-        d.text((rx0 + 22, ry0 + 84 + i * 44), ln, fill=(38, 40, 38, 235), font=f_txt)
+        d.text((rx0 + 44, ry0 + 168 + i * 88), ln, fill=(26, 28, 26, 250), font=f_txt)
 
     # Right bottom slip: Phone Directory
-    bx0, by0, bx1, by1 = 616, 588, 964, 938
-    d.rectangle((bx0 + 5, by0 + 7, bx1 + 5, by1 + 7), fill=(15, 26, 22, 140))
-    d.rectangle((bx0, by0, bx1, by1), fill=(224, 230, 212, 255), outline=(92, 108, 98, 255), width=2)
-    d.text(((bx0 + bx1) // 2, by0 + 36), "SỐ ĐIỆN THOẠI KHẨN", fill=(32, 74, 60, 240), font=f_sub, anchor="mm")
+    bx0, by0, bx1, by1 = 1232, 1176, 1928, 1876
+    d.rectangle((bx0 + 10, by0 + 14, bx1 + 10, by1 + 14), fill=(15, 26, 22, 145))
+    d.rectangle((bx0, by0, bx1, by1), fill=(216, 222, 204, 255), outline=(82, 98, 88, 255), width=4)
+    d.text(((bx0 + bx1) // 2, by0 + 72), "SỐ ĐIỆN THOẠI KHẨN", fill=(24, 66, 52, 250), font=f_sub, anchor="mm")
     for i, ln in enumerate([
         "Cấp cứu tầng trệt ..... 104",
         "Bảo vệ cổng phụ ....... 100",
@@ -410,15 +411,15 @@ def make_roster_board():
         "Kho vật tư ............ 108",
         "Phòng Hành chính ...... 115",
     ]):
-        d.text((bx0 + 24, by0 + 84 + i * 46), ln, fill=(34, 38, 36, 235), font=f_txt)
+        d.text((bx0 + 48, by0 + 168 + i * 92), ln, fill=(24, 28, 26, 250), font=f_txt)
 
     # Red pushpins
-    for px, py in ((70, 166), (538, 166), (788, 182), (790, 608)):
-        d.ellipse((px - 10, py - 10, px + 10, py + 10), fill=(176, 38, 34, 255), outline=(85, 18, 16, 255), width=2)
-        d.ellipse((px - 5, py - 5, px - 1, py - 1), fill=(242, 150, 142, 220))
+    for px, py in ((140, 332), (1076, 332), (1576, 364), (1580, 1216)):
+        d.ellipse((px - 20, py - 20, px + 20, py + 20), fill=(176, 38, 34, 255), outline=(85, 18, 16, 255), width=4)
+        d.ellipse((px - 10, py - 10, px - 2, py - 2), fill=(242, 150, 142, 220))
 
-    draw_red_stamp(img, 452, 748, 52, "AN SINH", "ĐÃ DUYỆT", "11/2005", angle=-9)
-    img = add_paper_grain(img, seed=606, strength=0.85, foxing=True)
+    draw_red_stamp(img, 904, 1496, 104, "AN SINH", "ĐÃ DUYỆT", "11/2005", angle=-9)
+    img = add_paper_grain(img, seed=606, strength=0.40, foxing=True)
     img.save(OUT / "roster_board.png")
 
 

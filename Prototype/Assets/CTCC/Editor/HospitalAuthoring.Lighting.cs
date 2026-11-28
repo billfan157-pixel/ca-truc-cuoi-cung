@@ -100,27 +100,28 @@ namespace CTCC.Editor
             Lamp("Staff desk ambient R", LightType.Point, new Vector3(-0.12f, 2.15f, 3.55f), 0.78f, 5.2f, new Color(0.52f, 0.68f, 0.78f), real);
             Lamp("Staff north red emergency hint R", LightType.Point, new Vector3(0.05f, 2.68f, 13.65f), 0.96f, 5.4f, new Color(0.88f, 0.28f, 0.22f), real);
             Lamp("Desk readable spill R", LightType.Point, new Vector3(2.90f, 2.26f, -3.86f), 1.45f, 8.05f, new Color(0.66f, 0.76f, 0.78f), real);
-            // Focused warm tungsten desk lamp cone emanating directly from inside the sculpted green-enamel bell shade!
-            var deskConeR = Lamp("Reception desk lamp warm glow", LightType.Spot, new Vector3(1.56f, 1.50f, -3.94f), 2.15f, 3.60f, new Color(1.0f, 0.78f, 0.48f), permanent, shadow: false);
+            // Focused warm tungsten desk lamp cone emanating directly from inside the sculpted green-enamel bell shade
+            // (split strictly between R and B so lamps NEVER double-stack over the open AN01 duty ledger!)
+            var deskConeR = Lamp("Reception desk lamp warm glow", LightType.Spot, new Vector3(1.56f, 1.50f, -3.94f), 0.92f, 3.20f, new Color(1.0f, 0.78f, 0.50f), real, shadow: false);
             deskConeR.transform.LookAt(new Vector3(1.58f, 1.12f, -3.45f));
-            deskConeR.spotAngle = 108f;
-            deskConeR.innerSpotAngle = 42f;
-            var deskConeB = Lamp("Reception desk lamp active B", LightType.Spot, new Vector3(1.56f, 1.50f, -3.94f), 1.68f, 3.85f, new Color(1.0f, 0.85f, 0.60f), report, shadow: false);
+            deskConeR.spotAngle = 114f;
+            deskConeR.innerSpotAngle = 52f;
+            var deskConeB = Lamp("Reception desk lamp active B", LightType.Spot, new Vector3(1.56f, 1.50f, -3.94f), 0.66f, 3.25f, new Color(1.0f, 0.86f, 0.64f), report, shadow: false);
             deskConeB.transform.LookAt(new Vector3(1.52f, 1.12f, -3.40f));
-            deskConeB.spotAngle = 114f;
-            deskConeB.innerSpotAngle = 48f;
+            deskConeB.spotAngle = 118f;
+            deskConeB.innerSpotAngle = 56f;
             // Subtle cool monsoon entry spill from courtyard doorway into abandoned R lobby (sculpts counter relief & wet floor sheen!)
             var entrySpillR = Lamp("Reception entry monsoon spill R", LightType.Spot, new Vector3(4.05f, 2.38f, -7.75f), 2.65f, 9.2f, new Color(0.56f, 0.74f, 0.90f), real, shadow: false);
             entrySpillR.transform.LookAt(new Vector3(2.15f, 0.82f, -3.40f));
             entrySpillR.spotAngle = 96f;
             entrySpillR.innerSpotAngle = 42f;
             // Subtle warm lobby floor/apron bounce in B so carved ironwood wainscot, brass kickplate & built-in drawer read with 3D depth
-            Lamp("Reception counter front fill B", LightType.Point, new Vector3(3.15f, 0.98f, -3.95f), 0.78f, 5.8f, new Color(0.92f, 0.90f, 0.80f), report);
-            // Warm localized gooseneck reading lamp pool over STAFF nursing desk in 2005 B (dark & cold in 2012 R!)
-            var staffSconceB = Lamp("Staff desk sconce B", LightType.Spot, new Vector3(0.68f, 1.56f, 3.30f), 2.35f, 3.8f, new Color(1.0f, 0.86f, 0.62f), report, shadow: false);
+            Lamp("Reception counter front fill B", LightType.Point, new Vector3(3.15f, 0.98f, -3.95f), 0.74f, 5.8f, new Color(0.92f, 0.90f, 0.80f), report);
+            // Warm localized gooseneck reading lamp pool over STAFF nursing desk in 2005 B (calibrated so open desk log stays readable!)
+            var staffSconceB = Lamp("Staff desk sconce B", LightType.Spot, new Vector3(0.68f, 1.56f, 3.30f), 1.18f, 3.6f, new Color(1.0f, 0.86f, 0.64f), report, shadow: false);
             staffSconceB.transform.LookAt(new Vector3(0.88f, 0.90f, 3.45f));
-            staffSconceB.spotAngle = 112f;
-            staffSconceB.innerSpotAngle = 46f;
+            staffSconceB.spotAngle = 114f;
+            staffSconceB.innerSpotAngle = 50f;
 
             // --- B (2005) Institutional Operational Fluorescent T8 Fixtures ---
             var cleanTube = new Color(.94f, .97f, .89f);
@@ -227,12 +228,12 @@ namespace CTCC.Editor
             VolumetricCone("Canopy sodium cone", new Vector3(4.00f, 2.66f, -8.65f), new Vector3(4.00f, 0.10f, -9.20f), 0.34f, 1.85f, "BeamWarm", permanent, "CH01_CanopyBeam");
 
             // --- Cinematic Horror URP Post-Processing Profiles (Calibrated R 2012 vs B 2005!) ---
-            world.realGrade = Grade("2012", exposure: .53f, saturation: -12f, contrast: 5f,
-                filter: new Color(.955f, .976f, 1f), vignette: .21f, grain: .13f, ca: .022f,
-                shadowTone: new Color(.42f, .48f, .51f), highlightTone: new Color(.64f, .59f, .54f), bloomStrength: .21f);
-            world.reportGrade = Grade("2005", exposure: .05f, saturation: -8f, contrast: 6f,
-                filter: new Color(.987f, 1f, .972f), vignette: .14f, grain: .07f, ca: .012f,
-                shadowTone: new Color(.463f, .51f, .49f), highlightTone: new Color(.57f, .55f, .50f), bloomStrength: .14f);
+            world.realGrade = Grade("2012", exposure: .34f, saturation: -11f, contrast: 5f,
+                filter: new Color(.955f, .976f, 1f), vignette: .20f, grain: .12f, ca: .018f,
+                shadowTone: new Color(.42f, .48f, .51f), highlightTone: new Color(.64f, .59f, .54f), bloomStrength: .14f);
+            world.reportGrade = Grade("2005", exposure: -.04f, saturation: -7f, contrast: 6f,
+                filter: new Color(.987f, 1f, .972f), vignette: .13f, grain: .06f, ca: .010f,
+                shadowTone: new Color(.463f, .51f, .49f), highlightTone: new Color(.57f, .55f, .50f), bloomStrength: .09f);
 
             var motion = Group("Ceiling fans and fabric", permanent).gameObject.AddComponent<EnvironmentMotion>();
             motion.blades = movingFans.ToArray();
@@ -373,8 +374,8 @@ namespace CTCC.Editor
         {
             if (AssetDatabase.LoadAssetAtPath<UniversalRenderPipelineAsset>("Assets/Settings/PC_RPAsset.asset") is { } pipeline)
             {
-                pipeline.renderScale = art ? 0.88f : 1.0f;
-                pipeline.shadowDistance = 24f;
+                pipeline.renderScale = 1.0f;
+                pipeline.shadowDistance = 20f;
                 pipeline.shadowCascadeCount = 1;
                 pipeline.useSRPBatcher = true;
                 pipeline.supportsCameraDepthTexture = true;
@@ -382,13 +383,19 @@ namespace CTCC.Editor
 
                 var pipeSo = new SerializedObject(pipeline);
                 var mainRes = pipeSo.FindProperty("m_MainLightShadowmapResolution");
-                if (mainRes != null) mainRes.intValue = 2048;
+                if (mainRes != null) mainRes.intValue = 1024;
                 var addAtlas = pipeSo.FindProperty("m_AdditionalLightsShadowmapResolution");
-                if (addAtlas != null) addAtlas.intValue = 2048;
+                if (addAtlas != null) addAtlas.intValue = 1024;
                 var addPerObj = pipeSo.FindProperty("m_AdditionalLightsPerObjectLimit");
-                if (addPerObj != null) addPerObj.intValue = 8;
+                if (addPerObj != null) addPerObj.intValue = 4;
                 var softQuality = pipeSo.FindProperty("m_SoftShadowQuality");
-                if (softQuality != null) softQuality.intValue = 1;
+                if (softQuality != null) softQuality.intValue = 0;
+                var cookieRes = pipeSo.FindProperty("m_AdditionalLightsCookieResolution");
+                if (cookieRes != null) cookieRes.intValue = 512;
+                var gpuOcc = pipeSo.FindProperty("m_GPUResidentDrawerEnableOcclusionCullingInCameras");
+                if (gpuOcc != null) gpuOcc.boolValue = false;
+                var smallMesh = pipeSo.FindProperty("m_SmallMeshScreenPercentage");
+                if (smallMesh != null) smallMesh.floatValue = 0.35f;
                 pipeSo.ApplyModifiedPropertiesWithoutUndo();
                 EditorUtility.SetDirty(pipeline);
             }
@@ -406,13 +413,15 @@ namespace CTCC.Editor
                     var s = so.FindProperty("m_Settings");
                     if (s != null)
                     {
-                        s.FindPropertyRelative("Intensity").floatValue = 0.86f;
-                        s.FindPropertyRelative("Radius").floatValue = 0.56f;
-                        s.FindPropertyRelative("DirectLightingStrength").floatValue = 0.34f;
-                        s.FindPropertyRelative("Samples").enumValueIndex = 1;
-                        s.FindPropertyRelative("NormalSamples").enumValueIndex = 1;
+                        s.FindPropertyRelative("Intensity").floatValue = 0.44f;
+                        s.FindPropertyRelative("Radius").floatValue = 0.45f;
+                        s.FindPropertyRelative("DirectLightingStrength").floatValue = 0.25f;
+                        s.FindPropertyRelative("Source").enumValueIndex = 0; // Depth (avoids extra DepthNormals prepass)
+                        s.FindPropertyRelative("Samples").enumValueIndex = 2; // Low (4 samples, half-res)
+                        s.FindPropertyRelative("NormalSamples").enumValueIndex = 1; // Medium
+                        s.FindPropertyRelative("BlurQuality").enumValueIndex = 0; // Bilateral (eliminates corner speckle noise!)
                         s.FindPropertyRelative("Downsample").boolValue = true;
-                        s.FindPropertyRelative("AfterOpaque").boolValue = false;
+                        s.FindPropertyRelative("AfterOpaque").boolValue = true;
                         so.ApplyModifiedPropertiesWithoutUndo();
                         EditorUtility.SetDirty(ssao);
                     }
@@ -420,6 +429,15 @@ namespace CTCC.Editor
                 else if (feat.GetType().Name == "DecalRendererFeature")
                 {
                     hasDecal = true;
+                    var dso = new SerializedObject(feat);
+                    var tech = dso.FindProperty("m_Settings.technique");
+                    if (tech != null) tech.enumValueIndex = 2; // ScreenSpace (eliminates full-scene DepthNormals prepass & DBuffer MRTs on Medium!)
+                    var maxDist = dso.FindProperty("m_Settings.maxDrawDistance");
+                    if (maxDist != null) maxDist.floatValue = 24f;
+                    var dbuf = dso.FindProperty("m_Settings.dBufferSettings.surfaceData");
+                    if (dbuf != null) dbuf.enumValueIndex = 1;
+                    dso.ApplyModifiedPropertiesWithoutUndo();
+                    EditorUtility.SetDirty(feat);
                 }
             }
 
@@ -439,7 +457,7 @@ namespace CTCC.Editor
                     if (dbuf != null)
                     {
                         var surf = dbuf.FindPropertyRelative("surfaceData");
-                        if (surf != null) surf.enumValueIndex = 2;
+                        if (surf != null) surf.enumValueIndex = 1;
                     }
                     dso.ApplyModifiedPropertiesWithoutUndo();
                 }
@@ -462,10 +480,12 @@ namespace CTCC.Editor
             probe.mode = ReflectionProbeMode.Realtime;
             probe.refreshMode = ReflectionProbeRefreshMode.ViaScripting;
             probe.timeSlicingMode = ReflectionProbeTimeSlicingMode.IndividualFaces;
-            probe.resolution = 256;
+            probe.resolution = 128;
             probe.boxProjection = true;
             probe.size = size;
-            probe.intensity = 0.88f;
+            probe.intensity = 0.85f;
+            probe.shadowDistance = 0f;
+            probe.farClipPlane = pos.z < -8.0f ? 42f : 18f;
             probe.clearFlags = ReflectionProbeClearFlags.SolidColor;
             probe.backgroundColor = new Color(0.08f, 0.12f, 0.14f);
             return probe;
@@ -552,8 +572,9 @@ namespace CTCC.Editor
 
             var bloom = Part<Bloom>();
             bloom.intensity.Override(bloomStrength);
-            bloom.threshold.Override(1.18f);
-            bloom.scatter.Override(0.62f);
+            bloom.threshold.Override(1.52f);
+            bloom.scatter.Override(0.56f);
+            bloom.clamp.Override(3.0f);
 
             var vig = Part<Vignette>();
             vig.intensity.Override(vignette);

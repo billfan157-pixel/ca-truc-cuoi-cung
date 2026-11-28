@@ -218,6 +218,7 @@ namespace CTCC
             rig.EndDrag(null);
             rig.RestorePose(id, dragStartPose);
             player.LookSuppressed = false;
+            player.TorchTemporarilyLowered = false;
         }
 
         private void SaveWorldPose(string id, float previous)
@@ -516,7 +517,7 @@ namespace CTCC
                             ? " Ánh đèn rọi nghiêng làm nổi rõ dòng ngày bàn giao 18/11/2012 trên mặt giấy mới."
                             : " Mép giấy ẩm mưa khẽ phập phồng theo từng đợt gió ngoài đường.";
                     }
-                    ui.Toast(spec.Title, summary, 5.2f);
+                    ui.Caption(summary, 4.4f, essential: true);
                 }
             });
         }

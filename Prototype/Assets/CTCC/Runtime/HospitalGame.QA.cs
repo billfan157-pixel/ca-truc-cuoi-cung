@@ -2229,8 +2229,8 @@ namespace CTCC
                     State.evidence.Count == 0 && !State.Has("E10a") && E10aParts.ReadCount(State) == 0,
                 "WT B01 S0 starts with flashlight + phone and 0 evidence (pre-mailbox)");
             player.SetTorchEnabled(true);
-            Require(player.IsTorchOn && player.TorchIntensity >= 32f && player.TorchRange >= 30f,
-                $"WT flashlight ON delivers boosted beam intensity={player.TorchIntensity:F1}, range={player.TorchRange:F1}");
+            Require(player.IsTorchOn && player.TorchIntensity >= 2.5f && player.TorchIntensity <= 16.5f && player.TorchRange >= 15f,
+                $"WT flashlight ON delivers calibrated anti-blowout optics intensity={player.TorchIntensity:F1}, atten={player.TorchCloseAttenuation:F2}, range={player.TorchRange:F1}");
             player.SetTorchEnabled(false);
             Require(!player.IsTorchOn && player.TorchIntensity == 0f, "WT flashlight toggles OFF cleanly");
 

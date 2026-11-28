@@ -110,28 +110,85 @@ def write_master(path: Path, sig: np.ndarray, target_rms_db: float, seamless_loo
 
 
 def make_pen_write() -> np.ndarray:
-    sec = 4.6
+    """Authentic delicate ballpoint-on-ledger-paper Foley (4.50s seamless loop).
+
+    Synced to Lan_ReceptionWrite (4.50s clip):
+      - Phrase 1 [0.22s..1.70s] (norm 0.05..0.38): ledger entry 1 micro-strokes + pen-down taps
+      - Pause 1  [1.70s..2.34s] (norm 0.38..0.52): natural silent pen-lift / column glance
+      - Phrase 2 [2.34s..3.58s] (norm 0.52..0.80): ledger entry 2 micro-strokes + final dot tap
+      - Pause 2  [3.58s..4.50s] (norm 0.80..1.00): quiet palm/sleeve shift & rest before loop
+
+    Acoustic profile: warm low-mid ledger paper resonance (220-1100 Hz) + gentle cellulose drag
+    (850-2200 Hz) + tightly-gated subtle ballpoint nib roll (2200-4400 Hz), zero wideband hiss!
+    """
+    sec = 4.62  # 4.62s - 0.12s seamless crossfade = exact 4.50s loop
     t = t_arr(sec)
-    scratch = band_noise(sec, 1400, 5200) * 0.55 + band_noise(sec, 420, 1400) * 0.25
-    env = np.zeros_like(t)
-    # Natural rhythmic handwriting bursts with pauses between ledger columns
+
+    # Layer 1: Warm ledger substrate resonance (thick paper stack on varnished wooden desk)
+    body_drag = band_noise(sec, 220, 980) * 0.62
+    # Layer 2: Soft cellulose grain friction (mid-band paper fiber contact)
+    fiber_rub = band_noise(sec, 850, 2100) * 0.36
+    # Layer 3: Delicate ballpoint steel-ball roll (ONLY pulsed on fast stroke peaks — never continuous hiss!)
+    nib_roll = band_noise(sec, 2100, 4200) * 0.16
+
+    sig = np.zeros_like(t)
+
+    # Individual cursive syllable/character micro-strokes (28-64ms) grouped into realistic words
+    # Phrase 1 (0.24..1.66s) and Phrase 2 (2.36..3.54s) with genuine silent pen lifts in between!
     strokes = [
-        (0.18, 0.14), (0.36, 0.11), (0.50, 0.18), (0.76, 0.12), (0.94, 0.15),
-        (1.45, 0.16), (1.66, 0.10), (1.80, 0.22), (2.10, 0.13),
-        (2.68, 0.18), (2.92, 0.12), (3.10, 0.16), (3.34, 0.14),
-        (3.85, 0.15), (4.06, 0.18), (4.30, 0.10),
+        # Phrase 1: time column "03:17" + room "P.101" + short note
+        (0.24, 0.048, 0.72, True),  (0.31, 0.042, 0.65, False), (0.38, 0.056, 0.78, False),
+        (0.51, 0.044, 0.68, True),  (0.58, 0.062, 0.84, False), (0.67, 0.038, 0.60, False),
+        (0.84, 0.052, 0.76, True),  (0.92, 0.064, 0.88, False), (1.01, 0.046, 0.70, False),
+        (1.08, 0.054, 0.74, False), (1.24, 0.048, 0.70, True),  (1.32, 0.060, 0.82, False),
+        (1.41, 0.050, 0.72, False), (1.49, 0.044, 0.64, False), (1.57, 0.058, 0.76, False),
+        # Silent pen-lift pause 1.63s .. 2.35s (0.72s real silence!)
+        # Phrase 2: handover remark + short initials
+        (2.36, 0.046, 0.74, True),  (2.43, 0.058, 0.85, False), (2.52, 0.042, 0.68, False),
+        (2.60, 0.052, 0.76, False), (2.76, 0.050, 0.72, True),  (2.84, 0.064, 0.86, False),
+        (2.94, 0.044, 0.66, False), (3.08, 0.048, 0.72, True),  (3.16, 0.056, 0.80, False),
+        (3.25, 0.042, 0.64, False), (3.34, 0.054, 0.74, False), (3.46, 0.036, 0.58, False),
     ]
-    for start, dur in strokes:
+
+    for idx, (start, dur, amp, pen_down_tap) in enumerate(strokes):
         mask = (t >= start) & (t < start + dur)
         u = (t[mask] - start) / max(dur, 1e-6)
-        wiggle = 0.65 + 0.35 * np.sin(u * np.pi * (4.0 + 3.0 * (start % 1.0)))
-        env[mask] += np.sin(u * np.pi) * wiggle
-    # Tiny paper shift at 2.4s
-    shift_mask = (t >= 2.35) & (t < 2.55)
-    u = (t[shift_mask] - 2.35) / 0.20
-    paper_shift = np.zeros_like(t)
-    paper_shift[shift_mask] = band_noise(sec, 300, 2200)[shift_mask] * np.sin(u * np.pi) * 0.45
-    return add_room_tail(scratch * env + paper_shift, decay=11.0, wet=0.14)
+        # Asymmetric natural hand-velocity curve (gentle attack, smooth cursive modulation, crisp lift)
+        smooth_env = np.sin(u * np.pi) ** 1.15
+        vel_mod = 0.72 + 0.28 * np.sin(u * np.pi * (2.5 + (idx % 3)))
+        stroke_env = smooth_env * vel_mod * amp
+        # Ballpoint nib roll appears primarily at peak velocity (smooth_env^2)
+        sig[mask] += (
+            (body_drag[mask] + fiber_rub[mask]) * stroke_env
+            + nib_roll[mask] * (stroke_env * smooth_env)
+        )
+        # Tiny muted wooden-desk/paper-stack pen-touch thump on first stroke of each word
+        if pen_down_tap:
+            tap_dur = 0.016
+            tmask = (t >= start) & (t < start + tap_dur)
+            dt = t[tmask] - start
+            tap = (
+                np.sin(2 * np.pi * 245.0 * dt) * np.exp(-dt * 210.0) * 0.26
+                + np.sin(2 * np.pi * 590.0 * dt) * np.exp(-dt * 280.0) * 0.14
+                + band_noise(sec, 300, 1200)[tmask] * np.exp(-dt * 240.0) * 0.12
+            )
+            sig[tmask] += tap * amp
+
+    # Soft final ballpoint period tap at 3.55s
+    dot_mask = (t >= 3.54) & (t < 3.562)
+    dt_dot = t[dot_mask] - 3.54
+    sig[dot_mask] += (
+        np.sin(2 * np.pi * 310.0 * dt_dot) * np.exp(-dt_dot * 230.0) * 0.24
+        + band_noise(sec, 420, 1800)[dot_mask] * np.exp(-dt_dot * 280.0) * 0.16
+    )
+
+    # Ultra-soft palm/sleeve brush across ledger page at 3.92s during Phrase 2 rest
+    shift_mask = (t >= 3.88) & (t < 4.10)
+    us = (t[shift_mask] - 3.88) / 0.22
+    sig[shift_mask] += band_noise(sec, 200, 1050)[shift_mask] * (np.sin(us * np.pi) ** 1.4) * 0.20
+
+    # Gentle warm desk room presence (very short dry decay so it stays intimate behind glass)
+    return add_room_tail(sig, decay=16.0, wet=0.08)
 
 
 def make_sign_knock() -> np.ndarray:
@@ -248,7 +305,7 @@ def make_clip_snap() -> np.ndarray:
 
 
 def main() -> None:
-    write_master(OUT_DIR / "CH01_PenWrite.wav", make_pen_write(), target_rms_db=-26.0, seamless_loop=True)
+    write_master(OUT_DIR / "CH01_PenWrite.wav", make_pen_write(), target_rms_db=-33.5, seamless_loop=True)
     write_master(OUT_DIR / "CH01_SignKnock.wav", make_sign_knock(), target_rms_db=-18.0)
     write_master(OUT_DIR / "CH01_KeyTurn.wav", make_key_turn(), target_rms_db=-17.5)
     write_master(OUT_DIR / "CH01_LatchClick.wav", make_latch_click(), target_rms_db=-21.0)

@@ -64,8 +64,14 @@ namespace CTCC
         private AudioClip mailboxLatch, mailboxLidCreak, mailboxPackagePickup, phoneSmsChime, phoneRingNoAnswer, clockEegHum, b08EchoWhisper;
         private AudioSource handset;
         private AudioSource penWriteLoop;
+        private AudioLowPassFilter penWriteFilter;
         private bool penWriteActive;
         private float penWriteGain;
+        private float penWriteStrokeActivity = 1f;
+        private float penWriteCutoffTarget = 2200f;
+        private float penWriteOcclusionGain = 0.55f;
+        internal float PenWriteCutoffHz => penWriteFilter != null ? penWriteFilter.cutoffFrequency : 0f;
+        internal float PenWriteVolume => penWriteLoop != null ? penWriteLoop.volume : 0f;
         private AudioSource exitBoundaryHumLoop;
         private bool exitBoundaryHumActive;
         private float exitBoundaryHumGain;
@@ -157,9 +163,10 @@ namespace CTCC
         internal void SetReturnWalkRainScale(float scale) =>
             returnWalkRainScale = Mathf.Clamp(scale, 0.42f, 1f);
 
-        internal void SetPenWriting(bool active, Vector3 worldPos)
+        internal void SetPenWriting(bool active, Vector3 worldPos, float strokeActivity = 1f, float animNormalizedTime = -1f)
         {
             penWriteActive = active;
+            penWriteStrokeActivity = Mathf.Clamp01(strokeActivity);
             if (active && penWriteLoop == null)
             {
                 var clip = Resources.Load<AudioClip>("CTCC/CH01_PenWrite");
@@ -172,17 +179,36 @@ namespace CTCC
                 penWriteLoop.loop = true;
                 penWriteLoop.playOnAwake = false;
                 penWriteLoop.dopplerLevel = 0f;
-                penWriteLoop.rolloffMode = AudioRolloffMode.Linear;
-                penWriteLoop.minDistance = 1.1f;
-                penWriteLoop.maxDistance = 8.5f;
+                penWriteLoop.rolloffMode = AudioRolloffMode.Logarithmic;
+                penWriteLoop.minDistance = 0.65f;
+                penWriteLoop.maxDistance = 4.6f;
+                penWriteLoop.reverbZoneMix = 0.20f;
                 penWriteLoop.volume = 0f;
+                penWriteFilter = go.AddComponent<AudioLowPassFilter>();
+                penWriteFilter.cutoffFrequency = 2200f;
                 if (propCue != null) penWriteLoop.outputAudioMixerGroup = propCue.outputAudioMixerGroup;
                 penWriteLoop.Play();
             }
             if (penWriteLoop != null)
             {
                 penWriteLoop.transform.position = worldPos;
-                if (active && !penWriteLoop.isPlaying) penWriteLoop.Play();
+                if (active)
+                {
+                    if (!penWriteLoop.isPlaying)
+                    {
+                        if (animNormalizedTime >= 0f && penWriteLoop.clip != null)
+                            penWriteLoop.time = Mathf.Repeat(animNormalizedTime, 0.99f) * penWriteLoop.clip.length;
+                        penWriteLoop.Play();
+                    }
+                    else if (animNormalizedTime >= 0f && penWriteLoop.clip != null && penWriteLoop.clip.length > 0.5f)
+                    {
+                        // Gently lock loop phase to Lan's 4.5s writing clip so pen-down & pen-lift stays synced!
+                        float targetSec = Mathf.Repeat(animNormalizedTime, 0.99f) * penWriteLoop.clip.length;
+                        float drift = Mathf.Abs(penWriteLoop.time - targetSec);
+                        if (drift > 0.35f && drift < penWriteLoop.clip.length - 0.35f)
+                            penWriteLoop.time = targetSec;
+                    }
+                }
             }
         }
 
@@ -288,11 +314,51 @@ namespace CTCC
 
             if (penWriteLoop != null)
             {
-                float targetPen = penWriteActive && ReportLayer ? 1f : 0f;
-                penWriteGain = Mathf.MoveTowards(penWriteGain, targetPen, dt * (targetPen < penWriteGain ? 5.5f : 1.8f));
+                float distToEar = listener != null ? Vector3.Distance(listener.position, penWriteLoop.transform.position) : 99f;
+                bool withinHearRange = distToEar <= 5.2f;
+                float targetPen = penWriteActive && ReportLayer && withinHearRange ? 1f : 0f;
+                penWriteGain = Mathf.MoveTowards(penWriteGain, targetPen, dt * (targetPen < penWriteGain ? 5.5f : 2.2f));
                 penWriteLoop.spatialBlend = mono ? 0f : 1f;
-                float penDist = mono ? DistanceGain(penWriteLoop, listener) : 1f;
-                penWriteLoop.volume = 0.42f * penWriteGain * sfxScale * duckGain * signatureGain * tensionGain * penDist;
+
+                if (checkOcclusion && listener != null && penWriteGain > 0.005f)
+                {
+                    Vector3 penPos = penWriteLoop.transform.position;
+                    Vector3 toEar = listener.position - penPos;
+                    float len = toEar.magnitude;
+                    if (len > 0.35f && Physics.Raycast(penPos, toEar / len, out var hit, len - 0.15f,
+                        HospitalScene.SolidMask, QueryTriggerInteraction.Ignore))
+                    {
+                        string hitName = hit.collider != null ? hit.collider.name : "";
+                        bool isReceptionGlass =
+                            (hit.point.x > 1.72f && hit.point.x < 2.28f && hit.point.z > -4.65f && hit.point.z < -1.85f) ||
+                            hitName.IndexOf("Glass", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                            hitName.IndexOf("Partition", StringComparison.OrdinalIgnoreCase) >= 0;
+                        if (isReceptionGlass)
+                        {
+                            penWriteCutoffTarget = 2100f;
+                            penWriteOcclusionGain = 0.52f;
+                        }
+                        else
+                        {
+                            penWriteCutoffTarget = 680f;
+                            penWriteOcclusionGain = 0.16f;
+                        }
+                    }
+                    else
+                    {
+                        penWriteCutoffTarget = 8800f;
+                        penWriteOcclusionGain = 1.0f;
+                    }
+                }
+                if (penWriteFilter != null)
+                    penWriteFilter.cutoffFrequency = Mathf.MoveTowards(penWriteFilter.cutoffFrequency, penWriteCutoffTarget, dt * 6500f);
+
+                // Smoothly gate by stroke activity while keeping delicate paper-palm rustle audible during rest
+                float strokeGate = Mathf.Lerp(0.24f, 1.0f, penWriteStrokeActivity);
+                float distAtten = mono
+                    ? (1f - Mathf.SmoothStep(0.65f, 4.6f, distToEar))
+                    : Mathf.Clamp01(1f - Mathf.InverseLerp(3.6f, 5.0f, distToEar));
+                penWriteLoop.volume = 0.24f * penWriteGain * strokeGate * penWriteOcclusionGain * sfxScale * duckGain * signatureGain * tensionGain * distAtten;
                 if (penWriteGain <= 0.001f && penWriteLoop.isPlaying) penWriteLoop.Stop();
             }
 

@@ -528,6 +528,8 @@ namespace CTCC
             dragTravelAccum = 0f;
         }
 
+        private float lastSyncedCurtainBlend = -1f;
+
         private void ApplyCurtainPose()
         {
             if (curtainCloth == null) return;
@@ -549,7 +551,12 @@ namespace CTCC
             {
                 curtainCloth.localRotation = curtainBaseRot;
             }
-            Physics.SyncTransforms();
+            // Only flush full physics transform tree when curtain openness actually moves (not during visual idle breeze sway!).
+            if (Mathf.Abs(curtainBlend - lastSyncedCurtainBlend) > 0.002f)
+            {
+                lastSyncedCurtainBlend = curtainBlend;
+                Physics.SyncTransforms();
+            }
         }
 
         private void Update()

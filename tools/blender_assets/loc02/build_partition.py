@@ -159,7 +159,7 @@ def build_partition():
             z = cz + (v - 0.5) * h_z
             x = -0.0092 - curl * ((1.0 - v) ** 2) * abs(u - 0.5) * 2.0
             return (x, y, z)
-        front = H.sculpted_grid(name, 4, 4, fn_front, "print:partition_notices", thickness=0.0014, print_uv=True, uv_rect=uv_rect)
+        front = H.sculpted_grid(name, 4, 4, fn_front, "print:partition_notices", thickness=0.0, print_uv=True, uv_rect=uv_rect)
         back = H.sculpted_grid(name + "_Back", 4, 4, fn_back, "paper", thickness=0.0012)
         return [front, back]
 
@@ -207,7 +207,7 @@ def run():
         build_partition,
         atlas_specs={
             "LOC02_Partition": {"res": 2048, "bake_r": True, "parts": ["Frame"], "margin": 0.004},
-            "LOC02_Notices": {"res": 1024, "bake_r": True, "parts": ["Notices"], "margin": 0.008},
+            "LOC02_Notices": {"res": 2048, "bake_r": True, "parts": ["Notices"], "margin": 0.006, "print_boost": 3.0},
         },
         make_lods=True,
         separate_parts=False,

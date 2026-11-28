@@ -146,6 +146,38 @@ def box(name, loc, size, kind, bevel=0.004, seg=2, rot=(0, 0, 0), grain="N"):
     return set_kind(obj, kind, grain)
 
 
+def print_quad(name, loc, size2d, axis, kind, uv_rect=(0.0, 0.0, 1.0, 1.0), facing=1, flip_u=False, flip_v=False, rot=(0, 0, 0)):
+    """Build a single-sided outward-facing planar quad for crisp printed signs/boards/notices
+    (eliminates 50% wasted hidden-backface UV space when baking into PBR atlases!)."""
+    w, h = size2d
+    hw, hh = w * 0.5, h * 0.5
+    if axis == "X":
+        verts = [(0.0, -hw, -hh), (0.0, hw, -hh), (0.0, hw, hh), (0.0, -hw, hh)]
+        face = (0, 1, 2, 3) if facing >= 0 else (0, 3, 2, 1)
+    elif axis == "Y":
+        verts = [(-hw, 0.0, -hh), (hw, 0.0, -hh), (hw, 0.0, hh), (-hw, 0.0, hh)]
+        # (+X) x (+Z) = -Y, so facing < 0 uses (0,1,2,3) and facing > 0 uses (0,3,2,1)
+        face = (0, 1, 2, 3) if facing < 0 else (0, 3, 2, 1)
+    else:  # Z
+        verts = [(-hw, -hh, 0.0), (hw, -hh, 0.0), (hw, hh, 0.0), (-hw, hh, 0.0)]
+        face = (0, 1, 2, 3) if facing >= 0 else (0, 3, 2, 1)
+    mesh = bpy.data.meshes.new(name + "_mesh")
+    mesh.from_pydata(verts, [], [face])
+    mesh.update()
+    mesh.uv_layers.new(name="UVMap")
+    obj = bpy.data.objects.new(name, mesh)
+    bpy.context.collection.objects.link(obj)
+    obj.location = loc
+    obj.rotation_euler = rot
+    bpy.ops.object.select_all(action="DESELECT")
+    obj.select_set(True)
+    bpy.context.view_layer.objects.active = obj
+    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+    set_kind(obj, kind, "N")
+    set_planar_print_uv(obj, axis=axis, uv_rect=uv_rect, flip_u=flip_u, flip_v=flip_v)
+    return obj
+
+
 def cyl(name, p0, p1, r, kind, seg=24, r2=None, bevel=0.0, cap=True, grain="N"):
     obj = C.make_cylinder(name, p0, p1, r, "Black", segments=seg, r_end=r2, cap=cap, bevel=bevel)
     return set_kind(obj, kind, grain)
@@ -826,8 +858,9 @@ def _configure_cycles_bake(samples=8):
     scene.render.bake.use_pass_color = True
 
 
-def _ensure_bake_uv(objs, angle_limit_deg=55.0, island_margin=0.005):
-    """Create a clean non-overlapping UVMap across all provided objects (preserving PRINT UV!)."""
+def _ensure_bake_uv(objs, angle_limit_deg=55.0, island_margin=0.005, print_boost=2.4):
+    """Create a clean non-overlapping UVMap across all provided objects (preserving PRINT UV!),
+    giving H_print:* text-bearing islands priority texel density before packing."""
     bpy.ops.object.select_all(action="DESELECT")
     for obj in objs:
         me = obj.data
@@ -846,8 +879,115 @@ def _ensure_bake_uv(objs, angle_limit_deg=55.0, island_margin=0.005):
         correct_aspect=True,
         scale_to_bounds=False,
     )
-    bpy.ops.uv.pack_islands(margin=island_margin, rotate=True)
     bpy.ops.object.mode_set(mode="OBJECT")
+
+    # Deterministic pure-Python priority shelf packer (avoids Blender 4.5 headless pack_islands/uv_select crash!)
+    if print_boost and print_boost > 1.01:
+        islands = []  # list of (obj, loop_indices, u0, v0, w, h, is_print)
+        for obj in objs:
+            me = obj.data
+            mats = me.materials
+            if not mats or "UVMap" not in me.uv_layers:
+                continue
+            print_slots = {i for i, m in enumerate(mats) if m and m.name.startswith("H_print:")}
+            uv_data = me.uv_layers["UVMap"].data
+
+            # Build connected UV islands by shared (vertex_index, quantized_uv, material_index)
+            uv_vert_to_polys = {}
+            poly_uv_keys = []
+            for pi, poly in enumerate(me.polygons):
+                keys = []
+                for li in poly.loop_indices:
+                    vi = me.loops[li].vertex_index
+                    u, v = uv_data[li].uv
+                    k = (vi, int(round(u * 10000.0)), int(round(v * 10000.0)), poly.material_index)
+                    keys.append(k)
+                    uv_vert_to_polys.setdefault(k, []).append(pi)
+                poly_uv_keys.append(keys)
+
+            visited = [False] * len(me.polygons)
+            for pi, poly in enumerate(me.polygons):
+                if visited[pi]:
+                    continue
+                comp_loops = []
+                stack = [pi]
+                visited[pi] = True
+                mat_idx = poly.material_index
+                while stack:
+                    cur = stack.pop()
+                    p = me.polygons[cur]
+                    comp_loops.extend(p.loop_indices)
+                    for k in poly_uv_keys[cur]:
+                        for nb in uv_vert_to_polys.get(k, ()):
+                            if not visited[nb]:
+                                visited[nb] = True
+                                stack.append(nb)
+                if not comp_loops:
+                    continue
+                us = [uv_data[li].uv[0] for li in comp_loops]
+                vs = [uv_data[li].uv[1] for li in comp_loops]
+                u0, u1 = min(us), max(us)
+                v0, v1 = min(vs), max(vs)
+                w = max(1e-5, u1 - u0)
+                h = max(1e-5, v1 - v0)
+                is_p = mat_idx in print_slots
+                islands.append((obj, comp_loops, u0, v0, w, h, is_p))
+
+        has_print = any(it[6] for it in islands)
+        if has_print and islands:
+            pad = max(0.004, float(island_margin))
+            # Scale print islands linearly by print_boost relative to non-print islands
+            weighted = []
+            for idx, (obj, loops, u0, v0, w, h, is_p) in enumerate(islands):
+                mul = float(print_boost) if is_p else 1.0
+                weighted.append((idx, w * mul, h * mul, mul, is_p))
+            # Sort tallest first (with print islands prioritized on ties)
+            weighted.sort(key=lambda r: (r[2], r[1]), reverse=True)
+
+            def try_pack(gscale: float):
+                x, y, row_h = pad, pad, 0.0
+                limit = 1.0 - pad
+                placed = {}
+                for idx, ww, hh, mul, _ in weighted:
+                    rw = ww * gscale
+                    rh = hh * gscale
+                    if rw > (1.0 - 2.0 * pad) or rh > (1.0 - 2.0 * pad):
+                        return None
+                    if x + rw > limit + 1e-6:
+                        x = pad
+                        y += row_h + pad
+                        row_h = 0.0
+                    if y + rh > limit + 1e-6:
+                        return None
+                    placed[idx] = (x, y, mul * gscale)
+                    x += rw + pad
+                    if rh > row_h:
+                        row_h = rh
+                return placed
+
+            lo, hi = 0.01, 40.0
+            best_placed = None
+            for _ in range(30):
+                mid = 0.5 * (lo + hi)
+                res_pack = try_pack(mid)
+                if res_pack is not None:
+                    best_placed = res_pack
+                    lo = mid
+                else:
+                    hi = mid
+
+            if best_placed is not None:
+                print_area = 0.0
+                for idx, (obj, loops, u0, v0, w, h, is_p) in enumerate(islands):
+                    px, py, sc = best_placed[idx]
+                    uv_data = obj.data.uv_layers["UVMap"].data
+                    for li in loops:
+                        u, v = uv_data[li].uv
+                        uv_data[li].uv = (px + (u - u0) * sc, py + (v - v0) * sc)
+                    if is_p:
+                        print_area += (w * sc) * (h * sc)
+                print(f"  [UV PACK OK] boost={print_boost:.1f}, islands={len(islands)}, print_coverage={print_area * 100.0:.1f}%", flush=True)
+
     for obj in objs:
         obj.data.uv_layers.active = obj.data.uv_layers["UVMap"]
 
@@ -1284,7 +1424,12 @@ def export_hero_asset(
                         obj_to_atlas[o] = atlas_key
         if not atlas_objs:
             continue
-        _ensure_bake_uv(atlas_objs, angle_limit_deg=spec.get("angle", 52.0), island_margin=spec.get("margin", 0.005))
+        _ensure_bake_uv(
+            atlas_objs,
+            angle_limit_deg=spec.get("angle", 52.0),
+            island_margin=spec.get("margin", 0.005),
+            print_boost=spec.get("print_boost", 2.4),
+        )
         bake_atlas_maps(atlas_objs, atlas_key, res=spec.get("res", 1024), bake_r=spec.get("bake_r", True), ao_samples=ao_samples)
 
     # Assign final single baked material per atlas (named `<atlas_key>B` or `<atlas_key>` matching Unity!)

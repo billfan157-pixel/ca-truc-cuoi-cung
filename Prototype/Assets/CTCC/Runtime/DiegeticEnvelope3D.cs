@@ -66,6 +66,7 @@ namespace CTCC
         public bool IsOpen => active;
         public bool IsFlapOpen => flapOpen;
         public EnvelopePartKind HoveredPart => hoveredPart;
+        public bool IsDragging => lmbDragging;
         public bool InputBlocked { get; set; }
 
         public void Initialize(Camera camera, EnvironmentalAudio audio, Func<string, Texture> resolveTexture)
@@ -83,21 +84,21 @@ namespace CTCC
 
             var kGo = new GameObject("EnvelopeKeyLight");
             kGo.transform.SetParent(eye.transform, false);
-            kGo.transform.localPosition = new Vector3(0.22f, 0.24f, 0.08f);
+            kGo.transform.localPosition = new Vector3(0.24f, 0.26f, 0.08f);
             keyLight = kGo.AddComponent<Light>();
             keyLight.type = LightType.Point;
-            keyLight.range = 1.6f;
-            keyLight.intensity = 0.72f;
-            keyLight.color = new Color(1.0f, 0.95f, 0.86f);
+            keyLight.range = 1.5f;
+            keyLight.intensity = 0.32f;
+            keyLight.color = new Color(1.0f, 0.95f, 0.87f);
             keyLight.shadows = LightShadows.None;
 
             var rGo = new GameObject("EnvelopeRimLight");
             rGo.transform.SetParent(eye.transform, false);
-            rGo.transform.localPosition = new Vector3(-0.24f, -0.08f, 0.30f);
+            rGo.transform.localPosition = new Vector3(-0.26f, -0.08f, 0.32f);
             rimLight = rGo.AddComponent<Light>();
             rimLight.type = LightType.Point;
-            rimLight.range = 1.4f;
-            rimLight.intensity = 0.30f;
+            rimLight.range = 1.35f;
+            rimLight.intensity = 0.12f;
             rimLight.color = new Color(0.76f, 0.86f, 0.92f);
             rimLight.shadows = LightShadows.None;
 
@@ -242,8 +243,8 @@ namespace CTCC
                     quad.transform.localScale = new Vector3(0.222f, 0.146f, 1f);
                     frontFaceMat = new Material(Shader.Find("Universal Render Pipeline/Lit")) { name = "DiegeticEnvelopeFrontMat" };
                     frontFaceMat.SetTexture("_BaseMap", envTex);
-                    frontFaceMat.SetColor("_BaseColor", new Color(0.91f, 0.88f, 0.82f, 1f));
-                    frontFaceMat.SetFloat("_Smoothness", 0.06f);
+                    frontFaceMat.SetColor("_BaseColor", new Color(0.82f, 0.80f, 0.75f, 1f));
+                    frontFaceMat.SetFloat("_Smoothness", 0.03f);
                     var mr = quad.GetComponent<MeshRenderer>();
                     mr.sharedMaterial = frontFaceMat;
                     mr.shadowCastingMode = ShadowCastingMode.Off;
@@ -435,8 +436,8 @@ namespace CTCC
             var tex = textureLookup?.Invoke(texKey);
             var m = new Material(Shader.Find("Universal Render Pipeline/Lit")) { name = "DiegeticEnvPart_" + texKey };
             if (tex != null) m.SetTexture("_BaseMap", tex);
-            m.SetColor("_BaseColor", new Color(0.96f, 0.95f, 0.91f, 1f));
-            m.SetFloat("_Smoothness", 0.06f);
+            m.SetColor("_BaseColor", new Color(0.82f, 0.81f, 0.78f, 1f));
+            m.SetFloat("_Smoothness", 0.03f);
             m.SetFloat("_Cull", 0f);
             partMats.Add(m);
             var mr = go.GetComponent<MeshRenderer>();
@@ -448,6 +449,7 @@ namespace CTCC
         private void ApplyTransforms()
         {
             stageRoot.localPosition = new Vector3(0f, flapOpen ? -0.036f : -0.008f, zoom);
+            InspectionLightingRig.ApplyPointRig(keyLight, rimLight, stageRoot.position, 0.30f, 0.11f, Mathf.Clamp(zoom / 0.34f, 0.75f, 1.25f));
             float sway = reducedMotion ? 0f : Mathf.Sin(Time.unscaledTime * 1.1f) * 0.8f;
             holder.localRotation = Quaternion.Euler(rotX + sway * 0.35f, rotY + sway, 0f);
             if (flapPivot != null)

@@ -133,6 +133,8 @@ namespace CTCC
         private float savedNearClip = 0.1f;
         private bool nearClipAdjusted;
         private float currentClearanceScale = 1f;
+        private float baseKeyIntensity = 0.28f;
+        private float baseRimIntensity = 0.11f;
         private string currentObservationId = "";
         private bool hasRakingIndent;
         private float rakingRevealFactor;
@@ -153,6 +155,7 @@ namespace CTCC
         public string CurrentObservationId => currentObservationId;
         public int ActiveDetailIndex => activeDetailIndex;
         public string HoveredHotspotId => hoveredHotspotId;
+        public bool IsDragging => lmbDragging;
         public InspectDetailTarget[] Details => details;
         public Transform HolderTransform => holder;
         public GameObject CurrentModelRoot => currentModel;
@@ -312,7 +315,8 @@ namespace CTCC
                     : Quaternion.Euler(-14f, 10f, -3f);
                 currentModel = pivot;
                 BindModelPartHotspots(inst);
-                keyLight.intensity = 0.72f;
+                baseKeyIntensity = 0.40f;
+                baseRimIntensity = 0.14f;
                 if (liftModel && prefabOrTemplate.activeSelf)
                 {
                     worldProp = prefabOrTemplate;
@@ -323,7 +327,8 @@ namespace CTCC
             {
                 currentModel = BuildDualSidedPaperSheet(documentTexture, backTexture, aspect, backIndentNormal, backIndentMask);
                 currentModel.transform.SetParent(holder, false);
-                keyLight.intensity = 0.44f;
+                baseKeyIntensity = 0.26f;
+                baseRimIntensity = 0.10f;
                 SetMarkedField(markedField);
                 if (liftSheet != null)
                 {
@@ -868,6 +873,8 @@ namespace CTCC
                 keyLight.transform.localPosition = new Vector3(0.24f, 0.24f, 0.08f) * scale;
             if (rimLight != null)
                 rimLight.transform.localPosition = new Vector3(-0.26f, -0.08f, 0.34f) * scale;
+            // Inverse-square scale*scale + room luminance compensation prevents close-wall & Layer-B blowout!
+            InspectionLightingRig.ApplyPointRig(keyLight, rimLight, stage.position, baseKeyIntensity, baseRimIntensity, scale);
 
             float idleSway = reducedMotion || !cameraAssist ? 0f : Mathf.Sin(Time.unscaledTime * 1.05f) * 0.9f;
             holder.localRotation = Quaternion.Euler(rotX + idleSway * 0.35f, rotY + flipAngle + idleSway, 0f);
@@ -1077,7 +1084,7 @@ namespace CTCC
                 return MakePaperMaterial(name, tex, doubleSided: false);
             var mat = new Material(rakingShader) { name = name };
             mat.SetTexture("_BaseMap", tex);
-            mat.SetColor("_BaseColor", new Color(0.86f, 0.85f, 0.82f, 1f));
+            mat.SetColor("_BaseColor", new Color(0.80f, 0.79f, 0.76f, 1f));
             mat.SetTexture("_IndentNormalMap", indentNormal);
             if (indentMask != null) mat.SetTexture("_IndentMaskMap", indentMask);
             mat.SetFloat("_IndentScale", 1.85f);
@@ -1096,8 +1103,8 @@ namespace CTCC
                 ? new Material(paperTemplate) { name = name }
                 : new Material(Shader.Find("Universal Render Pipeline/Lit")) { name = name };
             mat.SetTexture("_BaseMap", tex);
-            mat.SetColor("_BaseColor", new Color(0.86f, 0.85f, 0.82f, 1f));
-            mat.SetFloat("_Smoothness", 0.05f);
+            mat.SetColor("_BaseColor", new Color(0.80f, 0.79f, 0.76f, 1f));
+            mat.SetFloat("_Smoothness", 0.03f);
             mat.SetFloat("_Metallic", 0f);
             mat.SetFloat("_Cull", doubleSided ? 0f : 2f);
             return mat;

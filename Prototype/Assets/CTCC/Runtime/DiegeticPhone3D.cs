@@ -65,6 +65,7 @@ namespace CTCC
         // Clickable physical 3D keypad buttons
         private readonly Dictionary<Collider, (PhoneButtonKind kind, Transform tf, Vector3 restPos, string label)> keyButtons = new();
         private readonly Dictionary<PhoneButtonKind, float> pressTimers = new();
+        private readonly List<PhoneButtonKind> pressedKeysBuf = new(8);
 
         private bool active;
         private bool reducedMotion;
@@ -92,6 +93,7 @@ namespace CTCC
         public PhoneScreenMode CurrentScreen => screenMode;
         public int InboxCursor => inboxCursor;
         public PhoneButtonKind HoveredKey => hoveredKey;
+        public bool IsDragging => lmbDragging;
         public bool InputBlocked { get; set; }
 
         public void Initialize(Camera camera, EnvironmentalAudio audio)
@@ -113,21 +115,21 @@ namespace CTCC
 
             var kGo = new GameObject("PhoneKeyLight");
             kGo.transform.SetParent(eye.transform, false);
-            kGo.transform.localPosition = new Vector3(0.18f, 0.20f, 0.04f);
+            kGo.transform.localPosition = new Vector3(0.20f, 0.22f, 0.04f);
             keyLight = kGo.AddComponent<Light>();
             keyLight.type = LightType.Point;
             keyLight.range = 1.4f;
-            keyLight.intensity = 0.65f;
+            keyLight.intensity = 0.28f;
             keyLight.color = new Color(0.95f, 0.96f, 0.92f);
             keyLight.shadows = LightShadows.None;
 
             var rGo = new GameObject("PhoneRimLight");
             rGo.transform.SetParent(eye.transform, false);
-            rGo.transform.localPosition = new Vector3(-0.20f, -0.06f, 0.26f);
+            rGo.transform.localPosition = new Vector3(-0.22f, -0.06f, 0.28f);
             rimLight = rGo.AddComponent<Light>();
             rimLight.type = LightType.Point;
             rimLight.range = 1.3f;
-            rimLight.intensity = 0.34f;
+            rimLight.intensity = 0.12f;
             rimLight.color = new Color(0.68f, 0.86f, 0.88f);
             rimLight.shadows = LightShadows.None;
 
@@ -365,11 +367,11 @@ namespace CTCC
                              ?? Shader.Find("Sprites/Default");
                 screenMat = new Material(shader) { name = "DiegeticPhoneLiveLcdMat" };
                 screenMat.SetTexture("_BaseMap", lcdRt);
-                screenMat.SetColor("_BaseColor", new Color(0.92f, 0.98f, 0.94f, 1f));
+                screenMat.SetColor("_BaseColor", new Color(0.76f, 0.82f, 0.78f, 1f));
                 screenMat.SetFloat("_Metallic", 0f);
-                screenMat.SetFloat("_Smoothness", 0.32f);
+                screenMat.SetFloat("_Smoothness", 0.24f);
                 screenMat.SetTexture("_EmissionMap", lcdRt);
-                screenMat.SetColor("_EmissionColor", new Color(0.92f, 0.98f, 0.94f, 1f));
+                screenMat.SetColor("_EmissionColor", new Color(0.58f, 0.66f, 0.62f, 1f));
                 screenMat.EnableKeyword("_EMISSION");
                 screenRend.sharedMaterial = screenMat;
                 screenRend.shadowCastingMode = ShadowCastingMode.Off;
@@ -567,12 +569,14 @@ namespace CTCC
             float dt = Time.unscaledDeltaTime;
             zoom = Mathf.MoveTowards(zoom, zoomTarget, dt * (reducedMotion ? 5f : 0.9f));
 
-            // Animate physical keypad spring travel
+            // Animate physical keypad spring travel (zero per-frame allocations)
             if (pressTimers.Count > 0)
             {
-                var keysToUpdate = new List<PhoneButtonKind>(pressTimers.Keys);
-                foreach (var k in keysToUpdate)
+                pressedKeysBuf.Clear();
+                foreach (var k in pressTimers.Keys) pressedKeysBuf.Add(k);
+                for (int i = 0; i < pressedKeysBuf.Count; i++)
                 {
+                    var k = pressedKeysBuf[i];
                     float t = pressTimers[k] - dt;
                     if (t <= 0f) pressTimers.Remove(k);
                     else pressTimers[k] = t;
@@ -679,6 +683,7 @@ namespace CTCC
         private void ApplyTransforms()
         {
             stageRoot.localPosition = new Vector3(0f, -0.008f, zoom);
+            InspectionLightingRig.ApplyPointRig(keyLight, rimLight, stageRoot.position, 0.28f, 0.11f, Mathf.Clamp(zoom / 0.255f, 0.8f, 1.25f));
             float sway = reducedMotion ? 0f : Mathf.Sin(Time.unscaledTime * 1.15f) * 0.65f;
             holder.localRotation = Quaternion.Euler(rotX + sway * 0.3f, rotY + sway, 0f);
         }

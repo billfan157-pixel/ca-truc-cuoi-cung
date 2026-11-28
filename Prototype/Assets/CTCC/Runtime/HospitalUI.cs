@@ -189,6 +189,7 @@ namespace CTCC
             highContrastThoughtBox = options.highContrastThoughtBox;
             thoughtReadDurationScale = options.thoughtReadDurationScale > 0.1f
                 ? Mathf.Clamp(options.thoughtReadDurationScale, 1f, 1.6f) : 1f;
+            ApplyCursorSettings(options.cursorSize, options.highContrastCursor);
             place.fontSize = Scaled(19);
             task.fontSize = Scaled(22);
             help.fontSize = Scaled(17);

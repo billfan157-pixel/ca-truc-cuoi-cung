@@ -79,6 +79,7 @@ namespace CTCC
         private HospitalScene scene;
         private FirstPerson player;
         private HospitalUI ui;
+        private HospitalCursorSystem cursorSystem;
         private PhysicalInspector inspector;
         private VoiceDirector voice;
         private LanDirector lanDirector;
@@ -232,6 +233,7 @@ namespace CTCC
             var rig = new GameObject("FPS character", typeof(CharacterController), typeof(FirstPerson));
             player = rig.GetComponent<FirstPerson>();
             player.Initialize(Camera.main, scene.atmosphere);
+            player.OnTorchToggleRequested = OnTorchToggleRequested;
             ApplyGraphicsTierCameraSettings();
             player.Teleport(scene.Pad("AP00"));
 
@@ -267,6 +269,8 @@ namespace CTCC
             ui = gameObject.AddComponent<HospitalUI>();
             ui.Initialize();
             ui.OpenChanged += RefreshControls;
+
+            cursorSystem = gameObject.AddComponent<HospitalCursorSystem>();
 
             voice = gameObject.AddComponent<VoiceDirector>();
             voice.Initialize(scene.atmosphere?.voiceClips, scene.atmosphere?.lanMotif, scene.atmosphere, ui, MayDeliver);
@@ -337,9 +341,34 @@ namespace CTCC
             };
             scene.ZoneReloaded += () => ApplyCommitted(State);
 
-            // Pre-warm BOTH R and B regional NavMesh caches behind startup so the very first R->B swap never hitches!
+            // Pre-warm BOTH R and B regional NavMesh caches + inspection/flashlight PSOs behind startup fade
+            // so the very first R->B swap and first 3D document/prop inspect incur zero runtime shader compile hitch!
             scene.smoothPresentation = false;
             scene.WarmupNavigationAndShaders();
+            if (qaFolder == null && SystemInfo.graphicsDeviceType != GraphicsDeviceType.Null)
+            {
+                var warmupTmpl = scene.InspectTemplate("E10a");
+                var warmupDoc = Image("ObsCard") ?? Image("F101");
+                if (warmupTmpl != null && inspector != null)
+                {
+                    inspector.Open(warmupTmpl, null, 1f, ActiveVolume(), standaloneCenter: true);
+                    yield return null;
+                    inspector.Close();
+                }
+                if (warmupDoc != null && inspector != null)
+                {
+                    inspector.Open(null, warmupDoc, 0.75f, ActiveVolume(),
+                        backTexture: Image("ObsCard_Back"),
+                        backIndentNormal: Image("ObsCard_Back_Indent_Normal"),
+                        backIndentMask: Image("ObsCard_Back_Indent_Mask"),
+                        standaloneCenter: true);
+                    yield return null;
+                    inspector.Close();
+                }
+                player.SetTorchEnabled(true);
+                yield return null;
+                player.SetTorchEnabled(false);
+            }
             transaction.Present(State);
             scene.smoothPresentation = qaFolder == null;
             ApplyCommitted(State);
@@ -397,10 +426,10 @@ namespace CTCC
                     scene.motion.ClearTubeBlackout();
                 }
             }
-            if (scene.realGrade != null && scene.realGrade.sharedProfile.TryGet<ColorAdjustments>(out var real))
-                real.postExposure.value = 0.42f + current.settings.visibility * 0.58f;
-            if (scene.reportGrade != null && scene.reportGrade.sharedProfile.TryGet<ColorAdjustments>(out var report))
-                report.postExposure.value = -0.02f + current.settings.visibility * 0.45f;
+            if (scene.realGrade != null && scene.realGrade.profile.TryGet<ColorAdjustments>(out var real))
+                real.postExposure.value = 0.30f + current.settings.visibility * 0.44f;
+            if (scene.reportGrade != null && scene.reportGrade.profile.TryGet<ColorAdjustments>(out var report))
+                report.postExposure.value = -0.06f + current.settings.visibility * 0.38f;
 
             lanDirector?.SyncState(current);
             if (current.chapter is ("CH01" or "CH02") || gatekeeperCameo.IsActive)
@@ -454,6 +483,7 @@ namespace CTCC
                 ui.UpdateWorldMarker(player.Eye, null, null, WorldMarkerKind.None, null);
             }
             player.LookSuppressed = false;
+            player.TorchTemporarilyLowered = scene?.interactables != null && scene.interactables.IsDragging;
             player.TorchSuppressed = inspectOrDevice;
             player.CanPlay = play;
             if (casework != null && State != null)
@@ -461,7 +491,99 @@ namespace CTCC
             if (qaFolder != null) return;
             Cursor.lockState = play ? CursorLockMode.Locked : CursorLockMode.None;
             Cursor.visible = !play;
+            if (play)
+                cursorSystem?.SetHidden();
+            else
+                TickFreeCursor();
             if (!play) cursorWasLocked = false;
+        }
+
+        private readonly List<UnityEngine.EventSystems.RaycastResult> cursorUiHits = new(8);
+
+        private bool IsPointerOverInteractiveUi()
+        {
+            var es = UnityEngine.EventSystems.EventSystem.current;
+            var mouse = Mouse.current;
+            if (es == null || mouse == null) return false;
+            var ped = new UnityEngine.EventSystems.PointerEventData(es) { position = mouse.position.ReadValue() };
+            cursorUiHits.Clear();
+            es.RaycastAll(ped, cursorUiHits);
+            for (int i = 0; i < cursorUiHits.Count; i++)
+            {
+                var go = cursorUiHits[i].gameObject;
+                if (go == null) continue;
+                var sel = go.GetComponentInParent<UnityEngine.UI.Selectable>();
+                if (sel != null && sel.IsInteractable()) return true;
+            }
+            return false;
+        }
+
+        private void TickFreeCursor()
+        {
+            if (cursorSystem == null || qaFolder != null) return;
+            if (Cursor.lockState == CursorLockMode.Locked || !Cursor.visible)
+            {
+                cursorSystem.SetHidden();
+                return;
+            }
+
+            VisitSettings opts = (casework != null && State != null) ? Options : startOptions;
+            int sizeTier = opts != null ? opts.cursorSize : 1;
+            bool highContrast = opts != null && opts.highContrastCursor;
+
+            FreeCursorKind kind = FreeCursorKind.Pointer;
+            bool overUiBtn = IsPointerOverInteractiveUi();
+
+            if (overUiBtn)
+            {
+                kind = FreeCursorKind.InteractiveHand;
+            }
+            else
+            {
+                switch (ActiveInputContext)
+                {
+                    case InputContext.DiegeticAn02:
+                        kind = !string.IsNullOrEmpty(an02Surface?.HoveredZoneId)
+                            ? FreeCursorKind.PenNib
+                            : FreeCursorKind.Pointer;
+                        break;
+                    case InputContext.PhysicalInspect:
+                        if (inspector != null && inspector.IsDragging)
+                            kind = FreeCursorKind.GrabRotate;
+                        else if (!string.IsNullOrEmpty(inspector?.HoveredHotspotId))
+                            kind = FreeCursorKind.InteractiveHand;
+                        else
+                            kind = FreeCursorKind.GrabRotate;
+                        break;
+                    case InputContext.DiegeticPhone:
+                        if (phone3D != null && phone3D.HoveredKey != PhoneButtonKind.None)
+                            kind = FreeCursorKind.InteractiveHand;
+                        else if (phone3D != null && phone3D.IsDragging)
+                            kind = FreeCursorKind.GrabRotate;
+                        else
+                            kind = FreeCursorKind.Pointer;
+                        break;
+                    case InputContext.DiegeticEnvelope:
+                        if (envelope3D != null && envelope3D.HoveredPart != EnvelopePartKind.None)
+                            kind = FreeCursorKind.InteractiveHand;
+                        else if (envelope3D != null && envelope3D.IsDragging)
+                            kind = FreeCursorKind.GrabRotate;
+                        else
+                            kind = FreeCursorKind.GrabRotate;
+                        break;
+                    case InputContext.Inventory:
+                        var mouse = Mouse.current;
+                        bool onLeftStage = mouse != null && mouse.position.ReadValue().x < Screen.width * 0.52f;
+                        kind = (backpackStage != null && (backpackStage.IsDragging || onLeftStage))
+                            ? FreeCursorKind.GrabRotate
+                            : FreeCursorKind.Pointer;
+                        break;
+                    default:
+                        kind = FreeCursorKind.Pointer;
+                        break;
+                }
+            }
+            cursorSystem.Apply(kind, sizeTier, highContrast);
         }
 
         private void TickPhysicalInspectHotspots()
@@ -482,6 +604,7 @@ namespace CTCC
                 TickDiegeticPhone3D();
                 TickDiegeticEnvelope3D();
                 TickPhysicalInspectHotspots();
+                TickFreeCursor();
             }
             if (bootReady && (staffReactionCaption != null || staffReactions.Count > 0))
             {
@@ -719,6 +842,12 @@ namespace CTCC
                 TriggerSpatialBed4Link();
                 return;
             }
+            if (target != null && anchorPressed &&
+                target.id is ("COMPARE_CLIP_AN02" or "COMPARE_DESK_STAFF" or "COMPARE_DESK_RECEPTION" or "COMPARE_DESK_101" or "LOC08_RECOVERY_DESK"))
+            {
+                if (TryRetrieveFromComparisonSurface(target.id))
+                    return;
+            }
             if (anchorPressed && State.quickSlots != null && State.quickSlots.Count > 0)
             {
                 CycleQuickSlot();
@@ -764,6 +893,7 @@ namespace CTCC
                                 draggingSeamGate = false;
                                 scene.interactables.EndDrag(null);
                                 player.LookSuppressed = false;
+                                player.TorchTemporarilyLowered = false;
                                 ExecuteB07GateAttempt();
                                 return;
                             }
@@ -780,6 +910,7 @@ namespace CTCC
                         draggingSeamGate = false;
                         scene.interactables.EndDrag(null);
                         player.LookSuppressed = false;
+                        player.TorchTemporarilyLowered = false;
                         if (scene.outerGate?.pivot != null)
                             scene.interactables.MoveDoor("GATE-CONG", scene.outerGate.pivot, 0f, Options.reduceMotion, scene.atmosphere);
                         return;
@@ -787,6 +918,7 @@ namespace CTCC
                     float finalOpen = scene.interactables.GetDragOpenness01(dragId);
                     scene.interactables.EndDrag(scene.atmosphere);
                     player.LookSuppressed = false;
+                    player.TorchTemporarilyLowered = false;
                     SaveWorldPose(dragId, dragStartPose);
                     if (dragId == "DRAWER-DESK" && finalOpen > 0.54f && dragStartPose <= 0.5f)
                         TryTriggerLanDrawerLook();
@@ -820,6 +952,7 @@ namespace CTCC
                                     draggingSeamGate = true;
                                     dragStartPose = scene.interactables.GetDragOpenness01("GATE-CONG");
                                     player.LookSuppressed = true;
+                                    player.TorchTemporarilyLowered = true;
                                     dreadDirector?.NotifyInteraction(0.28f);
                                     return;
                                 }
@@ -828,6 +961,7 @@ namespace CTCC
                             {
                                 dragStartPose = scene.interactables.GetDragOpenness01(dragTarget.id);
                                 player.LookSuppressed = true;
+                                player.TorchTemporarilyLowered = true;
                                 dreadDirector?.NotifyInteraction(0.28f);
                                 return;
                             }
@@ -889,13 +1023,68 @@ namespace CTCC
         private WorldMarkerKind ClassifyWorldMarker(SceneTarget target)
         {
             if (target == null) return WorldMarkerKind.None;
+
+            // Contextual held-item match takes top priority (golden UseItem marker)
+            var eq = State != null ? InventoryService.GetEquipped(State) : null;
+            if (eq != null)
+            {
+                if (target.id == "GATE-CONG" && (eq.itemDefId == BackpackCatalog.GateKey || eq.itemDefId == BackpackCatalog.WingCKey))
+                    return WorldMarkerKind.UseItem;
+                if (target.id is ("COMPARE_CLIP_AN02" or "COMPARE_DESK_STAFF" or "COMPARE_DESK_RECEPTION" or "COMPARE_DESK_101") &&
+                    WorldUseResolver.Resolve(State, eq.itemDefId, target.id).Outcome == WorldUseOutcome.PlacePaperOnAnchor)
+                    return WorldMarkerKind.UseItem;
+                if (target.id == "AN04" && State.chapter == "CH04" && eq.itemDefId == BackpackCatalog.Ch04Tape)
+                    return WorldMarkerKind.UseItem;
+                if (target.id is ("OBS101A" or "OBS101A_BLANKET" or "OBS101A_SLIPPERS") &&
+                    eq.itemDefId == BackpackCatalog.PaperObs101B && CanSpatialLinkBed4())
+                    return WorldMarkerKind.UseItem;
+            }
+
             if (IsDraggablePhysicalRig(target.id))
                 return WorldMarkerKind.Drag;
-            if (target.fieldObject != null) return WorldMarkerKind.Clue;
+
+            if (target.fieldObject != null)
+                return target.inspectModel != null || target.fieldObject.Observation.IsDocument
+                    ? WorldMarkerKind.ReadInspect
+                    : WorldMarkerKind.OpenClose;
+
             switch (target.id)
             {
-                case "F101":
+                case "LAN_TALK":
+                    return WorldMarkerKind.Talk;
+
+                case "BATTERY":
                 case "BOARD":
+                case "DRAW1":
+                case "DRAW2":
+                case "DRAW3":
+                case "WRIST":
+                case "TRANSFER":
+                case "C02_NOTE":
+                case "C02_BAG":
+                case "C02_LETTER":
+                case "C12_BOX":
+                    return WorldMarkerKind.Pickup;
+
+                case "MAILBOX":
+                    return State != null && State.Happened(E10aParts.MailboxOpened) && !State.Happened(E10aParts.MailboxPickedUp)
+                        ? WorldMarkerKind.Pickup
+                        : WorldMarkerKind.OpenClose;
+
+                case "GATE-CONG":
+                case "SEAM":
+                case "EXIT":
+                case "G02":
+                case "G03":
+                case "CH03_EXIT":
+                case "LOC08_GATE":
+                case "CH04_POWER":
+                case "RADIO_LOC07":
+                case "LOC09_VALVE":
+                    return WorldMarkerKind.OpenClose;
+
+                case "F101":
+                case "AN01":
                 case "OBS101A":
                 case "OBS101A_BLANKET":
                 case "OBS101A_SLIPPERS":
@@ -906,24 +1095,20 @@ namespace CTCC
                 case "OBS_CORRIDOR_NOTICE":
                 case "OBS_RECEPTION_DRAWER":
                 case "OBS_CLOCK_0317":
+                case "LAN_EMPTY_DESK":
                 case "LIST":
                 case "SOCKETS":
                 case "WHEELS":
-                case "DRAW1":
-                case "DRAW2":
-                case "DRAW3":
-                case "WRIST":
-                case "TRANSFER":
                 case "E03":
-                case "C02_NOTE":
-                case "C02_BAG":
-                case "C02_LETTER":
-                case "C12_BOX":
                 case "FS10_LOCK":
                 case "CH05_BLUEPRINTS":
                 case "E05B_SEALED_DOOR":
-                case "LOC09_VALVE":
-                    return WorldMarkerKind.Clue;
+                case "PZ04_SCHEDULE":
+                case "PZ04_ROOM_SLIP":
+                case "PZ04_STATUS_BOARD":
+                case "AN05_HANDOFF_NOTE":
+                    return WorldMarkerKind.ReadInspect;
+
                 default:
                     return WorldMarkerKind.Interact;
             }
@@ -943,6 +1128,19 @@ namespace CTCC
                 return "[Q] Hé rèm";
             if (target.id == "F101" && State.chapter == "CH02")
                 return "[Q] Chuyển giữa 2005 và 2012";
+            if (target.id is ("COMPARE_CLIP_AN02" or "COMPARE_DESK_STAFF" or "COMPARE_DESK_RECEPTION" or "COMPARE_DESK_101" or "LOC08_RECOVERY_DESK"))
+            {
+                string[] surfSlots = WorldAnchors.SlotsForSurface(target.id);
+                for (int i = surfSlots.Length - 1; i >= 0; i--)
+                {
+                    var placed = InventoryService.GetPlacedAt(State, surfSlots[i]);
+                    if (placed != null)
+                    {
+                        var pDef = BackpackCatalog.Get(placed.itemDefId);
+                        return $"[E] Xem {pDef?.ShortLabel ?? "tài liệu"}   ·   [Q] Thu về ba lô";
+                    }
+                }
+            }
 
             // Contextual item-in-hand feedback when aiming at a compatible world target
             var eq = InventoryService.GetEquipped(State);

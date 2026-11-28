@@ -46,25 +46,9 @@ namespace CTCC
             if (!automatedRun)
             {
                 double refreshHz = Screen.currentResolution.refreshRateRatio.value;
-                if (refreshHz >= 100.0)
-                {
-                    if (Screen.fullScreenMode == FullScreenMode.ExclusiveFullScreen)
-                    {
-                        QualitySettings.vSyncCount = 2;
-                        Application.targetFrameRate = -1;
-                    }
-                    else
-                    {
-                        // Windowed/Borderless DWM on Windows is already tear-free; pacing at 60 FPS avoids 120Hz vSync judder!
-                        QualitySettings.vSyncCount = 0;
-                        Application.targetFrameRate = 60;
-                    }
-                }
-                else
-                {
-                    QualitySettings.vSyncCount = 1;
-                    Application.targetFrameRate = -1;
-                }
+                // Synchronize strictly with Windows DWM VBlank (never unsynced vSyncCount=0 + targetFrameRate=60 sleep jitter!)
+                QualitySettings.vSyncCount = refreshHz >= 100.0 ? 2 : 1;
+                Application.targetFrameRate = -1;
             }
         }
     }

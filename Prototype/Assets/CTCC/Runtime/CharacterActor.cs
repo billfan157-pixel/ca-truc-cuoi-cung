@@ -130,6 +130,48 @@ namespace CTCC
         public float ApparitionAlpha => apparitionAlpha;
         internal string ActiveLineId => activeLineId;
 
+        /// <summary>
+        /// Returns normalized [0..1) playback phase of the currently active clip, or -1 if invalid.
+        /// </summary>
+        public float GetActiveClipNormalizedTime()
+        {
+            if (!graph.IsValid() || activeSlot < 0 || activeSlot >= clips.Length || clipPlayables == null)
+                return -1f;
+            var clip = clips[activeSlot];
+            if (clip == null || clip.length <= 0.01f) return -1f;
+            double t = clipPlayables[activeSlot].GetTime();
+            return Mathf.Repeat((float)(t / clip.length), 1f);
+        }
+
+        /// <summary>
+        /// Real-time pen-on-paper contact activity [0..1] synced 1:1 with Lan_ReceptionWrite phrases
+        /// ([0.05..0.38] and [0.52..0.80]); drops smoothly to 0 during pen lifts, pauses, or other clips.
+        /// </summary>
+        public float WritingStrokeActivity
+        {
+            get
+            {
+                if (string.IsNullOrEmpty(ActiveActionName) ||
+                    ActiveActionName.IndexOf("ReceptionWrite", StringComparison.OrdinalIgnoreCase) < 0)
+                    return 0f;
+                float p = GetActiveClipNormalizedTime();
+                if (p < 0f) return 0f;
+                if (p >= 0.04f && p <= 0.39f)
+                {
+                    float eIn = Mathf.InverseLerp(0.04f, 0.07f, p);
+                    float eOut = 1f - Mathf.InverseLerp(0.36f, 0.39f, p);
+                    return Mathf.Clamp01(Mathf.Min(eIn, eOut));
+                }
+                if (p >= 0.51f && p <= 0.81f)
+                {
+                    float eIn = Mathf.InverseLerp(0.51f, 0.54f, p);
+                    float eOut = 1f - Mathf.InverseLerp(0.78f, 0.81f, p);
+                    return Mathf.Clamp01(Mathf.Min(eIn, eOut));
+                }
+                return 0f;
+            }
+        }
+
         private void Awake()
         {
             CacheBonesAndShapes();

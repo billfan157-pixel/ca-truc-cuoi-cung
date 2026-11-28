@@ -48,7 +48,7 @@ namespace CTCC.Editor
             {
                 var clips = new[]
                 {
-                    BakeLanDeskClip(sample, idle, "Lan_ReceptionWrite", LanDeskAction.Write, 3.6f),
+                    BakeLanDeskClip(sample, idle, "Lan_ReceptionWrite", LanDeskAction.Write, 4.5f),
                     BakeLanDeskClip(sample, listen, "Lan_ReceptionListen", LanDeskAction.Listen, 4f),
                     BakeLanDeskClip(sample, listen, "Lan_ReceptionBoard", LanDeskAction.IndicateBoard, 2.35f)
                 };
@@ -78,7 +78,7 @@ namespace CTCC.Editor
             foreach (var item in new[] { hips, pen })
                 positions.Add(item, new[] { new List<Keyframe>(), new List<Keyframe>(), new List<Keyframe>() });
             rotations.Add(pen, new[] { new List<Keyframe>(), new List<Keyframe>(), new List<Keyframe>(), new List<Keyframe>() });
-            const int samples = 36;
+            const int samples = 45;
             for (int frame = 0; frame <= samples; frame++)
             {
                 float phase = frame == samples ? 0f : frame / (float)samples;
@@ -98,23 +98,65 @@ namespace CTCC.Editor
                     AimAlong(foot, toe, new Vector3(.09f * sign, -.07f, 1));
                 }
 
-                float stroke = Mathf.Sin(phase * 2 * Mathf.PI * 4f);
-                float across = Mathf.Sin(phase * 2 * Mathf.PI);
+                // Authentic 4.5s two-phrase handwriting cadence synced 1:1 with CH01_PenWrite.wav:
+                //   [0.05..0.38]: write line 1 across ledger column
+                //   [0.38..0.52]: lift pen slightly & glance/pause
+                //   [0.52..0.80]: write line 2 remark
+                //   [0.80..1.00]: lift pen, settle wrist & return smoothly
+                bool inPhrase1 = phase >= 0.05f && phase <= 0.38f;
+                bool inPhrase2 = phase >= 0.52f && phase <= 0.80f;
+                float strokeEnv = 0f;
+                float across = -0.6f;
+                float lineZ = 0f;
+                float penLift = 0.018f;
+                if (inPhrase1)
+                {
+                    float u = (phase - 0.05f) / 0.33f;
+                    strokeEnv = Mathf.Sin(u * Mathf.PI);
+                    across = Mathf.Lerp(-0.95f, 0.90f, u);
+                    lineZ = 0.008f;
+                    penLift = (1f - Mathf.Clamp01(strokeEnv * 3.5f)) * 0.016f;
+                }
+                else if (phase > 0.38f && phase < 0.52f)
+                {
+                    float u = (phase - 0.38f) / 0.14f;
+                    across = Mathf.Lerp(0.90f, -0.75f, Mathf.SmoothStep(0f, 1f, u));
+                    lineZ = Mathf.Lerp(0.008f, -0.010f, u);
+                    penLift = 0.022f * Mathf.Sin(u * Mathf.PI) + 0.006f;
+                }
+                else if (inPhrase2)
+                {
+                    float u = (phase - 0.52f) / 0.28f;
+                    strokeEnv = Mathf.Sin(u * Mathf.PI);
+                    across = Mathf.Lerp(-0.75f, 0.72f, u);
+                    lineZ = -0.010f;
+                    penLift = (1f - Mathf.Clamp01(strokeEnv * 3.5f)) * 0.015f;
+                }
+                else
+                {
+                    float u = phase >= 0.80f ? (phase - 0.80f) / 0.25f : (phase + 0.20f) / 0.25f;
+                    across = Mathf.Lerp(0.72f, -0.95f, Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(u)));
+                    lineZ = Mathf.Lerp(-0.010f, 0.008f, Mathf.Clamp01(u));
+                    penLift = 0.018f;
+                }
+                float microStroke = strokeEnv > 0.05f ? Mathf.Sin(phase * 2 * Mathf.PI * 11f) * strokeEnv : 0f;
+
                 float reach = action == LanDeskAction.IndicateBoard && frame != samples
                     ? Mathf.Pow(Mathf.Sin(Mathf.PI * phase), 3) : 0f;
                 bool writing = action == LanDeskAction.Write;
+                float glanceLift = writing && !inPhrase1 && !inPhrase2 ? -2.4f : 0f;
                 spine.rotation = Quaternion.AngleAxis(writing ? 5.5f : 1.8f, Vector3.right) * spine.rotation;
-                head.rotation = Quaternion.AngleAxis(writing ? 12f + breath * .8f : 1.3f + breath * 1.4f, Vector3.right)
-                    * Quaternion.AngleAxis(writing ? -3.5f : -1.7f, Vector3.forward) * head.rotation;
+                head.rotation = Quaternion.AngleAxis(writing ? 12.2f + glanceLift + breath * .7f : 1.3f + breath * 1.4f, Vector3.right)
+                    * Quaternion.AngleAxis(writing ? -3.5f + across * 1.6f : -1.7f, Vector3.forward) * head.rotation;
                 SetDeskArm("Left", -.17f, new Vector3(-.104f, 1.149f + breath * .003f, .334f));
                 SetDeskArm("Right", .17f, writing
-                    ? new Vector3(.105f + across * .025f, 1.149f + Mathf.Abs(stroke) * .007f, .329f + stroke * .014f)
+                    ? new Vector3(.105f + across * .026f, 1.149f + penLift * 0.65f + Mathf.Abs(microStroke) * .004f, .329f + lineZ + microStroke * .008f)
                     : new Vector3(.138f + reach * .043f, 1.150f + .078f * reach, .309f + .100f * reach));
 
-                Vector3 penAxis = writing ? new Vector3(-.34f, .79f, -.50f).normalized
+                Vector3 penAxis = writing ? new Vector3(-.34f, .79f + penLift * 2.5f, -.50f).normalized
                     : new Vector3(-.95f, .03f, -.32f).normalized;
                 Vector3 point = writing
-                    ? new Vector3(.09f + across * .025f, 1.150f + Mathf.Abs(stroke) * .002f, .406f + stroke * .014f)
+                    ? new Vector3(.09f + across * .026f, 1.150f + penLift, .406f + lineZ + microStroke * .009f)
                     : new Vector3(.16f, 1.158f, .444f);
                 pen.SetPositionAndRotation(point + penAxis * .063f, Quaternion.FromToRotation(Vector3.up, penAxis));
 

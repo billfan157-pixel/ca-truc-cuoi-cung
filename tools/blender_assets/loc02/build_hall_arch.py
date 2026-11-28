@@ -184,9 +184,8 @@ def build_wall_fittings():
     board.append(H.box("BoardFrameBot", (0.038, 0.0, -bh * 0.5 + 0.028), (0.056, bw + 0.03, 0.056), "wood_light", bevel=0.006, grain="Y"))
     board.append(H.box("BoardFrameL", (0.038, -bw * 0.5 + 0.028, 0.0), (0.054, 0.056, bh - 0.116), "wood_light", bevel=0.006, grain="Z"))
     board.append(H.box("BoardFrameR", (0.038, bw * 0.5 - 0.028, 0.0), (0.054, 0.056, bh - 0.116), "wood_light", bevel=0.006, grain="Z"))
-    # Crisp printed duty roster baize & pinned sheets surface facing +X
-    face = H.box("BoardPrintFace", (0.030, 0.0, 0.0), (0.006, bw - 0.11, bh - 0.11), "print:roster_board", bevel=0.0)
-    H.set_planar_print_uv(face, axis="X", uv_rect=(0.0, 0.0, 1.0, 1.0))
+    # Crisp single-sided printed duty roster baize & pinned sheets surface facing +X
+    face = H.print_quad("BoardPrintFace", (0.033, 0.0, 0.0), (bw - 0.11, bh - 0.11), axis="X", kind="print:roster_board", facing=1)
     board.append(face)
     # Brass corner hinges & small cabinet lock on right frame edge
     for hz in (-0.28, 0.28):
@@ -315,7 +314,7 @@ def run():
     H.export_hero_asset(
         "CTCC_LOC02_WallFittings", build_wall_fittings,
         atlas_specs={
-            "LOC02_RosterBoard": {"res": 1024, "bake_r": True, "parts": ["RosterBoard"]},
+            "LOC02_RosterBoard": {"res": 2048, "bake_r": True, "parts": ["RosterBoard"], "print_boost": 2.8},
             "LOC02_SwitchBoard": {"res": 1024, "bake_r": True, "parts": ["SwitchBoard"]},
         },
         make_lods=False, separate_parts=True, cam_dir=(1.75, -0.95, 0.28), render=True, ao_samples=14,

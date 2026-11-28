@@ -85,22 +85,17 @@ namespace CTCC
 
         private void OpenAn01ReadOnlyInCh01()
         {
-            var choices = new List<ActionChoice>
+            if (State == null || busy) return;
+            if (!transaction.AtRequiredPlace(player.Feet, RealityTransaction.ReceptionDesk))
             {
-                new("Lưu ca trực tại sổ quầy", () =>
-                {
-                    if (transaction.KeepManual())
-                    {
-                        CloseModal();
-                        ui.Caption("Đã ghi mốc lưu tay tại sổ trực.", 3.8f, true);
-                    }
-                }, transaction.AtRequiredPlace(player.Feet, RealityTransaction.ReceptionDesk)),
-                new("Mở sổ tay nhỏ (đọc lại ghi nhớ)", () => OpenPocketNote(false)),
-                new("Đóng", CloseModal)
-            };
-            ui.Show("SỔ TRỰC QUẦY TIẾP NHẬN", "Sổ trực lễ tân",
-                "Quyển sổ trực bìa cứng đặt trên mặt quầy tiếp nhận. Có thể ghi mốc lưu tay tại đây.",
-                choices.ToArray(), CloseModal);
+                ui.Caption("Lại gần mặt sổ trực trên quầy tiếp nhận.", 2.8f, essential: true);
+                return;
+            }
+            if (transaction.KeepManual())
+            {
+                scene.atmosphere?.From("signaturePen", player.Eye.transform.position + player.Eye.transform.forward * 0.35f, 0.58f);
+                ui.Caption("Đã ghi mốc lưu tay tại sổ trực quầy. (Nhấn [N] xem sổ tay nhỏ)", 3.8f, essential: true);
+            }
         }
 
         private void OpenPhone(int? tabOverride = null, bool returnToBackpack = false)

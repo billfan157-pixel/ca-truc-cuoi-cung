@@ -746,6 +746,15 @@ namespace CTCC
                         if (ps != null && !allAtmosphericParticles.Contains(ps)) allAtmosphericParticles.Add(ps);
             }
             EmergencyRedLights = allEmergencyLights.ToArray();
+            // Spread every realtime ReflectionProbe cubemap across 6 frames (1 face/frame) to eliminate 45ms swap stalls!
+            for (int i = 0; i < allProbes.Count; i++)
+            {
+                var rp = allProbes[i];
+                if (rp == null) continue;
+                rp.timeSlicingMode = ReflectionProbeTimeSlicingMode.IndividualFaces;
+                if (rp.resolution > 128) rp.resolution = 128;
+                rp.shadowDistance = 0f;
+            }
             ApplyAtmosphereSettings(reducedMotionAtmosphere);
         }
 
@@ -787,6 +796,7 @@ namespace CTCC
             var models = region.GetComponentsInChildren<Transform>(true);
             foreach (var item in Ch01FieldObjects.All)
             {
+                if (!item.WorldInteractive) continue;
                 if (item.Zone != region.zoneId) continue;
                 if (item.Observation.Id == Ch01FieldObjects.BinInterior && region.pedalBin == null) continue;
                 var target = AddTarget(region.transform, item.Observation.Id, item.Prompt, item.Position, item.Size);
@@ -852,7 +862,8 @@ namespace CTCC
             Vector3 pointOnPaper = target.Contact;
             Vector3 hand = feet + Vector3.up * 1.24f;
             Vector3 eye = feet + Vector3.up * 1.58f;
-            return (hand - pointOnPaper).sqrMagnitude <= SceneTarget.Reach * SceneTarget.Reach &&
+            float reach = target.EffectiveReach;
+            return (hand - pointOnPaper).sqrMagnitude <= reach * reach &&
                 target.VisibleFrom(eye, pointOnPaper);
         }
 
@@ -1383,6 +1394,8 @@ namespace CTCC
             return true;
         }
 
+        private int nextProbeReadyFrame;
+
         private void LateUpdate()
         {
             if (renderingProbe != null && renderingProbe.isActiveAndEnabled && !renderingProbe.IsFinishedRendering(reflectionRequest)) return;
@@ -1391,14 +1404,36 @@ namespace CTCC
             {
                 renderingVersion = reflectionVersion;
                 nextProbe = 0;
+                // Prioritize reflection probes nearest to the live camera first so active room reflections update first
+                var cam = Camera.main;
+                if (cam != null && allProbes.Count > 1)
+                {
+                    Vector3 cp = cam.transform.position;
+                    allProbes.Sort((a, b) =>
+                    {
+                        float da = a != null ? (a.transform.position - cp).sqrMagnitude : float.MaxValue;
+                        float db = b != null ? (b.transform.position - cp).sqrMagnitude : float.MaxValue;
+                        return da.CompareTo(db);
+                    });
+                }
             }
+            // Space probe cubemap renders by 2 frames so a layer swap never triggers back-to-back GPU spikes!
+            if (Time.frameCount < nextProbeReadyFrame) return;
+            var mainCam = Camera.main;
             while (nextProbe < allProbes.Count)
             {
                 var probe = allProbes[nextProbe++];
                 if (probe == null || !probe.isActiveAndEnabled) continue;
+                // Skip far exterior/upper probes (>26m away) unless they are the only probe
+                if (mainCam != null && nextProbe > 1 && (probe.transform.position - mainCam.transform.position).sqrMagnitude > 676f)
+                    continue;
                 using var marker = ProbeMarker.Auto();
                 reflectionRequest = probe.RenderProbe();
-                if (reflectionRequest >= 0) renderingProbe = probe;
+                if (reflectionRequest >= 0)
+                {
+                    renderingProbe = probe;
+                    nextProbeReadyFrame = Time.frameCount + 2;
+                }
                 break;
             }
         }

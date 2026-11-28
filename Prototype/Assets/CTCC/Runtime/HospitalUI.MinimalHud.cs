@@ -11,7 +11,12 @@ namespace CTCC
         Interact = 1,
         Drag = 2,
         Clue = 3,
-        FarApproach = 4
+        FarApproach = 4,
+        Pickup = 5,
+        OpenClose = 6,
+        ReadInspect = 7,
+        Talk = 8,
+        UseItem = 9
     }
 
     public readonly struct ProjectedHotspot3D
@@ -49,9 +54,22 @@ namespace CTCC
         private float objectivePulseUntil;
         private string lastObjectiveKey;
 
+        // Dual-layer outlined center exploration crosshair (commercial FPS horror UX, Issue 11)
+        private int cursorSizeTier = 1;
+        private bool highContrastCursor;
+        private RectTransform reticleOutlineRect;
+        private Image reticleOutlineImg;
+        private RectTransform reticleRingOutlineRect;
+        private Image reticleRingOutlineImg;
+        private RectTransform reticleRingRect;
+        private Image reticleRingImg;
+        private Text reticleContextGlyph;
+
         // World-projected diegetic marker
         private RectTransform worldMarkerRoot;
+        private Image worldMarkerRingOutline;
         private Image worldMarkerRing;
+        private Image worldMarkerDotOutline;
         private Image worldMarkerDot;
         private Text worldMarkerGlyph;
 
@@ -81,12 +99,44 @@ namespace CTCC
             circleDotSprite = BuildCircleSprite(48, filled: true);
             ringSprite = BuildCircleSprite(64, filled: false);
 
-            // Soften center idle aim into a crisp anti-aliased micro-dot
-            if (reticleImg != null)
+            // Commercial FPS horror center exploration crosshair: dark outer halo + bright warm-ivory/high-contrast core
+            // + contextual morphing ring & icon ONLY when aiming at a reach+LOS-verified interactable target!
+            if (reticleRect != null && reticleImg != null)
             {
+                int aimIdx = reticleRect.GetSiblingIndex();
+
+                reticleRingOutlineRect = Fixed("AimRingOutline", hud, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(30f, 30f));
+                reticleRingOutlineRect.pivot = new Vector2(0.5f, 0.5f);
+                reticleRingOutlineRect.SetSiblingIndex(aimIdx);
+                reticleRingOutlineImg = Graphic(reticleRingOutlineRect, new Color(0.03f, 0.045f, 0.04f, 0.72f), false);
+                reticleRingOutlineImg.sprite = ringSprite;
+                reticleRingOutlineRect.gameObject.SetActive(false);
+
+                reticleRingRect = Fixed("AimRing", hud, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(26f, 26f));
+                reticleRingRect.pivot = new Vector2(0.5f, 0.5f);
+                reticleRingRect.SetSiblingIndex(aimIdx + 1);
+                reticleRingImg = Graphic(reticleRingRect, new Color(0.98f, 0.96f, 0.86f, 0.92f), false);
+                reticleRingImg.sprite = ringSprite;
+                reticleRingRect.gameObject.SetActive(false);
+
+                reticleOutlineRect = Fixed("AimOutline", hud, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(12f, 12f));
+                reticleOutlineRect.pivot = new Vector2(0.5f, 0.5f);
+                reticleOutlineRect.SetSiblingIndex(aimIdx + 2);
+                reticleOutlineImg = Graphic(reticleOutlineRect, new Color(0.03f, 0.045f, 0.04f, 0.86f), false);
+                reticleOutlineImg.sprite = circleDotSprite;
+
+                reticleRect.SetSiblingIndex(aimIdx + 3);
                 reticleImg.sprite = circleDotSprite;
-                reticleRect.sizeDelta = new Vector2(5f, 5f);
-                reticleImg.color = new Color(0.95f, 0.92f, 0.78f, 0.34f);
+                reticleRect.sizeDelta = new Vector2(8f, 8f);
+                reticleImg.color = new Color(0.98f, 0.96f, 0.88f, 0.88f);
+
+                var glyphRect = Fixed("AimContextGlyph", hud, new Vector2(0.5f, 0.5f), new Vector2(0f, -24f), new Vector2(44f, 24f));
+                glyphRect.pivot = new Vector2(0.5f, 0.5f);
+                reticleContextGlyph = MakeText(glyphRect, 15, new Color(0.98f, 0.96f, 0.86f, 0.96f), TextAnchor.MiddleCenter, bold: true);
+                var gShadow = reticleContextGlyph.gameObject.AddComponent<Shadow>();
+                gShadow.effectColor = new Color(0f, 0f, 0f, 0.92f);
+                gShadow.effectDistance = new Vector2(1.2f, -1.2f);
+                reticleContextGlyph.gameObject.SetActive(false);
             }
 
             // Hide legacy giant 760x54 central prompt box & permanent controls legend by default!
@@ -107,12 +157,22 @@ namespace CTCC
                 }
             }
 
-            // World-projected diegetic marker (dot / hollow ring / drag chevron / '?' clue glyph)
+            // World-projected diegetic marker (dark-outlined for guaranteed visibility on bright & dark surfaces)
             worldMarkerRoot = new GameObject("WorldDiegeticMarker", typeof(RectTransform)).GetComponent<RectTransform>();
             worldMarkerRoot.SetParent(hud, false);
             worldMarkerRoot.anchorMin = worldMarkerRoot.anchorMax = Vector2.zero;
             worldMarkerRoot.pivot = new Vector2(0.5f, 0.5f);
             worldMarkerRoot.sizeDelta = new Vector2(28f, 28f);
+
+            var ringOutGo = new GameObject("RingOutline", typeof(RectTransform), typeof(Image));
+            ringOutGo.transform.SetParent(worldMarkerRoot, false);
+            var ringOutRt = ringOutGo.GetComponent<RectTransform>();
+            ringOutRt.anchorMin = Vector2.zero; ringOutRt.anchorMax = Vector2.one;
+            ringOutRt.offsetMin = new Vector2(-2f, -2f); ringOutRt.offsetMax = new Vector2(2f, 2f);
+            worldMarkerRingOutline = ringOutGo.GetComponent<Image>();
+            worldMarkerRingOutline.sprite = ringSprite;
+            worldMarkerRingOutline.raycastTarget = false;
+            worldMarkerRingOutline.color = new Color(0.03f, 0.045f, 0.04f, 0.78f);
 
             var ringGo = new GameObject("Ring", typeof(RectTransform), typeof(Image));
             ringGo.transform.SetParent(worldMarkerRoot, false);
@@ -122,20 +182,33 @@ namespace CTCC
             worldMarkerRing = ringGo.GetComponent<Image>();
             worldMarkerRing.sprite = ringSprite;
             worldMarkerRing.raycastTarget = false;
-            worldMarkerRing.color = new Color(0.94f, 0.92f, 0.80f, 0.88f);
+            worldMarkerRing.color = new Color(0.96f, 0.94f, 0.82f, 0.92f);
+
+            var dotOutGo = new GameObject("DotOutline", typeof(RectTransform), typeof(Image));
+            dotOutGo.transform.SetParent(worldMarkerRoot, false);
+            var dotOutRt = dotOutGo.GetComponent<RectTransform>();
+            dotOutRt.anchorMin = dotOutRt.anchorMax = new Vector2(0.5f, 0.5f);
+            dotOutRt.sizeDelta = new Vector2(10f, 10f);
+            worldMarkerDotOutline = dotOutGo.GetComponent<Image>();
+            worldMarkerDotOutline.sprite = circleDotSprite;
+            worldMarkerDotOutline.raycastTarget = false;
+            worldMarkerDotOutline.color = new Color(0.03f, 0.045f, 0.04f, 0.80f);
 
             var dotGo = new GameObject("Dot", typeof(RectTransform), typeof(Image));
             dotGo.transform.SetParent(worldMarkerRoot, false);
             var dotRt = dotGo.GetComponent<RectTransform>();
             dotRt.anchorMin = dotRt.anchorMax = new Vector2(0.5f, 0.5f);
-            dotRt.sizeDelta = new Vector2(6f, 6f);
+            dotRt.sizeDelta = new Vector2(6.5f, 6.5f);
             worldMarkerDot = dotGo.GetComponent<Image>();
             worldMarkerDot.sprite = circleDotSprite;
             worldMarkerDot.raycastTarget = false;
-            worldMarkerDot.color = new Color(0.96f, 0.94f, 0.84f, 0.95f);
+            worldMarkerDot.color = new Color(0.98f, 0.96f, 0.88f, 0.96f);
 
             worldMarkerGlyph = MakeText(Rect("Glyph", worldMarkerRoot, Vector2.zero, Vector2.one),
-                15, new Color(0.96f, 0.94f, 0.82f, 0.95f), TextAnchor.MiddleCenter, bold: true);
+                15, new Color(0.98f, 0.96f, 0.86f, 0.98f), TextAnchor.MiddleCenter, bold: true);
+            var wShadow = worldMarkerGlyph.gameObject.AddComponent<Shadow>();
+            wShadow.effectColor = new Color(0f, 0f, 0f, 0.90f);
+            wShadow.effectDistance = new Vector2(1f, -1f);
             worldMarkerGlyph.gameObject.SetActive(false);
             worldMarkerRoot.gameObject.SetActive(false);
 
@@ -167,7 +240,7 @@ namespace CTCC
             chipLayout.childAlignment = TextAnchor.MiddleRight;
             chipLayout.spacing = 8f;
             chipLayout.childControlWidth = false;
-            chipLayout.childControlHeight = true;
+            chipLayout.childControlHeight = false;
             chipLayout.childForceExpandWidth = false;
             chipLayout.childForceExpandHeight = false;
             standaloneRoot.gameObject.SetActive(false);
@@ -205,9 +278,24 @@ namespace CTCC
             }
         }
 
+        internal void ApplyCursorSettings(int sizeTier, bool highContrast)
+        {
+            cursorSizeTier = Mathf.Clamp(sizeTier, 0, 2);
+            highContrastCursor = highContrast;
+        }
+
+        private float CrosshairScale => cursorSizeTier switch
+        {
+            0 => 0.82f,
+            2 => 1.38f,
+            _ => 1.0f
+        };
+
         /// <summary>
-        /// Phase 2.5 Minimal Contextual HUD: projects a subtle diegetic marker directly onto the LOS-verified focused target.
-        /// Never renders through walls, never reveals clue titles from afar, and hides the old 760x54 center prompt box!
+        /// Commercial FPS horror contextual crosshair & world marker (Issue 11):
+        /// - High-contrast dark-outlined center crosshair visible on both dark shadows & bright surfaces.
+        /// - Morphs contextually ONLY when target != null (verified in reach + LOS); stays strictly idle neutral dot
+        ///   when out of reach or occluded!
         /// </summary>
         public void UpdateWorldMarker(Camera cam, SceneTarget target, SceneTarget beyondReach,
             WorldMarkerKind kind, string minimalWhisper = null)
@@ -216,50 +304,111 @@ namespace CTCC
                 promptBacking.gameObject.SetActive(false);
 
             ActiveWorldMarkerKind = kind;
-            bool showReticleDot = target == null;
-            if (reticleRect != null)
+            bool inReachInteractive = target != null && kind != WorldMarkerKind.None && kind != WorldMarkerKind.FarApproach;
+            float s = CrosshairScale;
+            float dotSz = (inReachInteractive ? 7.5f : 8.0f) * s;
+            float outlinePad = (highContrastCursor ? 5.2f : 4.0f) * s;
+
+            Color coreCol = highContrastCursor
+                ? new Color(1.0f, 0.92f, 0.36f, inReachInteractive ? 0.98f : 0.94f)
+                : new Color(0.98f, 0.96f, 0.88f, inReachInteractive ? 0.96f : 0.84f);
+            Color ringCol = kind switch
             {
-                reticleRect.sizeDelta = new Vector2(4.5f, 4.5f);
+                WorldMarkerKind.UseItem => new Color(1.0f, 0.88f, 0.42f, 0.98f),
+                WorldMarkerKind.Drag => new Color(0.98f, 0.88f, 0.56f, 0.96f),
+                WorldMarkerKind.Pickup => new Color(0.92f, 0.98f, 0.82f, 0.96f),
+                WorldMarkerKind.Talk => new Color(0.84f, 0.96f, 0.90f, 0.94f),
+                WorldMarkerKind.ReadInspect or WorldMarkerKind.Clue => highContrastCursor
+                    ? new Color(1.0f, 0.92f, 0.36f, 0.98f)
+                    : new Color(0.98f, 0.95f, 0.78f, 0.96f),
+                _ => coreCol
+            };
+            Color darkHalo = new Color(0.03f, 0.045f, 0.04f, highContrastCursor ? 0.94f : 0.82f);
+
+            if (reticleRect != null && reticleImg != null)
+            {
+                reticleRect.sizeDelta = new Vector2(dotSz, dotSz);
                 reticleRect.localRotation = Quaternion.identity;
-                reticleImg.color = new Color(0.95f, 0.92f, 0.78f, showReticleDot ? 0.34f : 0.14f);
+                reticleImg.color = coreCol;
+            }
+            if (reticleOutlineRect != null && reticleOutlineImg != null)
+            {
+                reticleOutlineRect.sizeDelta = new Vector2(dotSz + outlinePad, dotSz + outlinePad);
+                reticleOutlineImg.color = darkHalo;
+            }
+            if (reticleRingRect != null && reticleRingImg != null && reticleRingOutlineRect != null && reticleRingOutlineImg != null)
+            {
+                reticleRingRect.gameObject.SetActive(inReachInteractive);
+                reticleRingOutlineRect.gameObject.SetActive(inReachInteractive);
+                if (inReachInteractive)
+                {
+                    float ringSz = (kind is WorldMarkerKind.Drag or WorldMarkerKind.UseItem ? 30f : 26f) * s;
+                    reticleRingRect.sizeDelta = new Vector2(ringSz, ringSz);
+                    reticleRingImg.color = ringCol;
+                    reticleRingOutlineRect.sizeDelta = new Vector2(ringSz + 4.5f * s, ringSz + 4.5f * s);
+                    reticleRingOutlineImg.color = darkHalo;
+                }
+            }
+            if (reticleContextGlyph != null)
+            {
+                string ctxGlyph = inReachInteractive ? kind switch
+                {
+                    WorldMarkerKind.Pickup => "+",
+                    WorldMarkerKind.Drag => "↔",
+                    WorldMarkerKind.ReadInspect or WorldMarkerKind.Clue => "◎",
+                    WorldMarkerKind.Talk => "…",
+                    WorldMarkerKind.UseItem => "★",
+                    WorldMarkerKind.OpenClose => "◇",
+                    _ => ""
+                } : "";
+                bool showGlyph = !string.IsNullOrEmpty(ctxGlyph);
+                reticleContextGlyph.gameObject.SetActive(showGlyph);
+                if (showGlyph)
+                {
+                    reticleContextGlyph.text = ctxGlyph;
+                    reticleContextGlyph.color = ringCol;
+                    reticleContextGlyph.fontSize = Mathf.RoundToInt(Scaled(15) * s);
+                    reticleContextGlyph.rectTransform.anchoredPosition = new Vector2(0f, -24f * s);
+                }
             }
 
             if (worldMarkerRoot != null)
             {
-                SceneTarget anchor = target ?? beyondReach;
-                if (anchor != null && cam != null && kind != WorldMarkerKind.None)
+                // World-space pin ONLY for in-reach interactive targets (never show interactive pin for out-of-reach targets!)
+                if (inReachInteractive && cam != null)
                 {
-                    Vector3 worldPt = anchor.handhold != null ? anchor.Contact : anchor.transform.position;
+                    Vector3 worldPt = target.handhold != null ? target.Contact : target.transform.position;
                     Vector3 sp = cam.WorldToScreenPoint(worldPt);
                     if (sp.z > 0.05f && sp.x >= 24f && sp.x <= Screen.width - 24f && sp.y >= 24f && sp.y <= Screen.height - 24f)
                     {
                         RectTransformUtility.ScreenPointToLocalPointInRectangle(hud, sp, null, out Vector2 localPt);
                         worldMarkerRoot.anchoredPosition = localPt + new Vector2(hud.rect.width * 0.5f, hud.rect.height * 0.5f);
-                        bool far = kind == WorldMarkerKind.FarApproach;
-                        float sz = far ? 10f : (kind == WorldMarkerKind.Clue ? 26f : 22f);
+                        float sz = (kind is WorldMarkerKind.ReadInspect or WorldMarkerKind.Clue ? 26f : 22f) * s;
                         worldMarkerRoot.sizeDelta = new Vector2(sz, sz);
-                        worldMarkerRing.enabled = !far;
-                        worldMarkerRing.color = kind switch
-                        {
-                            WorldMarkerKind.Drag => new Color(0.96f, 0.90f, 0.68f, 0.90f),
-                            WorldMarkerKind.Clue => new Color(0.95f, 0.93f, 0.76f, 0.92f),
-                            _ => new Color(0.94f, 0.93f, 0.84f, 0.86f)
-                        };
-                        worldMarkerDot.enabled = far || kind == WorldMarkerKind.Interact;
-                        worldMarkerDot.color = far
-                            ? new Color(0.90f, 0.88f, 0.78f, 0.42f)
-                            : new Color(0.96f, 0.95f, 0.86f, 0.95f);
+                        worldMarkerRing.enabled = true;
+                        worldMarkerRingOutline.enabled = true;
+                        worldMarkerRing.color = ringCol;
+                        worldMarkerRingOutline.color = darkHalo;
+                        bool showPinDot = kind is WorldMarkerKind.Interact or WorldMarkerKind.OpenClose;
+                        worldMarkerDot.enabled = showPinDot;
+                        worldMarkerDotOutline.enabled = showPinDot;
+                        worldMarkerDot.color = coreCol;
+                        worldMarkerDotOutline.color = darkHalo;
 
-                        if (kind == WorldMarkerKind.Clue)
+                        string wGlyph = kind switch
                         {
-                            worldMarkerGlyph.text = "?";
-                            worldMarkerGlyph.fontSize = Scaled(14);
-                            worldMarkerGlyph.gameObject.SetActive(true);
-                        }
-                        else if (kind == WorldMarkerKind.Drag)
+                            WorldMarkerKind.ReadInspect or WorldMarkerKind.Clue => "?",
+                            WorldMarkerKind.Drag => "↔",
+                            WorldMarkerKind.Pickup => "+",
+                            WorldMarkerKind.Talk => "…",
+                            WorldMarkerKind.UseItem => "★",
+                            _ => ""
+                        };
+                        if (!string.IsNullOrEmpty(wGlyph))
                         {
-                            worldMarkerGlyph.text = "↔";
-                            worldMarkerGlyph.fontSize = Scaled(13);
+                            worldMarkerGlyph.text = wGlyph;
+                            worldMarkerGlyph.color = ringCol;
+                            worldMarkerGlyph.fontSize = Mathf.RoundToInt(Scaled(14) * s);
                             worldMarkerGlyph.gameObject.SetActive(true);
                         }
                         else
@@ -437,7 +586,9 @@ namespace CTCC
                 var rt = go.GetComponent<RectTransform>();
                 float width = Mathf.Clamp(spec.Label.Length * 9.5f + 28f, 82f, 260f);
                 rt.sizeDelta = new Vector2(width, 34f);
-                var bg = Graphic(rt, new Color(0.042f, 0.062f, 0.056f, 0.78f), true);
+                var bg = Graphic(rt, new Color(0.032f, 0.048f, 0.044f, 0.90f), true);
+                Graphic(Rect("ChipBorder", rt, new Vector2(0, 0), new Vector2(1, 0), Vector2.zero, new Vector2(0, 2)),
+                    new Color(0.68f, 0.76f, 0.62f, 0.68f), false);
                 var btn = go.AddComponent<Button>();
                 btn.targetGraphic = bg;
                 var cols = btn.colors;

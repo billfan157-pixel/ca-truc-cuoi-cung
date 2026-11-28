@@ -415,8 +415,7 @@ def build_wayfinding_and_mep(only: str | None = None):
         fmap.append(H.box("FMap_FrameB", (0.030, 0.0, -mh * 0.5 + 0.024), (0.044, mw + 0.02, 0.048), "wood_light", bevel=0.005, grain="Y"))
         fmap.append(H.box("FMap_FrameL", (0.030, -mw * 0.5 + 0.024, 0.0), (0.044, 0.048, mh - 0.096), "wood_light", bevel=0.005, grain="Z"))
         fmap.append(H.box("FMap_FrameR", (0.030, mw * 0.5 - 0.024, 0.0), (0.044, 0.048, mh - 0.096), "wood_light", bevel=0.005, grain="Z"))
-        mface = H.box("FMap_Print", (0.026, 0.0, 0.0), (0.005, mw - 0.094, mh - 0.094), "print:hall_floor_map", bevel=0.0)
-        H.set_planar_print_uv(mface, axis="X", uv_rect=(0.0, 0.0, 1.0, 1.0))
+        mface = H.print_quad("FMap_Print", (0.0285, 0.0, 0.0), (mw - 0.094, mh - 0.094), axis="X", kind="print:hall_floor_map", facing=1)
         fmap.append(mface)
         for sy in (-mw * 0.44, mw * 0.44):
             for sz in (-mh * 0.44, mh * 0.44):
@@ -430,8 +429,7 @@ def build_wayfinding_and_mep(only: str | None = None):
         bc_z = -0.62
         blade.append(H.box("Blade_Case", (0.0, 0.0, bc_z), (bw, 0.042, bh), "anodized_alu", bevel=0.005))
         for sy, flip, pkind in ((-1, False, "print:hall_blade_sign"), (1, True, "print:hall_blade_sign_south")):
-            bf = H.box(f"Blade_Face_{sy}", (0.0, sy * 0.022, bc_z), (bw - 0.04, 0.004, bh - 0.04), pkind, bevel=0.0)
-            H.set_planar_print_uv(bf, axis="Y", uv_rect=(0.0, 0.0, 1.0, 1.0), flip_u=flip)
+            bf = H.print_quad(f"Blade_Face_{sy}", (0.0, sy * 0.024, bc_z), (bw - 0.04, bh - 0.04), axis="Y", kind=pkind, facing=sy, flip_u=flip)
             blade.append(bf)
         for rx in (-0.34, 0.34):
             blade.append(H.cyl(f"Blade_Rod_{rx:.2f}", (rx, 0.0, bc_z + bh * 0.5), (rx, 0.0, 0.0), 0.008, "satin_inox", seg=12))
@@ -458,8 +456,7 @@ def build_wayfinding_and_mep(only: str | None = None):
         pw, pd, ph = 0.48, 0.11, 0.68
         panel.append(H.box("Brk_Box", (pd * 0.5, 0.0, 0.0), (pd, pw, ph), "breaker_grey", bevel=0.006))
         panel.append(H.box("Brk_Door", (pd + 0.008, 0.0, 0.0), (0.018, pw - 0.024, ph - 0.024), "breaker_grey", bevel=0.004))
-        pface = H.box("Brk_Print", (pd + 0.018, 0.0, 0.0), (0.003, pw - 0.052, ph - 0.052), "print:breaker_schedule", bevel=0.0)
-        H.set_planar_print_uv(pface, axis="X", uv_rect=(0.0, 0.0, 1.0, 1.0))
+        pface = H.print_quad("Brk_Print", (pd + 0.0195, 0.0, 0.0), (pw - 0.052, ph - 0.052), axis="X", kind="print:breaker_schedule", facing=1)
         panel.append(pface)
         panel.append(H.box("Brk_LatchPlate", (pd + 0.019, pw * 0.42, 0.0), (0.008, 0.036, 0.088), "steel_dark", bevel=0.002))
         panel.append(H.box("Brk_LatchTurn", (pd + 0.028, pw * 0.42, 0.0), (0.014, 0.016, 0.048), "satin_inox", bevel=0.002))
@@ -518,12 +515,12 @@ def build_wall_vent_grille():
 def run_split_fixes():
     HS.export_hs_asset(
         "CTCC_HALL_FloorMapBoard", build_floor_map_board,
-        {"HALL_FloorMap": {"res": 1024, "bake_r": True}},
+        {"HALL_FloorMap": {"res": 2048, "bake_r": True, "print_boost": 2.8}},
         make_lods=False, cam_dir=(1.85, -0.75, 0.25), ao_samples=10,
     )
     HS.export_hs_asset(
         "CTCC_HALL_BladeSign", build_blade_sign,
-        {"HALL_BladeSign": {"res": 1024, "bake_r": True}},
+        {"HALL_BladeSign": {"res": 2048, "bake_r": True, "print_boost": 2.8}},
         make_lods=False, cam_dir=(0.65, -1.85, -0.20), ao_samples=10,
     )
     HS.export_hs_asset(

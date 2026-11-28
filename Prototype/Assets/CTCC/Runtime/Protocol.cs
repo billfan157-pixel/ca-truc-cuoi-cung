@@ -55,6 +55,9 @@ namespace CTCC
         // Core v3.5–v3.6.2 DEC-VO-01 SilentThoughtSubtitle WCAG AA settings (backward compatible Save v7 defaults)
         public bool highContrastThoughtBox;
         public float thoughtReadDurationScale = 1f;
+        // Accessibility Cursor & Crosshair settings (backward compatible Save v7 defaults)
+        public int cursorSize = 1; // 0 = Nhỏ, 1 = Vừa, 2 = Lớn
+        public bool highContrastCursor;
     }
 
     /// <summary>

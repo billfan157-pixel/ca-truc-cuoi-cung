@@ -187,7 +187,10 @@ namespace CTCC
             Vector3 deskPos = deskMark != null
                 ? deskMark.position + deskMark.forward * .435f + Vector3.up * 1.15f
                 : new Vector3(.83f, 1.15f, -3.24f);
-            scene.atmosphere.SetPenWriting(writing && pose == ReceptionPose.AtCounter, deskPos);
+            bool activeWrite = writing && pose == ReceptionPose.AtCounter;
+            float strokeActivity = activeWrite && stagedActor != null ? stagedActor.WritingStrokeActivity : 0f;
+            float normTime = activeWrite && stagedActor != null ? stagedActor.GetActiveClipNormalizedTime() : -1f;
+            scene.atmosphere.SetPenWriting(activeWrite, deskPos, strokeActivity, normTime);
         }
 
         private void StopSecondaryRoutines()

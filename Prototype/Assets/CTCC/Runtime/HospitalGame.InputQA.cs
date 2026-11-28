@@ -71,6 +71,12 @@ namespace CTCC
 
             if (branch == FormStatus.Affirmed)
             {
+                // Issue 04 realistic reach verification: at spawn AP00 (2.35m from mailbox), MAILBOX is strictly out of reach!
+                player.Eye.transform.LookAt(new Vector3(5.36f, 1.18f, -20.34f));
+                Require(player.Focus(Available) == null,
+                    "Issue 04: MAILBOX at 2.35m from AP00 stays strictly out of physical reach until Minh steps closer");
+                yield return WalkWithInput(new Vector3(4.78f, 0f, -21.15f));
+
                 // ADVERSARIAL ROUTE (Core v3.6.2 / 4.2 / 4.6 Zero-Modal World-First Mailbox):
                 // Skip phone & all documents -> [E] #1 opens 3D lid (zero modal) -> [E] #2 takes atomic package directly in-world ->
                 // reject KEY_WING_C -> test Quick-Slot [1]/[H] -> unlock GATE-CONG while strictly keeping 0/4 parts read!
@@ -101,6 +107,7 @@ namespace CTCC
                 yield return Until(() => !busy && !ui.IsModal &&
                     InventoryService.GetEquipped(State)?.itemDefId == BackpackCatalog.WingCKey, "Wing-C key equipped from Inventory 2.0");
 
+                yield return WalkWithInput(new Vector3(4.00f, 0f, -21.05f));
                 yield return AimAndUseHere("GATE-CONG");
                 yield return new WaitForSecondsRealtime(0.25f);
                 Require(!State.Happened("CH01-T02") && InventoryService.HasPhysical(State, BackpackCatalog.WingCKey),
@@ -152,6 +159,7 @@ namespace CTCC
                 Require(voice.Transcript.Any(t => t.LineId == "CH01-D01") && !voice.IsSpeaking && voice.NonVoAudioPlayCount == nonVoBeforePhone,
                     "DEC-VO-01 CH01-D01 renders as silent thought after phone + lit lobby sight with zero VO playback");
 
+                yield return WalkWithInput(new Vector3(4.78f, 0f, -21.15f));
                 if (branch == FormStatus.Refuted)
                 {
                     CaptureInvestigation("walkthrough-b01-mailbox-closed");
@@ -200,6 +208,7 @@ namespace CTCC
                 }
                 Require(State.evidence.Count == 1 && State.Has("E10a") && E10aParts.ReadCount(State) >= 1,
                     "Narrative route preserves single E10a evidence with >= 1 part read");
+                yield return WalkWithInput(new Vector3(4.00f, 0f, -21.05f));
                 yield return AimAndUseHere("GATE-CONG");
                 yield return Until(() => State.Happened("CH01-T02"), "Narrative route unlocks outer gate with gate key");
             }
@@ -209,10 +218,19 @@ namespace CTCC
             {
                 yield return Until(() => Application.isFocused, "movement check requires a focused window");
                 yield return Tap(Key.F);
-                yield return Until(() => player.IsTorchOn && player.TorchIntensity >= 32f, "F toggles boosted flashlight ON");
+                yield return Until(() => player.IsTorchOn && player.TorchIntensity >= 2.2f && player.TorchIntensity <= 16.5f,
+                    "F toggles calibrated anti-blowout flashlight ON");
                 yield return null;
                 CaptureInvestigation("proposal-flashlight-bright");
                 yield return null;
+                // Issue 03 hand-state verification: opening Inventory blocks flashlight toggle inside modal, then restores cleanly.
+                yield return Tap(Key.Tab);
+                yield return Until(() => ui.IsInventory2Open && player.TorchSuppressed, "Inventory suppresses world flashlight");
+                yield return Tap(Key.F);
+                yield return null;
+                Require(player.IsTorchOn && player.TorchSuppressed, "Pressing F inside Inventory never toggles world flashlight");
+                yield return Tap(Key.Escape);
+                yield return Until(() => !ui.IsModal && !player.TorchSuppressed, "Closing Inventory restores Exploration & flashlight");
                 float z = player.Feet.z;
                 yield return Hold(Key.W, 0.4f);
                 Require(player.Feet.z > z + 0.35f, "W moves the real capsule");
@@ -231,6 +249,9 @@ namespace CTCC
                     yield return WalkWithInput(new Vector3(4f, 0f, -10.5f));
                     yield return WalkWithInput(new Vector3(4f, 0f, -3.30f));
                     Require(State.layer == Reality.R && !ui.IsModal, "walking across AP02 leaves the view and layer free");
+                    // Issue 06 verification: mundane stainless waiting seat has NO world-interactive hover target/toast!
+                    Require(FindObjectsByType<SceneTarget>(FindObjectsSortMode.None).All(t => t.id != "CH01_WAITING_SEAT"),
+                        "Mundane CH01_WAITING_SEAT removed from interactive hover clutter (Save v7 registry intact)");
                     yield return WalkWithInput(new Vector3(3.28f, 0f, -3.54f));
                     yield return AimAndUseHere(Ch01FieldObjects.Handset);
                     yield return Until(() => !busy && inspector.IsInspecting, "handset lifts from the physical cradle");
@@ -344,15 +365,12 @@ namespace CTCC
                     yield return Tap(Key.Escape);
                     yield return Until(() => StaffTranscriptCount("CH01-D18") == 1 && staffReactionCaption != null,
                         "Shift guide reacts after inspection and close");
-                    // Place stowed Shift guide onto 2-slot comparison desk and capture 1080p visual proof!
+                    // Place stowed Shift guide directly onto 2-slot comparison desk with ZERO legacy modal (Issue 09)!
                     yield return WalkWithInput(new Vector3(-0.08f, 0f, 3.70f));
                     yield return AimAndUseHere("COMPARE_DESK_STAFF");
-                    yield return Choose("Đặt Quy chế bàn giao");
-                    yield return Until(() => !busy &&
+                    yield return Until(() => !busy && !ui.IsModal &&
                         InventoryService.GetPlacedAt(State, WorldAnchors.StaffDeskLeft)?.itemDefId == BackpackCatalog.PaperShiftLog,
-                        "Shift guide placed visibly on 2-slot comparison desk");
-                    if (ui.IsModal) yield return Tap(Key.Escape);
-                    yield return Until(() => !ui.IsModal, "STAFF comparison modal closed");
+                        "Shift guide placed directly on 2-slot comparison desk with zero legacy modal");
                     player.SetViewRotation(Quaternion.LookRotation(new Vector3(0.88f, 0.93f, 3.70f) - player.Eye.transform.position));
                     yield return null;
                     CaptureInvestigation("proposal-staff-desk-2slot");
@@ -431,14 +449,13 @@ namespace CTCC
                         F101Annotations.ResolveLinkProvenance(State) == F101LinkProvenance.SpatialFieldVerified,
                         "Spatial Bed-4 cross-check commits SpatialFieldVerified provenance in-world");
 
-                    // Clip stowed AS-05B physically onto COMPARE_CLIP_AN02 beside F101 (standing clear of midCurtain)!
+                    // Clip stowed AS-05B directly onto COMPARE_CLIP_AN02 beside F101 with ZERO legacy modal (Issue 09)!
                     yield return WalkWithInput(new Vector3(6.42f, 0f, 4.92f));
                     yield return WalkWithInput(new Vector3(6.24f, 0f, 5.64f));
                     yield return AimAndUseHere("COMPARE_CLIP_AN02");
-                    yield return Choose("Kẹp Thẻ AS-05B");
                     yield return Until(() => !busy && !ui.IsModal &&
                         InventoryService.GetPlacedAt(State, WorldAnchors.An02CompareClip)?.itemDefId == BackpackCatalog.PaperObs101B,
-                        "AS-05B physically mounted on comparison clip beside F101");
+                        "AS-05B physically mounted directly on comparison clip beside F101 with zero legacy modal");
                     player.Eye.transform.LookAt(new Vector3(5.73f, 1.36f, 5.64f));
                     yield return null;
                     CaptureInvestigation("walkthrough-an02-clip");
@@ -803,11 +820,12 @@ namespace CTCC
             {
                 yield return Choose("Cài đặt & Trợ năng");
                 foreach (string label in new[] { "Chuyển động", "Hỗ trợ lấy nét", "Chú thích âm thanh", "Âm lượng tổng", "Âm lượng tổng", "Âm nền môi trường", "Âm nền môi trường",
-                    "Âm thanh ·", "Cỡ chữ", "Độ sáng", "Phím ·" }) yield return Choose(label);
+                    "Âm thanh ·", "Cỡ chữ", "Cỡ con trỏ & tâm ngắm", "Tương phản con trỏ", "Độ sáng", "Phím ·" }) yield return Choose(label);
                 Require(State.settings.reduceMotion && State.settings.disableCameraAssist && !State.settings.captions && State.settings.volume == 0 &&
                     State.settings.ambienceVolume == 0 && State.settings.monoAudio && State.settings.textScale > 1.25f &&
+                    State.settings.cursorSize == 2 && State.settings.highContrastCursor &&
                     State.settings.visibility > 0 && State.settings.alternateBindings && AudioListener.volume == 0,
-                    "accessibility settings changed through actual controls");
+                    "accessibility & cursor settings changed through actual controls");
                 yield return Tap(Key.Escape);
             }
             yield return Choose("Lưu tay");
@@ -1199,15 +1217,13 @@ namespace CTCC
             // Phase 3 Cross-Chapter H08 Recovery Live Check at LOC08 R Desk!
             yield return WalkWithInput(new Vector3(5.68f, 8f, 31.78f));
             yield return AimAndUseHere(WorldAnchors.SurfaceLoc08Recovery);
-            yield return Until(() => !busy && ui.IsModal, "Phase 3 LOC08_RECOVERY_DESK opened");
-            yield return Choose("Đặt phong bì lên mặt bàn");
-            yield return Until(() => !busy && InventoryService.GetPlacedAt(State, WorldAnchors.Loc08DeskEnvelope)?.itemDefId == BackpackCatalog.E10aEnvelope,
-                "Phase 3 E10a envelope physically placed on LOC08 recovery blotter");
-            yield return Choose("Thu phong bì về ba lô");
-            yield return Until(() => !busy && InventoryService.GetPlacedAt(State, WorldAnchors.Loc08DeskEnvelope) == null,
-                "Phase 3 E10a envelope retrieved cleanly from LOC08 recovery blotter");
-            yield return Choose("Đóng");
-            yield return Until(() => !ui.IsModal, "Phase 3 LOC08 recovery desk closed");
+            yield return Until(() => !busy && !ui.IsModal && InventoryService.GetPlacedAt(State, WorldAnchors.Loc08DeskEnvelope)?.itemDefId == BackpackCatalog.E10aEnvelope,
+                "Phase 3 E10a envelope physically placed directly on LOC08 recovery blotter with zero legacy modal");
+            player.CanPlay = false;
+            yield return Tap(Key.Q);
+            RefreshControls();
+            yield return Until(() => !busy && !ui.IsModal && InventoryService.GetPlacedAt(State, WorldAnchors.Loc08DeskEnvelope) == null,
+                "Phase 3 E10a envelope retrieved cleanly from LOC08 recovery blotter via [Q]");
             yield return WalkWithInput(new Vector3(5.2f, 8f, 32.3f));
             yield return AimAndUseHere("CH05_HANDOFF");
             yield return Until(() => !busy && ui.IsModal && State.Happened(ChapterFive.EvHandoff) &&
@@ -1378,13 +1394,12 @@ namespace CTCC
                 yield return AimAndUseHere("COMPARE_DESK_101");
                 yield return Until(() => !busy && !ui.IsModal && State.Has(EvidenceRegistry.Drawing),
                     "CH02 3 drawing fragments assembled directly on Room 101 table with zero modal");
-                // Second use opens the 2-slot table: physically place the C01 wristband.
+                // Second use physically places the C01 wristband directly on the 2-slot table with zero legacy modal (Issue 09).
                 yield return AimAndUseHere("COMPARE_DESK_101");
-                yield return Choose("Đặt Vòng tay C01");
-                yield return Until(() => !busy &&
+                yield return Until(() => !busy && !ui.IsModal &&
                     (InventoryService.GetPlacedAt(State, WorldAnchors.Ward101TableLeft)?.itemDefId == BackpackCatalog.Ch02Wristband ||
                      InventoryService.GetPlacedAt(State, WorldAnchors.Ward101TableRight)?.itemDefId == BackpackCatalog.Ch02Wristband),
-                    "CH02 wristband physically placed on Room 101 comparison table");
+                    "CH02 wristband physically placed directly on Room 101 comparison table with zero legacy modal");
                 player.SetTorchEnabled(true);
                 player.SetViewRotation(Quaternion.LookRotation(new Vector3(7.08f, 0.80f, 2.26f) - player.Eye.transform.position));
                 yield return null;

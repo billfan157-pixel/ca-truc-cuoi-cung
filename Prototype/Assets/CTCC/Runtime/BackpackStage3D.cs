@@ -46,6 +46,7 @@ namespace CTCC
         private bool dragging;
 
         public bool IsOpen => open;
+        public bool IsDragging => dragging;
         public string ActivePreviewItemId => activePreviewKey;
 
         public void Initialize(Camera camera, Func<string, Texture> resolveTexture, Func<string, GameObject> resolveModel = null)
@@ -62,12 +63,12 @@ namespace CTCC
             previewPivot.SetParent(stageRoot, false);
 
             var lit = Shader.Find("Universal Render Pipeline/Lit");
-            paperPreviewMat = MakeMat(lit, "CTCC_InvPaperPreviewMat", new Color(0.88f, 0.87f, 0.84f, 1f), 0f, 0.06f);
+            paperPreviewMat = MakeMat(lit, "CTCC_InvPaperPreviewMat", new Color(0.80f, 0.79f, 0.76f, 1f), 0f, 0.03f);
             paperPreviewMat.SetFloat("_Cull", 0f);
             torchBodyMat = MakeMat(lit, "CTCC_InvTorchMat", new Color(0.14f, 0.15f, 0.17f, 1f), 0.58f, 0.38f);
             brassMat = MakeMat(lit, "CTCC_InvBrassMat", new Color(0.68f, 0.53f, 0.26f, 1f), 0.80f, 0.46f);
             tapeMat = MakeMat(lit, "CTCC_InvTapeMat", new Color(0.16f, 0.16f, 0.18f, 1f), 0.12f, 0.30f);
-            notePaperMat = MakeMat(lit, "CTCC_InvNoteMat", new Color(0.89f, 0.85f, 0.72f, 1f), 0f, 0.08f);
+            notePaperMat = MakeMat(lit, "CTCC_InvNoteMat", new Color(0.80f, 0.76f, 0.65f, 1f), 0f, 0.04f);
 
             echoGhostMat = new Material(lit) { name = "CTCC_InvEchoGhostMat" };
             echoGhostMat.SetFloat("_Surface", 1f);
@@ -334,23 +335,23 @@ namespace CTCC
         {
             var keyGo = new GameObject("InvPreviewKeyLight");
             keyGo.transform.SetParent(stageRoot, false);
-            keyGo.transform.localPosition = new Vector3(0.20f, 0.22f, -0.24f);
+            keyGo.transform.localPosition = new Vector3(0.24f, 0.24f, -0.28f);
             keyLight = keyGo.AddComponent<Light>();
             keyLight.type = LightType.Point;
             keyLight.range = 1.4f;
-            keyLight.intensity = 1.10f;
+            keyLight.intensity = 0.34f;
             keyLight.color = new Color(1.0f, 0.96f, 0.88f);
             keyLight.shadows = LightShadows.None;
             keyLight.enabled = false;
 
             var rimGo = new GameObject("InvPreviewRimLight");
             rimGo.transform.SetParent(stageRoot, false);
-            rimGo.transform.localPosition = new Vector3(-0.22f, 0.14f, 0.16f);
+            rimGo.transform.localPosition = new Vector3(-0.26f, 0.14f, 0.18f);
             rimLight = rimGo.AddComponent<Light>();
             rimLight.type = LightType.Point;
             rimLight.range = 1.2f;
-            rimLight.intensity = 0.48f;
-            rimLight.color = new Color(0.72f, 0.86f, 0.92f);
+            rimLight.intensity = 0.14f;
+            rimLight.color = new Color(0.76f, 0.86f, 0.92f);
             rimLight.shadows = LightShadows.None;
             rimLight.enabled = false;
         }
@@ -359,6 +360,9 @@ namespace CTCC
         {
             float ease = 1f - Mathf.Pow(1f - Mathf.Clamp01(openBlend), 3f);
             stageRoot.localPosition = Vector3.Lerp(new Vector3(-0.14f, -0.18f, 0.34f), new Vector3(-0.125f, 0.004f, zoom), ease);
+            bool isPaper = activePreviewObj != null && activePreviewObj.name == "Preview_Paper";
+            InspectionLightingRig.ApplyPointRig(keyLight, rimLight, stageRoot.position,
+                isPaper ? 0.24f : 0.36f, isPaper ? 0.09f : 0.14f, stageScale: 1f);
         }
 
         private void Update()

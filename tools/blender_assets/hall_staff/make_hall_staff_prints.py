@@ -153,110 +153,108 @@ def make_pccc_inspect_tag():
 
 
 def make_hall_floor_map():
-    """Authentic 1987-2005 An Sinh Hospital Ground-Floor Directory & Fire Evacuation Diagram
-    matching exact Core 03 topology (Sảnh tiếp nhận, Hành lang chính, Lối nhân viên, Phòng 101, Cấp cứu)."""
-    W, H = 1024, 768
-    img = Image.new("RGB", (W, H), (236, 232, 218))
+    """Authentic 1987-2005 An Sinh Hospital Ground-Floor Directory & Fire Evacuation Diagram (2048x1536 crisp!)."""
+    W, H = 2048, 1536
+    img = Image.new("RGB", (W, H), (226, 222, 208))
     d = ImageDraw.Draw(img)
 
     # Header bar (deep Vietnamese institutional hospital green)
-    d.rectangle([0, 0, W, 112], fill=(24, 78, 60))
-    d.rectangle([14, 14, W - 14, H - 14], outline=(24, 78, 60), width=5)
+    d.rectangle([0, 0, W, 224], fill=(20, 68, 52))
+    d.rectangle([28, 28, W - 28, H - 28], outline=(20, 68, 52), width=10)
 
-    f_title = load_font(30, bold=True)
-    f_sub = load_font(21, bold=True)
-    f_room = load_font(20, bold=True)
-    f_sm = load_font(16, bold=False)
+    f_title = load_font(60, bold=True)
+    f_sub = load_font(42, bold=True)
+    f_room = load_font(40, bold=True)
+    f_sm = load_font(32, bold=False)
 
-    d.text((38, 22), "SƠ ĐỒ TẦNG TRỆT · KHU A — BỆNH VIỆN ĐA KHOA AN SINH", fill=(245, 244, 236), font=f_title)
-    d.text((38, 68), "CHỈ DẪN KHOA PHÒNG & LỐI THOÁT HIỂM KHẨN CẤP (CẬP NHẬT 2005)", fill=(208, 232, 218), font=f_sub)
+    d.text((76, 44), "SƠ ĐỒ TẦNG TRỆT · KHU A — BỆNH VIỆN ĐA KHOA AN SINH", fill=(245, 244, 236), font=f_title)
+    d.text((76, 136), "CHỈ DẪN KHOA PHÒNG & LỐI THOÁT HIỂM KHẨN CẤP (CẬP NHẬT 2005)", fill=(208, 232, 218), font=f_sub)
 
     # Architectural floor plan box (left 65% of canvas)
-    mx0, my0, mx1, my1 = 38, 138, 678, 696
-    d.rectangle([mx0, my0, mx1, my1], fill=(246, 244, 235), outline=(42, 54, 48), width=4)
+    mx0, my0, mx1, my1 = 76, 276, 1356, 1392
+    d.rectangle([mx0, my0, mx1, my1], fill=(238, 235, 224), outline=(36, 48, 42), width=8)
 
     # Top (North): KHOA CẤP CỨU (LOC04)
-    d.rectangle([62, 162, 654, 268], fill=(244, 216, 212), outline=(140, 38, 34), width=3)
-    d.text((220, 198), "KHOA CẤP CỨU (LỐI A & LỐI B)", fill=(140, 28, 24), font=f_sub)
+    d.rectangle([124, 324, 1308, 536], fill=(240, 210, 206), outline=(136, 32, 28), width=6)
+    d.text((440, 396), "KHOA CẤP CỨU (LỐI A & LỐI B)", fill=(134, 22, 18), font=f_sub)
 
     # Left vertical corridor: LỐI NHÂN VIÊN & BÀN ĐIỀU DƯỠNG (STAFF)
-    d.rectangle([62, 268, 174, 558], fill=(214, 230, 222), outline=(36, 64, 52), width=3)
-    d.text((104, 318), "LỐI", fill=(28, 56, 46), font=load_font(18, bold=True))
-    d.text((104, 342), "NHÂN", fill=(28, 56, 46), font=load_font(18, bold=True))
-    d.text((104, 366), "VIÊN", fill=(28, 56, 46), font=load_font(18, bold=True))
-    # Nursing desk marker
-    d.rectangle([144, 434, 172, 512], fill=(154, 114, 72), outline=(60, 44, 28), width=2)
-    d.text((68, 466), "Đ.Dưỡng", fill=(64, 46, 28), font=load_font(15, bold=True))
+    d.rectangle([124, 536, 348, 1116], fill=(208, 224, 216), outline=(30, 58, 46), width=6)
+    d.text((208, 636), "LỐI", fill=(22, 48, 38), font=load_font(36, bold=True))
+    d.text((208, 684), "NHÂN", fill=(22, 48, 38), font=load_font(36, bold=True))
+    d.text((208, 732), "VIÊN", fill=(22, 48, 38), font=load_font(36, bold=True))
+    d.rectangle([288, 868, 344, 1024], fill=(148, 106, 64), outline=(54, 38, 24), width=4)
+    d.text((136, 932), "Đ.Dưỡng", fill=(54, 38, 22), font=load_font(30, bold=True))
 
     # Middle pier + Staff cross-door opening
-    d.rectangle([174, 268, 218, 388], fill=(182, 186, 178), outline=(48, 54, 50), width=2)
-    d.rectangle([174, 432, 218, 558], fill=(182, 186, 178), outline=(48, 54, 50), width=2)
-    d.rectangle([174, 388, 218, 432], fill=(238, 234, 214), outline=(48, 54, 50), width=2)
+    d.rectangle([348, 536, 436, 776], fill=(176, 180, 172), outline=(42, 48, 44), width=4)
+    d.rectangle([348, 864, 436, 1116], fill=(176, 180, 172), outline=(42, 48, 44), width=4)
+    d.rectangle([348, 776, 436, 864], fill=(234, 230, 210), outline=(42, 48, 44), width=4)
 
     # Main Corridor (HALL)
-    d.rectangle([218, 268, 344, 558], fill=(232, 238, 228), outline=(36, 64, 52), width=3)
-    d.text((226, 362), "HÀNH", fill=(28, 56, 46), font=load_font(18, bold=True))
-    d.text((226, 388), "LANG", fill=(28, 56, 46), font=load_font(18, bold=True))
-    d.text((226, 414), "CHÍNH", fill=(28, 56, 46), font=load_font(18, bold=True))
+    d.rectangle([436, 536, 688, 1116], fill=(226, 232, 222), outline=(30, 58, 46), width=6)
+    d.text((452, 724), "HÀNH", fill=(22, 48, 38), font=load_font(36, bold=True))
+    d.text((452, 776), "LANG", fill=(22, 48, 38), font=load_font(36, bold=True))
+    d.text((452, 828), "CHÍNH", fill=(22, 48, 38), font=load_font(36, bold=True))
 
-    # Green dashed evacuation arrows positioned cleanly clear of room labels!
-    for y_arr in range(536, 290, -52):
-        d.line([(312, y_arr), (312, y_arr - 22)], fill=(26, 134, 76), width=5)
-        d.polygon([(312, y_arr - 30), (303, y_arr - 16), (321, y_arr - 16)], fill=(26, 134, 76))
-    for y_arr in range(536, 290, -56):
-        d.line([(84, y_arr), (84, y_arr - 22)], fill=(26, 134, 76), width=4)
-        d.polygon([(84, y_arr - 30), (76, y_arr - 18), (92, y_arr - 18)], fill=(26, 134, 76))
+    # Green dashed evacuation arrows
+    for y_arr in range(1072, 580, -104):
+        d.line([(624, y_arr), (624, y_arr - 44)], fill=(20, 124, 68), width=10)
+        d.polygon([(624, y_arr - 60), (606, y_arr - 32), (642, y_arr - 32)], fill=(20, 124, 68))
+    for y_arr in range(1072, 580, -112):
+        d.line([(168, y_arr), (168, y_arr - 44)], fill=(20, 124, 68), width=8)
+        d.polygon([(168, y_arr - 60), (152, y_arr - 36), (184, y_arr - 36)], fill=(20, 124, 68))
 
     # Inner Light Court (SÂN SÁNG) north of Room 101
-    d.rectangle([344, 268, 654, 404], fill=(212, 232, 206), outline=(48, 86, 56), width=3)
-    d.text((422, 326), "SÂN SÁNG NỘI BỘ", fill=(36, 82, 46), font=f_room)
+    d.rectangle([688, 536, 1308, 808], fill=(206, 226, 200), outline=(42, 80, 50), width=6)
+    d.text((844, 652), "SÂN SÁNG NỘI BỘ", fill=(28, 74, 38), font=f_room)
 
     # Room 101 (PHÒNG 101) & Storage Wing (KHO)
-    d.rectangle([344, 404, 580, 558], fill=(242, 236, 214), outline=(48, 58, 52), width=3)
-    d.text((384, 456), "PHÒNG BỆNH 101", fill=(32, 46, 40), font=f_room)
-    d.text((402, 488), "(Nội tổng hợp)", fill=(64, 76, 68), font=f_sm)
-    d.rectangle([580, 404, 654, 558], fill=(214, 210, 198), outline=(56, 60, 56), width=3)
-    d.text((594, 468), "KHO", fill=(54, 54, 50), font=f_room)
+    d.rectangle([688, 808, 1160, 1116], fill=(236, 230, 206), outline=(42, 52, 46), width=6)
+    d.text((768, 912), "PHÒNG BỆNH 101", fill=(24, 38, 32), font=f_room)
+    d.text((804, 976), "(Nội tổng hợp)", fill=(54, 66, 58), font=f_sm)
+    d.rectangle([1160, 808, 1308, 1116], fill=(208, 204, 192), outline=(48, 52, 48), width=6)
+    d.text((1188, 936), "KHO", fill=(44, 44, 40), font=f_room)
 
     # South: SẢNH TIẾP NHẬN (LOC02)
-    d.rectangle([62, 558, 654, 674], fill=(224, 234, 224), outline=(36, 64, 52), width=3)
-    d.text((220, 604), "SẢNH TIẾP NHẬN & QUẦY TRỰC", fill=(24, 58, 46), font=f_sub)
-    d.rectangle([86, 584, 188, 650], fill=(154, 114, 72), outline=(60, 44, 28), width=2)
-    d.text((104, 608), "QUẦY", fill=(248, 244, 234), font=f_sm)
+    d.rectangle([124, 1116, 1308, 1348], fill=(218, 228, 218), outline=(30, 58, 46), width=6)
+    d.text((440, 1208), "SẢNH TIẾP NHẬN & QUẦY TRỰC", fill=(20, 52, 40), font=f_sub)
+    d.rectangle([172, 1168, 376, 1300], fill=(148, 106, 64), outline=(54, 38, 24), width=4)
+    d.text((208, 1216), "QUẦY", fill=(248, 244, 234), font=f_sm)
 
     # "YOU ARE HERE" red dot on East wall of north HALL
-    d.ellipse([330, 336, 358, 364], fill=(196, 34, 28), outline=(255, 250, 240), width=3)
-    d.text((228, 294), "BẠN Ở ĐÂY", fill=(182, 26, 22), font=load_font(16, bold=True))
+    d.ellipse([660, 672, 716, 728], fill=(192, 28, 22), outline=(255, 250, 240), width=6)
+    d.text((456, 588), "BẠN Ở ĐÂY", fill=(176, 22, 18), font=load_font(32, bold=True))
 
     # Fire extinguisher icon on West wall of HALL
-    d.rectangle([220, 466, 238, 492], fill=(186, 30, 26))
+    d.rectangle([440, 932, 476, 984], fill=(180, 26, 22))
 
-    # Right legend column (wider so zero right-edge touch!)
-    lx = 698
-    d.rectangle([lx, 138, W - 30, 696], fill=(242, 239, 228), outline=(54, 68, 60), width=3)
-    d.text((lx + 20, 158), "CHÚ GIẢI KÝ HIỆU", fill=(24, 72, 56), font=f_sub)
-    d.line([(lx + 16, 194), (W - 46, 194)], fill=(96, 112, 102), width=2)
+    # Right legend column
+    lx = 1396
+    d.rectangle([lx, 276, W - 60, 1392], fill=(236, 232, 220), outline=(48, 62, 54), width=6)
+    d.text((lx + 40, 316), "CHÚ GIẢI KÝ HIỆU", fill=(20, 66, 50), font=f_sub)
+    d.line([(lx + 32, 388), (W - 92, 388)], fill=(86, 102, 92), width=4)
 
     legends = [
-        ((196, 34, 28), "circle", "Vị trí hiện tại (Hành lang)"),
-        ((26, 134, 76), "arrow", "Hướng thoát hiểm ưu tiên"),
-        ((186, 30, 26), "box", "Bình chữa cháy PCCC"),
-        ((140, 38, 34), "box", "Cửa Cấp Cứu (Lối A & B)"),
-        ((154, 114, 72), "box", "Quầy trực / Bàn điều dưỡng"),
+        ((192, 28, 22), "circle", "Vị trí hiện tại (Hành lang)"),
+        ((20, 124, 68), "arrow", "Hướng thoát hiểm ưu tiên"),
+        ((180, 26, 22), "box", "Bình chữa cháy PCCC"),
+        ((136, 32, 28), "box", "Cửa Cấp Cứu (Lối A & B)"),
+        ((148, 106, 64), "box", "Quầy trực / Bàn điều dưỡng"),
     ]
-    ly = 220
+    ly = 440
     for col, shape, lbl in legends:
         if shape == "circle":
-            d.ellipse([lx + 26, ly + 2, lx + 50, ly + 26], fill=col)
+            d.ellipse([lx + 52, ly + 4, lx + 100, ly + 52], fill=col)
         elif shape == "arrow":
-            d.line([(lx + 24, ly + 14), (lx + 52, ly + 14)], fill=col, width=5)
+            d.line([(lx + 48, ly + 28), (lx + 104, ly + 28)], fill=col, width=10)
         else:
-            d.rectangle([lx + 26, ly + 4, lx + 50, ly + 24], fill=col)
-        d.text((lx + 62, ly + 2), lbl, fill=(36, 44, 40), font=f_sm)
-        ly += 52
+            d.rectangle([lx + 52, ly + 8, lx + 100, ly + 48], fill=col)
+        d.text((lx + 124, ly + 4), lbl, fill=(26, 34, 30), font=f_sm)
+        ly += 104
 
-    d.line([(lx + 18, 500), (W - 54, 500)], fill=(96, 112, 102), width=2)
-    d.text((lx + 22, 518), "QUY ĐỊNH LƯU THÔNG:", fill=(154, 34, 28), font=f_room)
+    d.line([(lx + 36, 1000), (W - 108, 1000)], fill=(86, 102, 92), width=4)
+    d.text((lx + 44, 1036), "QUY ĐỊNH LƯU THÔNG:", fill=(148, 28, 22), font=f_room)
     rules = [
         "• Giữ thông thoáng lối cáng",
         "  rộng tối thiểu 1.7m - 3.0m.",
@@ -265,57 +263,55 @@ def make_hall_floor_map():
         "• Gọi số nội bộ 100 khi có",
         "  sự cố điện hoặc hỏa hoạn.",
     ]
-    ry = 552
+    ry = 1104
     for rl in rules:
-        d.text((lx + 22, ry), rl, fill=(42, 48, 44), font=f_sm)
-        ry += 24
+        d.text((lx + 44, ry), rl, fill=(32, 38, 34), font=f_sm)
+        ry += 48
 
-    d.text((44, H - 56), "BAN QUẢN LÝ CƠ SỞ VẬT CHẤT · BỆNH VIỆN ĐA KHOA AN SINH · MÃ BẢNG: AS-SD-T1", fill=(48, 64, 56), font=f_sm)
+    d.text((88, H - 112), "BAN QUẢN LÝ CƠ SỞ VẬT CHẤT · BỆNH VIỆN ĐA KHOA AN SINH · MÃ BẢNG: AS-SD-T1", fill=(38, 54, 46), font=f_sm)
     img.save(OUT / "hall_floor_map.png")
 
 
 def make_hall_blade_sign():
-    """Hanging double-sided enameled corridor wayfinding sign."""
-    W, H = 1024, 384
-    img = Image.new("RGB", (W, H), (22, 82, 62))
+    """Hanging double-sided enameled corridor wayfinding sign (2048x768 crisp!)."""
+    W, H = 2048, 768
+    img = Image.new("RGB", (W, H), (18, 74, 56))
     d = ImageDraw.Draw(img)
-    d.rectangle([14, 14, W - 14, H - 14], outline=(238, 240, 230), width=6)
-    d.line([(40, H // 2), (W - 40, H // 2)], fill=(190, 218, 204), width=3)
+    d.rectangle([28, 28, W - 28, H - 28], outline=(238, 240, 230), width=12)
+    d.line([(80, H // 2), (W - 80, H // 2)], fill=(190, 218, 204), width=6)
 
-    f_big = load_font(54, bold=True)
-    f_sub = load_font(34, bold=True)
+    f_big = load_font(108, bold=True)
+    f_sub = load_font(68, bold=True)
 
     # Top row: CẤP CỨU ↑
-    d.rectangle([40, 38, 128, 160], fill=(178, 34, 28))
-    d.text((64, 62), "↑", fill=(250, 248, 242), font=load_font(72, bold=True))
-    d.text((158, 52), "KHOA CẤP CỨU", fill=(252, 248, 238), font=f_big)
-    d.text((158, 118), "EMERGENCY · LỐI A", fill=(216, 236, 224), font=f_sub)
+    d.rectangle([80, 76, 256, 320], fill=(176, 30, 24))
+    d.text((128, 124), "↑", fill=(250, 248, 242), font=load_font(144, bold=True))
+    d.text((316, 104), "KHOA CẤP CỨU", fill=(252, 248, 238), font=f_big)
+    d.text((316, 236), "EMERGENCY · LỐI A", fill=(216, 236, 224), font=f_sub)
 
     # Bottom row: PHÒNG 101 · NỘI TRÚ | LỐI NHÂN VIÊN
-    d.text((48, 218), "← LỐI NHÂN VIÊN", fill=(238, 242, 232), font=load_font(40, bold=True))
-    d.text((545, 218), "PHÒNG 101 →", fill=(246, 228, 152), font=load_font(42, bold=True))
-    d.text((48, 286), "BÀN ĐIỀU DƯỠNG · LỐI B", fill=(198, 222, 210), font=load_font(26, bold=True))
-    d.text((545, 286), "KHOA NỘI TỔNG HỢP", fill=(214, 232, 220), font=load_font(26, bold=True))
+    d.text((96, 436), "← LỐI NHÂN VIÊN", fill=(238, 242, 232), font=load_font(80, bold=True))
+    d.text((1090, 436), "PHÒNG 101 →", fill=(246, 228, 152), font=load_font(84, bold=True))
+    d.text((96, 572), "BÀN ĐIỀU DƯỠNG · LỐI B", fill=(198, 222, 210), font=load_font(52, bold=True))
+    d.text((1090, 572), "KHOA NỘI TỔNG HỢP", fill=(214, 232, 220), font=load_font(52, bold=True))
 
     img.save(OUT / "hall_blade_sign.png")
 
-    # Opposite (+Y / North-facing) side seen when walking SOUTH from Emergency toward Reception!
-    img_s = Image.new("RGB", (W, H), (22, 82, 62))
+    # Opposite (+Y / North-facing) side seen when walking SOUTH from Emergency toward Reception
+    img_s = Image.new("RGB", (W, H), (18, 74, 56))
     ds = ImageDraw.Draw(img_s)
-    ds.rectangle([14, 14, W - 14, H - 14], outline=(238, 240, 230), width=6)
-    ds.line([(40, H // 2), (W - 40, H // 2)], fill=(190, 218, 204), width=3)
+    ds.rectangle([28, 28, W - 28, H - 28], outline=(238, 240, 230), width=12)
+    ds.line([(80, H // 2), (W - 80, H // 2)], fill=(190, 218, 204), width=6)
 
-    # Top row: SẢNH TIẾP NHẬN ↑ (straight ahead south!)
-    ds.rectangle([40, 38, 128, 160], fill=(38, 118, 86))
-    ds.text((64, 62), "↑", fill=(250, 248, 242), font=load_font(72, bold=True))
-    ds.text((158, 52), "SẢNH TIẾP NHẬN", fill=(252, 248, 238), font=f_big)
-    ds.text((158, 118), "QUẦY TRỰC · LỐI RA CỔNG", fill=(216, 236, 224), font=f_sub)
+    ds.rectangle([80, 76, 256, 320], fill=(34, 112, 80))
+    ds.text((128, 124), "↑", fill=(250, 248, 242), font=load_font(144, bold=True))
+    ds.text((316, 104), "SẢNH TIẾP NHẬN", fill=(252, 248, 238), font=f_big)
+    ds.text((316, 236), "QUẦY TRỰC · LỐI RA CỔNG", fill=(216, 236, 224), font=f_sub)
 
-    # Bottom row (when facing SOUTH: East / Room 101 is LEFT, West / Staff is RIGHT!)
-    ds.text((48, 218), "← PHÒNG 101", fill=(246, 228, 152), font=load_font(42, bold=True))
-    ds.text((518, 218), "LỐI NHÂN VIÊN →", fill=(238, 242, 232), font=load_font(40, bold=True))
-    ds.text((48, 286), "KHOA NỘI TỔNG HỢP", fill=(214, 232, 220), font=load_font(26, bold=True))
-    ds.text((518, 286), "BÀN ĐIỀU DƯỠNG · LỐI B", fill=(198, 222, 210), font=load_font(26, bold=True))
+    ds.text((96, 436), "← PHÒNG 101", fill=(246, 228, 152), font=load_font(84, bold=True))
+    ds.text((1036, 436), "LỐI NHÂN VIÊN →", fill=(238, 242, 232), font=load_font(80, bold=True))
+    ds.text((96, 572), "KHOA NỘI TỔNG HỢP", fill=(214, 232, 220), font=load_font(52, bold=True))
+    ds.text((1036, 572), "BÀN ĐIỀU DƯỠNG · LỐI B", fill=(198, 222, 210), font=load_font(52, bold=True))
 
     img_s.save(OUT / "hall_blade_sign_south.png")
 
@@ -500,31 +496,29 @@ def make_staff_cork_backdrop():
 
 
 def make_staff_bed_board():
-    """Enameled Vietnamese Ward Bed Occupancy & Shift Status Board for STAFF west wall.
-    Calibrated matte hospital enamel tone so table grid stays 100% legible under Layer-B T8 lighting!"""
-    W, H = 1024, 768
-    img = Image.new("RGB", (W, H), (192, 198, 186))
+    """Enameled Vietnamese Ward Bed Occupancy & Shift Status Board for STAFF west wall (2048x1536 crisp!)."""
+    W, H = 2048, 1536
+    img = Image.new("RGB", (W, H), (190, 196, 184))
     d = ImageDraw.Draw(img)
 
-    d.rectangle([0, 0, W, 104], fill=(22, 74, 56))
-    d.rectangle([12, 12, W - 12, H - 12], outline=(28, 66, 52), width=5)
+    d.rectangle([0, 0, W, 208], fill=(20, 68, 50))
+    d.rectangle([24, 24, W - 24, H - 24], outline=(24, 62, 48), width=10)
 
-    f_hdr = load_font(33, bold=True)
-    f_sub = load_font(20, bold=True)
-    f_tbl = load_font(19, bold=True)
+    f_hdr = load_font(66, bold=True)
+    f_sub = load_font(40, bold=True)
+    f_tbl = load_font(38, bold=True)
 
-    d.text((40, 18), "BẢNG THEO DÕI GIƯỜNG BỆNH · KHU A — TẦNG TRỆT", fill=(232, 234, 224), font=f_hdr)
-    d.text((40, 64), "KHOA NỘI TỔNG HỢP · CẬP NHẬT CA TRỰC ĐÊM 18/11/2005", fill=(188, 216, 200), font=f_sub)
+    d.text((80, 36), "BẢNG THEO DÕI GIƯỜNG BỆNH · KHU A — TẦNG TRỆT", fill=(236, 238, 228), font=f_hdr)
+    d.text((80, 128), "KHOA NỘI TỔNG HỢP · CẬP NHẬT CA TRỰC ĐÊM 18/11/2005", fill=(192, 220, 204), font=f_sub)
 
-    # Table grid (generous right column so zero clipping, 100% CH01 canon-pure — zero CH02 store spoilers!)
-    tx0, ty0, tx1, ty1 = 36, 128, W - 36, 650
-    cols_x = [tx0, 182, 318, 504, 706, tx1]
+    tx0, ty0, tx1, ty1 = 72, 256, W - 72, 1300
+    cols_x = [tx0, 364, 636, 1008, 1412, tx1]
     headers = ["BUỒNG", "CHỈ TIÊU", "HIỆN DIỆN", "Y TÁ TRỰC", "GHI CHÚ CA"]
-    d.rectangle([tx0, ty0, tx1, ty0 + 54], fill=(164, 182, 170), outline=(30, 48, 40), width=3)
+    d.rectangle([tx0, ty0, tx1, ty0 + 108], fill=(160, 178, 166), outline=(26, 44, 36), width=6)
     for i, h in enumerate(headers):
-        d.text((cols_x[i] + 12, ty0 + 16), h, fill=(18, 38, 30), font=f_sub)
+        d.text((cols_x[i] + 24, ty0 + 32), h, fill=(14, 34, 26), font=f_sub)
         if i > 0:
-            d.line([(cols_x[i], ty0), (cols_x[i], ty1)], fill=(44, 60, 52), width=3)
+            d.line([(cols_x[i], ty0), (cols_x[i], ty1)], fill=(38, 54, 46), width=6)
 
     rows = [
         ("PHÒNG 101",  "03 giường", "02 · 01 chuyển", "ĐD. T. T. Lan", "Đối chiếu phiếu F101"),
@@ -534,20 +528,20 @@ def make_staff_bed_board():
         ("TRẠM TRỰC",  "Nội bộ",    "Trực hành lang", "Điều dưỡng",    "Bàn giao sổ đúng giờ"),
         ("CẤP CỨU",    "02 cáng",   "Trực 24/24",     "Tổ trực đêm",   "Giữ thông lối A & B"),
     ]
-    ry = ty0 + 54
+    ry = ty0 + 108
     row_h = (ty1 - ry) // len(rows)
     for idx, rdata in enumerate(rows):
-        bg = (204, 209, 198) if idx % 2 == 0 else (188, 195, 184)
-        d.rectangle([tx0, ry, tx1, ry + row_h], fill=bg, outline=(56, 70, 62), width=2)
+        bg = (202, 207, 196) if idx % 2 == 0 else (186, 193, 182)
+        d.rectangle([tx0, ry, tx1, ry + row_h], fill=bg, outline=(48, 62, 54), width=4)
         for ci, val in enumerate(rdata):
-            col = (142, 24, 20) if "F101" in val else (22, 34, 48)
-            d.text((cols_x[ci] + 12, ry + 24), val, fill=col, font=f_tbl)
+            col = (138, 20, 16) if "F101" in val else (18, 28, 42)
+            d.text((cols_x[ci] + 24, ry + 48), val, fill=col, font=f_tbl)
             if ci > 0:
-                d.line([(cols_x[ci], ry), (cols_x[ci], ry + row_h)], fill=(56, 70, 62), width=2)
+                d.line([(cols_x[ci], ry), (cols_x[ci], ry + row_h)], fill=(48, 62, 54), width=4)
         ry += row_h
 
-    d.text((40, 676), "LƯU Ý: Mọi thay đổi số giường kê tạm phải lập phiếu bổ sung có chữ ký điều dưỡng trực.", fill=(28, 42, 36), font=f_sub)
-    d.text((40, 712), "BỆNH VIỆN ĐA KHOA AN SINH · KHU A", fill=(52, 66, 58), font=load_font(19, bold=True))
+    d.text((80, 1352), "LƯU Ý: Mọi thay đổi số giường kê tạm phải lập phiếu bổ sung có chữ ký điều dưỡng trực.", fill=(22, 36, 30), font=f_sub)
+    d.text((80, 1424), "BỆNH VIỆN ĐA KHOA AN SINH · KHU A", fill=(44, 58, 50), font=load_font(38, bold=True))
     img.save(OUT / "staff_bed_board.png")
 
 
