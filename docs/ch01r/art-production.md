@@ -2,7 +2,7 @@
 
 ## Phạm vi
 
-Đợt nâng cấp dựa trên Campus-v1 và hướng dẫn mỹ thuật của Core 05 v3.3.1. Các điểm chính là cổng phụ và sân trước LOC01, quầy tiếp nhận LOC02, hành lang STAFF, Phòng 101 và sân sáng LOC03. Dàn dựng B03 theo [walkthrough B01–B08 (lưu trữ)](../archive/ch01-history/walkthrough-gameplay-B01-B08-investigation-v1.md) và DEC-CH01R-04 (mốc trước Core v3.6.2). Lan ghi sổ phía sau quầy, ngẩng lên khi Minh đến gần và tiếp tục cảnh thoại khi người chơi chủ động tương tác.
+Đợt nâng cấp dựa trên Campus-v1 và hướng dẫn mỹ thuật của Core 05 v3.3.1. Các điểm chính là cổng phụ và sân trước LOC01, quầy tiếp nhận LOC02, hành lang STAFF, Phòng 101 và sân sáng LOC03. Dàn dựng B03 theo walkthrough B01–B08 mốc trước Core v3.6.2 *(lưu trữ Git `345034c`: `docs/archive/ch01-history/walkthrough-gameplay-B01-B08-investigation-v1.md`; hợp đồng hiện hành tại [Core 04](../04_Level_Chapter_Design.docx))* và DEC-CH01R-04. Lan ghi sổ phía sau quầy, ngẩng lên khi Minh đến gần và tiếp tục cảnh thoại khi người chơi chủ động tương tác.
 
 ## Hạng mục đã đưa vào bản dựng
 
@@ -28,16 +28,18 @@ Sáu mẫu mesh và hướng dẫn tái tạo nằm trong [bộ dựng Blender](
 
 ## Kiểm chứng trên Windows
 
-- Bản Windows x64 Release dùng Unity 6000.3.28f1, URP 17.3, dung lượng 983.595.332 byte. [Định danh Assembly và scene](../../output/ch01-art-production/windows/build-identity.txt).
-- Tạo cảnh additive, bake thành công 399 Light Probe ở mỗi lớp R/B, tính occlusion cho bootstrap và tám vùng. Sau bake, tinh chỉnh ghế, tư thế, khung máy và vật liệu khay tại LOC02, rồi dựng lại player và kiểm trên đúng bản bàn giao. [Log bake](../../output/ch01-art-production/gen-final/generate-scenes.log) · [Tinh chỉnh LOC02](../../output/ch01-art-production/gen-final/seat-iteration.log).
-- Module QA trên Intel Arc, D3D12, Medium 1920 × 1080 đạt PASS. Log ghi nhận ba nhánh F101, 30 lượt đổi lớp được chấp nhận, 30 lượt bị chặn, 10 lượt nạp lại, chế độ đọc lớn, tắt âm và giảm chuyển động. Ca nhân vật kiểm ba LOD và 150 lượt cập nhật khẩu hình trong lúc phát thoại. Cảnh B03 được chụp trong game ở tư thế viết sổ và ở máy quay đoạn thoại. [Module QA](../../output/ch01-art-production/module-tested/gameplay.txt) · [Lan B03](../../output/ch01-art-production/ch01-lan-b03.jpg).
-- Input QA đạt PASS cho ba nhánh F101 và hai lối thoát CH02. Tuyến Bác bỏ đi bằng bàn phím và chuột từ AP00 qua B01–B08 đến CH02. Cửa Phòng 101 giữ đúng độ hé khi tải hoặc dỡ vùng, sau đó mở được từ hành lang STAFF. Bài thử 100 lượt soi hai mặt và soi xiên kết thúc với 0 mesh và 0 material giấy còn sống. [Input QA](../../output/ch01-art-production/input-tested/gameplay.txt) · [Cảnh Lan từ tuyến chơi](../../output/ch01-art-production/input-tested/walkthrough-lan-cinematic.png).
-- Ảnh chụp khi cầm E10a, soi xiên AS-05B và ghi F101 cho thấy vật liệu ở khoảng cách thao tác. [E10a](../../output/ch01-art-production/input-tested/walkthrough-e10a-letter.png) · [AS-05B](../../output/ch01-art-production/module-tested/ch01r-raking-obscard-back.png) · [F101](../../output/ch01-art-production/input-tested/f101-signed-100.png).
-- Tỷ lệ điểm ảnh có luma hiển thị dưới 5% giảm từ khoảng 70% xuống 45% ở góc Phòng 101 lớp R và từ 70% xuống 62% ở cổng phụ. Chỉ số lấy từ ảnh cùng góc đã quy về 625 × 352, dùng để so mức mất chi tiết trong vùng tối. Qua kính quầy B có thể thấy vách gỗ, kệ hồ sơ và vùng bàn dưới đèn. [Đối chiếu trước và sau](../../output/ch01-art-production/ch01-truoc-sau.jpg) · [Số đo ảnh](../../output/ch01-art-production/luma-comparison.json).
+*(Lưu ý: các đường dẫn `output/ch01-art-production/...` bên dưới là bản xuất build cục bộ nằm trong `.gitignore`, không phải tệp theo dõi trên Git.)*
+
+- Bản Windows x64 Release dùng Unity 6000.3.28f1, URP 17.3, dung lượng 983.595.332 byte. Định danh Assembly và scene: `output/ch01-art-production/windows/build-identity.txt`.
+- Tạo cảnh additive, bake thành công 399 Light Probe ở mỗi lớp R/B, tính occlusion cho bootstrap và tám vùng. Sau bake, tinh chỉnh ghế, tư thế, khung máy và vật liệu khay tại LOC02, rồi dựng lại player và kiểm trên đúng bản bàn giao (`output/ch01-art-production/gen-final/generate-scenes.log`, `seat-iteration.log`).
+- Module QA trên Intel Arc, D3D12, Medium 1920 × 1080 đạt PASS. Log ghi nhận ba nhánh F101, 30 lượt đổi lớp được chấp nhận, 30 lượt bị chặn, 10 lượt nạp lại, chế độ đọc lớn, tắt âm và giảm chuyển động. Ca nhân vật kiểm ba LOD và 150 lượt cập nhật khẩu hình trong lúc phát thoại. Cảnh B03 được chụp trong game ở tư thế viết sổ và ở máy quay đoạn thoại (`output/ch01-art-production/module-tested/gameplay.txt`, `ch01-lan-b03.jpg`).
+- Input QA đạt PASS cho ba nhánh F101 và hai lối thoát CH02. Tuyến Bác bỏ đi bằng bàn phím và chuột từ AP00 qua B01–B08 đến CH02. Cửa Phòng 101 giữ đúng độ hé khi tải hoặc dỡ vùng, sau đó mở được từ hành lang STAFF. Bài thử 100 lượt soi hai mặt và soi xiên kết thúc với 0 mesh và 0 material giấy còn sống (`output/ch01-art-production/input-tested/gameplay.txt`, `walkthrough-lan-cinematic.png`).
+- Ảnh chụp khi cầm E10a, soi xiên AS-05B và ghi F101 cho thấy vật liệu ở khoảng cách thao tác (`output/ch01-art-production/input-tested/walkthrough-e10a-letter.png`, `module-tested/ch01r-raking-obscard-back.png`, `input-tested/f101-signed-100.png`).
+- Tỷ lệ điểm ảnh có luma hiển thị dưới 5% giảm từ khoảng 70% xuống 45% ở góc Phòng 101 lớp R và từ 70% xuống 62% ở cổng phụ. Chỉ số lấy từ ảnh cùng góc đã quy về 625 × 352, dùng để so mức mất chi tiết trong vùng tối. Qua kính quầy B có thể thấy vách gỗ, kệ hồ sơ và vùng bàn dưới đèn (`output/ch01-art-production/ch01-truoc-sau.jpg`, `luma-comparison.json`).
 
 ## Hiệu năng Intel Arc iGPU
 
-Lượt đối chứng dùng Windows x64 Release, Core Ultra 7 155H và Intel Arc iGPU, D3D12, Medium 1920 × 1080, render scale 0,88 và VSync tắt. Mỗi hiệu ứng được đo cùng góc camera theo thứ tự bật, tắt, tắt, bật. Mỗi đoạn có 0,9 giây ổn định và 2,4 giây lấy mẫu. Bảng dùng 3.537 khung có focus từ bản mỹ thuật trước bản sửa trạng thái cửa khi tải vùng. [Số đo từng khung](../../output/ch01-art-production/benchmark-weather/frames.csv) · [Thống kê GPU, CPU và thời gian khung](../../output/ch01-art-production/benchmark-weather/stage-summary.json).
+Lượt đối chứng dùng Windows x64 Release, Core Ultra 7 155H và Intel Arc iGPU, D3D12, Medium 1920 × 1080, render scale 0,88 và VSync tắt. Mỗi hiệu ứng được đo cùng góc camera theo thứ tự bật, tắt, tắt, bật. Mỗi đoạn có 0,9 giây ổn định và 2,4 giây lấy mẫu. Bảng dùng 3.537 khung có focus từ bản mỹ thuật trước bản sửa trạng thái cửa khi tải vùng (`output/ch01-art-production/benchmark-weather/frames.csv`, `stage-summary.json`).
 
 | Hiệu ứng | GPU trung vị bật / tắt (ms) | GPU P95 bật / tắt (ms) |
 | --- | ---: | ---: |
@@ -49,7 +51,7 @@ Lượt đối chứng dùng Windows x64 Release, Core Ultra 7 155H và Intel Ar
 
 Chênh lệch nhỏ ở mưa, giọt mái và gợn nước nằm trong dao động lấy mẫu. Hàng rèm dùng chế độ giảm chuyển động tại góc Phòng 101. P95 ở các góc cố định dùng để đánh giá mỗi thành phần môi trường.
 
-Benchmark trên bản bàn giao đi hết tuyến CH01 đến CH02. Trong đoạn CH01, Unity xác nhận focus ở 128/2.559 khung đo được. Cổng 60 fps toàn tuyến còn mở. [Kết quả chạy tuyến](../../output/ch01-art-production/route-tested/result.txt) · [Số khung có focus](../../output/ch01-art-production/route-tested/stage-summary.json).
+Benchmark trên bản bàn giao đi hết tuyến CH01 đến CH02. Trong đoạn CH01, Unity xác nhận focus ở 128/2.559 khung đo được. Cổng 60 fps toàn tuyến còn mở (`output/ch01-art-production/route-tested/result.txt`, `stage-summary.json`).
 
 ## Duyệt mỹ thuật
 

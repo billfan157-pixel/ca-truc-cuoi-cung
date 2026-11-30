@@ -10,7 +10,7 @@ description: >-
 
 - Tra `CAN01–09`, `WR01–08`, nhân vật và `END01–04` từ nguồn canon Core v3.6.2 (`DEC-V31–V361`, `DEC-VO-01`). [Core 02](../../../docs/02_Narrative_Bible.docx)
 - Đối chiếu ngữ cảnh vật lý, thời kỳ và nguồn vật chứng, rồi tra beat, cách gặp manh mối, điều kiện và fallback của cảnh. [Core 03](../../../docs/03_World_Architecture_Bible.docx), [Core 04](../../../docs/04_Level_Chapter_Design.docx)
-- Đọc `07/Timeline`, `Reveal order`, `Plot twists`, `Foreshadowing`, `Payoff`, `Patients`, `Voice Bible & Barks` và `Canon checks` theo phạm vi. `07/Dialogue` (cùng `Runtime Display Copy (Silent Mode)` và [dialogue_silent_exploration_runtime.json](../../../docs/dialogue_silent_exploration_runtime.json)) là văn bản chính cho UI/VO/subtitle (82/143 dòng thu VO; 28 `INNER_SUB_SILENT`; 12 `CUT_TO_JOURNAL`). Kiểm DEC/LOCK bị tác động và `Narrative QA`, `QA` cùng ID.
+- Đọc nhanh [canon-quickref.md](../../../docs/reference/canon-quickref.md) và [active-decisions.md](../../../docs/reference/active-decisions.md) hoặc chạy `python docs/agent/project_docs.py brief <ID>` / `search "<từ khóa>"` để kiểm không sót DEC kế thừa. Tra nguồn gốc tại `07/Timeline`, `Reveal order`, `Plot twists`, `Foreshadowing`, `Payoff`, `Patients`, `Voice Bible & Barks` và `Canon checks`. `07/Dialogue` (cùng `Runtime Display Copy (Silent Mode)` và [dialogue_silent_exploration_runtime.json](../../../docs/dialogue_silent_exploration_runtime.json)) là văn bản chính cho UI/VO/subtitle (82/143 dòng thu VO; 28 `INNER_SUB_SILENT`; 12 `CUT_TO_JOURNAL`). Kiểm DEC/LOCK bị tác động và `Narrative QA`, `QA` cùng ID.
 
 ## Soạn và tích hợp
 

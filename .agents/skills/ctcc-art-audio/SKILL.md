@@ -9,7 +9,7 @@ description: >-
 ## Nguồn cho task
 
 - Dùng §1, §4–6 cho mốc thời gian, vật liệu và mức độ xác thực V/I/F/U. Đọc tiêu chí asset-ready, visual language, ENV/CHR/PROP kits, cue, mixer và naming. [Core 03](../../../docs/03_World_Architecture_Bible.docx), [Core 05](../../../docs/05_Art_Audio_Bible.docx)
-- Tra `07/Assets`, `Research`, `Dialogue`, `Events` và QA liên quan theo ID. Đọc beat/layer nơi prop hoặc cue xuất hiện. [Core 04](../../../docs/04_Level_Chapter_Design.docx)
+- Tra `07/Assets`, `Research`, `Dialogue`, `Events` và QA liên quan qua `python docs/agent/project_docs.py brief <ID>` hoặc `search`. Đối chiếu register `R01–R41` ([research.md](../../../docs/prototype/research.md)), `R42–R50` ([research-r42-r50-art-direction.md](../../../docs/operations/research-r42-r50-art-direction.md)), quy trình âm thanh ([audio-research-and-pipeline.md](../../../docs/operations/audio-research-and-pipeline.md)), bản đồ pipeline ([codebase-map.md](../../../docs/reference/codebase-map.md)) và [ThirdPartyNotices.md](../../../Prototype/ThirdPartyNotices.md). Đọc beat/layer nơi prop hoặc cue xuất hiện tại [Core 04](../../../docs/04_Level_Chapter_Design.docx).
 
 ## Thực hiện
 

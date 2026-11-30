@@ -1,0 +1,26 @@
+#!/bin/sh
+# CTCC Documentation & SSoT Governance Pre-Commit Hook
+# Installed via: git config core.hooksPath .githooks
+
+set -e
+
+CHANGED=$(git diff --cached --name-only --diff-filter=ACMRD)
+if [ -z "$CHANGED" ]; then
+    exit 0
+fi
+
+NEEDS_AUDIT=0
+for path in $CHANGED; do
+    case "$path" in
+        docs/*|AGENTS.md|README.md|.agents/*|Prototype/ThirdPartyNotices.md)
+            NEEDS_AUDIT=1
+            break
+            ;;
+    esac
+done
+
+if [ "$NEEDS_AUDIT" -eq 1 ]; then
+    echo "[CTCC pre-commit] Đang chạy cổng kiểm toàn vẹn tài liệu (check + audit-docs)..."
+    python docs/agent/project_docs.py check
+    python docs/agent/project_docs.py audit-docs
+fi
