@@ -26,13 +26,26 @@ namespace CTCC.Editor
                     PlaceBlenderModel("CTCC_LOC02_S1Door", s1Group, new Vector3(0.03f, 0f, 0f), 0f, pairRB: true, castShadows: true);
                 }
                 zones["LOC02"].region.upperConnectors = new[] { s1Group.gameObject };
-                grade.region.upperConnectors = new[]
+                // Hero sculpted 1987 double-leaf doors for S3 (Khu B timber stairwell door) & S2 (B1 industrial steel service door) — replaces solid flat cubes in LOC04!
+                Transform s3Group = Group("S3 · Khu B", grade.permanent, new Vector3(4f, 0f, 22.02f));
+                var s3Col = Box("S3 · Khu B collider", new Vector3(0f, 1.2f, 0f), new Vector3(2.65f, 2.4f, .12f),
+                    Mat("WoodDoorR"), s3Group, solid: true);
+                if (art)
                 {
-                    Box("S3 · Khu B", new(4, 1.2f, 22.02f), new(2.65f, 2.4f, .12f),
-                        Mat("WoodDoorR"), grade.permanent, solid: true)
-                };
-                grade.region.serviceConnector = Box("S2 · Kỹ thuật B1", new(7, 1.2f, 22.02f), new(2.65f, 2.4f, .12f),
-                    Mat("MetalOld"), grade.permanent, solid: true);
+                    s3Col.GetComponent<Renderer>().enabled = false;
+                    PlaceBlenderModel("CTCC_LOC02_S1Door", s3Group, new Vector3(0f, 0f, -0.02f), 90f, pairRB: true, castShadows: false);
+                }
+                grade.region.upperConnectors = new[] { s3Group.gameObject };
+
+                Transform s2Group = Group("S2 · Kỹ thuật B1", grade.permanent, new Vector3(7f, 0f, 22.02f));
+                var s2Col = Box("S2 · Kỹ thuật B1 collider", new Vector3(0f, 1.2f, 0f), new Vector3(2.65f, 2.4f, .12f),
+                    Mat("MetalOld"), s2Group, solid: true);
+                if (art)
+                {
+                    s2Col.GetComponent<Renderer>().enabled = false;
+                    PlaceBlenderModel("CTCC_LOC04_ServiceDoor", s2Group, new Vector3(0f, 0f, -0.02f), 0f, pairRB: true, castShadows: false);
+                }
+                grade.region.serviceConnector = s2Group.gameObject;
             }
 
             // S1 is the independent public core. The emergency transfer stair joins the same ward,
@@ -49,6 +62,9 @@ namespace CTCC.Editor
             Deck(upper, "S1 · Archive landing", ArchiveLevel, -16.2f, -13.5f, 33.25f, 38.15f, true);
             Deck(upper, "S1 · Archive bridge", ArchiveLevel, -13.5f, -3.5f, 35.45f, 38.15f, true);
 
+            // Campus V2.0 Structural Stairwell Enclosures & Balustrades (eliminates ALL unguarded 4m-8m drops & black voids in S1/S3!)
+            BuildUpperStairwellEnclosures(upper);
+
             RoomShell(upper, "LOC05 · Khu B", WardLevel, 3.6f, -3.5f, 7.5f, 32.1f, 38.2f,
                 southDoor: 4f, northDoor: 4f, westDoor: 37.05f, secondWestDoor: 34.35f);
             RoomShell(upper, "LOC06 · Phòng trực", WardLevel, 3.6f, 2.6f, 5.4f, 38.2f, 47.1f,
@@ -58,17 +74,32 @@ namespace CTCC.Editor
             RoomShell(upper, "LOC08 · Giám đốc", ArchiveLevel, 3.3f, 3.5f, 8.5f, 29.5f, 35.5f,
                 westDoor: 32.3f);
             var loc08GateRoot = Group("LOC08 · Khóa G05", upper);
-            Box("LOC08 G05 door panel", new(3.5f, ArchiveLevel + 1.225f, 32.3f),
+            var loc08GateCol = Box("LOC08 G05 door panel", new(3.5f, ArchiveLevel + 1.225f, 32.3f),
                 new(.16f, 2.45f, 1.80f), Mat("MetalOld"), loc08GateRoot, solid: true);
+            if (art)
+            {
+                loc08GateCol.GetComponent<Renderer>().enabled = false;
+                staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_DirectorDoor", loc08GateRoot, new Vector3(3.5f, ArchiveLevel, 32.3f), 90f, pairRB: true, scale: new Vector3(1.50f, 1f, 1f), castShadows: false));
+                Sign("LOC08 Director Plaque", "Sign_LOC08_Director", new Vector3(3.38f, ArchiveLevel + 2.62f, 32.3f), Vector3.left, new Vector2(1.45f, 0.36f), upper, metalBacking: true);
+            }
             CapsuleTarget("LOC08_GATE", "Cửa Phòng Hành chính",
                 new(3.32f, ArchiveLevel + 1.25f, 32.3f), new(.36f, .95f, 1.35f), loc08GateRoot);
 
             // LOC08 Administrative Threshold Desk & CH05 -> CH06 Handoff (CP03 / AP11, stops before CH06!)
             var loc08Handoff = Group("LOC08 · CH05 Handoff Desk", upper, new(6.85f, ArchiveLevel, 32.3f));
-            Box("LOC08 admin desk", new(0f, .44f, 0f), new(.90f, .88f, 1.75f), Mat("Wood"), loc08Handoff, solid: true, isStatic: true);
+            var loc08DeskCol = Box("LOC08 admin desk", new(0f, .44f, 0f), new(.90f, .88f, 1.75f), Mat("Wood"), loc08Handoff, solid: true, isStatic: true);
             Box("LOC08 report binder", new(-.12f, .905f, 0f), new(.36f, .05f, .48f), Mat("KraftPaper"), loc08Handoff, solid: false, isStatic: true);
             if (art)
             {
+                loc08DeskCol.GetComponent<Renderer>().enabled = false;
+                staticArchitecture.Add(PlaceBlenderModel("CTCC_LOC08_AdminDesk", loc08Handoff, Vector3.zero, 0f, pairRB: true, castShadows: false));
+                staticArchitecture.Add(PlaceBlenderModel("CTCC_STAFF_NurseChair", loc08Handoff, new Vector3(0.72f, 0f, 0f), -90f, pairRB: true, castShadows: false));
+                staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_FluorescentFixture", upper, new Vector3(6.0f, ArchiveLevel + 3.26f, 32.3f), 0f, pairRB: true, castShadows: false));
+                // Campus V2.0 Director Office Furnishings (clear of AP11 & CH05_HANDOFF!)
+                staticArchitecture.Add(PlaceBlenderPart("CTCC_PROP_AdminOfficeSet", "GlassBookcase", upper, new Vector3(6.2f, ArchiveLevel, 35.18f), 0f, pairRB: true));
+                staticArchitecture.Add(PlaceBlenderPart("CTCC_PROP_AdminOfficeSet", "GuestSofaSet", upper, new Vector3(5.6f, ArchiveLevel, 30.25f), 180f, pairRB: true));
+                staticArchitecture.Add(PlaceBlenderPart("CTCC_PROP_AdminOfficeSet", "SteelSafe", upper, new Vector3(8.05f, ArchiveLevel, 34.75f), 90f, pairRB: true));
+                staticArchitecture.Add(PlaceBlenderPart("CTCC_PROP_AdminOfficeSet", "FilingCabinet", upper, new Vector3(8.05f, ArchiveLevel, 30.35f), 90f, pairRB: true));
                 // Phase 3 H08 Recovery blotter on south clear half of LOC08 desk (zero overlap with binder at z=0!)
                 var loc08Blotter = PlaceBlenderModel("CTCC_PROP_Loc08RecoveryBlotter", loc08Handoff,
                     new Vector3(-0.04f, 0.881f, -0.52f), 0f, pairRB: false, castShadows: false);
@@ -98,14 +129,24 @@ namespace CTCC.Editor
             if (multiScene) zones["LOC05"].region.archiveExitDoor = gate;
             else world.archiveExitDoor = gate;
 
-            RoomShell(service, "LOC09 · Kỹ thuật", BasementLevel, 3.1f, 4.5f, 10.5f, 31.1f, 45.5f,
+            // B1 clear height = 3.025m -> ceiling slab top sits at y = -0.175m (1.5cm BELOW -0.16m campus lawn — zero lawn protrusion!)
+            const float b1Height = 3.025f;
+            RoomShell(service, "LOC09 · Kỹ thuật", BasementLevel, b1Height, 4.5f, 10.5f, 31.1f, 45.5f,
                 southDoor: 7f, westDoor: 39f, eastDoor: 42f);
-            RoomShell(service, "LOC10 · Nhà xác", BasementLevel, 3.1f, -1.5f, 4.5f, 36f, 42f, eastDoor: 39f);
+            RoomShell(service, "LOC10 · Nhà xác", BasementLevel, b1Height, -1.5f, 4.5f, 36f, 42f, eastDoor: 39f);
             // W-Q04: Discreet West service door in LOC10 leading toward independent rear morgue ramp (clear of dry cabinet at z=39, locked, never connects to public lobby or Khu C!)
             Box("LOC10 · Cửa dịch vụ nhà xác (khóa)", new(-1.42f, BasementLevel + 1.15f, 40.95f),
                 new(.12f, 2.30f, 1.32f), Mat("MetalOld"), service, solid: true, isStatic: true);
             if (art)
+            {
                 Sign("Morgue service sign", "Sign_MorgueService", new(-1.35f, BasementLevel + 2.55f, 40.95f), Vector3.right, new(1.15f, 0.34f), service);
+                Sign("Morgue room sign", "Sign_B1_Morgue", new(4.36f, BasementLevel + 2.68f, 39.0f), Vector3.left, new(1.45f, 0.36f), service, metalBacking: true);
+                // Campus V2.0 Authentic Morgue Equipment (6-bay brushed stainless refrigerated cold bank + stainless prep/autopsy table!)
+                Surface("LOC10 Morgue Ceramic Floor", new Vector3(1.5f, BasementLevel + 0.004f, 39.0f), new Vector3(5.8f, 0.008f, 5.8f), "LabCeramicTileR", "LabCeramicTileB", tile: 1.6f, isStatic: true, parent: service);
+                staticArchitecture.Add(PlaceBlenderModel("CTCC_PROP_MorgueColdBank", service, new Vector3(1.65f, BasementLevel, 37.18f), 180f, pairRB: true, castShadows: false));
+                staticArchitecture.Add(PlaceBlenderModel("CTCC_PROP_AutopsyTable", service, new Vector3(2.15f, BasementLevel, 40.68f), 90f, pairRB: true, castShadows: false));
+                Decal("LOC10_DrainStain", "DrainStain", new Vector3(2.15f, BasementLevel + 0.015f, 40.68f), Vector3.up, 2.2f, 1.4f, 0.14f, service, 0.78f);
+            }
 
             var morgueLock = Box("Cabinet wing lock", new(4.5f, BasementLevel + 1.19f, 39),
                 new(.10f, 2.38f, 1.80f), Mat("MetalOld"), service, solid: true);
@@ -113,16 +154,40 @@ namespace CTCC.Editor
 
             // LOC11 opens North (x=12.5, z=45) to the B1 exterior perimeter inspection gallery so E05b (2004 sealed rear door)
             // is directly observable from R BEFORE G06 while keeping LOC12's G06 door and 2004 sealed east wall 100% impenetrable!
-            RoomShell(service, "LOC11 · Tiền sảnh C", BasementLevel, 3.1f, 10.5f, 14.5f, 39f, 45f,
+            RoomShell(service, "LOC11 · Tiền sảnh C", BasementLevel, b1Height, 10.5f, 14.5f, 39f, 45f,
                 northDoor: 12.5f, westDoor: 42f, eastDoor: 42f);
-            RoomShell(service, "LOC12 · Khu C", BasementLevel, 3.1f, 14.5f, 34.5f, 35f, 49f, westDoor: 42f);
-            WallStrip(service, "LOC12 · Cửa khóa ngoài G06", BasementLevel, 2.3f, false, 14.5f, 41.1f, 42.9f);
+            RoomShell(service, "LOC12 · Khu C", BasementLevel, b1Height, 14.5f, 34.5f, 35f, 49f, westDoor: 42f);
+            // Solid impenetrable G06 security door collider (isStatic: false so Umbra Occlusion NEVER blocks view through wire-glass into LOC12!)
+            var g06Col = Box("LOC12 · Cửa khóa ngoài G06", new(14.5f, BasementLevel + 1.25f, 42.0f), new(.18f, 2.50f, 1.84f), Mat("MetalOld"), service, solid: true, isStatic: false);
+            if (art)
+            {
+                g06Col.GetComponent<Renderer>().enabled = false;
+                staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_GlazedSecurityDoor", service, new Vector3(14.5f, BasementLevel, 42.0f), 90f, pairRB: true, scale: new Vector3(0.76f, 0.90f, 1f), castShadows: false));
+                Sign("B1 Wing C Hazard Plaque", "Sign_B1_WingC_Warn", new Vector3(14.34f, BasementLevel + 2.48f, 42.0f), Vector3.left, new Vector2(1.55f, 0.38f), service, metalBacking: true);
+                // B1 Technical & Wing C Overhead MEP Pipe Racks, Booster Pump Skid & Fire Soot Storytelling!
+                staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_BoosterPumpSkid", service, new Vector3(8.95f, BasementLevel, 32.35f), 180f, pairRB: true, castShadows: false));
+                foreach (float pz in new[] { 34.2f, 38.2f, 42.2f })
+                    staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_B1PipeRack", service, new Vector3(7.5f, BasementLevel + 2.98f, pz), 0f, pairRB: true, castShadows: false));
+                staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_B1PipeRack", service, new Vector3(12.5f, BasementLevel + 2.98f, 40.4f), 90f, pairRB: true, castShadows: false));
+                foreach (float px in new[] { 18.0f, 24.0f, 30.0f })
+                    staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_B1PipeRack", service, new Vector3(px, BasementLevel + 2.98f, 42.0f), 90f, pairRB: true, castShadows: false));
+                Decal("LOC12_SootWallA", "B1FireSoot", new Vector3(18.5f, BasementLevel + 2.15f, 35.12f), Vector3.forward, 3.2f, 1.8f, 0.25f, service, 0.85f);
+                Decal("LOC12_SootWallB", "B1FireSoot", new Vector3(28.5f, BasementLevel + 2.15f, 48.88f), Vector3.back, 3.4f, 1.8f, 0.25f, service, 0.82f);
+                Decal("LOC09_DrainStain", "DrainStain", new Vector3(8.5f, BasementLevel + 0.015f, 32.6f), Vector3.up, 2.0f, 1.6f, 0.14f, service, 0.72f);
+            }
             for (int bay = 0; bay < 3; bay++)
             {
                 for (int bed = 0; bed < 4; bed++)
-                    Box($"LOC12 · Bay {bay + 1} bed {bed + 1}",
-                        new(17.2f + bay * 6f + (bed % 2) * 2.3f, BasementLevel + .4f, 37.5f + (bed / 2) * 8.3f),
-                        new(.88f, .8f, 2.05f), Mat("MetalPaint"), service, solid: true);
+                {
+                    var bPos = new Vector3(17.2f + bay * 6f + (bed % 2) * 2.3f, BasementLevel + .4f, 37.5f + (bed / 2) * 8.3f);
+                    var bCol = Box($"LOC12 · Bay {bay + 1} bed {bed + 1}", bPos, new(.88f, .8f, 2.05f), Mat("MetalPaint"), service, solid: true);
+                    if (art)
+                    {
+                        bCol.GetComponent<Renderer>().enabled = false;
+                        staticArchitecture.Add(PlaceBlenderModel("CTCC_PROP_WardBed", service, new Vector3(bPos.x, BasementLevel, bPos.z),
+                            bed >= 2 ? 180f : 0f, pairRB: false, forceAged: true, castShadows: false));
+                    }
+                }
                 if (bay < 2)
                     WallStrip(service, "Khu C · partition", BasementLevel, 2.6f, false, 21 + bay * 6, 35, 40.65f);
             }
@@ -182,7 +247,10 @@ namespace CTCC.Editor
             // Placed on the East wall of LOC06 (clear of GATE-G03 open leaf swinging north along x~3.05) and North wall of LOC05.
             var schedBoard = Group("PZ04 · Schedule & Status Board", upper, new(5.28f, WardLevel + 1.48f, 44.85f));
             Box("Schedule frame", Vector3.zero, new(.05f, .64f, .88f), Mat("Wood"), schedBoard, solid: false, isStatic: true);
-            Box("Schedule sheet", new(-.03f, 0f, 0f), new(.01f, .54f, .76f), Mat("Paper"), schedBoard, solid: false, isStatic: true);
+            if (art)
+                Flat("Schedule sheet", "Sign_PZ04_ScheduleBoard", new(-.032f, 0f, 0f), Vector3.left, new(.80f, .56f), schedBoard);
+            else
+                Box("Schedule sheet", new(-.03f, 0f, 0f), new(.01f, .54f, .76f), Mat("Paper"), schedBoard, solid: false, isStatic: true);
             CapsuleTarget("PZ04_SCHEDULE", "Bảng lịch đẩy xe thuốc · 3 điểm dừng (PZ04)",
                 new(5.22f, WardLevel + 1.48f, 44.85f), new(.42f, .76f, .92f), upper);
 
@@ -190,9 +258,12 @@ namespace CTCC.Editor
             CapsuleTarget("PZ04_ROOM_SLIP", "Phiếu tình trạng buồng Khu B (PZ04)",
                 new(5.20f, WardLevel + 1.24f, 46.05f), new(.44f, .52f, .48f), upper);
 
-            Box("PZ04 · Ward status board", new(5.65f, WardLevel + 1.38f, 38.08f), new(.64f, .46f, .06f), Mat("Paper"), upper, solid: false, isStatic: true);
+            if (art)
+                Sign("PZ04 · Ward status board", "Sign_PZ04_WardStatusBoard", new(5.45f, WardLevel + 1.42f, 38.08f), Vector3.back, new(.82f, .54f), upper, metalBacking: true);
+            else
+                Box("PZ04 · Ward status board", new(5.45f, WardLevel + 1.38f, 38.08f), new(.64f, .46f, .06f), Mat("Paper"), upper, solid: false, isStatic: true);
             CapsuleTarget("PZ04_STATUS_BOARD", "Bảng tình trạng buồng Khu B · Đối chiếu tuyến xe (PZ04)",
-                new(5.65f, WardLevel + 1.38f, 37.98f), new(.78f, .64f, .46f), upper);
+                new(5.45f, WardLevel + 1.38f, 37.98f), new(.78f, .64f, .46f), upper);
 
             // Observable route indicator arrows above LOC06 south doorway (visible from both LOC06 & LOC05!)
             var arrowDefault = Group("PZ04 · Route Arrow Default", upper, new(4.0f, WardLevel + 2.52f, 44.08f));
@@ -213,13 +284,12 @@ namespace CTCC.Editor
             CapsuleTarget("AN05_HANDOFF_NOTE", "Ghi chú bàn giao → Xe bệnh nhân AN05 tại Khu B",
                 new(4.84f, WardLevel + 1.15f, 46.72f), new(.52f, .58f, .52f), upper);
 
-            // Canonical AN05 Anchor (Core 02/04/07): Patient wheelchair/stretcher parked along south wall of LOC05 Khu B
-            // (completely clear of CH03 archive walks, CH04 Orderly route at z=36.6, and AP06 at x=4.0!)
+            // Canonical AN05 Anchor (Core 02/04/07): True 1990s Vietnamese chrome folding wheelchair parked along south wall of LOC05 Khu B
+            // (replaces fake scaled TransportTrolley! Completely clear of CH03 archive walks, CH04 Orderly route at z=36.6, and AP06 at x=4.0!)
             var an05Root = Group("AN05 · Xe bệnh nhân Khu B", upper, new(-0.65f, WardLevel, 32.85f));
             if (art)
             {
-                var chair = PlaceBlenderModel("CTCC_PROP_TransportTrolley", an05Root, Vector3.zero, 0f, pairRB: true,
-                    scale: new Vector3(0.76f, 0.88f, 0.62f));
+                var chair = PlaceBlenderModel("CTCC_PROP_HospitalWheelchair", an05Root, Vector3.zero, 90f, pairRB: true);
                 staticArchitecture.Add(chair);
             }
             else
@@ -235,14 +305,16 @@ namespace CTCC.Editor
             CapsuleTarget("AN05", "Xe bệnh nhân Khu B · Điểm neo ký ức AN05 (CH05)",
                 new(-0.18f, WardLevel + 1.05f, 32.85f), new(1.18f, 1.10f, .92f), upper);
 
-            // Phase D (TASK013-B): LOC09 Technical Blueprint Cabinet & PZ07 Drafting Table (North wall x=7.4, z=44.65)
+            // Phase D (TASK013-B): LOC09 Technical Blueprint Cabinet & Cycles-Baked PZ07 Drafting Table (North wall x=7.4, z=44.65)
             var pz07Table = Group("LOC09 · Tủ bản vẽ kỹ thuật & Bàn căn PZ07", service, new(7.4f, BasementLevel, 44.65f));
-            Box("PZ07 drafting table", new(0f, .46f, 0f), new(2.15f, .92f, .92f), Mat("MetalOld"), pz07Table, solid: true, isStatic: true);
+            var pz07Col = Box("PZ07 drafting table", new(0f, .46f, 0f), new(2.15f, .92f, .92f), Mat("MetalOld"), pz07Table, solid: true, isStatic: true);
             Box("PZ07 blueprint rack", new(0f, 1.56f, .36f), new(2.05f, 1.24f, .14f), Mat("Wood"), pz07Table, solid: false, isStatic: true);
             if (art)
             {
-                Flat("PostedMap2005_Sheet", "Doc_Ch05_PostedMap2005", new(-.48f, .932f, -.04f), Vector3.up, new(.84f, .64f), pz07Table);
-                Flat("AsBuilt2004_E05_Sheet", "Doc_Ch05_AsBuilt2004_E05", new(.48f, .932f, -.04f), Vector3.up, new(.84f, .64f), pz07Table);
+                pz07Col.GetComponent<Renderer>().enabled = false;
+                staticArchitecture.Add(PlaceBlenderPart("CTCC_PROP_ArchiveEquipment", "BlueprintTable", pz07Table, Vector3.zero, 0f, pairRB: true, scale: new Vector3(1.32f, 1f, 0.96f)));
+                Flat("PostedMap2005_Sheet", "Doc_Ch05_PostedMap2005", new(-.48f, .972f, -.04f), Vector3.up, new(.84f, .64f), pz07Table);
+                Flat("AsBuilt2004_E05_Sheet", "Doc_Ch05_AsBuilt2004_E05", new(.48f, .972f, -.04f), Vector3.up, new(.84f, .64f), pz07Table);
             }
             else
             {
@@ -253,12 +325,13 @@ namespace CTCC.Editor
             CapsuleTarget("CH05_BLUEPRINTS", "Tủ bản vẽ B1 · Sơ đồ 2005 & Hoàn công 2004 (E05 / PZ07)",
                 new(7.4f, BasementLevel + 1.12f, 44.20f), new(1.95f, .78f, .90f), service);
 
-            // Phase D Optional (DEC-V32-03): LOC09 AS-05 Solvent Tank Valve w/ aged cut padlock & wedged air damper (West wall x=5.08, z=35.55)
+            // Phase D Optional (DEC-V32-03): LOC09 AS-05 Solvent Tank Valve w/ Cycles PipeValvePanel & wedged air damper (West wall x=5.08, z=35.55)
             var valveRoot = Group("CTCC_PROP_LOC09_ValveCut", service, new(5.08f, BasementLevel, 35.55f));
             if (art)
             {
                 staticArchitecture.Add(PlaceBlenderModel("CTCC_PROP_OxygenCylinderCart", valveRoot, new(.06f, 0f, -.20f), 90f, pairRB: false));
                 staticArchitecture.Add(PlaceBlenderModel("CTCC_PROP_WallGasManifold", valveRoot, new(-.46f, 1.42f, 0f), 90f, pairRB: false, castShadows: false));
+                staticArchitecture.Add(PlaceBlenderPart("CTCC_PROP_ArchiveEquipment", "PipeValvePanel", valveRoot, new(-.32f, 0.15f, .35f), -90f, pairRB: true));
             }
             else
             {
@@ -267,8 +340,6 @@ namespace CTCC.Editor
             Box("Valve tank col", new(.06f, .68f, -.20f), new(.52f, 1.36f, .52f), Mat("MetalOld"), valveRoot, solid: true)
                 .GetComponent<Renderer>().enabled = false;
             Box("Cut brass padlock", new(-.22f, 1.24f, .16f), new(.08f, .10f, .05f), Mat("Brass"), valveRoot, solid: false, isStatic: true);
-            Box("Air damper duct", new(-.36f, 1.92f, .24f), new(.22f, .44f, .72f), Mat("MetalOld"), valveRoot, solid: false, isStatic: true);
-            Box("Rusted damper wedge", new(-.24f, 1.84f, .24f), new(.14f, .06f, .06f), Mat("Brass"), valveRoot, solid: false, isStatic: true);
             CapsuleTarget("LOC09_VALVE", "Van bồn dung môi AS-05 & tấm chắn gió (Quan sát tùy chọn)",
                 new(5.48f, BasementLevel + 1.48f, 35.72f), new(.68f, 1.02f, 1.02f), service);
 
@@ -283,8 +354,21 @@ namespace CTCC.Editor
             CapsuleTarget("E04_E07", "Tủ khô · hồ sơ tiếp nhận", new(-.57f, BasementLevel + 1.25f, 39), new(.45f, .84f, 1.18f), service);
             CapsuleTarget("AN04", "Phòng trực · lịch và băng họp", new(3.88f, WardLevel + 1.16f, 46.78f), new(.7f, .8f, .4f), upper);
             for (int i = 0; i < 3; i++)
+            {
                 Lamp("B1 · bulkhead", LightType.Point, new(7.4f, BasementLevel + 2.6f, 33.4f + 5f * i),
                     2.3f, 7.3f, new Color(.74f, .84f, .80f), service);
+                if (art)
+                    staticArchitecture.Add(PlaceBlenderModel("CTCC_PROP_BulkheadLamp", service,
+                        new Vector3(7.4f, BasementLevel + 2.98f, 33.4f + 5f * i), 0f, pairRB: false, castShadows: false));
+            }
+            if (art)
+            {
+                staticArchitecture.Add(PlaceBlenderModel("CTCC_PROP_BulkheadLamp", service, new Vector3(1.5f, BasementLevel + 2.98f, 39.0f), 0f, pairRB: false, castShadows: false));
+                staticArchitecture.Add(PlaceBlenderModel("CTCC_PROP_InstrumentTrolley", service, new Vector3(2.85f, BasementLevel, 37.15f), 12f, pairRB: false, forceAged: true, castShadows: false));
+                Decal("LOC09_FloorGrime", "FloorScuffGrime", new Vector3(7.4f, BasementLevel + 0.014f, 38.5f), Vector3.up, 2.4f, 3.6f, 0.12f, service, 0.72f);
+                Decal("LOC09_WallPeel", "PlasterPeel", new Vector3(4.62f, BasementLevel + 1.85f, 35.8f), Vector3.right, 1.65f, 1.25f, 0.16f, service, 0.78f);
+                Decal("LOC10_MorguePeel", "PlasterPeel", new Vector3(1.5f, BasementLevel + 1.90f, 41.98f), Vector3.back, 1.80f, 1.20f, 0.16f, service, 0.80f);
+            }
             Lamp("Nhà xác · desk spill", LightType.Point, new(1, BasementLevel + 2.49f, 39),
                 2.8f, 6.7f, new Color(.85f, .90f, .77f), service);
             var relayLight = Lamp("Workshop · circuit fill", LightType.Point, new(7.7f, BasementLevel + 2.62f, 36.3f),
@@ -297,6 +381,11 @@ namespace CTCC.Editor
             {
                 zones["LOC09"].region.morgueLock = morgueLock;
                 zones["LOC09"].region.circuitLights = new[] { relayLight, cabinetLight };
+                if (art)
+                {
+                    var b1Probe = CreateReflectionProbe("Local reflection · LOC09 B1", new Vector3(5.0f, BasementLevel + 1.65f, 39.5f), new Vector3(18.0f, 3.6f, 16.0f), service);
+                    zones["LOC09"].probes.Add(b1Probe);
+                }
             }
             Sign("Ward stairs", "M31_KhuB", new(4, 2.85f, 21.985f), Vector3.back, new(1.72f, .45f));
             Sign("Service stairs", "M31_Service", new(7, 2.85f, 21.985f), Vector3.back, new(1.72f, .45f));
@@ -314,7 +403,8 @@ namespace CTCC.Editor
         {
             var gal = Group("B1 · Hành lang kỹ thuật quan sát E05b", service);
             float y = BasementLevel;
-            const float h = 3.05f;
+            // Top of ceiling slab = -3.40 + 3.025 + 0.20 = -0.175m (1.5cm below -0.16m campus lawn!)
+            const float h = 3.025f;
 
             // Leg 1: North vestibule from LOC11 (x=[11.3..13.7], z=[44.8..51.5] overlaps LOC11 floor cleanly!)
             Deck(gal, "E05b gallery west leg floor", y, 11.3f, 13.7f, 44.8f, 51.5f);
@@ -328,26 +418,30 @@ namespace CTCC.Editor
             WallStrip(gal, "E05b leg2 north", y, h, true, 51.5f, 11.3f, 37.2f);
             WallStrip(gal, "E05b leg2 south outer", y, h, true, 49.3f, 13.7f, 34.7f);
 
-            // Leg 3: East sunken observation pit facing LOC12's 2004 sealed east rear door (x=[34.7..37.2], z=[39.5..49.5])
-            // Open above y=-1.90 to the Rear Sunken Court so rain & night moonlight fall onto the bricked-in door!
-            Deck(gal, "E05b east pit floor", y, 34.7f, 37.2f, 39.5f, 49.5f);
-            WallStrip(gal, "E05b pit east retaining wall", y, 1.55f, false, 37.2f, 39.5f, 51.5f);
-            WallStrip(gal, "E05b pit south retaining wall", y, 1.65f, true, 39.5f, 34.7f, 37.2f);
+            // Leg 3: Outdoor Concrete East sunken observation pit facing LOC12's 2004 sealed east rear door (x=[34.7..37.2], z=[39.5..49.5])
+            // Replaces indoor floral FloorR with authentic wet concrete B1ConcretePitR!
+            var pitFloor = Box("E05b east pit floor", new((34.7f + 37.2f) * 0.5f, y - .1f, (39.5f + 49.5f) * 0.5f),
+                new(2.5f, .2f, 10.0f), Mat(art ? "B1ConcretePitR" : "FloorR"), gal, solid: true, tile: 1.8f, isStatic: true);
+            if (art) AddFinish(new LayerFinish { renderer = pitFloor.GetComponent<Renderer>(), real = Mat("B1ConcretePitR"), report = Mat("B1ConcretePitB") });
+            Box("E05b pit east retaining wall", new(37.2f, y + 0.775f, 45.5f), new(.22f, 1.55f, 12.0f), Mat(art ? "B1ConcretePitR" : "BaseTrim"), gal, solid: true, tile: 1.8f, isStatic: true);
+            Box("E05b pit south retaining wall", new(35.95f, y + 0.825f, 39.5f), new(2.5f, 1.65f, .22f), Mat(art ? "B1ConcretePitR" : "BaseTrim"), gal, solid: true, tile: 1.8f, isStatic: true);
             // Low protective masonry rail along sunken court lip so player stays in B1 pit without falling out of bounds
             Box("E05b pit east upper rail", new(37.2f, y + 2.35f, 44.4f), new(.18f, 1.60f, 9.8f), Mat("MetalOld"), gal, solid: true).GetComponent<Renderer>().enabled = false;
 
-            // Hero Blender 4.5 architectural evidence: 2004 sealed bricked-in rear door on exterior face of LOC12 (x=34.58, z=42.0)!
+            // Hero Cycles PBR architectural evidence: 2004 sealed bricked-in rear door on exterior face of LOC12 (x=34.58, z=42.0)!
             if (art)
             {
-                var sealedDoor = PlaceBlenderModel("CTCC_ENV_B1SealedDoorE05b", gal, new(34.62f, y, 42.0f), -90f, pairRB: false);
+                var sealedDoor = PlaceBlenderModel("CTCC_ENV_B1SealedDoorE05b", gal, new(34.62f, y, 42.0f), -90f, pairRB: true);
                 staticArchitecture.Add(sealedDoor);
                 Decal("E05b_ExteriorWaterSeep", "WaterRun", new(34.66f, y + 1.35f, 42.0f), Vector3.right, 1.95f, 2.15f, 0.28f, gal, 0.90f);
-                // Broken disused exterior concrete stair stub rising from pit (-3.40m) toward Rear Sunken Court (-1.90m, 1.50m rise)
-                for (int s = 0; s < 5; s++)
-                {
-                    Box($"E05b_OldStep_{s}", new(36.75f, y + 0.14f + s * 0.28f, 40.25f + s * 0.28f),
-                        new(0.85f, 0.28f, 0.30f), Mat("BaseTrim"), gal, solid: true, isStatic: true);
-                }
+                Decal("E05b_ExteriorFireSoot", "B1FireSoot", new(34.66f, y + 2.35f, 42.0f), Vector3.right, 2.20f, 1.25f, 0.28f, gal, 0.84f);
+                Decal("E05b_PitDrainStain", "DrainStain", new(35.85f, y + 0.014f, 42.0f), Vector3.up, 1.95f, 2.60f, 0.14f, gal, 0.80f);
+                // Sculpted Cycles PBR outdoor concrete steps rising from pit (-3.40m) up 1.50m to Rear Sunken Court (-1.90m, clear of E05b!)
+                staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_B1BrokenSteps", gal, new(36.35f, y, 40.05f), 0f, pairRB: true,
+                    scale: new Vector3(0.42f, 0.48f, 0.42f), castShadows: false));
+                // Overhead pipe rack along north B1 perimeter passage
+                foreach (float px in new[] { 17.5f, 25.5f, 33.0f })
+                    staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_B1PipeRack", gal, new Vector3(px, y + 2.98f, 50.4f), 90f, pairRB: true, castShadows: false));
             }
             else
             {
@@ -363,6 +457,70 @@ namespace CTCC.Editor
             Lamp("B1 E05b gallery bulkhead M", LightType.Point, new(24.5f, y + 2.55f, 50.4f), 1.95f, 9.5f, new Color(.74f, .84f, .80f), gal);
             Lamp("B1 E05b gallery bulkhead E", LightType.Point, new(35.8f, y + 2.55f, 48.2f), 2.15f, 9.0f, new Color(.74f, .84f, .80f), gal);
             Lamp("B1 E05b sunken court moon key", LightType.Point, new(36.1f, y + 2.65f, 42.0f), 3.20f, 8.5f, new Color(.58f, .76f, .92f), gal);
+        }
+
+        /// <summary>
+        /// Campus V2.0: Fully encloses S1 West Gallery, S1 Ward/Archive Bridges, S1 Stairwell, and S3 Stairwell
+        /// with real structural ceilings, inner walls, drop-beams, and terrazzo-ironwood safety balustrades
+        /// (eliminates black void gaps and unguarded 4m-8m drops visible in Pass-0 renders!).
+        /// </summary>
+        private void BuildUpperStairwellEnclosures(Transform upper)
+        {
+            var enc = Group("Campus V2 · Upper Stairwell Enclosures & Balustrades", upper);
+
+            // 1. S1 West Gallery (x=[-13.7..-11.0], z=[-5.35..38.2], Y=4.0):
+            // Stop ceiling & east wall at z=33.05 so the S1 (2F->3F) stair flight at z=[33.25..35.45] rises cleanly to ArchiveLevel (8.0m)!
+            Surface("S1 West Gallery Ceiling", new Vector3(-12.35f, WardLevel + 3.68f, 13.8f), new Vector3(3.0f, 0.20f, 38.6f),
+                "PlasterR", "PlasterB", solid: true, tile: 2.2f, isStatic: true, parent: enc);
+            // East solid interior wall separating S1 West Gallery from K-A 2F rooms (leaves open stair/bridge portals at z<=-2.50 & z>=33.05!)
+            WallStrip(enc, "S1 Gallery East Wall", WardLevel, 3.6f, false, -10.90f, -2.50f, 33.05f);
+            // South closure wall behind S1 2F landing (z=-5.48) & North closure wall (z=38.28)
+            WallStrip(enc, "S1 Gallery South End", WardLevel, 3.6f, true, -5.48f, -13.75f, -10.90f);
+            WallStrip(enc, "S1 Gallery North End", WardLevel, 3.6f, true, 38.28f, -13.75f, -3.45f);
+            // S1 Ward Bridge ceiling (x=[-11.0..-3.5], z=[35.7..38.2], Y=4.0 -> underneath Archive Bridge floor at Y=8.0)
+            Surface("S1 Ward Bridge Ceiling", new Vector3(-7.25f, WardLevel + 3.68f, 37.05f), new Vector3(7.6f, 0.20f, 2.5f),
+                "PlasterR", "PlasterB", solid: true, tile: 2.0f, isStatic: true, parent: enc);
+
+            // 2. S1 Archive Landing & Bridge (Y=8.0, x=[-16.2..-3.5], z=[33.25..38.15]): enclosed roof & walls!
+            Surface("S1 Archive Bridge Ceiling", new Vector3(-9.85f, ArchiveLevel + 3.38f, 35.7f), new Vector3(13.0f, 0.20f, 5.2f),
+                "PlasterR", "PlasterB", solid: true, tile: 2.0f, isStatic: true, parent: enc);
+            WallStrip(enc, "S1 Archive North Wall", ArchiveLevel, 3.3f, true, 38.25f, -16.25f, -3.45f);
+            WallStrip(enc, "S1 Archive West Wall", ArchiveLevel, 3.3f, false, -16.25f, 33.20f, 38.25f);
+            WallStrip(enc, "S1 Archive South Landing Wall", ArchiveLevel, 3.3f, true, 33.15f, -16.25f, -13.45f);
+            // South wall along the 2F->3F stair flight ONLY east of S1 West Gallery (x=[-10.90..-3.50]) so S1 West Gallery remains 100% open!
+            WallStrip(enc, "S1 Archive Flight South Wall", WardLevel, 7.3f, true, 33.10f, -10.90f, -3.50f);
+
+            // 3. S3 Emergency Transfer Stairwell Enclosure (x=[2.65..5.35], z=[22.0..32.1], rising from Y=0 to Y=4.0!)
+            WallStrip(enc, "S3 Shaft West Wall", 0f, 7.65f, false, 2.50f, 22.0f, 32.1f);
+            WallStrip(enc, "S3 Shaft East Wall", 0f, 7.65f, false, 5.50f, 22.0f, 32.1f);
+            Surface("S3 Shaft Ceiling", new Vector3(4.0f, WardLevel + 3.68f, 27.05f), new Vector3(3.2f, 0.20f, 10.4f),
+                "PlasterR", "PlasterB", solid: true, tile: 2.0f, isStatic: true, parent: enc);
+
+            // 4. S1 Lower Stairwell Shaft walls flanking S1 ground-to-2F flight (z=-5.50 & z=-2.50, x=[-11.0..-2.9])
+            WallStrip(enc, "S1 Lower Shaft South", 0f, 7.65f, true, -5.50f, -11.0f, -2.95f);
+            WallStrip(enc, "S1 Lower Shaft North", 0f, 7.65f, true, -2.50f, -11.0f, -1.15f);
+            Surface("S1 Lower Shaft Ceiling", new Vector3(-6.9f, WardLevel + 3.68f, -4.0f), new Vector3(8.5f, 0.20f, 3.2f),
+                "PlasterR", "PlasterB", solid: true, tile: 2.0f, isStatic: true, parent: enc);
+
+            if (art)
+            {
+                // Sculpted terrazzo-ironwood safety balustrades on ALL open bridge & gallery edges (zero raw drops!)
+                for (float bx = -10.0f; bx <= -4.4f; bx += 2.0f)
+                {
+                    staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_StairBalustrade", enc, new Vector3(bx, WardLevel, 35.95f), 0f, pairRB: true, castShadows: false));
+                    staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_StairBalustrade", enc, new Vector3(bx, ArchiveLevel, 35.50f), 0f, pairRB: true, castShadows: false));
+                }
+                // Structural drop-beam + pilaster corridor arches along S1 West Gallery & LOC06!
+                for (float gz = -1.0f; gz <= 31.0f; gz += 6.0f)
+                    staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_UpperCorridorArch", enc, new Vector3(-12.35f, WardLevel, gz), 0f, pairRB: true,
+                        scale: new Vector3(0.86f, 1.08f, 1f), castShadows: false));
+                for (float sz = 39.6f; sz <= 46.0f; sz += 3.2f)
+                    staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_UpperCorridorArch", enc, new Vector3(4.0f, WardLevel, sz), 0f, pairRB: true,
+                        scale: new Vector3(0.88f, 1.08f, 1f), castShadows: false));
+                // Warm-neutral navigation wall bulkheads inside enclosed S3 stairwell so stairs are clearly lit!
+                Lamp("S3 Stairwell Mid Bulkhead", LightType.Point, new Vector3(4.0f, 3.85f, 26.8f), 2.6f, 10f, new Color(0.82f, 0.88f, 0.84f), enc);
+                Lamp("S1 Archive Bridge Bulkhead", LightType.Point, new Vector3(-8.8f, ArchiveLevel + 2.65f, 36.8f), 2.8f, 11f, new Color(0.82f, 0.88f, 0.84f), enc);
+            }
         }
 
         private void BuildS1CourtyardDischarge(Transform shell, Transform realRoot)

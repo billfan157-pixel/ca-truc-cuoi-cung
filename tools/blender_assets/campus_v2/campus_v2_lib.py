@@ -1,0 +1,335 @@
+"""Project An Sinh — Campus V2.0 Blender 4.5 Cycles PBR Production Library.
+
+Extends `hero_lib.py` + `loc01_lib.py` + `hall_staff_lib.py` with calibrated Vietnamese
+1987-2012 hospital clinical, morgue, X-ray, industrial boiler/generator, B1 concrete/soot,
+and exterior infrastructure procedural PBR shaders (B 2005 operational <-> R 2012 abandoned).
+
+Outputs:
+  - Editable .blend sources  -> ArtSource/Blender/CampusV2/<Asset>.blend
+  - Game-ready FBX (+LOD0-2) -> Prototype/Assets/CTCC/Art/Meshes/<Asset>.fbx
+  - Cycles PBR maps (B & R)  -> Prototype/Assets/CTCC/Art/Textures/<Atlas>{B,R}_{Color,Mask}.png + _Normal.png
+"""
+from __future__ import annotations
+
+import math
+import sys
+from pathlib import Path
+
+import bpy
+
+HERE = Path(__file__).resolve().parent
+TOOLS_BLENDER = HERE.parent
+for sub in ("", "loc02", "loc03", "hall_staff", "loc01"):
+    p = str(TOOLS_BLENDER / sub) if sub else str(TOOLS_BLENDER)
+    if p not in sys.path:
+        sys.path.insert(0, p)
+
+import common as C  # noqa: E402
+import hero_lib as H  # noqa: E402
+import loc01_lib as L  # noqa: E402
+
+ROOT = C.ROOT
+SRC_DIR = ROOT / "ArtSource" / "Blender" / "CampusV2"
+RENDER_DIR = ROOT / "output" / "campus-v2" / "blender-renders"
+PRINT_DIR = ROOT / "ArtSource" / "CampusV2" / "prints"
+SRC_DIR.mkdir(parents=True, exist_ok=True)
+RENDER_DIR.mkdir(parents=True, exist_ok=True)
+PRINT_DIR.mkdir(parents=True, exist_ok=True)
+
+H.SRC_DIR = SRC_DIR
+H.RENDER_DIR = RENDER_DIR
+H.PRINT_DIR = PRINT_DIR
+
+
+# --------------------------------------------------------------------------------------
+# Campus V2.0 Calibrated Clinical, Morgue, Industrial & Site Shaders
+# --------------------------------------------------------------------------------------
+
+def _k_inox_brushed(b, A, P, gv, rnd, edge, cav):
+    """Hospital medical-grade 304 satin-brushed stainless steel (morgue banks, autopsy tables, kettles).
+    Calibrated satin metallic (0.62-0.68) so brushed inox reads crisply in both dim B1 & neutral daylight."""
+    brush = b.noise(b.vmath("MULTIPLY", P, (3.0, 95.0, 95.0)), 1.0, 4, 0.65)
+    tarnish = b.mapr(b.noise(P, 4.5, 4, 0.62), 0.45, 0.80)
+    col_b = b.mix(H.srgb(0.76, 0.79, 0.80), H.srgb(0.86, 0.88, 0.89), b.mapr(brush, 0.25, 0.75))
+    col_r = b.mix(H.srgb(0.60, 0.63, 0.62), H.srgb(0.72, 0.74, 0.72), b.mapr(brush, 0.25, 0.75))
+    col_r = b.mix(col_r, H.srgb(0.38, 0.37, 0.32), b.math("MULTIPLY", tarnish, 0.38))
+    base = b.mix(col_b, col_r, A)
+    base = b.mix(base, H.srgb(0.28, 0.30, 0.30), b.math("MULTIPLY", cav, b.mixf(0.18, 0.40, A)))
+    rough = b.mixf(0.28, b.mixf(0.36, 0.54, tarnish), A)
+    metal = b.mixf(0.64, 0.52, A)
+    return base, rough, metal, brush, 0.08
+
+
+def _k_enamel_red(b, A, P, gv, rnd, edge, cav):
+    """Emergency crimson enamel paint (crash carts, fire hydrants, G3 ambulance arch accents)."""
+    streaks = b.mapr(b.noise(L._streak_coord(b, P, 6.0, 6.0, 0.6), 3.0, 4, 0.65), 0.50, 0.80)
+    col_b = H.srgb(0.66, 0.11, 0.10)
+    col_r = b.mix(H.srgb(0.46, 0.09, 0.085), H.srgb(0.24, 0.08, 0.07), b.math("MULTIPLY", streaks, 0.48))
+    col_r = b.mix(col_r, H.srgb(0.42, 0.43, 0.42), b.math("MULTIPLY", edge, 0.30))
+    base = b.mix(col_b, col_r, A)
+    base = b.mix(base, H.srgb(0.14, 0.04, 0.04), b.math("MULTIPLY", cav, 0.42))
+    return base, b.mixf(0.24, 0.46, A), 0.14, b.noise(P, 80.0, 3), 0.06
+
+
+def _k_enamel_white_clinic(b, A, P, gv, rnd, edge, cav):
+    """Clinical ivory-white baked enamel (X-ray column, exam frames, cabinets, wall tiles)."""
+    broad = b.noise(P, 3.8, 4, 0.58)
+    grime = b.mapr(b.noise(L._streak_coord(b, P, 5.5, 5.5, 0.7), 3.2, 4, 0.64), 0.48, 0.78)
+    col_b = b.mix(H.srgb(0.80, 0.81, 0.77), H.srgb(0.86, 0.87, 0.83), b.mapr(broad, 0.25, 0.78))
+    col_r = b.mix(H.srgb(0.60, 0.61, 0.55), H.srgb(0.68, 0.69, 0.62), b.mapr(broad, 0.25, 0.78))
+    col_r = b.mix(col_r, H.srgb(0.32, 0.33, 0.27), b.math("MULTIPLY", grime, 0.52))
+    base = b.mix(col_b, col_r, A)
+    base = b.mix(base, H.srgb(0.22, 0.23, 0.20), b.math("MULTIPLY", cav, b.mixf(0.22, 0.48, A)))
+    return base, b.mixf(0.26, 0.48, A), 0.06, b.noise(P, 90.0, 3), 0.06
+
+
+def _k_clinic_teal_vinyl(b, A, P, gv, rnd, edge, cav):
+    """1990s Vietnamese hospital teal-green vinyl (wheelchair, exam couch, cushions)."""
+    grain = b.noise(P, 130.0, 4, 0.66)
+    crease = b.noise(P, 9.0, 4, 0.56)
+    col_b = b.mix(H.srgb(0.12, 0.33, 0.28), H.srgb(0.17, 0.41, 0.35), b.mapr(crease, 0.25, 0.78))
+    col_r = b.mix(H.srgb(0.09, 0.22, 0.19), H.srgb(0.13, 0.28, 0.24), b.mapr(crease, 0.22, 0.78))
+    base = b.mix(col_b, col_r, A)
+    base = b.mix(base, H.srgb(0.05, 0.09, 0.08), b.math("MULTIPLY", cav, 0.46))
+    h = b.math("ADD", b.math("MULTIPLY", grain, 0.48), b.math("MULTIPLY", crease, 0.52))
+    return base, b.mixf(0.34, 0.52, A), 0.0, h, 0.20
+
+
+def _k_ind_pump_blue(b, A, P, gv, rnd, edge, cav):
+    """Industrial cast-iron booster pump & valve teal-blue hammered paint."""
+    rust = b.mapr(b.noise(P, 8.5, 4, 0.68), 0.54, 0.80)
+    col_b = H.srgb(0.14, 0.34, 0.46)
+    col_r = b.mix(H.srgb(0.11, 0.23, 0.31), H.srgb(0.32, 0.16, 0.08), b.math("MULTIPLY", rust, 0.68))
+    base = b.mix(col_b, col_r, A)
+    base = b.mix(base, H.srgb(0.06, 0.10, 0.12), b.math("MULTIPLY", cav, 0.48))
+    return base, b.mixf(0.34, 0.58, A), b.mixf(0.38, 0.26, A), b.noise(P, 70.0, 4), 0.24
+
+
+def _k_ind_olive_machinery(b, A, P, gv, rnd, edge, cav):
+    """Olive-grey industrial machinery enamel (generator canopy, safe, switchgear, transformer)."""
+    rust = b.mapr(b.noise(P, 7.2, 4, 0.66), 0.56, 0.82)
+    col_b = H.srgb(0.36, 0.43, 0.38)
+    col_r = b.mix(H.srgb(0.26, 0.31, 0.27), H.srgb(0.38, 0.21, 0.11), b.math("MULTIPLY", rust, 0.58))
+    col_r = b.mix(col_r, H.srgb(0.48, 0.50, 0.48), b.math("MULTIPLY", edge, 0.30))
+    base = b.mix(col_b, col_r, A)
+    base = b.mix(base, H.srgb(0.14, 0.16, 0.15), b.math("MULTIPLY", cav, 0.38))
+    return base, b.mixf(0.38, 0.58, A), b.mixf(0.24, 0.18, A), b.noise(P, 65.0, 3), 0.18
+
+
+def _k_copper_pipe(b, A, P, gv, rnd, edge, cav):
+    """Medical oxygen copper manifold pipe with green verdigris patina in R."""
+    patina = b.mapr(b.noise(P, 11.0, 4, 0.65), 0.52, 0.80)
+    col_b = H.srgb(0.74, 0.42, 0.25)
+    col_r = b.mix(H.srgb(0.52, 0.30, 0.18), H.srgb(0.24, 0.44, 0.34), b.math("MULTIPLY", patina, 0.68))
+    base = b.mix(col_b, col_r, A)
+    base = b.mix(base, H.srgb(0.14, 0.10, 0.07), b.math("MULTIPLY", cav, 0.42))
+    return base, b.mixf(0.26, 0.54, A), b.mixf(0.90, 0.58, A), b.noise(P, 85.0, 3), 0.10
+
+
+def _k_oxygen_green(b, A, P, gv, rnd, edge, cav):
+    """Vietnamese dark-green medical oxygen cylinder enamel."""
+    scuff = b.mapr(b.noise(P, 14.0, 4, 0.65), 0.58, 0.82)
+    col_b = H.srgb(0.10, 0.38, 0.22)
+    col_r = b.mix(H.srgb(0.08, 0.26, 0.16), H.srgb(0.28, 0.16, 0.09), b.math("MULTIPLY", scuff, 0.55))
+    base = b.mix(col_b, col_r, A)
+    base = b.mix(base, H.srgb(0.04, 0.10, 0.06), b.math("MULTIPLY", cav, 0.42))
+    return base, b.mixf(0.22, 0.44, A), 0.18, b.noise(P, 70.0, 3), 0.08
+
+
+def _k_yellow_hazard(b, A, P, gv, rnd, edge, cav):
+    """Medical biohazard yellow plastic / safety rail paint."""
+    grime = b.mapr(b.noise(P, 12.0, 4, 0.64), 0.50, 0.80)
+    col_b = H.srgb(0.84, 0.64, 0.10)
+    col_r = b.mix(H.srgb(0.58, 0.44, 0.09), H.srgb(0.26, 0.22, 0.12), b.math("MULTIPLY", grime, 0.55))
+    base = b.mix(col_b, col_r, A)
+    base = b.mix(base, H.srgb(0.16, 0.13, 0.04), b.math("MULTIPLY", cav, 0.42))
+    return base, b.mixf(0.32, 0.52, A), 0.05, b.noise(P, 60.0, 3), 0.08
+
+
+def _k_hazard_stripes(b, A, P, gv, rnd, edge, cav):
+    """Diagonal yellow/black industrial caution stripes (transformer, boom gate, B1 door jamb)."""
+    px, py, pz = b.sep(P)
+    diag = b.math("ADD", b.math("MULTIPLY", px, 10.5), b.math("MULTIPLY", pz, 10.5))
+    band = b.mapr(b.math("SINE", diag), -0.08, 0.08)
+    yel = b.mix(H.srgb(0.84, 0.63, 0.11), H.srgb(0.58, 0.44, 0.10), A)
+    blk = H.srgb(0.08, 0.085, 0.085)
+    base = b.mix(blk, yel, band)
+    base = b.mix(base, H.srgb(0.08, 0.08, 0.08), b.math("MULTIPLY", cav, 0.38))
+    return base, b.mixf(0.34, 0.56, A), 0.10, b.noise(P, 50.0, 3), 0.10
+
+
+def _k_red_white_boom(b, A, P, gv, rnd, edge, cav):
+    """Red & white striped hospital ambulance boom barrier pole."""
+    px = b.sep(P)[0]
+    band = b.mapr(b.math("SINE", b.math("MULTIPLY", px, 8.5)), -0.05, 0.05)
+    red = b.mix(H.srgb(0.72, 0.11, 0.10), H.srgb(0.48, 0.09, 0.08), A)
+    wht = b.mix(H.srgb(0.86, 0.86, 0.83), H.srgb(0.62, 0.62, 0.58), A)
+    return b.mix(wht, red, band), b.mixf(0.28, 0.46, A), 0.12, b.noise(P, 70.0, 2), 0.05
+
+
+def _k_b1_soot_brick(b, A, P, gv, rnd, edge, cav):
+    """2004 hand-laid red clay brick infill w/ damp mortar & basement fire-soot darkening (E05b / Chimney)."""
+    base_b, rough_b, m_b, h_b, s_b = L._k_ext_brick_1987(b, A, P, gv, rnd, edge, cav)
+    pz = b.sep(P)[2]
+    soot = b.math("MULTIPLY", b.mapr(pz, 1.35, 2.55), b.mapr(b.noise(P, 3.2, 4, 0.65), 0.35, 0.80))
+    base = b.mix(base_b, H.srgb(0.11, 0.10, 0.095), b.math("MULTIPLY", soot, b.mixf(0.18, 0.68, A)))
+    return base, rough_b, m_b, h_b, s_b
+
+
+def _k_b1_corroded_steel(b, A, P, gv, rnd, edge, cav):
+    """1987 dark institutional steel door/frame/boiler with damp basement rust scaling."""
+    rust = b.mapr(b.noise(L._streak_coord(b, P, 4.5, 4.5, 0.7), 3.8, 5, 0.68), 0.46, 0.78)
+    col_b = H.srgb(0.34, 0.40, 0.39)
+    col_r = b.mix(H.srgb(0.24, 0.29, 0.28), H.srgb(0.38, 0.19, 0.10), b.math("MULTIPLY", rust, 0.70))
+    base = b.mix(col_b, col_r, A)
+    base = b.mix(base, H.srgb(0.13, 0.15, 0.15), b.math("MULTIPLY", cav, 0.42))
+    return base, b.mixf(0.42, 0.64, A), b.mixf(0.38, 0.24, A), b.noise(P, 55.0, 4), 0.24
+
+
+def _k_shutter_corrugated(b, A, P, gv, rnd, edge, cav):
+    """Ribbed Vietnamese grey-teal steel roller shutter (cửa cuốn) for K-F service bays."""
+    pz = b.sep(P)[2]
+    slats = b.mapr(b.math("SINE", b.math("MULTIPLY", pz, 76.0)), -1.0, 1.0)
+    rust = b.mapr(b.noise(P, 5.5, 4, 0.65), 0.54, 0.80)
+    col_b = b.mix(H.srgb(0.32, 0.39, 0.39), H.srgb(0.42, 0.49, 0.48), slats)
+    col_r = b.mix(H.srgb(0.20, 0.25, 0.25), H.srgb(0.28, 0.33, 0.33), slats)
+    col_r = b.mix(col_r, H.srgb(0.28, 0.14, 0.08), b.math("MULTIPLY", rust, 0.65))
+    base = b.mix(col_b, col_r, A)
+    base = b.mix(base, H.srgb(0.10, 0.11, 0.11), b.math("MULTIPLY", cav, 0.42))
+    return base, b.mixf(0.38, 0.56, A), b.mixf(0.48, 0.32, A), slats, 0.34
+
+
+def _k_zinc_sheet_corrugated(b, A, P, gv, rnd, edge, cav):
+    """Corrugated galvanized zinc fence/canopy sheet with tropical weathering."""
+    px = b.sep(P)[0]
+    rib = b.mapr(b.math("SINE", b.math("MULTIPLY", px, 56.0)), -1.0, 1.0)
+    rust = b.mapr(b.noise(L._streak_coord(b, P, 4.0, 4.0, 0.6), 3.6, 4, 0.66), 0.50, 0.78)
+    col_b = b.mix(H.srgb(0.56, 0.60, 0.61), H.srgb(0.66, 0.70, 0.71), rib)
+    col_r = b.mix(H.srgb(0.34, 0.37, 0.36), H.srgb(0.44, 0.47, 0.45), rib)
+    col_r = b.mix(col_r, H.srgb(0.32, 0.16, 0.09), b.math("MULTIPLY", rust, 0.72))
+    base = b.mix(col_b, col_r, A)
+    base = b.mix(base, H.srgb(0.14, 0.15, 0.14), b.math("MULTIPLY", cav, 0.42))
+    return base, b.mixf(0.34, 0.54, A), b.mixf(0.72, 0.44, A), rib, 0.36
+
+
+def _k_tile_lab_white(b, A, P, gv, rnd, edge, cav):
+    """Glazed 15x15cm clinical ceramic bench tile with subtle grout lines."""
+    px, py, pz = b.sep(P)
+    gx = b.mapr(b.math("ABSOLUTE", b.math("SINE", b.math("MULTIPLY", px, 21.0))), 0.0, 0.09)
+    gy = b.mapr(b.math("ABSOLUTE", b.math("SINE", b.math("MULTIPLY", py, 21.0))), 0.0, 0.09)
+    tile_mask = b.math("MULTIPLY", gx, gy)
+    col_b = b.mix(H.srgb(0.48, 0.52, 0.50), H.srgb(0.84, 0.88, 0.86), tile_mask)
+    col_r = b.mix(H.srgb(0.28, 0.31, 0.28), H.srgb(0.64, 0.68, 0.64), tile_mask)
+    base = b.mix(col_b, col_r, A)
+    base = b.mix(base, H.srgb(0.20, 0.22, 0.20), b.math("MULTIPLY", cav, 0.38))
+    return base, b.mixf(0.18, 0.36, A), 0.0, tile_mask, 0.22
+
+
+def _k_pipe_insul_canvas(b, A, P, gv, rnd, edge, cav):
+    """Canvas-wrapped insulated steam pipe lagging (pale beige/grey w/ damp stains in R)."""
+    stain = b.mapr(b.noise(P, 6.0, 4, 0.66), 0.46, 0.78)
+    col_b = H.srgb(0.68, 0.65, 0.57)
+    col_r = b.mix(H.srgb(0.46, 0.44, 0.38), H.srgb(0.26, 0.25, 0.20), b.math("MULTIPLY", stain, 0.62))
+    base = b.mix(col_b, col_r, A)
+    base = b.mix(base, H.srgb(0.16, 0.16, 0.14), b.math("MULTIPLY", cav, 0.45))
+    return base, b.mixf(0.76, 0.84, A), 0.0, b.noise(P, 95.0, 4), 0.24
+
+
+def _k_curtain_mint(b, A, P, gv, rnd, edge, cav):
+    """Hospital privacy screen fabric (pale mint cotton, faded & wrinkled)."""
+    fold = b.noise(P, 8.0, 4, 0.58)
+    col_b = b.mix(H.srgb(0.58, 0.74, 0.68), H.srgb(0.68, 0.82, 0.76), b.mapr(fold, 0.25, 0.78))
+    col_r = b.mix(H.srgb(0.40, 0.49, 0.44), H.srgb(0.48, 0.56, 0.50), b.mapr(fold, 0.25, 0.78))
+    base = b.mix(col_b, col_r, A)
+    base = b.mix(base, H.srgb(0.18, 0.22, 0.20), b.math("MULTIPLY", cav, 0.42))
+    return base, b.mixf(0.84, 0.90, A), 0.0, fold, 0.22
+
+
+def _k_plastic_blue(b, A, P, gv, rnd, edge, cav):
+    """Vietnamese courtyard plastic stool / water crate blue resin."""
+    col_b = H.srgb(0.15, 0.38, 0.64)
+    col_r = H.srgb(0.12, 0.27, 0.44)
+    base = b.mix(col_b, col_r, A)
+    base = b.mix(base, H.srgb(0.06, 0.12, 0.20), b.math("MULTIPLY", cav, 0.38))
+    return base, b.mixf(0.32, 0.52, A), 0.0, b.noise(P, 70.0, 2), 0.05
+
+
+def _k_bio_green(b, A, P, gv, rnd, edge, cav):
+    """Hospital domestic waste bin dark emerald HDPE."""
+    col_b = H.srgb(0.14, 0.44, 0.26)
+    col_r = H.srgb(0.10, 0.30, 0.19)
+    base = b.mix(col_b, col_r, A)
+    base = b.mix(base, H.srgb(0.05, 0.12, 0.08), b.math("MULTIPLY", cav, 0.40))
+    return base, b.mixf(0.34, 0.54, A), 0.0, b.noise(P, 60.0, 2), 0.06
+
+
+def register_campus_v2_kinds():
+    H.KINDS.update({
+        "inox_brushed":        _k_inox_brushed,
+        "enamel_red":          _k_enamel_red,
+        "enamel_white_clinic": _k_enamel_white_clinic,
+        "clinic_teal_vinyl":   _k_clinic_teal_vinyl,
+        "ind_pump_blue":       _k_ind_pump_blue,
+        "ind_olive_machinery": _k_ind_olive_machinery,
+        "copper_pipe":         _k_copper_pipe,
+        "oxygen_green":        _k_oxygen_green,
+        "yellow_hazard":       _k_yellow_hazard,
+        "hazard_stripes":      _k_hazard_stripes,
+        "red_white_boom":      _k_red_white_boom,
+        "b1_soot_brick":       _k_b1_soot_brick,
+        "b1_corroded_steel":   _k_b1_corroded_steel,
+        "shutter_corrugated":  _k_shutter_corrugated,
+        "zinc_sheet_corrugated": _k_zinc_sheet_corrugated,
+        "tile_lab_white":      _k_tile_lab_white,
+        "pipe_insul_canvas":   _k_pipe_insul_canvas,
+        "curtain_mint":        _k_curtain_mint,
+        "plastic_blue":        _k_plastic_blue,
+        "bio_green":           _k_bio_green,
+    })
+
+
+register_campus_v2_kinds()
+
+PASSTHROUGH_MATS = (
+    "Glass", "FrostedGlass", "DeadTube", "LiveTube", "WarmGlow",
+    "CrimsonGlow", "WindowDarkR", "WindowLitB", "TropicalLeaf", "TropicalShrub",
+    "Sign_CampusMap", "ExteriorFacade", "BaseTrim", "CampusStuccoR", "DadoR",
+    "Frame", "MetalOld", "WoodDoor", "CorrugatedRoof", "ConcreteRaw",
+)
+
+_PREV_GET_MAT = H.get_mat
+
+
+def _campus_v2_get_mat(kind: str):
+    if kind in PASSTHROUGH_MATS:
+        return C.get_material(kind)
+    return _PREV_GET_MAT(kind)
+
+
+H.get_mat = _campus_v2_get_mat
+
+
+def export_v2_asset(
+    asset_name: str,
+    build_fn,
+    atlas_specs: dict,
+    make_lods: bool = True,
+    separate_parts: bool = False,
+    cam_dir=(1.45, -1.65, 0.72),
+    render: bool = False,
+    ao_samples: int = 8,
+):
+    H.SRC_DIR = SRC_DIR
+    H.RENDER_DIR = RENDER_DIR
+    H.PRINT_DIR = PRINT_DIR
+    return H.export_hero_asset(
+        asset_name,
+        build_fn,
+        atlas_specs,
+        make_lods=make_lods,
+        separate_parts=separate_parts,
+        cam_dir=cam_dir,
+        render=render,
+        ao_samples=ao_samples,
+        passthrough_kinds=PASSTHROUGH_MATS,
+    )

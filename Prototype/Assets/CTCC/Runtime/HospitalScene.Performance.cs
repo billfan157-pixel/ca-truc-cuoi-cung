@@ -73,6 +73,7 @@ namespace CTCC
         private RenderBudgetBucket activeRenderBucket = RenderBudgetBucket.None;
         private bool performanceBudgetSubscribed;
         private bool shadowsAblated;
+        internal bool neutralInspectionMode;
         private Light cachedDirectionalMoon;
         private LightShadows directionalMoonOrigShadows = LightShadows.Soft;
         private float directionalMoonOrigIntensity = 1.38f;
@@ -158,6 +159,38 @@ namespace CTCC
                     if (rend == null || rend is ParticleSystemRenderer) continue;
                     var b = rend.bounds;
                     if (b.max.z < -9.0f || b.max.x < -5.5f)
+                    {
+                        trackedDistantExteriorMeshes.Add(new TrackedDistantExteriorMesh
+                        {
+                            Owner = region,
+                            Renderer = rend
+                        });
+                    }
+                }
+            }
+            else if (string.Equals(region.zoneId, "CAMPUS_WINGS", StringComparison.OrdinalIgnoreCase))
+            {
+                // Campus V2.0: Budget all K-B..K-F & K-A Annex lights and cull far wing interiors when inside tight enclosed CH01 rooms
+                // while keeping Inner Light Court upper rooms (x=[5.6..18], z=[8..22], y>=3.5) visible out Room 101 windows!
+                foreach (var light in region.GetComponentsInChildren<Light>(true))
+                {
+                    if (light == null || light.type == LightType.Directional) continue;
+                    TightenCampusLightRange(light);
+                    trackedCampusLights.Add(new TrackedCampusLight
+                    {
+                        Owner = region,
+                        Light = light,
+                        AllowedBuckets = ClassifyCampusLight(light),
+                        OriginalIntensity = light.intensity,
+                        CurrentFactor = 1f
+                    });
+                }
+                foreach (var rend in region.GetComponentsInChildren<Renderer>(true))
+                {
+                    if (rend == null || rend is ParticleSystemRenderer) continue;
+                    var b = rend.bounds;
+                    bool visibleFromWard101 = b.max.x >= 5.2f && b.min.x <= 18.4f && b.max.z >= 7.8f && b.min.z <= 22.0f && b.max.y >= 3.4f;
+                    if (!visibleFromWard101)
                     {
                         trackedDistantExteriorMeshes.Add(new TrackedDistantExteriorMesh
                         {
@@ -364,6 +397,16 @@ namespace CTCC
 
         private void UpdateRenderBudgetForPosition(Vector3 camPos)
         {
+            if (neutralInspectionMode)
+            {
+                // Architectural Neutral-Light inspection mode: NEVER cull any wing interior or dim architectural lighting!
+                for (int i = 0; i < trackedDistantExteriorMeshes.Count; i++)
+                {
+                    var rend = trackedDistantExteriorMeshes[i].Renderer;
+                    if (rend != null && !rend.enabled) rend.enabled = true;
+                }
+                return;
+            }
             EnsureDirectionalMoonCached();
             if (cachedPlayer == null)
                 cachedPlayer = FindFirstObjectByType<FirstPerson>();

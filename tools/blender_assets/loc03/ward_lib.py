@@ -326,15 +326,17 @@ def _k_curtain_ward(b, A, P, gv, rnd, edge, cav):
     mx = b.mapr(b.wave(P, 95.0, "BANDS", "X", profile="SIN"), 0.35, 0.65)
     mz = b.mapr(b.wave(P, 95.0, "BANDS", "Z", profile="SIN"), 0.35, 0.65)
     mesh_hole = b.math("MULTIPLY", mx, mz)
-    # Fine cotton weave on lower curtain panel
-    w1 = b.wave(P, 190.0, "BANDS", "X", profile="SIN")
-    w2 = b.wave(P, 190.0, "BANDS", "Z", profile="SIN")
-    weave = b.math("ADD", w1, w2)
+    # Irregular slubs avoid directional ribbing after the cloth is baked and
+    # viewed obliquely. The cloth-simmed folds provide its main relief.
+    warp = b.noise(b.vmath("MULTIPLY", P, (4.0, 1.0, 0.30), out="Vector"), 115.0, 2)
+    weft = b.noise(b.vmath("MULTIPLY", P, (0.30, 1.0, 4.0), out="Vector"), 105.0, 2)
+    weave = b.mixf(warp, weft, 0.5)
+    slubs = b.mapr(b.noise(P, 16.0, 3), 0.35, 0.73)
 
     col_b = H.srgb(0.54, 0.68, 0.60)
     col_r = H.srgb(0.32, 0.40, 0.35)
     base = b.mix(col_b, col_r, A)
-    base = b.mix(base, b.vmath("SCALE", base, 0.84, out="Vector"), b.math("MULTIPLY", b.mapr(weave, 0.5, 1.5), 0.28))
+    base = b.mix(base, b.vmath("SCALE", base, 0.82, out="Vector"), b.math("MULTIPLY", slubs, 0.37))
 
     # Mesh header is slightly lighter cream-sage weave with dark mesh openings
     mesh_col = b.mix(H.srgb(0.70, 0.76, 0.70), H.srgb(0.45, 0.49, 0.44), A)
@@ -342,11 +344,14 @@ def _k_curtain_ward(b, A, P, gv, rnd, edge, cav):
     base = b.mix(base, mesh_col, in_mesh)
 
     # Bottom hem damp & dust accumulation in R
-    hem_grime = b.math("MULTIPLY", b.mapr(z, -1.35, -1.90), b.math("ADD", 0.14, b.math("MULTIPLY", A, 0.62)))
+    grime_patches = b.mapr(b.noise(P, 4.6, 3), 0.33, 0.66)
+    hem_grime = b.math("MULTIPLY", b.math("MULTIPLY", b.mapr(z, -1.42, -1.92), grime_patches),
+                       b.math("ADD", 0.15, b.math("MULTIPLY", A, 0.69)))
     base = b.mix(base, H.srgb(0.16, 0.19, 0.16), b.math("MULTIPLY", hem_grime, 0.65))
     base = b.mix(base, H.srgb(0.10, 0.13, 0.11), b.math("MULTIPLY", cav, 0.32))
-    height = b.mixf(b.math("MULTIPLY", weave, 0.25), b.math("SUBTRACT", 0.5, mesh_hole), in_mesh)
-    return base, b.mixf(0.84, 0.94, A), 0.0, height, 0.24
+    height = b.mixf(b.math("MULTIPLY", weave, 0.38), b.math("SUBTRACT", 0.5, mesh_hole), in_mesh)
+    roughness = b.math("ADD", b.mixf(0.81, 0.90, A), b.math("MULTIPLY", b.math("SUBTRACT", slubs, 0.5), 0.12))
+    return base, roughness, 0.0, height, 0.14
 
 
 def _k_ceramic_tile_white(b, A, P, gv, rnd, edge, cav):

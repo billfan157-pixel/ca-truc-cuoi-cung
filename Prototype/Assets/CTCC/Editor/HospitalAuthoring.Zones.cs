@@ -29,11 +29,12 @@ namespace CTCC.Editor
 
             // Rain-soaked weathered wet asphalt in R (2012) <-> dry operational tarmac / large concrete paving slabs in B (2005)!
             var wet = CreateCh01Asphalt();
+            var wetConcrete = CreateCh01CourtyardRain();
             Surface("Exterior wet asphalt approach", new Vector3(4.0f, -0.095f, -23.0f),
                 new Vector3(18.0f, 0.20f, 7.2f), wet.name, "CH01_AsphaltDryB", solid: true,
                 tile: 3.0f, parent: perm);
             Surface("Courtyard wet concrete apron", new Vector3(4.0f, -0.092f, -14.0f),
-                new Vector3(17.8f, 0.20f, 11.8f), wet.name, "ConcretePavingB", tile: 1.55f, parent: perm);
+                new Vector3(17.8f, 0.20f, 11.8f), wetConcrete.name, "ConcretePavingB", tile: 1.55f, parent: perm);
 
             // Hero Cycles-Baked 1987 Brick Security Guardhouse w/ rich visible interior (strictly outside walking lane x in [2.8..5.2]!)
             var gatehouse = PlaceBlenderModel("CTCC_ENV_Gatehouse", perm, new Vector3(8.55f, 0f, -18.55f), 0f, pairRB: true, castShadows: true);
@@ -49,10 +50,10 @@ namespace CTCC.Editor
             // Warm paired glow from the twin sculpted cast-iron gate pillar lanterns illuminating lintel banner & wet ironwork!
             Lamp("Gate arch twin lantern warm wash", LightType.Point, new Vector3(4.00f, 3.82f, -20.38f), 1.55f, 6.8f,
                 new Color(1.0f, 0.78f, 0.46f), perm);
-            // Balanced cool monsoon moonlight rim + low streetlamp rebound sculpting Minh's Super-Dream plum lacquer, chrome rims/spokes, silver crankcase & exhaust!
+            // Balanced cool monsoon moonlight rim + controlled warm street rebound sculpting Minh's Super-Dream plum lacquer & weathered ivory leg-shield!
             Lamp("Exterior motorbike cool rim R", LightType.Point, new Vector3(2.45f, 1.38f, -23.35f), 2.05f, 5.8f,
                 new Color(0.76f, 0.86f, 0.95f), realRoot);
-            Lamp("Exterior motorbike warm fill R", LightType.Point, new Vector3(2.35f, 0.78f, -21.55f), 0.95f, 3.8f,
+            Lamp("Exterior motorbike warm fill R", LightType.Point, new Vector3(2.35f, 0.78f, -21.55f), 0.74f, 3.6f,
                 new Color(0.96f, 0.82f, 0.58f), realRoot);
 
             // Authentic An Sinh 1987 Enamel Gate Banner mounted centered on overhead gate lintel (zero doorway clipping!)
@@ -181,6 +182,17 @@ namespace CTCC.Editor
             PlaceYardProp("Bollard", new Vector3(5.96f, 0f, -20.68f), 0f, addCol: true, colSize: new Vector3(0.24f, 0.72f, 0.24f));
             PlaceYardProp("ElectricalCabinet", new Vector3(12.78f, 1.38f, -12.60f), -90f);
 
+            // Entrance Portico Micro-Details: Wet black honeycomb rubber doormat inside entry + stainless umbrella stand by East column (clear of x in [2.8..5.2]!)
+            var matGo = PlaceBlenderModel("CTCC_LOC01_PorticoDetails", perm, new Vector3(4.00f, 0.004f, -8.72f), 0f, pairRB: true, castShadows: false);
+            var umbOnMat = FindDescendant(matGo.transform, "UmbrellaStand");
+            if (umbOnMat != null) umbOnMat.gameObject.SetActive(false);
+            staticArchitecture.Add(matGo);
+
+            var umbGo = PlaceBlenderModel("CTCC_LOC01_PorticoDetails", perm, new Vector3(5.68f, 0.0f, -9.90f), -22f, pairRB: true, castShadows: false);
+            var matOnUmb = FindDescendant(umbGo.transform, "EntryMat");
+            if (matOnUmb != null) matOnUmb.gameObject.SetActive(false);
+            staticArchitecture.Add(umbGo);
+
             // Lush Tropical Elephant-Ear Shrubs (cây ráy / chuối cảnh) seated naturally in raised wet planter mound & corners
             var shrubSpots = new (Vector3 p, float yaw, float s)[]
             {
@@ -257,6 +269,16 @@ namespace CTCC.Editor
             // LOC02 1987 Architectural Ceiling Beams, Perimeter Cornice & Structural Pilasters
             var ceilingArch = PlaceBlenderModel("CTCC_LOC02_CeilingBeams", perm, new Vector3(4.0f, 0f, -4.0f), 0f, pairRB: true, castShadows: true);
             staticArchitecture.Add(ceilingArch);
+            // Glass-fronted varnished ironwood Vietnamese hospital department & fee directory cabinet + regulations frame + oscillating wall fan!
+            staticArchitecture.Add(PlaceBlenderModel("CTCC_LOC02_InfoCabinet", perm, new Vector3(8.985f, 1.72f, -6.58f), 0f, pairRB: true, castShadows: false));
+            Sign("Waiting hall rules frame", "WardRules", new Vector3(8.982f, 1.66f, -3.76f), Vector3.left,
+                new Vector2(0.58f, 0.76f), perm, metalBacking: true);
+            staticArchitecture.Add(PlaceBlenderModel("CTCC_STAFF_WallOscFan", perm, new Vector3(8.96f, 2.46f, -2.86f), 180f, pairRB: true, castShadows: false));
+            staticArchitecture.Add(PlaceBlenderModel("CTCC_PROP_FireExtinguisher", perm, new Vector3(8.94f, 0.98f, -1.32f), 90f, pairRB: true, castShadows: false));
+            // Subtle aged tropical plaster-peel & entrance wet-boot scuff decals grounding LOC02!
+            Decal("Loc02EastPlasterPeelR", "PlasterPeel", new Vector3(8.99f, 2.35f, -4.65f), Vector3.left, 1.45f, 1.20f, 0.16f, realRoot, 0.76f);
+            Decal("Loc02NorthPlasterPeelR", "PlasterPeel", new Vector3(7.45f, 2.28f, -0.02f), Vector3.back, 1.65f, 1.15f, 0.16f, realRoot, 0.72f);
+            Decal("Loc02EntryScuffGrimeR", "FloorScuffGrime", new Vector3(4.00f, 0.014f, -7.25f), Vector3.up, 1.85f, 1.55f, 0.10f, realRoot, 0.78f, 12f);
 
             // LOC02 Wall Fittings: Framed Vietnamese Duty Roster Board (south-west wall) & 1987 Fan Regulator / Switchboard!
             var rosterHost = PlaceBlenderModel("CTCC_LOC02_WallFittings", perm, new Vector3(-0.99f, 1.66f, -6.82f), 0f, pairRB: true, castShadows: true);
@@ -270,7 +292,7 @@ namespace CTCC.Editor
             staticArchitecture.Add(switchHost);
 
             // Closed Khu B Stairwell Barrier in east reception bay (x = 7.95, z = -1.15) — CH01-Q11 authentic world boundary!
-            var barrier = PlaceBlenderModel("CTCC_ENV_StairwellBarrier", perm, new Vector3(7.55f, 0f, -0.95f), 0f, pairRB: false);
+            var barrier = PlaceBlenderModel("CTCC_ENV_StairwellBarrier", perm, new Vector3(7.55f, 0f, -0.95f), 0f, pairRB: true);
             Box("Stairwell barrier col", new Vector3(7.55f, 0.72f, -0.95f), new Vector3(2.2f, 1.44f, 0.45f),
                 Mat("MetalOld"), perm, solid: true).GetComponent<Renderer>().enabled = false;
             staticArchitecture.Add(barrier);
@@ -437,6 +459,14 @@ namespace CTCC.Editor
                 Mat("MetalOld"), realRoot, solid: true).GetComponent<Renderer>().enabled = false;
             Decal("DismantledBedAO", "BedContact", new Vector3(15.55f, 0.01f, 5.02f), Vector3.up, 2.2f, 1.0f, 0.25f, realRoot, 0.85f);
 
+            // Authentic 1987 Vietnamese ward wooden bed-head bumper guard rails (North Beds 1-2 & South Bed 3 ONLY — Bed 4 alcove x>10.4 stays 100% pure per DEC-V361-CH01-01!)
+            Surface("Ward101 North bumper rail", new Vector3(9.65f, 0.78f, 7.96f), new Vector3(7.15f, 0.11f, 0.045f), "WoodDoorR", "WoodDoorB", solid: false, tile: 1.4f, isStatic: true, parent: perm);
+            Surface("Ward101 South Bed3 bumper rail", new Vector3(7.72f, 0.78f, 2.04f), new Vector3(3.35f, 0.11f, 0.045f), "WoodDoorR", "WoodDoorB", solid: false, tile: 1.4f, isStatic: true, parent: perm);
+            // Subtle tropical damp limewash peeling & floor scuff decals grounding Room 101 in R (2012)
+            Decal("Ward101SinkWallPeelR", "PlasterPeel", new Vector3(13.68f, 2.05f, 7.15f), Vector3.left, 1.35f, 1.10f, 0.16f, realRoot, 0.78f);
+            Decal("Ward101SouthWallPeelR", "PlasterPeel", new Vector3(8.55f, 2.22f, 2.02f), Vector3.forward, 1.55f, 1.15f, 0.16f, realRoot, 0.74f);
+            Decal("Ward101DoorScuffR", "FloorScuffGrime", new Vector3(6.45f, 0.014f, 4.75f), Vector3.up, 1.65f, 1.35f, 0.10f, realRoot, 0.70f, -15f);
+
             // Lush Tropical Shrubs outside Room 101's 3 north windows (framing monsoon rain view!)
             staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_TropicalShrub", perm, new Vector3(7.35f, -0.14f, 10.6f), 42f, pairRB: false, scale: Vector3.one * 1.15f, castShadows: false));
             staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_TropicalShrub", perm, new Vector3(10.35f, -0.14f, 11.2f), 165f, pairRB: false, scale: Vector3.one * 1.05f, castShadows: false));
@@ -463,6 +493,21 @@ namespace CTCC.Editor
             var loc04 = multiScene ? zones["LOC04"] : null;
             Transform perm = loc04 != null ? loc04.permanent : permanent;
             Transform realRoot = loc04 != null ? loc04.real : real;
+            Transform repRoot = loc04 != null ? loc04.report : report;
+
+            // Hero 1987 Emergency Bay Architectural Envelope: concrete ceiling girders, cornice, pilasters,
+            // stainless/rubber stretcher bumper rails, overhead electrical conduits & 3 dual-T8 fluorescent troffers!
+            staticArchitecture.Add(PlaceBlenderModel("CTCC_LOC04_CeilingArch", perm, new Vector3(4.0f, 0f, 19.0f), 0f, pairRB: true, castShadows: false));
+            // Ceiling-mounted articulated Vietnamese minor-surgery shadowless exam lamp hovering cleanly above ER stretcher (y=2.28m)!
+            staticArchitecture.Add(PlaceBlenderModel("CTCC_LOC04_ExamLamp", perm, new Vector3(7.20f, 3.58f, 18.95f), 15f, pairRB: true, castShadows: false));
+            // Wall-mounted dual-panel backlit Chest X-Ray Film Viewer on East wall (100% clear of pilasters z=16.72/20.98 & gas manifold z=19.0!)
+            staticArchitecture.Add(PlaceBlenderModel("CTCC_LOC04_XRayViewer", perm, new Vector3(8.98f, 1.74f, 17.76f), 90f, pairRB: true, castShadows: false));
+            Lamp("ER XRay viewer clinical glow B", LightType.Point, new Vector3(8.42f, 1.74f, 17.76f), 0.52f, 2.6f, new Color(0.84f, 0.94f, 0.96f), repRoot);
+            // Subtle aged plaster-peel & rubber stretcher-wheel grime decals grounding LOC04!
+            Decal("ER_EastPlasterPeelR", "PlasterPeel", new Vector3(8.98f, 2.38f, 20.65f), Vector3.left, 1.55f, 1.15f, 0.16f, realRoot, 0.78f);
+            Decal("ER_WestPlasterPeelR", "PlasterPeel", new Vector3(-0.98f, 2.25f, 17.95f), Vector3.right, 1.45f, 1.10f, 0.16f, realRoot, 0.74f);
+            Decal("ER_DoorScuffGrimeR", "FloorScuffGrime", new Vector3(4.00f, 0.014f, 17.20f), Vector3.up, 2.15f, 1.85f, 0.10f, realRoot, 0.76f, -8f);
+            Decal("ER_StretcherScuff", "FloorScuffGrime", new Vector3(7.20f, 0.013f, 18.95f), Vector3.up, 1.65f, 2.55f, 0.10f, perm, 0.58f, 14f);
 
             // Illuminated Crimson Emergency Light Boxes above BOTH Door A (x=4.0) and Door B (x=0.05) facing corridor!
             var redLights = new List<Light>();
@@ -490,16 +535,19 @@ namespace CTCC.Editor
             staticArchitecture.Add(erStretcher);
             Decal("ERStretcherAO", "BedContact", new Vector3(7.20f, 0.01f, 18.95f), Vector3.up, 1.15f, 2.35f, 0.24f, perm, 0.85f);
 
-            // Patient Vital Signs Monitor Cart w/ softly glowing green ECG screen!
-            var monCart = PlaceBlenderModel("CTCC_PROP_PatientMonitorCart", perm, new Vector3(8.22f, 0f, 19.95f), -122f, pairRB: false);
+            // Cycles-Baked Patient Vital Signs Monitor Cart rotated +54 deg facing South-West toward player & stretcher (fixes wall-facing neon cube!)
+            var monCart = PlaceBlenderModel("CTCC_PROP_PatientMonitorCart", perm, new Vector3(8.22f, 0f, 19.95f), 54f, pairRB: true);
             Box("Monitor cart col", new Vector3(8.22f, 0.65f, 19.95f), new Vector3(0.58f, 1.30f, 0.56f),
                 Mat("MetalOld"), perm, solid: true).GetComponent<Renderer>().enabled = false;
             staticArchitecture.Add(monCart);
-            Lamp("Monitor green screen glow", LightType.Point, new Vector3(7.85f, 1.35f, 19.65f), 0.65f, 2.6f, new Color(0.26f, 0.95f, 0.56f), perm);
+            // Localized subtle CRT phosphor bounce cleanly in front of the matte screen — ZERO specular hotspot!
+            Lamp("Monitor green screen glow", LightType.Point, new Vector3(7.68f, 1.24f, 19.56f), 0.14f, 1.15f, new Color(0.28f, 0.90f, 0.58f), repRoot);
+            // Subtle dim concrete stairwell fill behind M31_Service doorway so B1 steps read cleanly instead of a pitch-black void!
+            Lamp("Service stairwell landing fill", LightType.Point, new Vector3(7.00f, 1.92f, 23.10f), 0.55f, 4.6f, new Color(0.58f, 0.68f, 0.66f), perm);
 
-            // Rolling Green Medical Oxygen Cylinder Cart + Stainless Instrument Trolley + Wall Medical Gas Manifold
-            var o2Cart = PlaceBlenderModel("CTCC_PROP_OxygenCylinderCart", perm, new Vector3(8.25f, 0f, 17.55f), -35f, pairRB: false);
-            Box("O2 cart col", new Vector3(8.25f, 0.68f, 17.55f), new Vector3(0.48f, 1.36f, 0.48f),
+            // Rolling Green Medical Oxygen Cylinder Cart + Stainless Instrument Trolley + Wall Medical Gas Manifold (all Cycles-baked R/B!)
+            var o2Cart = PlaceBlenderModel("CTCC_PROP_OxygenCylinderCart", perm, new Vector3(8.25f, 0f, 17.16f), -35f, pairRB: true);
+            Box("O2 cart col", new Vector3(8.25f, 0.68f, 17.16f), new Vector3(0.48f, 1.36f, 0.48f),
                 Mat("GreenOxygen"), perm, solid: true).GetComponent<Renderer>().enabled = false;
             staticArchitecture.Add(o2Cart);
 
@@ -508,14 +556,15 @@ namespace CTCC.Editor
                 Mat("Steel"), perm, solid: true).GetComponent<Renderer>().enabled = false;
             staticArchitecture.Add(instTrolley);
 
-            staticArchitecture.Add(PlaceBlenderModel("CTCC_PROP_WallGasManifold", perm, new Vector3(8.98f, 1.48f, 19.0f), -90f, pairRB: false, castShadows: false));
+            // Facing WEST (+90 deg yaw) into LOC04 so green O2 outlet, glass flowmeter, suction jar & hose are fully visible!
+            staticArchitecture.Add(PlaceBlenderModel("CTCC_PROP_WallGasManifold", perm, new Vector3(8.98f, 1.48f, 19.0f), 90f, pairRB: true, castShadows: false));
             staticArchitecture.Add(PlaceBlenderModel("CTCC_PROP_IVStand", perm, new Vector3(6.48f, 0f, 18.25f), 25f, pairRB: true));
 
             // West ER Seating & Blocked Upper ICU Wing Barrier (strictly clear of Door B path x=0.05 -> x=4.0!)
             staticArchitecture.Add(PlaceBlenderModel("CTCC_PROP_WaitingBench", perm, new Vector3(-0.62f, 0f, 19.8f), 180f, pairRB: true));
             Box("ER bench col", new Vector3(-0.62f, 0.38f, 19.8f), new Vector3(0.56f, 0.76f, 2.10f),
                 Mat("Steel"), perm, solid: true).GetComponent<Renderer>().enabled = false;
-            staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_StairwellBarrier", perm, new Vector3(1.55f, 0f, 21.55f), 0f, pairRB: false));
+            staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_StairwellBarrier", perm, new Vector3(1.55f, 0f, 21.55f), 0f, pairRB: true));
             Box("ER barrier col", new Vector3(1.55f, 0.72f, 21.55f), new Vector3(2.15f, 1.44f, 0.45f),
                 Mat("MetalOld"), perm, solid: true).GetComponent<Renderer>().enabled = false;
             Sign("ER wing closed sign", "Sign_KhuBClosed", new Vector3(1.55f, 1.18f, 21.32f), Vector3.back,
@@ -571,19 +620,42 @@ namespace CTCC.Editor
             Transform memRoot = Group("Archive memory", loc05?.memory ?? memory, new Vector3(0, ArchiveLevel, 0));
 
             // LOC05 Nurse Station Counter (east side x=6.15, z=27.2 — completely clear of AP06 at x=4.0, z=26.4!)
-            Box("LOC05 nurse desk", new Vector3(6.15f, 0.44f, 27.25f), new Vector3(1.05f, 0.88f, 2.25f),
+            var loc05DeskCol = Box("LOC05 nurse desk", new Vector3(6.15f, 0.44f, 27.25f), new Vector3(1.05f, 0.88f, 2.25f),
                 Mat("Ceramic"), ward, solid: true, isStatic: true);
+            if (art)
+            {
+                loc05DeskCol.GetComponent<Renderer>().enabled = false;
+                staticArchitecture.Add(PlaceBlenderModel("CTCC_LOC08_AdminDesk", ward, new Vector3(6.15f, 0f, 27.25f), 0f, pairRB: true, scale: new Vector3(1.12f, 1.0f, 1.26f), castShadows: false));
+                staticArchitecture.Add(PlaceBlenderModel("CTCC_STAFF_NurseChair", ward, new Vector3(7.00f, 0f, 27.25f), -90f, pairRB: true, castShadows: false));
+                staticArchitecture.Add(PlaceBlenderModel("CTCC_STAFF_WallMedCabinet", ward, new Vector3(7.42f, 1.65f, 27.25f), 90f, pairRB: true, castShadows: false));
+                // Separated cleanly east of PZ04_STATUS_BOARD (x=5.45) to eliminate z-fighting overlap!
+                staticArchitecture.Add(PlaceBlenderModel("CTCC_STAFF_BedStatusBoard", ward, new Vector3(6.62f, 1.68f, 31.02f), 90f, pairRB: true, castShadows: false));
+                // Architectural ceiling fluorescent fixtures & plaster weathering across LOC05, LOC06 & LOC07!
+                staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_FluorescentFixture", ward, new Vector3(2.0f, 3.56f, 28.0f), 90f, pairRB: true, castShadows: false));
+                staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_FluorescentFixture", ward, new Vector3(4.0f, 3.56f, 35.5f), 0f, pairRB: true, castShadows: false));
+                staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_FluorescentFixture", perm, new Vector3(0.0f, 3.26f, 33.8f), 0f, pairRB: true, castShadows: false));
+                // Fixed floor-pivoted (y=0) & N-S aligned (yaw=0/180) handrails flush along LOC06 corridor walls (x=2.68 & 5.32)!
+                staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_HandrailBay", ward, new Vector3(2.68f, 0f, 34.5f), 0f, pairRB: true, castShadows: false));
+                staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_HandrailBay", ward, new Vector3(5.32f, 0f, 34.5f), 180f, pairRB: true, castShadows: false));
+                Decal("LOC05_WallPeelR", "PlasterPeel", new Vector3(7.48f, 2.10f, 29.0f), Vector3.left, 1.6f, 1.2f, 0.16f, wardR, 0.72f);
+                Decal("LOC07_FloorScuffR", "FloorScuffGrime", new Vector3(-0.65f, 0.015f, 32.2f), Vector3.up, 1.8f, 1.6f, 0.10f, realRoot, 0.70f);
+            }
             Box("Pad · brass archive marker", new Vector3(-0.6f, 0.008f, 32.2f), new Vector3(0.88f, 0.014f, 0.092f),
                 Mat("Brass"), perm, isStatic: true);
 
             // LOC07 Central Archive Reading Stand (x=-1.65, z=32.2) & Meeting Room Radio Side Table (x=-1.85, z=35.85)
-            Box("AN03 archive lectern", new Vector3(-1.65f, 0.46f, 32.2f), new Vector3(0.62f, 0.92f, 0.86f),
+            var lecternCol = Box("AN03 archive lectern", new Vector3(-1.65f, 0.46f, 32.2f), new Vector3(0.62f, 0.92f, 0.86f),
                 Mat("Wood"), perm, solid: true, isStatic: true);
             Box("Meeting room radio table", new Vector3(-1.85f, 0.42f, 35.85f), new Vector3(0.66f, 0.84f, 0.66f),
                 Mat("Wood"), perm, solid: true, isStatic: true);
 
             if (art)
             {
+                lecternCol.GetComponent<Renderer>().enabled = false;
+                staticArchitecture.Add(PlaceBlenderPart("CTCC_PROP_ArchiveEquipment", "ArchiveLectern", perm, new Vector3(-1.65f, 0f, 32.2f), -90f, pairRB: true));
+                staticArchitecture.Add(PlaceBlenderPart("CTCC_PROP_ArchiveEquipment", "RadioDeskSet", perm, new Vector3(-1.85f, 0.84f, 35.85f), 25f, pairRB: true));
+                staticArchitecture.Add(PlaceBlenderPart("CTCC_PROP_AdminOfficeSet", "GlassBookcase", perm, new Vector3(0.2f, 0f, 38.22f), 0f, pairRB: true));
+                Sign("LOC07 Archive Plaque", "Sign_LOC07_Archive", new Vector3(-3.36f, 2.58f, 36.8f), Vector3.right, new Vector2(1.42f, 0.36f), perm, metalBacking: true);
                 // Blender 4.5 CH03 Props & Architectural Modules
                 var rackA = PlaceBlenderModel("CTCC_ENV_ArchiveShelfRack", perm, new Vector3(-2.85f, 0f, 31.20f), -90f, pairRB: true);
                 Box("Archive rack A col", new Vector3(-2.85f, 1.05f, 31.20f), new Vector3(0.54f, 2.10f, 1.84f),
@@ -649,17 +721,22 @@ namespace CTCC.Editor
             var evacObstacle = Group("CH05 · Pair 2 Corridor Obstacle", ch05Mem, new Vector3(-11.45f, WardLevel, 21.5f));
             Box("Obstacle linen cart", new Vector3(0f, .44f, 0f), new Vector3(.62f, .88f, 1.24f), Mat("MetalOld"), evacObstacle, solid: false);
 
-            // Dynamic evacuation wheelchair prop repositioned per active pair (Pair 1 -> Pair 2 -> Pair 3)
+            // Dynamic evacuation wheelchair prop repositioned per active pair (Pair 1 -> Pair 2 -> Pair 3) — true Cycles wheelchair!
             Transform evacChair = Group("CH05 · Evac Wheelchair M", ch05Mem, new Vector3(-1.35f, WardLevel, 36.65f));
             if (art)
             {
-                var chairMesh = PlaceBlenderModel("CTCC_PROP_TransportTrolley", evacChair, Vector3.zero, 90f, pairRB: false,
-                    scale: new Vector3(0.74f, 0.86f, 0.58f));
+                var chairMesh = PlaceBlenderModel("CTCC_PROP_HospitalWheelchair", evacChair, Vector3.zero, 90f, pairRB: false);
                 foreach (var c in chairMesh.GetComponentsInChildren<Collider>(true)) UnityEngine.Object.DestroyImmediate(c);
             }
             else
             {
                 Box("Evac chair M proxy", new Vector3(0f, .44f, 0f), new Vector3(.64f, .88f, .92f), Mat("Steel"), evacChair, solid: false);
+            }
+
+            if (loc05 != null && art)
+            {
+                var upperProbe = CreateReflectionProbe("Local reflection · LOC05 Upper", new Vector3(2.0f, WardLevel + 1.85f, 35.0f), new Vector3(16.0f, 4.2f, 16.0f), upper);
+                loc05.probes.Add(upperProbe);
             }
 
             // Reused modular rigged NPCs for CH05 Evacuation Memory (colliders stripped so movement is 100% snag-free!)

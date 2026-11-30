@@ -21,7 +21,11 @@ Shader "CTCC/RainWindowGlass"
             HLSLPROGRAM
             #pragma vertex Vert
             #pragma fragment Frag
+            #pragma multi_compile_fragment _ _REFLECTION_PROBE_BLENDING
+            #pragma multi_compile_fragment _ _REFLECTION_PROBE_BOX_PROJECTION
+            #pragma multi_compile _ _CLUSTER_LIGHT_LOOP
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
 
             CBUFFER_START(UnityPerMaterial)
                 half4 _BaseColor;
@@ -31,6 +35,7 @@ Shader "CTCC/RainWindowGlass"
                 half _StreakSpeed;
             CBUFFER_END
             float _CTCCReduceWeatherMotion;
+            float _CTCCMonsoonWetness;
 
             struct Attributes
             {
@@ -91,24 +96,47 @@ Shader "CTCC/RainWindowGlass"
             {
                 float3 viewDir = normalize(_WorldSpaceCameraPos - input.positionWS);
                 float3 normalWS = normalize(input.normalWS);
-                float fresnel = pow(1.0 - saturate(abs(dot(normalWS, viewDir))), 3.6);
+                if (dot(normalWS, viewDir) < 0.0) normalWS = -normalWS;
+                float ndv = saturate(dot(normalWS, viewDir));
+                float fresnel = pow(1.0 - ndv, 3.4);
 
                 // Fine physically scaled monsoon rain rivulets (grid cells ~3.5 cm wide x 18 cm tall!)
-                float2 wUV = float2(input.positionWS.x, input.positionWS.y);
-                float t = _Time.y * _StreakSpeed * (1 - saturate(_CTCCReduceWeatherMotion));
+                float2 wUV = abs(normalWS.x) > 0.6 ? float2(input.positionWS.z, input.positionWS.y) : float2(input.positionWS.x, input.positionWS.y);
+                float t = _Time.y * _StreakSpeed * (1.0 - saturate(_CTCCReduceWeatherMotion));
+                float wetScale = saturate(_RainIntensity * lerp(0.18, 1.0, saturate(_CTCCMonsoonWetness)));
 
                 float r1 = RainStreakLayer(wUV, t, float2(26.0, 5.2));
                 float r2 = RainStreakLayer(wUV + float2(0.17, 0.09), t * 0.78, float2(44.0, 9.5));
-                float rain = saturate(r1 * 0.78 + r2 * 0.48) * _RainIntensity;
+                // Fine static clinging condensation micro-beads across the lower/outer panes
+                float2 beadCell = floor(wUV * 68.0);
+                float2 beadF = frac(wUV * 68.0) - 0.5;
+                float beadRand = Hash21(beadCell);
+                float bead = smoothstep(0.28, 0.06, length(beadF - (beadRand - 0.5) * 0.35)) * step(0.62, beadRand);
+                float rain = saturate(r1 * 0.85 + r2 * 0.54 + bead * 0.32) * wetScale;
+
+                // Perturbed droplet normal for physical reflection refraction glint
+                float3 dropN = normalize(normalWS + float3((r1 - r2) * 0.14, (bead - r1) * 0.10, 0.0));
+                float3 reflDir = reflect(-viewDir, dropN);
+                float2 screenUV = GetNormalizedScreenSpaceUV(input.positionCS);
+                #if USE_CLUSTER_LIGHT_LOOP
+                    half3 envRefl = GlossyEnvironmentReflection(reflDir, input.positionWS, lerp(0.08h, 0.32h, _GrimeAmount), 1.0h, screenUV);
+                #else
+                    half3 envRefl = GlossyEnvironmentReflection(reflDir, input.positionWS, lerp(0.08h, 0.32h, _GrimeAmount), 1.0h);
+                #endif
 
                 // Subtle grime & moisture condensation around sash corners
                 float edgeX = abs(input.uv.x - 0.5) * 2.0;
                 float edgeY = abs(input.uv.y - 0.5) * 2.0;
-                float edgeMask = saturate(pow(max(edgeX, edgeY), 2.8)) * _GrimeAmount;
+                float edgeMask = saturate(pow(max(edgeX, edgeY), 2.5)) * _GrimeAmount;
 
-                half3 glassCol = _BaseColor.rgb * (0.75 + edgeMask * 0.45);
-                half3 glint = _SpecularColor.rgb * (rain * 0.52 + fresnel * 0.30);
-                half alpha = saturate(_BaseColor.a + fresnel * 0.18 + edgeMask * 0.22 + rain * 0.15);
+                // Moonlight grazing catch on sliding raindrops
+                Light mainLight = GetMainLight();
+                float3 H = normalize(mainLight.direction + viewDir);
+                float dropSpec = pow(saturate(dot(dropN, H)), 64.0) * (0.28 + rain * 1.45);
+
+                half3 glassCol = _BaseColor.rgb * (0.72 + edgeMask * 0.52) + envRefl * (0.18h + (half)fresnel * 0.58h);
+                half3 glint = _SpecularColor.rgb * (rain * 0.62h + (half)fresnel * 0.32h) + mainLight.color * (half)dropSpec * 0.55h;
+                half alpha = saturate(_BaseColor.a + (half)fresnel * 0.22h + (half)edgeMask * 0.26h + (half)rain * 0.18h);
                 return half4(glassCol + glint, alpha);
             }
             ENDHLSL

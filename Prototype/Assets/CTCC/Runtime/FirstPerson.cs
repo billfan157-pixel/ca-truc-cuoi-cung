@@ -18,6 +18,12 @@ namespace CTCC
         private Light torchFlood;
         private Light torchSpill;
         private Texture2D torchCookie;
+        private MeshRenderer torchBeamRenderer;
+        private Material torchBeamMat;
+        private Mesh torchBeamMesh;
+        private static readonly int IdConeTop = Shader.PropertyToID("_ConeTop");
+        private static readonly int IdConeBottom = Shader.PropertyToID("_ConeBottom");
+        private static readonly int IdBeamTint = Shader.PropertyToID("_Tint");
         private AudioSource footfalls;
         private EnvironmentalAudio audioBus;
         private VisitSettings settings;
@@ -152,6 +158,8 @@ namespace CTCC
             torchSpill.shadows = LightShadows.None;
             torchSpill.enabled = false;
 
+            BuildFlashlightVolumetricCone();
+
             footfalls = gameObject.AddComponent<AudioSource>();
             footfalls.playOnAwake = false;
             audioBus = bus;
@@ -244,6 +252,89 @@ namespace CTCC
                 if (torchSpill.enabled)
                     torchSpill.intensity = (0.28f + vis * 0.07f) * atten * flicker;
             }
+            if (torchBeamRenderer != null && torchBeamMat != null)
+            {
+                float closeFade = Mathf.SmoothStep(0.38f, 0.92f, torchCloseAtten);
+                float beamAlpha = (active ? 0.030f : 0f) * closeFade * (ReportLayer ? 0.20f : 1.0f) * Mathf.Clamp01(torchEquipBlend) * flicker;
+                bool showBeam = beamAlpha > 0.002f && QualitySettings.GetQualityLevel() >= 1;
+                torchBeamRenderer.enabled = showBeam;
+                if (showBeam)
+                {
+                    torchBeamMat.SetColor(IdBeamTint, new Color(1.0f, 0.94f, 0.80f, beamAlpha));
+                    SyncFlashlightBeamAxis();
+                }
+            }
+        }
+
+        private void BuildFlashlightVolumetricCone()
+        {
+            var shader = Shader.Find("CTCC/Window Light");
+            if (shader == null || torchPivot == null) return;
+
+            const int segs = 16;
+            const float zNear = 0.28f;
+            const float zFar = 4.25f;
+            const float rNear = 0.048f;
+            const float rFar = 1.08f;
+
+            var verts = new Vector3[(segs + 1) * 2];
+            var uvs = new Vector2[(segs + 1) * 2];
+            var tris = new int[segs * 6];
+            int ti = 0;
+            for (int i = 0; i <= segs; i++)
+            {
+                float u = i / (float)segs;
+                float a = u * Mathf.PI * 2f;
+                float cx = Mathf.Cos(a);
+                float sy = Mathf.Sin(a);
+                verts[i * 2] = new Vector3(cx * rNear, sy * rNear, zNear);
+                verts[i * 2 + 1] = new Vector3(cx * rFar, sy * rFar, zFar);
+                uvs[i * 2] = new Vector2(u, 0f);
+                uvs[i * 2 + 1] = new Vector2(u, 1f);
+                if (i < segs)
+                {
+                    int a0 = i * 2, a1 = a0 + 1, b0 = a0 + 2, b1 = a0 + 3;
+                    // Unity left-handed outward clockwise winding (matches _Cull = Back!)
+                    tris[ti++] = a0; tris[ti++] = a1; tris[ti++] = b0;
+                    tris[ti++] = b0; tris[ti++] = a1; tris[ti++] = b1;
+                }
+            }
+
+            torchBeamMesh = new Mesh { name = "CTCC_FlashlightVolumetricCone", vertices = verts, uv = uvs, triangles = tris };
+            torchBeamMesh.RecalculateNormals();
+            torchBeamMesh.RecalculateBounds();
+
+            torchBeamMat = new Material(shader) { name = "CTCC_FlashlightVolumetricMat" };
+            torchBeamMat.SetColor(IdBeamTint, new Color(1.0f, 0.94f, 0.80f, 0.028f));
+            torchBeamMat.SetFloat("_MoteStrength", 0.42f);
+            torchBeamMat.SetFloat("_Cull", (float)CullMode.Back);
+            torchBeamMat.EnableKeyword("_CTCC_ROUND_BEAM");
+
+            var beamGo = new GameObject("Flashlight Volumetric Dust Cone");
+            beamGo.transform.SetParent(torchPivot, false);
+            beamGo.transform.localPosition = Vector3.zero;
+            beamGo.transform.localRotation = Quaternion.identity;
+            beamGo.AddComponent<MeshFilter>().sharedMesh = torchBeamMesh;
+            torchBeamRenderer = beamGo.AddComponent<MeshRenderer>();
+            torchBeamRenderer.sharedMaterial = torchBeamMat;
+            torchBeamRenderer.shadowCastingMode = ShadowCastingMode.Off;
+            torchBeamRenderer.receiveShadows = false;
+            torchBeamRenderer.enabled = false;
+        }
+
+        private void SyncFlashlightBeamAxis()
+        {
+            if (torchBeamMat == null || torchPivot == null) return;
+            Vector3 top = torchPivot.TransformPoint(0f, 0f, 0.28f);
+            Vector3 bot = torchPivot.TransformPoint(0f, 0f, 4.25f);
+            torchBeamMat.SetVector(IdConeTop, new Vector4(top.x, top.y, top.z, 0f));
+            torchBeamMat.SetVector(IdConeBottom, new Vector4(bot.x, bot.y, bot.z, 0f));
+        }
+
+        private void LateUpdate()
+        {
+            if (torchBeamRenderer != null && torchBeamRenderer.enabled)
+                SyncFlashlightBeamAxis();
         }
 
         private static Texture2D BuildFlashlightCookie()
@@ -282,6 +373,8 @@ namespace CTCC
         private void OnDestroy()
         {
             if (torchCookie != null) Destroy(torchCookie);
+            if (torchBeamMat != null) Destroy(torchBeamMat);
+            if (torchBeamMesh != null) Destroy(torchBeamMesh);
         }
 
         public void Teleport(Transform target) => Teleport(target.position, target.rotation);

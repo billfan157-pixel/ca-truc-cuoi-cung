@@ -40,6 +40,73 @@ MonoBehaviour:
   maxNits:
     m_OverrideState: 1
     m_Value: 1000
+--- !u!114 &-2770748518213753481
+MonoBehaviour:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 06437c1ff663d574d9447842ba0a72e4, type: 3}
+  m_Name: ScreenSpaceLensFlare
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.ScreenSpaceLensFlare
+  active: 1
+  intensity:
+    m_OverrideState: 1
+    m_Value: 0.055
+  tintColor:
+    m_OverrideState: 1
+    m_Value: {r: 0.88, g: 0.94, b: 1, a: 1}
+  bloomMip:
+    m_OverrideState: 1
+    m_Value: 1
+  firstFlareIntensity:
+    m_OverrideState: 1
+    m_Value: 0.35
+  secondaryFlareIntensity:
+    m_OverrideState: 1
+    m_Value: 0.2
+  warpedFlareIntensity:
+    m_OverrideState: 1
+    m_Value: 0.18
+  warpedFlareScale:
+    m_OverrideState: 1
+    m_Value: {x: 1, y: 1}
+  samples:
+    m_OverrideState: 1
+    m_Value: 1
+  sampleDimmer:
+    m_OverrideState: 1
+    m_Value: 0.5
+  vignetteEffect:
+    m_OverrideState: 1
+    m_Value: 1
+  startingPosition:
+    m_OverrideState: 1
+    m_Value: 1.25
+  scale:
+    m_OverrideState: 1
+    m_Value: 1.5
+  streaksIntensity:
+    m_OverrideState: 1
+    m_Value: 0.14
+  streaksLength:
+    m_OverrideState: 1
+    m_Value: 0.36
+  streaksOrientation:
+    m_OverrideState: 1
+    m_Value: 0
+  streaksThreshold:
+    m_OverrideState: 1
+    m_Value: 1.42
+  resolution:
+    m_OverrideState: 1
+    m_Value: 4
+  chromaticAbberationIntensity:
+    m_OverrideState: 1
+    m_Value: 0.5
 --- !u!114 &-2345610496097636678
 MonoBehaviour:
   m_ObjectHideFlags: 3
@@ -55,19 +122,19 @@ MonoBehaviour:
   active: 1
   postExposure:
     m_OverrideState: 1
-    m_Value: 0.34
+    m_Value: 0.32
   contrast:
     m_OverrideState: 1
-    m_Value: 5
+    m_Value: 11
   colorFilter:
     m_OverrideState: 1
-    m_Value: {r: 0.955, g: 0.976, b: 1, a: 1}
+    m_Value: {r: 0.945, g: 0.974, b: 1, a: 1}
   hueShift:
     m_OverrideState: 1
     m_Value: 0
   saturation:
     m_OverrideState: 1
-    m_Value: -11
+    m_Value: -14
 --- !u!114 &-242533875550076728
 MonoBehaviour:
   m_ObjectHideFlags: 3
@@ -86,7 +153,7 @@ MonoBehaviour:
     m_Value: 0
   intensity:
     m_OverrideState: 1
-    m_Value: 0.12
+    m_Value: 0.14
   response:
     m_OverrideState: 1
     m_Value: 0.75
@@ -115,6 +182,9 @@ MonoBehaviour:
   - {fileID: 2138713104329675309}
   - {fileID: 8224384327345047850}
   - {fileID: 4764211528333427540}
+  - {fileID: 4097033917826863035}
+  - {fileID: 4762478010110500691}
+  - {fileID: -2770748518213753481}
 --- !u!114 &118793410481536952
 MonoBehaviour:
   m_ObjectHideFlags: 3
@@ -130,13 +200,13 @@ MonoBehaviour:
   active: 1
   shadows:
     m_OverrideState: 1
-    m_Value: {r: 0.42, g: 0.48, b: 0.51, a: 1}
+    m_Value: {r: 0.36, g: 0.44, b: 0.49, a: 1}
   highlights:
     m_OverrideState: 1
-    m_Value: {r: 0.64, g: 0.59, b: 0.54, a: 1}
+    m_Value: {r: 0.68, g: 0.6, b: 0.51, a: 1}
   balance:
     m_OverrideState: 1
-    m_Value: -15
+    m_Value: -18
 --- !u!114 &2138713104329675309
 MonoBehaviour:
   m_ObjectHideFlags: 3
@@ -152,7 +222,7 @@ MonoBehaviour:
   active: 1
   intensity:
     m_OverrideState: 1
-    m_Value: 0.018
+    m_Value: 0.02
 --- !u!114 &3991168545689540014
 MonoBehaviour:
   m_ObjectHideFlags: 3
@@ -168,19 +238,72 @@ MonoBehaviour:
   active: 1
   color:
     m_OverrideState: 1
-    m_Value: {r: 0.02, g: 0.04, b: 0.045, a: 1}
+    m_Value: {r: 0.015, g: 0.032, b: 0.038, a: 1}
   center:
     m_OverrideState: 1
     m_Value: {x: 0.5, y: 0.5}
   intensity:
     m_OverrideState: 1
-    m_Value: 0.2
+    m_Value: 0.24
   smoothness:
     m_OverrideState: 1
-    m_Value: 0.45
+    m_Value: 0.46
   rounded:
     m_OverrideState: 1
     m_Value: 0
+--- !u!114 &4097033917826863035
+MonoBehaviour:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 221518ef91623a7438a71fef23660601, type: 3}
+  m_Name: WhiteBalance
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.WhiteBalance
+  active: 1
+  temperature:
+    m_OverrideState: 1
+    m_Value: -7
+  tint:
+    m_OverrideState: 1
+    m_Value: 2
+--- !u!114 &4762478010110500691
+MonoBehaviour:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 558a8e2b6826cf840aae193990ba9f2e, type: 3}
+  m_Name: ShadowsMidtonesHighlights
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.ShadowsMidtonesHighlights
+  active: 1
+  shadows:
+    m_OverrideState: 1
+    m_Value: {x: 0.88, y: 0.96, z: 1.04, w: -0.04}
+  midtones:
+    m_OverrideState: 1
+    m_Value: {x: 0.97, y: 1, z: 0.99, w: 0}
+  highlights:
+    m_OverrideState: 1
+    m_Value: {x: 1.06, y: 1.01, z: 0.94, w: 0.02}
+  shadowsStart:
+    m_OverrideState: 1
+    m_Value: 0
+  shadowsEnd:
+    m_OverrideState: 1
+    m_Value: 0.32
+  highlightsStart:
+    m_OverrideState: 1
+    m_Value: 0.58
+  highlightsEnd:
+    m_OverrideState: 1
+    m_Value: 1
 --- !u!114 &4764211528333427540
 MonoBehaviour:
   m_ObjectHideFlags: 3
@@ -245,22 +368,22 @@ MonoBehaviour:
     m_Value: 1
   threshold:
     m_OverrideState: 1
-    m_Value: 1.52
+    m_Value: 1.08
   intensity:
     m_OverrideState: 1
-    m_Value: 0.14
+    m_Value: 0.26
   scatter:
     m_OverrideState: 1
-    m_Value: 0.56
+    m_Value: 0.68
   clamp:
     m_OverrideState: 1
-    m_Value: 3
+    m_Value: 4.5
   tint:
     m_OverrideState: 1
     m_Value: {r: 1, g: 1, b: 1, a: 1}
   highQualityFiltering:
     m_OverrideState: 1
-    m_Value: 0
+    m_Value: 1
   filter:
     m_OverrideState: 1
     m_Value: 0

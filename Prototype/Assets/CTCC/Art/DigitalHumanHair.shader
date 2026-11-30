@@ -128,16 +128,18 @@ Shader "CTCC/DigitalHumanHair"
                 half3 radiance = light.color * atten;
                 half wrapDiff = saturate((dot(N, L) + 0.35h) / 1.35h);
 
-                half shiftJitter = (strandVar - 0.5h) * 0.22h;
+                half shiftJitter = (strandVar - 0.5h) * 0.14h;
                 half3 T1 = normalize(T_strand + N * (_ShiftPrimary + shiftJitter));
-                half3 T2 = normalize(T_strand + N * (_ShiftSecondary + shiftJitter * 1.4h));
+                half3 T2 = normalize(T_strand + N * (_ShiftSecondary + shiftJitter * 1.2h));
 
                 half spec1 = StrandSpecular(T1, V, L, _SpecPowerPrimary);
                 half spec2 = StrandSpecular(T2, V, L, _SpecPowerSecondary);
-                half3 anisoSpec = (_SpecColorPrimary.rgb * spec1 * 0.55h + _SpecColorSecondary.rgb * spec2 * 0.45h) * _SpecIntensity * saturate(dot(N, L) + 0.40h);
+                // Smooth silky Vietnamese hair highlight clamped against harsh sparkling crown noise
+                half3 rawSpec = (_SpecColorPrimary.rgb * spec1 * 0.48h + _SpecColorSecondary.rgb * spec2 * 0.42h) * _SpecIntensity * saturate(dot(N, L) + 0.32h);
+                half3 anisoSpec = min(rawSpec, half3(0.26h, 0.24h, 0.22h));
 
                 // Subtle rim scattering along backlit strand edges
-                half rim = pow(saturate(dot(V, -L)), 3.0h) * _BackScatter * 0.35h;
+                half rim = pow(saturate(dot(V, -L)), 3.2h) * _BackScatter * 0.28h;
 
                 return (albedo * (wrapDiff + rim) + anisoSpec) * radiance;
             }
@@ -201,7 +203,9 @@ Shader "CTCC/DigitalHumanHair"
             {
                 half4 baseSample = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, input.uv);
                 clip(baseSample.a - _Cutoff);
-                half3 col = ShadeHair(input, isFrontFace, baseSample.rgb * _BaseColor.rgb);
+                // Natural darker root self-occlusion eliminates bright scalp-seam gaps at crown parting
+                half rootShade = lerp(0.56h, 1.0h, smoothstep(0.06h, 0.44h, (half)input.uv.y));
+                half3 col = ShadeHair(input, isFrontFace, baseSample.rgb * _BaseColor.rgb * rootShade);
                 return half4(col, 1.0h);
             }
             ENDHLSL

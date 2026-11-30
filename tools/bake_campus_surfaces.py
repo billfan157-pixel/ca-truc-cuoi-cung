@@ -172,14 +172,25 @@ def _weather_sign(img, seed, strength=1.0):
     return img
 
 
+def _fit_font(draw, text, max_width, start_size, bold=True, min_size=14):
+    size = start_size
+    while size > min_size:
+        f = _font(size, bold=bold)
+        bbox = draw.textbbox((0, 0), text, font=f)
+        if (bbox[2] - bbox[0]) <= max_width:
+            return f
+        size -= 2
+    return _font(min_size, bold=bold)
+
+
 def make_banner_sign(name, title, subtitle, bg="#194442", fg="#efede0", accent="#c9a554", size=(1024, 256), seed=9001, weather=0.8):
     img = Image.new("RGB", size, bg)
     draw = ImageDraw.Draw(img)
     w, h = size
     draw.rectangle((10, 10, w - 11, h - 11), outline=accent, width=6)
     draw.rectangle((22, 22, w - 23, h - 23), outline=fg, width=2)
-    f_title = _font(int(h * 0.30), bold=True)
-    f_sub = _font(int(h * 0.145), bold=False)
+    f_title = _fit_font(draw, title, int(w * 0.86), int(h * 0.30), bold=True)
+    f_sub = _fit_font(draw, subtitle, int(w * 0.84), int(h * 0.145), bold=False) if subtitle else None
     if subtitle:
         draw.text((w // 2, int(h * 0.39)), title, font=f_title, fill=fg, anchor="mm")
         draw.line((int(w * 0.12), int(h * 0.62), int(w * 0.88), int(h * 0.62)), fill=accent, width=3)

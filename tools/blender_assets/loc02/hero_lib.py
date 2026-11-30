@@ -698,15 +698,16 @@ def _k_plaster(b, A, P, gv, rnd, edge, cav):
 
 
 def _k_perf_steel(b, A, P, gv, rnd, edge, cav):
-    cell = b.voronoi(b.vmath("SCALE", P, 1.0, out="Vector"), 36.0, "F1", 0.0, "Distance")
-    hole = b.mapr(cell, 0.24, 0.28, 1.0, 0.0)
-    # Authentic Vietnamese hospital brushed satin silver-steel waiting bench (reads clearly in dim lobbies!)
-    base, rough, _, h0, s0 = _k_steel(b, A, P, gv, rnd, edge, cav, tone=srgb(0.84, 0.86, 0.85))
-    base = b.mix(base, srgb(0.08, 0.09, 0.088), b.math("MULTIPLY", hole, 0.92))
-    rough = b.mixf(b.mixf(0.36, 0.56, A), 0.90, hole)
-    metal = b.mixf(0.46, 0.08, hole)
-    height = b.math("SUBTRACT", h0, b.math("MULTIPLY", hole, 1.0))
-    return base, rough, metal, height, 0.55
+    # Fine authentic punched hospital stainless steel micro-perforations (11mm staggered pitch — zero blurry coarse dots!)
+    cell = b.voronoi(b.vmath("SCALE", P, 1.0, out="Vector"), 86.0, "F1", 0.0, "Distance")
+    hole = b.mapr(cell, 0.21, 0.25, 1.0, 0.0)
+    # Brushed satin silver-steel waiting bench with crisp edge sheen & subtle usage patina
+    base, rough, _, h0, s0 = _k_steel(b, A, P, gv, rnd, edge, cav, tone=srgb(0.80, 0.82, 0.81))
+    base = b.mix(base, srgb(0.05, 0.058, 0.056), b.math("MULTIPLY", hole, 0.94))
+    rough = b.mixf(b.mixf(0.28, 0.46, A), 0.92, hole)
+    metal = b.mixf(0.62, 0.06, hole)
+    height = b.math("SUBTRACT", h0, b.math("MULTIPLY", hole, 0.85))
+    return base, rough, metal, height, 0.42
 
 
 KINDS = {

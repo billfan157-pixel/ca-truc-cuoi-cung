@@ -1,7 +1,7 @@
 {
-  "revision": "Campus-v1",
-  "status": "Implemented 3D Unity multi-scene campus (8 additive scenes, 6 blocks K-A..K-F, 14 Blender 4.5 modular assets); nominal bed count remains non-canon planning seed",
-  "source": "Core 03 and De an mo rong Benh vien An Sinh, 23/11/2026",
+  "revision": "Campus-v2",
+  "status": "Project An Sinh Campus V2.0 — Complete functional architecture & interiors across all 6 blocks (K-A..K-F), B1 (LOC09-12 + E05b pit), site utilities, MEP & 48kHz audio; nominal bed count remains non-canon planning seed",
+  "source": "Core 03 v3.6.2, DEC-WORLD-01, TCVN 4470:1995/2012, 52 TCN-CTYT 0041:2005, and docs/campus/an-sinh-campus-v2-architecture-spec.md",
   "coordinates": {
     "units": "m",
     "axis": {"x": "east", "y": "up", "z": "north"},
@@ -9,59 +9,164 @@
     "rectOrder": ["xMin", "zMin", "xMax", "zMax"],
     "site": [-42, -30, 58, 80]
   },
-  "levels": {"B1": -3.4, "REAR_COURT": -1.9, "TRET": 0, "TANG_2": 4, "TANG_3": 8, "MAI_A": 11.7},
+  "levels": {"B1": -3.4, "REAR_COURT": -1.9, "TRET": 0, "TANG_2": 4, "TANG_3": 8, "MAI_A": 11.7, "WATER_TOWER": 17.5},
   "capacity": {
     "planningRange": [80, 100],
     "nominalRegularBeds": 88,
     "bedsPerStandardRoom": 4,
-    "excluded": ["LOC03 temporary bay 4", "emergency observation positions", "LOC12 irregular 12 positions"]
+    "distribution": {"K-A_2F": 32, "K-C_1F": 8, "K-C_2F": 24, "K-C_3F": 24},
+    "excluded": ["LOC03 temporary bay 4", "K-D 4 emergency observation beds", "LOC12 irregular 12 positions"]
   },
   "blocks": [
     {
-      "id": "K-A", "name": "Nhà chính",
+      "id": "K-A",
+      "name": "Nhà chính (1987)",
+      "era": "1987",
       "levels": {
-        "TRET": [[-8, -8, 18, 40], [-15, -6, -8, 10], [-6, 40, 10, 50]],
-        "TANG_2": [[-8, -8, 18, 40], [-15, -6, -8, 40], [-6, 40, 10, 50]],
-        "TANG_3": [[-17, 16, 10, 40]]
+        "TRET": [[-8, -8, 18, 40], [-15, -8, -8, 10], [-6, 40, 10, 50]],
+        "TANG_2": [[-15, -8, 18, 40], [-6, 40, 10, 50]],
+        "TANG_3": [[-15, -8, 18, 14], [-17, 14, 10.5, 40]]
       },
       "throughCourt": [5.6, 8.1, 14.2, 14.1],
       "regularRooms": {"TANG_2": 8},
-      "existingLocations": ["LOC02", "LOC03", "LOC05", "LOC06", "LOC07", "LOC08"]
+      "existingLocations": ["LOC02", "LOC03", "LOC04", "LOC05", "LOC06", "LOC07", "LOC08"],
+      "v2Program": {
+        "TRET": [
+          {"id": "KA-101W", "name": "Sảnh nối K-B", "rect": [-14.8, 2.5, -8.0, 7.5]},
+          {"id": "KA-102W", "name": "Phòng Tiêm – Thay băng", "rect": [-14.8, -7.8, -8.0, 2.4]},
+          {"id": "KA-103W", "name": "WC Bệnh nhân & Đồ bẩn 1F", "rect": [-7.8, -2.4, -3.1, 10.0]},
+          {"id": "KA-105E", "name": "Phòng Bệnh Nội 102 (4G)", "rect": [9.2, -7.8, 17.8, 1.8]},
+          {"id": "KA-106E", "name": "Kho Đồ sạch 1F", "rect": [14.3, 5.8, 17.8, 13.9]},
+          {"id": "KA-KD-LINK", "name": "Hành lang chuyển Cấp cứu", "rect": [9.2, 14.2, 17.9, 22.0]},
+          {"id": "KA-107N", "name": "Phòng Trực Bác sĩ", "rect": [-7.8, 22.2, 2.4, 31.8]},
+          {"id": "KA-108N", "name": "Kho Vật tư & Sảnh cầu K-C", "rect": [-5.8, 32.2, 9.8, 49.8]}
+        ],
+        "TANG_2": [
+          {"id": "P.201-203", "name": "3 Buồng Nội trú Nam (12G, tách hoàn toàn hố thang S1)", "rect": [-0.9, -7.8, 17.8, -2.6]},
+          {"id": "P.204", "name": "Buồng Nội trú Tây-Giữa (4G) + Trực ĐD 2F", "rect": [-10.8, 0.5, 5.4, 7.9]},
+          {"id": "P.205-207", "name": "3 Buồng Nội trú Bắc & Sân sáng (12G)", "rect": [-10.8, 14.3, 17.8, 31.9]},
+          {"id": "KA-2F-UTIL", "name": "Khu WC & Kho 2F", "rect": [-10.8, 23.1, 2.3, 31.9]}
+        ],
+        "TANG_3": [
+          {"id": "KA-301", "name": "Phòng Giao ban Khoa 3F", "rect": [-14.8, -7.8, 5.4, 7.9]},
+          {"id": "KA-302", "name": "Kho Lưu Hồ sơ 1987–1999", "rect": [5.6, -7.8, 17.8, 7.9]},
+          {"id": "KA-303", "name": "Kho Dụng cụ & Nghỉ trực", "rect": [-14.8, 14.3, 10.2, 29.3]}
+        ]
+      }
     },
     {
-      "id": "K-B", "name": "Khám ngoại trú",
+      "id": "K-B",
+      "name": "Khám Ngoại trú (1998–2002)",
+      "era": "1998-2002",
       "levels": {"TRET": [[-38, -8, -22, 28]], "TANG_2": [[-38, -8, -22, 28]]},
       "regularRooms": {},
-      "existingLocations": []
+      "existingLocations": [],
+      "v2Program": {
+        "TRET": [
+          {"id": "KB-101", "name": "Sảnh Đón tiếp & Thu ngân BHYT", "rect": [-37.8, -7.8, -28.6, 3.2]},
+          {"id": "KB-102", "name": "Quầy Phát thuốc Ngoại trú", "rect": [-28.5, -7.8, -22.2, -1.0]},
+          {"id": "KB-103", "name": "Hành lang Nối K-A", "rect": [-31.5, 3.2, -22.2, 7.2]},
+          {"id": "KB-104", "name": "Phòng Khám Nội", "rect": [-37.8, 7.2, -31.6, 14.5]},
+          {"id": "KB-105", "name": "Phòng Khám Ngoại", "rect": [-37.8, 14.6, -31.6, 22.0]},
+          {"id": "KB-106", "name": "Phòng Khám Nhi", "rect": [-28.4, 7.2, -22.2, 14.5]},
+          {"id": "KB-107", "name": "Phòng Khám TMH – RHM", "rect": [-28.4, 14.6, -22.2, 22.0]},
+          {"id": "KB-108", "name": "Cầu thang K-B & WC Ngoại trú", "rect": [-37.8, 22.2, -22.2, 27.8]}
+        ],
+        "TANG_2": [
+          {"id": "KB-201", "name": "Khoa Xét nghiệm & Lấy mẫu", "rect": [-37.8, -7.8, -22.2, 5.0]},
+          {"id": "KB-202", "name": "Phòng Siêu âm & Điện tim", "rect": [-37.8, 5.2, -31.6, 22.0]},
+          {"id": "KB-203", "name": "Phòng Khám Sản – Phụ khoa", "rect": [-28.4, 5.2, -22.2, 22.0]},
+          {"id": "KB-204", "name": "Thang 2F & Kho CLS", "rect": [-37.8, 22.2, -22.2, 27.8]}
+        ]
+      }
     },
     {
-      "id": "K-C", "name": "Nội trú",
-      "levels": {"TRET": [[22, 45, 48, 67]], "TANG_2": [[22, 45, 48, 67]], "TANG_3": [[22, 45, 48, 67]]},
+      "id": "K-C",
+      "name": "Điều trị Nội trú 3F (2001–2004)",
+      "era": "2001-2004",
+      "levels": {"TRET": [[22, 46, 48, 68]], "TANG_2": [[22, 46, 48, 68]], "TANG_3": [[22, 46, 48, 68]]},
       "regularRooms": {"TRET": 2, "TANG_2": 6, "TANG_3": 6},
-      "existingLocations": []
+      "existingLocations": [],
+      "v2Program": {
+        "TRET": [
+          {"id": "KC-1F-ST", "name": "Trạm Điều dưỡng 1F & Sảnh cầu K-A", "rect": [22.2, 46.2, 28.0, 55.5]},
+          {"id": "KC-P111-112", "name": "2 Buồng Nội trú 1F (8G)", "rect": [28.0, 46.2, 43.8, 55.5]},
+          {"id": "KC-1F-N", "name": "Phòng Họp Bệnh nhân, WC & Đồ sạch/bẩn", "rect": [22.2, 58.5, 43.8, 67.8]},
+          {"id": "KC-STAIR", "name": "Lõi Cầu thang Tháp Gạch bông gió Đông", "rect": [44.0, 51.5, 47.8, 62.5]}
+        ],
+        "TANG_2": [
+          {"id": "KC-2F-WARDS", "name": "Khoa Nội Tổng hợp — 6 Buồng × 4G (24G)", "rect": [22.2, 46.2, 43.8, 67.8]}
+        ],
+        "TANG_3": [
+          {"id": "KC-3F-WARDS", "name": "Khoa Ngoại – Sản — 6 Buồng × 4G (24G)", "rect": [22.2, 46.2, 43.8, 67.8]}
+        ]
+      }
     },
     {
-      "id": "K-D", "name": "Cấp cứu",
+      "id": "K-D",
+      "name": "Khoa Cấp cứu & Chẩn đoán Hình ảnh (1995–2000)",
+      "era": "1995-2000",
       "levels": {"TRET": [[18, 14, 43, 32]]},
       "regularRooms": {},
-      "existingLocations": ["LOC04"]
+      "existingLocations": ["LOC04"],
+      "v2Program": {
+        "TRET": [
+          {"id": "KD-101", "name": "Tiếp nhận Xe Cấp cứu & Phân loại", "rect": [35.5, 18.5, 42.8, 26.5]},
+          {"id": "KD-102", "name": "Cấp cứu Hồi sức (3 khoang băng ca)", "rect": [25.5, 14.2, 35.4, 23.5]},
+          {"id": "KD-103", "name": "Phòng Lưu bệnh Cấp cứu (4G)", "rect": [18.2, 14.2, 25.4, 23.5]},
+          {"id": "KD-104", "name": "Phòng Tiểu phẫu – Bó bột", "rect": [18.2, 23.7, 29.5, 31.8]},
+          {"id": "KD-105", "name": "Phòng X-Quang & Buồng tối tráng phim", "rect": [29.7, 23.7, 42.8, 31.8]}
+        ]
+      }
     },
     {
-      "id": "K-E", "name": "Hành chính",
+      "id": "K-E",
+      "name": "Hành chính & Lưu trữ (1990s)",
+      "era": "1990s",
       "levels": {"TRET": [[-40, 41, -26, 63]], "TANG_2": [[-40, 41, -26, 63]]},
       "regularRooms": {},
-      "existingLocations": []
+      "existingLocations": [],
+      "v2Program": {
+        "TRET": [
+          {"id": "KE-101", "name": "Sảnh Hành chính & Cầu thang", "rect": [-32.0, 49.0, -26.2, 55.0]},
+          {"id": "KE-102", "name": "Phòng Kế hoạch Tổng hợp (KHTH)", "rect": [-39.8, 41.2, -26.2, 48.8]},
+          {"id": "KE-103", "name": "Phòng Tài chính – Kế toán", "rect": [-39.8, 49.0, -32.2, 55.0]},
+          {"id": "KE-104", "name": "Phòng Lưu trữ Hồ sơ Bệnh án", "rect": [-39.8, 55.2, -26.2, 62.8]}
+        ],
+        "TANG_2": [
+          {"id": "KE-201", "name": "Hội trường Giao ban Bệnh viện", "rect": [-39.8, 41.2, -26.2, 55.0]},
+          {"id": "KE-202", "name": "Phòng Tổ chức – Hành chính & Công đoàn", "rect": [-39.8, 55.2, -26.2, 62.8]}
+        ]
+      }
     },
     {
-      "id": "K-F", "name": "Hậu cần",
+      "id": "K-F",
+      "name": "Hậu cần, Kỹ thuật & Đài nước (1987–1990s)",
+      "era": "1987-1990s",
       "levels": {"TRET": [[-14, 59, 10, 73]]},
       "regularRooms": {},
-      "existingLocations": ["LOC09", "LOC10"]
+      "existingLocations": ["LOC09", "LOC10"],
+      "v2Program": {
+        "TRET": [
+          {"id": "KF-101", "name": "Khoa Dinh dưỡng / Bếp ăn", "rect": [2.0, 59.2, 9.8, 72.8]},
+          {"id": "KF-102", "name": "Nhà Giặt & Khử khuẩn Trung tâm", "rect": [-5.8, 59.2, 1.8, 72.8]},
+          {"id": "KF-103", "name": "Phòng Nồi hơi & Máy phát điện 150kVA", "rect": [-13.8, 59.2, -6.0, 72.8]},
+          {"id": "KF-104", "name": "Nhà Bơm dưới Đài nước 17,5m", "rect": [-20.5, 64.5, -16.5, 68.5]}
+        ]
+      }
     }
   ],
+  "siteUtilities": [
+    {"id": "UT-01", "name": "Trạm Oxy Trung tâm", "pos": [31.2, 0.0, 35.8]},
+    {"id": "UT-02", "name": "Trạm Biến áp 250kVA", "pos": [-25.8, 0.0, 68.5]},
+    {"id": "UT-03", "name": "Nhà Lưu giữ Chất thải Y tế", "pos": [2.8, 0.0, 76.2]},
+    {"id": "UT-04", "name": "Căng-tin & Nước sôi Bệnh nhân", "pos": [-13.8, 0.0, -24.2]},
+    {"id": "UT-05", "name": "Cột cờ & Bảng tin Bệnh viện", "pos": [-12.6, 0.0, -14.8]}
+  ],
   "coveredLinks": {"K-B_to_K-A": [-22, 3, -15, 7], "K-A_to_K-C": [10, 46, 22, 50]},
-  "ambulanceCanopy": [43, 16, 49, 29],
-  "rearCourt": [34.5, 35, 49, 45],
+  "ambulanceCanopy": [43, 16, 49.5, 29],
+  "rearCourt": [37.2, 35, 49, 45],
+  "morguePit": [-10.0, 37.7, -1.5, 43.1],
   "entrances": {
     "public": [-30, -30], "nightGate": [4, -20], "ambulance": [53, -30], "service": [14, 80]
   },
@@ -70,16 +175,16 @@
     "ambulance": [[53, -30], [53, 22], [43, 22], [24, 22], [24, 19], [18, 19], [9, 19]],
     "night": [[4, -25], [4, -20], [4, -8], [4, 4.75], [5.6, 4.75]],
     "service": [[14, 80], [14, 65], [10, 65]],
-    "morgueBranch": [[14, 65], [14, 56], [-20, 56], [-20, 39], [-1.5, 39]],
-    "rearCourtBranch": [[14, 77], [53, 77], [53, 40], [49, 40]]
+    "morgueBranch": [[14, 65], [14, 56], [-20, 56], [-20, 40.4], [-1.5, 40.4]],
+    "rearCourtBranch": [[14, 75.5], [52.5, 75.5], [52.5, 40], [49, 40]]
   },
   "basement": {
-    "serviceModel": "Core 03 section seed references the B1 shells in HospitalAuthoring.Expansion.cs",
+    "serviceModel": "Campus V2.0 full B1 MEP, Morgue cold-storage/autopsy, Glazed G06 observation door, and concrete outdoor E05b pit in LOC09_ServiceWing; sunken retaining pits moved to Campus_Grounds so terrain never opens voids",
     "rooms": {"LOC09": [4.5, 31.1, 10.5, 45.5], "LOC10": [-1.5, 36, 4.5, 42], "LOC11": [10.5, 39, 14.5, 45], "LOC12": [14.5, 35, 34.5, 49]},
     "doorC": [14.5, 42],
     "sealedRear": [34.5, 42],
-    "e05bObservationConcept": [[12.5, 45.0], [12.5, 50.1], [35.8, 50.1], [35.8, 42.0]],
-    "observationStatus": "Implemented in HospitalAuthoring.Expansion.cs (LOC09_ServiceWing): accessible B1 north/east exterior observation gallery from LOC11 facing CTCC_ENV_B1SealedDoorE05b at (34.62, -3.4, 42.0) before G06; LOC12 remains solid and NavMesh-sealed."
+    "e05bObservationConcept": [[12.5, 45.0], [12.5, 50.4], [35.8, 50.4], [35.8, 42.0]],
+    "observationStatus": "Verified in HospitalAuthoring.Expansion.cs (LOC09_ServiceWing): concrete-floored outdoor E05b sunken pit facing upgraded Cycles CTCC_ENV_B1SealedDoorE05b at (34.62, -3.4, 42.0) before G06; LOC12 remains solid and NavMesh-sealed."
   },
-  "referenceOnly": "docs/prototype/layout.json defines the tested original rooms, openings, beds and pads. Do not import this campus concept into the runtime or overwrite tested anchors without gate QA."
+  "referenceOnly": "docs/prototype/layout.json defines the tested original rooms, openings, beds and pads. Never modify locked anchors without full gate QA."
 }

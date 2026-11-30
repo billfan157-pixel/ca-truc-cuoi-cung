@@ -386,12 +386,12 @@ namespace CTCC
             if (activeVol == null || activeVol.sharedProfile == null) return;
             if (activeVol.sharedProfile.TryGet<Vignette>(out var vig))
             {
-                float baseVig = State != null && State.layer == Reality.B ? 0.16f : 0.28f;
+                float baseVig = State != null && State.layer == Reality.B ? 0.14f : 0.24f;
                 vig.intensity.value = Mathf.Lerp(baseVig, baseVig + 0.11f, amount);
             }
             if (activeVol.sharedProfile.TryGet<ColorAdjustments>(out var ca))
             {
-                float baseSat = State != null && State.layer == Reality.B ? -4f : -16f;
+                float baseSat = State != null && State.layer == Reality.B ? -6f : -14f;
                 ca.saturation.value = Mathf.Lerp(baseSat, baseSat - 14f, amount);
             }
         }

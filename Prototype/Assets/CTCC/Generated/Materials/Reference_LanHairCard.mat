@@ -39,10 +39,10 @@ Material:
     m_Floats:
     - _BackScatter: 0.24
     - _BumpScale: 0.55
-    - _Cutoff: 0.36
+    - _Cutoff: 0.14
     - _ShiftPrimary: -0.1
     - _ShiftSecondary: 0.14
-    - _SpecIntensity: 0.42
+    - _SpecIntensity: 0.22
     - _SpecPowerPrimary: 84
     - _SpecPowerSecondary: 30
     m_Colors:

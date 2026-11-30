@@ -128,16 +128,21 @@ Shader "CTCC/ReceptionGlazing"
                 half4 encodedIrradiance = SAMPLE_TEXTURECUBE_LOD(unity_SpecCube0, samplerunity_SpecCube0, R, mip);
                 half3 envRefl = DecodeHDREnvironment(encodedIrradiance, unity_SpecCube0_HDR);
 
-                // Soft overhead fluorescent / desk lamp specular highlight catch across the glass plane
+                // Soft overhead fluorescent / desk lamp specular highlight + warm backlit dust bloom (frames Lan in B02!)
                 half3 L_overhead = normalize(half3(0.45, 0.82, -0.35));
                 half3 H = normalize(L_overhead + V);
                 half specSharp = pow(saturate(dot(Nw, H)), lerp(96.0, 20.0, deposits * _EdgeSoil));
                 half3 glintCol = half3(0.84, 0.90, 0.85) * (_BroadGlint * (0.14 + specSharp * 0.65));
 
+                // Warm desk-lamp backlit scatter through dusty glass near counter lamp (z ~ -3.94, y ~ 1.50)
+                float lampDist = length(pane - float2(-3.88, 1.52));
+                half lampScatter = (half)(exp(-lampDist * lampDist * 2.8) * (0.14 + deposits * 0.28));
+                glintCol += half3(1.0, 0.82, 0.54) * lampScatter;
+
                 // Dusty backscatter film in R vs clean soda-lime glass tint in B
                 half3 dustColor = half3(0.24, 0.28, 0.26) * (0.65 + 0.55 * fineDust);
                 half3 glassColor = _Tint.rgb + envRefl * (_ReflectionStrength * (0.16 + schlick * 0.95)) + glintCol;
-                half3 finalRgb = lerp(glassColor, dustColor + envRefl * 0.18, saturate(_EdgeSoil * deposits * 0.55));
+                half3 finalRgb = lerp(glassColor, dustColor + envRefl * 0.18 + half3(1.0, 0.82, 0.54) * lampScatter * 0.45h, saturate(_EdgeSoil * deposits * 0.55));
 
                 half opacity = saturate(_Tint.a + schlick * 0.26 + _EdgeSoil * deposits * 0.44 + specSharp * 0.10);
                 return half4(finalRgb, opacity);

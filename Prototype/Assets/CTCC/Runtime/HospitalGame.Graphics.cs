@@ -1,11 +1,12 @@
 using UnityEngine;
+using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 
 namespace CTCC
 {
-    // Per-tier camera & frame-pacing settings that cannot live in the RP asset (docs/graphics/graphics-upgrade-research-v1.md, G3/G4).
-    // Only the High tier changes AA/dithering: SMAA High + dithering. Low and Medium restore the authored scene values.
-    // On high-refresh (>=100 Hz) windowed/borderless displays, smooth 60 FPS DWM pacing prevents 120Hz vSync 60<->40<->30 FPS cliffs.
+    // Per-tier camera, atmospheric RenderGraph quality, lens flare, probe resolution & frame-pacing settings.
+    // High enables full SMAA High + dithering + HDR atmospheric height-fog + HQ Bloom + subtle optical lens flare + 256px probes.
+    // Medium runs lightweight height-fog (0.55) + fast bloom + 128px probes to preserve TASK031-D <=16.6ms headroom.
     public sealed partial class HospitalGame
     {
         private bool tierBaselineCaptured;
@@ -15,6 +16,24 @@ namespace CTCC
 
         private void ApplyGraphicsTierCameraSettings()
         {
+            string tierName = QualitySettings.names[QualitySettings.GetQualityLevel()];
+            bool isHigh = tierName == "High";
+            bool isMedium = tierName == "Medium";
+
+            Shader.SetGlobalFloat("_CtccAtmosQuality", isHigh ? 1.0f : (isMedium ? 0.55f : 0.0f));
+            scene?.ApplyProbeQualityTier(isHigh);
+
+            void SyncVolumeTier(Volume vol)
+            {
+                if (vol == null || vol.sharedProfile == null) return;
+                if (vol.sharedProfile.TryGet<ScreenSpaceLensFlare>(out var flare))
+                    flare.active = isHigh;
+                if (vol.sharedProfile.TryGet<Bloom>(out var bloom))
+                    bloom.highQualityFiltering.Override(isHigh);
+            }
+            SyncVolumeTier(scene?.realGrade);
+            SyncVolumeTier(scene?.reportGrade);
+
             var eye = player != null ? player.Eye : null;
             if (eye == null) return;
             var data = eye.GetUniversalAdditionalCameraData();
@@ -26,7 +45,7 @@ namespace CTCC
                 tierBaselineDithering = data.dithering;
                 tierBaselineCaptured = true;
             }
-            if (QualitySettings.names[QualitySettings.GetQualityLevel()] == "High")
+            if (isHigh)
             {
                 data.antialiasing = AntialiasingMode.SubpixelMorphologicalAntiAliasing;
                 data.antialiasingQuality = AntialiasingQuality.High;

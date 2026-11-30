@@ -148,16 +148,17 @@ namespace CTCC.Editor
                 spine.rotation = Quaternion.AngleAxis(writing ? 5.5f : 1.8f, Vector3.right) * spine.rotation;
                 head.rotation = Quaternion.AngleAxis(writing ? 12.2f + glanceLift + breath * .7f : 1.3f + breath * 1.4f, Vector3.right)
                     * Quaternion.AngleAxis(writing ? -3.5f + across * 1.6f : -1.7f, Vector3.forward) * head.rotation;
-                SetDeskArm("Left", -.17f, new Vector3(-.104f, 1.149f + breath * .003f, .334f));
+                // Lift desk wrists cleanly above open duty book surface (~1.161m) so fingers rest naturally atop paper with zero clipping!
+                SetDeskArm("Left", -.17f, new Vector3(-.112f, 1.176f + breath * .003f, .336f));
                 SetDeskArm("Right", .17f, writing
-                    ? new Vector3(.105f + across * .026f, 1.149f + penLift * 0.65f + Mathf.Abs(microStroke) * .004f, .329f + lineZ + microStroke * .008f)
-                    : new Vector3(.138f + reach * .043f, 1.150f + .078f * reach, .309f + .100f * reach));
+                    ? new Vector3(.108f + across * .026f, 1.174f + penLift * 0.65f + Mathf.Abs(microStroke) * .004f, .330f + lineZ + microStroke * .008f)
+                    : new Vector3(.140f + reach * .043f, 1.176f + .078f * reach, .312f + .100f * reach));
 
                 Vector3 penAxis = writing ? new Vector3(-.34f, .79f + penLift * 2.5f, -.50f).normalized
                     : new Vector3(-.95f, .03f, -.32f).normalized;
                 Vector3 point = writing
-                    ? new Vector3(.09f + across * .026f, 1.150f + penLift, .406f + lineZ + microStroke * .009f)
-                    : new Vector3(.16f, 1.158f, .444f);
+                    ? new Vector3(.092f + across * .026f, 1.168f + penLift, .406f + lineZ + microStroke * .009f)
+                    : new Vector3(.162f, 1.172f, .444f);
                 pen.SetPositionAndRotation(point + penAxis * .063f, Quaternion.FromToRotation(Vector3.up, penAxis));
 
                 foreach (var entry in positions)
@@ -220,7 +221,22 @@ namespace CTCC.Editor
                 AimAlong(arm, elbow, joint - arm.position);
                 AimAlong(elbow, hand, end - elbow.position);
                 if (bones.TryGetValue("mixamorig:" + side + "HandMiddle1", out var palm))
-                    AimAlong(hand, palm, new Vector3(outward * -.22f, -.13f, 1f));
+                {
+                    Vector3 aimDir = new Vector3(outward * -.26f, -.22f, 1f).normalized;
+                    AimAlong(hand, palm, aimDir);
+                    // Pronate wrist gently palm-down toward desk ledger using Index1 -> Pinky1 span (prevents awkward upturned palms!)
+                    if (bones.TryGetValue("mixamorig:" + side + "HandIndex1", out var idx) &&
+                        bones.TryGetValue("mixamorig:" + side + "HandPinky1", out var pnk))
+                    {
+                        Vector3 knuckleSpan = Vector3.ProjectOnPlane(pnk.position - idx.position, aimDir);
+                        Vector3 wantSpan = Vector3.ProjectOnPlane(new Vector3(Mathf.Sign(outward), 0f, 0f), aimDir);
+                        if (knuckleSpan.sqrMagnitude > 0.00001f && wantSpan.sqrMagnitude > 0.00001f)
+                        {
+                            float roll = Vector3.SignedAngle(knuckleSpan.normalized, wantSpan.normalized, aimDir);
+                            hand.rotation = Quaternion.AngleAxis(roll, aimDir) * hand.rotation;
+                        }
+                    }
+                }
             }
 
             void AddCurve(string path, string attribute, List<Keyframe> keys)

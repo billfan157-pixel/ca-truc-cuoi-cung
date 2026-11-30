@@ -1,3 +1,20 @@
+# THE LAST NIGHT SHIFT · Core v3.6.2 · Campus V2.0 Sync (DEC-WORLD-02)
+
+30/11/2026 · Baseline: Core v3.6.2 (26/11/2026) · Đồng bộ mặt bằng tổng thể, kiến trúc 6 khối + B1, mỹ thuật/âm thanh và kết quả build Campus V2.0 (`5067c303b457`).
+
+## Phạm vi cập nhật (`DEC-WORLD-02`)
+
+- **Core 03 (`03_World_Architecture_Bible.docx` — Campus-v2):** Cập nhật toàn diện mặt bằng tổng thể An Sinh (`100 × 110 m`, `6` khối `K-A`–`K-F` đầy đủ công năng nội thất, hiệu chỉnh tọa độ `K-C` `(22; 46) → (48; 68)` khớp 1:1 với Unity/JSON, chừa sạch hố thang `S1` tầng 2 `K-A`, hạ trần `B1` xuống `-0,175 m` dưới bãi cỏ `-0,16 m`, cố định hố Sân sau `-1,90 m` & Ram nhà xác `-3,40 m` tại `Campus_Grounds`, bổ sung 5 trạm hạ tầng `UT-01–UT-05` + Đài nước `+17,5 m` + Ống khói gạch `12,2 m`). Thay **5 hình minh họa cũ** (`image1.png`, `image2.jpg`, `image4.png`, `image6.png`, `image8.png`) bằng ảnh dựng trung tính thực tế & bản vẽ 2D đồng bộ, đồng thời chèn mới **Hình 1b (Mặt bằng chi tiết 4 tầng B1–3F)**.
+- **Core 05 (`05_Art_Audio_Bible.docx`):** Cập nhật mục Mỹ thuật môi trường Campus An Sinh với 34 mô hình Blender 4.5 Cycles PBR (+`LOD0–2`), 191 bản đồ PBR/biển hiệu, tối ưu gạch bông gió `956 tris`, `Dual-GI 531` probe (`R/B`), `ReflectionProbe` (`LOC05/LOC09/CAMPUS_EXT`), chế độ kiểm định Ánh sáng Trung tính (`N`), 8 vòng lặp 48 kHz mới và 11 `AudioReverbZone` (100% nguyên bản, sạch `AR03`).
+- **Core 06 (`06_Technical_Design_Document.docx`):** Cập nhật mục Phân vùng tải cảnh từ `ZoneAt(z)` sang hệ 3D XYZ `ZoneRegion.zoneBounds`, 8 vùng additive (`5` boot + `3` stream), `CampusWingRenderGroup` culling, `Umbra Occlusion` 9 scenes lọc `ShouldBeOccluder()`, và kết quả benchmark `1080p Medium` (`gpu50 = 10,45 ms ≤ 14,73 ms`, `wall50 = 11,00 ms ~90,9 FPS`).
+- **Core 01, 02, 04:** Chỉ đồng bộ các tham chiếu `Campus-v0 → Campus-v2 (DEC-WORLD-02)` — **bảo toàn 100%** canon (`CAN01–09`), 143 dòng thoại (`DEC-VO-01`), walkthrough `CH01 B01–B08`, `DEC-V36-CH01-01` / `DEC-V361-CH01-01`, `DEC-V331-01`, `G01–G08`, `PZ01–10`, `END01–04` và `Save Schema v7`.
+- **Core 07 (`07_Production_Database.xlsx`):** Giữ nguyên 28 sheet, 42 công thức `Dashboard`, 143 dòng `Dialogue`, 150 `QA`, 100 `Backlog`; bổ sung `DEC-WORLD-02` (77 Decisions), cập nhật `Locations` (`LOC05–12`), `Backlog` (`TASK030-A..D` & `TASK031-D` Hoàn thành; `TASK030-E/F` Đang làm), `QA` (`WORLD-Q01..Q06`, `V31-Q08`, `V33-Q05` theo build `5067c303b457`), `Assets` (`WORLD-A01..A05`) và thêm dòng `v3.6.2-CV2` trong `Changelog`.
+- **`dialogue_silent_exploration_runtime.json`:** Giữ **nguyên vẹn 100% bit-for-bit** (`designRevision: "3.6.2-documentation-consolidation"`, `VAL-V3-01` bảo toàn tuyệt đối).
+- **Ranh giới nghiệm thu công khai:** Build `5067c303b457` đã PASS `38/38` Module QA (`Medium`/`High`), Benchmark CH01→CH05 (`Medium`/`High`) và kiểm định ảnh/video `N/R/B`. Còn mở: playtest mù `TASK010 (0/6)`, thẩm định chuyên gia `TASK026–028 (0/3)` và 1 lượt chạy lại `-PlayerInput` đầy đủ trên desktop có focus.
+
+---
+## Lịch sử Core v3.6.2 gốc (26/11/2026)
+
 # THE LAST NIGHT SHIFT · Core v3.6.2 — Documentation Consolidation
 
 26/11/2026 · Baseline: Core v3.6.1 · Hợp nhất tài liệu theo yêu cầu người dùng.

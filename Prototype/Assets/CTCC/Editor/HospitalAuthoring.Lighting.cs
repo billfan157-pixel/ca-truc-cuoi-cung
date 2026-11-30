@@ -16,25 +16,25 @@ namespace CTCC.Editor
         {
             ConfigureUrpPipeline();
 
-            // Clear Unity default bright procedural skybox so dark hospital reflections NEVER glow white!
-            RenderSettings.skybox = null;
+            // Procedural layered monsoon storm-cloud skybox (zero white procedural sky glow; dramatic backlit moon break!)
+            RenderSettings.skybox = art && materials.TryGetValue("MonsoonNightSky", out var skyMat) ? skyMat : null;
             RenderSettings.ambientMode = AmbientMode.Trilight;
-            RenderSettings.ambientSkyColor = new Color(.21f, .27f, .303f);
-            RenderSettings.ambientEquatorColor = new Color(.151f, .185f, .199f);
-            RenderSettings.ambientGroundColor = new Color(0.068f, 0.064f, 0.055f);
+            RenderSettings.ambientSkyColor = new Color(.165f, .225f, .262f);
+            RenderSettings.ambientEquatorColor = new Color(.115f, .148f, .166f);
+            RenderSettings.ambientGroundColor = new Color(0.048f, 0.050f, 0.046f);
             RenderSettings.fog = art;
             RenderSettings.fogMode = FogMode.ExponentialSquared;
-            RenderSettings.fogDensity = 0.0072f;
-            RenderSettings.reflectionIntensity = 0.88f;
+            RenderSettings.fogDensity = 0.0048f;
+            RenderSettings.reflectionIntensity = 0.92f;
 
             // Camera stays in Bootstrap persistent scene (positioned at AP00); farClipPlane 190m covers full 100x110m campus!
             Vector3 ap00Pos = layout.pads.Single(p => p.id == "AP00") is var p0 ? new Vector3(p0.x, 0.015f, p0.z) : new Vector3(4f, 0.015f, -21.2f);
             var rig = Group("Seeded player view", world.transform, ap00Pos + Vector3.up * 1.62f);
             var camera = rig.gameObject.AddComponent<Camera>();
             rig.tag = "MainCamera";
-            camera.clearFlags = CameraClearFlags.SolidColor;
-            // Atmospheric stormy indigo-slate monsoon night sky so 3-story An Sinh K-A roofline, corrugated roof & water tower silhouette dramatically!
-            camera.backgroundColor = new Color(0.088f, 0.132f, 0.172f);
+            camera.clearFlags = art && RenderSettings.skybox != null ? CameraClearFlags.Skybox : CameraClearFlags.SolidColor;
+            // Atmospheric stormy indigo-slate monsoon night sky fallback
+            camera.backgroundColor = new Color(0.058f, 0.095f, 0.125f);
             camera.fieldOfView = 62f;
             camera.nearClipPlane = 0.055f;
             camera.farClipPlane = 190f;
@@ -84,22 +84,23 @@ namespace CTCC.Editor
             Lamp("Emergency glass return", LightType.Point, new Vector3(6.20f, 2.65f, 19.48f), 1.48f, 9.8f, coolNight, permanent);
             Lamp("Wayfinding on staff corridor", LightType.Point, new Vector3(0.2f, 2.66f, 8.3f), 0.72f, 11.0f, coolNight, permanent);
 
-            // Calibrated horror bounce fills in R (tight Forward+ cluster ranges so zero light bleeds into Store Room or Corridor!)
-            Lamp("Room 101 floor bounce R", LightType.Point, new Vector3(9.32f, 1.76f, 5.46f), 1.62f, 6.8f, subtleBounce, real);
-            Lamp("Back wall warm dust bounce R", LightType.Point, new Vector3(12.15f, 2.50f, 4.02f), .95f, 5.0f, new Color(0.80f, 0.74f, 0.60f), real);
-            Lamp("Dry store readable spill R", LightType.Point, new Vector3(15.6f, 2.45f, 3.65f), 1.72f, 4.6f, new Color(0.86f, 0.78f, 0.62f), real);
-            var corrSpill = Lamp("Corridor doorway spill R", LightType.Spot, new Vector3(6.6f, 2.45f, 4.75f), 3.2f, 9.2f, coolNight, real, shadow: art);
+            // Sculpted horror chiaroscuro bounce fills in R (tight Forward+ cluster ranges so moonlight gobo bars & crimson ER glow pop!)
+            Lamp("Room 101 floor bounce R", LightType.Point, new Vector3(9.32f, 1.76f, 5.46f), 1.15f, 6.4f, subtleBounce, real);
+            Lamp("Back wall warm dust bounce R", LightType.Point, new Vector3(12.15f, 2.50f, 4.02f), .82f, 4.8f, new Color(0.80f, 0.74f, 0.60f), real);
+            Lamp("Dry store readable spill R", LightType.Point, new Vector3(15.6f, 2.45f, 3.65f), 1.68f, 4.6f, new Color(0.86f, 0.78f, 0.62f), real);
+            var corrSpill = Lamp("Corridor doorway spill R", LightType.Spot, new Vector3(6.6f, 2.45f, 4.75f), 3.6f, 9.2f, coolNight, real, shadow: art);
             corrSpill.transform.LookAt(new Vector3(3.1f, 0.35f, 4.75f));
             corrSpill.spotAngle = 82f;
             corrSpill.innerSpotAngle = 42f;
-            Lamp("Corridor south spill R", LightType.Point, new Vector3(4.0f, 2.55f, 2.45f), 0.92f, 5.8f, coolNight, real);
-            Lamp("Corridor ambient depth R", LightType.Point, new Vector3(4.0f, 2.55f, 5.25f), 1.12f, 7.6f, coolNight, real);
-            Lamp("Corridor mid bounce R", LightType.Point, new Vector3(4.0f, 2.55f, 10.6f), 1.10f, 7.2f, coolNight, real);
-            Lamp("Corridor far red emergency hint R", LightType.Point, new Vector3(4.0f, 2.75f, 14.15f), 1.15f, 7.2f, new Color(0.88f, 0.28f, 0.22f), real);
+            Lamp("Corridor south spill R", LightType.Point, new Vector3(4.0f, 2.55f, 2.45f), 0.78f, 5.6f, coolNight, real);
+            Lamp("Corridor ambient depth R", LightType.Point, new Vector3(4.0f, 2.55f, 5.25f), 0.85f, 7.2f, coolNight, real);
+            Lamp("Corridor mid bounce R", LightType.Point, new Vector3(4.0f, 2.55f, 10.6f), 0.82f, 6.8f, coolNight, real);
+            Lamp("Corridor far red emergency hint R", LightType.Point, new Vector3(4.0f, 2.75f, 14.15f), 1.48f, 7.8f, new Color(0.92f, 0.24f, 0.18f), real);
             // STAFF Corridor R (2012): tightly clustered ranges (<=5.4m) so STAFF lights never bleed into HALL Forward+ tiles!
-            Lamp("Staff desk ambient R", LightType.Point, new Vector3(-0.12f, 2.15f, 3.55f), 0.78f, 5.2f, new Color(0.52f, 0.68f, 0.78f), real);
-            Lamp("Staff north red emergency hint R", LightType.Point, new Vector3(0.05f, 2.68f, 13.65f), 0.96f, 5.4f, new Color(0.88f, 0.28f, 0.22f), real);
-            Lamp("Desk readable spill R", LightType.Point, new Vector3(2.90f, 2.26f, -3.86f), 1.45f, 8.05f, new Color(0.66f, 0.76f, 0.78f), real);
+            Lamp("Staff desk ambient R", LightType.Point, new Vector3(-0.12f, 2.15f, 3.55f), 0.72f, 5.0f, new Color(0.50f, 0.66f, 0.76f), real);
+            Lamp("Staff workstation moonlight rim R", LightType.Point, new Vector3(0.45f, 1.92f, 3.35f), 0.68f, 3.8f, new Color(0.62f, 0.76f, 0.84f), real);
+            Lamp("Staff north red emergency hint R", LightType.Point, new Vector3(0.05f, 2.68f, 13.65f), 1.18f, 5.8f, new Color(0.92f, 0.24f, 0.18f), real);
+            Lamp("Desk readable spill R", LightType.Point, new Vector3(2.90f, 2.26f, -3.86f), 1.28f, 7.8f, new Color(0.64f, 0.75f, 0.78f), real);
             // Focused warm tungsten desk lamp cone emanating directly from inside the sculpted green-enamel bell shade
             // (split strictly between R and B so lamps NEVER double-stack over the open AN01 duty ledger!)
             var deskConeR = Lamp("Reception desk lamp warm glow", LightType.Spot, new Vector3(1.56f, 1.50f, -3.94f), 0.92f, 3.20f, new Color(1.0f, 0.78f, 0.50f), real, shadow: false);
@@ -150,26 +151,29 @@ namespace CTCC.Editor
             if (!art)
                 return;
 
-            // --- Hero Shadow-Casting Window Spotlights in R ---
+            // --- Hero Shadow-Casting Window Spotlights in R with 1987 Steel Security Grille & Louver Light Cookie! ---
+            var windowCookie = AssetDatabase.LoadAssetAtPath<Texture2D>(Maps + "WindowGrateCookie_R.png");
             var winSpecs = new (float x, float intensity, bool shadow)[]
             {
-                (7.35f, 8.3f, true),
-                (10.28f, 7.5f, true),
-                (12.39f, 5.0f, false)
+                (7.35f, 11.2f, true),
+                (10.28f, 10.2f, true),
+                (12.39f, 6.8f, false)
             };
             foreach (var w in winSpecs)
             {
-                var from = new Vector3(w.x, 2.55f, 10.45f);
+                var from = new Vector3(w.x, 2.58f, 10.45f);
                 var to = new Vector3(w.x + 0.35f, 0.15f, 4.35f);
-                var beam = Lamp("Window key moonlight", LightType.Spot, from, w.intensity, 9.2f, new Color(0.58f, 0.78f, 0.94f), real, shadow: w.shadow);
+                var beam = Lamp("Window key moonlight", LightType.Spot, from, w.intensity, 10.4f, new Color(0.54f, 0.78f, 0.96f), real, shadow: w.shadow);
                 beam.transform.LookAt(to);
-                beam.spotAngle = 62f;
-                beam.innerSpotAngle = 32f;
+                beam.spotAngle = 64f;
+                beam.innerSpotAngle = 36f;
+                if (windowCookie != null)
+                    beam.cookie = windowCookie;
                 if (w.shadow)
                 {
-                    beam.shadowStrength = 0.90f;
-                    beam.shadowBias = 0.025f;
-                    beam.shadowNormalBias = 0.22f;
+                    beam.shadowStrength = 0.92f;
+                    beam.shadowBias = 0.022f;
+                    beam.shadowNormalBias = 0.18f;
                     var urpLight = beam.GetUniversalAdditionalLightData();
                     if (urpLight != null)
                     {
@@ -179,7 +183,7 @@ namespace CTCC.Editor
                         so.ApplyModifiedPropertiesWithoutUndo();
                     }
                 }
-                if (w.shadow) LightShaft(new Vector3(w.x, 1.92f, 7.98f), to, .71f, .72f, real);
+                if (w.shadow) LightShaft(new Vector3(w.x, 1.92f, 7.98f), to, .76f, .76f, real);
             }
             Lamp("Courtyard distant amber glow", LightType.Point, new Vector3(10.2f, 3.2f, 13.8f), 6.8f, 16f, new Color(0.92f, 0.64f, 0.36f), real);
 
@@ -204,36 +208,54 @@ namespace CTCC.Editor
             Fan(new Vector3(11.65f, 3.58f, 5.12f), "CTCC_LOC02_CeilingFan");
             Fan(new Vector3(4.30f, 3.58f, -3.94f), "CTCC_LOC02_CeilingFan");
 
-            // --- Weather & Atmosphere: Monsoon Rain, Exterior Courtyard Mist, Dust Motes & Volumetric Cones (Upgrade #7) ---
-            Rain("Light court rain", new Vector3(9.72f, 4.1f, 9.2f), new Vector3(9.2f, .18f, 2.2f), 285,
+            // --- Weather & Atmosphere: Dense Monsoon Rain, Ground Splash Mist, Dust Motes & Volumetric Cones ---
+            Rain("Light court rain", new Vector3(9.72f, 4.1f, 9.2f), new Vector3(9.2f, .18f, 2.2f), 360,
                 multiScene ? zones["LOC03"].real : real);
-            Rain("Exterior rain", new Vector3(4f, 4.6f, -15.18f), new Vector3(15f, .21f, 9.4f), 370, real);
-            Rain("Canopy eave runoff", new Vector3(5.94f, 2.73f, -11.06f), new Vector3(.66f, .025f, .060f), 23, real, runoff: true);
-            Rain("Ward 101 eave runoff", new Vector3(10.56f, 2.92f, 8.19f), new Vector3(.50f, .03f, .060f), 18,
+            Rain("Exterior rain", new Vector3(4f, 4.6f, -15.18f), new Vector3(15f, .21f, 9.4f), 490, real);
+            Rain("Canopy eave runoff", new Vector3(5.94f, 2.73f, -11.06f), new Vector3(.66f, .025f, .060f), 28, real, runoff: true);
+            Rain("Ward 101 eave runoff", new Vector3(10.56f, 2.92f, 8.19f), new Vector3(.50f, .03f, .060f), 22,
                 multiScene ? zones["LOC03"].real : real, runoff: true);
+            RainSplashes("Exterior rain splashes", new Vector3(4.0f, 0.05f, -16.8f), new Vector3(14.0f, 0.04f, 10.6f), 85, real);
+            RainSplashes("Light court rain splashes", new Vector3(9.8f, -0.02f, 10.2f), new Vector3(7.6f, 0.04f, 3.4f), 42,
+                multiScene ? zones["LOC03"].real : real);
             if (multiScene) AddCh01Puddles();
             DustMotes("Room 101 floating dust motes R", new Vector3(9.35f, 1.65f, 5.85f), new Vector3(5.6f, 2.1f, 3.4f), real,
-                new Color(0.70f, 0.84f, 0.88f, 0.22f), maxParticles: 110, rate: 16f);
+                new Color(0.70f, 0.84f, 0.88f, 0.24f), maxParticles: 115, rate: 17f);
             DustMotes("Corridor floating dust motes B", new Vector3(4.00f, 2.15f, 7.60f), new Vector3(2.4f, 2.2f, 10.5f), report,
                 new Color(0.78f, 0.90f, 0.80f, 0.19f), maxParticles: 65, rate: 10f);
             DustMotes("Corridor floating dust motes R", new Vector3(4.00f, 2.00f, 7.60f), new Vector3(2.4f, 2.0f, 10.5f), real,
-                new Color(0.62f, 0.78f, 0.86f, 0.17f), maxParticles: 55, rate: 8f);
+                new Color(0.62f, 0.78f, 0.86f, 0.19f), maxParticles: 60, rate: 9f);
             DustMotes("Reception floating dust motes B", new Vector3(4.10f, 2.05f, -3.80f), new Vector3(5.4f, 2.0f, 4.4f), report,
                 new Color(0.84f, 0.90f, 0.82f, 0.17f), maxParticles: 48, rate: 7.5f);
             CourtyardMist(new Vector3(4.0f, 0.72f, -15.6f), new Vector3(14.5f, 0.85f, 12.6f), real);
 
-            // Volumetric downward light cones under corridor fluorescent tubes & exterior canopy (ALL use smooth _CTCC_ROUND_BEAM!)
+            // Volumetric light cones under corridor fluorescent tubes, crimson ER lightbox, canopy & gate lanterns (ALL smooth _CTCC_ROUND_BEAM!)
             VolumetricCone("Corridor tube cone S B", new Vector3(4.00f, 3.54f, 4.75f), new Vector3(4.00f, 0.85f, 4.75f), 0.36f, 1.18f, "BeamFluorescent", report, "CH01_HallBeamS");
             VolumetricCone("Corridor tube cone N B", new Vector3(4.00f, 3.54f, 10.60f), new Vector3(4.00f, 0.85f, 10.60f), 0.36f, 1.18f, "BeamFluorescent", report, "CH01_HallBeamN");
-            VolumetricCone("Canopy sodium cone", new Vector3(4.00f, 2.66f, -8.65f), new Vector3(4.00f, 0.10f, -9.20f), 0.34f, 1.85f, "BeamWarm", permanent, "CH01_CanopyBeam");
+            VolumetricCone("Hall crimson ER cone R", new Vector3(4.00f, 2.86f, 15.65f), new Vector3(4.00f, 0.25f, 14.30f), 0.42f, 1.65f, "BeamCrimson", real, "CH01_HallCrimsonCone");
+            VolumetricCone("Staff crimson ER cone R", new Vector3(0.05f, 2.86f, 15.65f), new Vector3(0.05f, 0.25f, 14.35f), 0.36f, 1.35f, "BeamCrimson", real, "CH01_StaffCrimsonCone");
+            VolumetricCone("Canopy sodium cone", new Vector3(4.00f, 2.66f, -8.65f), new Vector3(4.00f, 0.10f, -9.20f), 0.34f, 1.95f, "BeamWarm", permanent, "CH01_CanopyBeam");
+            VolumetricCone("Gate lantern cone W", new Vector3(2.56f, 3.68f, -20.22f), new Vector3(2.56f, 0.35f, -20.55f), 0.18f, 1.35f, "BeamWarm", real, "CH01_GateLanternConeW");
+            VolumetricCone("Gate lantern cone E", new Vector3(5.44f, 3.68f, -20.22f), new Vector3(5.44f, 0.35f, -20.55f), 0.18f, 1.35f, "BeamWarm", real, "CH01_GateLanternConeE");
+            VolumetricCone("Reception desk lamp cone", new Vector3(1.56f, 1.49f, -3.94f), new Vector3(1.56f, 1.12f, -3.45f), 0.10f, 0.56f, "BeamWarm", permanent, "CH01_DeskLampCone");
 
-            // --- Cinematic Horror URP Post-Processing Profiles (Calibrated R 2012 vs B 2005!) ---
-            world.realGrade = Grade("2012", exposure: .34f, saturation: -11f, contrast: 5f,
-                filter: new Color(.955f, .976f, 1f), vignette: .20f, grain: .12f, ca: .018f,
-                shadowTone: new Color(.42f, .48f, .51f), highlightTone: new Color(.64f, .59f, .54f), bloomStrength: .14f);
-            world.reportGrade = Grade("2005", exposure: -.04f, saturation: -7f, contrast: 6f,
-                filter: new Color(.987f, 1f, .972f), vignette: .13f, grain: .06f, ca: .010f,
-                shadowTone: new Color(.463f, .51f, .49f), highlightTone: new Color(.57f, .55f, .50f), bloomStrength: .09f);
+            // --- Filmic ACES Horror URP Post-Processing Profiles (Calibrated R 2012 vs B 2005!) ---
+            world.realGrade = Grade("2012", exposure: .32f, saturation: -14f, contrast: 11f,
+                filter: new Color(.945f, .974f, 1f), vignette: .24f, grain: .14f, ca: .020f,
+                shadowTone: new Color(.36f, .44f, .49f), highlightTone: new Color(.68f, .60f, .51f),
+                bloomStrength: .26f, wbTemp: -7f, wbTint: 2f,
+                smhShadow: new Vector4(0.88f, 0.96f, 1.04f, -0.04f),
+                smhMid: new Vector4(0.97f, 1.00f, 0.99f, 0.0f),
+                smhHigh: new Vector4(1.06f, 1.01f, 0.94f, 0.02f),
+                flareStrength: 0.055f);
+            world.reportGrade = Grade("2005", exposure: -.05f, saturation: -6f, contrast: 8f,
+                filter: new Color(.985f, 1f, .968f), vignette: .14f, grain: .06f, ca: .010f,
+                shadowTone: new Color(.44f, .51f, .49f), highlightTone: new Color(.58f, .56f, .51f),
+                bloomStrength: .17f, wbTemp: 2f, wbTint: -4f,
+                smhShadow: new Vector4(0.95f, 1.02f, 1.00f, -0.01f),
+                smhMid: new Vector4(1.00f, 1.01f, 0.99f, 0.0f),
+                smhHigh: new Vector4(1.02f, 1.01f, 0.97f, 0.01f),
+                flareStrength: 0.028f);
 
             var motion = Group("Ceiling fans and fabric", permanent).gameObject.AddComponent<EnvironmentMotion>();
             motion.blades = movingFans.ToArray();
@@ -293,6 +315,14 @@ namespace CTCC.Editor
             // Inner Light Court (Sân sáng) & Front Campus Approach for accurate exterior GI bounce
             AddGrid(6.5f, 13.5f, 2, 9.0f, 13.2f, 2, exteriorHeights);
             AddGrid(-18.0f, 24.0f, 4, -24.0f, -12.0f, 2, new[] { 1.2f, 4.8f });
+            // Campus V2.0 Dual-GI expansion: LOC12 Wing C, S1/S3 Stairwells, K-B, K-C, K-D, K-E & K-F interiors!
+            AddGrid(16.0f, 32.5f, 4, 37.0f, 47.0f, 2, new[] { -2.7f, -1.5f });
+            AddGrid(-12.5f, -11.5f, 1, -2.0f, 36.0f, 5, new[] { 4.8f, 6.2f });
+            AddGrid(-35.0f, -25.0f, 2, -4.0f, 24.0f, 4, new[] { 1.5f, 5.5f });
+            AddGrid(21.0f, 40.0f, 3, 16.0f, 30.0f, 2, new[] { 1.6f });
+            AddGrid(25.0f, 45.0f, 3, 49.0f, 65.0f, 2, new[] { 1.6f, 5.6f, 9.6f });
+            AddGrid(-37.0f, -28.0f, 2, 44.0f, 60.0f, 2, new[] { 1.6f, 5.6f });
+            AddGrid(-11.0f, 7.0f, 3, 62.0f, 70.0f, 2, new[] { 1.6f });
 
             group.probePositions = pts.ToArray();
 
@@ -400,78 +430,162 @@ namespace CTCC.Editor
                 EditorUtility.SetDirty(pipeline);
             }
 
-            var rendererData = AssetDatabase.LoadAssetAtPath<UniversalRendererData>("Assets/Settings/PC_Renderer.asset");
-            if (rendererData == null) return;
-
-            bool hasDecal = false;
-            foreach (var feat in rendererData.rendererFeatures)
+            // Tune Low-tier RP asset cleanly below Medium (fixes legacy PC_Low having heavier 8 lights/obj & 2048px shadows!)
+            if (AssetDatabase.LoadAssetAtPath<UniversalRenderPipelineAsset>("Assets/Settings/PC_Low_RPAsset.asset") is { } lowPipe)
             {
-                if (feat == null) continue;
-                if (feat is ScreenSpaceAmbientOcclusion ssao)
-                {
-                    var so = new SerializedObject(ssao);
-                    var s = so.FindProperty("m_Settings");
-                    if (s != null)
-                    {
-                        s.FindPropertyRelative("Intensity").floatValue = 0.44f;
-                        s.FindPropertyRelative("Radius").floatValue = 0.45f;
-                        s.FindPropertyRelative("DirectLightingStrength").floatValue = 0.25f;
-                        s.FindPropertyRelative("Source").enumValueIndex = 0; // Depth (avoids extra DepthNormals prepass)
-                        s.FindPropertyRelative("Samples").enumValueIndex = 2; // Low (4 samples, half-res)
-                        s.FindPropertyRelative("NormalSamples").enumValueIndex = 1; // Medium
-                        s.FindPropertyRelative("BlurQuality").enumValueIndex = 0; // Bilateral (eliminates corner speckle noise!)
-                        s.FindPropertyRelative("Downsample").boolValue = true;
-                        s.FindPropertyRelative("AfterOpaque").boolValue = true;
-                        so.ApplyModifiedPropertiesWithoutUndo();
-                        EditorUtility.SetDirty(ssao);
-                    }
-                }
-                else if (feat.GetType().Name == "DecalRendererFeature")
-                {
-                    hasDecal = true;
-                    var dso = new SerializedObject(feat);
-                    var tech = dso.FindProperty("m_Settings.technique");
-                    if (tech != null) tech.enumValueIndex = 2; // ScreenSpace (eliminates full-scene DepthNormals prepass & DBuffer MRTs on Medium!)
-                    var maxDist = dso.FindProperty("m_Settings.maxDrawDistance");
-                    if (maxDist != null) maxDist.floatValue = 24f;
-                    var dbuf = dso.FindProperty("m_Settings.dBufferSettings.surfaceData");
-                    if (dbuf != null) dbuf.enumValueIndex = 1;
-                    dso.ApplyModifiedPropertiesWithoutUndo();
-                    EditorUtility.SetDirty(feat);
-                }
+                lowPipe.renderScale = 0.85f;
+                lowPipe.shadowDistance = 14f;
+                lowPipe.shadowCascadeCount = 1;
+                lowPipe.useSRPBatcher = true;
+                lowPipe.supportsCameraDepthTexture = true;
+                lowPipe.supportsCameraOpaqueTexture = false;
+                var lSo = new SerializedObject(lowPipe);
+                var lMain = lSo.FindProperty("m_MainLightShadowmapResolution");
+                if (lMain != null) lMain.intValue = 512;
+                var lAdd = lSo.FindProperty("m_AdditionalLightsShadowmapResolution");
+                if (lAdd != null) lAdd.intValue = 512;
+                var lPerObj = lSo.FindProperty("m_AdditionalLightsPerObjectLimit");
+                if (lPerObj != null) lPerObj.intValue = 2;
+                var lSoft = lSo.FindProperty("m_SoftShadowQuality");
+                if (lSoft != null) lSoft.intValue = 0;
+                var lCookie = lSo.FindProperty("m_AdditionalLightsCookieResolution");
+                if (lCookie != null) lCookie.intValue = 256;
+                lSo.ApplyModifiedPropertiesWithoutUndo();
+                EditorUtility.SetDirty(lowPipe);
             }
 
-            if (!hasDecal)
+            // Upgrade High-tier RP asset to HDR 32-bit LUT Color Grading & 1024px Light Cookies (never downgrades High!)
+            if (AssetDatabase.LoadAssetAtPath<UniversalRenderPipelineAsset>("Assets/Settings/PC_High_RPAsset.asset") is { } highPipe)
             {
-                var decalFeat = ScriptableObject.CreateInstance<DecalRendererFeature>();
-                decalFeat.name = "DecalRendererFeature";
-                var dso = new SerializedObject(decalFeat);
-                var ds = dso.FindProperty("m_Settings");
-                if (ds != null)
+                highPipe.supportsCameraDepthTexture = true;
+                var hSo = new SerializedObject(highPipe);
+                var cgMode = hSo.FindProperty("m_ColorGradingMode");
+                if (cgMode != null) cgMode.intValue = 1; // HighDynamicRange
+                var lutSz = hSo.FindProperty("m_ColorGradingLutSize");
+                if (lutSz != null) lutSz.intValue = 32;
+                var supCookie = hSo.FindProperty("m_SupportsLightCookies");
+                if (supCookie != null) supCookie.boolValue = true;
+                var hCookieRes = hSo.FindProperty("m_AdditionalLightsCookieResolution");
+                if (hCookieRes != null) hCookieRes.intValue = 1024;
+                hSo.ApplyModifiedPropertiesWithoutUndo();
+                EditorUtility.SetDirty(highPipe);
+            }
+
+            var rendererData = AssetDatabase.LoadAssetAtPath<UniversalRendererData>("Assets/Settings/PC_Renderer.asset");
+            if (rendererData != null)
+            {
+                bool hasDecal = false;
+                foreach (var feat in rendererData.rendererFeatures)
                 {
-                    var tech = ds.FindPropertyRelative("technique");
-                    if (tech != null) tech.enumValueIndex = 1;
-                    var maxDist = ds.FindPropertyRelative("maxDrawDistance");
-                    if (maxDist != null) maxDist.floatValue = 35f;
-                    var dbuf = ds.FindPropertyRelative("dBufferSettings");
-                    if (dbuf != null)
+                    if (feat == null) continue;
+                    if (feat is ScreenSpaceAmbientOcclusion ssao)
                     {
-                        var surf = dbuf.FindPropertyRelative("surfaceData");
-                        if (surf != null) surf.enumValueIndex = 1;
+                        var so = new SerializedObject(ssao);
+                        var s = so.FindProperty("m_Settings");
+                        if (s != null)
+                        {
+                            s.FindPropertyRelative("Intensity").floatValue = 0.44f;
+                            s.FindPropertyRelative("Radius").floatValue = 0.45f;
+                            s.FindPropertyRelative("DirectLightingStrength").floatValue = 0.25f;
+                            s.FindPropertyRelative("Source").enumValueIndex = 0; // Depth (avoids extra DepthNormals prepass)
+                            s.FindPropertyRelative("Samples").enumValueIndex = 2; // Low (4 samples, half-res)
+                            s.FindPropertyRelative("NormalSamples").enumValueIndex = 1; // Medium
+                            s.FindPropertyRelative("BlurQuality").enumValueIndex = 0; // Bilateral (eliminates corner speckle noise!)
+                            s.FindPropertyRelative("Downsample").boolValue = true;
+                            s.FindPropertyRelative("AfterOpaque").boolValue = true;
+                            so.ApplyModifiedPropertiesWithoutUndo();
+                            EditorUtility.SetDirty(ssao);
+                        }
                     }
-                    dso.ApplyModifiedPropertiesWithoutUndo();
+                    else if (feat.GetType().Name == "DecalRendererFeature")
+                    {
+                        hasDecal = true;
+                        var dso = new SerializedObject(feat);
+                        var tech = dso.FindProperty("m_Settings.technique");
+                        if (tech != null) tech.enumValueIndex = 2; // ScreenSpace (eliminates full-scene DepthNormals prepass & DBuffer MRTs on Medium!)
+                        var maxDist = dso.FindProperty("m_Settings.maxDrawDistance");
+                        if (maxDist != null) maxDist.floatValue = 24f;
+                        var dbuf = dso.FindProperty("m_Settings.dBufferSettings.surfaceData");
+                        if (dbuf != null) dbuf.enumValueIndex = 1;
+                        dso.ApplyModifiedPropertiesWithoutUndo();
+                        EditorUtility.SetDirty(feat);
+                    }
                 }
-                AssetDatabase.AddObjectToAsset(decalFeat, rendererData);
+
+                if (!hasDecal)
+                {
+                    var decalFeat = ScriptableObject.CreateInstance<DecalRendererFeature>();
+                    decalFeat.name = "DecalRendererFeature";
+                    var dso = new SerializedObject(decalFeat);
+                    var ds = dso.FindProperty("m_Settings");
+                    if (ds != null)
+                    {
+                        var tech = ds.FindPropertyRelative("technique");
+                        if (tech != null) tech.enumValueIndex = 1;
+                        var maxDist = ds.FindPropertyRelative("maxDrawDistance");
+                        if (maxDist != null) maxDist.floatValue = 35f;
+                        var dbuf = ds.FindPropertyRelative("dBufferSettings");
+                        if (dbuf != null)
+                        {
+                            var surf = dbuf.FindPropertyRelative("surfaceData");
+                            if (surf != null) surf.enumValueIndex = 1;
+                        }
+                        dso.ApplyModifiedPropertiesWithoutUndo();
+                    }
+                    AssetDatabase.AddObjectToAsset(decalFeat, rendererData);
+                    var rso = new SerializedObject(rendererData);
+                    var listProp = rso.FindProperty("m_RendererFeatures");
+                    int idx = listProp.arraySize;
+                    listProp.InsertArrayElementAtIndex(idx);
+                    listProp.GetArrayElementAtIndex(idx).objectReferenceValue = decalFeat;
+                    rso.ApplyModifiedPropertiesWithoutUndo();
+                    rendererData.SetDirty();
+                    EditorUtility.SetDirty(rendererData);
+                }
+                EnsureAtmosphereFeature(rendererData);
+            }
+
+            var highRenderer = AssetDatabase.LoadAssetAtPath<UniversalRendererData>("Assets/Settings/PC_High_Renderer.asset");
+            if (highRenderer != null)
+                EnsureAtmosphereFeature(highRenderer);
+
+            AssetDatabase.SaveAssets();
+        }
+
+        private static void EnsureAtmosphereFeature(UniversalRendererData rendererData)
+        {
+            var shader = Shader.Find("CTCC/AtmosphericHeightFog");
+            CtccAtmosphereRendererFeature existing = null;
+            foreach (var feat in rendererData.rendererFeatures)
+            {
+                if (feat is CtccAtmosphereRendererFeature atmos)
+                {
+                    existing = atmos;
+                    break;
+                }
+            }
+            if (existing == null)
+            {
+                existing = ScriptableObject.CreateInstance<CtccAtmosphereRendererFeature>();
+                existing.name = "CtccAtmosphereRendererFeature";
+                AssetDatabase.AddObjectToAsset(existing, rendererData);
                 var rso = new SerializedObject(rendererData);
                 var listProp = rso.FindProperty("m_RendererFeatures");
                 int idx = listProp.arraySize;
                 listProp.InsertArrayElementAtIndex(idx);
-                listProp.GetArrayElementAtIndex(idx).objectReferenceValue = decalFeat;
+                listProp.GetArrayElementAtIndex(idx).objectReferenceValue = existing;
                 rso.ApplyModifiedPropertiesWithoutUndo();
-                rendererData.SetDirty();
-                EditorUtility.SetDirty(rendererData);
             }
-            AssetDatabase.SaveAssets();
+            existing.atmosphereShader = shader;
+            existing.fogDensityR = 0.021f;
+            existing.fogDensityB = 0.0080f;
+            existing.heightFalloff = 0.44f;
+            existing.indoorFogStrength = 0.19f;
+            existing.haloStrength = 0.85f;
+            existing.SetActive(true);
+            EditorUtility.SetDirty(existing);
+            rendererData.SetDirty();
+            EditorUtility.SetDirty(rendererData);
         }
 
         private ReflectionProbe CreateReflectionProbe(string name, Vector3 pos, Vector3 size, Transform parent = null)
@@ -540,7 +654,9 @@ namespace CTCC.Editor
         }
 
         private Volume Grade(string key, float exposure, float saturation, float contrast, Color filter,
-            float vignette, float grain, float ca, Color shadowTone, Color highlightTone, float bloomStrength)
+            float vignette, float grain, float ca, Color shadowTone, Color highlightTone, float bloomStrength,
+            float wbTemp = 0f, float wbTint = 0f, Vector4? smhShadow = null, Vector4? smhMid = null, Vector4? smhHigh = null,
+            float flareStrength = 0.04f)
         {
             string path = Root + "/Generated/" + key + "-grade.asset";
             var profile = AssetDatabase.LoadAssetAtPath<VolumeProfile>(path);
@@ -565,21 +681,48 @@ namespace CTCC.Editor
             color.saturation.Override(saturation);
             color.colorFilter.Override(filter);
 
+            var wb = Part<WhiteBalance>();
+            wb.temperature.Override(wbTemp);
+            wb.tint.Override(wbTint);
+
+            var smh = Part<ShadowsMidtonesHighlights>();
+            smh.shadows.Override(smhShadow ?? new Vector4(1f, 1f, 1f, 0f));
+            smh.midtones.Override(smhMid ?? new Vector4(1f, 1f, 1f, 0f));
+            smh.highlights.Override(smhHigh ?? new Vector4(1f, 1f, 1f, 0f));
+            smh.shadowsStart.Override(0f);
+            smh.shadowsEnd.Override(0.32f);
+            smh.highlightsStart.Override(0.58f);
+            smh.highlightsEnd.Override(1.0f);
+
             var split = Part<SplitToning>();
             split.shadows.Override(shadowTone);
             split.highlights.Override(highlightTone);
-            split.balance.Override(-15f);
+            split.balance.Override(-18f);
 
             var bloom = Part<Bloom>();
             bloom.intensity.Override(bloomStrength);
-            bloom.threshold.Override(1.52f);
-            bloom.scatter.Override(0.56f);
-            bloom.clamp.Override(3.0f);
+            bloom.threshold.Override(1.08f);
+            bloom.scatter.Override(0.68f);
+            bloom.clamp.Override(4.5f);
+            bloom.highQualityFiltering.Override(true);
+
+            var flare = Part<ScreenSpaceLensFlare>();
+            flare.active = true;
+            flare.intensity.Override(flareStrength);
+            flare.tintColor.Override(new Color(0.88f, 0.94f, 1.0f));
+            flare.bloomMip.Override(1);
+            flare.firstFlareIntensity.Override(0.35f);
+            flare.secondaryFlareIntensity.Override(0.20f);
+            flare.warpedFlareIntensity.Override(0.18f);
+            flare.streaksIntensity.Override(0.14f);
+            flare.streaksLength.Override(0.36f);
+            flare.streaksOrientation.Override(0f);
+            flare.streaksThreshold.Override(1.42f);
 
             var vig = Part<Vignette>();
             vig.intensity.Override(vignette);
-            vig.smoothness.Override(0.45f);
-            vig.color.Override(new Color(0.02f, 0.04f, 0.045f));
+            vig.smoothness.Override(0.46f);
+            vig.color.Override(new Color(0.015f, 0.032f, 0.038f));
 
             var fg = Part<FilmGrain>();
             fg.type.Override(FilmGrainLookup.Thin1);
@@ -773,7 +916,7 @@ namespace CTCC.Editor
             main.startColor = new ParticleSystem.MinMaxGradient(new Color(.48f, .57f, .66f, .19f),
                 new Color(.66f, .76f, .84f, runoff ? .50f : .37f));
             main.simulationSpace = ParticleSystemSimulationSpace.World;
-            main.maxParticles = runoff ? 24 : 270;
+            main.maxParticles = runoff ? 30 : 420;
             var shape = p.shape;
             shape.shapeType = ParticleSystemShapeType.Box;
             shape.scale = footprint;
@@ -798,6 +941,60 @@ namespace CTCC.Editor
             renderer.renderMode = ParticleSystemRenderMode.Stretch;
             renderer.lengthScale = runoff ? 1.45f : 2.1f;
             renderer.velocityScale = runoff ? .018f : .037f;
+            renderer.shadowCastingMode = ShadowCastingMode.Off;
+            var particles = multiScene ? ZoneForTransform(p.transform).atmosphericParticles : atmosphericParticles;
+            particles.Add(p);
+        }
+
+        private void RainSplashes(string name, Vector3 center, Vector3 boxSize, float rate, Transform parent)
+        {
+            var p = Group(name, ResolveParent(parent, center), center).gameObject.AddComponent<ParticleSystem>();
+            var main = p.main;
+            main.loop = true;
+            main.startLifetime = new ParticleSystem.MinMaxCurve(0.22f, 0.36f);
+            main.startSpeed = new ParticleSystem.MinMaxCurve(0.14f, 0.32f);
+            main.startSize = new ParticleSystem.MinMaxCurve(0.11f, 0.24f);
+            main.startColor = new ParticleSystem.MinMaxGradient(
+                new Color(0.62f, 0.76f, 0.84f, 0.26f),
+                new Color(0.84f, 0.90f, 0.94f, 0.42f));
+            main.simulationSpace = ParticleSystemSimulationSpace.World;
+            main.maxParticles = 96;
+            main.prewarm = true;
+
+            var shape = p.shape;
+            shape.shapeType = ParticleSystemShapeType.Box;
+            shape.scale = boxSize;
+            var emission = p.emission;
+            emission.rateOverTime = rate;
+            var vel = p.velocityOverLifetime;
+            vel.enabled = true;
+            vel.space = ParticleSystemSimulationSpace.World;
+            vel.x = new ParticleSystem.MinMaxCurve(-0.08f, 0.16f);
+            vel.y = new ParticleSystem.MinMaxCurve(0.22f, 0.46f);
+            vel.z = new ParticleSystem.MinMaxCurve(-0.08f, 0.08f);
+            var sizeLife = p.sizeOverLifetime;
+            sizeLife.enabled = true;
+            sizeLife.size = new ParticleSystem.MinMaxCurve(1f, new AnimationCurve(
+                new Keyframe(0f, 0.42f), new Keyframe(0.55f, 1.0f), new Keyframe(1f, 1.25f)));
+            var colLife = p.colorOverLifetime;
+            colLife.enabled = true;
+            var grad = new Gradient();
+            grad.SetKeys(
+                new[] { new GradientColorKey(Color.white, 0f), new GradientColorKey(Color.white, 1f) },
+                new[] { new GradientAlphaKey(0f, 0f), new GradientAlphaKey(0.85f, 0.18f), new GradientAlphaKey(0f, 1f) });
+            colLife.color = new ParticleSystem.MinMaxGradient(grad);
+
+            const string path = Root + "/Generated/Materials/WeatherRainSplash.mat";
+            var mat = AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (mat == null)
+            {
+                mat = new Material(Shader.Find("Universal Render Pipeline/Particles/Unlit"));
+                AssetDatabase.CreateAsset(mat, path);
+            }
+            mat.SetTexture("_BaseMap", Tex("RainSplashParticle"));
+            Transparent(mat, new Color(0.80f, 0.88f, 0.94f, 0.56f));
+            var renderer = p.GetComponent<ParticleSystemRenderer>();
+            renderer.sharedMaterial = mat;
             renderer.shadowCastingMode = ShadowCastingMode.Off;
             var particles = multiScene ? ZoneForTransform(p.transform).atmosphericParticles : atmosphericParticles;
             particles.Add(p);
@@ -850,6 +1047,15 @@ namespace CTCC.Editor
             AddLoop("Tube", new Vector3(4.07f, 3.31f, 4.75f), 0.52f, 10, true);
             AddLoop("Tube", new Vector3(9.65f, 3.31f, 5.10f), 0.44f, 9, true);
             AddLoop("EmergencyHum", new Vector3(4.0f, 2.50f, 19.2f), 0.42f, 10, false, occluded: false);
+            // Campus V2.0 — 8 new 48 kHz Spatial Ambience Loops across B1, Upper Floors & 6-Block Courtyard!
+            AddLoop("B1_MechHum", new Vector3(7.5f, -2.0f, 38.0f), 0.48f, 16f, false, occluded: false);
+            AddLoop("B1_MorgueCompressor", new Vector3(1.5f, -2.0f, 39.0f), 0.46f, 11f, false, occluded: false);
+            AddLoop("B1_PipeDrip", new Vector3(24.0f, -2.0f, 50.0f), 0.44f, 16f, false, occluded: false);
+            AddLoop("S1_BreezeWind", new Vector3(-12.3f, 5.5f, 16.0f), 0.46f, 22f, false, occluded: true);
+            AddLoop("Archive_RoomTone", new Vector3(1.5f, 9.6f, 33.5f), 0.40f, 14f, false, occluded: false);
+            AddLoop("Campus_WindTrees", new Vector3(-18.0f, 2.5f, -10.0f), 0.44f, 28f, false, occluded: true);
+            AddLoop("Campus_DistantTraffic", new Vector3(4.0f, 2.5f, -33.0f), 0.36f, 30f, false, occluded: true);
+            AddLoop("KF_BoilerHum_B", new Vector3(-8.0f, 2.0f, 66.0f), 0.46f, 22f, true, occluded: true);
 
             bus.loops = bootstrapLoops.ToArray();
             bus.propCue = Source("Localized interaction cue", root, Vector3.zero, 16);
@@ -917,6 +1123,14 @@ namespace CTCC.Editor
             AddReverb("Reverb · Long Tiled Corridor", new Vector3(4.00f, 1.65f, 7.50f), 2.2f, 7.8f, AudioReverbPreset.Hallway);
             AddReverb("Reverb · Dry Store Closet", new Vector3(15.50f, 1.45f, 3.60f), 1.2f, 2.8f, AudioReverbPreset.Bathroom);
             AddReverb("Reverb · Emergency Bay", new Vector3(4.00f, 1.65f, 19.0f), 2.5f, 6.2f, AudioReverbPreset.Hallway);
+            // Campus V2.0 — 7 Additional Acoustic Reverb Zones (11 Total across B1, Upper Floors & Campus!)
+            AddReverb("Reverb · S1 Concrete Stairwell", new Vector3(-12.3f, 5.6f, 16.0f), 3.0f, 14.0f, AudioReverbPreset.StoneCorridor);
+            AddReverb("Reverb · LOC05 Upper Ward Khu B", new Vector3(2.0f, 5.6f, 35.0f), 3.0f, 8.5f, AudioReverbPreset.Room);
+            AddReverb("Reverb · LOC07 Timber Archive", new Vector3(0.0f, 9.6f, 34.0f), 2.5f, 7.5f, AudioReverbPreset.Livingroom);
+            AddReverb("Reverb · LOC09 B1 Technical Concrete", new Vector3(7.5f, -1.8f, 38.0f), 3.0f, 10.0f, AudioReverbPreset.SewerPipe);
+            AddReverb("Reverb · LOC10 B1 Tiled Morgue", new Vector3(1.5f, -1.8f, 39.0f), 2.2f, 5.8f, AudioReverbPreset.Bathroom);
+            AddReverb("Reverb · LOC12 B1 Wing C Dormitory", new Vector3(24.5f, -1.8f, 42.0f), 4.0f, 13.0f, AudioReverbPreset.ParkingLot);
+            AddReverb("Reverb · Exterior Courtyard Open", new Vector3(4.0f, 2.0f, -18.0f), 6.0f, 26.0f, AudioReverbPreset.Alley);
 
             return bus;
         }

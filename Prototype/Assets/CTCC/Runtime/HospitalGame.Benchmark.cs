@@ -79,8 +79,14 @@ namespace CTCC
             var timing = new FrameTiming[1];
             bool passed = false;
             Exception error = null;
-            bool weatherProfile = Argument("-ctcc-art-profile") == "weather";
-            using var route = weatherProfile ? BenchmarkCh01Weather() : BenchmarkRoute();
+            string artProfile = Argument("-ctcc-art-profile");
+            bool artOnly = artProfile is "weather" or "motion";
+            using var route = artProfile switch
+            {
+                "weather" => BenchmarkCh01Weather(),
+                "motion" => BenchmarkCh01Motion(),
+                _ => BenchmarkRoute()
+            };
             try
             {
                 if (Screen.width != 1920 || Screen.height != 1080 || player.Eye.targetTexture != null)
@@ -96,7 +102,7 @@ namespace CTCC
                 {
                     if (!route.MoveNext())
                     {
-                        passed = weatherProfile ? samples.Count >= 180 : State.Happened("M1-complete") && GateService.G02(State) &&
+                        passed = artOnly ? samples.Count >= 180 : State.Happened("M1-complete") && GateService.G02(State) &&
                             (Argument("-ctcc-expansion") != "true" || (GateService.G04(State) && GateService.G05(State)));
                         break;
                     }
@@ -130,6 +136,7 @@ namespace CTCC
             File.WriteAllLines(Path.Combine(folder, "result.txt"), new[] {
                 $"passed={passed}", $"error={error}", $"unity={Application.unityVersion}", $"cpu={SystemInfo.processorType}",
                 $"gpu={SystemInfo.graphicsDeviceName}", $"driver={SystemInfo.graphicsDeviceVersion}", $"ram_mib={SystemInfo.systemMemorySize}",
+                $"graphics_api={SystemInfo.graphicsDeviceType}", $"profile={artProfile}", $"ablation={Argument("-ctcc-ablation") ?? "none"}",
                 $"screen={Screen.width}x{Screen.height}", $"hz={Screen.currentResolution.refreshRateRatio.value:F3}",
                 $"quality={QualitySettings.names[QualitySettings.GetQualityLevel()]}", $"render_scale={pipeline.renderScale}",
                 $"gi_mode={scene.giMode}", $"additive={scene.IsAdditiveMode}", $"loaded_zones={scene.LoadedZoneCount}",
@@ -168,7 +175,7 @@ namespace CTCC
                 .Select(p => p.gameObject).ToArray();
             var foliage = surfaces.Where(r => r.transform.position.z < 0 &&
                 r.sharedMaterials.Any(m => m != null && m.shader.name == "CTCC/TropicalFoliage")).ToArray();
-            Require(puddles.Length == 4 && foliage.Length > 0 && scene.motion != null,
+            Require(puddles.Length >= 4 && foliage.Length > 0 && scene.motion != null,
                 "CH01 weather benchmark requires the authored courtyard and ward effects");
 
             var studies = new (string name, Vector3 feet, Vector3 toward, Action<bool> show)[]
@@ -209,6 +216,50 @@ namespace CTCC
             }
         }
 
+        private IEnumerator<IDisposable> BenchmarkCh01Motion()
+        {
+            var camera = player.Eye;
+            Vector3 gate = scene.Pad("AP00").position + Vector3.up * 1.62f;
+            var facade = new Vector3(4f, 5.1f, -12f);
+            var sweeps = new (string name, Vector3 start, Vector3 end, Vector3 lookFrom, Vector3 lookTo, bool torch)[]
+            {
+                ("gate-static", gate, gate, facade, facade, false),
+                ("gate-pan", gate, gate + Vector3.right * .55f,
+                    new Vector3(1.25f, 5.1f, -12f), new Vector3(6.75f, 4.8f, -12f), false),
+                ("portico-crossing", new Vector3(4f, 1.62f, -13.2f), new Vector3(4f, 1.62f, -6.6f),
+                    new Vector3(4.4f, 2.3f, -8.7f), new Vector3(3.8f, 1.5f, -.7f), false),
+                ("corridor-torch", new Vector3(4f, 1.62f, 1f), new Vector3(4f, 1.62f, 6.4f),
+                    new Vector3(3.6f, 1.55f, 12.6f), new Vector3(4.6f, 1.55f, 13.5f), true),
+                ("ward-101-pan", new Vector3(9.5f, 1.62f, 5.85f), new Vector3(9.72f, 1.62f, 5.85f),
+                    new Vector3(10.87f, 1.3f, 4.35f), new Vector3(11.2f, 1.75f, 8.65f), true)
+            };
+
+            player.TorchSuppressed = false;
+            foreach (var sweep in sweeps)
+            {
+                if (sweep.name == "portico-crossing") PresentLoc02Layer(Reality.R);
+                player.Teleport(sweep.start - Vector3.up * 1.62f, Quaternion.identity);
+                player.SetTorchEnabled(sweep.torch);
+                camera.transform.SetPositionAndRotation(sweep.start, Quaternion.LookRotation(sweep.lookFrom - sweep.start));
+                benchmarkStage = "motion-warmup";
+                double start = Time.realtimeSinceStartupAsDouble + 1;
+                while (Time.realtimeSinceStartupAsDouble < start) yield return null;
+
+                benchmarkStage = sweep.name;
+                const double duration = 4;
+                double now = Time.realtimeSinceStartupAsDouble;
+                while (now - start < duration)
+                {
+                    float t = (float)((now - start) / duration);
+                    Vector3 eye = Vector3.Lerp(sweep.start, sweep.end, t);
+                    Vector3 look = Vector3.Lerp(sweep.lookFrom, sweep.lookTo, t);
+                    camera.transform.SetPositionAndRotation(eye, Quaternion.LookRotation(look - eye));
+                    yield return null;
+                    now = Time.realtimeSinceStartupAsDouble;
+                }
+            }
+        }
+
         private static long Counter(ProfilerRecorder recorder) => recorder.Valid ? recorder.LastValue : 0;
 
         private void ApplyBenchmarkAblation(string feature)
@@ -218,10 +269,19 @@ namespace CTCC
                 case "none": return;
                 case "ssao":
                 case "decals":
-                    string name = feature == "ssao" ? "ScreenSpaceAmbientOcclusion" : "DecalRendererFeature";
+                case "atmosphere":
+                    string name = feature switch
+                    {
+                        "ssao" => "ScreenSpaceAmbientOcclusion",
+                        "decals" => "DecalRendererFeature",
+                        _ => nameof(CtccAtmosphereRendererFeature)
+                    };
                     var matches = Resources.FindObjectsOfTypeAll<ScriptableRendererFeature>().Where(x => x.GetType().Name == name).ToArray();
                     Require(matches.Length > 0, "No renderer feature " + name);
                     foreach (var item in matches) item.SetActive(false);
+                    return;
+                case "post":
+                    player.Eye.GetUniversalAdditionalCameraData().renderPostProcessing = false;
                     return;
                 case "shadows":
                     scene?.SetShadowsAblated(true);

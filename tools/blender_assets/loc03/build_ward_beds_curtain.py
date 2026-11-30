@@ -418,6 +418,19 @@ def build_bed4_traces_working():
     }
 
 
+def export_curtain(render=True):
+    W.export_ward_asset(
+        "CTCC_ENV_CurtainAssembly",
+        build_curtain_assembly,
+        {"LOC03_Curtain": {"res": 1024, "bake_r": True}},
+        make_lods=False,
+        separate_parts=True,
+        cam_dir=(1.05, -2.05, 0.30),
+        render=render,
+        ao_samples=10,
+    )
+
+
 def run_all():
     W.export_ward_asset(
         "CTCC_PROP_WardBed",
@@ -435,15 +448,7 @@ def run_all():
         cam_dir=(1.45, -1.55, 0.92),
         ao_samples=10,
     )
-    W.export_ward_asset(
-        "CTCC_ENV_CurtainAssembly",
-        build_curtain_assembly,
-        {"LOC03_Curtain": {"res": 1024, "bake_r": True}},
-        make_lods=False,
-        separate_parts=True,
-        cam_dir=(1.05, -2.05, 0.30),
-        ao_samples=10,
-    )
+    export_curtain()
     W.export_ward_asset(
         "CTCC_PROP_Bed4TracesWorking",
         build_bed4_traces_working,

@@ -30,6 +30,7 @@ Shader "CTCC/Window Light"
                 float4 _ConeTop;
                 float4 _ConeBottom;
             CBUFFER_END
+            float _CTCCReduceWeatherMotion;
 
             struct Attributes
             {
@@ -67,19 +68,25 @@ Shader "CTCC/Window Light"
                 half edges = pow(saturate(sin(input.uv.x * PI)), 2.2);
                 #if defined(_CTCC_ROUND_BEAM)
                 float3 axis = lerp(_ConeTop.xyz, _ConeBottom.xyz, input.uv.y);
-                float3 radial = SafeNormalize(float3(input.posWS.x - axis.x, 0, input.posWS.z - axis.z));
-                edges = pow(smoothstep(0.14, 0.88, abs(dot(radial, towardEye))), 1.75);
+                float3 coneDir = SafeNormalize(_ConeBottom.xyz - _ConeTop.xyz);
+                float3 radialVec = input.posWS - axis;
+                radialVec -= coneDir * dot(radialVec, coneDir);
+                float3 radial = SafeNormalize(radialVec);
+                edges = pow(max(0.0, smoothstep(0.14, 0.88, abs(dot(radial, towardEye)))), 1.85);
                 #else
                 // Grazing-angle fade prevents hard glowing slivers on crossed window shaft planes
                 float3 nWS = SafeNormalize(input.normalWS);
-                edges *= smoothstep(0.10, 0.58, abs(dot(nWS, towardEye)));
+                edges *= pow(max(0.0, smoothstep(0.14, 0.66, abs(dot(nWS, towardEye)))), 1.35);
                 #endif
-                half decay = pow(1.0 - smoothstep(0.02, 0.96, input.uv.y), 1.55) * smoothstep(0.01, 0.18, input.uv.y);
-                half proximity = smoothstep(0.28, 0.95, input.eyeDepth) * saturate((solidDepth - input.eyeDepth) / 0.55);
-                // Subtle animated drifting dust-mist bands inside the volumetric window shaft
-                float drift1 = sin(input.posWS.x * 3.8 + input.posWS.y * 2.4 + _Time.y * 0.28) * 0.5 + 0.5;
-                float drift2 = sin(input.posWS.z * 4.5 - input.posWS.y * 3.1 - _Time.y * 0.19) * 0.5 + 0.5;
-                half mist = lerp(1.0, 0.68 + 0.64 * (drift1 * drift2), _MoteStrength);
+                half decay = pow(max(0.0, 1.0 - smoothstep(0.02, 0.96, input.uv.y)), 1.55) * smoothstep(0.01, 0.18, input.uv.y);
+                half proximity = smoothstep(0.28, 1.05, input.eyeDepth) * saturate((solidDepth - input.eyeDepth) / 0.65);
+                // Multi-frequency drifting dust-mist bands inside volumetric light beams (respects Reduced Motion!)
+                float t = _Time.y * (1.0 - saturate(_CTCCReduceWeatherMotion));
+                float drift1 = sin(input.posWS.x * 3.6 + input.posWS.y * 2.2 + t * 0.26) * 0.5 + 0.5;
+                float drift2 = sin(input.posWS.z * 4.4 - input.posWS.y * 2.9 - t * 0.19) * 0.5 + 0.5;
+                float drift3 = sin((input.posWS.x - input.posWS.z) * 7.2 + input.posWS.y * 4.1 + t * 0.34) * 0.5 + 0.5;
+                float cloud = drift1 * 0.48 + drift2 * 0.34 + drift3 * 0.18;
+                half mist = lerp(1.0, 0.62 + 0.72 * cloud, _MoteStrength);
                 return half4(_Tint.rgb, _Tint.a * edges * decay * proximity * mist);
             }
             ENDHLSL

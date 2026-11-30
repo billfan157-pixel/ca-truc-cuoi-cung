@@ -254,9 +254,16 @@ def build_ward_sink():
     Physically grounds the existing 'Broken capillary line from Ward 101 basin' decal at (13.64, 0.44, 6.57)!"""
     objs = []
 
-    # 1. Glazed 15x15cm white ceramic tile splashback (1.05m wide x 0.96m tall, Z = 0.72..1.68)
-    objs.append(H.box("TileSplashback", (0.0, -0.010, 1.20), (1.06, 0.020, 0.96), "ceramic_tile", bevel=0.003))
-    # Molded white tile edge trim border
+    # 1. Individual glazed tiles on a recessed mortar bed. The joints catch
+    # light at oblique angles, including through the existing wall mirror.
+    objs.append(H.box("SplashbackMortarBed", (0, -0.007, 1.20), (1.06, 0.014, 0.96), "plaster", bevel=0.001))
+    for row in range(6):
+        for column in range(7):
+            x = (column - 3) * 0.151
+            z = 0.8 + row * 0.16
+            offset = ((column * 11 + row * 5) % 6 - 2) * 0.00035
+            objs.append(H.box(f"GlazedTile_{row}_{column}", (x, -0.016 + offset, z),
+                              (0.147, 0.010, 0.156), "ceramic", bevel=0.0014, seg=2))
     objs.append(H.box("TileCapTop", (0.0, -0.016, 1.686), (1.08, 0.028, 0.022), "ceramic", bevel=0.004))
 
     # 2. Wall-hung vitreous china hospital basin (0.56w x 0.44d, rim at Z=0.84m!) on twin painted iron wall brackets
@@ -270,31 +277,48 @@ def build_ward_sink():
     # Outer basin hull & recessed bowl built via parametric dish mesh
     def basin_outer(u, v):
         ang = u * math.tau
-        r = 0.09 + v * 0.175
+        r = 0.023 + v * 0.242
         rx = math.cos(ang) * (r * 1.04)
         ry = -0.235 + math.sin(ang) * (r * 0.76)
-        z = 0.675 + (v ** 1.35) * 0.165
+        z = 0.679 + (v ** 1.45) * 0.161
         return (rx, ry, z)
 
-    objs.append(H.sculpted_grid("BasinBowl", 28, 12, basin_outer, "ceramic", thickness=0.024))
+    objs.append(H.sculpted_grid("BasinBowl", 36, 16, basin_outer, "ceramic", thickness=0.018))
     # Basin rim lip ring
     rim_pts = [(math.cos(k * math.tau / 28) * 0.275, -0.235 + math.sin(k * math.tau / 28) * 0.202, 0.842) for k in range(28)]
     objs.append(H.pipe("BasinRim", rim_pts, 0.020, "ceramic", res=5, cyclic=True))
-    objs.append(H.cyl("DrainRing", (0.0, -0.235, 0.688), (0.0, -0.235, 0.698), 0.028, "satin_inox", seg=16))
-    objs.append(H.cyl("DrainHole", (0.0, -0.235, 0.690), (0.0, -0.235, 0.700), 0.019, "plastic_black", seg=14))
+    objs.append(H.lathe("DrainCollar", [
+        (0.020, 0.679), (0.022, 0.684), (0.029, 0.685),
+        (0.031, 0.681), (0.025, 0.676), (0.020, 0.679)
+    ], (0, -0.235, 0), "satin_inox", seg=24))
+    objs.append(H.cyl("RecessedWasteOpening", (0, -0.235, 0.663), (0, -0.235, 0.667),
+                      0.021, "plastic_black", seg=16))
+    for i, x in enumerate((-0.012, -0.004, 0.004, 0.012)):
+        width = 2 * math.sqrt(0.020 ** 2 - x ** 2)
+        objs.append(H.box(f"DrainStrainerBar_{i}", (x, -0.235, 0.681), (0.0028, width, 0.0025),
+                          "satin_inox", bevel=0.0005, seg=1))
 
     # 3. Exposed galvanized/corroded S/P-trap drainpipe + cold water wall supply pipe & shutoff valve!
     objs.append(H.pipe("PTrapPipe", [
         (0.0, -0.235, 0.68), (0.0, -0.235, 0.50), (0.0, -0.205, 0.455),
         (0.0, -0.150, 0.455), (0.0, -0.125, 0.515), (0.0, -0.015, 0.515)
     ], 0.018, "copper_rust", res=5))
-    objs.append(H.cyl("DrainFlange", (0.0, -0.008, 0.515), (0.0, -0.026, 0.515), 0.036, "copper_rust", seg=14))
+    objs.append(H.cyl("WasteTailpieceNut", (0, -0.235, 0.642), (0, -0.235, 0.660),
+                      0.025, "brass", seg=6, bevel=0.0016))
+    objs.append(H.cyl("TrapUnion", (0, -0.235, 0.544), (0, -0.235, 0.559),
+                      0.022, "copper_rust", seg=12, bevel=0.0012))
+    objs.append(H.cyl("DrainFlange", (0.0, -0.008, 0.515), (0.0, -0.026, 0.515), 0.036, "copper_rust", seg=20))
     # Cold-water copper/galvanized supply riser & brass shutoff wheel terminating cleanly UNDER ceramic ledge (Z=0.80)!
     objs.append(H.pipe("SupplyPipe", [
         (-0.14, -0.045, 0.02), (-0.14, -0.045, 0.62), (-0.08, -0.045, 0.68), (-0.06, -0.045, 0.79)
     ], 0.009, "copper_rust", res=4))
     objs.append(H.cyl("ShutoffValve", (-0.14, -0.045, 0.58), (-0.14, -0.092, 0.58), 0.011, "brass", seg=12))
     objs.append(H.cyl("ShutoffWheel", (-0.14, -0.086, 0.58), (-0.14, -0.098, 0.58), 0.024, "plastic_red", seg=14))
+    for z in (0.20, 0.45):
+        objs.append(H.box("RiserMount", (-0.14, -0.009, z), (0.040, 0.014, 0.030),
+                          "copper_rust", bevel=0.0015))
+        objs.append(H.cyl("RiserClip", (-0.14, -0.045, z - 0.009), (-0.14, -0.045, z + 0.009),
+                          0.012, "satin_inox", seg=14, bevel=0.001))
 
     # 4. Classic Vietnamese wall-mounted swan-neck hospital faucet + cross-handle tap!
     objs.append(H.cyl("FaucetEscutcheon", (0.0, -0.016, 1.00), (0.0, -0.034, 1.00), 0.028, "satin_inox", seg=16))
@@ -628,6 +652,12 @@ def build_wall_outlet():
     return objs
 
 
+def export_ward_sink(render=True):
+    W.export_ward_asset("CTCC_LOC03_WardSink", build_ward_sink,
+                        {"LOC03_WardSink": {"res": 1024, "bake_r": True}}, make_lods=True,
+                        cam_dir=(1.15, -1.85, 0.55), render=render, ao_samples=10)
+
+
 def run_all():
     W.export_ward_asset("CTCC_PROP_BedsideCabinet", build_bedside_cabinet,
                         {"LOC03_BedsideCab": {"res": 1024, "bake_r": True}}, make_lods=True, cam_dir=(1.25, -1.65, 0.80), ao_samples=10)
@@ -635,8 +665,7 @@ def run_all():
                         {"LOC03_Bed3Drawer": {"res": 1024, "bake_r": False}}, make_lods=False, cam_dir=(1.10, -1.60, 0.85), ao_samples=8)
     W.export_ward_asset("CTCC_PROP_MedicalCabinet", build_medical_cabinet,
                         {"LOC03_MedCabinet": {"res": 2048, "bake_r": True}}, make_lods=True, cam_dir=(-1.80, -1.25, 0.55), ao_samples=10)
-    W.export_ward_asset("CTCC_LOC03_WardSink", build_ward_sink,
-                        {"LOC03_WardSink": {"res": 1024, "bake_r": True}}, make_lods=True, cam_dir=(1.15, -1.85, 0.55), ao_samples=10)
+    export_ward_sink()
     W.export_ward_asset("CTCC_LOC03_WardStool", build_ward_stool,
                         {"LOC03_WardStool": {"res": 1024, "bake_r": True}}, make_lods=True, cam_dir=(1.35, -1.55, 0.85), ao_samples=8)
     W.export_ward_asset("CTCC_LOC03_WardArch", build_ward_arch,

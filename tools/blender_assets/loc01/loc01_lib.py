@@ -294,14 +294,16 @@ def _k_ext_moto_maroon(b, A, P, gv, rnd, edge, cav):
 
 
 def _k_ext_moto_ivory(b, A, P, gv, rnd, edge, cav):
-    """Crisp glossy pearl-white / cool-ivory ABS leg shield matching classic Vietnamese Dream yếm xe."""
+    """Weathered glossy pearl-ivory ABS leg shield matching classic Vietnamese Dream yếm xe
+    with monsoon road-grime splash on lower edge, subtle yellowing in R & realistic crease shading."""
     pz = b.sep(P)[2]
-    dust = b.mapr(b.noise(P, 14.0, 3, 0.6), 0.54, 0.80)
-    splash = b.math("MULTIPLY", b.mapr(pz, 0.28, 0.08), dust)
-    base = b.mix(H.srgb(0.84, 0.85, 0.83), H.srgb(0.78, 0.79, 0.76), A)
-    base = b.mix(base, H.srgb(0.38, 0.36, 0.32), b.math("MULTIPLY", splash, 0.42))
-    base = b.mix(base, H.srgb(0.45, 0.46, 0.44), b.math("MULTIPLY", cav, 0.26))
-    return base, b.mixf(0.18, 0.28, splash), 0.05, b.math("MULTIPLY", b.noise(P, 120.0, 2), 0.05), 0.05
+    dust = b.mapr(b.noise(P, 18.0, 4, 0.65), 0.44, 0.78)
+    speck = b.mapr(b.noise(P, 55.0, 3, 0.7), 0.56, 0.84)
+    splash = b.math("MULTIPLY", b.mapr(pz, 0.46, 0.14), b.math("ADD", b.math("MULTIPLY", dust, 0.7), b.math("MULTIPLY", speck, 0.3)))
+    base = b.mix(H.srgb(0.76, 0.76, 0.72), H.srgb(0.66, 0.65, 0.59), A)
+    base = b.mix(base, H.srgb(0.24, 0.22, 0.18), b.math("MULTIPLY", splash, b.mixf(0.38, 0.72, A)))
+    base = b.mix(base, H.srgb(0.32, 0.32, 0.30), b.math("MULTIPLY", cav, 0.44))
+    return base, b.mixf(0.20, 0.46, splash), 0.06, b.math("ADD", b.math("MULTIPLY", b.noise(P, 120.0, 2), 0.06), b.math("MULTIPLY", splash, 0.18)), 0.10
 
 
 def _k_ext_moto_chrome(b, A, P, gv, rnd, edge, cav):

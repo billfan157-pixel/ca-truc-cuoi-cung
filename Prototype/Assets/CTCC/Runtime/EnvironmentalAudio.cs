@@ -588,13 +588,19 @@ namespace CTCC
         public void Step(AudioSource source, bool running, bool crouched, Vector3 worldPos, bool reportLayer)
         {
             AudioClip clip = step;
-            // Exterior wet courtyard (z < -8), damp north window puddle & corridor track in R (2012)
+            // Exterior wet courtyard/roads (z < -8 or outside K-A footprint) + damp window puddle + E05b open pit in R (2012)
+            bool outsideKA = worldPos.y < 2.8f && worldPos.y > -0.8f && (worldPos.z < -8.2f || worldPos.x < -15.2f || worldPos.x > 18.2f || worldPos.z > 50.2f);
+            bool b1OpenPit = worldPos.y < -1.0f && worldPos.x > 34.6f;
             bool wetZone = !reportLayer && (
-                worldPos.z < -8.2f ||
+                outsideKA || b1OpenPit ||
                 (worldPos.x > 7.4f && worldPos.x < 11.4f && worldPos.z > 6.3f && worldPos.z < 8.1f) ||
                 (worldPos.x > 3.8f && worldPos.x < 5.5f && worldPos.z > 4.6f && worldPos.z < 9.2f)
             );
-            bool corridorZone = worldPos.x > 2.3f && worldPos.x < 5.6f && worldPos.z > 0f && worldPos.z < 16f;
+            // Hard tiled/concrete reverberant corridors, stairwells (S1/S2/S3), and B1 mechanical/morgue passages
+            bool corridorZone =
+                (worldPos.x > 2.3f && worldPos.x < 5.6f && worldPos.z > 0f && worldPos.z < 16f) ||
+                worldPos.y < -0.8f ||
+                (worldPos.y >= 2.8f && (worldPos.x < -3.4f || (worldPos.x > 2.4f && worldPos.x < 5.6f && worldPos.z > 38.0f)));
             if (wetZone && stepWet != null) clip = stepWet;
             else if (corridorZone && stepCorridor != null) clip = stepCorridor;
             if (clip == null) return;

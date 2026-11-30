@@ -63,7 +63,8 @@ namespace CTCC.Editor
             {
                 id = "LOC04", name = "LOC04_Emergency",
                 navBounds = new Bounds(new Vector3(4f, 1f, 19f), new Vector3(14f, 8f, 10f)),
-                zoneBounds = new Bounds(new Vector3(4f, 1.8f, 19f), new Vector3(11f, 4.4f, 7.6f)),
+                // Floor starts cleanly at y=-0.35 so S2 upper threshold never overlaps LOC09 (y<=-0.35)!
+                zoneBounds = new Bounds(new Vector3(4f, 1.85f, 19f), new Vector3(11f, 4.4f, 7.6f)),
                 priority = 20, isBootAdditive = true, isBackgroundCampus = false, participatesInNavMesh = true,
                 portalNeighbors = new[] { "LOC03", "LOC05", "LOC09", "CAMPUS_WINGS" }
             },
@@ -79,15 +80,17 @@ namespace CTCC.Editor
             {
                 id = "LOC05", name = "LOC05_ArchiveWing",
                 navBounds = new Bounds(new Vector3(-4f, 5f, 20f), new Vector3(32f, 16f, 64f)),
-                zoneBounds = new Bounds(new Vector3(0.5f, 7.4f, 21f), new Vector3(36f, 8.6f, 60f)),
-                priority = 20, isBootAdditive = false, isBackgroundCampus = false, participatesInNavMesh = true,
+                // Expanded down to y=0.2 so S1/S3 stair flights resolve cleanly into LOC05 (with priority 15 below ground LOC02/04 priority 20)!
+                zoneBounds = new Bounds(new Vector3(0.5f, 6.2f, 21f), new Vector3(36f, 12.0f, 60f)),
+                priority = 15, isBootAdditive = false, isBackgroundCampus = false, participatesInNavMesh = true,
                 portalNeighbors = new[] { "LOC02", "LOC04", "CAMPUS_EXT", "CAMPUS_WINGS" }
             },
             new()
             {
                 id = "LOC09", name = "LOC09_ServiceWing",
                 navBounds = new Bounds(new Vector3(18f, -2f, 38f), new Vector3(46f, 11f, 36f)),
-                zoneBounds = new Bounds(new Vector3(18f, -2.0f, 38f), new Vector3(46f, 4.6f, 34f)),
+                // Strictly below grade (y in [-4.55..-0.35]) so zero overlap with LOC04 above!
+                zoneBounds = new Bounds(new Vector3(18f, -2.45f, 38f), new Vector3(46f, 4.2f, 34f)),
                 priority = 20, isBootAdditive = false, isBackgroundCampus = false, participatesInNavMesh = true,
                 portalNeighbors = new[] { "LOC04", "CAMPUS_WINGS" }
             },
@@ -499,7 +502,7 @@ namespace CTCC.Editor
         private void BakeMultiSceneOcclusion()
         {
             SceneManager.SetActiveScene(bootstrapScene);
-            StaticOcclusionCulling.smallestOccluder = 2.0f;
+            StaticOcclusionCulling.smallestOccluder = 3.5f;
             StaticOcclusionCulling.smallestHole = 0.25f;
             StaticOcclusionCulling.backfaceThreshold = 100f;
             bool ok = StaticOcclusionCulling.Compute();
@@ -508,13 +511,17 @@ namespace CTCC.Editor
 
         private void ApplyStaticFlags()
         {
-            var flags = StaticEditorFlags.BatchingStatic | StaticEditorFlags.OccluderStatic |
-                        StaticEditorFlags.OccludeeStatic | StaticEditorFlags.ReflectionProbeStatic |
-                        StaticEditorFlags.ContributeGI;
+            var fullFlags = StaticEditorFlags.BatchingStatic | StaticEditorFlags.OccluderStatic |
+                            StaticEditorFlags.OccludeeStatic | StaticEditorFlags.ReflectionProbeStatic |
+                            StaticEditorFlags.ContributeGI;
+            var nonOccluderFlags = StaticEditorFlags.BatchingStatic |
+                                   StaticEditorFlags.OccludeeStatic | StaticEditorFlags.ReflectionProbeStatic |
+                                   StaticEditorFlags.ContributeGI;
             foreach (var go in staticArchitecture)
             {
                 if (go == null) continue;
-                ApplyStaticRecursive(go, flags);
+                bool keepOccluder = ShouldBeOccluder(go);
+                ApplyStaticRecursive(go, keepOccluder ? fullFlags : nonOccluderFlags);
             }
             // Probe-anchored corridor walls keep GI/occlusion/reflection static flags WITHOUT BatchingStatic
             // so Unity evaluates each wall segment's exact interior LightProbe anchor cleanly!
@@ -525,6 +532,38 @@ namespace CTCC.Editor
                 if (go == null) continue;
                 ApplyStaticRecursive(go, anchoredFlags);
             }
+        }
+
+        /// <summary>
+        /// Prevents Umbra Occlusion Culling from treating glazed facades, wire-glass security doors (G06),
+        /// breeze-block bays, or interior furniture (bookcases, morgue banks, cabinets) as solid opaque walls!
+        /// </summary>
+        private static bool ShouldBeOccluder(GameObject go)
+        {
+            string n = go.name ?? "";
+            if (n.IndexOf("Glazed", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                n.IndexOf("Breeze", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                n.IndexOf("SecurityDoor", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                n.IndexOf("DirectorDoor", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                n.IndexOf("Balustrade", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                n.IndexOf("CTCC_PROP_", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                n.IndexOf("CTCC_LOC02_", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                n.IndexOf("CTCC_LOC03_", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                n.IndexOf("CTCC_LOC04_", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                n.IndexOf("CTCC_LOC08_", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                n.IndexOf("CTCC_STAFF_", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                n.IndexOf("PipeRack", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                n.IndexOf("Fence", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                n.IndexOf("Tree", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                n.IndexOf("Shrub", StringComparison.OrdinalIgnoreCase) >= 0)
+                return false;
+            foreach (var mr in go.GetComponentsInChildren<MeshRenderer>(true))
+            {
+                foreach (var m in mr.sharedMaterials)
+                    if (m != null && m.renderQueue >= 2900)
+                        return false;
+            }
+            return true;
         }
 
         private static void ApplyStaticRecursive(GameObject go, StaticEditorFlags flags)
@@ -611,8 +650,9 @@ namespace CTCC.Editor
         private void Floor(string id, bool covered = true)
         {
             var a = layout.rooms.Single(room => room.id == id);
+            string finish = art && multiScene && covered ? "CH01_CementTile" : "Floor";
             Surface(id + " · floor", new Vector3(a.x + a.w / 2, -0.10f, a.z + a.d / 2),
-                new Vector3(a.w, 0.20f, a.d), "FloorR", "FloorB", true, 1.6f, isStatic: true);
+                new Vector3(a.w, 0.20f, a.d), finish + "R", finish + "B", true, 1.6f, isStatic: true);
             if (covered)
                 Surface(id + " · ceiling", new Vector3(a.x + a.w / 2, 3.71f, a.z + a.d / 2),
                     new Vector3(a.w, 0.22f, a.d), "PlasterR", "PlasterB", true, 2.2f, isStatic: true);
@@ -728,8 +768,9 @@ namespace CTCC.Editor
             WallOpening(false, 2.4f, 0, 16, 7.50f, 1.04f, 2.22f, probeX: 3.00f);
             Wall(true, 6.94f, 1.2f, 2.4f, 0f, 2.22f);
             Wall(true, 8.06f, 1.2f, 2.4f, 0f, 2.22f);
+            string finish = art && multiScene ? "CH01_CementTile" : "Floor";
             Surface("Staff cross threshold", new Vector3(1.80f, -0.1f, 7.50f), new Vector3(1.42f, 0.20f, 1.04f),
-                "FloorR", "FloorB", true, 1.6f, isStatic: true);
+                finish + "R", finish + "B", true, 1.6f, isStatic: true);
             Surface("Staff cross soffit", new Vector3(1.80f, 2.91f, 7.50f), new Vector3(1.22f, 1.38f, 1.04f),
                 "PlasterR", "PlasterB", false, 1.8f, isStatic: true);
             var staffDoor = HingedStaffCrossDoor("DOOR-STAFF", new Vector3(2.36f, 0f, 7.03f), 0.94f, -96f);
@@ -753,9 +794,9 @@ namespace CTCC.Editor
             }
 
             Surface("Continuous 101 threshold", new Vector3(5.60f, -0.1f, 4.75f), new Vector3(0.22f, 0.20f, 1.2f),
-                "FloorR", "FloorB", true, 1.6f, isStatic: true);
+                finish + "R", finish + "B", true, 1.6f, isStatic: true);
             Surface("Continuous store threshold", new Vector3(13.80f, -0.1f, 3.62f), new Vector3(0.22f, 0.20f, 1.22f),
-                "FloorR", "FloorB", true, 1.6f, isStatic: true);
+                finish + "R", finish + "B", true, 1.6f, isStatic: true);
             Wall(true, 1.90f, 5.7f, 13.9f);
             Wall(true, 8.10f, 5.7f, 6.28f);
             Window(6.28f, 8.42f, 8.10f, "CTCC_ENV_SteelWindow_Wide");

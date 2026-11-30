@@ -747,12 +747,13 @@ namespace CTCC
             }
             EmergencyRedLights = allEmergencyLights.ToArray();
             // Spread every realtime ReflectionProbe cubemap across 6 frames (1 face/frame) to eliminate 45ms swap stalls!
+            int targetProbeRes = QualitySettings.names[QualitySettings.GetQualityLevel()] == "High" ? 256 : 128;
             for (int i = 0; i < allProbes.Count; i++)
             {
                 var rp = allProbes[i];
                 if (rp == null) continue;
                 rp.timeSlicingMode = ReflectionProbeTimeSlicingMode.IndividualFaces;
-                if (rp.resolution > 128) rp.resolution = 128;
+                rp.resolution = targetProbeRes;
                 rp.shadowDistance = 0f;
             }
             ApplyAtmosphereSettings(reducedMotionAtmosphere);
@@ -1215,6 +1216,11 @@ namespace CTCC
 
         private void ApplyIndirectLighting(bool layerB, bool layerM = false)
         {
+            // Drive procedural skybox, horizon, wet monsoon surfaces, foliage & RenderGraph height-fog atomically!
+            Shader.SetGlobalFloat("_CTCCLayerB", layerB ? 1f : 0f);
+            Shader.SetGlobalFloat("_CTCCLayerM", layerM ? 1f : 0f);
+            Shader.SetGlobalFloat("_CTCCMonsoonWetness", (layerB || layerM) ? 0f : 1f);
+
             // Mode 1: Calibrated Trilight Gradient Ambient (always set as smooth base floor)
             RenderSettings.ambientMode = AmbientMode.Trilight;
             if (layerM)
@@ -1224,24 +1230,24 @@ namespace CTCC
                 RenderSettings.ambientEquatorColor = new Color(0.32f, 0.25f, 0.16f);
                 RenderSettings.ambientGroundColor = new Color(0.16f, 0.12f, 0.08f);
                 RenderSettings.fogColor = new Color(0.28f, 0.21f, 0.14f);
-                RenderSettings.fogDensity = 0.0095f;
+                RenderSettings.fogDensity = 0.0072f;
             }
             else if (layerB)
             {
                 RenderSettings.ambientSkyColor = new Color(0.36f, 0.42f, 0.37f);
                 RenderSettings.ambientEquatorColor = new Color(0.25f, 0.30f, 0.26f);
                 RenderSettings.ambientGroundColor = new Color(0.13f, 0.14f, 0.12f);
-                RenderSettings.fogColor = new Color(0.20f, 0.28f, 0.24f);
-                RenderSettings.fogDensity = 0.0056f;
+                RenderSettings.fogColor = new Color(0.18f, 0.25f, 0.22f);
+                RenderSettings.fogDensity = 0.0036f;
             }
             else
             {
-                // Calibrated R (2012) moonlight bounce — preserves deep shadow tension while keeping multi-wing campus readable!
-                RenderSettings.ambientSkyColor = new Color(.21f, .27f, .303f);
-                RenderSettings.ambientEquatorColor = new Color(.151f, .185f, .199f);
-                RenderSettings.ambientGroundColor = new Color(0.068f, 0.064f, 0.055f);
-                RenderSettings.fogColor = new Color(0.068f, 0.105f, 0.132f);
-                RenderSettings.fogDensity = 0.0082f;
+                // Sculpted chiaroscuro R (2012) moonlight ambient — deep horror shadow weight paired with RenderGraph height-fog!
+                RenderSettings.ambientSkyColor = new Color(.165f, .225f, .262f);
+                RenderSettings.ambientEquatorColor = new Color(.115f, .148f, .166f);
+                RenderSettings.ambientGroundColor = new Color(0.048f, 0.050f, 0.046f);
+                RenderSettings.fogColor = new Color(0.056f, 0.092f, 0.118f);
+                RenderSettings.fogDensity = 0.0048f;
             }
 
             // Mode 2: Dual-Scenario Pre-Baked LightProbes SH L2 (atomic 0.05 ms swap on R<->B!)
@@ -1265,6 +1271,21 @@ namespace CTCC
                 }
                 catch (Exception) { /* APV fallback to Trilight if scenario not baked in this build */ }
             }
+        }
+
+        public void ApplyProbeQualityTier(bool highTier)
+        {
+            int targetRes = highTier ? 256 : 128;
+            bool changed = false;
+            for (int i = 0; i < allProbes.Count; i++)
+            {
+                var p = allProbes[i];
+                if (p == null || p.resolution == targetRes) continue;
+                p.resolution = targetRes;
+                changed = true;
+            }
+            if (changed && Application.isPlaying)
+                reflectionVersion++;
         }
 
         private static void Toggle(GameObject item, bool active)

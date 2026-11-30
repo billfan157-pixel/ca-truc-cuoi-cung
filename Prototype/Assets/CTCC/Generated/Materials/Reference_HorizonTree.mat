@@ -21,7 +21,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: HorizonTree
-  m_Shader: {fileID: 4800000, guid: 933532a4fcc9baf4fa0491de14d08ed7, type: 3}
+  m_Shader: {fileID: 4800000, guid: d7094a3f458dde346a2fb16c61e6bddf, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -30,8 +30,7 @@ Material:
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
   m_CustomRenderQueue: -1
-  stringTagMap:
-    RenderType: Opaque
+  stringTagMap: {}
   disabledShaderPasses:
   - MOTIONVECTORS
   m_LockedProperties: 
@@ -132,6 +131,10 @@ Material:
     - _BaseColor: {r: 0.035, g: 0.055, b: 0.045, a: 1}
     - _Color: {r: 0.035, g: 0.054999977, b: 0.044999972, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
+    - _FarRidgeColor: {r: 0.028, g: 0.046, b: 0.058, a: 1}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
+    - _TreeColorB: {r: 0.024, g: 0.038, b: 0.036, a: 1}
+    - _TreeColorR: {r: 0.014, g: 0.024, b: 0.028, a: 1}
+    - _WindowGlow: {r: 0.95, g: 0.68, b: 0.34, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

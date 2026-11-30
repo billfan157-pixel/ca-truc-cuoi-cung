@@ -427,9 +427,9 @@ namespace CTCC
                 }
             }
             if (scene.realGrade != null && scene.realGrade.profile.TryGet<ColorAdjustments>(out var real))
-                real.postExposure.value = 0.30f + current.settings.visibility * 0.44f;
+                real.postExposure.value = 0.28f + current.settings.visibility * 0.44f;
             if (scene.reportGrade != null && scene.reportGrade.profile.TryGet<ColorAdjustments>(out var report))
-                report.postExposure.value = -0.06f + current.settings.visibility * 0.38f;
+                report.postExposure.value = -0.07f + current.settings.visibility * 0.38f;
 
             lanDirector?.SyncState(current);
             if (current.chapter is ("CH01" or "CH02") || gatekeeperCameo.IsActive)

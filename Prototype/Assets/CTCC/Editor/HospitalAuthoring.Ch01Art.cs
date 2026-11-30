@@ -8,6 +8,15 @@ namespace CTCC.Editor
 {
     public sealed partial class HospitalAuthoring
     {
+        private void PrepareChapterOneDetailMaterials()
+        {
+            HospitalSurf("CH01_CementTileR", "CH01_CementTileR", bump: .48f, ao: .72f,
+                macro: .21f, macroScale: .29f, risingDamp: 0f, ceilGrime: 0f, floorWear: .17f, microGrain: .02f);
+            HospitalSurf("CH01_CementTileB", "CH01_CementTileB", bump: .42f, ao: .66f,
+                macro: .11f, macroScale: .28f, risingDamp: 0f, ceilGrime: 0f, floorWear: .12f, microGrain: .02f);
+            HeroAtlasMat("LOC01_ChapterDoorSill", hasR: true, bump: .56f, ao: .84f);
+        }
+
         private void DressChapterOneSurfaces()
         {
             Transform court = zones["LOC01"].permanent;
@@ -32,6 +41,26 @@ namespace CTCC.Editor
             Decal("Canopy sign edge chips", "CH01_EnamelChips", new Vector3(4f, 3.44f, -11.052f),
                 Vector3.back, 2.50f, .836f, .067f, courtR, .63f);
 
+            // Wet monsoon fallen lá bàng leaves & mossy tropical plinth dampness grounding LOC01 curbs, drains & Light Court!
+            Decal("Courtyard fallen leaves W drain", "FallenLeaves", new Vector3(1.88f, 0.015f, -16.95f),
+                Vector3.up, 2.15f, 1.95f, 0.14f, courtR, 0.88f, 18f);
+            Decal("Courtyard fallen leaves E planter", "FallenLeaves", new Vector3(6.32f, 0.015f, -14.15f),
+                Vector3.up, 2.35f, 2.05f, 0.14f, courtR, 0.90f, -34f);
+            Decal("Approach fallen leaves gate W", "FallenLeaves", new Vector3(1.95f, 0.015f, -21.20f),
+                Vector3.up, 1.85f, 1.65f, 0.14f, courtR, 0.84f, 62f);
+            Decal("Approach fallen leaves gate E", "FallenLeaves", new Vector3(6.15f, 0.015f, -21.85f),
+                Vector3.up, 1.90f, 1.75f, 0.14f, courtR, 0.82f, -115f);
+            Decal("Light court fallen leaves N", "FallenLeaves", new Vector3(9.45f, -0.025f, 10.10f),
+                Vector3.up, 2.65f, 2.15f, 0.14f, wardR, 0.92f, 44f);
+            Decal("Gate pillar moss W", "MossDamp", new Vector3(2.55f, 0.42f, -20.24f),
+                Vector3.back, 1.05f, 0.82f, 0.18f, courtR, 0.82f);
+            Decal("Curb drain moss W", "MossDamp", new Vector3(1.68f, 0.018f, -13.85f),
+                Vector3.up, 1.55f, 2.45f, 0.16f, courtR, 0.76f, 8f);
+            Decal("Curb drain moss E", "MossDamp", new Vector3(6.32f, 0.018f, -17.10f),
+                Vector3.up, 1.50f, 2.30f, 0.16f, courtR, 0.74f, -12f);
+            Decal("Canopy downspout moss", "MossDamp", new Vector3(6.24f, 0.48f, -10.66f),
+                Vector3.back, 0.92f, 0.98f, 0.18f, courtR, 0.84f);
+
             Decal("Damp behind reception bench", "CH01_Capillary", new Vector3(9.002f, .38f, -5.06f),
                 Vector3.left, 2.45f, .78f, .13f, deskR, .79f);
             Decal("Sill varnish worn at the document slot", "CH01_VarnishWear", new Vector3(2.072f, 1.19f, -3.24f),
@@ -52,6 +81,38 @@ namespace CTCC.Editor
                 Vector3.up, 1.33f, 4.1f, .1f, zones["LOC03"].report, .26f, 7f);
             Decal("Room 101 plaque corner wear", "CH01_EnamelChips", new Vector3(5.473f, 3.08f, 4.75f),
                 Vector3.left, .653f, .245f, .049f, wardR, .75f);
+
+            Decal("Asphalt patch beside night gate pier", "CH01_PavementRepair", new Vector3(5.01f, .018f, -21.94f),
+                Vector3.up, 2.34f, 1.28f, .062f, courtR, .89f, -20f);
+            Decal("Mineral seep below the basin waste arm", "CH01_BasinRunoff", new Vector3(13.699f, .24f, 6.57f),
+                Vector3.left, .45f, .58f, .041f, wardR, .91f);
+
+            DressChapterOneDoorSills();
+        }
+
+        private void DressChapterOneDoorSills()
+        {
+            // Seat the inlay over the raised granite sill and portico deck.
+            PlaceAtOpening("ENTRY", "LOC02", .025f);
+            PlaceAtOpening("GATE-101", "LOC03", 0f);
+            PlaceAtOpening("GATE-STORE", "LOC03", 0f);
+            PlaceAtOpening("GATE-CAPCUU", "LOC04", 0f);
+            PlaceAtOpening("GATE-CAPCUU-B", "LOC04", 0f);
+            PlaceSill(zones["LOC03"].permanent, new Vector3(2.37f, 0f, 7.50f), -90f, .94f);
+
+            void PlaceAtOpening(string id, string zone, float height)
+            {
+                var opening = Opening(id);
+                PlaceSill(zones[zone].permanent, new Vector3(opening.x, height, opening.z),
+                    opening.alongX ? 0f : -90f, opening.width);
+            }
+
+            void PlaceSill(Transform parent, Vector3 position, float angle, float width)
+            {
+                var sill = PlaceBlenderModel("CTCC_ENV_CH01DoorSill", parent, position, angle,
+                    scale: new Vector3(width / 1.2f, 1f, 1f), castShadows: false);
+                staticArchitecture.Add(sill);
+            }
         }
 
         private void ConfigureReceptionGlazing(GameObject partition)
@@ -138,12 +199,17 @@ namespace CTCC.Editor
 
         private Material CreateCh01Asphalt()
         {
-            Material wet = Lit("CH01_AsphaltRain", .84f, .89f, .92f, maps: "WetAsphalt",
-                tint: true, bump: .48f, ao: .78f);
-            wet.SetTexture("_MetallicGlossMap", Tex("CH01_AsphaltHumidity_Mask"));
-            wet.SetTexture("_OcclusionMap", Tex("CH01_AsphaltHumidity_Mask"));
-            wet.SetFloat("_Smoothness", .66f);
-            return wet;
+            return WetSurfaceMat("CH01_AsphaltRain", "WetAsphalt", new Color(.94f, .96f, 1.0f),
+                bump: .38f, ao: .80f, smooth: .46f, wetScale: .92f, puddles: .35f,
+                puddleSmooth: .91f, wetDarken: .70f, macro: .24f, ripple: .62f,
+                overrideMask: Tex("CH01_AsphaltHumidity_Mask"), wetFilmLocalization: .65f);
+        }
+
+        private Material CreateCh01CourtyardRain()
+        {
+            return WetSurfaceMat("CH01_CourtyardRain", "ConcretePavingR", new Color(.88f, .91f, .93f),
+                bump: .48f, ao: .82f, smooth: .40f, wetScale: .84f, puddles: .29f,
+                puddleSmooth: .89f, wetDarken: .77f, macro: .20f, ripple: .48f, wetFilmLocalization: .85f);
         }
 
         private void AddCh01Puddles()

@@ -122,8 +122,8 @@ def draw_master_plan():
 
     # Header bar
     draw.rectangle([0, 0, W, 118], fill=(30, 42, 50))
-    draw.text((48, 22), "BỆNH VIỆN ĐA KHOA AN SINH — MẶT BẰNG TỔNG THỂ QUẦN THỂ (MASTER SITE PLAN)", font=font(34), fill=(244, 246, 244))
-    draw.text((48, 70), "Ca Trực Cuối Cùng · Core 03 Campus-v0 / DEC-WORLD-01 · Quy mô 100 × 110 m (1,1 ha) · Hệ tọa độ đồng bộ 1:1 với Unity World (X Đông, Z Bắc)", font=font(20), fill=(186, 206, 212))
+    draw.text((48, 22), "BỆNH VIỆN ĐA KHOA AN SINH — MẶT BẰNG TỔNG THỂ QUẦN THỂ (CAMPUS V2.0 MASTER PLAN)", font=font(34), fill=(244, 246, 244))
+    draw.text((48, 70), "Ca Trực Cuối Cùng · Real Hospital First (1987–2012) · Quy mô 100 × 110 m (1,1 ha) · 6 Khối Đầy đủ Công năng + B1 + Hạ tầng Kỹ thuật", font=font(20), fill=(186, 206, 212))
 
     # Map viewport (left) and architectural schedule/legend (right)
     vp = (70, 155, 1790, 1830)
@@ -237,13 +237,26 @@ def draw_master_plan():
     r_ke = rect(-40.0, 41.0, -26.0, 63.0, fill=C_KE, outline=INK, width=3)
     centered_text(draw, r_ke, "KHỐI K-E\nHÀNH CHÍNH\n2 Tầng (+8.0m)\n1990s", font=font(16))
 
-    # Block K-F (Logistics + 17.5m Water Tower)
+    # Block K-F (Logistics + 17.5m Water Tower + Pump House)
     r_kf = rect(-14.0, 59.0, 10.0, 73.0, fill=C_KF, outline=INK, width=3)
-    centered_text(draw, r_kf, "KHỐI K-F · HẬU CẦN & KỸ THUẬT\n1 Tầng (+4.1m) · Bếp · Giặt · Nồi hơi · Kho", font=font(15))
-    # Water tower circle
+    centered_text(draw, r_kf, "KHỐI K-F · HẬU CẦN & KỸ THUẬT\n1 Tầng (+4.1m) · Bếp · Giặt/Tiệt khuẩn\nNồi hơi · Máy phát 150kVA", font=font(13))
+    # Water tower circle + Pump house
+    rect(-20.5, 64.5, -16.5, 68.5, fill=(214, 218, 222), outline=INK, width=2)
     wt = pt(-18.5, 66.5)
     draw.ellipse([wt[0] - 24, wt[1] - 24, wt[0] + 24, wt[1] + 24], fill=(208, 214, 220), outline=INK, width=3)
-    draw.text((wt[0] - 44, wt[1] + 28), "Đài nước\n+17.5m", font=font(13), fill=INK)
+    draw.text((wt[0] - 54, wt[1] + 28), "Đài nước +17.5m\n& Nhà bơm", font=font(12), fill=INK)
+
+    # Campus V2.0 Dedicated Outdoor Utility Stations (Oxygen, Transformer, Waste, Canteen, Flagpole)
+    r_o2 = rect(18.5, 33.8, 22.5, 37.2, fill=(200, 236, 214), outline=(26, 108, 62), width=2)
+    centered_text(draw, r_o2, "Trạm\nOxy", font=font(11), fill=(18, 82, 46))
+    r_tr = rect(-26.0, 67.5, -22.0, 71.5, fill=(248, 234, 186), outline=(156, 102, 18), width=2)
+    centered_text(draw, r_tr, "TBA\n250kVA", font=font(10), fill=(120, 74, 12))
+    r_ws = rect(-4.5, 74.5, 0.5, 78.0, fill=(238, 224, 198), outline=(132, 86, 28), width=2)
+    centered_text(draw, r_ws, "Rác YT", font=font(10), fill=(108, 68, 20))
+    r_ct = rect(-20.5, -21.2, -16.5, -17.8, fill=(244, 236, 210), outline=INK, width=2)
+    centered_text(draw, r_ct, "Nước sôi\nCăng-tin", font=font(10), fill=INK)
+    # K-E East entrance canopy
+    rect(-26.0, 50.0, -23.8, 54.0, fill=C_LINK, outline=INK, width=2)
 
     # Perimeter Wall (100x110m thick dark border)
     def wall_seg(x0, z0, x1, z1):
@@ -427,83 +440,144 @@ def draw_floor_plans():
         if floor == "B1":
             # S2 Stair from LOC04
             rbox(5.65, 22.0, 8.35, 31.1, (206, 214, 220), "S2\n↓", fsz=12)
-            # LOC09 Technical
-            rbox(4.5, 31.1, 10.5, 45.5, (216, 224, 214), "LOC09\nKỹ thuật\nAP08", fsz=12)
-            # LOC10 Morgue + Discreet West Door & Sunken Ramp
-            rbox(-1.5, 36.0, 4.5, 42.0, (212, 220, 228), "LOC10\nNhà xác\nAP09", fsz=11)
-            rbox(-19.5, 37.7, -1.5, 43.1, SUNKEN, "Ram dốc dịch vụ nhà xác\n(cửa Tây khóa z=40.95 · W-Q04)", outline=STR_SERVICE, fsz=12, lfill=STR_SERVICE)
-            # LOC11 Vestibule C
-            rbox(10.5, 39.0, 14.5, 45.0, (226, 220, 208), "L11", fsz=11)
+            # LOC09 Technical (with MEP pipe rack, pump skid, PZ07 drafting table, AS-05 valve)
+            rbox(4.5, 31.1, 10.5, 45.5, (216, 224, 214), "LOC09\nKỹ thuật\nAP08\nMEP · Bơm\nPZ07 · AS05", fsz=9)
+            # LOC10 Morgue (with 6-bay cold storage bank, stainless autopsy table, E04/E07 dry cabinet)
+            rbox(-1.5, 36.0, 4.5, 42.0, (212, 220, 228), "LOC10\nNhà xác\nAP09 · 6N", fsz=9)
+            rbox(-19.5, 37.7, -1.5, 43.1, SUNKEN, "Ram dốc & Hố dịch vụ nhà xác (-3.4m)\n(cửa thép đôi Tây khóa z=40.95 · W-Q04)", outline=STR_SERVICE, fsz=11, lfill=STR_SERVICE)
+            # LOC11 Vestibule C (with iconic glazed steel door G06 into LOC12)
+            rbox(10.5, 39.0, 14.5, 45.0, (226, 220, 208), "L11\nCửa\nkính\nG06", fsz=10)
             # LOC12 Khu C (sealed)
-            rbox(14.5, 35.0, 34.5, 49.0, C_KHUC, "LOC12 · KHU C (KHÓA G06)\n3 Khoang × 4 Giường = 12 Giường\nTường Đông bịt gạch 2004 (x=34.5)", outline=(146, 40, 36), width=3, fsz=14, lfill=(110, 24, 20))
+            rbox(14.5, 35.0, 34.5, 49.0, C_KHUC, "LOC12 · KHU C (KHÓA G06)\n3 Khoang × 4 Giường = 12 Giường · C01–C12\nDầm cột BTCT · Dấu khói 2005 · Tường bịt 2004", outline=(146, 40, 36), width=3, fsz=13, lfill=(110, 24, 20))
             # Accessible Exterior Observation Gallery for E05b (W-Q03!)
-            rbox(11.3, 45.0, 13.7, 51.2, (230, 238, 218), "", outline=(44, 112, 62), width=2)
-            rbox(11.3, 49.0, 37.2, 51.2, (230, 238, 218), "", outline=(44, 112, 62), width=2)
+            rbox(11.3, 45.0, 13.7, 51.5, (230, 238, 218), "", outline=(44, 112, 62), width=2)
+            rbox(11.3, 49.3, 37.2, 51.5, (230, 238, 218), "", outline=(44, 112, 62), width=2)
             p_gal = pt(11.3, 53.6)
-            draw.text((p_gal[0], p_gal[1]), "Hành lang bao kỹ thuật Bắc (mở từ LOC11 · xem E05b trước G06)", font=font(13), fill=(28, 82, 44))
-            rbox(34.7, 35.0, 37.2, 51.2, (236, 222, 212), "", outline=(168, 52, 40), width=2)
+            draw.text((p_gal[0], p_gal[1]), "Hành lang bao kỹ thuật Bắc (giàn ống MEP · mở từ LOC11 xem E05b trước G06)", font=font(12), fill=(28, 82, 44))
+            rbox(34.7, 39.5, 37.2, 51.5, (236, 222, 212), "", outline=(168, 52, 40), width=2)
             p_pit = pt(34.8, 33.8)
-            draw.text((p_pit[0] - 8, p_pit[1]), "Hố E05b (-3.4m)", font=font(12), fill=(132, 32, 24))
+            draw.text((p_pit[0] - 8, p_pit[1]), "Hố bê tông E05b (-3.4m)", font=font(12), fill=(132, 32, 24))
             # Brick infill highlight at x=34.5, z=42
             p_seal = pt(34.5, 42.0)
             draw.rectangle([p_seal[0] - 5, p_seal[1] - 18, p_seal[0] + 5, p_seal[1] + 18], fill=(182, 42, 32))
             draw.text((p_seal[0] - 135, p_seal[1] - 60), "E05b Bịt gạch 2004", font=font(12), fill=(160, 28, 22))
             # Rear Sunken Court -1.90m + East Ramp
-            rbox(37.2, 35.0, 49.0, 45.0, SUNKEN, "SÂN SAU HẠ CỐT\n-1.90m\n(bậc vỡ nối hố E05b)", fsz=12)
+            rbox(37.2, 35.0, 49.0, 45.0, SUNKEN, "SÂN SAU HẠ CỐT\n-1.90m (Campus_Grounds)\nLan can · Bậc vỡ E05b", fsz=11)
             rbox(49.0, 37.7, 54.0, 42.3, ROAD, "Ram\n0m", fsz=11)
             # Route arrow AP08 -> LOC11 -> E05b
-            draw_arrow(draw, [pt(7.5, 42.0), pt(12.5, 42.0), pt(12.5, 50.1), pt(35.8, 50.1), pt(35.8, 42.0)], (36, 128, 62), width=3, dashed=True)
+            draw_arrow(draw, [pt(7.5, 42.0), pt(12.5, 42.0), pt(12.5, 50.4), pt(35.8, 50.4), pt(35.8, 42.0)], (36, 128, 62), width=3, dashed=True)
 
         elif floor == "1F":
-            rbox(-38, -8, -22, 28, C_KB, "K-B Ngoại trú\n(1F)", fsz=14)
-            rbox(-22, 3, -15, 7, C_LINK, "Nối", fsz=11)
+            # K-B Outpatient 1F real rooms
+            rbox(-38, -8, -22, 28, C_KB, "", width=2)
+            rbox(-37.8, -7.8, -28.6, 3.2, (222, 234, 246), "Đón tiếp\nThu ngân\nBHYT", fsz=10)
+            rbox(-28.5, -7.8, -22.2, -1.0, (200, 224, 240), "Nhà\nthuốc", fsz=10)
+            rbox(-37.8, 7.2, -31.6, 14.5, (218, 232, 244), "Nội", fsz=10)
+            rbox(-37.8, 14.6, -31.6, 22.0, (218, 232, 244), "Ngoại", fsz=10)
+            rbox(-28.4, 7.2, -22.2, 14.5, (218, 232, 244), "Nhi", fsz=10)
+            rbox(-28.4, 14.6, -22.2, 22.0, (218, 232, 244), "TMH", fsz=10)
+            rbox(-37.8, 22.2, -22.2, 27.8, (206, 218, 230), "Thang · WC", fsz=10)
+            rbox(-22, 3, -15, 7, C_LINK, "Nối", fsz=10)
+            # K-A Main 1F (locked core + V2.0 annexes)
             rbox(-15, -8, 18, 40, C_KA, "", width=2)
             rbox(-6, 40, 10, 50, C_KA, "", width=2)
-            rbox(-5, -20, 13, -8, (224, 232, 224), "LOC01 Sân (AP01)", outline=(40, 98, 58), fsz=13)
-            rbox(-1, -8, 9, 0, C_KA_LOCK, "LOC02\nLễ tân", outline=(40, 98, 58), fsz=12)
+            rbox(-14.8, -7.8, -8.0, 2.4, (224, 236, 222), "Tiêm\nBăng", fsz=9)
+            rbox(-14.8, 2.5, -8.0, 7.5, (232, 240, 230), "Sảnh\nK-B", fsz=9)
+            rbox(-7.8, -2.4, -3.1, 10.0, (216, 228, 222), "WC\n1F", fsz=9)
+            rbox(9.2, -7.8, 17.8, 1.8, (204, 226, 206), "P.102\n4G", fsz=10)
+            rbox(14.3, 5.8, 17.8, 13.9, (220, 234, 220), "Kho\nsạch", fsz=8)
+            rbox(9.2, 14.2, 17.9, 22.0, (240, 216, 212), "HL Cấp cứu", outline=(146, 40, 36), fsz=9)
+            rbox(-7.8, 22.2, 2.4, 31.8, (224, 234, 222), "Trực BS", fsz=10)
+            rbox(-5.8, 32.2, 9.8, 49.8, (220, 232, 218), "Kho VT & Sảnh cầu K-C", fsz=10)
+            rbox(-5, -20, 13, -8, (224, 232, 224), "LOC01 Sân (AP01)", outline=(40, 98, 58), fsz=12)
+            rbox(-1, -8, 9, 0, C_KA_LOCK, "LOC02\nLễ tân", outline=(40, 98, 58), fsz=11)
             rbox(-1, 0, 1.1, 16, C_KA_LOCK, "", outline=(40, 98, 58), width=1)
             rbox(2.5, 0, 5.5, 16, C_KA_LOCK, "", outline=(40, 98, 58), width=1)
-            rbox(5.7, 2, 13.7, 8, (164, 204, 174), "P.101", outline=(26, 84, 46), fsz=12)
+            rbox(5.7, 2, 13.7, 8, (164, 204, 174), "P.101", outline=(26, 84, 46), fsz=11)
             rbox(13.9, 2, 17.1, 5.6, C_KA_LOCK, "", outline=(40, 98, 58), width=1)
-            rbox(5.6, 8.1, 14.2, 14.1, LIGHT_COURT, "Sân sáng", outline=(36, 108, 128), fsz=11)
-            rbox(-1, 16, 9, 22, (232, 202, 198), "LOC04", outline=(146, 40, 36), fsz=12)
-            rbox(18, 14, 43, 32, C_KD, "K-D Cấp cứu\n(1F)", outline=(146, 40, 36), fsz=14)
-            rbox(43, 16, 49.5, 29, (248, 226, 224), "Mái\nđón", outline=(168, 36, 32), fsz=11)
-            rbox(22, 46, 48, 68, C_KC, "K-C Nội trú (1F)", fsz=14)
-            rbox(10, 46, 22, 50, C_LINK, "Nối", fsz=11)
-            rbox(-40, 41, -26, 63, C_KE, "K-E\nH.Chính", fsz=13)
-            rbox(-14, 59, 10, 73, C_KF, "K-F Hậu cần", fsz=13)
+            rbox(5.6, 8.1, 14.2, 14.1, LIGHT_COURT, "Sân sáng", outline=(36, 108, 128), fsz=10)
+            rbox(-1, 16, 9, 22, (232, 202, 198), "LOC04", outline=(146, 40, 36), fsz=11)
+            # K-D Emergency & X-Ray 1F real rooms
+            rbox(18, 14, 43, 32, C_KD, "", outline=(146, 40, 36), width=2)
+            rbox(18.2, 14.2, 25.4, 23.5, (246, 222, 218), "Lưu CC\n4G", outline=(146, 40, 36), fsz=9)
+            rbox(25.5, 14.2, 35.4, 23.5, (248, 210, 206), "Hồi sức\n3 Khoang", outline=(146, 40, 36), fsz=9)
+            rbox(35.5, 18.5, 42.8, 26.5, (250, 228, 224), "Phân\nloại", outline=(146, 40, 36), fsz=9)
+            rbox(18.2, 23.7, 29.5, 31.8, (244, 224, 220), "Tiểu phẫu\nBó bột", outline=(146, 40, 36), fsz=9)
+            rbox(29.7, 23.7, 42.8, 31.8, (230, 224, 238), "X-Quang &\nBuồng tối", outline=(96, 62, 128), fsz=9)
+            rbox(43, 16, 49.5, 29, (248, 226, 224), "Mái\nđón", outline=(168, 36, 32), fsz=10)
+            # K-C Inpatient 1F real rooms
+            rbox(22, 46, 48, 68, C_KC, "", width=2)
+            rbox(22.2, 46.2, 28.0, 55.5, (200, 224, 216), "Trạm\nĐD", fsz=9)
+            rbox(28.0, 46.2, 35.9, 55.5, (216, 236, 226), "P.111\n4G", fsz=9)
+            rbox(36.0, 46.2, 43.8, 55.5, (216, 236, 226), "P.112\n4G", fsz=9)
+            rbox(22.2, 58.5, 43.8, 67.8, (224, 238, 232), "Họp BN · WC · Kho sạch/bẩn", fsz=9)
+            rbox(44.0, 51.5, 47.8, 62.5, (196, 216, 210), "Th\nang", fsz=9)
+            rbox(10, 46, 22, 50, C_LINK, "Nối", fsz=10)
+            # K-E Admin 1F real rooms
+            rbox(-40, 41, -26, 63, C_KE, "", width=2)
+            rbox(-39.8, 41.2, -26.2, 48.8, (238, 232, 214), "KHTH", fsz=10)
+            rbox(-39.8, 49.0, -32.2, 55.0, (234, 226, 206), "Kế toán", fsz=9)
+            rbox(-32.0, 49.0, -26.2, 55.0, (242, 238, 224), "Sảnh", fsz=9)
+            rbox(-39.8, 55.2, -26.2, 62.8, (228, 220, 198), "Lưu trữ HS", fsz=10)
+            # K-F Logistics 1F real bays + utilities
+            rbox(-14, 59, 10, 73, C_KF, "", width=2)
+            rbox(-13.8, 59.2, -6.0, 72.8, (218, 210, 206), "Nồi hơi\nMáy phát", fsz=9)
+            rbox(-5.8, 59.2, 1.8, 72.8, (226, 220, 216), "Giặt là\nTiệt khuẩn", fsz=9)
+            rbox(2.0, 59.2, 9.8, 72.8, (234, 226, 216), "Bếp ăn\nDinh dưỡng", fsz=9)
+            rbox(18.5, 33.8, 22.5, 37.2, (200, 236, 214), "O2", outline=(26, 108, 62), fsz=9)
+            rbox(-26.0, 67.5, -22.0, 71.5, (248, 234, 186), "TBA", outline=(156, 102, 18), fsz=9)
             wt = pt(-18.5, 66.5)
             draw.ellipse([wt[0] - 11, wt[1] - 11, wt[0] + 11, wt[1] + 11], fill=(208, 214, 220), outline=INK, width=2)
 
         elif floor == "2F":
-            rbox(-38, -8, -22, 28, C_KB, "K-B Tầng 2\nXét nghiệm · CLS", fsz=14)
+            rbox(-38, -8, -22, 28, C_KB, "", width=2)
+            rbox(-37.8, -7.8, -22.2, 5.0, (218, 234, 246), "Khoa Xét nghiệm\n& Lấy mẫu", fsz=11)
+            rbox(-37.8, 5.2, -31.6, 22.0, (222, 236, 246), "Siêu âm\nĐiện tim", fsz=10)
+            rbox(-28.4, 5.2, -22.2, 22.0, (222, 236, 246), "Sản\nPhụ khoa", fsz=10)
+            rbox(-37.8, 22.2, -22.2, 27.8, (206, 218, 230), "Thang · Kho CLS", fsz=10)
             rbox(-15, -8, 18, 40, C_KA, "", width=2)
             rbox(-6, 40, 10, 50, C_KA, "", width=2)
+            # K-A 2F real wards (clean stairwell void over S1 [-11..-0.9, -7.8..-2.6])
+            for idx, (wx0_, wx1_) in enumerate([(-0.9, 5.4), (5.4, 11.6), (11.6, 17.8)]):
+                rbox(wx0_, -7.8, wx1_, -2.6, (216, 234, 218), f"P.20{idx+1}\n4G", fsz=9)
+            rbox(-10.8, 0.5, -2.2, 7.9, (216, 234, 218), "P.204\n4G", fsz=9)
+            rbox(-2.1, 0.5, 5.4, 7.9, (224, 236, 226), "Trực ĐD\n2F", fsz=9)
+            rbox(6.0, 14.3, 17.8, 23.0, (216, 234, 218), "P.205 · 4G", fsz=10)
+            rbox(6.0, 23.1, 17.8, 31.9, (216, 234, 218), "P.207 · 4G", fsz=10)
+            rbox(-10.8, 14.3, 2.3, 23.0, (216, 234, 218), "P.206 · 4G", fsz=10)
+            rbox(-10.8, 23.1, 2.3, 31.9, (224, 234, 226), "WC & Kho 2F", fsz=10)
             # S1 West Gallery & Bridges
             rbox(-13.7, -5.35, -11.0, 38.2, (192, 218, 202), "", outline=(32, 92, 54))
-            draw.text((pt(-10.2, 18.0)[0], pt(-10.2, 18.0)[1]), "S1 Hành lang Tây\n(thoát ra sân · W-Q02)", font=font(11), fill=(26, 86, 48))
+            draw.text((pt(-14.6, 12.0)[0], pt(-14.6, 12.0)[1]), "S1\nTây", font=font(10), fill=(26, 86, 48))
             rbox(-11.0, 35.9, -3.5, 38.2, (192, 218, 202), "", outline=(32, 92, 54))
             rbox(-11.0, -5.35, -1.0, -2.65, (206, 218, 220), "", outline=(32, 92, 54))
-            draw.text((pt(-10.6, -9.8)[0], pt(-10.6, -9.8)[1]), "Thang S1 xuống LOC02", font=font(11), fill=(26, 86, 48))
             # S3 Emergency stair
             rbox(2.65, 22.0, 5.35, 32.1, (232, 208, 204), "S3", outline=(146, 40, 36), fsz=11)
             # LOC05 Khu B & LOC06 Duty Corridor
-            rbox(-3.5, 32.1, 7.5, 38.2, (164, 204, 174), "LOC05 · KHU B (AP06)", outline=(28, 84, 48), width=2, fsz=11)
+            rbox(-3.5, 32.1, 7.5, 38.2, (164, 204, 174), "LOC05 · KHU B (AP06)", outline=(28, 84, 48), width=2, fsz=10)
             rbox(2.6, 38.2, 5.4, 47.1, (186, 212, 192), "L06", outline=(28, 84, 48), width=2, fsz=10)
-            draw.text((pt(-5.6, 46.8)[0], pt(-5.6, 46.8)[1]), "LOC06 · AP07 · G03", font=font(11), fill=(26, 80, 44))
+            draw.text((pt(-5.6, 46.8)[0], pt(-5.6, 46.8)[1]), "LOC06 · AP07 · G03", font=font(10), fill=(26, 80, 44))
             # Inner Light Court Void
-            rbox(5.6, 8.1, 14.2, 14.1, LIGHT_COURT, "Thông tầng\nSân sáng", outline=(36, 108, 128), fsz=11)
-            # Bridge K-A to K-C & K-C 2F & K-E 2F
-            rbox(10, 46, 22, 50, C_LINK, "Cầu nối 2F", fsz=11)
-            rbox(22, 46, 48, 68, C_KC, "K-C Tầng 2\nNội trú (20 giường)\nBan công Nam", fsz=14)
-            rbox(-40, 41, -26, 63, C_KE, "K-E Tầng 2\nHành chính", fsz=13)
+            rbox(5.6, 8.1, 14.2, 14.1, LIGHT_COURT, "Thông tầng\nSân sáng", outline=(36, 108, 128), fsz=10)
+            # Bridge K-A to K-C & K-C 2F (6 wards = 24 beds) & K-E 2F
+            rbox(10, 46, 22, 50, C_LINK, "Cầu nối 2F", fsz=10)
+            rbox(22, 46, 48, 68, C_KC, "", width=2)
+            for idx, (wx0_, wx1_) in enumerate([(22.2, 29.4), (29.5, 36.6), (36.7, 43.8)]):
+                rbox(wx0_, 46.2, wx1_, 55.5, (216, 236, 226), f"P.21{idx+1}\n4G", fsz=9)
+                rbox(wx0_, 58.5, wx1_, 67.8, (216, 236, 226), f"P.21{idx+4}\n4G", fsz=9)
+            rbox(44.0, 51.5, 47.8, 62.5, (196, 216, 210), "Th\nang", fsz=9)
+            rbox(-40, 41, -26, 63, C_KE, "", width=2)
+            rbox(-39.8, 41.2, -26.2, 55.0, (238, 232, 212), "Hội trường\nGiao ban", fsz=11)
+            rbox(-39.8, 55.2, -26.2, 62.8, (232, 224, 204), "TCHC &\nCông đoàn", fsz=10)
             # W-Q02 escape line
             draw_arrow(draw, [pt(2.0, 36.8), pt(-12.3, 36.8), pt(-12.3, -4.0), pt(-1.5, -4.0)], (28, 118, 62), width=3, dashed=True)
 
         elif floor == "3F":
-            rbox(-15, -8, 18, 12, C_KA, "K-A Tầng 3 · Bệnh phòng Nam", fsz=14)
-            rbox(-17, 12, 10.5, 40, C_KA, "", width=2)
+            rbox(-15, -8, 18, 14, C_KA, "", width=2)
+            rbox(-14.8, -7.8, 5.4, 7.9, (222, 234, 220), "Phòng Giao ban Khoa 3F", fsz=11)
+            rbox(5.6, -7.8, 17.8, 7.9, (216, 228, 214), "Kho Lưu HS\n1987–1999", fsz=11)
+            rbox(-17, 14, 10.5, 40, C_KA, "", width=2)
+            rbox(-14.8, 14.3, 10.2, 29.3, (224, 234, 222), "Kho Dụng cụ & Phòng Nghỉ trực 3F", fsz=11)
             # S1 Archive Landing & Bridge
             rbox(-16.2, 33.25, -13.5, 38.15, (192, 218, 202), "S1", outline=(32, 92, 54), fsz=11)
             rbox(-13.5, 35.45, -3.5, 38.15, (192, 218, 202), "Cầu S1", outline=(32, 92, 54), fsz=10)
@@ -511,9 +585,13 @@ def draw_floor_plans():
             rbox(-3.5, 29.5, 3.5, 38.5, (164, 204, 174), "LOC07\nKho\nAN03", outline=(28, 84, 48), width=2, fsz=11)
             rbox(3.5, 29.5, 8.5, 35.5, (232, 220, 194), "L08\nGĐ\nG05", outline=(140, 96, 32), width=2, fsz=10)
             # Inner Light Court open sky
-            rbox(5.6, 8.1, 14.2, 14.1, LIGHT_COURT, "Thông tầng\nSân sáng", outline=(36, 108, 128), fsz=11)
-            # K-C 3F
-            rbox(22, 46, 48, 68, C_KC, "K-C Tầng 3\nNội trú (20 giường)\nMái tôn chống nóng + Bồn nước", fsz=14)
+            rbox(5.6, 8.1, 14.2, 14.1, LIGHT_COURT, "Thông tầng\nSân sáng", outline=(36, 108, 128), fsz=10)
+            # K-C 3F (6 wards = 24 beds)
+            rbox(22, 46, 48, 68, C_KC, "", width=2)
+            for idx, (wx0_, wx1_) in enumerate([(22.2, 29.4), (29.5, 36.6), (36.7, 43.8)]):
+                rbox(wx0_, 46.2, wx1_, 55.5, (216, 236, 226), f"P.31{idx+1}\n4G", fsz=9)
+                rbox(wx0_, 58.5, wx1_, 67.8, (216, 236, 226), f"P.31{idx+4}\n4G", fsz=9)
+            rbox(44.0, 51.5, 47.8, 62.5, (196, 216, 210), "Th\nang", fsz=9)
 
     out = OUT_DIR / "campus-floors-B1-3F.png"
     img.save(out)

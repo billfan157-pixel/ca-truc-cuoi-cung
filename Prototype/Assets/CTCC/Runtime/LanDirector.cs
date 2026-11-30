@@ -3,6 +3,8 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 
 namespace CTCC
 {
@@ -487,10 +489,33 @@ namespace CTCC
             }
         }
 
+        private void OnDisable()
+        {
+            ApplyCinematicPortraitDof(false);
+        }
+
+        private void ApplyCinematicPortraitDof(bool active, float focusDist = 1.90f)
+        {
+            var vol = scene?.reportGrade;
+            if (vol == null || vol.sharedProfile == null) return;
+            if (!vol.sharedProfile.TryGet<DepthOfField>(out var dof)) return;
+            if (!active || QualitySettings.names[QualitySettings.GetQualityLevel()] != "High")
+            {
+                dof.active = false;
+                return;
+            }
+            dof.active = true;
+            dof.mode.Override(DepthOfFieldMode.Bokeh);
+            dof.focusDistance.Override(Mathf.Clamp(focusDist, 1.35f, 3.20f));
+            dof.focalLength.Override(46f);
+            dof.aperture.Override(5.6f);
+        }
+
         private void RestoreCinematicState()
         {
             cinematicActive = false;
             skipRequested = false;
+            ApplyCinematicPortraitDof(false);
             if (hasSavedCameraPose && player != null)
             {
                 player.RestoreCameraPose(savedCameraPose);
@@ -666,6 +691,8 @@ namespace CTCC
             if (player == null || player.Eye == null || shotIndex < 0 || shotIndex >= CinematicShots.Length)
                 yield break;
             var shot = CinematicShots[shotIndex];
+            float portraitDist = Vector3.Distance(shot.pos, shot.lookAt);
+            ApplyCinematicPortraitDof(true, portraitDist);
             Quaternion targetRot = Quaternion.LookRotation((shot.lookAt - shot.pos).normalized, Vector3.up);
             if (duration <= 0.01f)
             {

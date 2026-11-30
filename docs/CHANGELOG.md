@@ -1,3 +1,12 @@
+# Core v3.6.2 · Campus V2.0 Sync (DEC-WORLD-02) · 30/11/2026
+
+- `DEC-WORLD-02`: Cập nhật mặt bằng tổng thể & hồ sơ kiến trúc quần thể An Sinh trong `Core 03` (`Campus-v0 → Campus-v2`), sửa tọa độ `K-C` thành `(22; 46) → (48; 68)`, bổ sung nội thất đầy đủ 6 khối `K-A`–`K-F`, 5 trạm hạ tầng `UT-01–UT-05`, Đài nước `+17,5 m`, Ống khói `12,2 m`, tách hố thang `S1` tầng 2, hạ trần `B1` (`-0,175 m`), cố định Sân sau/Ram nhà xác ở `Campus_Grounds`; thay 5 hình minh họa cũ và chèn thêm Hình 1b (mặt bằng 4 tầng B1–3F).
+- Đồng bộ `Core 05` (34 asset Blender Cycles, 191 PBR/biển, 8 WAV 48 kHz + 11 reverb, Dual-GI 531 probes, Ánh sáng trung tính `N`), `Core 06` (3D XYZ `zoneBounds`, 8 scenes additive, `Umbra Occlusion`, benchmark 1080p Medium `gpu50=10,45 ms`), `Core 01/02/04` (tham chiếu `Campus-v2`) và `Core 07` (`Decisions` +`DEC-WORLD-02`, `Locations`, `Backlog` `TASK030-A..F`/`TASK031-D`, `QA` `WORLD-Q01..Q06`/`V31-Q08`/`V33-Q05`, `Assets` `WORLD-A01..A05`, `Changelog`).
+- Giữ nguyên vẹn 100% `dialogue_silent_exploration_runtime.json`, 143 dòng thoại, canon `CAN01–09`, walkthrough `CH01 B01–B08` và `Save Schema v7`; cập nhật 11/11 mã `SHA256SUMS.txt`.
+
+---
+## Lịch sử trước Campus V2.0 Sync
+
 # Core v3.6.2 — Documentation Consolidation · 26/11/2026
 
 - Tích hợp đầy đủ walkthrough CH01 B01–B08 vào Core 04 tại các mục hiện có; xóa tệp walkthrough riêng khỏi gói, không tạo đặc tả song song.

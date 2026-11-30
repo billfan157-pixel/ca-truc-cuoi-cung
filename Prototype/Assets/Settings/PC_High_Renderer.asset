@@ -27,6 +27,7 @@ MonoBehaviour:
   m_RendererFeatures:
   - {fileID: 7833122117494664109}
   - {fileID: 6618209436517684002}
+  - {fileID: 317542893554968869}
   m_RendererFeatureMap: ad6b866f10d7b46c
   m_UseNativeRenderPass: 1
   xrSystemData: {fileID: 0}
@@ -56,6 +57,25 @@ MonoBehaviour:
   m_DepthTextureFormat: 0
   m_AccurateGbufferNormals: 0
   m_IntermediateTextureMode: 0
+--- !u!114 &317542893554968869
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e0c1a20115a51d64aa8610ed4b71f416, type: 3}
+  m_Name: CtccAtmosphereRendererFeature
+  m_EditorClassIdentifier: Assembly-CSharp::CTCC.CtccAtmosphereRendererFeature
+  m_Active: 1
+  atmosphereShader: {fileID: 4800000, guid: 40e7fa74fbe725248952669e0aa41eb0, type: 3}
+  fogDensityR: 0.021
+  fogDensityB: 0.008
+  heightFalloff: 0.44
+  indoorFogStrength: 0.19
+  haloStrength: 0.85
 --- !u!114 &6618209436517684002
 MonoBehaviour:
   m_ObjectHideFlags: 0
