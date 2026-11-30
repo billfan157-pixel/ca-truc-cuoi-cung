@@ -123,7 +123,7 @@ def extract_docx_markdown(path: Path) -> dict[str, Any]:
     lines: list[str] = []
     headings: list[dict[str, Any]] = []
     sections: list[dict[str, Any]] = []
-    current_sec: dict[str, Any] = {"heading": "(Đầu tài liệu)", "level": 0, "chunks": []}
+    current_sec: dict[str, Any] = {"heading": "(Đầu tài liệu)", "level": 0, "chunks": [], "blocks": []}
 
     for node in body:
         if node.tag == WORD + "p":
@@ -134,11 +134,11 @@ def extract_docx_markdown(path: Path) -> dict[str, Any]:
             style_id = style.get(WORD + "val", "") if style is not None else ""
             m = re.fullmatch(r"Heading(\d+)", style_id)
             if m:
-                if current_sec["chunks"]:
+                if current_sec["chunks"] or current_sec["level"] > 0:
                     sections.append(current_sec)
                 lvl = min(int(m[1]), 4)
                 headings.append({"level": lvl, "text": text, "slug": slugify_heading(text)})
-                current_sec = {"heading": text, "level": lvl, "chunks": []}
+                current_sec = {"heading": text, "level": lvl, "chunks": [], "blocks": []}
                 lines.append("")
                 lines.append(f"{'#' * (lvl + 1)} {text}")
                 lines.append("")
@@ -147,9 +147,11 @@ def extract_docx_markdown(path: Path) -> dict[str, Any]:
                 num_pr = node.find(f"{WORD}pPr/{WORD}numPr")
                 if num_pr is not None:
                     lines.append(f"- {text}")
+                    current_sec["blocks"].append({"t": "li", "v": text})
                 else:
                     lines.append(text)
                     lines.append("")
+                    current_sec["blocks"].append({"t": "p", "v": text})
                 current_sec["chunks"].append(text)
         elif node.tag == WORD + "tbl":
             rows_data: list[list[str]] = []
@@ -170,6 +172,7 @@ def extract_docx_markdown(path: Path) -> dict[str, Any]:
                 for row in norm[1:]:
                     lines.append("| " + " | ".join(md_escape(c) for c in row) + " |")
                 lines.append("")
+                current_sec["blocks"].append({"t": "tbl", "rows": norm})
                 for row in norm:
                     joined = " | ".join(c for c in row if c)
                     if joined:
