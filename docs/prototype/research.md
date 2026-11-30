@@ -65,7 +65,7 @@ Chuyển đổi tư liệu R15–R41 thành thông số kỹ thuật bắt buộ
 | Điểm nhìn và điều tra | R37 · Từ hành lang nhìn thấy số 101 và giường đầu. Từ AP04 nhìn được trục giường và một đoạn rèm. Ở R thấy vết bánh kéo về kho; khi B che vị trí 4 vẫn thấy cột và biển. | Nền và decal phục vụ suy luận, câu trả lời hiện bằng chữ. Kiểm mute và reduced motion. |
 | Âm thanh | B · Ồn nền quạt và tiếng ống điện hẹp. R · Mưa qua cửa, nước giọt, âm phòng kín. SFX-AN chỉ ở nhịp CH02 đã gieo, caption có hướng. | Ưu tiên nguồn 3D ở khung cửa, quạt và hồi âm cục bộ. Không dồn manh mối vào âm thanh. |
 
-Ba góc chụp chuẩn dùng chung tọa độ và tiêu cự: cửa phòng 101 nhìn dọc trục giường, từ phòng nhìn lại hành lang, và ngang hốc giường 4. [Bảng reference 2D LOC03](loc03-reference.png) trình bày mẫu bề mặt và đạo cụ An Sinh. [Mặt bằng và mặt cắt An Sinh](layout.md).
+Ba góc chụp chuẩn dùng chung tọa độ và tiêu cự: cửa phòng 101 nhìn dọc trục giường, từ phòng nhìn lại hành lang, và ngang hốc giường 4. [Bảng reference 2D LOC03](loc03-reference.png) trình bày mẫu bề mặt và đạo cụ An Sinh. [Mặt bằng, mặt cắt & bảng kiểm chứng An Sinh](verification.md) *(xem Phụ lục Mặt cắt & Mặt bằng nháp `TASK022`)*.
 
 ## Từ nghiên cứu đến sản xuất
 

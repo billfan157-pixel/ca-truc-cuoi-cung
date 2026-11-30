@@ -16,10 +16,6 @@
     "dialogue_silent_exploration_runtime.json": "e5965f6707b7aeb9a6e126fdd4febc93ba0c8fa037b47aef3ab01a0bc42a57df"
   },
   "generatedFiles": {
-    "docs/reference/active-decisions.md": "73f693d611f86716c16845ba6ad7bc0137692e39ffc5a92f52f54a951d03d63d",
-    "docs/reference/canon-quickref.md": "9522cda350e7cfa99d7de41d71a45c6d2edff17a0fc839919b491c1816545c5b",
-    "docs/reference/chapter-atlas.md": "7c9ff95e84d2359dd7e1a7417fc1eab4fa1381ed3919058fd8703c975325d482",
-    "docs/reference/codebase-map.md": "923000eb3a0edf5d32ebfb824dd0db6d0c4b43236ba412275f1bf1676e5b6116",
     "docs/reference/core-mirrors/01_Game_Design_Document.md": "4a9ba253d1d2fdd07dc1bab72fc568b87d4ec55fa5c008cf2c284e7af8fbe897",
     "docs/reference/core-mirrors/02_Narrative_Bible.md": "965a908c87179c0ae4369f83b58ed6b01d6b6c923a605b4617f3e73a6fbfe2e3",
     "docs/reference/core-mirrors/03_World_Architecture_Bible.md": "e0a90e37c146c8009d421dbe04ac937c84583d537c5bd17ce47f40e4d22790d0",
@@ -27,9 +23,9 @@
     "docs/reference/core-mirrors/05_Art_Audio_Bible.md": "ece920f6265c874751095e20280f278e4c165628c98a5f204da373a7d3275490",
     "docs/reference/core-mirrors/06_Technical_Design_Document.md": "83808da1b90d2e7bdae17f70e5bf40410634eb2d41245f6f631b9b4968da62d5",
     "docs/reference/core-mirrors/07_Production_Database_Summary.md": "6ba9ac9c094bf6ef20adeb705f20ba259a02f0f00b5b5b4863e4baaa47b04b4d",
-    "docs/reference/executive-dashboard.md": "c85f0ae25f986c6c01cfcc871245ed52d27143f574ef5a1e3f1091fa854660a4",
-    "docs/reference/portal.html": "08df7fb70fe4a7d200012a74469ebd3f60acde554c07e4b7c09d71c38d55cd99",
-    "docs/reference/README.md": "4fb8c6e1bacb000eca5a5a0a57f370378c3ce92666a97a4b7a09e5a97f4ad878",
-    "docs/reference/search-index.json": "9ee5553201c4e0defaea57c0c58b2923587d425354aa01abd08942ffa70dda40"
+    "docs/reference/DESIGN-REFERENCE.md": "b58427f77beb19495bfb86d18e6214576624fdb41111428487c1a8500e2ce839",
+    "docs/reference/portal.html": "0e90a71f9f6060dcd1edbc773db252ad2e9f440345db1790a1499fce18d7b745",
+    "docs/reference/PROJECT-HANDBOOK.md": "41185f466e684c74bf1b2faa17db0e14be7c8c61bf4786efda22f6f5fdb4603e",
+    "docs/reference/search-index.json": "9c9d85cca1c78e56d9694d2a0650a0122fb63a47b68209abc6575c467cdc0ab1"
   }
 }

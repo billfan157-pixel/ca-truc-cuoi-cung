@@ -479,9 +479,9 @@ def render_executive_dashboard(metrics: dict[str, Any], sums_digest: str) -> str
     for d in metrics["pending_decisions"]:
         out.append(f"| Quyết định thiết kế | `{d['ID']}` | {md_escape(d.get('Chapter',''))} | **Chờ duyệt** | {md_escape(d.get('Decision',''))} |")
     for t in metrics["pending_tasks"]:
-        kit = "[specialist-review-dossiers.md](../operations/specialist-review-dossiers.md)" if t["ID"] in {"TASK026", "TASK027", "TASK028"} else "[Core 07](../07_Production_Database.xlsx)"
+        kit = "[human-gates-and-errata.md](../operations/human-gates-and-errata.md)" if t["ID"] in {"TASK026", "TASK027", "TASK028"} else "[Core 07](../07_Production_Database.xlsx)"
         out.append(f"| Thẩm định chuyên gia | `{t['ID']}` | {md_escape(t.get('Milestone',''))} | **Chờ duyệt (`0/3`)** | {kit} — {md_escape(t.get('Task',''))} |")
-    out.append("| Playtest người chơi mù | `TASK010` | M2 | **Chưa làm (`0/6`)** | [playtest-kit-task010.md](../operations/playtest-kit-task010.md) — cần bridge runtime CH01 v3.6 + 6 người mới |")
+    out.append("| Playtest người chơi mù | `TASK010` | M2 | **Chưa làm (`0/6`)** | [human-gates-and-errata.md](../operations/human-gates-and-errata.md) — cần bridge runtime CH01 v3.6 + 6 người mới |")
     out.append("| Runtime JSON v3.6.2 | `TASK031-A/B` | M2 | **Chưa làm** | Loader + `DialoguePresenter` xác minh `VAL-V3-01` & `VO-SILENT-Q01` trên Unity |")
 
     out.append("\n## 3. Tiến độ Milestone (`07/Roadmap` + `07/Backlog` — Tính trực tiếp)\n")
@@ -503,7 +503,7 @@ def render_executive_dashboard(metrics: dict[str, Any], sums_digest: str) -> str
         f"| **Thoại & `DEC-VO-01`** | `{c['dialogue_total']}` core lines: **{c['dialogue_vo']} VO** · `{c['dialogue_silent']}` `INNER_SUB_SILENT` · `{c['dialogue_journal']}` `CUT_TO_JOURNAL` · `{c['dialogue_ui']}` `UI_NON_VO` | Kèm `{c['ambient_barks']}` `ambientBarks` và `{c['dialogue_pocket_notes']}` `pocketNoteText` |\n"
         f"| **Backlog (`100` task)** | `{c['backlog_done']}` Hoàn thành · `{c['backlog_in_progress']}` Đang làm · `{c['backlog_pending']}` Chờ duyệt · `{c['backlog_todo']}` Chưa làm | Effort: `S={metrics['backlog_effort'].get('S',0)}`, `M={metrics['backlog_effort'].get('M',0)}`, `L={metrics['backlog_effort'].get('L',0)}` |\n"
         f"| **QA (`{c['qa_total']}` ca)** | `{c['qa_passed_any']}` Pass/Đạt · `{metrics['qa_status'].get('Đang làm',0)}` Đang làm · `{metrics['qa_status'].get('Chờ duyệt',0)}` Chờ duyệt · `{metrics['qa_status'].get('Chưa test',0)}` Chưa test | Kèm `{c['narrative_qa']}` Narrative QA & `{c['canon_checks']}` Canon checks |\n"
-        f"| **Quyết định (`{c['decisions']}` DEC)** | `{metrics['decisions_by_class'].get('active',0)}` Hiệu lực · `{metrics['decisions_by_class'].get('partial',0)}` Kế thừa/Cập nhật · `{metrics['decisions_by_class'].get('pending',0)}` Chờ duyệt | Xem bảng phân lớp tại [active-decisions.md](active-decisions.md) |\n"
+        f"| **Quyết định (`{c['decisions']}` DEC)** | `{metrics['decisions_by_class'].get('active',0)}` Hiệu lực · `{metrics['decisions_by_class'].get('partial',0)}` Kế thừa/Cập nhật · `{metrics['decisions_by_class'].get('pending',0)}` Chờ duyệt | Xem bảng phân lớp tại **Phần II** bên dưới |\n"
         f"| **Tư liệu & Tài sản** | `{c['research']}` nguồn Research · `{c['assets']}` dòng Assets | Chi tiết bản quyền tại [Prototype/ThirdPartyNotices.md](../../Prototype/ThirdPartyNotices.md) |\n"
     )
 
@@ -804,34 +804,103 @@ def render_core07_summary_mirror(wb: dict[str, dict[int, dict[str, str]]], sums_
     return "\n".join(out) + "\n"
 
 
-def render_reference_readme(sums_digest: str) -> str:
+def _strip_gen_preamble(md: str) -> str:
+    """Strip the individual generated title & notice when embedding inside a unified handbook."""
+    lines = md.splitlines()
+    out: list[str] = []
+    skipped_h1 = False
+    for ln in lines:
+        if ln.startswith("<!-- AUTO-GENERATED") or ln.startswith("<!-- SSoT:"):
+            continue
+        if not skipped_h1 and ln.startswith("# "):
+            skipped_h1 = True
+            continue
+        if ln.startswith("> **Tệp tra cứu sinh tự động"):
+            continue
+        out.append(ln)
+    return "\n".join(out).strip()
+
+
+def _demote_md(md: str, levels: int = 1) -> str:
+    out: list[str] = []
+    in_code = False
+    for ln in md.splitlines():
+        if ln.strip().startswith("```"):
+            in_code = not in_code
+            out.append(ln)
+            continue
+        if not in_code and ln.startswith("#"):
+            n = len(ln) - len(ln.lstrip("#"))
+            out.append("#" * min(n + levels, 6) + ln[n:])
+        else:
+            out.append(ln)
+    return "\n".join(out).strip()
+
+
+def render_project_handbook(
+    metrics: dict[str, Any],
+    wb: dict[str, dict[int, dict[str, str]]],
+    codebase: dict[str, Any],
+    sums_digest: str,
+) -> str:
+    """Unified Read-Only Executive, Decision & Engineering Handbook (replaces 4 fragmented files)."""
+    dash = _demote_md(_strip_gen_preamble(render_executive_dashboard(metrics, sums_digest)), 1)
+    decs = _demote_md(_strip_gen_preamble(render_active_decisions(wb, sums_digest)), 1)
+    code = _demote_md(_strip_gen_preamble(render_codebase_map(codebase, sums_digest)), 1)
+
     return (
         _gen_header(
-            "Kho Tham Chiếu Tự Động (`docs/reference/`)",
+            "Sổ Tay Điều Hành, Quyết Định & Kiến Trúc Mã Nguồn (Project Handbook)",
             sums_digest,
-            "bộ nguồn Tầng 1 (`docs/01…07` + `dialogue_silent_exploration_runtime.json`)",
+            "bộ nguồn Tầng 1 (`docs/01…07` + `dialogue_silent_exploration_runtime.json`) & cây mã nguồn thực tế",
         )
-        + "## Cách sử dụng theo đối tượng\n\n"
+        + "## Cách sử dụng Kho Tham chiếu (`docs/reference/`)\n\n"
         + "| Đối tượng | Điểm bắt đầu nhanh nhất | Công dụng |\n"
         + "| --- | --- | --- |\n"
-        + "| **Người chủ dự án / Director** | Mở **[portal.html](portal.html)** trên trình duyệt *(offline 100%, không cần Internet)* hoặc đọc [executive-dashboard.md](executive-dashboard.md) | Xem KPI thực, danh sách quyết định chờ duyệt, tìm kiếm tức thì 143 câu thoại/77 DEC/150 QA, đọc Core 01–06 và duyệt bản vẽ 2D. |\n"
-        + "| **AI Agent (mọi phiên làm việc)** | Chạy `python docs/agent/project_docs.py brief <ID>` hoặc `search <từ khóa>`, hoặc `grep`/`read_file` trực tiếp trên `core-mirrors/*.md` | Giảm 80% lượt tra cứu rời rạc, không bỏ sót DEC mới nhất, xem được `git diff` từng dòng của các tệp Word/Excel nhị phân. |\n\n"
-        + "## Danh mục Tệp Sinh Tự Động\n\n"
-        + "- [portal.html](portal.html) — Cổng tra cứu tương tác offline một tệp duy nhất cho chủ dự án.\n"
-        + "- [executive-dashboard.md](executive-dashboard.md) — Bảng điều khiển KPI sống, tiến độ M0–M5 và các cổng chờ chủ duyệt.\n"
-        + "- [active-decisions.md](active-decisions.md) — Sổ 77 Quyết định phân tách rõ `Chờ duyệt` / `Hiệu lực` / `Thay thế một phần`.\n"
-        + "- [canon-quickref.md](canon-quickref.md) — Tóm tắt Canon Matrix, Twist, Ending, PZ10, Bệnh nhân C01–C12 và Voice Bible (`DEC-VO-01`).\n"
-        + "- [chapter-atlas.md](chapter-atlas.md) — Bản đồ sản xuất hợp nhất 8 chương `CH01–CH08`.\n"
-        + "- [codebase-map.md](codebase-map.md) — Bản đồ ánh xạ Core ↔ Unity C# ↔ `ArtSource/` ↔ `tools/`.\n"
-        + "- `core-mirrors/01…07.md` — Bản chiếu Markdown 1:1 chỉ đọc của 6 tài liệu Word & 28 sheet Excel Core 07.\n"
-        + "- [search-index.json](search-index.json) — Chỉ mục toàn văn JSON dùng chung cho Portal và công cụ tìm kiếm.\n"
-        + "- [manifest.json](manifest.json) — Dấu vân tay SHA-256 khóa độ tươi mới với `docs/SHA256SUMS.txt` (được `audit-docs` kiểm tự động).\n\n"
-        + "## Tái biên dịch sau khi cập nhật Core 01–07\n\n"
-        + "```powershell\n"
-        + "python docs/agent/project_docs.py build-reference\n"
-        + "python docs/agent/project_docs.py check\n"
-        + "python docs/agent/project_docs.py audit-docs\n"
-        + "```\n"
+        + "| **Người chủ dự án / Director** | Mở **[portal.html](portal.html)** *(100% offline, `Ctrl+K` tìm toàn văn, ngăn kéo 360°, đọc Core 01–06 & toàn bộ hồ sơ)* hoặc đọc chính tệp này | Xem KPI sống, mục chờ chủ duyệt, 77 quyết định phân lớp và bản đồ kỹ thuật trên một trang duy nhất. |\n"
+        + "| **AI Agent (mọi phiên)** | Chạy `python docs/agent/project_docs.py brief <ID>` / `search` / `dashboard`, hoặc `grep` trên [DESIGN-REFERENCE.md](DESIGN-REFERENCE.md) & `core-mirrors/01…07.md` | Đóng gói ngữ cảnh 360° trong 1 lệnh, chống bỏ sót DEC kế thừa và có `git diff` từng dòng cho Word/Excel. |\n\n"
+        + "**Cấu trúc `docs/reference/` (Read-Only — tái sinh bằng `python docs/agent/project_docs.py build-reference`):**\n"
+        + "- [portal.html](portal.html) — Cổng tra cứu tương tác offline một tệp duy nhất.\n"
+        + "- `PROJECT-HANDBOOK.md` *(tệp này)* — KPI sống, M0–M5, 77 Quyết định phân lớp & Bản đồ mã nguồn Unity/Tools.\n"
+        + "- [DESIGN-REFERENCE.md](DESIGN-REFERENCE.md) — Canon Matrix, Twist, Ending, PZ10, Bệnh nhân, Voice Bible & Bản đồ 8 Chương.\n"
+        + "- `core-mirrors/01…07.md` — 7 bản chiếu Markdown 1:1 của `Core 01–07` (giữ tách riêng theo từng bộ sách để grep & `git diff` rõ ràng).\n"
+        + "- [search-index.json](search-index.json) & [manifest.json](manifest.json) — Chỉ mục toàn văn & khóa độ tươi mới SHA-256.\n\n"
+        + "---\n\n"
+        + "## Phần I · Bảng Điều Khiển Điều Hành & Tiến Độ Sống\n\n"
+        + dash
+        + "\n\n---\n\n"
+        + "## Phần II · Sổ 77 Quyết Định Thiết Kế Phân Lớp\n\n"
+        + decs
+        + "\n\n---\n\n"
+        + "## Phần III · Bản Đồ Kiến Trúc Mã Nguồn Unity, Asset & Pipeline\n\n"
+        + code
+        + "\n"
+    )
+
+
+def render_design_reference(
+    wb: dict[str, dict[int, dict[str, str]]],
+    runtime_json: dict[str, Any],
+    sums_digest: str,
+) -> str:
+    """Unified Read-Only Canon, Voice Bible & 8-Chapter Design Reference (replaces 2 separate files)."""
+    canon = _demote_md(_strip_gen_preamble(render_canon_quickref(wb, runtime_json, sums_digest)), 1)
+    atlas = _demote_md(_strip_gen_preamble(render_chapter_atlas(wb, runtime_json, sums_digest)), 1)
+
+    return (
+        _gen_header(
+            "Sổ Tay Thiết Kế: Canon, Voice Bible & Bản Đồ 8 Chương (Design Reference)",
+            sums_digest,
+            "[Core 04](../04_Level_Chapter_Design.docx), [Core 07](../07_Production_Database.xlsx) & [Runtime JSON](../dialogue_silent_exploration_runtime.json)",
+        )
+        + "Tài liệu hợp nhất toàn bộ quy tắc Canon, Twist, Ending, PZ10, 12 Bệnh nhân, Voice Bible (`DEC-VO-01`) và Bản đồ Sản xuất 8 Chương (`CH01–CH08`) vào một sổ tay tra cứu duy nhất. Xem thêm bảng KPI & 77 Quyết định tại [PROJECT-HANDBOOK.md](PROJECT-HANDBOOK.md) hoặc mở [portal.html](portal.html).\n\n"
+        + "---\n\n"
+        + "## Phần I · Canon, Twist, Ending, Bệnh Nhân & Voice Bible\n\n"
+        + canon
+        + "\n\n---\n\n"
+        + "## Phần II · Bản Đồ Sản Xuất 8 Chương (`CH01–CH08` & `POST`)\n\n"
+        + atlas
+        + "\n"
     )
 
 
@@ -978,17 +1047,25 @@ def build_all_references(wb: dict[str, dict[int, dict[str, str]]]) -> dict[str, 
     c07_path.write_text(render_core07_summary_mirror(wb, sums_digest), encoding="utf-8")
     generated_files.append(c07_path)
 
-    # 3. High-signal synthesis views
+    # 3. Consolidated high-signal synthesis handbooks (2 cohesive files instead of 6 fragments)
     metrics = compute_live_metrics(wb, runtime_json)
     codebase = scan_codebase()
 
+    for legacy_name in (
+        "README.md",
+        "executive-dashboard.md",
+        "active-decisions.md",
+        "canon-quickref.md",
+        "chapter-atlas.md",
+        "codebase-map.md",
+    ):
+        legacy_p = REF_DIR / legacy_name
+        if legacy_p.exists():
+            legacy_p.unlink()
+
     artifacts = {
-        REF_DIR / "README.md": render_reference_readme(sums_digest),
-        REF_DIR / "executive-dashboard.md": render_executive_dashboard(metrics, sums_digest),
-        REF_DIR / "active-decisions.md": render_active_decisions(wb, sums_digest),
-        REF_DIR / "canon-quickref.md": render_canon_quickref(wb, runtime_json, sums_digest),
-        REF_DIR / "chapter-atlas.md": render_chapter_atlas(wb, runtime_json, sums_digest),
-        REF_DIR / "codebase-map.md": render_codebase_map(codebase, sums_digest),
+        REF_DIR / "PROJECT-HANDBOOK.md": render_project_handbook(metrics, wb, codebase, sums_digest),
+        REF_DIR / "DESIGN-REFERENCE.md": render_design_reference(wb, runtime_json, sums_digest),
     }
     for path, content in artifacts.items():
         path.write_text(content, encoding="utf-8")

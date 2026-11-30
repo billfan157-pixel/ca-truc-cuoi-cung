@@ -1,4 +1,15 @@
-# Ca trực cuối cùng · M2 Research & High-Fidelity Art Direction Specification
+# Hồ Sơ Nghiên Cứu Sản Xuất (R42–R50) & Quy Trình Âm Thanh M2
+
+Tài liệu này hợp nhất **Sổ đăng ký nghiên cứu lịch sử mở rộng `R42–R50`** (tiếp nối `R01–R41` tại [docs/prototype/research.md](../prototype/research.md)) và **Quy trình kỹ thuật âm thanh / mastering −4 dBTP / TTS tạm** vào một hồ sơ tham chiếu kỹ thuật duy nhất, kèm 2 manifest dấu vân tay WAV tại [audio-masters-m2.json](audio-masters-m2.json) và [audio-masters-ch03.json](audio-masters-ch03.json).
+
+> [!NOTE]
+> Được tham chiếu trực tiếp cho bản quyền và xuất xứ tư liệu bởi [Prototype/ThirdPartyNotices.md](../../Prototype/ThirdPartyNotices.md) và [docs/ch01r/acceptance.md](../ch01r/acceptance.md).
+
+---
+
+## Phần 1 · Nghiên cứu Mở rộng & Chỉ đạo Mỹ thuật M2 (`R42–R50`)
+
+### Ca trực cuối cùng · M2 Research & High-Fidelity Art Direction Specification
 
 2026-11-19 · Core Design System v2.2 · Baseline `codex/m1p-acceptance` (`0c18e75`) · Unity 6.3 LTS (`6000.3.28f1`) · URP 17.3 · Blender 4.5.10 LTS
 
@@ -6,7 +17,7 @@ This specification extends the M0/M0-R historical research register ([docs/proto
 
 ---
 
-## 1. Extended Real-World Research Register (`R42–R50`)
+#### 1. Extended Real-World Research Register (`R42–R50`)
 
 | ID | Source & Period | Verified / Inferred Production Findings | Provenance, License & Limits |
 | --- | --- | --- | --- |
@@ -25,16 +36,16 @@ This specification extends the M0/M0-R historical research register ([docs/proto
 - `TASK027` (Historical Fire Safety): B1/Zone C section geometry, smoke flow assumptions, and sealed-door provenance (`LOC09–12` section continuity).
 - `TASK028` (Medical Provenance / Records): fictional wording of `F101`, `OBS101B`, and `E11` transfer note (`101/4 → C01`) vs 1997/2001 MoH documentation norms.
 
-### Kiểm chứng bổ sung M2-A
+##### Kiểm chứng bổ sung M2-A
 
 - **V** Báo cáo thiết kế JICA tháng 7/2004 liệt kê máy theo dõi bệnh nhân và máy đo điện tim trong nhóm thiết bị Cấp cứu của Bệnh viện Đà Nẵng. Bảng 2-2 đề xuất hai máy theo dõi cho phòng điều trị Cấp cứu. Chi tiết kích thước màn hình và nhóm chỉ số giúp đối chiếu đạo cụ LOC04. Kiểu vỏ, màu xe đẩy và sở hữu thiết bị tương tự ở tuyến huyện vẫn là **I/U**. [Báo cáo JICA 2004](https://openjicareport.jica.go.jp/pdf/11775038.pdf)
 - **V** Phóng sự thực địa tháng 2/2006 ghi nhận giường và băng ca tại khoa Cấp cứu Chợ Rẫy, cùng ảnh nhân viên đang làm việc. Dùng tư liệu để so tỷ lệ thiết bị và hình dáng trang phục. Chợ Rẫy là bệnh viện tuyến cuối nên mật độ thiết bị, cấu trúc vách, kiểu cổ áo và phù hiệu của An Sinh tiếp tục chờ `TASK026`. Ảnh giữ ở nguồn tham khảo. [Tuổi Trẻ, 02/02/2006](https://tuoitre.vn/trang-dem-cung-nguoi-benh-120943.htm)
 
 ---
 
-## 2. Visual Quality Benchmarks & Lighting Contrast (LOC01–LOC04)
+#### 2. Visual Quality Benchmarks & Lighting Contrast (LOC01–LOC04)
 
-### Core Aesthetic Pillars
+##### Core Aesthetic Pillars
 1. **R (2012 Abandoned Reality — `#434B4B` cold damp slate + warm amber/crimson spatial anchors):**
    - Darkness creates dread **without crushing silhouettes or gameplay clues into pure black**.
    - Target shadowed floor luminance in R: legible mid-dark values (`~0.04–0.09` linear before ACES) supported by cool overcast moonlight spill, subtle indirect GI/probe bounce, glistening wet terrazzo specular reflections, and selective warm practical anchors (courtyard sodium lamp, faint green reception desk lamp, red `CẤP CỨU` emergency box sign glow, player flashlight).
@@ -44,7 +55,7 @@ This specification extends the M0/M0-R historical research register ([docs/proto
 3. **M / Vignette (Bé An C01 Moment — `#D0C9A9` warm muted ivory halo):**
    - Gentle translucent apparition rim light without hostile glare or strobe; strictly obeys reduced-motion and accessibility settings.
 
-### Zone-by-Zone Art Direction
+##### Zone-by-Zone Art Direction
 
 | Zone | Scene File | Dominant Silhouettes & Storytelling Focal Points | Lighting & Atmosphere Signature |
 | --- | --- | --- | --- |
@@ -55,7 +66,7 @@ This specification extends the M0/M0-R historical research register ([docs/proto
 
 ---
 
-## 3. Character Art, Rigging & Performance Benchmarks
+#### 3. Character Art, Rigging & Performance Benchmarks
 
 | Character | Height / Poly Budget (LOD0) | Blender 4.5 Source & Rig | Key Visual & Behavioral Requirements |
 | --- | --- | --- | --- |
@@ -65,7 +76,7 @@ This specification extends the M0/M0-R historical research register ([docs/proto
 
 ---
 
-## 4. Technical & Performance Targets (Preserved from M1-P)
+#### 4. Technical & Performance Targets (Preserved from M1-P)
 
 - **Reference Machine & Target:** Intel Core Ultra 7 155H · Intel Arc iGPU · 16 GB RAM · Windows x64 D3D12 · **1080p Medium @ 60 Hz VSync (`P95 ≤ 16.67 ms`)**, Low & High presets preserved.
 - **Asset Budgets:**
@@ -73,3 +84,66 @@ This specification extends the M0/M0-R historical research register ([docs/proto
   - Total active texture memory under Medium streaming budget: `≤ 256 MiB` (keep 2048² hero maps + 1024² secondary/character maps with mipmap streaming on tileables; evidence/signage kept unstreamed crisp).
   - Multi-scene Static Occlusion Culling baked across `Bootstrap + LOC01–LOC04` so cross-zone geometry is aggressively culled.
   - Zero `> 33 ms` R↔B transition spike during normal gameplay (resolved via prebuilt regional NavMesh snapshots, PSO warm-up, staggered reflection probes, and worker-thread durable flush during fade peak).
+
+---
+
+## Phần 2 · Quy trình Kỹ thuật Âm thanh & Mastering (`CH01–CH02`)
+
+### Âm thanh Ca trực cuối cùng · CH01–CH02
+
+Rà soát ngày 20/11/2026 cho `TASK009-B`, `CH01-A08`, `CH01-A09`, `SFX-AN`, `SFX-KEY`, `PA-ZERO` và `MUS-LAN`. Điều kiện nghiệm thu lấy từ Core 04, Core 05 §03–04 và Core 07. Phạm vi là lát cắt M2 từ sân mưa đến Cấp cứu.
+
+#### Chọn công cụ qua bốn khâu
+
+Ưu tiên quyền dùng WAV trong game bán thương mại, chất lượng phù hợp vai hoặc vật liệu, khả năng làm lại cục bộ trong Windows, chi phí lúc chơi và công sức bảo trì. Đối chiếu riêng mã nguồn, checkpoint và codec, dữ liệu hoặc giọng dựng sẵn, quyền sử dụng bản xuất và thông báo cần kèm khi phân phối. Chi phí phần mềm và mô hình của quy trình đã áp dụng là 0. Các công cụ dựng chạy trước lúc đóng gói.
+
+| Khâu | Chọn cho dự án | Ứng viên có quyền phù hợp và điều kiện dùng |
+| --- | --- | --- |
+| Giọng và diễn xuất | **VieNeu-TTS v3 Turbo** cho Lan, Minh, An, Kẻ Giữ Cửa và loa hành lang. Mã, checkpoint và bộ giọng preset Apache-2.0. Tác giả xác nhận quyền dùng thương mại của WAV và xác nhận sự đồng ý từ người nói hoặc chủ quyền của preset. **eSpeak NG** qua bản WASM của Ian Armour GPL-3.0-or-later đã được thử cho loa cơ học. Phương án này tạo giọng từ formant, nhưng đối chiếu tiếng Việt bị rơi nhiều từ cả khi giọng để khô và sau hậu kỳ. | **Audacity** GPL-3.0 cho thu và ráp take diễn viên. **whisper.cpp** MIT và checkpoint Whisper MIT để đối chiếu phát âm, tên, mã với thoại gốc. ASR hỗ trợ tìm lỗi, người nghe chốt diễn xuất. **VieNeu v3 Nano** có FAQ quyền preset/WAV tương tự, phù hợp máy yếu hơn và có đầu ra 24 kHz. [VieNeu](https://github.com/pnnbao97/VieNeu-TTS) · [Model card Turbo](https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo/blob/61b85e3d937fbbacb387714180e8182823512523/README.md) · [Model card Nano](https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Nano) · [eSpeak NG](https://github.com/espeak-ng/espeak-ng) · [WASM](https://github.com/ianmarmour/espeak-ng.js) · [Audacity](https://github.com/audacity/audacity) · [whisper.cpp](https://github.com/ggml-org/whisper.cpp) · [Whisper và weights](https://github.com/openai/whisper#license) |
+| SFX, ambience và OST | **NumPy + SciPy** BSD-3-Clause để tự tổng hợp mưa, mái tôn, quạt, đèn, dép, chìa và xe cáng. Đường dựng có seed, tham số vật liệu và nguồn tổng hợp trong repo. Giữ chuỗi D4–F4–A4–G4–E4 của Lan, tự dựng tiếng nỉ đàn và đuôi không gian. | **SuperCollider** GPL-3.0 cho patch tổng hợp và biến thể dài. **LMMS** GPL-2.0-or-later cho soạn thủ công bằng synth hoặc mẫu đã xác minh riêng. **ACE-Step 1.5** công bố mã và thẻ checkpoint MIT, phù hợp phác thảo nhạc cục bộ sau khi khóa toàn bộ checkpoint và các thành phần. Sáng tác gốc mang lại quyền kiểm soát năm nốt, điểm vào và khoảng lặng cần cho CH01. [NumPy](https://github.com/numpy/numpy/blob/main/LICENSE.txt) · [SciPy](https://github.com/scipy/scipy/blob/main/LICENSE.txt) · [SuperCollider](https://github.com/supercollider/supercollider) · [LMMS](https://github.com/LMMS/lmms) · [ACE-Step](https://github.com/ace-step/ACE-Step-1.5) · [Checkpoint ACE-Step](https://huggingface.co/ACE-Step/Ace-Step1.5) |
+| Hậu kỳ | **SciPy** để đổi mẫu, cắt khoảng trống đầu/cuối, lọc giọng thường và băng thông loa 220–4.200 Hz, thêm phản xạ ngắn 46 ms, rè và tiếng ngắt PA04. Mọi clip mới có đỉnh oversample 4× được giữ dưới trần −4 dBTP ước tính. Cấp độ bản dựng tham chiếu RMS theo nhóm, nghe kiểm lại trong bối cảnh. | **Audacity** thuận tiện làm spectral edit, xử lý tiếng thở, rà bản thu và nghe A/B. **Pedalboard** GPL-3.0 chạy ngoài game để thử compressor, pitch và delay theo batch. Từng VST, preset hoặc impulse response có điều khoản riêng. [Audacity](https://github.com/audacity/audacity) · [Pedalboard](https://github.com/spotify/pedalboard) |
+| Không gian 3D | **Unity AudioSource**, AudioReverbZone và collider của dự án dùng cho bản M2. Nguồn phát độc lập giữ chùm chìa, dép và xe cáng đúng vị trí khi phát chồng. Vật chắn giảm âm và dải cao, 3D giảm theo cự ly. Mono đưa âm về giữa và vẫn giảm theo khoảng cách. | **Steam Audio 4.8.1** Apache-2.0 là lựa chọn HRTF và truyền âm tốt nhất trong nhóm có tích hợp Unity sẵn. Đã đối chiếu tài liệu và kiểm gói phát hành Win64. Bổ sung cần thử CPU và nghe HRTF, đồng thời kiểm topology vùng additive, cửa động và hai lớp R/B nếu dùng mô phỏng Valve. **OpenAL Soft** LGPL-2.0-or-later hữu ích khi sở hữu toàn bộ bộ trộn. Phương án đó phải thêm lớp tích hợp và quản lý thiết bị Unity. Repo **Resonance Audio Unity SDK** Apache-2.0 đã lưu trữ, ưu tiên thấp hơn cho dự án mới. [Steam Audio](https://github.com/ValveSoftware/steam-audio/releases/tag/v4.8.1) · [Giấy phép Valve](https://github.com/ValveSoftware/steam-audio/blob/master/LICENSE.md) · [Hướng dẫn Unity](https://valvesoftware.github.io/steam-audio/doc/unity/guide.html) · [OpenAL Soft](https://github.com/kcat/openal-soft) · [Resonance Audio](https://github.com/resonance-audio/resonance-audio-unity-sdk) |
+
+GPL cho phép dùng thương mại. Trong nghiên cứu này eSpeak tạo WAV thử ở máy dựng, SciPy xử lý WAV trước khi import. Quyền của tài liệu đầu vào, giọng tham chiếu, sample, IR, nhạc và VST đi theo giấy phép riêng. Phần mềm offline có thể tổ chức với các giấy phép khác nhau mà không nhúng công cụ trong bản chơi. [GNU FAQ về đầu ra của chương trình GPL](https://www.gnu.org/licenses/gpl-faq.html#GPLOutput)
+
+Với VieNeu v3 Turbo, xác nhận từ nhà phát hành áp dụng cho preset, trọng số công bố và âm thanh tạo từ preset. Tập huấn luyện 10k-ENVI có giới hạn truy cập, nên hồ sơ dựa vào công bố quyền của tác giả cho đúng snapshot đã dùng. [FAQ của checkpoint đã khóa](https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo/blob/61b85e3d937fbbacb387714180e8182823512523/README.md#-usage-rights--licensing-faq)
+
+##### Những cấu hình bị loại qua kiểm giấy phép
+
+| Cấu hình | Kết quả đối chiếu |
+| --- | --- |
+| **AudioCraft / MusicGen / AudioGen** | Mã MIT, weights CC BY-NC 4.0. [AudioCraft](https://github.com/facebookresearch/audiocraft#license) |
+| **Sony Woosh** | Mã Apache-2.0, weights phát hành CC BY-NC. Từng mẫu demo có giấy phép riêng. [Woosh](https://github.com/SonyResearch/Woosh/releases) |
+| **F5-TTS** | Mã MIT, checkpoint pretrained CC BY-NC theo công bố của dự án. [F5-TTS](https://github.com/SWivid/F5-TTS#license) |
+| **Piper tiếng Việt mặc định** | `vivos` ghi tập nguồn CC BY-NC-SA 4.0. `25hours_single` ghi chưa rõ giấy phép dữ liệu. `vais1000` dùng tập VAIS CC BY 4.0 nhưng fine-tune từ `lessac-medium`, tập Blizzard Lessac chỉ cấp quyền nghiên cứu. GPL của engine Piper và nhãn MIT ở đầu kho voice không giải quyết các điều khoản theo giọng. [Hướng dẫn cấp phép Piper](https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/LICENSING.md) · [VIVOS](https://huggingface.co/rhasspy/piper-voices/blob/main/vi/vi_VN/vivos/x_low/MODEL_CARD) · [25hours](https://huggingface.co/rhasspy/piper-voices/blob/main/vi/vi_VN/25hours_single/low/MODEL_CARD) · [VAIS1000](https://huggingface.co/rhasspy/piper-voices/blob/main/vi/vi_VN/vais1000/medium/MODEL_CARD) · [Lessac](https://www.cstr.ed.ac.uk/projects/blizzard/2013/lessac_blizzard2013/license.html) |
+| **VieNeu 0.3B cũ** | Thẻ model hiển thị Apache-2.0 trong khi bản ghi của `voices.json` nêu CC BY-NC 4.0. V3 Turbo có hồ sơ riêng và được khóa theo phiên bản. [Thẻ 0.3B](https://huggingface.co/pnnbao-ump/VieNeu-TTS-0.3B) · [Giấy phép trong cấu hình giọng](https://huggingface.co/pnnbao-ump/VieNeu-TTS-0.3B/commit/56ccc3e24594c4fdaab2803c1160e58360b808b1) |
+| **Stable Audio Open** | Giấy phép cộng đồng có điều kiện theo tổ chức/doanh thu và theo điều khoản Stability. Dự án chọn phương án tổng hợp gốc với quyền thương mại không phụ thuộc ngưỡng này. [Giấy phép Stability AI](https://stability.ai/license) · [Model card](https://huggingface.co/stabilityai/stable-audio-open-1.0) |
+
+#### Áp dụng vào bản chơi
+
+- **R 2012.** Mưa và mái tôn nghe thành hai nguồn, tiếng dột cục bộ và dải thấp ngoài sân gợi khoảng cách. Nguồn ngoài sân qua bộ lọc và giảm âm khi bị tường che. Các loop mới dài 30 giây, tổng hợp tuần hoàn với nhịp thưa và cường độ riêng.
+- **B 2005.** Quạt 50 Hz và đèn tuýp 100 Hz cùng các họa âm giữ nền hành lang. Crossfade R/B khoảng 0,75 giây. Loa giảm băng thông, có đuôi phản xạ ngắn và PA04 dừng bằng tiếng ngắt điện. Lời Minh dùng đúng nhánh F101, D13 ở lúc B sụp và D14 sau khi cổng trả người chơi vào sân.
+- **C01 và cameo.** Dép cao su giữ tiếng lướt nhẹ, có dấu/ảnh và caption. Xe cáng giữ dải trầm của bánh lăn. Chùm chìa có các va chạm kim loại rời, vẫn phát theo trigger Kẻ Giữ Cửa sau G02. Ba âm có ưu tiên trong nhóm tám nguồn đồng thời. Hướng caption tính tại thời điểm cue theo góc người chơi.
+- **VO và nhạc.** Lan dùng preset Thục Đoan, Minh dùng Thái Sơn, An dùng Ngọc Trân, Kẻ Giữ Cửa dùng Đức Trí, loa hành lang dùng Minh Đức. Không đưa bản ghi tham chiếu của người thật vào quy trình. Giọng An là take tạm với preset đọc nhẹ. Khi lời đủ lớn để nghe, giảm nền khoảng 5 dB và nhạc khoảng 3 dB. Nhạc giữ năm nốt và chạy như âm nhạc nền. Giữ guard tiết lộ `CH01-D16b`/`CH04-D06`.
+
+#### Tái dựng
+
+Khóa `vieneu==3.8.5`, Turbo ONNX FP32 và INT8 revision `61b85e3d937fbbacb387714180e8182823512523`, codec [OpenMOSS Nano ONNX](https://huggingface.co/OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX/tree/ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae) `ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae`, `sea-g2p==0.10.0` và `onnxruntime==1.32.0`. Đưa các file `onnx_update/*` và `onnx_int8/*` của Turbo vào snapshot cục bộ. Bản thu hầu hết câu nhân vật dùng FP32. D10 và PA01–04 dùng INT8 sau lượt đối chiếu độ rõ. Đặt sáu file codec ở cache Hugging Face theo revision trên. Có thể bật `HF_HUB_OFFLINE=1` sau khi có bundle cục bộ. Dùng Python SciPy `1.16.3`. Mẫu đối chiếu eSpeak được tạo riêng bằng `tools/bake_pa_takes.mjs` với `espeak-ng@1.0.2`.
+
+```powershell
+python tools/bake_character_takes.py <turbo-snapshot-dir> <raw-voice-dir>
+python tools/bake_character_takes.py <turbo-snapshot-dir> <raw-voice-dir> --precision int8 --lines CH01-D10 CH01-PA01 CH01-PA02 CH01-PA03 CH01-PA04
+python tools/master_hospital_audio.py --raw-voice <raw-voice-dir> --report <report.json>
+python tools/character_pipeline/generate_vietnamese_lipsync.py --evidence-dir output/m2-audio
+pwsh -File tools/build_m2.ps1 -SkipGenerate -Output output/m2-audio/windows
+```
+
+WAV mới nằm trong thư mục audio của Unity. Thông báo nguồn dùng cho đóng gói và danh tính từng WAV ở hồ sơ kèm bản dựng. [Thông báo nguồn](../../Prototype/ThirdPartyNotices.md) · [SHA-256 và đo tín hiệu M2](audio-masters-m2.json) · *(lưu trữ Git `345034c`: `docs/m2/evidence/audio/voice-model-sha256.txt`)*
+
+#### Kiểm chứng trên bản Windows
+
+- `output/m2-audio/windows`, Unity 6000.3.28f1, Windows x64 D3D12 1080p, Medium. 35 WAV mới mono PCM 16 bit 48 kHz khớp SHA-256, gồm 24 WAV thoại, 7 loop, 3 foley và 1 motif. Đỉnh cao nhất của WAV khoảng −6,47 dBTP theo phép nội suy 4×. Chín track 30 Hz khớp clip và lời thoại trong bản chơi. *(Log lưu trữ Git `345034c`: `docs/m2/evidence/audio/build.txt`)*
+- `AU01` trên bản chạy qua nguồn phát chồng, tường thử, hướng caption, cự ly mono, đổi stereo khi cue đang chạy và master mute. Bộ hồi quy cũng qua ba lựa chọn F101, 30 lần đổi lớp hợp lệ, save/reload, transcript khi ngắt, guard CH04, thoát cameo qua hai cửa và track khẩu hình. *(Log lưu trữ Git `345034c`: `docs/m2/evidence/audio/gameplay.txt`)*
+- Đối chiếu `whisper.cpp` cục bộ giúp phát hiện giọng eSpeak rơi nhiều từ ở bốn câu loa. Sau khi đổi sang preset phát thanh Minh Đức và nới dải tần, cùng model nhận ra rõ hơn số phòng, lời xác nhận và yêu cầu kiểm tra. Kết quả còn sai từ ở D10 và PA04. Cần nghe trực tiếp hai câu đó để phân biệt phát âm với sai số ASR. *(Log lưu trữ Git `345034c`: `docs/m2/evidence/audio/voice-asr-first-mix.json`, `voice-asr-retake.json`)*
+- Hồi quy bàn phím và menu trên cùng bản dựng đạt ở lần thứ ba, bao gồm ba nhánh, lưu/mở lại, mute, mono và thao tác vật chứng. Hai lần đầu dừng ở phép thử đi qua cửa B và phép thử di chuyển bằng W. Tiến trình lần hai trả về `0xC0000005` lúc thoát sau lỗi kiểm thử. *(Log lưu trữ Git `345034c`: `docs/m2/evidence/audio/input.txt`, `input-first-attempt.txt`, `input-second-attempt.txt`)*
+- AU02–03 vẫn cần người nghe tiếng Việt đánh giá độ rõ, sắc thái, độ mỏi tai khi chơi dài, định hướng trên loa và tai nghe. Chưa chốt đánh giá diễn xuất và playtest sáu người của M2. Bản nghe thử 27 giây là bản ghép từ WAV trong game để nghe nguồn âm, dùng pan stereo của bản ghép.

@@ -24,7 +24,7 @@ description: >-
 | D16b, PT02, E08 | CH01-Q14, CH04-Q03/Q06, LOG10-Q01, V22-Q02/Q03, CH07-Q01–Q04. Test menu, VO, subtitle, transcript và cả reload. |
 | Ending, export, danh tính | CH08-Q01–Q07, LOG11-Q01, FQA07/FQA10/FQA12. 3 nhánh F101 × 4 ending ở regression đầy đủ, C12 giữ unknown, coda Bảy ở cả 4. |
 | Cue, stealth, trợ năng | CH02-Q03/Q05, CH03-Q03, CH08-Q07, T04/T06, LD05/06, AR/AU thích hợp. Thử mute, bàn phím, low-light và reduced motion. |
-| Tài liệu và milestone | V22-Q04, chạy `python docs/agent/project_docs.py check` và `audit-docs` (kiểm 11/11 SHA-256, 100% link toàn repo, độ tươi mới `docs/reference/` và 143/143 thoại), đối chiếu trạng thái thật qua `dashboard` và hồ sơ cổng mở tại [docs/operations/README.md](../../../docs/operations/README.md). |
+| Tài liệu và milestone | V22-Q04, chạy `python docs/agent/project_docs.py check` và `audit-docs` (kiểm 11/11 SHA-256, 100% link toàn repo, độ tươi mới `docs/reference/` và 143/143 thoại), đối chiếu trạng thái thật qua `dashboard` và hồ sơ cổng mở tại [human-gates-and-errata.md](../../../docs/operations/human-gates-and-errata.md). |
 
 M2 cần quan sát 6 người mới trên slice. Ghi giờ giải C01, lần xin hint, hiểu tác động F101, phân biệt patient/threat và thoát cameo. Chấm 5/6 riêng cho C01 trong 8 phút không được điều phối viên hướng dẫn, hiểu hệ quả ký sai F101 và phân biệt bệnh nhân/threat qua hành vi. Ghi build, ID ẩn danh, thời điểm đo và trợ giúp. Với hiệu năng, ghi máy, preset, đường đo, p95 frame time, memory/load time theo Core 06 và mục tiêu đã chốt trong TASK029.
 

@@ -2,7 +2,7 @@
 
 [AGENTS.md](../../AGENTS.md) chọn skill theo đầu việc. **Core v3.6.2 · Campus V2.0 Sync (`DEC-WORLD-02`)** tại `docs/01…07` và [dialogue_silent_exploration_runtime.json](../dialogue_silent_exploration_runtime.json) là **Nguồn chân lý duy nhất (Tầng 1 — SSoT)** của dự án (`11/11` SHA-256 khóa tại [SHA256SUMS.txt](../SHA256SUMS.txt)).
 
-Để tăng tốc tra cứu cho cả **Người chủ dự án** và **AI Agent** mà không tạo đặc tả song song, hệ thống biên dịch tự động một **Kho Tham chiếu Read-Only (Tầng 2B)** tại [docs/reference/](../reference/README.md) (gồm [portal.html](../reference/portal.html), [executive-dashboard.md](../reference/executive-dashboard.md), [active-decisions.md](../reference/active-decisions.md), [canon-quickref.md](../reference/canon-quickref.md), [chapter-atlas.md](../reference/chapter-atlas.md), [codebase-map.md](../reference/codebase-map.md) và 7 bản chiếu Markdown `core-mirrors/01…07.md`), được kiểm độ tươi mới tự động bằng `manifest.json` trong `audit-docs`. Các cổng con người đang mở (`TASK010`, `TASK026–028`), errata đã duyệt và bảng truy vết Git archive (`345034c`) nằm tập trung tại [docs/operations/README.md](../operations/README.md).
+Để tăng tốc tra cứu cho cả **Người chủ dự án** và **AI Agent** mà không tạo đặc tả song song hay phân mảnh tệp nhỏ, hệ thống biên dịch tự động một **Kho Tham chiếu Read-Only (Tầng 2B)** gọn sạch tại `docs/reference/` (gồm [portal.html](../reference/portal.html), [PROJECT-HANDBOOK.md](../reference/PROJECT-HANDBOOK.md), [DESIGN-REFERENCE.md](../reference/DESIGN-REFERENCE.md) và 7 bản chiếu Markdown `core-mirrors/01…07.md`), được kiểm độ tươi mới tự động bằng `manifest.json` trong `audit-docs`. Các cổng con người đang mở (`TASK010`, `TASK026–028`), errata đã duyệt và bảng truy vết Git archive (`345034c`) gom trọn trong [human-gates-and-errata.md](../operations/human-gates-and-errata.md).
 
 ## Điều phối công việc (1-Shot Brief Workflow)
 
@@ -51,7 +51,7 @@ Mã `DOCxx` trong đoạn cũ dùng bảng chuyển đổi Core 01 §4. Chẳng 
 
 ## Giải quyết chênh lệch giữa nguồn
 
-1. Đối chiếu Core sở hữu chủ đề và sổ [active-decisions.md](../reference/active-decisions.md) / `07/Decisions` theo ID. Áp dụng `DEC-V31-01–08`, `DEC-V32-01–05`, `DEC-V33-01–07`, `DEC-V331-01–02`, `DEC-NPR01-01–05`, `DEC-VO-01`, `DEC-V34-01–03`, `DEC-V35-01`, `DEC-V36-CH01-01`, `DEC-V361-CH01-01` và `DEC-WORLD-02` tại các điểm sửa. Đọc Chapter và Context từ `Dialogue` khi gặp ID cũ.
+1. Đối chiếu Core sở hữu chủ đề và sổ [PROJECT-HANDBOOK.md](../reference/PROJECT-HANDBOOK.md) *(Phần II · Sổ Quyết định)* / `07/Decisions` theo ID. Áp dụng `DEC-V31-01–08`, `DEC-V32-01–05`, `DEC-V33-01–07`, `DEC-V331-01–02`, `DEC-NPR01-01–05`, `DEC-VO-01`, `DEC-V34-01–03`, `DEC-V35-01`, `DEC-V36-CH01-01`, `DEC-V361-CH01-01` và `DEC-WORLD-02` tại các điểm sửa. Đọc Chapter và Context từ `Dialogue` khi gặp ID cũ.
 2. Nếu skill hoặc tài liệu liên quan đến task có chỉ dẫn mâu thuẫn hay lỗi thời, áp dụng quy định trong [AGENTS.md](../../AGENTS.md#nguồn-chân-lý--luồng-tra-cứu-nhanh-dual-audience-architecture). Dừng task và báo người dùng vị trí nguồn, nội dung bị lệch, căn cứ đối chiếu, ảnh hưởng và phương án xử lý.
 3. Khi thay đổi được chốt trong phạm vi, cập nhật nơi sở hữu ở Tầng 1 trước, đồng bộ các tham chiếu bị tác động theo ID, cập nhật `SHA256SUMS.txt`, rồi chạy **`build-reference` → `check` → `audit-docs`** đạt exit 0 trước khi bàn giao.
 
@@ -73,7 +73,7 @@ Mã `DOCxx` trong đoạn cũ dùng bảng chuyển đổi Core 01 §4. Chẳng 
 | M4 | Art/VO/audio, trợ năng, hiệu năng và hồ sơ giấy phép theo build. |
 | M5 | Regression toàn build, phân phối đúng phạm vi và hết P0. |
 
-Core 07 ghi M0/M1 đã hoàn thành và M2 đang làm (100 task, 150 QA). Unity 6.3 LTS `6000.3.28f1`, URP 17.3 và Windows x64 đã chốt theo `TASK029`/`DEC-V2-04`. Campus V2.0 (`5067c303b457`) đã PASS `38/38` Module QA và Benchmark 1080p Medium/High. Còn mở: `DEC-V36-CH01-02`, `TASK010` (`0/6`, [playtest-kit-task010.md](../operations/playtest-kit-task010.md)), `TASK026–028` (`0/3`, [specialist-review-dossiers.md](../operations/specialist-review-dossiers.md)) và `TASK031-A/B`.
+Core 07 ghi M0/M1 đã hoàn thành và M2 đang làm (100 task, 150 QA). Unity 6.3 LTS `6000.3.28f1`, URP 17.3 và Windows x64 đã chốt theo `TASK029`/`DEC-V2-04`. Campus V2.0 (`5067c303b457`) đã PASS `38/38` Module QA và Benchmark 1080p Medium/High. Còn mở: `DEC-V36-CH01-02`, `TASK010` (`0/6`), `TASK026–028` (`0/3`) — toàn bộ bộ kit playtest & hồ sơ thẩm định gom trong [human-gates-and-errata.md](../operations/human-gates-and-errata.md) — và `TASK031-A/B`.
 
 ## Bộ CLI v2.0 Tra cứu & Kiểm cổng (`project_docs.py`)
 

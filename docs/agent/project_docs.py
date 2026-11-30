@@ -444,7 +444,7 @@ def show_dashboard(data) -> None:
         print(f"  [DEC CHỜ DUYỆT] {d['ID']} ({d.get('Chapter','')}) — {d.get('Decision','')[:120]}")
     for t in m["pending_tasks"]:
         print(f"  [CHUYÊN GIA 0/3] {t['ID']} ({t.get('Milestone','')}) — {t.get('Task','')[:120]}")
-    print("  [PLAYTEST 0/6]   TASK010 (M2) — docs/operations/playtest-kit-task010.md")
+    print("  [PLAYTEST 0/6]   TASK010 (M2) — docs/operations/human-gates-and-errata.md")
     print("  [RUNTIME M2]     TASK031-A/B — Loader & DialoguePresenter v3.6.2")
 
 

@@ -1145,7 +1145,7 @@ const TAB_TITLES = {{
   canon: ["Quyết định & Canon", "77 Decisions phân lớp · Canon · Twist · Ending · Vật chứng"],
   reader: ["Thư viện Core 01–06", "Đọc trọn bộ 6 tài liệu Word chuẩn bảng & mục lục"],
   dialogue: ["Thoại & Voice Bible", "DEC-VO-01 · 143 dòng thoại · 14 Ambient Barks · Xưng hô"],
-  reports: ["Cổng Mở & Báo cáo", "Đọc trực tiếp 23 hồ sơ vận hành, phát hành & phân hệ"],
+  reports: ["Cổng Mở & Báo cáo", "Đọc trực tiếp toàn bộ hồ sơ phát hành, vận hành & phân hệ"],
   visuals: ["Bản vẽ 2D & Đối chiếu", "Mặt bằng Campus V2.0 · Ảnh Trước/Sau · Lightbox Zoom"],
   production: ["Backlog, QA & Mã nguồn", "100 Task · 150 QA · 86 Unity C# · Tools & CLI v2.0"]
 }};
@@ -1273,8 +1273,9 @@ function renderOverview() {{
     `;
   }}).join("");
 
-  const playtestRep = DATA.reports.find(r => r.filename === "playtest-kit-task010.md");
-  const specRep = DATA.reports.find(r => r.filename === "specialist-review-dossiers.md");
+  const gatesRep = DATA.reports.find(r => r.filename === "human-gates-and-errata.md");
+  const playtestRep = gatesRep;
+  const specRep = gatesRep;
 
   document.getElementById("tab-overview").innerHTML = `
     <div class="hero">

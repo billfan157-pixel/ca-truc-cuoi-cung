@@ -1,0 +1,495 @@
+# Hồ Sơ Tổng Hợp Nâng Cấp Đồ Họa, Ngoại Thất & Mỹ Thuật Chương 1
+
+Tài liệu này hợp nhất trọn bộ **5 báo cáo nâng cấp đồ họa, ngoại cảnh, kiến trúc hành lang/quầy, đạo cụ và mỹ thuật Chương 01** (từ 4 báo cáo `docs/graphics/*` và `docs/ch01r/art-production.md`) thành một hồ sơ duy nhất để chủ dự án và AI agent tra cứu liền mạch.
+
+> [!NOTE]
+> Nguồn chân lý mỹ thuật & kiến trúc nằm tại [Core 05 Art & Audio Bible](../05_Art_Audio_Bible.docx), [Core 03 World & Architecture](../03_World_Architecture_Bible.docx) và [Prototype/ThirdPartyNotices.md](../../Prototype/ThirdPartyNotices.md). Hồ sơ nghiệm thu gameplay CH01-R giữ riêng tại [docs/ch01r/acceptance.md](../ch01r/acceptance.md) (được Core 07 dẫn chiếu trực tiếp).
+
+## Mục lục Hợp nhất
+1. Phần 1 · Đại tu Ngoại thất & Mặt tiền K-A (LOC01)
+2. Phần 2 · Đại tu Kiến trúc Hành lang & Bàn Điều dưỡng (HALL / STAFF)
+3. Phần 3 · Nâng cấp Toàn diện Đồ họa AAA Chương 1
+4. Phần 4 · Chi tiết Đạo cụ, Vật liệu & Tương tác Chương 1
+5. Phần 5 · Đợt Sản xuất Mỹ thuật Chương 01 Nền (Đã tích hợp main)
+
+
+---
+
+## Phần 1 · Đại tu Ngoại thất & Mặt tiền K-A (LOC01)
+
+*(Hợp nhất từ `docs/graphics/loc01-exterior-overhaul-report.md`)*
+
+### LOC01 — Exterior & Entrance Visual Overhaul Report (Ca Trực Cuối Cùng)
+
+**Ngày hoàn thành:** 2026-11-28  
+**Phạm vi:** Toàn bộ khu vực ngoại cảnh & tiếp cận **LOC01** (`AP00` đường tiếp cận ngoài cổng, `GATE-CONG`, trụ cổng & cổng vòm, hộp thư `MAILBOX`/`E10a`, nhà bảo vệ 1987, hàng rào gạch–sắt rèn, sân viện/vỉa hè/bó vỉa/rãnh thoát nước/vũng mưa, mái đón & cửa vào `ENTRY` sang `LOC02`, cảnh quan nhiệt đới/bồn cây/ghế đá mài, xe máy của Minh dựng theo phom Super-Dream tham chiếu, bảng sơ đồ tổng mặt bằng, cột điện–đèn đường và toàn bộ mặt đứng chính 3 tầng Khối **K-A 1987**).  
+**Tiêu chuẩn mỹ thuật:** *High-Fidelity Semi-Realistic Architectural Visualization & Psychological Horror* (bệnh viện đa khoa tuyến huyện/địa phương Việt Nam xây năm 1987, vận hành năm 2005 ở Layer **B**, ngừng hoạt động từ 2006 và chờ tháo dỡ tháng 11/2012 dưới mưa đêm ở Layer **R**), đồng bộ tuyệt đối với các đợt Hero Overhaul **LOC02**, **LOC03** và **HALL & STAFF**.
+
+---
+
+#### 1. Đánh giá Baseline (BEFORE) và 12 Hạn chế Cốt lõi
+
+Khảo sát trực tiếp bản dựng nền (`output/hall-staff-hero/final/windows/CaTrucCuoiCung.exe`) qua bộ 18 góc camera chuẩn ([`loc01-shots.json`](file:///c:/Ca%20trực%20cuối%20cùng/output/loc01-hero/loc01-shots.json), 33 ảnh tĩnh + 2 video walkthrough 30fps tại `output/loc01-hero/before/shots-High/`) và đối chiếu với kiến trúc bệnh viện đa khoa Việt Nam giai đoạn 1987–2012 xác định 12 điểm yếu gốc:
+
+1. **Vật liệu `BaseTrim` đốm đá mài cỡ lớn ("bò sữa")** bị gán nhầm lên dầm biên K-A, trần mái đón, đỉnh tường rào và diềm mái nhà bảo vệ, phá hỏng cảm giác kết cấu bê tông cốt thép 1987.
+2. **Khe hở lơ lửng phía trên `LOC02` và cửa thoát `S1`** giữa tầng trệt và dầm sàn tầng 2 Khối K-A.
+3. **Cổng vào `ENTRY` trơ khối chữ nhật khoét lỗ**, thiếu khung cửa, ô thoáng kính mờ trên đầu cửa, ngưỡng đá mài và đôi cánh cửa gỗ lim kính mở áp tường.
+4. **Trụ cổng phụ & cổng vòm là các khối primitive phẳng**, phía trên đặt 2 khối lập phương phát sáng vàng thô thay vì đèn lồng gang rèn bệnh viện.
+5. **Hộp thư `MAILBOX` (`E10a`)** trông phẳng như hộp nhựa xanh, chữ in mờ, thiếu tai bắt ốc, nắp khe thư và độ mòn mép thép sơn.
+6. **Xe máy của Minh ngoài cổng (`EX-05`)** bị chìm tối đen thành khối hình hộp đơn giản, không nhận diện được dáng xe số phổ thông Việt Nam thập niên 2000.
+7. **Nhà bảo vệ (`EX-06`, `EX-07`)** trống rỗng tối om phía sau khung kính thô, thiếu mái tôn chống nóng, song sắt cửa lùa và toàn bộ đồ đạc kể chuyện bên trong.
+8. **Bồn cây Đông (`EX-12`)** dùng hộp ốp vân vỏ cây phẳng như sàn gỗ thay vì bồn xây gạch đỏ–coping bê tông chứa đất ẩm hữu cơ.
+9. **Tán cây & bụi ráy (`TropicalFoliage.shader`)** không lấy sáng từ đèn cục bộ Forward+ (`_ADDITIONAL_LIGHTS`), khiến cây bụi chìm đen khi đứng cạnh đèn cổng hoặc soi đèn pin.
+10. **Bảng sơ đồ khuông viên (`EX-11`)** dựng bằng 4 hộp primitive thô, tối và bị xoay mặt chữ hướng ra hàng rào Tây (`+55°`) thay vì quay vào sân viện đón người chơi.
+11. **Vũng mưa (`RainRipples.shader`)** hiển thị thành mảng bầu dục màu xanh trắng đục thiếu chiều sâu phản chiếu mặt gương tối của nhựa đường ướt.
+12. **Góc nhìn quay lại `B07` (`EX-13`)** thiếu tầng hậu cảnh phố đêm (cột điện ly tâm, đèn đường cao áp cobra, dây điện rủ và tán cây ven đường).
+
+---
+
+#### 2. Sản xuất Bộ Tài sản Ngoại thất & Cảnh quan bằng Blender 4.5 LTS
+
+Toàn bộ **18 tài sản 3D** (chia thành 2 bộ tái sử dụng cho toàn bộ `Campus-v1`: *Hospital Exterior Architectural Kit* và *Landscape, Vehicle & Exterior Props Kit*) được dựng mới hoàn toàn trong **Blender 4.5.10 LTS** bằng Python API (`tools/blender_assets/loc01/`), bake PBR đa kênh bằng **Cycles** cho cả hai trạng thái thời gian **Layer B (2005)** và **Layer R (2012)** (`Color`, `Normal`, `Mask = R:Metallic / G:AO / A:Smoothness`), tạo tự động `LOD0–2`, lưu tệp nguồn `.blend` tại [`ArtSource/Blender/LOC01/`](file:///c:/Ca%20trực%20cuối%20cùng/ArtSource/Blender/LOC01/) và ảnh studio đối chiếu B/R tại [`output/loc01-hero/blender-renders/`](file:///c:/Ca%20trực%20cuối%20cùng/output/loc01-hero/blender-renders/).
+
+- **Thư viện Shader PBR ngoại cảnh 1987–2012:** [`loc01_lib.py`](file:///c:/Ca%20trực%20cuối%20cùng/tools/blender_assets/loc01/loc01_lib.py) (23 shader procedural chuẩn hóa độ sáng ban đêm: `ext_ochre_stucco`, `ext_concrete_washed`, `ext_concrete_deck`, `ext_brick_1987`, `ext_dado_green`, `ext_iron_wrought`, `ext_mailbox_green`, `ext_galv_zinc`, `ext_terrazzo_fine`, `ext_ironwood_wet`, `ext_moto_maroon/ivory/chrome/alu/exhaust/leather/tire`, `ext_wet_soil`, `ext_cast_iron`, `ext_ceramic_brown`, `ext_bark_tropical`, `ext_amber_lens`, `ext_red_lens`).
+- **7 bản in đồ họa hư cấu An Sinh độ phân giải cao (tuân thủ tuyệt đối `AR03`):** [`make_loc01_prints.py`](file:///c:/Ca%20trực%20cuối%20cùng/tools/blender_assets/loc01/make_loc01_prints.py) → [`ArtSource/LOC01/prints/`](file:///c:/Ca%20trực%20cuối%20cùng/ArtSource/LOC01/prints/) (`mailbox_stencil.png`, `guardhouse_interior.png`, `motorbike_details.png`, `motorbike_decal.png`, `bench_stencil.png`, `canopy_crest.png`, `pole_warning.png`).
+
+##### Bảng Danh mục 18 Asset Blender 4.5 (22 Bộ Atlas PBR = 110 Bản đồ `LOC01_*`)
+
+| # | Asset FBX (`Prototype/Assets/CTCC/Art/Meshes/`) | Bộ Kit | Atlas PBR Cycles (B/R) | LOD0 Tris | Điểm nổi bật Kiến trúc / Chi tiết |
+| --- | --- | --- | --- | ---: | --- |
+| 1 | `CTCC_ENV_MainFacadeBay_1987` | Exterior Arch | `LOC01_FacadeBay` (1024) | 2,168 | Ô mặt đứng 1987: dầm biên, ô văng che nắng đa tầng, bậu cửa nhỏ giọt, cửa sổ khung thép song sắt |
+| 2 | `CTCC_ENV_StairwellBreezeBay_1987` | Exterior Arch | `LOC01_BreezeBay` (1024) | 11,092 | Ô cầu thang gạch thông gió hoa văn hình học bê tông 3D xuyên sáng đặc trưng bệnh viện Việt Nam |
+| 3 | `CTCC_LOC01_KAGroundFacade` | Exterior Arch | `LOC01_KAGroundFacade` (2048) + `LOC01_KAGroundPrints` (1024) | 8,828 | Khép kín dầm sàn tầng 2 & hốc `S1`, cổng vào có ô thoáng kính mờ, đôi cánh cửa gỗ lim kính mở áp tường, phù hiệu An Sinh 1987 riêng biệt không chồng cửa sổ |
+| 4 | `CTCC_LOC01_EntryCanopy` | Exterior Arch | `LOC01_EntryCanopy` (2048) | 6,512 | Mái đón dầm trần ô cờ (coffered soffit), diềm xanh rêu, 2 cột chân gạch, nền thềm sảnh khô `ext_concrete_deck` viền mưa hắt, máng xối–phễu thu–ống thoát kẽm–đá hắt nước và đèn lồng ốp trần |
+| 5 | `CTCC_LOC01_GateArchAndPillars` | Exterior Arch | `LOC01_GateArch` (2048) | 5,936 | Hai trụ cổng gạch đỏ–vữa vàng cao 4,08 m khóa khít khẩu độ `x ∈ [2.80..5.20]`, lanh-tô giật cấp và 2 đèn lồng gang rèn cổ điển |
+| 6 | `CTCC_PROP_ExteriorGate` | Exterior Arch | `LOC01_ExteriorGate` (1024) | 8,360 | Cánh cổng sắt rèn `2.36×2.48 m` (mũi chông 2,62 m), vòng hoa sắt rèn, bản lề cối, hộp khóa mộng, đinh tán và chốt chân cổng |
+| 7 | `CTCC_PROP_GateMailbox` | Exterior Arch | `LOC01_Mailbox` (1024) + `LOC01_MailboxLid` (1024) | 2,664 | Bảo toàn tuyệt đối 3 phần tách rời (`MailboxBody`, `MailboxLid`, `MailboxPackageVisual`) + chốt khóa đồng, tai bắt ốc và chữ in `"HỘP THƯ · BỆNH VIỆN ĐA KHOA AN SINH"` sắc nét |
+| 8 | `CTCC_ENV_CourtyardFenceBay` | Exterior Arch | `LOC01_FenceBay` (1024) | 7,968 | Tường rào gạch đất nung 1987, mũ bê tông đá rửa có rãnh nhỏ giọt, trụ tường và chấn song mũi chông kèm vòng sắt rèn |
+| 9 | `CTCC_ENV_Gatehouse` | Exterior Arch | `LOC01_Gatehouse` (2048) + `LOC01_GatehousePrints` (1024) | 10,880 | Bốt bảo vệ chân gạch, mái tôn kẽm chống nóng trên vì kèo thép, cửa sổ lùa song sắt và toàn bộ nội thất thấy qua kính (bàn gỗ lim, đèn chụp xanh, phích Rạng Đông hư cấu, ca men, sổ trực, lịch 11/2005 khoanh ngày 18, nội quy cổng đêm, tủ chìa khóa 6 móc, cầu dao) |
+| 10 | `CTCC_PROP_CommuterMotorbike` | Landscape/Vehicle | `LOC01_Motorbike` (2048) + `LOC01_MotorbikeDecals` (1024) | 16,898 | **Dựng lại trực tiếp theo hình mẫu xe số Super-Dream do người dùng cung cấp:** dàn áo tím mận ánh kim, yếm trắng ngà cong chữ S kèm khe gió tam giác đen, baga mũi inox, vành 17" 28 nan hoa inox, moay-ơ/lốc máy/gắp sau nhôm đúc bạc, yên đôi mũi tròn, tay dắt inox vểnh sau, phuộc sau ống inox, pô đen ốp nhiệt inox bắt vít, tem hông `"SUPER 100"` & biển số `"29-K4 / 048.12"` (100% hư cấu theo `AR03`) |
+| 11 | `CTCC_LOC01_CampusDirectoryBoard` | Landscape/Props | `LOC01_DirectoryBoard` (1024) | 2,380 | Kiosk sơ đồ khuông viên mái tôn dốc, khung tủ kính nhôm, 2 đèn cổ ngỗng chiếu mặt bản đồ, xoay `-55°` hướng Đông Nam đón người chơi ngay khi qua `GATE-CONG` |
+| 12 | `CTCC_PROP_TerrazzoBench` | Landscape/Props | `LOC01_TerrazzoBench` (1024) | 1,648 | Ghế đá mài cong bệnh viện hạt đá mịn (khử sạch đốm bò sữa) kèm dòng sơn khuôn `"BỆNH VIỆN ĐA KHOA AN SINH · 1987"` |
+| 13 | `CTCC_ENV_DrainGrateAndCurb` | Landscape/Props | `LOC01_DrainGrate` (1024) | 1,032 | Song chắn rác gang đúc 15 thanh đặt chìm trong hố thu bê tông vát cạnh |
+| 14 | `CTCC_LOC01_PlanterCurbAndWalkway` | Landscape/Props | `LOC01_Planter` (2048) | 2,140 | Bồn cây xây gạch đỏ 1987, mũ bê tông vát 4 trụ góc và gò đất ẩm hữu cơ phủ rêu/lá mục |
+| 15 | `CTCC_LOC01_WalkwayCurbRun` | Landscape/Props | `LOC01_CurbRun` (1024) | 576 | Dải bó vỉa & rãnh thoát nước bê tông đúc sẵn cao 5,2 cm (không cản bước chân) dẫn hướng tuyến trung tâm |
+| 16 | `CTCC_ENV_UtilityPoleAndLamp` | Landscape/Props | `LOC01_UtilityPole` (1024) | 3,420 | Cột điện bê tông ly tâm côn nhỏ dần, xà sứ cách điện nâu, hộp điện, cảnh báo sơn vàng–đen và cần đèn đường cobra |
+| 17 | `CTCC_LOC01_CourtyardProps` | Landscape/Props | `LOC01_YardProps` (1024) | 2,410 | Bộ 3 đạo cụ tách rời (`TrashBin` thùng rác sơn xanh mái vòm, `Bollard` cọc tiêu sơn vạch đỏ trắng ngoài cổng, `ElectricalCabinet` tủ điện tường Đông) |
+| 18 | `CTCC_ENV_CourtyardTree_A` | Landscape/Props | `LOC01_TreeBark` (1024) + `TropicalLeaf` | 9,840 | Cây bàng/xà cừ sân viện thân có bạnh rễ nổi, vỏ cây nứt rêu ẩm và tán lá phân tầng đón gió/mưa |
+
+---
+
+#### 3. Vật liệu Thời tiết, Ánh sáng Ban đêm & Chu trình Tinh chỉnh Pass 1 → Pass 2
+
+##### A. Nâng cấp Shader Thời tiết & Ánh sáng Unity URP 17.3
+- **[`RainRipples.shader`](file:///c:/Ca%20trực%20cuối%20cùng/Prototype/Assets/CTCC/Art/RainRipples.shader):** Đường bờ vũng nước hữu cơ đa tần FBM, hai lớp gợn giọt mưa lệch pha nhiễu pháp tuyến, phản xạ môi trường thực từ Dual Box-Projected Reflection Probes (`GlossyEnvironmentReflection`) theo đường cong Fresnel nước (`F0 = 0.02`, mặt gương tối tự nhiên, loại bỏ hoàn toàn hiện tượng loang trắng đục).
+- **[`TropicalFoliage.shader`](file:///c:/Ca%20trực%20cuối%20cùng/Prototype/Assets/CTCC/Art/TropicalFoliage.shader):** Bổ sung vòng lặp `_ADDITIONAL_LIGHTS` chuẩn URP 17 Forward+ để tán cây và bụi ráy ướt bắt sáng trực tiếp từ đèn cổng, đèn nhà bảo vệ, đèn đường và đèn pin người chơi.
+- **Phân tầng Ánh sáng Điện ảnh Ban đêm & Khác biệt R/B:**
+  - *Layer R (2012 — Mưa đêm đóng cửa):* Trời bão xanh-xám sâu (`0.088, 0.132, 0.172`) tôn hình khối 3 tầng K-A và đường dây điện chân trời, tương phản giữa ánh trăng mưa lạnh trên mặt đứng/đường nhựa ướt với cụm đèn natri ấm tại mái đón, cặp đèn lồng cổng, đèn bàn nhà bảo vệ, tủ đèn sơ đồ khuông viên và cặp đèn rìa tôn dáng xe máy Super-Dream của Minh.
+  - *Layer B (2005 — Ca đêm đang hoạt động):* Cửa sổ các tầng sáng đèn huỳnh quang xanh-ấm, sân lát gạch vuông khô ráo, đường nhựa ngoài cổng khô tự nhiên (`CH01_AsphaltDryB`), tường vôi vàng sạch rêu và gỡ bỏ biển chờ tháo dỡ.
+
+##### B. Các lỗi phát hiện ở Pass 1 và khắc phục dứt điểm ở Pass 2
+Đánh giá trực tiếp trên 33 ảnh D3D12 Pass 1 (`output/loc01-hero/pass1/shots-High/`) giúp phát hiện và xử lý triệt để 7 vấn đề trước khi đóng gói Final:
+1. **Chữ in bị nhòe do tụt mip streaming & chia sẻ atlas lớn (`EX-03`, `EX-05`, `EX-06`, `EX-07`, `EX-10`):** Tách riêng 4 atlas in độ nét cao (`LOC01_GatehousePrints`, `LOC01_KAGroundPrints`, `LOC01_MailboxLid`, `LOC01_MotorbikeDecals`), tắt `streamingMipmaps` cho các atlas cận cảnh/chữ in tại [`HospitalAuthoring.Art.cs`](file:///c:/Ca%20trực%20cuối%20cùng/Prototype/Assets/CTCC/Editor/HospitalAuthoring.Art.cs) và nâng `streamingMipmapsMemoryBudget` trong [`QualitySettings.asset`](file:///c:/Ca%20trực%20cuối%20cùng/Prototype/ProjectSettings/QualitySettings.asset) lên `192 / 288 / 512 MiB`.
+2. **Hướng xoay bảng sơ đồ khuông viên bị ngược (`EX-11`, `EX-18`):** Đổi góc xoay `mapBoard` từ `+55°` sang `-55°` và đặt lại điểm đèn `Directory kiosk cabinet glow` tại `(-3.20, 1.92, -15.11)` để mặt bản đồ quay thẳng về phía người chơi đi vào từ `GATE-CONG`.
+3. **Thềm bê tông khô dưới mái đón quá sáng (`EX-09`, `EX-10`):** Tạo vật liệu chuyên biệt `ext_concrete_deck` sắc xám trung tính có viền mưa hắt tối dần ở mép Nam và hạ cường độ đèn `Key below entry canopy` từ `5.2f` → `4.1f`.
+4. **Vũng mưa bị ánh trắng đục (`EX-02`, `EX-08`):** Tối ưu công thức Fresnel và độ trong trong `RainRipples.shader`, đưa `_Glint` về `(0.52, 0.64, 0.72, 0.62)`.
+5. **Tạo hình ánh sáng xe máy Super-Dream (`EX-05`) & chiều biển số sau:** Bố trí lại đèn rìa lạnh + đèn hắt ấm thấp tôn rõ vành nan hoa inox, lốc máy nhôm, pô đen ốp inox và sơn tím mận; sửa `flip_u=True` trên `LicensePlate` để biển số **`29-K4 / 048.12`** đọc đúng chiều từ trái sang phải.
+6. **Tương thích kiểm thử `P25-H` (cổng trụ gạch & lanh-tô):** Giữ nguyên định danh collider `"Gate lintel beam"` trên dầm trên cổng ([`HospitalAuthoring.cs`](file:///c:/Ca%20trực%20cuối%20cùng/Prototype/Assets/CTCC/Editor/HospitalAuthoring.cs)) và bổ sung nhận diện bounds hình học thực của `CTCC_LOC01_GateArchAndPillars` (`4.08 m >= 2.75 m`) trong [`HospitalGame.Phase25QA.cs`](file:///c:/Ca%20trực%20cuối%20cùng/Prototype/Assets/CTCC/Runtime/HospitalGame.Phase25QA.cs) mà không nới lỏng bất kỳ ngưỡng kiểm định nào.
+
+---
+
+#### 4. Kết quả Nghiệm thu Kỹ thuật, QA, Hiệu năng & Không hồi quy
+
+##### A. Build & Scene Authoring Verification (`build_m2.ps1`)
+- **Executable Final:** [`output/loc01-hero/final/windows/CaTrucCuoiCung.exe`](file:///c:/Ca%20trực%20cuối%20cùng/output/loc01-hero/final/windows/CaTrucCuoiCung.exe) (`assembly_sha256=5e79811571aedb559a7a50d920c37071553b0e340df05d8dc3411f26cd7e6cf0`).
+- **Topology & Navigation:** `CTCC_GREYBOX_PASS` (đủ 3 nhánh F101, 2 lối LOC04, toàn bộ safe pad, cáng `0.72 m`, `W-Q02` độc lập `S1`, `W-Q03` quan sát `E05b` & khóa `LOC12`).
+- **Dual GI & Multi-Scene Occlusion:** `CTCC_GI_PROBES_BAKE okR=True (451 probes) okB=True (451 probes)`, `CTCC_OCCLUSION_BAKE success=True (loadedScenes=9)`, `1,590 paired finishes`, `1,216 static objects`, `583 LODGroups`.
+- **Audio / Canon `DEC-VO-01`:** `CTCC_AUDIO_WIRED 23 VO clips (DEC-VO-01 filtered out 13 non-VO WAVs), lanMotif=True`.
+
+##### B. Automated Windows QA (`verify_windows.ps1`)
+Chạy trọn bộ tự động trên bản Final ở cả hai preset **Medium** và **High** (1920×1080 D3D12):
+- **Medium** ([`qa-Medium-v3/gameplay.txt`](file:///c:/Ca%20trực%20cuối%20cùng/output/loc01-hero/final/qa-Medium-v3/gameplay.txt)): **`RESULT=PASS`** (100% 31+ suite, 0 lỗi).
+- **High** ([`qa-High-v3/gameplay.txt`](file:///c:/Ca%20trực%20cuối%20cùng/output/loc01-hero/final/qa-High-v3/gameplay.txt)): **`RESULT=PASS`** (100% 31+ suite, 0 lỗi).
+- Các cổng trọng yếu liên quan trực tiếp LOC01 đều **PASS**: `P25-H` (cổng `2.62 m`, trụ & lanh-tô `>= 2.75 m`, không cắt biển hiệu, tầm mắt `1.62 m`), `D4` hộp thư trụ Đông (`MailboxLidPivot`, gói tin & chìa khóa), `V36-CH01-Q01` (`GATE-CONG` chặn chìa sai), `V36-CH01-Q04/Q07` (`B06` cổng mở sau sụp đổ + `WR05` 5/5 kịch bản chống xuyên ranh giới trong R & B), `V33-Q05` (hàng rào kín quanh K-B/K-D/K-F + `S1` discharge), `D3` Save v7 tương thích ngược, `M2 dual GI (R=451, B=451)`.
+
+##### C. Đo Hiệu năng D3D12 (1920×1080, Intel Core Ultra 7 155H / Intel Arc iGPU)
+
+| Phiên bản / Run | Quality | Frames | Draws Mean / P95 | SetPass P95 | Triangles Mean / P95 | `gpu_ms` Mean / P50 / P95 | `wall_ms` Mean / P50 / P95 | Streaming Mips (`LODGroups`) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| HALL+STAFF Baseline (`opt-Medium-cool`) | Medium (`0.88x`) | — | 855.0 / 1,609 | 134 | 571k / 959k | 12.82 / 13.41 / 17.89 | 14.78 / 14.78 / 21.53 | 424.2 MiB (457) |
+| **LOC01 Final (`bench/final-Medium`)** | **Medium (`0.88x`)** | **3,697** | **699.4 / 1,357** | **137** | **722k / 1,245k** | **14.83 / 15.24 / 19.65** | **15.83 / 16.04 / 21.31** | **490.5 MiB (583)** |
+| HALL+STAFF Baseline (`opt-High`) | High (`1.00x`) | — | 999.9 / 1,754 | 150 | 691k / 1,160k | 20.78 / 21.21 / 27.65 | 22.67 / 23.19 / 29.98 | 424.2 MiB (457) |
+| **LOC01 Final (`bench/final-High`)** | **High (`1.00x`)** | **2,158** | **828.8 / 1,619** | **152** | **907k / 1,563k** | **25.76 / 25.89 / 33.89** | **27.49 / 27.30 / 35.61** | **511.8 MiB (583)** |
+
+> **Phân tích & Ghi chú minh bạch về điều kiện đo:**
+> - **Giảm mạnh Draw Calls trên toàn tuyến:** Nhờ hợp nhất hàng chục khối primitive ngoại cảnh trước đây thành 18 tổ hợp mesh Blender Cycles-baked kèm 583 LODGroup (`+126`), bản Final **giảm −155,6 draw calls trung bình / −252 P95 ở Medium** (`699.4` vs `855.0`) và **−171,1 mean / −135 P95 ở High** (`828.8` vs `999.9`), trong khi `SetPass P95` gần như không đổi (`+2..+3`).
+> - Trên **Medium 1080p**, tốc độ trung vị đạt **`16.04 ms` (~62,3 FPS)** (`gpu_mean = 14.83 ms`, riêng các đoạn sân LOC01: `approach-R` đạt `gpu_mean = 15.36 ms`, `approach-return-R` đạt `14.44 ms`, `seam` đạt `14.44 ms`). Dung lượng texture streaming hoạt động ổn định trong ngân sách mới (`490.5 / 511.8 MiB`).
+> - **Ghi chú PresentMon:** Khi chạy tự động trong phiên không có tương tác desktop foreground, wrapper `measure_m2.ps1` dừng ở bước kiểm tra `IsForegroundProcess` của PresentMon; số liệu bảng trên được thu trực tiếp từ telemetry D3D12 `FrameTimingManager` trong player (`-ctcc-benchmark`, `passed=True`) tại [`output/loc01-hero/bench/final-Medium/`](file:///c:/Ca%20trực%20cuối%20cùng/output/loc01-hero/bench/final-Medium/result.txt) và [`output/loc01-hero/bench/final-High/`](file:///c:/Ca%20trực%20cuối%20cùng/output/loc01-hero/bench/final-High/result.txt). Có thể chạy bổ sung ETW PresentMon khi màn hình Windows ở trạng thái mở khóa tương tác.
+
+##### D. Kiểm tra Không hồi quy (Non-Regression) & Tư liệu Đối chiếu
+- **LOC02 Reception Non-Regression (31 ảnh):** [`output/loc01-hero/nonreg-loc02/`](file:///c:/Ca%20trực%20cuối%20cùng/output/loc01-hero/nonreg-loc02/) — đã kiểm trực tiếp `L02-02-hero-wide-B.png`: quầy tiếp nhận, Lan, vách kính, lịch 11/2005 và ánh sáng không có bất kỳ hồi quy nào.
+- **HALL & STAFF Non-Regression (33 ảnh):** [`output/loc01-hero/nonreg-hall-staff/`](file:///c:/Ca%20trực%20cuối%20cùng/output/loc01-hero/nonreg-hall-staff/) — đã kiểm trực tiếp `HS-02-hall-south-wide-R.png` và `HS-10-staff-workstation-B.png`: dầm trần, cửa phòng 101, bảng Cấp Cứu đỏ và bàn điều dưỡng STAFF nguyên vẹn tuyệt đối.
+- **4 Bảng Tổng hợp Before–After & R/B:**
+  - [`SUMMARY_BEFORE_AFTER_R.png`](file:///c:/Ca%20trực%20cuối%20cùng/output/loc01-hero/comparisons/SUMMARY_BEFORE_AFTER_R.png)
+  - [`SUMMARY_BEFORE_AFTER_HERO_R.png`](file:///c:/Ca%20trực%20cuối%20cùng/output/loc01-hero/comparisons/SUMMARY_BEFORE_AFTER_HERO_R.png)
+  - [`SUMMARY_BEFORE_AFTER_B.png`](file:///c:/Ca%20trực%20cuối%20cùng/output/loc01-hero/comparisons/SUMMARY_BEFORE_AFTER_B.png)
+  - [`SUMMARY_RB_CONTRAST.png`](file:///c:/Ca%20trực%20cuối%20cùng/output/loc01-hero/comparisons/SUMMARY_RB_CONTRAST.png)
+- **Video Walkthrough 30 fps H.264 Đồng bộ Before–After:**
+  - [`loc01_before_after_sidebyside_R.mp4`](file:///c:/Ca%20trực%20cuối%20cùng/output/loc01-hero/comparisons/videos/loc01_before_after_sidebyside_R.mp4) (`7.8 MiB`)
+  - [`loc01_before_after_sidebyside_B.mp4`](file:///c:/Ca%20trực%20cuối%20cùng/output/loc01-hero/comparisons/videos/loc01_before_after_sidebyside_B.mp4) (`8.0 MiB`)
+  - Bản 1080p độc lập: `loc01_before_{B,R}.mp4` & `loc01_after_{B,R}.mp4` (`15.2–16.0 MiB`).
+- **Tệp nguồn & Giấy phép:** Đã cập nhật đầy đủ tại [`Prototype/ThirdPartyNotices.md`](file:///c:/Ca%20trực%20cuối%20cùng/Prototype/ThirdPartyNotices.md).
+
+---
+
+## Phần 2 · Đại tu Kiến trúc Hành lang & Bàn Điều dưỡng (HALL / STAFF)
+
+*(Hợp nhất từ `docs/graphics/hall-staff-overhaul-report.md`)*
+
+### HALL & STAFF — Architectural Environment Overhaul Report
+
+- **Project**: *Ca Trực Cuối Cùng* (An Sinh District General Hospital, 1987–2012)
+- **Scope**: Comprehensive architectural, modular asset, PBR material, lighting, R/B differentiation, and environmental storytelling overhaul of **HALL** (Main Ground-Floor Corridor, `x ∈ [2.50..5.50], z ∈ [0..16]`) and **STAFF** (Nursing Alcove & Parallel Staff Corridor, `x ∈ [-1.00..1.10], z ∈ [0..16]`), plus natural portal transitions (`LOC02 ↔ HALL ↔ STAFF ↔ LOC03 ↔ LOC04`).
+- **Pipeline**: Blender **4.5.10 LTS** (procedural BMesh modeling + Cycles multi-pass PBR baking + LOD0–2 FBX export) → Unity **6000.3.28f1** (URP **17.3** Forward+, D3D12, Dual GI LightProbes R/B, Multi-Scene Occlusion Culling).
+- **Canon & Constraints Compliance**: Core v3.6.2 (`docs/01…07`, `DEC-VO-01`, `DEC-V36-CH01-01`, `DEC-V361-CH01-01`, `AR03`). Preserves exact topology, clear widths (HALL 3.0 m, STAFF 2.1 m with ≥ 1.72 m Door-B escape lane), `GATE-CAPCUU` (Door A), `GATE-CAPCUU-B` (Door B), `DOOR-STAFF`, `DOOR-101`, `CHAIR-STAFF`, `DRAWER-NURSE`, `OBS_SHIFT_LOG`, `OBS_CORRIDOR_NOTICE`, `CH01_NURSE_DESK`, `CH01_EXTINGUISHER`, `CH01_PA_BOX`, Save v7, and LOC02/LOC03 visual fidelity.
+
+---
+
+#### 1. Baseline Audit Findings (Live BEFORE Build)
+
+Direct inspection of the live BEFORE executable (`output/ch01-rebirth-iii-p3/windows/CaTrucCuoiCung.exe`) across 18 camera angles (`HS-01..HS-18`, 33 stills + 2 × 1,289f walkthrough videos in [`output/hall-staff-hero/before/shots-High/`](file:///c:/Ca%20trực%20cuối%20cùng/output/hall-staff-hero/before/shots-High/)) identified critical structural, prop, and lighting deficiencies:
+
+1. **Broken Emergency Doors A & B (`GATE-CAPCUU`, `GATE-CAPCUU-B`)**: Legacy `HingedEmergencyDoor` placed both `0.692 m` leaves overlapping in the middle (`0.25w` / `0.75w`), leaving ~35 cm open gaps on both sides, with no doorframe or stretcher threshold.
+2. **Protruding Light-Court Pier in HALL**: `HospitalAuthoring.Campus.cs` extended West LightCourt corner piers (`x = 5.6`) down to `y = 0`, poking an unaligned masonry slab into HALL's east wall near north ER approach.
+3. **Bare Featureless STAFF Corridor & Missing Arch Rhythm**: STAFF had zero transverse ceiling beams, zero pilasters, zero west-wall handrail/crash rail, no north medical supply bay, and primitive floating block lintels in HALL.
+4. **Backwards / Misaligned `DRAWER-NURSE` & Legacy Desk**: Legacy `CTCC_PROP_NursingFilingDesk` had its drawer bay on the wrong side (`+X`), `DRAWER-NURSE` faced backwards into the east wall and vanished completely in Layer R (leaving a gaping hole), and the desktop used flat low-res placeholder shapes with blood-like orange smudges.
+5. **Unconnected MEP & Floating Fixtures**: `CTCC_PROP_FireExtinguisher` floated off the pilaster without a wall cradle or riser pipe; `CTCC_ENV_WallOutlet` beside `DOOR-STAFF` faced sideways with an unconnected conduit drop; `CTCC_PROP_PASpeaker` lacked a conduit connection; `CTCC_ENV_ConduitRun` clipped across Room 101's transom/sign.
+6. **GI LightProbe Extrapolation Artifacts**: Long wall segments centered outside interior probe hulls caused bright neon-green wash on STAFF's west wainscot and dark grey-teal lintel discontinuities above `DOOR-STAFF` in Layer B.
+
+---
+
+#### 2. Blender 4.5 Hero Kit Production (25 Standalone Assets + 11 Print Sheets)
+
+All source `.blend` files are stored in [`ArtSource/Blender/HALL_STAFF/`](file:///c:/Ca%20trực%20cuối%20cùng/ArtSource/Blender/HALL_STAFF/), reproducible Python scripts in [`tools/blender_assets/hall_staff/`](file:///c:/Ca%20trực%20cuối%20cùng/tools/blender_assets/hall_staff/), high-res fictional Vietnamese An Sinh print sheets in [`ArtSource/HALL_STAFF/prints/`](file:///c:/Ca%20trực%20cuối%20cùng/ArtSource/HALL_STAFF/prints/), game-ready FBXs (+ LOD0–2) in [`Prototype/Assets/CTCC/Art/Meshes/`](file:///c:/Ca%20trực%20cuối%20cùng/Prototype/Assets/CTCC/Art/Meshes/), 125 Cycles-baked B/R PBR maps (`HALL_*`, `STAFF_*`) in [`Prototype/Assets/CTCC/Art/Textures/`](file:///c:/Ca%20trực%20cuối%20cùng/Prototype/Assets/CTCC/Art/Textures/), and B/R studio renders in [`output/hall-staff-hero/blender-renders/`](file:///c:/Ca%20trực%20cuối%20cùng/output/hall-staff-hero/blender-renders/).
+
+##### A. Hospital Architectural Modular Kit (18 Reusable Assets)
+
+| Asset FBX | Atlas (B/R) | LOD0 Tris | Key Architectural & Material Features |
+| --- | --- | ---: | --- |
+| `CTCC_ENV_ColumnPilaster` | `HALL_Pilaster` (1024²) | 1,904 | Terrazzo cove plinth, bottle-green dado, hardwood dado rail, riveted satin-inox corner guards, concrete beam corbel |
+| `CTCC_HALL_CorridorBeams` | `HALL_CeilingArch` (1024²) | 8,160 | South LOC02→HALL portal archway, brass threshold strip, 4 transverse RC girders, `EastDoor101Corbel` (clears Door 101), cove cornices, off-center ceiling conduit spine + junction boxes |
+| `CTCC_STAFF_CorridorArch` | `STAFF_CeilingArch` (1024²) | 12,528 | South LOC02→STAFF portal, 5 transverse beams, 6 shallow pilasters (≤6.5 cm), west slim rounded ironwood handrail + rubber crash rail, ceiling conduit + `StaffSwitchDrop` directly into `WallOutlet` |
+| `CTCC_ENV_HandrailBay` | `HALL_Handrail` (1024²) | 2,108 | 3.65 m rounded varnished ironwood grip w/ anti-snag wall returns, cast-steel flanged brackets, ribbed rubber stretcher crash rail |
+| `CTCC_ENV_HandrailBay_Short` | `HALL_HandrailShort` (1024²) | 1,792 | Matching 2.05 m modular bay flanking doors |
+| `CTCC_ENV_ConduitRun` | `HALL_Conduit` (1024²) | 2,240 | 4.0 m twin galvanized steel conduits, couplings, cast octagonal junction box w/ brass lid screws, 6 bolted saddle clamps |
+| `CTCC_ENV_StaffCrossDoorFrame` | `HALL_StaffDoorFrame` (1024²) | 2,940 | Full-depth 1.24 m ironwood passage reveal casing, stainless jamb kick-guards, dual-face stepped architraves, ribbed stainless & brass thresholds, 3 brass hinge barrels |
+| `CTCC_ENV_StaffCrossDoor` | `HALL_StaffDoorLeaf` (1024²) | 2,840 | 0.94 × 2.18 m ironwood & frosted-glass leaf, hydraulic overhead closer + arm, curved anti-snag levers, brass cylinder, kickplates |
+| `CTCC_ENV_EmergencyDoorFrame` | `HALL_ERDoorFrame` (1024²) | 2,268 | 1.40 × 2.20 m institutional sage-enamel ER frame, tall stainless stretcher guards, overhead closer blocks, ribbed ramp threshold |
+| `CTCC_ENV_EmergencySwingDoorLeaf` | `HALL_ERDoorLeaf` (1024²) | 2,596 | 0.692 × 2.18 m sage-enamel steel leaf, bright satin-inox riveted kickplate, tubular crash bars, gasketed frosted porthole, rubber meeting astragal, double-action spring hinges |
+| `CTCC_PROP_EmergencyLightBox` | `HALL_ERLightBox` (1024²) | 2,992 | Extruded anodized aluminum hanging `CẤP CỨU` box, cooling louvers, twin steel suspension rods, ceiling flanges, power flex |
+| `CTCC_PROP_PASpeaker` | `HALL_PASpeaker` (1024²) | 1,924 | Slanted ironwood cabinet, cream-enamel 9-slat louver grille, woven acoustic cloth, brass badge, side attenuator knob, full conduit riser to `y = 3.16 m` |
+| `CTCC_PROP_FireExtinguisher` | `HALL_FireStation` (1024²) | 3,104 | PCCC MFZ4 cylinder, printed Vietnamese instruction wrap, brighter protected band under strap, yellowed 2005 inspection tag on brass wire, valve/gauge/hose/horn, red fire alarm bell + pull box + full riser pipe to `y = 3.16 m` |
+| `CTCC_HALL_FloorMapBoard` | `HALL_FloorMap` (1024²) | 696 | Framed ground-floor Khu A evacuation & room directory matching exact Core 03 topology |
+| `CTCC_HALL_BladeSign` | `HALL_BladeSign` (1024²) | 324 | Ceiling-suspended double-sided enamel blade sign w/ geographically accurate prints on BOTH South-facing (`↑ KHOA CẤP CỨU`) and North-facing (`↑ SẢNH TIẾP NHẬN`) faces |
+| `CTCC_HALL_HandSanitizer` | `HALL_Sanitizer` (1024²) | 732 | Brushed stainless bracket, guard rail, elbow lever arm, pump dispenser bottle (placed outside Room 101 & `DOOR-STAFF`) |
+| `CTCC_HALL_BreakerPanel` | `HALL_BreakerPanel` (1024²) | 844 | Wall electrical distribution box, high-voltage stencil, CB1–CB6 circuit schedule (`DEC-V361-CH01-01` clean), twin top riser conduits |
+| `CTCC_HALL_WallVentGrille` | `HALL_VentGrille` (1024²) | 1,200 | Riveted galvanized high-wall louver ventilation grille (HALL & STAFF north/south bays) |
+
+##### B. Nursing & Staff Workstation Kit (7 Reusable Assets)
+
+| Asset FBX | Atlas (B/R) | LOD0 Tris | Key Architectural & Storytelling Features |
+| --- | --- | ---: | --- |
+| `CTCC_PROP_NursingFilingDesk` | `STAFF_NursingDesk` (2048²) | 8,952 | Welded sage-enamel steel frame, exact recessed drawer bay (`X=-0.27, Z=0.77`), ironwood writing desktop w/ calibrated forearm wear (`CH01_NURSE_DESK`), open shift logbook, rubber stamp + ink pad, ceramic pen cup, kidney tray, multi-bay chart hutch w/ readable Vietnamese binder spines, articulated green gooseneck reading lamp (`DeskBulb` B=WarmGlow / R=DeadTube), raised cork notice board (B=`Doc_WardOverflow`, R=sun-faded ghost mark) |
+| `CTCC_STAFF_NurseDrawer` | `STAFF_NurseDrawer` (1024²) | 1,220 | Bespoke interactive steel drawer (`0.452 m` fascia overlaps bay walls cleanly, flush at `x=0.922`, permanent paired B/R with inner folder/pad/pen under `OBS_SHIFT_LOG` & `DrawerClip`) |
+| `CTCC_STAFF_NurseChair` | `STAFF_NurseChair` (1024²) | 2,340 | 1987 bent tubular sage-steel frame, contoured saddle ironwood seat & curved twin backrest slats (replaces legacy `ArchiveChair` on `CHAIR-STAFF`, preserving exact clearance & `StaffChairClear()`) |
+| `CTCC_STAFF_WallMedCabinet` | `STAFF_WallCabinet` (1024²) | 4,544 | Slim `0.24 m` wall-hung glazed medical supply cabinet (zero floor footprint!) stocked w/ stainless cotton drum, gauze packs, labeled amber antiseptic & saline bottles, medicine cartons |
+| `CTCC_STAFF_BedStatusBoard` | `STAFF_BedBoard` (1024²) | 840 | Calibrated matte-enamel Khu A ground-floor ward bed occupancy board (canon-pure CH01, zero CH02 leaks, readable under Layer-B T8 lighting) |
+| `CTCC_STAFF_WallOscFan` | `STAFF_WallFan` (1024²) | 4,944 | Vintage Vietnamese Điện Cơ oscillating wall fan w/ dual pull cords, wire safety cage & 3 teal blades |
+| `CTCC_STAFF_LinenBin` | `STAFF_LinenBin` (1024²) | 956 | Compact rolling enameled nursing linen/dressing hamper tucked cleanly beneath `WallMedCabinet` |
+
+---
+
+#### 3. Unity Integration, Pass 2 Visual Refinements & Optimization
+
+Modified C# authoring files (100% reproducible from source):
+- [`HospitalAuthoring.Art.cs`](file:///c:/Ca%20trực%20cuối%20cùng/Prototype/Assets/CTCC/Editor/HospitalAuthoring.Art.cs)
+- [`HospitalAuthoring.cs`](file:///c:/Ca%20trực%20cuối%20cùng/Prototype/Assets/CTCC/Editor/HospitalAuthoring.cs)
+- [`HospitalAuthoring.Campus.cs`](file:///c:/Ca%20trực%20cuối%20cùng/Prototype/Assets/CTCC/Editor/HospitalAuthoring.Campus.cs)
+- [`HospitalAuthoring.ChapterOne.cs`](file:///c:/Ca%20trực%20cuối%20cùng/Prototype/Assets/CTCC/Editor/HospitalAuthoring.ChapterOne.cs)
+- [`HospitalAuthoring.Zones.cs`](file:///c:/Ca%20trực%20cuối%20cùng/Prototype/Assets/CTCC/Editor/HospitalAuthoring.Zones.cs)
+- [`HospitalAuthoring.Lighting.cs`](file:///c:/Ca%20trực%20cuối%20cùng/Prototype/Assets/CTCC/Editor/HospitalAuthoring.Lighting.cs)
+- [`ThirdPartyNotices.md`](file:///c:/Ca%20trực%20cuối%20cùng/Prototype/ThirdPartyNotices.md)
+
+##### Pass 1 → Pass 2 Visual Audit & Fixes Verified Live on D3D12
+1. **ER Door A & B Readability (`HS-06-B`, `HS-14-B`)**: Brightened `er_door_sage`, added dedicated `er_kick_inox`, and added tight B-only north threshold fills (`Hall`/`Staff north ER threshold fill B`) so doors gleam cleanly in 2005 B while staying eerie crimson in 2012 R.
+2. **Dual-Sided Geographically Accurate `BladeSign` (`HS-02-B`, `HS-07-B`)**: Added `hall_blade_sign_south.png` on `+Y` face (`↑ SẢNH TIẾP NHẬN | ← PHÒNG 101 | LỐI NHÂN VIÊN →`) and shifted mount to `z = 9.00, y = 3.59` clear of the `z = 9.50` girder shadow.
+3. **Complete MEP Continuity (`HS-04-B`, `HS-13-B`)**: Extended `PCCC_AlarmPipe` to `y = 3.16 m` meeting a new West mid `ConduitRun` (`z = 7.30`), and extended `StaffSwitchDrop` down to `Z = 1.285` plugging straight into `WallOutlet`'s top gland.
+4. **Interior `probeAnchor` Corridor GI Fix (`HS-04-B`, `HS-09-B`, `HS-13-B`, `HS-14-B`)**: Split STAFF West wall cleanly behind pilasters and applied per-segment interior `probeAnchor`s (without `BatchingStatic`) on STAFF West/East & HALL West walls + added 2 probes inside `DOOR-STAFF` passage — completely eliminating the neon-green west wainscot and grey-teal doorway lintel seams.
+5. **Nursing Desk & Drawer Perfection (`HS-10-B`, `HS-11-B/R`, `HS-17-R`)**: Parented `Drawer_NurseDesk_Root` to `staffPermRoot` (paired B/R, flush at `x = 0.922`, widened `0.452 m` fascia), eliminating the missing-drawer hole in R; pushed binders back & logbook forward for zero clipping; raised corkboard `+5.5 cm` clear of desk lamp hood; calibrated matte `BedStatusBoard` albedo (`HS-09-B`); added slim west handrail in STAFF; added `LỐI NHÂN VIÊN` enamel plaque above HALL `DOOR-STAFF`.
+6. **Shadow-Pass & Forward+ Optimization**: Disabled `castShadows` on wall/ceiling-flush architectural trims & wall-mounted fixtures (preserving real-time shadows on freestanding desk, chair, and `DOOR-STAFF`), and tightened STAFF light cluster ranges (`≤ 5.4–5.6 m`) to prevent cross-corridor tile overlap into HALL/Ward 101. Verified 100% visual parity in `output/hall-staff-hero/final/shots-High-opt/`.
+
+---
+
+#### 4. Verification Evidence (Strictly Separated by Category)
+
+##### A. Unity Scene Generation, NavMesh/Topology & Baking (`tools/build_m2.ps1`)
+- **Executable**: [`output/hall-staff-hero/final/windows/CaTrucCuoiCung.exe`](file:///c:/Ca%20trực%20cuối%20cùng/output/hall-staff-hero/final/windows/CaTrucCuoiCung.exe) (`1,768,996,664` bytes, Unity `6000.3.28f1`, non-dev Release).
+- **Blockout & Route Verification**: `CTCC_GREYBOX_PASS` — R, F101 routes 2–4, LOC04 Door A (main) & Door B (staff), `CH01-R staff loop open`, CH03–05 connected hospital, `0.72 m` stretcher clearance, `W-Q02` S1 independence, `W-Q03` E05b exterior access & seal.
+- **Dual GI LightProbes**: `CTCC_GI_PROBES_BAKE okR=True (105.2s, 451 probes) okB=True (82.0s, 451 probes)`.
+- **Static Occlusion**: `CTCC_OCCLUSION_BAKE success=True activeScene=AnSinh_Bootstrap loadedScenes=9` (`1,595` paired finishes, `1,187` static objects).
+- **Audio VO Filter (`DEC-VO-01`)**: `CTCC_AUDIO_WIRED 23 VO clips (DEC-VO-01 filtered out 13 non-VO WAVs), lanMotif=True`.
+
+##### B. Automated Windows QA Regression (`tools/verify_windows.ps1`)
+Run on the final optimized build (`output/hall-staff-hero/final/windows/CaTrucCuoiCung.exe`) at **both** quality tiers:
+- **Medium** ([`output/hall-staff-hero/qa/opt-Medium/gameplay.txt`](file:///c:/Ca%20trực%20cuối%20cùng/output/hall-staff-hero/qa/opt-Medium/gameplay.txt)): **`RESULT=PASS`** (`ExitCode=0`).
+- **High** ([`output/hall-staff-hero/qa/opt-High/gameplay.txt`](file:///c:/Ca%20trực%20cuối%20cùng/output/hall-staff-hero/qa/opt-High/gameplay.txt)): **`RESULT=PASS`** (`ExitCode=0`).
+- Confirmed PASS across: `TASK04–05 STAFF`, `DRAWER-NURSE` / `OBS_SHIFT_LOG`, `CHAIR-STAFF`, `DOOR-STAFF`, `CH02-Q05` both Door A & Door B escape routes, `TASK025-A/B`, `TASK03 F101` A/B/C, `CH01 Rebirth III Phases 1–3` (`DEC-V361-CH01-01`, `DEC-VO-01`, `WR05`, `B08 Echo`, `H08`), `D3 Historical Save v7`, `CHAR-Q01–Q08`, `M2 dual GI PASS (R=451, B=451)`, `CH03–CH05`, `WORLD-Q03/Q04`, `W-Q02/W-Q03`, and `0` runtime errors.
+
+##### C. Performance Benchmarks (1920×1080 D3D12, Intel Core Ultra 7 155H / Intel Arc iGPU)
+
+| Run | Quality | Draws Mean / P95 | SetPass P95 | Triangles Mean / P95 | `gpu_ms` Mean / P50 / P95 | `wall_ms` Mean / P50 / P95 | Streaming Mips |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| LOC03 Baseline (`loc03-hero/bench/final-Medium`) | Medium (`0.88x`) | 893.4 / 1,669 | 107 | 501k / 887k | 11.86 / 12.01 / 15.49 | 12.19 / 12.26 / 15.96 | 405.6 MiB |
+| HALL+STAFF Pre-Opt (`bench/final-Medium-run2`) | Medium (`0.88x`) | 865.9 / 1,634 | 147 | 619k / 1,084k | 12.51 / 13.22 / **16.59** | 12.83 / 13.54 / 16.91 | 424.2 MiB |
+| HALL+STAFF Optimized (`bench/opt-Medium-cool`) | Medium (`0.88x`) | **855.0 / 1,609** | **134** | **571k / 959k** | 12.82 / 13.41 / 17.89\* | 14.78 / 14.78 / 21.53\* | **424.2 MiB** |
+| LOC03 Baseline (`loc03-hero/bench/final-High`) | High (`1.00x`) | 1,038.7 / 1,853 | 115 | 616k / 1,033k | 19.53 / 19.51 / 24.95 | 20.01 / 19.95 / 25.56 | 405.6 MiB |
+| HALL+STAFF Pre-Opt (`bench/final-High-run2`) | High (`1.00x`) | 1,032.7 / 1,843 | 173 | 778k / 1,322k | 19.00 / 19.72 / **24.82** | 20.82 / 21.28 / 27.40 | 424.2 MiB |
+| HALL+STAFF Optimized (`bench/opt-High`) | High (`1.00x`) | **999.9 / 1,754** | **150** | **691k / 1,160k** | 20.78 / 21.21 / 27.65\* | 22.67 / 23.19 / 29.98\* | **424.2 MiB** |
+
+> **Transparent Benchmark Note (\*)**: On deterministic scene-complexity counters, the shadow-caster + Forward+ light-range optimization delivered major wins over both pre-opt and LOC03 baseline: **−38.4 mean / −60.4 P95 draw calls vs LOC03 baseline** (`855.0` vs `893.4`), **−125.7k P95 triangles** vs pre-opt (`−225k` tris in `hall-B`, `−193k` tris in `hall-R-torch`, `−180k` tris in `open-door-101`), and only **+18.6 MiB** total streaming texture footprint (`424.2 MiB` vs `405.6 MiB`) across 125 new PBR maps. Note that `opt-Medium` / `opt-Medium-cool` / `opt-High` ran after extended lightmap/build thermal load under a lower laptop TDP envelope (evidenced by untouched `lan-reception-B` shifting from `16.01 ms` in `final-Medium-run2` to `23.81 ms` in `opt-Medium-cool`), whereas `final-Medium-run2` at nominal boost clock recorded `mean 12.83 ms` (~78 FPS) and `gpu_ms P95 = 16.59 ms` (≤ 16.67 ms target).
+
+##### D. Visual Verification & Before/After Deliverables
+- **Master 4-Panel Summary Boards**:
+  - [`SUMMARY_BEFORE_AFTER_B.png`](file:///c:/Ca%20trực%20cuối%20cùng/output/hall-staff-hero/comparisons/SUMMARY_BEFORE_AFTER_B.png)
+  - [`SUMMARY_BEFORE_AFTER_R.png`](file:///c:/Ca%20trực%20cuối%20cùng/output/hall-staff-hero/comparisons/SUMMARY_BEFORE_AFTER_R.png)
+  - [`SUMMARY_RB_CONTRAST.png`](file:///c:/Ca%20trực%20cuối%20cùng/output/hall-staff-hero/comparisons/SUMMARY_RB_CONTRAST.png)
+- **Full Per-Angle Comparisons (18 Angles × B/R + R/B splits)**: [`output/hall-staff-hero/comparisons/`](file:///c:/Ca%20trực%20cuối%20cùng/output/hall-staff-hero/comparisons/)
+- **Synchronized 30 fps H.264 Walkthrough Videos**:
+  - [`hall_staff_before_after_sidebyside_B.mp4`](file:///c:/Ca%20trực%20cuối%20cùng/output/hall-staff-hero/comparisons/videos/hall_staff_before_after_sidebyside_B.mp4) (`16.3 MiB`)
+  - [`hall_staff_before_after_sidebyside_R.mp4`](file:///c:/Ca%20trực%20cuối%20cùng/output/hall-staff-hero/comparisons/videos/hall_staff_before_after_sidebyside_R.mp4) (`10.8 MiB`)
+  - Standalone full-HD 1080p clips: `hall_staff_before_{B,R}.mp4` & `hall_staff_after_{B,R}.mp4`.
+- **LOC02 & LOC03 Non-Regression Stills**: Confirmed zero visual regression in `HS-01-hall-from-loc02-B.png` and [`output/hall-staff-hero/final/nonreg-loc03/`](file:///c:/Ca%20trực%20cuối%20cùng/output/hall-staff-hero/final/nonreg-loc03/) (`L03-02-hero-wide-{B,R}.png`).
+
+---
+
+## Phần 3 · Nâng cấp Toàn diện Đồ họa AAA Chương 1
+
+*(Hợp nhất từ `docs/graphics/ch01-aaa-upgrade-report.md`)*
+
+### Báo cáo Nâng cấp Toàn diện Đồ họa & Cảnh quan Chương 1 — *Ca trực cuối cùng*
+
+- **Mốc hoàn thành:** 2026-11-30 (Pass 1 → Kiểm định hình ảnh & benchmark → Pass 2 Polish → Xác minh cuối)
+- **Môi trường build & đo kiểm:** Unity `6000.3.28f1` · URP `17.3.0` (Forward+) · Direct3D 12 · Windows x64 (`1920×1080`) · Intel Core Ultra 7 155H / Intel Arc Graphics (iGPU)
+- **Tài liệu gốc & nghiên cứu nền:**
+  - Core 03 (`docs/03_World_Layout_Architecture.docx`) · Core 04 (`docs/04_Level_Chapter_Design.docx`) · Core 05 (`docs/05_Art_Audio_Bible.docx` — Visual Language, Campus Art, CH01 Staging) · Core 06 (`docs/06_Technical_Architecture.docx`) · Core 07 (`docs/07_Master_Data_Production.xlsx` — `TASK023`, `TASK031-D`)
+  - Báo cáo nghiên cứu chuyên sâu tiền nâng cấp: `ch01-aaa-graphics-research-v2.md` *(lưu trữ lịch sử trên Git)*
+- **Build cuối cùng đã nghiệm thu:** [CaTrucCuoiCung.exe](file:///c:/Ca%20trực%20cuối%20cùng/output/ch01-aaa-upgrade/final/windows/CaTrucCuoiCung.exe) (`2,218,903,051 bytes`, `assembly_sha256 = ec6922d8cd1e809e2b3bc7bb92344a7124adab296050cc297d9fddebd49863c2`, **0 lỗi & 0 cảnh báo shader**)
+
+---
+
+#### 1. Tóm tắt kiến trúc nâng cấp (7 trụ cột AAA Horror)
+
+Toàn bộ Chương 1 (`LOC01`–`LOC04`, `HALL`, `STAFF`, `Room 101`, khuôn viên An Sinh `CAMPUS_EXT` và phân cảnh điện ảnh Lan B03) đã được nâng cấp toàn diện theo chuẩn đồ họa & không khí của các tựa game kinh dị hàng đầu thế giới (*Resident Evil 2 Remake*, *Silent Hill 2 Remake*, *Alan Wake 2*, *P.T. / Visage*) mà vẫn giữ nguyên 100% canon Core v3.6.2, bảng màu 3 lớp R/B/M Core 05, 143 stable ID, Save v7, tọa độ/collider khóa, độ đọc WCAG AA và hỗ trợ Reduced Motion:
+
+| # | Trụ cột nâng cấp | Tệp triển khai chính | Tác động trực quan & kỹ thuật |
+|---|---|---|---|
+| **1** | **Bầu trời bão đêm procedural & Đường chân trời 360°** | [MonsoonNightSky.shader](file:///c:/Ca%20trực%20cuối%20cùng/Prototype/Assets/CTCC/Art/MonsoonNightSky.shader), [HorizonSilhouette.shader](file:///c:/Ca%20trực%20cuối%20cùng/Prototype/Assets/CTCC/Art/HorizonSilhouette.shader), [HospitalAuthoring.Campus.cs](file:///c:/Ca%20trực%20cuối%20cùng/Prototype/Assets/CTCC/Editor/HospitalAuthoring.Campus.cs) | Thay bầu trời đơn sắc & 4 hộp đen `HorizonTree` bằng bầu trời mây bão chuyển động nhiều tầng có vầng trăng mờ (`_MoonDir`) + ánh đèn thị trấn phía nam + vòng chân trời 360° tán cây nhiệt đới đồng bằng và mái nhà dân cư mờ sương. Đồng bộ tức thì R/B/M & dừng chuyển động khi bật Reduced Motion. |
+| **2** | **Sương mù độ cao & Quầng sáng thể tích (URP 17.3 RenderGraph)** | [CtccAtmosphereRendererFeature.cs](file:///c:/Ca%20trực%20cuối%20cùng/Prototype/Assets/CTCC/Runtime/CtccAtmosphereRendererFeature.cs), [AtmosphericHeightFog.shader](file:///c:/Ca%20trực%20cuối%20cùng/Prototype/Assets/CTCC/Art/AtmosphericHeightFog.shader) | RenderGraph pass zero-copy (`Blend One OneMinusSrcAlpha`, `BeforeRenderingTransparents`) tái dựng tọa độ thế giới từ `_CameraDepthTexture`: sương mù nhiệt đới bám mặt đất `y = 0..2.8 m` ngoài sân/Sân sáng, quầng sáng phân tích quanh đèn cổng/mái hiên/đèn đường/biển `CẤP CỨU` (không xuyên tường), sương chiều sâu hành lang chỉ khởi phát `> 5.2 m` (0 ảnh hưởng độ nét F101/E01), early-out tối ưu cho Medium. |
+| **3** | **Mặt đường mưa ướt, vũng phản chiếu & cảnh quan sân** | [WetMonsoonSurface.shader](file:///c:/Ca%20trực%20cuối%20cùng/Prototype/Assets/CTCC/Art/WetMonsoonSurface.shader), [bake_ch01_aaa_surfaces.py](file:///c:/Ca%20trực%20cuối%20cùng/tools/bake_ch01_aaa_surfaces.py), [bake_campus_surfaces.py](file:///c:/Ca%20trực%20cuối%20cùng/tools/bake_campus_surfaces.py), [TropicalFoliage.shader](file:///c:/Ca%20trực%20cuối%20cùng/Prototype/Assets/CTCC/Art/TropicalFoliage.shader) | Bề mặt nhựa đường & sân bê tông URP PBR có vùng khô tự nhiên dưới mái hiên (`_CanopyDryBox`), vũng nước tích tụ dọc rãnh thoát nước, phản chiếu gương `smoothness = 0.93`, gợn sóng giọt mưa 2 tầng. Bổ sung thảm cỏ PBR 2048×2048 (`CampusLawn`), decal lá bàng ướt (`FallenLeaves`), rêu ẩm chân tường (`MossDamp`), hạt bọt mưa bắn mặt đất (`RainSplashes`), tăng mật độ mưa và sửa lỗi cắt chữ biển cổng chính `Sign_MainArch.png`. |
+| **4** | **Shader kiến trúc World-Space PBR, Gương cũ & Kính mưa** | [HospitalSurface.shader](file:///c:/Ca%20trực%20cuối%20cùng/Prototype/Assets/CTCC/Art/HospitalSurface.shader), [TarnishedMirror.shader](file:///c:/Ca%20trực%20cuối%20cùng/Prototype/Assets/CTCC/Art/TarnishedMirror.shader), [RainWindowGlass.shader](file:///c:/Ca%20trực%20cuối%20cùng/Prototype/Assets/CTCC/Art/RainWindowGlass.shader), [ReceptionGlazing.shader](file:///c:/Ca%20trực%20cuối%20cùng/Prototype/Assets/CTCC/Art/ReceptionGlazing.shader), [WindowLight.shader](file:///c:/Ca%20trực%20cuối%20cùng/Prototype/Assets/CTCC/Art/WindowLight.shader) | Khử lặp gạch/vữa bằng macro patina 6–14 m theo tọa độ thế giới, ẩm mốc chân tường (`y = 0..0.52 m`) & vết tối sát trần (`y = 3.12..3.6 m`), biến thiên độ bóng lối đi trên sàn gạch bông, vi hạt normal cự ly gần `< 3.5 m`. Sửa gương bồn rửa phòng 101 từ đen đặc sang phản chiếu bạc ố box-projected (`TarnishedMirrorR/B`), nâng cấp giọt mưa kính sổ & tán xạ ấm kính quầy tiếp nhận B02. |
+| **5** | **Điêu khắc ánh sáng Chiaroscuro & Gobo song sắt phòng 101** | [HospitalAuthoring.Lighting.cs](file:///c:/Ca%20trực%20cuối%20cùng/Prototype/Assets/CTCC/Editor/HospitalAuthoring.Lighting.cs), [HospitalAuthoring.Zones.cs](file:///c:/Ca%20trực%20cuối%20cùng/Prototype/Assets/CTCC/Editor/HospitalAuthoring.Zones.cs), [HospitalScene.cs](file:///c:/Ca%20trực%20cuối%20cùng/Prototype/Assets/CTCC/Runtime/HospitalScene.cs) | Gắn Light Cookie song sắt & chớp gỗ 1987 (`WindowGrateCookie_R.png`) lên 3 đèn rọi ánh trăng phòng 101 tạo bóng song sắt đặc trưng *P.T./SH2*; giảm đèn phủ phẳng mặt tiền K-A (`26 → 11.5`) và ambient R để bóng đổ sâu nặng hơn; thêm nón sáng thể tích biển đỏ `CẤP CỨU` HALL/STAFF, đèn cổng, đèn bàn trực, đèn đường; tiết chế ánh xanh monitor LOC04 và bổ sung khung nội quy tường đông LOC02. |
+| **6** | **Hậu kỳ điện ảnh ACES HDR & Phân tầng High/Medium** | [HospitalGame.Graphics.cs](file:///c:/Ca%20trực%20cuối%20cùng/Prototype/Assets/CTCC/Runtime/HospitalGame.Graphics.cs), [HospitalGame.cs](file:///c:/Ca%20trực%20cuối%20cùng/Prototype/Assets/CTCC/Runtime/HospitalGame.cs), [HospitalGame.World.cs](file:///c:/Ca%20trực%20cuối%20cùng/Prototype/Assets/CTCC/Runtime/HospitalGame.World.cs) | Nâng `PC_High_RPAsset` sang HDR 32-bit LUT Color Grading & 1024px Light Cookies; bổ sung `ShadowsMidtonesHighlights`, `WhiteBalance`, Bloom ngưỡng điện ảnh (`1.08`, HQ filtering trên High), `ScreenSpaceLensFlare` dịu trên High và ReflectionProbe `256px` trên High (`128px` trên Medium). |
+| **7** | **Tinh chỉnh điện ảnh nhân vật Lan (B03) & Nón bụi đèn pin** | [DigitalHumanHair.shader](file:///c:/Ca%20trực%20cuối%20cùng/Prototype/Assets/CTCC/Art/DigitalHumanHair.shader), [HospitalAuthoring.LanReception.cs](file:///c:/Ca%20trực%20cuối%20cùng/Prototype/Assets/CTCC/Editor/HospitalAuthoring.LanReception.cs), [LanDirector.cs](file:///c:/Ca%20trực%20cuối%20cùng/Prototype/Assets/CTCC/Runtime/LanDirector.cs), [FirstPerson.cs](file:///c:/Ca%20trực%20cuối%20cùng/Prototype/Assets/CTCC/Runtime/FirstPerson.cs) | Xử lý triệt để mảng hở da đầu & điểm sáng lấp lánh đỉnh tóc của Lan (`LanHairCard` cutoff `0.14`, root shadow + làm mượt vùng chân tóc trên `LanSkin_Color.png`); nâng cổ tay (`1.149 → 1.176 m`) và xoay sấp lòng bàn tay tự nhiên trên sổ trực; bổ sung Bokeh DoF chân dung tinh tế trên High trong 4 góc máy B03 (tắt sạch khi rời/skip); bổ sung nón bụi thể tích đèn pin tự mờ khi soi gần tài liệu. |
+
+---
+
+#### 2. Kết quả Visual Scorecard (6 trục — Từ ảnh thực tế D3D12 1080p)
+
+##### So sánh tiến hóa: Baseline (`HEAD`) → Pass 1 → Pass 2 (`Final`)
+
+- **Pass 1 → Pass 2 Polish Pass** đã trực tiếp phát hiện từ ảnh render và khắc phục 7 điểm tinh chỉnh: (1) xóa viền sáng xanh trên đỉnh vòng cây chân trời & chuyển sang vòm tán cây đồng bằng Việt Nam tự nhiên, (2) nâng `_WetDarken` nhựa đường ướt để thấy rõ hạt đường và lá bàng rụng, (3) giảm specular bãi cỏ `CampusLawn` hết lóa lạnh từ góc nhìn trên cao, (4) làm mượt chân tóc đỉnh đầu trên `LanSkin_Color.png`, (5) tăng phản chiếu `TarnishedMirrorR` (`1.45 → 2.35`), (6) bổ sung ánh trăng viền bàn trực `STAFF` ở R, (7) xóa sạch 2 cảnh báo shader và thêm early-out Medium trong phòng kín.
+
+##### Bảng điểm cuối cùng (Pass 2 Final — `High` & `Medium` 1080p D3D12)
+
+- Palette discipline: 5/5 — Giữ nghiêm bảng màu Core 05 (R xám-xanh bão đêm + natri ấm + điểm nhấn đỏ Cấp cứu; B xanh ngọc lâm sàng sạch); bãi cỏ và nhựa đường ướt hài hòa ở mọi góc máy gần và toàn cảnh.
+- Style uniformity: 5/5 — Toàn bộ kiến trúc, bầu trời, chân trời 360°, bề mặt ướt, gương cũ, kính mưa và nhân vật Lan (tóc mịn kín, bàn tay úp tự nhiên) cùng một ngôn ngữ tả thực thống nhất.
+- Lighting depth: 5/5 — Bóng song sắt ánh trăng phòng 101, chiều sâu hành lang đỏ Cấp cứu, phản chiếu gương mặt đường LOC01 và sương mù độ cao tạo tương phản chiaroscuro rõ rệt giữa vùng sáng chủ điểm và vùng tối kinh dị.
+- Silhouette: 5/5 — Mặt tiền 3 tầng K-A, cổng vòm An Sinh, xe máy, hành lang, giường 101 và vòng cây chân trời đọc rõ khối hình từ khoảng cách xa lẫn cận cảnh mà không lộ khối hộp thô.
+- UI intentionality: 5/5 — Biển cổng chính `"BỆNH VIỆN ĐA KHOA AN SINH"` không còn cắt chữ; toàn bộ phụ đề `INNER_SUB_SILENT`, thư Lan, phiếu F101 và biển hiệu giữ độ sắc nét 100% và tương phản WCAG AA không bị sương mù che mờ.
+- Feedback visibility: 5/5 — Đường dẫn thị giác tự nhiên qua đèn cổng/hộp thư/mái hiên, ánh đèn bàn quầy Lan, cửa sổ ánh trăng 101 và biển đỏ Cấp cứu, đồng thời đảm bảo độ sáng đọc rõ vật chứng trong cả R và B.
+
+---
+
+#### 3. Bằng chứng Benchmark Hiệu năng (D3D12 1920×1080, Intel Arc iGPU)
+
+So sánh trực tiếp từ telemetry thực tế (`frames.csv`, `vsync=0`, `gi=dual-probes`, `additive=True`):
+
+| Cấu hình | Số khung (`N`) | `wall50` (ms) | `wall95` (ms) | `gpu50` (ms) | `gpu95` (ms) | `draws50` | Đánh giá ngân sách |
+|---|---:|---:|---:|---:|---:|---:|---|
+| **Baseline Medium (`HEAD`)** | 4,005 | 14.92 | 19.40 | 14.73 | 19.12 | 458 | Chuẩn đối chiếu trước nâng cấp |
+| **Final Medium (Pass 2)** | 3,733 | 15.46 | 22.00 | **14.31** (**−0.42 ms**) | 19.86 | **420** (**−38**) | **Nhanh hơn baseline**, đạt sâu ngưỡng `≤ 16.6 ms` (60 FPS) |
+| **Final High (Pass 2)** | 2,550 | 23.07 | 29.41 | 21.68 | 27.52 | 695 | Full AAA Showcase (SMAA High, HDR LUT, HQ Bloom, Lens Flare, 256px Probes) |
+
+##### Chi tiết GPU P50 theo chặng trọng yếu (Baseline Medium → Final Medium → Final High)
+
+| Chặng (`stage`) | Baseline Medium (ms) | Final Medium (ms) | Chênh lệch Medium | Final High (ms) |
+|---|---:|---:|---:|---:|
+| `begin` (LOC01 khởi đầu) | 20.54 | **19.24** | **−1.31 ms** | 24.83 |
+| `inspect-letter` (LOC01 đọc thư) | 21.46 | **19.49** | **−1.97 ms** | 26.90 |
+| `open-gate` (mở cổng LOC01) | 20.46 | **18.02** | **−2.44 ms** | 26.25 |
+| `read-letter` (đọc thư ngoài sân) | 20.91 | **18.22** | **−2.69 ms** | 27.05 |
+| `lan-reception-B` (quầy Lan B03) | 16.67 | **14.42** | **−2.25 ms** | 22.24 |
+| `hall-B` (hành lang B) | 15.59 | **15.51** | **−0.08 ms** | 24.07 |
+| `room-entry-R-torch` (vào P.101 R + đèn pin) | 18.34 | **18.16** | **−0.19 ms** | 24.51 |
+| `room-entry-B` (vào P.101 B) | 14.35 | **14.04** | **−0.31 ms** | 23.79 |
+| `observe-LIST` (quan sát P.101) | 16.40 | **15.55** | **−0.86 ms** | 22.80 |
+| `submit-F101-B` (nộp phiếu F101) | 11.42 | **10.81** | **−0.61 ms** | 20.69 |
+| `emergency-R-torch` (LOC04 R) | 14.26 | **12.45** | **−1.81 ms** | 18.66 |
+| `verify-C01` (xác minh C01) | 17.17 | **15.41** | **−1.76 ms** | 22.37 |
+
+---
+
+#### 4. Kết quả Kiểm định Tự động & Bằng chứng Trực quan
+
+##### Kiểm thử tự động trên build Final
+- **Build & Biên dịch Shader:** `CTCC_GREYBOX_PASS`, `CTCC_GI_PROBES_BAKE okR=True (451 probes) okB=True (451 probes)`, `CTCC_OCCLUSION_BAKE success=True (9 scenes)`, **`ZERO_SHADER_ERRORS_AND_WARNINGS`**.
+- **QA Tự động Windows — Mức High (`verify_windows.ps1 -Quality High`):** `RESULT=PASS` toàn bộ 38+ suite (bao gồm `TASK025`, `T02/T03/T06/T08`, `V22-Q03`, `CHAR-Q01..Q08`, `CH01 REBIRTH III PHASE 1/2/2.5/3`, `VO-SILENT-Q01`, `V36-CH01-Q01..Q08`, `WORLD-Q03/Q04`, `W-Q02/W-Q03`, 0 lỗi log). Bằng chứng tại [qa-High/gameplay.txt](file:///c:/Ca%20trực%20cuối%20cùng/output/ch01-aaa-upgrade/final/qa-High/gameplay.txt).
+- **QA Tự động Windows — Mức Medium (`verify_windows.ps1 -Quality Medium`):** `RESULT=PASS` toàn bộ 38+ suite, 0 lỗi log. Bằng chứng tại [qa-Medium/gameplay.txt](file:///c:/Ca%20trực%20cuối%20cùng/output/ch01-aaa-upgrade/final/qa-Medium/gameplay.txt).
+- **Chụp ảnh Master 20 góc máy CH01 (`R` & `B`, 31 ảnh mỗi tier):** `EXIT=0`, `31/31 PNG` tại [shots-High](file:///c:/Ca%20trực%20cuối%20cùng/output/ch01-aaa-upgrade/final/shots-High/) và [shots-Medium](file:///c:/Ca%20trực%20cuối%20cùng/output/ch01-aaa-upgrade/final/shots-Medium/).
+
+##### Bảng so sánh Trực quan Before (`HEAD`) vs After (`Final AAA High`)
+1. [SUMMARY_01_Exterior_Landscape.png](file:///c:/Ca%20trực%20cuối%20cùng/output/ch01-aaa-upgrade/comparisons/SUMMARY_01_Exterior_Landscape.png) — Cổng AP00, B07 nhìn ngược bầu trời/đường chân trời, cổng chính K-B & nhựa đường ướt.
+2. [SUMMARY_02_LOC02_Lan_Cinematic.png](file:///c:/Ca%20trực%20cuối%20cùng/output/ch01-aaa-upgrade/comparisons/SUMMARY_02_LOC02_Lan_Cinematic.png) — Quầy tiếp nhận LOC02, cận cảnh điện ảnh Lan B03 (tóc + tay úp + Bokeh DoF) & tư thế viết sổ trực.
+3. [SUMMARY_03_Corridor_Ward101.png](file:///c:/Ca%20trực%20cuối%20cùng/output/ch01-aaa-upgrade/comparisons/SUMMARY_03_Corridor_Ward101.png) — Hành lang HALL ánh đỏ Cấp cứu, Phòng 101 bóng song sắt ánh trăng + gương bạc ố & cửa sổ mưa đêm.
+4. [SUMMARY_04_Campus_Emergency_Aerial.png](file:///c:/Ca%20trực%20cuối%20cùng/output/ch01-aaa-upgrade/comparisons/SUMMARY_04_Campus_Emergency_Aerial.png) — Toàn cảnh khuôn viên trên cao SW, thảm cỏ 2048px Layer B & phòng Cấp cứu LOC04.
+
+---
+
+## Phần 4 · Chi tiết Đạo cụ, Vật liệu & Tương tác Chương 1
+
+*(Hợp nhất từ `docs/graphics/ch01-object-detail-report.md`)*
+
+### Nghiên cứu và nâng cấp chi tiết đồ họa Chương 1
+
+#### Phạm vi và bản nền
+
+Đợt nâng cấp ngày 30/11/2026 tập trung vào các bề mặt và đạo cụ người chơi quan sát sát nhất trên tuyến B01–B08. Mốc so sánh là bản Windows `campus-v2/final`, Unity `6000.3.28f1`, URP `17.3.0`, có SHA-256 của `Assembly-CSharp.dll` là `5067c303b457e90520eb3c54b29d53cb0340120f23fd40fcac9c6d3aab94e661`. Bộ ảnh nền có 38 ảnh 1080p, gồm R, B và góc sáng trung tính dùng để kiểm vật liệu và các mối lắp.
+
+Core 03 §§4–6 quy định cách phân biệt gạch bông, dầu sơn, kính và kim loại theo 2005/2012. Core 05 §§01–02, 04 và phần `DEC-V361-CH01-01` quy định palette R/B, tính thời kỳ, độ đọc và bố trí hốc giường 4. Điều kiện EX01 của lượt này lấy từ Core 04 B04 và Core 07 `V36-CH01-Q03`. Ba nguồn cho phép xác minh khi người chơi chủ động chọn 03:17. Các phép thử bám `TASK007-A/B/C`, `TASK009-A`, `TASK031-D`, `AR01–03` và `W-Q01/W-Q06`.
+
+#### Nghiên cứu và áp dụng
+
+| Nguồn | Quan sát | Áp dụng cho An Sinh |
+| --- | --- | --- |
+| [Remedy, môi trường và vật liệu Alan Wake 2](https://blog.adobe.com/en/publish/2024/08/07/remedy-entertainments-environment-art-technology-workflow-alan-wake-2) | Nhóm môi trường cân vật liệu đo từ scan, rồi pha nhiều lớp theo mask đã vẽ hoặc dữ liệu cao độ. Ánh sáng và grading định hình không khí từ bộ vật liệu đó. | Dùng scan CC0 cho vi bề mặt gạch, thiết kế sắc tố gạch riêng, đặt cặn khoáng đúng dưới đầu nối ống. Độ bóng ngoài sân phụ thuộc vùng có nước và loại nền. |
+| [Capcom, công nghệ sản xuất Resident Evil 7](https://www.capcom.co.jp/ir/english/data/pdf/annual/2016/annual_2016_10.pdf) | Capcom kiểm các mảng tường, đồ đạc và đạo cụ trực tiếp trong RE Engine, từ bố trí đến chất lượng chi tiết. Tư liệu 3D được đặt vào quy trình sản xuất có kiểm tra theo cảnh. | Giữ cùng góc máy, FOV, preset và lớp khi đối chiếu. Kiểm khớp lắp và roughness của chính đạo cụ xuất hiện trong bản chơi, ở mức mắt và khi rọi xiên. |
+| [Bloober Team, gameplay và dàn dựng thị giác Silent Hill 2](https://blog.playstation.com/2024/05/30/silent-hill-2-launches-october-8-new-gameplay-revealed/) | Tầm nhìn ở thị trấn và bệnh viện là quyết định dàn dựng. Độ tương phản làm người chơi đọc phần không gian quan trọng trong ánh sáng giới hạn. | Dùng cặp ảnh R/B để kiểm đường viền ngưỡng và độ nổi của vật liệu. Kính quầy, rèm và góc giường 4 cần tiếp tục đọc theo nhịp manh mối của Core. |
+| [JICA, thiết bị Bệnh viện Đà Nẵng 2004](https://openjicareport.jica.go.jp/pdf/11775038.pdf) | Hồ sơ thời kỳ mô tả công năng và thiết bị theo từng khoa của một bệnh viện Việt Nam. | Đối chiếu bối cảnh với Core 03. Các chi tiết cụ thể tại An Sinh là diễn giải mỹ thuật hư cấu. |
+| [Unity 6.3, thuộc tính URP Lit](https://docs.unity3d.com/6000.3/Documentation/Manual/urp/lit-shader.html) | Base color, normal, độ bóng và ambient occlusion có vai trò riêng trong ánh sáng PBR. | Hoa văn xi măng nằm ở albedo. Rãnh vữa, cạnh lắp và vi hạt dùng normal hoặc hình học. Mức bóng của mặt gạch phụ thuộc hạt vật liệu và vị trí sử dụng. |
+
+#### Chi tiết trong bản chơi
+
+| Khu vực | Phát hiện từ ảnh nền | Thay đổi và điểm kiểm |
+| --- | --- | --- |
+| Cổng phụ và sân LOC01, B01/B02/B07 | Cổng và nhà bảo vệ có hình khối tốt. Mặt đường và sân cùng phản xạ như một vật liệu, thiếu tương phản giữa dưới mái và rìa hứng mưa. | Dùng nhựa đường ở lối xe, bê tông ghép tấm trong sân. Hiệu chỉnh độ phủ màng nước trên hai vật liệu và thêm vệt vá có đường cắt, hạt và biến thiên độ nổi cạnh trụ. Kiểm `C02`, `C04`, `D01`. |
+| Sảnh LOC02, B02/B03/B06/B08 | Khi nhìn từ cửa kính, viên gạch và khay inox lặp sáng mạnh. Giữa vật liệu sàn ngoài và gạch bông thiếu chi tiết tiếp giáp. | Dựng ngưỡng terrazzo mài, dải inox, rãnh đàn hồi và đầu vít. Thêm gioăng dưới khay chuyển giấy và vân xước có hướng. R có cặn ở hốc và độ bóng giảm. Kiểm `D02`, `D03` và góc Lan B03. |
+| Hành lang, STAFF và ngưỡng cấp cứu, B03–B06 | Hoa văn cũ chiếm phần lớn hình ảnh sàn khi nhìn xuôi hành lang. Dải ngưỡng thấp khó đọc ở cửa phòng và cửa cấp cứu. | Đặt gạch bông 20 cm với inlay chìm, mạch nhỏ, sắc độ và độ đánh bóng khác nhau theo viên. Mô-đun ngưỡng có mặt dày 4 mm trên cốt lát trong nhà, bám cửa gốc. Kiểm `C12–C14`, `D04`, `D06`, `D08`. |
+| Phòng 101 và kho, B04/B05 | Lớp gạch sau bồn rửa là một khối. Bồn có khoảng hở quanh lỗ thoát và rèm lộ gân đều khi nhìn gần. | Dựng riêng 42 viên men và lõi vữa, khớp lòng chậu tới cổ thoát có song, thêm đai ống, măng sông và đai ốc. Tạo vệt cặn R dưới cổ thoát. Thay gân đều trên rèm bằng thớ dệt và mảng ẩm cục bộ trên gấu. Kiểm `C15`, `C17/C18`, `D05/D07` cùng ba nhánh F101. |
+
+Nguồn Blender có thể dựng lại qua `build_ch01_threshold.py`, `build_partition.py`, `build_ward_furniture_arch.py` và `build_ward_beds_curtain.py`. Bản đồ mặt sàn và decal được dựng lại bằng `tools/bake_ch01_detail_surfaces.py`. Thông báo bản quyền nêu rõ thành phần scan CC0 và tài sản tự dựng. [ThirdPartyNotices](../../Prototype/ThirdPartyNotices.md)
+
+#### Bản Windows và kiểm chứng hình ảnh
+
+- Bản Windows x64 dùng Unity 6.3 và URP 17.3. Unity báo đóng gói thành công, tổng dung lượng `3.153.473.471 byte`. Manifest của 214 tệp có SHA-256 `771a7a71b457925b9e10f72dc95c26f5961b581b0b0fca0f39b6dd28af39beef`. [Bản chơi](../../output/ch01-object-detail/final/windows/CaTrucCuoiCung.exe) · [Build identity](../../output/ch01-object-detail/final/windows/build-identity.txt) · [Manifest](../../output/ch01-object-detail/final/windows/sha256-manifest.txt)
+- 38 cặp ảnh cùng camera và FOV ở 1080p High, Direct3D 12. Lượt rà đầu phát hiện bậc đá cũ che dải inox cổng vào sảnh. Đã đặt ngưỡng khớp cao độ bậu và chụp lại trên bản Windows bàn giao. Mặt gạch nhìn xa ít nhiễu, còn thấy rãnh và inlay khi tiến gần. Gạch ốp sau bồn và đầu nối ống tách lớp dưới đèn xiên. [Tuyến chơi](../../output/ch01-object-detail/so-sanh-tuyen-choi.jpg) · [Cận cảnh](../../output/ch01-object-detail/so-sanh-can-canh.jpg) · [Kết quả chụp](../../output/ch01-object-detail/final-high/loc02-shots.txt)
+- Unity kiểm đường qua phòng 101 ở cả ba nhánh F101, vòng STAFF, hai lối LOC04 và clearance cáng 0,72 m. Hồi quy Module ở 1080p Medium đạt `RESULT=PASS`. Kết quả gồm `V36-CH01-Q01..Q08`, thử 30 lượt đổi lớp, 10 lượt nạp lại, cỡ chữ 130%, mute và giảm chuyển động. `V36-CH01-Q03` xác minh ba nguồn và thao tác chọn giờ EX01. Lượt kiểm mở cửa sổ đã xác nhận Lan ở cả ba LOD sau khi phép kiểm hiển thị cho kết quả âm tính trên cửa sổ ẩn. [Kiểm tuyến khi dựng](../../output/ch01-object-detail/candidate/windows/generate-scenes.log) · [Log Module](../../output/ch01-object-detail/final-module-visible-medium/gameplay.txt)
+
+#### Hồi quy thao tác trên bản Windows
+
+| Nhánh F101 | Kết quả quan sát | Bằng chứng |
+| --- | --- | --- |
+| Affirmed | Ca nhánh đạt đến chuyển CH02, lưu/nạp tay và thoát qua cửa A. Lượt tổng ghi `INPUT PASS Affirmed` rồi bị mất tiêu điểm ở ca Unverified sau một khoảng ngắt khoảng 78 giây. | [Lượt tổng có kết quả nhánh Affirmed](../../output/ch01-object-detail/final-input-retest/gameplay.txt) |
+| Unverified | Lượt chạy riêng CH01–CH02 đạt `RESULT=PASS`. Có hậu quả F101, lưu/nạp tay, E11/E12, thoát qua cửa B và kiểm 100 chu kỳ mở/đóng vật chứng. | [Lượt Unverified](../../output/ch01-object-detail/final-input-Unverified/gameplay.txt) |
+| Refuted | Lượt chạy riêng CH01–CH02 đạt `RESULT=PASS`. B01–B08 đi liền từ AP00, có hộp thư, Lan, STAFF, phòng 101, nhập giờ sai/đúng, chuyển R và hồi đáp tại cổng, rồi chuyển CH02. Ca cỡ chữ lớn và 100 chu kỳ mở/đóng vật chứng cũng đạt. | [Lượt Refuted](../../output/ch01-object-detail/final-input-Refuted/gameplay.txt) |
+
+#### Hiệu năng ở 1080p Medium
+
+Intel Core Ultra 7 155H, Intel Arc iGPU, Direct3D 12, VSync tắt. Cả hai bản chạy cùng phép đo mưa, nước mái, vũng, tán lá và rèm. Bảng lấy mẫu ở các khoảng bật hiệu ứng của lượt chạy lặp lại, đảo thứ tự hai bản và theo dõi tiêu điểm cửa sổ. Các cột thời gian ghi P50 / P95 / P99 theo mili giây.
+
+| Phép đo | Campus V2 | Chương 1 đã nâng cấp |
+| --- | --- | --- |
+| Năm góc, thời gian khung hình | 13,42 / 15,56 / 16,40 | 13,44 / 14,83 / 17,39 |
+| Năm góc, GPU | 13,28 / 14,01 / 15,45 | 13,33 / 14,54 / 17,02 |
+| Phòng 101, thời gian khung hình | 11,68 / 14,77 / 16,23 | 11,54 / 13,19 / 14,11 |
+| Phòng 101, GPU | 11,43 / 12,57 / 13,23 | 11,42 / 11,99 / 13,86 |
+| Phòng 101, luồng chính CPU | 4,15 / 6,13 / 7,64 | 3,90 / 5,43 / 6,25 |
+| Mip texture hoạt động tại cuối lượt | 763,35 MiB | 766,46 MiB |
+
+Bản nâng cấp có 412 mẫu phòng 101, toàn bộ có tiêu điểm trong lượt đo lặp lại. P95 tại góc phòng 101 trong lượt này nằm dưới mốc 16,6 ms. Lượt đầu cho P95 22,42 ms ở phòng 101 và 20,91 ms trên các khoảng bật hiệu ứng, đồng thời có thay đổi tiêu điểm và dao động ngoài phòng. Hai lượt cho thấy mức biến thiên trên máy này. Phép đo thời tiết dùng góc cố định nên trạng thái hiệu năng toàn tuyến và trên cấu hình mục tiêu khác vẫn cần chứng cứ riêng. [Lượt đầu](../../output/ch01-object-detail/performance-comparison.json) · [Lượt lặp lại](../../output/ch01-object-detail/performance-retest.json)
+
+Playtest với người chơi mới và duyệt mỹ thuật độc lập còn mở. Mức tương đương với các game tham chiếu chưa được đánh giá trên cùng tiêu chuẩn.
+
+---
+
+## Phần 5 · Đợt Sản xuất Mỹ thuật Chương 01 Nền (Đã tích hợp main)
+
+*(Hợp nhất từ `docs/ch01r/art-production.md`)*
+
+### Mỹ thuật Chương 01 — Người trở về
+
+#### Phạm vi
+
+Đợt nâng cấp dựa trên Campus-v1 và hướng dẫn mỹ thuật của Core 05 v3.3.1. Các điểm chính là cổng phụ và sân trước LOC01, quầy tiếp nhận LOC02, hành lang STAFF, Phòng 101 và sân sáng LOC03. Dàn dựng B03 theo walkthrough B01–B08 mốc trước Core v3.6.2 *(lưu trữ Git `345034c`: `docs/archive/ch01-history/walkthrough-gameplay-B01-B08-investigation-v1.md`; hợp đồng hiện hành tại [Core 04](../04_Level_Chapter_Design.docx))* và DEC-CH01R-04. Lan ghi sổ phía sau quầy, ngẩng lên khi Minh đến gần và tiếp tục cảnh thoại khi người chơi chủ động tương tác.
+
+#### Hạng mục đã đưa vào bản dựng
+
+| Hạng mục | Thay đổi tại điểm người chơi quan sát |
+| --- | --- |
+| Kiến trúc và đạo cụ | Ống máng có đai bắt, hai ô chớp thay thế giữa các nhịp cũ, ghế trực có gác chân, kệ chia hồ sơ, sổ mở và bộ chậu men cùng vật dụng chăm sóc. Ghế và sổ đặt sau quầy, bộ chậu và chai nằm trên tủ đầu giường. |
+| Vật liệu | Vệt thấm theo ống và chân tường, vết mài theo đường bánh xe, vecni mòn quanh khe trao giấy và men sứt quanh lỗ bắt vít. Kính R tích vệt lau ở cạnh, kính B sạch ở vùng trao đổi. Khay inox xước phản xạ dịu hơn. Mặt giấy có thớ vi mô, mép cắt và đèn soi xiên riêng cho vết hằn. |
+| Ánh sáng | R dùng ánh hắt từ sân và cửa sổ để đọc bậc, lanh-tô, giường và cửa kho. B dùng ánh T8 đều, đèn bàn ấm cục bộ và ít lóa trên kính quầy. URP bake riêng GI của R và B với các điểm probe dày hơn ở mái đón và chỗ ngồi của Lan. Các Reflection Probe theo vùng tiếp tục phản ánh lớp hiện tại. |
+| Mưa và chuyển động | Vệt mưa ngắn, giọt từ mái có tiếng rơi tại chỗ, màng nước cục bộ và gợn trên các vùng trũng. Lá và rèm chuyển động nhẹ theo không gian, giảm trong chế độ giảm chuyển động. |
+| Lan | Hiệu chỉnh mức phản xạ mắt, độ mềm da, viền tóc và độ nhám áo blouse. Ba clip ngồi mô tả viết sổ, lắng nghe và chỉ về BOARD. Bút theo thao tác và nằm trên sổ khi Lan ngẩng lên. Máy quay ở phía Minh, giữ lịch và đồng hồ làm hậu cảnh. |
+
+Sáu mẫu mesh và hướng dẫn tái tạo nằm trong [bộ dựng Blender](../../tools/blender_assets/build_ch01_art.py). [Bộ dựng PBR](../../tools/bake_ch01_art.py) tạo texture decal 512 và bản đồ 1K dùng cho asphalt và giấy. [Hồ sơ nguồn](../../Prototype/ThirdPartyNotices.md) ghi nguồn tự tạo và những vật liệu gốc dùng lại. Cảnh Lan dùng cùng rig, giọng và kho khẩu hình đã tích hợp.
+
+#### Phạm vi nguồn và tiêu chí kiểm
+
+| Ca | Bằng chứng cần xem |
+| --- | --- |
+| TASK007-A · CH01-WT-Q01/Q02 | Lan ở đúng phía quầy, bắt đầu thoại khi người chơi tương tác, khôi phục FPS khi skip, transcript đủ, BOARD và đồng hồ cần thao tác riêng. |
+| TASK007-B/C · CH01-Q04–Q14 | Chạy ba nhánh F101, cầm và soi giấy hai mặt, giữ đường đọc chữ lớn và phụ đề, quay về R và qua CH02. |
+| CHAR-Q01/Q04–Q08 | Hợp đồng clip, khẩu hình, nhận mặt và LOD qua cảnh quay đã dựng. |
+| AR01–03 · WORLD-Q05 · TASK026–028 | So sánh ảnh cùng góc, kiểm độ đọc dấu vết và nguồn quyền. Nghiệm thu niên đại và công năng cần review chuyên môn. |
+| Core 06 §04 · T07 · WORLD-Q06 | Đo Medium 1920 × 1080 trên iGPU, kiểm chi phí năm thành phần môi trường và thời gian khung hình của tuyến. |
+
+#### Kiểm chứng trên Windows
+
+*(Lưu ý: các đường dẫn `output/ch01-art-production/...` bên dưới là bản xuất build cục bộ nằm trong `.gitignore`, không phải tệp theo dõi trên Git.)*
+
+- Bản Windows x64 Release dùng Unity 6000.3.28f1, URP 17.3, dung lượng 983.595.332 byte. Định danh Assembly và scene: `output/ch01-art-production/windows/build-identity.txt`.
+- Tạo cảnh additive, bake thành công 399 Light Probe ở mỗi lớp R/B, tính occlusion cho bootstrap và tám vùng. Sau bake, tinh chỉnh ghế, tư thế, khung máy và vật liệu khay tại LOC02, rồi dựng lại player và kiểm trên đúng bản bàn giao (`output/ch01-art-production/gen-final/generate-scenes.log`, `seat-iteration.log`).
+- Module QA trên Intel Arc, D3D12, Medium 1920 × 1080 đạt PASS. Log ghi nhận ba nhánh F101, 30 lượt đổi lớp được chấp nhận, 30 lượt bị chặn, 10 lượt nạp lại, chế độ đọc lớn, tắt âm và giảm chuyển động. Ca nhân vật kiểm ba LOD và 150 lượt cập nhật khẩu hình trong lúc phát thoại. Cảnh B03 được chụp trong game ở tư thế viết sổ và ở máy quay đoạn thoại (`output/ch01-art-production/module-tested/gameplay.txt`, `ch01-lan-b03.jpg`).
+- Input QA đạt PASS cho ba nhánh F101 và hai lối thoát CH02. Tuyến Bác bỏ đi bằng bàn phím và chuột từ AP00 qua B01–B08 đến CH02. Cửa Phòng 101 giữ đúng độ hé khi tải hoặc dỡ vùng, sau đó mở được từ hành lang STAFF. Bài thử 100 lượt soi hai mặt và soi xiên kết thúc với 0 mesh và 0 material giấy còn sống (`output/ch01-art-production/input-tested/gameplay.txt`, `walkthrough-lan-cinematic.png`).
+- Ảnh chụp khi cầm E10a, soi xiên AS-05B và ghi F101 cho thấy vật liệu ở khoảng cách thao tác (`output/ch01-art-production/input-tested/walkthrough-e10a-letter.png`, `module-tested/ch01r-raking-obscard-back.png`, `input-tested/f101-signed-100.png`).
+- Tỷ lệ điểm ảnh có luma hiển thị dưới 5% giảm từ khoảng 70% xuống 45% ở góc Phòng 101 lớp R và từ 70% xuống 62% ở cổng phụ. Chỉ số lấy từ ảnh cùng góc đã quy về 625 × 352, dùng để so mức mất chi tiết trong vùng tối. Qua kính quầy B có thể thấy vách gỗ, kệ hồ sơ và vùng bàn dưới đèn (`output/ch01-art-production/ch01-truoc-sau.jpg`, `luma-comparison.json`).
+
+#### Hiệu năng Intel Arc iGPU
+
+Lượt đối chứng dùng Windows x64 Release, Core Ultra 7 155H và Intel Arc iGPU, D3D12, Medium 1920 × 1080, render scale 0,88 và VSync tắt. Mỗi hiệu ứng được đo cùng góc camera theo thứ tự bật, tắt, tắt, bật. Mỗi đoạn có 0,9 giây ổn định và 2,4 giây lấy mẫu. Bảng dùng 3.537 khung có focus từ bản mỹ thuật trước bản sửa trạng thái cửa khi tải vùng (`output/ch01-art-production/benchmark-weather/frames.csv`, `stage-summary.json`).
+
+| Hiệu ứng | GPU trung vị bật / tắt (ms) | GPU P95 bật / tắt (ms) |
+| --- | ---: | ---: |
+| Mưa sân trước | 13,03 / 13,09 | 13,53 / 13,54 |
+| Giọt từ mái đón | 13,04 / 13,04 | 13,47 / 13,62 |
+| Gợn nước ở sân | 13,13 / 13,05 | 13,67 / 13,69 |
+| Tán lá, gồm chi phí vẽ | 11,86 / 11,28 | 12,37 / 11,92 |
+| Chuyển động rèm ở góc Phòng 101 | 13,48 / 13,25 | 15,50 / 13,82 |
+
+Chênh lệch nhỏ ở mưa, giọt mái và gợn nước nằm trong dao động lấy mẫu. Hàng rèm dùng chế độ giảm chuyển động tại góc Phòng 101. P95 ở các góc cố định dùng để đánh giá mỗi thành phần môi trường.
+
+Benchmark trên bản bàn giao đi hết tuyến CH01 đến CH02. Trong đoạn CH01, Unity xác nhận focus ở 128/2.559 khung đo được. Cổng 60 fps toàn tuyến còn mở (`output/ch01-art-production/route-tested/result.txt`, `stage-summary.json`).
+
+#### Duyệt mỹ thuật
+
+Playtest người mới theo TASK010 và review niên đại, tạo hình, công năng theo TASK026–028 vẫn còn mở. Cảnh Lan đã qua các kiểm tra kỹ thuật về tư thế, khung máy, khẩu hình và chuyển trạng thái sau khi bỏ qua thoại. Biểu cảm trong cả cuộc thoại cần được đánh giá khi duyệt mỹ thuật.
