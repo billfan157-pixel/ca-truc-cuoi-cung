@@ -79,6 +79,8 @@ Shader "CTCC/HospitalSurface"
             TEXTURE2D(_BumpMap);          SAMPLER(sampler_BumpMap);
             TEXTURE2D(_MetallicGlossMap); SAMPLER(sampler_MetallicGlossMap);
 
+            float _CTCCLayerB;
+
             struct Attributes
             {
                 float4 positionOS : POSITION;
@@ -183,46 +185,57 @@ Shader "CTCC/HospitalSurface"
                 float isFloor = smoothstep(0.65, 0.90, Ngeom.y);
                 half smoothness = saturate(maskTex.a * _Smoothness);
                 // Slight glossy film on damp wall streaks + mottled wear variation on floors
-                smoothness = saturate(smoothness + (half)(risingDamp * 0.14) - (half)(ceilGrime * 0.10));
+                smoothness = saturate(smoothness + (half)(risingDamp * 0.16) - (half)(ceilGrime * 0.10));
                 if (_FloorWear > 0.001h)
                 {
                     float wearNoise = Fbm2(posWS.xz * 0.34 + float2(-2.9, 6.1));
-                    float trafficPolish = smoothstep(0.32, 0.74, wearNoise) * 2.0 - 1.0;
+                    float trafficPolish = smoothstep(0.30, 0.74, wearNoise) * 2.0 - 1.0;
                     // Damp sheen pools on R floors, subtle wax polish tracks on B floors
                     smoothness = saturate(smoothness + (half)(trafficPolish * _FloorWear * isFloor));
                     // Subtle darker dust buildup where smoothness drops
-                    albedo *= lerp(1.0h, 0.90h, saturate((half)(-trafficPolish * _FloorWear * isFloor * 1.4)));
+                    albedo *= lerp(1.0h, 0.87h, saturate((half)(-trafficPolish * _FloorWear * isFloor * 1.45)));
                 }
 
-                // Close-range procedural micro-grain normal (crisp plaster/terrazzo texture under flashlight < 3.5m)
+                // Grazing Fresnel humid sheen on 2012 R terrazzo corridors & doorway sills (catches red ER & torch streaks!)
+                float3 viewDirWS = GetWorldSpaceNormalizeViewDir(posWS);
+                float ndotvGeom = saturate(dot(Ngeom, viewDirWS));
+                float rDampLayer = 1.0 - saturate(_CTCCLayerB);
+                float floorGrazing = pow(1.0 - ndotvGeom, 3.2) * isFloor * rDampLayer;
+                smoothness = saturate(smoothness + (half)(floorGrazing * 0.14 * saturate(_FloorWear * 4.0 + 0.35)));
+
+                // Normal-derived micro-cavity darkening (enhances grout joints, flaking plaster & bevel crevices cleanly!)
+                float normalSteep = saturate(length(normalTS.xy) * 1.45);
+                half microCavity = (half)lerp(1.0, 0.84, normalSteep * saturate(_BumpScale));
+
+                // Close-range procedural micro-grain normal (crisp plaster/terrazzo texture under flashlight < 3.8m)
                 float camDist = length(_WorldSpaceCameraPos - posWS);
-                float microFade = saturate(1.0 - (camDist - 1.5) / 3.0) * _MicroGrain;
+                float microFade = saturate(1.0 - (camDist - 1.6) / 3.2) * _MicroGrain;
                 if (microFade > 0.005)
                 {
                     float2 gp = worldProj * 38.0;
                     float g0 = Noise2(gp);
                     float gx = Noise2(gp + float2(0.18, 0.0)) - g0;
                     float gy = Noise2(gp + float2(0.0, 0.18)) - g0;
-                    normalTS.xy += half2(gx, gy) * (half)(microFade * 2.2);
+                    normalTS.xy += half2(gx, gy) * (half)(microFade * 2.4);
                     normalTS = normalize(normalTS);
                 }
 
                 float3 finalN = normalize(mul(normalTS, TBN));
 
                 SurfaceData surfaceData = (SurfaceData)0;
-                surfaceData.albedo = albedo;
+                surfaceData.albedo = albedo * lerp(1.0h, microCavity, 0.55h);
                 surfaceData.metallic = saturate(maskTex.r);
                 surfaceData.specular = half3(0.0h, 0.0h, 0.0h);
                 surfaceData.smoothness = smoothness;
                 surfaceData.normalTS = normalTS;
-                surfaceData.occlusion = lerp(1.0h, maskTex.g, _OcclusionStrength) * (1.0h - heightGrime * 0.24h);
+                surfaceData.occlusion = lerp(1.0h, maskTex.g, _OcclusionStrength) * (1.0h - heightGrime * 0.28h) * microCavity;
                 surfaceData.emission = half3(0.0h, 0.0h, 0.0h);
                 surfaceData.alpha = 1.0h;
 
                 InputData inputData = (InputData)0;
                 inputData.positionWS = posWS;
                 inputData.normalWS = finalN;
-                inputData.viewDirectionWS = GetWorldSpaceNormalizeViewDir(posWS);
+                inputData.viewDirectionWS = viewDirWS;
                 inputData.normalizedScreenSpaceUV = GetNormalizedScreenSpaceUV(input.positionCS);
                 #if defined(REQUIRES_VERTEX_SHADOW_COORD_INTERPOLATOR)
                     inputData.shadowCoord = input.shadowCoord;

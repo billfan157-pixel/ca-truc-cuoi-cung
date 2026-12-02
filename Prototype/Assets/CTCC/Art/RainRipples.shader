@@ -5,6 +5,8 @@ Shader "CTCC/RainRipples"
         _Glint("Water reflection tint", Color) = (0.58, 0.68, 0.74, 0.62)
         _GlancingLight("Direction of reflected practical", Vector) = (0.26, 0.91, 0.31, 0)
         _PatchSeed("Patch variation", Float) = 0
+        [HideInInspector] _FootWave0("First sole contact", Vector) = (0,0,0,0)
+        [HideInInspector] _FootWave1("Second sole contact", Vector) = (0,0,0,0)
     }
     SubShader
     {
@@ -17,9 +19,14 @@ Shader "CTCC/RainRipples"
             Cull Back
 
             HLSLPROGRAM
+            #pragma target 3.5
             #pragma vertex Vert
             #pragma fragment Frag
             #pragma multi_compile_fog
+            #pragma multi_compile _ _ADDITIONAL_LIGHTS
+            #pragma multi_compile _ _CLUSTER_LIGHT_LOOP
+            #pragma multi_compile_fragment _ _ADDITIONAL_LIGHT_SHADOWS
+            #pragma multi_compile_fragment _ _LIGHT_COOKIES
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
 
@@ -27,6 +34,7 @@ Shader "CTCC/RainRipples"
                 half4 _Glint;
                 float4 _GlancingLight;
                 float _PatchSeed;
+                float4 _FootWave0, _FootWave1;
             CBUFFER_END
             float _CTCCReduceWeatherMotion;
 
@@ -96,8 +104,42 @@ Shader "CTCC/RainRipples"
                 float crest = exp(-band * band * 2600.0) * fade;
                 float trail = exp(-pow(abs(dist - max(0.0, waveRadius - 0.055)), 2.0) * 1800.0) * fade * 0.45;
                 float slope = (crest - trail) * sin((dist - waveRadius) * 95.0);
-                ringHighlight = (crest + trail * 0.6) * smoothstep(0.38, 0.08, dist);
+                ringHighlight = (crest + trail * 0.6) * (1.0 - smoothstep(0.08, 0.38, dist));
                 return (delta / dist) * slope;
+            }
+
+            // xy: surface gradient, z: crest. Two wave trains can cross before they damp out.
+            float3 FootWave(float2 world, float4 contact)
+            {
+                float age = _Time.y - contact.z;
+                if (contact.w <= 0.0 || age < 0.0 || age >= 1.25) return 0.0;
+                float2 delta = world - contact.xy;
+                float distanceToSole = length(delta);
+                float phase = distanceToSole - age * .60;
+                float width = .035 + age * .040;
+                float envelope = exp2(-phase * phase / (width * width)) * (1.0 - age / 1.25)
+                    * smoothstep(0.0, .045, age) * contact.w;
+                float slope = sin(phase * 100.0) * envelope;
+                return float3(delta / max(distanceToSole, .001) * slope, abs(slope));
+            }
+
+            half3 ReflectLocalLights(Varyings input, float3 N, float3 V, half crest)
+            {
+                half3 reflected = 0;
+                #if defined(_ADDITIONAL_LIGHTS) || USE_CLUSTER_LIGHT_LOOP
+                InputData inputData = (InputData)0;
+                inputData.positionWS = input.positionWS;
+                inputData.normalizedScreenSpaceUV = GetNormalizedScreenSpaceUV(input.positionCS);
+                uint lightsCount = GetAdditionalLightsCount();
+                LIGHT_LOOP_BEGIN(lightsCount)
+                    Light source = GetAdditionalLight(lightIndex, input.positionWS, half4(1,1,1,1));
+                    float3 halfDir = SafeNormalize(source.direction + V);
+                    half glint = pow(saturate(dot(N, halfDir)), 96.0) * saturate(dot(N, source.direction));
+                    reflected += source.color * source.distanceAttenuation * source.shadowAttenuation
+                        * (glint * .50h + crest * .024h);
+                LIGHT_LOOP_END
+                #endif
+                return reflected;
             }
 
             half4 Frag(Varyings input) : SV_Target
@@ -120,13 +162,17 @@ Shader "CTCC/RainRipples"
                 float2 n2 = RippleLayer(world + float2(0.37, 0.61), t * 0.87, 7.2, _PatchSeed + 41.7, hi2);
                 float2 rippleGrad = (n1 + n2 * 0.72) * 0.24 * waterBody * moving;
                 float rings = saturate(hi1 * 0.75 + hi2 * 0.55) * waterBody * moving;
+                float3 contact = (FootWave(world, _FootWave0) + FootWave(world, _FootWave1)) * waterBody * moving;
+                rippleGrad += contact.xy * .34;
+                rings = saturate(rings + contact.z * .8);
 
                 float3 N = normalize(float3(rippleGrad.x, 1.0, rippleGrad.y));
                 float3 V = normalize(_WorldSpaceCameraPos - input.positionWS);
                 float3 R = reflect(-V, N);
 
                 // Real URP ReflectionProbe mirror reflection (reflects gate lanterns, canopy glow & K-A facade!)
-                half3 envRefl = GlossyEnvironmentReflection(R, input.positionWS, 0.06h, 1.0h);
+                half3 envRefl = GlossyEnvironmentReflection(R, input.positionWS, 0.06h, 1.0h,
+                    GetNormalizedScreenSpaceUV(input.positionCS));
 
                 // Grazing Fresnel (Schlick water F0 = 0.02 -> dark deep water steeply, crisp mirror at walking distance!)
                 float ndv = saturate(dot(N, V));
@@ -145,7 +191,8 @@ Shader "CTCC/RainRipples"
                 half3 waterCol = half3(0.010, 0.015, 0.020)
                     + envRefl * lerp(0.14h, 1.05h, fresnel) * lerp(half3(0.74, 0.82, 0.88), _Glint.rgb, 0.30h)
                     + mainLight.color * (specMoon + rings * 0.12h)
-                    + half3(0.92, 0.72, 0.44) * (specPrac + rings * 0.08h);
+                    + half3(0.92, 0.72, 0.44) * (specPrac + rings * 0.08h)
+                    + ReflectLocalLights(input, N, V, rings) * waterBody;
 
                 waterCol = MixFog(waterCol, input.fogFactor);
                 // Smooth feathered blend: subtle dark damp edge -> glassy reflective interior

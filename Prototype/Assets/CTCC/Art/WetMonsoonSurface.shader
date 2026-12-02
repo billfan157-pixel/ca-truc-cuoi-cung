@@ -199,13 +199,15 @@ Shader "CTCC/WetMonsoonSurface"
 
                 // Physically accurate wet darkening (porous asphalt & concrete darken while keeping micro-aggregate readable!)
                 half3 albedo = baseTex.rgb * _BaseColor.rgb * macroShade;
-                half wetDarkFactor = lerp(1.0h, _WetDarken, saturate(globalWet * 0.62 + dampMask * 0.38));
+                half wetDarkFactor = lerp(1.0h, _WetDarken, saturate(globalWet * 0.66 + dampMask * 0.34));
                 albedo *= wetDarkFactor;
-                albedo = lerp(albedo, albedo * 0.72h, puddleMask);
+                albedo = lerp(albedo, albedo * 0.68h, puddleMask);
 
-                // Smoothness: damp asphalt gains satin wet sheen, standing puddles jump to mirror 0.93!
+                // Smoothness: damp asphalt & rain-soaked courtyard tiles gain grazing water-film sheen; standing puddles hit mirror 0.94!
+                float3 viewDirWS = GetWorldSpaceNormalizeViewDir(posWS);
+                float wetGrazing = pow(1.0 - saturate(dot(Ngeom, viewDirWS)), 2.8) * globalWet * upMask;
                 half baseSmooth = saturate(maskTex.a * _Smoothness + (half)((macroB - 0.5) * 0.12));
-                half dampSmooth = max(baseSmooth, lerp(0.46h, 0.74h, dampMask));
+                half dampSmooth = max(baseSmooth, lerp(0.52h, 0.79h, dampMask) + (half)(wetGrazing * 0.14));
                 half film = lerp(globalWet, dampMask, _WetFilmLocalization);
                 half smoothness = lerp(baseSmooth, dampSmooth, film);
                 smoothness = lerp(smoothness, _PuddleSmoothness, puddleMask);
@@ -216,17 +218,17 @@ Shader "CTCC/WetMonsoonSurface"
 
                 float moving = 1.0 - saturate(_CTCCReduceWeatherMotion);
                 float camDist = length(_WorldSpaceCameraPos - posWS);
-                float rippleFade = saturate(1.0 - (camDist - 14.0) / 14.0) * puddleMask * moving * _RippleStrength;
+                float rippleFade = saturate(1.0 - (camDist - 15.0) / 15.0) * saturate(puddleMask + dampMask * 0.22) * moving * _RippleStrength;
                 UNITY_BRANCH if (rippleFade > 0.01)
                 {
                     float t = _Time.y;
                     float2 g1 = RainRippleGrad(posWS.xz, t, 4.4, 3.1);
                     float2 g2 = RainRippleGrad(posWS.xz + float2(0.41, 0.29), t * 0.88, 6.8, 29.7);
-                    float2 rip = (g1 + g2 * 0.65) * 0.26 * rippleFade;
+                    float2 rip = (g1 + g2 * 0.65) * 0.30 * rippleFade;
                     waterN = normalize(Ngeom + float3(rip.x, 0.0, rip.y));
                 }
 
-                float3 finalN = normalize(lerp(surfaceN, waterN, puddleMask * 0.92));
+                float3 finalN = normalize(lerp(surfaceN, waterN, saturate(puddleMask * 0.94 + dampMask * 0.18)));
 
                 SurfaceData surfaceData = (SurfaceData)0;
                 surfaceData.albedo = albedo;
@@ -241,7 +243,7 @@ Shader "CTCC/WetMonsoonSurface"
                 InputData inputData = (InputData)0;
                 inputData.positionWS = posWS;
                 inputData.normalWS = finalN;
-                inputData.viewDirectionWS = GetWorldSpaceNormalizeViewDir(posWS);
+                inputData.viewDirectionWS = viewDirWS;
                 inputData.normalizedScreenSpaceUV = GetNormalizedScreenSpaceUV(input.positionCS);
                 #if defined(REQUIRES_VERTEX_SHADOW_COORD_INTERPOLATOR)
                     inputData.shadowCoord = input.shadowCoord;

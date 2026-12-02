@@ -126,17 +126,17 @@ namespace CTCC
                     InventoryService.ValidState(State),
                 "V36-CH01-Q04 T08 atomically reconciles ALL 4 Layer-B states to MemoryRef with zero R export");
 
-            // Outer gate MUST stay OPEN after T08 (Core 04 canon fix — zero b07GateLatched!)
-            Require(scene.outerGate != null && scene.outerGate.isOpen,
-                "V36-CH01-Q04 outer gate stays OPEN after T08 collapse (never relocks against canon)");
+            // DEC-V37-AN01-03: Outer iron gate physically slams & latches SHUT after Act 2 (CH01-T08) collapse!
+            Require(scene.outerGate != null && !scene.outerGate.isOpen,
+                "V36-CH01-Q04 outer gate physically slams & latches SHUT after T08 collapse (DEC-V37-AN01-03)");
             Require(player.BatterySeconds >= 120, "V36-CH01-Q04 B06 guarantees >= 120s flashlight floor");
 
-            // Save/Load CP03 round-trip preserves R, MemoryRef reconciliation, and OPEN outer gate!
+            // Save/Load CP03 round-trip preserves R, MemoryRef reconciliation, and LATCHED SHUT outer gate!
             Require(transaction.Restore(SaveSlot.Auto, out var cp03Pad) == SaveRead.Valid && cp03Pad != null &&
                     State.layer == Reality.R && State.checkpoint == "CH01-CP03" &&
-                    scene.outerGate != null && scene.outerGate.isOpen &&
+                    scene.outerGate != null && !scene.outerGate.isOpen &&
                     InventoryService.GetAllPlaced(State).Count == 0 && InventoryService.ValidState(State),
-                "V36-CH01-Q04 CH01-CP03 autosave reload restores Reality R, MemoryRefs, and OPEN outer gate");
+                "V36-CH01-Q04 CH01-CP03 autosave reload restores Reality R, MemoryRefs, and latched shut outer gate");
 
             if (canCapture)
             {
@@ -147,12 +147,10 @@ namespace CTCC
             }
 
             // =========================================================================
-            // 2) V36-CH01-Q07: B07 T09 SEAM VS WR05 SWEPT-BOUNDARY + REAL PROBE v36-wr05-bypass
+            // 2) V36-CH01-Q07: B07 T09 SEAM + LATCHED GATE + REDUNDANT WR05 SWEPT-BOUNDARY & PROBE v36-wr05-bypass
             // =========================================================================
-            // Pre-T09: WR05 is NOT active yet, and stepping across the open gate triggers pre-T09 seam predicate!
-            Require(!Wr05ExitBoundaryFilter.IsActive(State) &&
-                    Wr05ExitBoundaryFilter.IsCrossingPreT09Seam(State, new Vector3(4.0f, 0.015f, -19.96f)),
-                "V36-CH01-Q07 pre-T09 distinguishes scripted one-time gate seam from post-T09 WR05 boundary");
+            Require(!Wr05ExitBoundaryFilter.IsActive(State) && scene.outerGate?.isOpen == false && CanPullB07Gate,
+                "V36-CH01-Q07 gate is latched before T09 and the intentional pull is available before WR05");
 
             // Commit one-time scripted T09 seam -> warps to AP01
             player.Teleport(new Vector3(4.0f, 0.015f, -19.2f), Quaternion.Euler(0f, 180f, 0f));
@@ -161,14 +159,17 @@ namespace CTCC
 
             Require(State.Happened("CH01-T09") &&
                     casework.OutsideAttempt(player.Feet) != CommitResult.Applied &&
-                    scene.outerGate != null && scene.outerGate.isOpen &&
+                    scene.outerGate != null && !scene.outerGate.isOpen &&
                     (scene.seamBlocker == null || !scene.seamBlocker.activeSelf) &&
                     !GateService.G08(State) && Wr05ExitBoundaryFilter.IsActive(State),
-                "V36-CH01-Q07 T09 fires once, keeps outer gate physically open, disables seamBlocker, and activates WR05 via real GateService.G08");
+                "V36-CH01-Q07 T09 fires once, keeps outer iron gate latched shut (DEC-V37-AN01-03), disables seamBlocker, and activates redundant WR05 via real GateService.G08");
 
-            // Verify all 5 mandatory anti-sequence-break scenarios (with real fault-injection probe hook!)
+            // Verify all 5 mandatory WR05 anti-sequence-break scenarios (temporarily opening outerGate collider strictly
+            // inside this stress block so Wr05ExitBoundaryFilter & real probe 'v36-wr05-bypass' are tested independently!).
             bool injectWr05Bypass = probe == "v36-wr05-bypass";
             Wr05ExitBoundaryFilter.QaInjectBypassForTesting = injectWr05Bypass;
+            scene.outerGate.Set(true);
+            Physics.SyncTransforms();
             try
             {
                 // Scenario 1: Straight & Diagonal Sprint hugging BOTH gate pillars inside clear doorway lane (x in [3.15..4.85])
@@ -209,9 +210,12 @@ namespace CTCC
                 Require(player.Feet.z >= Wr05ExitBoundaryFilter.ExitThresholdZ - 0.025f && player.Wr05EngagedThisFrame,
                     $"V36-CH01-Q07 WR05 low-FPS dt=0.045s sprint step (0.189m) has zero overshoot (z={player.Feet.z:F3})");
 
-                // Scenario 3: Save/Load near threshold preserves WR05 lock!
-                Require(transaction.Restore(SaveSlot.Auto, out _) == SaveRead.Valid && Wr05ExitBoundaryFilter.IsActive(State),
-                    "V36-CH01-Q07 save/load preserves WR05 active lock");
+                // Scenario 3: Save/Load near threshold preserves WR05 lock & latched gate!
+                Require(transaction.Restore(SaveSlot.Auto, out _) == SaveRead.Valid &&
+                        Wr05ExitBoundaryFilter.IsActive(State) && !scene.outerGate.isOpen,
+                    "V36-CH01-Q07 save/load preserves WR05 active lock & latched shut iron gate");
+                scene.outerGate.Set(true);
+                Physics.SyncTransforms();
                 player.Teleport(new Vector3(4.00f, 0.015f, -19.86f), Quaternion.Euler(0f, 180f, 0f));
                 player.Move(new Vector3(0f, 0f, -4.2f), 0.045f);
                 Require(player.Feet.z >= Wr05ExitBoundaryFilter.ExitThresholdZ - 0.025f,
@@ -238,6 +242,8 @@ namespace CTCC
             finally
             {
                 Wr05ExitBoundaryFilter.QaInjectBypassForTesting = false;
+                scene.outerGate.Set(false);
+                Physics.SyncTransforms();
             }
 
             // Input release immediately clears Wr05EngagedThisFrame & decays CH01_ExitBoundaryHum cleanly!
@@ -400,7 +406,7 @@ namespace CTCC
             handPresenter?.SyncState(State, scene, hideViewModel: false);
             scene.B08Echo?.Sync(State, player.Eye.transform, scene.atmosphere, State.settings.reduceMotion, instantForQa: true);
 
-            verification.Add("CH01 REBIRTH III PHASE 3 PASS: V36-CH01-Q04 (B06 all 4 Layer-B states + save-lock rollback + OPEN outer gate + >=120s battery), V36-CH01-Q07 (WR05 swept-boundary 5/5 anti-sequence-break scenarios in R&B + 0 seamBlocker + 0 backward push + real v36-wr05-bypass probe + pure G08 allow-path unit check; G08 E2E pending CH08), B08 Perceptual Echo (3 branches A/B/C + 0 colliders + 0 evidence + Reduced Motion + T10/CP04 + Q06 Journal restore), and V36-CH01-Q08 (CH05-D08 publicReportSummary guard w/o E09 + LOC08 R H08 Recovery 0/4->4/4 independent reads).");
+            verification.Add("CH01 REBIRTH III PHASE 3 PASS: V36-CH01-Q04 (B06 all 4 Layer-B states + save-lock rollback + latched shut outer gate DEC-V37-AN01-03 + >=120s battery), V36-CH01-Q07 (latched gate + redundant WR05 swept-boundary 5/5 anti-sequence-break scenarios in R&B + 0 seamBlocker + 0 backward push + real v36-wr05-bypass probe + pure G08 allow-path unit check; G08 E2E pending CH08), B08 Perceptual Echo (diegetic ink-bleed 3 branches A/B/C + 0 colliders + 0 evidence + Reduced Motion + T10/CP04 + Q06 Journal restore), and V36-CH01-Q08 (CH05-D08 publicReportSummary guard w/o E09 + LOC08 R H08 Recovery 0/4->4/4 independent reads).");
         }
 
         private IEnumerator CapturePhase3Frame(string name, Vector3 feetPos, Vector3 lookTarget)

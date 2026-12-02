@@ -62,6 +62,7 @@ namespace CTCC
         private Action<bool> speechEnded;
         private Func<string, string, bool> mayDeliver;
         public event Action<TranscriptEntry> Recorded;
+        internal Action<string, string, float> OnVoicePlayedForCapture;
 
         private float voiceVolume = 0.92f;
         private float musicVolume = 0.65f;
@@ -305,6 +306,7 @@ namespace CTCC
                 activeVoice.clip = clip;
                 ApplyVoiceMix();
                 activeVoice.Play();
+                OnVoicePlayedForCapture?.Invoke(lineId, clip.name, clip.length);
                 if (speakerActor != null)
                 {
                     speakerActor.BeginSpeech(lineId, activeVoice);
@@ -324,8 +326,8 @@ namespace CTCC
             {
                 yield return null;
                 if (paused) continue;
-                remaining -= Time.unscaledDeltaTime;
-                if (activeVoice != null && !activeVoice.isPlaying && remaining < 0.5f)
+                remaining -= Time.captureFramerate > 0 ? Time.deltaTime : Time.unscaledDeltaTime;
+                if (Time.captureFramerate == 0 && activeVoice != null && !activeVoice.isPlaying && remaining < 0.5f)
                     break;
             }
             FinishSpeech(true);

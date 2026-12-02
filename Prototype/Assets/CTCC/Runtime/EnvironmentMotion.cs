@@ -8,14 +8,36 @@ namespace CTCC
         public Transform[] blades;
         public Light[] tubes;
         public MeshFilter[] curtains;
+        public Light moonlight;
+        public EnvironmentalAudio stormAudio;
         public bool reducedMotion;
         public bool reportLayer;
+        public bool suppressStormLightning;
         public float fanSpeedScale = 1f;
         private float fanSlowUntil;
         private float tubeBlackoutUntil;
+        private float? anchorFanSpeedOverride;
+        private float? anchorReceptionTubeScale;
+        private float? anchorWaitingTubeScale;
+        private float? anchorCorridorNearScale;
+        private float? anchorCorridorMidScale;
+        private float? anchorCorridorFarScale;
+        private float moonlightBaseIntensity = -1f;
+        private float nextStormFlashAt = 24f;
+        private float stormFlashStart = -99f;
+        private float pendingThunderAt = -1f;
+        private Vector3 pendingThunderOrigin;
+        private static readonly int IdStormLightning = Shader.PropertyToID("_CTCCStormLightning");
 
-        internal float EffectiveFanSpeed => reportLayer && Time.unscaledTime < fanSlowUntil ? 0.22f : fanSpeedScale;
+        internal float EffectiveFanSpeed =>
+            anchorFanSpeedOverride.HasValue
+                ? Mathf.Max(0f, anchorFanSpeedOverride.Value)
+                : (reportLayer && Time.unscaledTime < fanSlowUntil ? 0.22f : fanSpeedScale);
         internal bool TubesBlackedOut => Time.unscaledTime < tubeBlackoutUntil;
+        internal bool HasAnchorOverrides =>
+            anchorFanSpeedOverride.HasValue || anchorReceptionTubeScale.HasValue ||
+            anchorWaitingTubeScale.HasValue || anchorCorridorNearScale.HasValue ||
+            anchorCorridorMidScale.HasValue || anchorCorridorFarScale.HasValue;
 
         internal void SlowFans(float seconds) =>
             fanSlowUntil = Mathf.Max(fanSlowUntil, Time.unscaledTime + seconds);
@@ -26,6 +48,76 @@ namespace CTCC
             tubeBlackoutUntil = Mathf.Max(tubeBlackoutUntil, Time.unscaledTime + Mathf.Clamp(seconds, 0.1f, 1.5f));
 
         internal void ClearTubeBlackout() => tubeBlackoutUntil = 0f;
+
+        internal void SetAnchorFanOverride(float? speedMultiplier) => anchorFanSpeedOverride = speedMultiplier;
+
+        internal void SetAnchorTubeMultipliers(float? receptionScale, float? waitingScale, float? corridorScale)
+        {
+            SetAnchorCorridorMultipliers(receptionScale, waitingScale, corridorScale, corridorScale, corridorScale);
+        }
+
+        internal void SetAnchorCorridorMultipliers(
+            float? receptionScale,
+            float? waitingScale,
+            float? corridorNearScale,
+            float? corridorMidScale,
+            float? corridorFarScale)
+        {
+            anchorReceptionTubeScale = receptionScale;
+            anchorWaitingTubeScale = waitingScale;
+            anchorCorridorNearScale = corridorNearScale;
+            anchorCorridorMidScale = corridorMidScale;
+            anchorCorridorFarScale = corridorFarScale;
+            ApplyTubeIntensitiesNow();
+        }
+
+        internal void ClearAnchorOverrides()
+        {
+            anchorFanSpeedOverride = null;
+            anchorReceptionTubeScale = null;
+            anchorWaitingTubeScale = null;
+            anchorCorridorNearScale = null;
+            anchorCorridorMidScale = null;
+            anchorCorridorFarScale = null;
+            ApplyTubeIntensitiesNow();
+        }
+
+        private float ResolveAnchorTubeScale(Light light)
+        {
+            if (light == null) return 1f;
+            Vector3 p = light.transform.position;
+            // LOC02 reception counter T8: (1.28, 3.59, -3.21)
+            if (p.z < -0.5f && p.x < 3.6f)
+                return anchorReceptionTubeScale ?? 1f;
+            // LOC02 waiting hall T8: (6.32, 3.59, -4.58)
+            if (p.z < -0.5f)
+                return anchorWaitingTubeScale ?? 1f;
+            // North corridor / Ward 101 / Emergency depth bands (far -> mid -> near for horror wave!)
+            if (p.z >= 11.5f)
+                return anchorCorridorFarScale ?? 1f;
+            if (p.z >= 4.5f)
+                return anchorCorridorMidScale ?? 1f;
+            return anchorCorridorNearScale ?? 1f;
+        }
+
+        private void ApplyTubeIntensitiesNow()
+        {
+            float t = Time.unscaledTime;
+            bool blackout = t < tubeBlackoutUntil;
+            for (int i = dynamicTubes.Count - 1; i >= 0; i--)
+            {
+                var entry = dynamicTubes[i];
+                if (entry.light == null) { dynamicTubes.RemoveAt(i); continue; }
+                float anchorScale = ResolveAnchorTubeScale(entry.light);
+                if (blackout)
+                {
+                    entry.light.intensity = (reducedMotion ? entry.power * 0.72f : 0f) * anchorScale;
+                    continue;
+                }
+                float pulse = Mathf.PerlinNoise(t * .38f, i * .86f);
+                entry.light.intensity = entry.power * (reducedMotion ? 1f : .92f + pulse * .14f) * anchorScale;
+            }
+        }
 
         private readonly List<Transform> dynamicBlades = new();
         private readonly List<(Light light, float power)> dynamicTubes = new();
@@ -115,20 +207,8 @@ namespace CTCC
                     blade.Rotate(Vector3.up, Time.unscaledDeltaTime * (119 + i * 11) * fanSpeed, Space.World);
             }
 
-            bool blackout = Time.unscaledTime < tubeBlackoutUntil;
-            for (int i = dynamicTubes.Count - 1; i >= 0; i--)
-            {
-                var entry = dynamicTubes[i];
-                if (entry.light == null) { dynamicTubes.RemoveAt(i); continue; }
-                if (blackout)
-                {
-                    // Under Reduced Motion, gently dim tubes instead of hard flashing off/on for visual comfort.
-                    entry.light.intensity = reducedMotion ? entry.power * 0.72f : 0f;
-                    continue;
-                }
-                float pulse = Mathf.PerlinNoise(t * .38f, i * .86f);
-                entry.light.intensity = entry.power * (reducedMotion ? 1f : .92f + pulse * .14f);
-            }
+            ApplyTubeIntensitiesNow();
+            UpdateStormLightning(t);
 
             // Smooth transform-level breeze sway on cloth-simulated curtains (zero CPU vertex re-upload / GPU Resident Drawer stutter!).
             float swayDeg = reportLayer ? 0.42f : 1.05f;
@@ -150,6 +230,50 @@ namespace CTCC
                             + Mathf.Sin(t * 0.63f + k * 2.11f) * (swayDeg * 0.45f);
                 c.filter.transform.localRotation = c.restRotation * Quaternion.Euler(angle, 0f, angle * 0.25f);
                 c.atRest = false;
+            }
+        }
+
+        private void UpdateStormLightning(float t)
+        {
+            if (moonlight != null && moonlightBaseIntensity < 0f)
+                moonlightBaseIntensity = moonlight.intensity;
+
+            bool allowStorm = !reportLayer && !reducedMotion && !suppressStormLightning && !HasAnchorOverrides;
+            if (!allowStorm)
+            {
+                Shader.SetGlobalFloat(IdStormLightning, 0f);
+                if (moonlight != null && moonlightBaseIntensity >= 0f)
+                    moonlight.intensity = moonlightBaseIntensity;
+                pendingThunderAt = -1f;
+                return;
+            }
+
+            if (t >= nextStormFlashAt)
+            {
+                stormFlashStart = t;
+                // Calm atmospheric spacing (28-44s) — slow non-strobe monsoon cloud-sheet swell, never flashing!
+                nextStormFlashAt = t + Random.Range(28f, 44f);
+                pendingThunderAt = t + Random.Range(1.8f, 3.1f);
+                pendingThunderOrigin = new Vector3(Random.Range(-18f, 26f), 14f, Random.Range(-32f, 24f));
+            }
+
+            float elapsed = t - stormFlashStart;
+            float flash = 0f;
+            if (elapsed >= 0f && elapsed < 1.35f)
+            {
+                // Smooth double-bell non-strobe sheet lightning swell (gentle rise & decay, comfortable for all players!)
+                float p1 = Mathf.Exp(-Mathf.Pow((elapsed - 0.26f) / 0.16f, 2f)) * 0.85f;
+                float p2 = Mathf.Exp(-Mathf.Pow((elapsed - 0.68f) / 0.24f, 2f)) * 0.52f;
+                flash = Mathf.Clamp01(p1 + p2);
+            }
+            Shader.SetGlobalFloat(IdStormLightning, flash);
+            if (moonlight != null && moonlightBaseIntensity >= 0f)
+                moonlight.intensity = moonlightBaseIntensity + flash * 0.62f;
+
+            if (pendingThunderAt > 0f && t >= pendingThunderAt)
+            {
+                pendingThunderAt = -1f;
+                stormAudio?.From("distantThunder", pendingThunderOrigin, Random.Range(0.46f, 0.72f));
             }
         }
     }

@@ -87,6 +87,37 @@ namespace CTCC.Editor
             Decal("Mineral seep below the basin waste arm", "CH01_BasinRunoff", new Vector3(13.699f, .24f, 6.57f),
                 Vector3.left, .45f, .58f, .041f, wardR, .91f);
 
+            // AAA Horror Micro-Weathering & Lived-In Hospital Imperfections across LOC01–LOC03 & STAFF:
+            // 1. Cast-iron slotted storm-drain trench bridging the z=-20.0 asphalt-to-courtyard seam cleanly (zero collider bump!)
+            var gateDrain = Box("Gate threshold storm-drain trench", new Vector3(4.00f, 0.004f, -19.95f),
+                new Vector3(2.86f, 0.020f, 0.44f), Mat("CH01_GateDrainGrate"), court, solid: false, isStatic: true);
+            gateDrain.GetComponent<Renderer>().shadowCastingMode = ShadowCastingMode.Off;
+            staticArchitecture.Add(gateDrain);
+
+            // 2. Tracked-in monsoon wet bootprints, umbrella drips & damp mud sheen inside LOC02 ENTRY doorway (R 2012!)
+            Decal("LOC02 Entry wet monsoon tracks", "CH01_WetEntryTracks", new Vector3(3.92f, 0.014f, -6.45f),
+                Vector3.up, 2.55f, 3.25f, 0.14f, deskR, 0.94f, 6f);
+            Decal("LOC02 Entry wet footprints turn", "CH01_WetEntryTracks", new Vector3(3.15f, 0.014f, -4.45f),
+                Vector3.up, 1.65f, 1.95f, 0.14f, deskR, 0.68f, -26f);
+            Decal("Canopy umbrella drip puddle R", "DampFloor", new Vector3(5.55f, 0.016f, -8.70f),
+                Vector3.up, 0.95f, 0.95f, 0.10f, courtR, 0.72f, 15f);
+
+            // 3. Iron-oxide vertical rust streaks & monsoon seepage rings beneath conduits, outlets & corners (R 2012)
+            Decal("Ward101 Bed4 outlet rust drip", "CH01_RustBracketDrip", new Vector3(12.22f, 1.32f, 1.985f),
+                Vector3.forward, 0.56f, 0.92f, 0.12f, wardR, 0.78f);
+            Decal("Ward101 Bed4 conduit leak stain", "CH01_CeilingLeakStain", new Vector3(12.15f, 2.86f, 1.985f),
+                Vector3.forward, 1.65f, 1.35f, 0.14f, wardR, 0.72f, 12f);
+            Decal("Ward101 mirror top rust seep", "CH01_RustBracketDrip", new Vector3(13.68f, 1.72f, 6.57f),
+                Vector3.left, 0.72f, 0.96f, 0.12f, wardR, 0.76f);
+            Decal("Hall conduit rust drip E", "CH01_RustBracketDrip", new Vector3(5.48f, 2.15f, 9.20f),
+                Vector3.left, 0.65f, 1.15f, 0.14f, wardR, 0.74f);
+            Decal("Hall north seepage stain W", "CH01_CeilingLeakStain", new Vector3(2.52f, 2.95f, 12.10f),
+                Vector3.right, 1.85f, 1.35f, 0.14f, wardR, 0.68f, -8f);
+            Decal("Staff desk wall damp leak", "CH01_CeilingLeakStain", new Vector3(-1.02f, 2.65f, 4.10f),
+                Vector3.right, 1.45f, 1.25f, 0.14f, wardR, 0.66f, 15f);
+            Decal("LOC02 waiting wall damp stain", "CH01_CeilingLeakStain", new Vector3(8.98f, 2.55f, -3.40f),
+                Vector3.left, 1.95f, 1.45f, 0.14f, deskR, 0.65f, -14f);
+
             DressChapterOneDoorSills();
         }
 
@@ -207,9 +238,9 @@ namespace CTCC.Editor
 
         private Material CreateCh01CourtyardRain()
         {
-            return WetSurfaceMat("CH01_CourtyardRain", "ConcretePavingR", new Color(.88f, .91f, .93f),
-                bump: .48f, ao: .82f, smooth: .40f, wetScale: .84f, puddles: .29f,
-                puddleSmooth: .89f, wetDarken: .77f, macro: .20f, ripple: .48f, wetFilmLocalization: .85f);
+            return WetSurfaceMat("CH01_CourtyardRain", "ConcretePavingR", new Color(.84f, .88f, .92f),
+                bump: .52f, ao: .84f, smooth: .48f, wetScale: .96f, puddles: .46f,
+                puddleSmooth: .92f, wetDarken: .58f, macro: .22f, ripple: .62f, wetFilmLocalization: .34f);
         }
 
         private void AddCh01Puddles()

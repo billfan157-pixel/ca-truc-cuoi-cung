@@ -39,6 +39,8 @@ namespace CTCC
         public bool reduceMotion;
         public bool disableCameraAssist;
         public bool captions = true;
+        // DEC-V37-AN01-03: Separate brief SFX Closed Captions (OFF by default for Show-Don't-Tell immersion; toggleable in Accessibility)
+        public bool sfxCaptions;
         public bool monoAudio;
         public bool alternateBindings;
         public float fov = 62;

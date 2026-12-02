@@ -29,6 +29,7 @@ import hero_lib as H
 
 def build_desk_props_parts():
     ledger = []
+    desk_pen = []
     handset = []
     dressing = []
 
@@ -93,14 +94,14 @@ def build_desk_props_parts():
     ]
     ledger.append(H.pipe("LedgerRibbon", ribbon_pts, 0.0038, "cloth_maroon", res=4))
 
-    # Detailed faceted Vietnamese ballpoint pen resting diagonally on the right page
+    # Detailed faceted Vietnamese ballpoint pen resting diagonally on the right page (separated as movable DeskPen!)
     p0 = (lx + 0.055, ly - 0.085, 0.036)
     p1 = (lx + 0.175, ly + 0.018, 0.036)
-    ledger.append(H.cyl("DeskPenBarrel", p0, p1, 0.0046, "enamel_blue", seg=8))
-    ledger.append(H.cyl("DeskPenTipCone", p1, (lx + 0.193, ly + 0.034, 0.035), 0.0044, "brass", seg=10, r2=0.0012))
-    ledger.append(H.cyl("DeskPenTailCap", (lx + 0.045, ly - 0.094, 0.036), p0, 0.0048, "plastic_black", seg=10))
-    ledger.append(H.box("DeskPenClip", (lx + 0.082, ly - 0.062, 0.0415), (0.042, 0.004, 0.004), "brass",
-                        bevel=0.001, rot=(0, 0, math.atan2(0.103, 0.120))))
+    desk_pen.append(H.cyl("DeskPenBarrel", p0, p1, 0.0046, "enamel_blue", seg=8))
+    desk_pen.append(H.cyl("DeskPenTipCone", p1, (lx + 0.193, ly + 0.034, 0.035), 0.0044, "brass", seg=10, r2=0.0012))
+    desk_pen.append(H.cyl("DeskPenTailCap", (lx + 0.045, ly - 0.094, 0.036), p0, 0.0048, "plastic_black", seg=10))
+    desk_pen.append(H.box("DeskPenClip", (lx + 0.082, ly - 0.062, 0.0415), (0.042, 0.004, 0.004), "brass",
+                          bevel=0.001, rot=(0, 0, math.atan2(0.103, 0.120))))
 
     # =========================================================================
     # 2. VINTAGE 2000s PUSH-BUTTON LANDLINE PHONE + SCULPTED HANDSET + HELICAL CORD
@@ -315,7 +316,7 @@ def build_desk_props_parts():
     dressing.append(H.box("WoodenRuler", (cx0 - 0.006, cy0 + 0.006, 0.098), (0.024, 0.004, 0.195), "wood_light",
                           bevel=0.001, rot=(math.radians(8), math.radians(-11), 0.35), grain="Z"))
 
-    return {"CounterDressing": dressing, "Handset": handset, "DutyLedger": ledger}
+    return {"CounterDressing": dressing, "Handset": handset, "DutyLedger": ledger, "DeskPen": desk_pen}
 
 
 def run():

@@ -14,11 +14,12 @@ namespace CTCC
     {
         public Shader atmosphereShader;
 
-        [Range(0f, 0.08f)] public float fogDensityR = 0.022f;
-        [Range(0f, 0.05f)] public float fogDensityB = 0.0085f;
-        [Range(0.1f, 1.5f)] public float heightFalloff = 0.44f;
-        [Range(0f, 0.45f)] public float indoorFogStrength = 0.20f;
-        [Range(0f, 1.5f)] public float haloStrength = 0.85f;
+        [Range(0f, 0.08f)] public float fogDensityR = 0.0155f;
+        [Range(0f, 0.05f)] public float fogDensityB = 0.0075f;
+        [Range(0.1f, 1.5f)] public float heightFalloff = 0.52f;
+        [Range(0f, 0.45f)] public float indoorFogStrength = 0.17f;
+        [Range(0f, 1.5f)] public float haloStrength = 0.92f;
+        [Range(0f, 0.85f)] public float contactShadowStrength = 0.48f;
 
         private AtmospherePass pass;
         private Material runtimeMaterial;
@@ -29,6 +30,7 @@ namespace CTCC
         private static readonly int IdHeightFalloff = Shader.PropertyToID("_HeightFalloff");
         private static readonly int IdIndoorFog = Shader.PropertyToID("_IndoorFogStrength");
         private static readonly int IdHaloStrength = Shader.PropertyToID("_HaloStrength");
+        private static readonly int IdContactShadow = Shader.PropertyToID("_ContactShadowStrength");
 
         public override void Create()
         {
@@ -63,6 +65,7 @@ namespace CTCC
             runtimeMaterial.SetFloat(IdHeightFalloff, heightFalloff);
             runtimeMaterial.SetFloat(IdIndoorFog, indoorFogStrength);
             runtimeMaterial.SetFloat(IdHaloStrength, haloStrength);
+            runtimeMaterial.SetFloat(IdContactShadow, contactShadowStrength);
 
             pass.Setup(runtimeMaterial);
             renderer.EnqueuePass(pass);

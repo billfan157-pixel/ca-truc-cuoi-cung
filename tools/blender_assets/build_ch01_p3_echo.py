@@ -1,25 +1,29 @@
-"""CH01 Rebirth III Phase 3 — Blender 4.5 Hero Asset: CTCC_VFX_B08Echo.
+"""CH01 AAA Upgrade (DEC-V37-AN01-03) — Blender 4.5 Hero Asset: CTCC_VFX_B08Echo (100% Diegetic Paper Ink-Bleed).
 
-Builds the multi-layer in-world Perceptual Echo geometry aligned to millimeter precision with
-LOC02's CTCC_ENV_ReceptionPartition at world origin (2.02, 1.125, -3.24), yaw = 0:
-  - B08Echo_TrayImprint  (slot: EchoTray)  — subtly curled archival afterimage hovering above
-                                             the stainless pass-through scoop tray, tilted ~11 deg
-                                             toward visitor (+X) for crisp legibility at AN01.
-  - B08Echo_GlassImprint (slot: EchoGlass) — gently bowed optical afterimage seated 1.8cm in front
-                                             of the center sliding reception window glass pane
-                                             (x=+0.022, y in [-0.34..+0.34], z in [0.33..0.99]).
-  - B08Echo_CounterAura  (slot: EchoHalo)  — delicate concave optical halo framing the pass-through
-                                             aperture so the counter softly draws Minh's gaze from
-                                             the lobby doorway in dark 2012 Reality R.
+Replaces the legacy floating cyan hologram cards/auras with a paper-hugging decal surface seated
++2.2 mm flush atop the actual right page of the open AN01 Duty Ledger (`DutyLedger` at world (1.61, 1.128, -3.40))!
 
-Strict canon & performance contract:
-  - ZERO collision meshes (pure perceptual manifestation, never blocks capsule/raycasts).
-  - Clean 0..1 UVs oriented left-to-right when viewed by Minh from lobby (+X facing -X).
-  - < 1,200 triangles total (zero impact on LOC02 GPU budget).
-  - Editable source saved to ArtSource/Blender/CTCC_VFX_B08Echo.blend.
-  - Game-ready FBX exported to Prototype/Assets/CTCC/Art/Meshes/CTCC_VFX_B08Echo.fbx.
+B08_PerceptualEcho is mounted in LOC02 at world (2.02, 1.125, -3.24), yaw = 0:
+  - DutyLedger sits in world space at (1.61, 1.128, -3.40) -> relative offset (-0.41, +0.003, -0.16) in Unity,
+    which in Blender pre-export coordinates (Unity X = Blender X, Unity Y = Blender Z, Unity Z = -Blender Y?
+    Wait: check exact export axis_forward='-Z', axis_up='Y' used by build_ch01_p3_echo.py!):
+    In original build_ch01_p3_echo.py:
+      tray_fn returned (x, y, z) where z=+0.030 became Unity Y=+0.030 (up),
+      x=+0.295 became Unity X=+0.295 (visitor side), y in [-0.245..+0.175] became Unity Z!
+    Let's verify: Unity desk is at (1.45, 0, -3.24); ReceptionWorking at local (0.32, 1.128, -0.18) -> world (1.77, 1.128, -3.42);
+    DutyLedger inside ReceptionWorking has lx=-0.16 -> world X=1.61, ly=+0.02 -> world Z=-3.40!
+    So relative to B08Echo world origin (2.02, 1.125, -3.24):
+      Delta Unity X = 1.61 - 2.02 = -0.41 m (book spine!) -> right page spans X in [-0.405 .. -0.178] m!
+      Delta Unity Z = -3.40 - (-3.24) = -0.16 m (book center!) -> page height spans Z in [-0.328 .. +0.008] m!
+      Delta Unity Y = (1.128 - 1.125) + 0.020 + arch + 0.003 = 0.026 + arch m!
+
+  - B08Echo_TrayImprint  (slot: EchoTray)  — curved ink-bleed decal hugging the right ledger page surface
+                                             (ZERO hovering hologram! Ink bleeds right on the real paper!).
+  - B08Echo_GlassImprint (slot: EchoGlass) — retained tiny hidden reference mesh (disabled at runtime so ZERO
+                                             floating Sci-Fi 'Ø' ever appears on the glass!).
+  - B08Echo_CounterAura  (slot: EchoHalo)  — retained tiny hidden reference mesh (disabled at runtime so ZERO
+                                             cyan Sci-Fi halo ever glows over the counter!).
 """
-
 from __future__ import annotations
 
 import math
@@ -40,14 +44,13 @@ def make_echo_material(name: str, rgba: tuple[float, float, float, float]):
     bsdf = mat.node_tree.nodes.get("Principled BSDF")
     if bsdf is not None:
         bsdf.inputs["Base Color"].default_value = rgba
-        bsdf.inputs["Roughness"].default_value = 0.25
+        bsdf.inputs["Roughness"].default_value = 0.35
         if "Alpha" in bsdf.inputs:
             bsdf.inputs["Alpha"].default_value = rgba[3]
     return mat
 
 
 def create_uv_surface(name: str, nu: int, nv: int, fn, mat):
-    """Build a smooth subdivided surface with exact 0..1 UV coordinates and smooth normals."""
     mesh = bpy.data.meshes.new(name)
     obj = bpy.data.objects.new(name, mesh)
     bpy.context.collection.objects.link(obj)
@@ -92,42 +95,45 @@ def create_uv_surface(name: str, nu: int, nv: int, fn, mat):
 def build_b08_echo():
     C.fresh_scene()
 
-    mat_tray = make_echo_material("EchoTray", (0.82, 0.92, 0.90, 0.72))
-    mat_glass = make_echo_material("EchoGlass", (0.76, 0.88, 0.90, 0.45))
-    mat_halo = make_echo_material("EchoHalo", (0.70, 0.86, 0.88, 0.28))
+    mat_tray = make_echo_material("EchoTray", (0.45, 0.08, 0.06, 0.92))
+    mat_glass = make_echo_material("EchoGlass", (0.1, 0.1, 0.1, 0.0))
+    mat_halo = make_echo_material("EchoHalo", (0.1, 0.1, 0.1, 0.0))
 
-    # 1) Tray Imprint — gently curled archival sheet floating 2.2cm above the stainless pass-through scoop tray
-    # and visitor counter lip (shifted cleanly clear of AN01 open duty ledger behind the glass!).
+    # Exact arched contour matching DutyLedger right page (+0.0028 m paper-surface clearance, zero Z-fighting!)
+    # Viewed by Minh standing at +X looking toward -X:
+    #   u = 0..1 spans left-to-right across the page width (along Blender +Y = Unity +Z, from -0.32..+0.00!)
+    #   v = 0..1 spans bottom-to-top from visitor edge (-0.18) back toward spine (-0.405)!
+    # Wait: DutyLedger right page in world space has:
+    #   X in [1.615 .. 1.842] -> local X = [-0.405 .. -0.178]
+    #   Z in [-3.562 .. -3.238] -> local Y (Blender Y -> Unity Z) = [-0.322 .. +0.002]
+    # Let's match exact arch_z from build_desk_props.py spread_fn(s = (x - spine) / 0.235)!
+    # Centered arched ink-bleed decal hugging DutyLedger's near right page (+3.5 mm clearance, zero Z-fighting!)
+    # Mounted in Unity directly at (ledger.center.x + 0.116, ledger.min.y + 0.024, ledger.center.z):
+    #   u = 0..1 spans left-to-right across the ledger width (Unity Z = [-0.155 .. +0.155])
+    #   v = 0..1 spans bottom (visitor edge) to top (spine gutter) (Unity X = [+0.104 .. -0.104] -> negated in Blender X!)
+    pw = 0.235
+
     def tray_fn(u: float, v: float):
-        y = -0.245 + u * 0.420          # centered cleanly on stainless scoop tray
-        x = 0.295 - v * 0.340           # spans [+0.295 (visitor edge) .. -0.045 (tray back, zero ledger overlap!)]
-        tilt = v * 0.068                # lifts back edge ~6.8cm for crisp standing readability
-        curl = 0.010 * ((u - 0.5) ** 2 * 4.0) + 0.007 * math.sin(u * math.pi) * math.sin(v * math.pi)
-        z = 0.030 + tilt + curl
-        return (x, y, z)
+        # Visitor at +X looking -X: left of frame is -Z (local Y = -0.155), right of frame is +Z (local Y = +0.155),
+        # wait: in Unity LH, looking -X puts +Z on the RIGHT and -Z on the LEFT! Since UV u=0 is left of PNG text,
+        # let's check: in Screenshot 16, u=0 landed on the RIGHT (+Z) -> invert y = +0.155 - u * 0.310 so text reads L->R!
+        y = 0.155 - u * 0.310
+        unity_x_from_spine = (1.0 - v) * 0.208 + 0.012
+        blender_x = -(unity_x_from_spine - 0.116)
+        ab = max(0.0, min(1.0, unity_x_from_spine / pw))
+        arch = 0.011 * math.sin(ab * math.pi) + 0.005 * (1.0 - math.exp(-ab * 7.0))
+        curl = 0.003 * (ab ** 2) * (u ** 2)
+        z = arch + curl + 0.0045
+        return (blender_x, y, z)
 
     tray = create_uv_surface("B08Echo_TrayImprint", 16, 16, tray_fn, mat_tray)
 
-    # 2) Center Sliding Glass Pane Optical Imprint — seated 1.8cm in front of RP_CenterGlass,
-    # framed cleanly BELOW the 11:52 wall clock on the back wall so clock + echo form one vertical axis!
-    def glass_fn(u: float, v: float):
-        y = -0.330 + u * 0.660
-        z = 0.295 + v * 0.585
-        bow = 0.010 * math.sin(u * math.pi) * math.sin(v * math.pi)
-        x = 0.022 + bow
-        return (x, y, z)
+    # Minimal legacy placeholder meshes (alpha 0 / disabled at runtime — 0 floating Sci-Fi holograms!)
+    def tiny_hidden(u: float, v: float):
+        return (u * 0.005, v * 0.005, 0.001)
 
-    glass = create_uv_surface("B08Echo_GlassImprint", 16, 16, glass_fn, mat_glass)
-
-    # 3) Pass-through Aperture Soft Refractive Aura — subtle curved veil arching inside the service opening.
-    def aura_fn(u: float, v: float):
-        ang = (u - 0.5) * math.pi * 0.92
-        y = math.sin(ang) * 0.355
-        z = 0.018 + v * 0.228
-        x = 0.175 - (1.0 - math.cos(ang)) * 0.14 - v * 0.055
-        return (x, y, z)
-
-    aura = create_uv_surface("B08Echo_CounterAura", 14, 8, aura_fn, mat_halo)
+    glass = create_uv_surface("B08Echo_GlassImprint", 1, 1, tiny_hidden, mat_glass)
+    aura = create_uv_surface("B08Echo_CounterAura", 1, 1, tiny_hidden, mat_halo)
 
     objs = [tray, glass, aura]
     C.BLEND_DIR.mkdir(parents=True, exist_ok=True)
@@ -156,7 +162,7 @@ def build_b08_echo():
         embed_textures=False,
     )
     tris = sum(sum(len(p.vertices) - 2 for p in o.data.polygons) for o in objs)
-    print(f"[BLENDER ASSET] CTCC_VFX_B08Echo: {tris} tris (3 perceptual meshes, 0 colliders) -> {fbx_path.name}")
+    print(f"[BLENDER ASSET] Diegetic Paper-Flush CTCC_VFX_B08Echo: {tris} tris (0 colliders, 0 holograms) -> {fbx_path.name}")
 
 
 if __name__ == "__main__":

@@ -27,6 +27,8 @@ Material:
     m_Floats:
     - _PatchSeed: 0
     m_Colors:
+    - _FootWave0: {r: 0, g: 0, b: 0, a: 0}
+    - _FootWave1: {r: 0, g: 0, b: 0, a: 0}
     - _GlancingLight: {r: 0.26, g: 0.91, b: 0.31, a: 0}
     - _Glint: {r: 0.52, g: 0.64, b: 0.72, a: 0.62}
   m_BuildTextureStacks: []

@@ -92,14 +92,14 @@ namespace CTCC.Editor
 
         private static void DressRebirthCourtyard(ZoneRegion region)
         {
-            LightNamed(region, "Key below entry canopy").intensity = 6.1f;
+            LightNamed(region, "Key below entry canopy").intensity = 5.4f;
             var street = LightNamed(region, "Street wash at the gate");
-            street.intensity = 3.9f;
-            street.range = 14.2f;
-            LightNamed(region, "Gatehouse warm porch light").intensity = 1.65f;
+            street.intensity = 2.75f;
+            street.range = 13.5f;
+            LightNamed(region, "Gatehouse warm porch light").intensity = 1.75f;
             var canopy = Named(region.transform, "Canopy sodium cone").GetComponent<Renderer>();
             var beam = RebirthMaterial("CH01_CanopyBeam", ReferenceMaterial("BeamWarm"));
-            beam.SetColor("_Tint", new Color(.94f, .76f, .46f, .052f));
+            beam.SetColor("_Tint", new Color(.94f, .76f, .46f, .056f));
             beam.SetVector("_ConeTop", new Vector4(4f, 2.66f, -8.65f, 0f));
             beam.SetVector("_ConeBottom", new Vector4(4f, .10f, -9.20f, 0f));
             beam.SetFloat("_Cull", (float)CullMode.Back);
@@ -107,12 +107,12 @@ namespace CTCC.Editor
             EditorUtility.SetDirty(beam);
             canopy.sharedMaterial = beam;
             var mist = Named(region.transform, "LOC01 exterior courtyard mist").GetComponent<ParticleSystem>();
-            mist.transform.position = new Vector3(4f, .37f, -15.6f);
+            mist.transform.position = new Vector3(4f, .34f, -15.6f);
             var mistMain = mist.main;
-            mistMain.startSize = new ParticleSystem.MinMaxCurve(1.75f, 2.8f);
-            mistMain.startColor = new Color(.62f, .73f, .78f, .11f);
+            mistMain.startSize = new ParticleSystem.MinMaxCurve(1.85f, 2.9f);
+            mistMain.startColor = new Color(.52f, .66f, .74f, .042f);
             var mistShape = mist.shape;
-            mistShape.scale = new Vector3(13.2f, .32f, 12.6f);
+            mistShape.scale = new Vector3(13.2f, .28f, 12.6f);
             var rainLoop = region.roomLoops.Single(loop => loop.source.name == "Loop · Rain");
             rainLoop.source.transform.position = new Vector3(3.2f, 1.7f, -14.1f);
             rainLoop.source.minDistance = 3.0f;
@@ -124,10 +124,22 @@ namespace CTCC.Editor
 
         private static void DressRebirthReception(ZoneRegion region)
         {
+            var holder = Named(region.transform, "CTCC_PROP_ReceptionProps");
+            var existingProp = holder.Find("CTCC_PROP_ReceptionWorking");
+            // Force refresh ReceptionWorking if DeskPen was not yet separated from DutyLedger (AAA v3.0 upgrade)!
+            if (existingProp != null && existingProp.GetComponentsInChildren<Transform>(true).All(t => t.name != "DeskPen"))
+            {
+                region.finishes.RemoveAll(f => f.renderer != null && f.renderer.transform.IsChildOf(holder));
+                Object.DestroyImmediate(existingProp.gameObject);
+            }
             var prop = WorkingProp(region, "CTCC_PROP_ReceptionProps", "CTCC_PROP_ReceptionWorking", true, castShadows: true);
             region.receptionHandset = Named(prop, "Handset");
+            region.receptionDeskPen = prop.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "DeskPen");
             Bounds ledger = Named(prop, "DutyLedger").GetComponent<Renderer>().bounds;
             Contact(Target(region, "AN01"), new Vector3(ledger.max.x - .035f, ledger.max.y + .02f, ledger.center.z));
+            MountAn01TurningPage(region, prop, ledger);
+            MountAn01GlassHand(region);
+            RefreshDiegeticB08Echo(region, ledger);
             var board = region.receptionBoard.GetComponent<Renderer>().bounds;
             Contact(Target(region, "BOARD"), board.center + Vector3.up * .04f);
             region.phoneAnchor.transform.position = region.receptionHandset.GetComponent<Renderer>().bounds.center;
@@ -269,6 +281,249 @@ namespace CTCC.Editor
             target.transform.SetPositionAndRotation(bounds.center + Vector3.up * .032f, Quaternion.identity);
             target.GetComponent<BoxCollider>().size = new Vector3(bounds.size.x, .057f, bounds.size.z);
             Contact(target, target.transform.position);
+        }
+
+        private static void MountAn01TurningPage(ZoneRegion region, Transform receptionWorking, Bounds ledger)
+        {
+            if (region == null || receptionWorking == null) return;
+            Transform holder = receptionWorking.parent != null ? receptionWorking.parent : receptionWorking;
+            Transform existing = holder.Find("AN01_TurningPagePivot");
+            if (existing != null) Object.DestroyImmediate(existing.gameObject);
+
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(Models + "CTCC_PROP_An01TurningPage.fbx");
+            if (prefab == null)
+            {
+                Debug.LogWarning("CTCC_AN01: CTCC_PROP_An01TurningPage.fbx not found; skipping turning-page mount.");
+                return;
+            }
+
+            var pivotGo = new GameObject("AN01_TurningPagePivot");
+            pivotGo.transform.SetParent(holder, false);
+            pivotGo.transform.position = new Vector3(ledger.center.x, ledger.min.y + 0.025f, ledger.center.z);
+            // Rotate 180 deg around Y so the page starts cleanly on the near (visitor-side) right page
+            // directly underneath DeskPen and curls over the spine onto the far page!
+            pivotGo.transform.localRotation = Quaternion.Euler(0f, 180f, 0f);
+
+            var pageInst = (GameObject)PrefabUtility.InstantiatePrefab(prefab, pivotGo.transform);
+            PrefabUtility.UnpackPrefabInstance(pageInst, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
+            pageInst.transform.localPosition = Vector3.zero;
+            // Preserve the FBX's native imported (-90 deg X) orientation so it aligns identically with DutyLedger!
+            pageInst.transform.localScale = Vector3.one;
+
+            foreach (var col in pageInst.GetComponentsInChildren<Collider>(true))
+                Object.DestroyImmediate(col);
+
+            var lit = Shader.Find("Universal Render Pipeline/Lit");
+            Material matR = CreateTurnPageMat("AN01_TurnPage_R", lit, "AN01_TurnPage_R.png", smooth: 0.08f);
+            Material matB = CreateTurnPageMat("AN01_TurnPage_B", lit, "AN01_TurnPage_B.png", smooth: 0.14f);
+
+            foreach (var r in pageInst.GetComponentsInChildren<Renderer>(true))
+            {
+                r.shadowCastingMode = ShadowCastingMode.Off;
+                r.receiveShadows = true;
+                r.sharedMaterials = r.sharedMaterials.Length >= 2 ? new[] { matR, matB } : new[] { matR };
+                if (r is SkinnedMeshRenderer smr)
+                    smr.updateWhenOffscreen = true;
+            }
+
+            // Cache the 5-bone chain (PageBone_0..4) for dynamic physical S-curve paper bending in AnchorCinematicDirector!
+            var allT = pageInst.GetComponentsInChildren<Transform>(true);
+            var bones = new Transform[5];
+            int foundBones = 0;
+            for (int i = 0; i < 5; i++)
+            {
+                string bn = "PageBone_" + i;
+                bones[i] = allT.FirstOrDefault(t => t.name == bn);
+                if (bones[i] != null) foundBones++;
+            }
+            region.an01TurningPageBones = foundBones == 5 ? bones : Array.Empty<Transform>();
+
+            // Hidden outside active AN01 cutscene for zero idle draw calls and zero visual change!
+            pivotGo.SetActive(false);
+            region.an01TurningPage = pivotGo.transform;
+        }
+
+        private static void MountAn01GlassHand(ZoneRegion region)
+        {
+            if (region == null) return;
+            Transform existing = region.transform.GetComponentsInChildren<Transform>(true)
+                .FirstOrDefault(t => t.name == "AN01_GlassHandPivot");
+            if (existing != null) Object.DestroyImmediate(existing.gameObject);
+
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(Models + "CTCC_PROP_An01GlassHand.fbx");
+            if (prefab == null)
+            {
+                Debug.LogWarning("CTCC_AN01: CTCC_PROP_An01GlassHand.fbx not found; skipping 3D glass hand mount.");
+                return;
+            }
+
+            var pivotGo = new GameObject("AN01_GlassHandPivot");
+            Transform permParent = region.transform.Find("Physical continuity") ?? region.transform;
+            pivotGo.transform.SetParent(permParent, false);
+            // Mounted tightly against the inner side of the center reception glass pane (x=2.02, z=-3.24, y=1.74)!
+            pivotGo.transform.position = new Vector3(2.010f, 1.74f, -3.24f);
+            pivotGo.transform.rotation = Quaternion.identity;
+
+            var inst = (GameObject)PrefabUtility.InstantiatePrefab(prefab, pivotGo.transform);
+            PrefabUtility.UnpackPrefabInstance(inst, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
+            inst.transform.localPosition = Vector3.zero;
+            inst.transform.localScale = Vector3.one;
+
+            foreach (var col in inst.GetComponentsInChildren<Collider>(true))
+                Object.DestroyImmediate(col);
+
+            var lit = Shader.Find("Universal Render Pipeline/Lit");
+            Material skinMat = CreateSimplePropMat("AN01_GlassHand_Skin", lit, new Color(0.26f, 0.23f, 0.22f), smooth: 0.32f);
+            Material silMat = CreateSimplePropMat("AN01_GlassHand_Silhouette", lit, new Color(0.038f, 0.048f, 0.056f), smooth: 0.14f);
+
+            foreach (var r in inst.GetComponentsInChildren<Renderer>(true))
+            {
+                r.shadowCastingMode = ShadowCastingMode.Off;
+                r.receiveShadows = true;
+                r.sharedMaterials = r.sharedMaterials.Length >= 2 ? new[] { skinMat, silMat } : new[] { skinMat };
+            }
+
+            pivotGo.SetActive(false);
+            region.an01GlassHand = pivotGo.transform;
+        }
+
+        private static void RefreshDiegeticB08Echo(ZoneRegion region, Bounds ledger)
+        {
+            if (region == null) return;
+            Transform parent = region.transform.Find("Physical continuity") ?? region.transform;
+            if (region.b08Echo != null)
+            {
+                parent = region.b08Echo.transform.parent != null ? region.b08Echo.transform.parent : parent;
+                Object.DestroyImmediate(region.b08Echo.gameObject);
+                region.b08Echo = null;
+            }
+            var oldByName = region.transform.GetComponentsInChildren<Transform>(true)
+                .FirstOrDefault(t => t.name == "B08_PerceptualEcho");
+            if (oldByName != null) Object.DestroyImmediate(oldByName.gameObject);
+
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(Models + "CTCC_VFX_B08Echo.fbx");
+            if (prefab == null)
+            {
+                Debug.LogWarning("CTCC_AN01: CTCC_VFX_B08Echo.fbx not found; skipping diegetic B08Echo refresh.");
+                return;
+            }
+
+            var echoHolder = new GameObject("B08_PerceptualEcho");
+            echoHolder.transform.SetParent(parent, false);
+            // Seat B08Echo_TrayImprint flush on the near right page of DutyLedger (+24mm base + curved arch)!
+            echoHolder.transform.position = new Vector3(ledger.center.x + 0.116f, ledger.min.y + 0.024f, ledger.center.z);
+            echoHolder.transform.rotation = Quaternion.identity;
+
+            var inst = (GameObject)PrefabUtility.InstantiatePrefab(prefab, echoHolder.transform);
+            PrefabUtility.UnpackPrefabInstance(inst, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
+            inst.transform.localPosition = Vector3.zero;
+            inst.transform.localScale = Vector3.one;
+
+            foreach (var col in echoHolder.GetComponentsInChildren<Collider>(true))
+                Object.DestroyImmediate(col);
+
+            Renderer trayRend = null, glassRend = null, haloRend = null;
+            foreach (var r in echoHolder.GetComponentsInChildren<Renderer>(true))
+            {
+                r.shadowCastingMode = ShadowCastingMode.Off;
+                r.receiveShadows = true;
+                if (r.gameObject.name.Contains("TrayImprint")) trayRend = r;
+                else if (r.gameObject.name.Contains("GlassImprint")) { glassRend = r; r.enabled = false; }
+                else if (r.gameObject.name.Contains("CounterAura")) { haloRend = r; r.enabled = false; }
+            }
+
+            var echoShader = Shader.Find("CTCC/PerceptualEcho") ?? Shader.Find("Universal Render Pipeline/Lit");
+            if (!AssetDatabase.IsValidFolder($"{Root}/Art/Materials"))
+                AssetDatabase.CreateFolder($"{Root}/Art", "Materials");
+
+            Material MakeInkMat(string matName, string texName, Color tint, float wetGloss)
+            {
+                string path = $"{Root}/Art/Materials/{matName}.mat";
+                var existing = AssetDatabase.LoadAssetAtPath<Material>(path);
+                Material mat = existing != null ? existing : new Material(echoShader);
+                mat.shader = echoShader;
+                mat.name = matName;
+                if (!string.IsNullOrEmpty(texName))
+                {
+                    var tex = AssetDatabase.LoadAssetAtPath<Texture2D>($"{Root}/Art/Textures/{texName}.png");
+                    if (tex != null) mat.SetTexture("_BaseMap", tex);
+                }
+                mat.SetColor("_BaseColor", tint);
+                mat.SetFloat("_Alpha", 0.0f);
+                mat.SetFloat("_InkBleed", 1.0f);
+                mat.SetFloat("_WetGloss", wetGloss);
+                mat.SetFloat("_ReduceMotion", 0.0f);
+                if (existing == null) AssetDatabase.CreateAsset(mat, path);
+                else EditorUtility.SetDirty(mat);
+                return mat;
+            }
+
+            var trayA = MakeInkMat("CTCC_B08Echo_Tray_A", "EchoB08_Affirmed", new Color(0.95f, 0.96f, 0.98f, 0.96f), 0.34f);
+            var trayB = MakeInkMat("CTCC_B08Echo_Tray_B", "EchoB08_Unverified", new Color(0.96f, 0.93f, 0.88f, 0.96f), 0.36f);
+            var trayC = MakeInkMat("CTCC_B08Echo_Tray_C", "EchoB08_Refuted", new Color(0.98f, 0.94f, 0.92f, 0.98f), 0.42f);
+
+            if (trayRend != null) trayRend.sharedMaterial = trayC;
+
+            var ctrl = echoHolder.AddComponent<B08EchoController>();
+            ctrl.trayRenderer = trayRend;
+            ctrl.glassRenderer = glassRend;
+            ctrl.haloRenderer = haloRend;
+            ctrl.echoFillLight = null;
+            ctrl.trayAffirmedMat = trayA;
+            ctrl.trayUnverifiedMat = trayB;
+            ctrl.trayRefutedMat = trayC;
+            echoHolder.SetActive(false);
+            region.b08Echo = ctrl;
+        }
+
+        private static Material CreateSimplePropMat(string matName, Shader shader, Color color, float smooth)
+        {
+            string matPath = Root + "/Generated/Materials/" + matName + ".mat";
+            var mat = AssetDatabase.LoadAssetAtPath<Material>(matPath);
+            if (mat == null)
+            {
+                mat = new Material(shader);
+                AssetDatabase.CreateAsset(mat, matPath);
+            }
+            mat.shader = shader;
+            mat.SetColor("_BaseColor", color);
+            mat.SetFloat("_Smoothness", smooth);
+            mat.SetFloat("_Metallic", 0f);
+            EditorUtility.SetDirty(mat);
+            return mat;
+        }
+
+        private static Material CreateTurnPageMat(string matName, Shader shader, string resourcePng, float smooth)
+        {
+            string matPath = Root + "/Generated/Materials/" + matName + ".mat";
+            var mat = AssetDatabase.LoadAssetAtPath<Material>(matPath);
+            if (mat == null)
+            {
+                mat = new Material(shader);
+                AssetDatabase.CreateAsset(mat, matPath);
+            }
+            string texPath = Root + "/Art/Resources/CTCC/" + resourcePng;
+            var tex = AssetDatabase.LoadAssetAtPath<Texture2D>(texPath);
+            string nrmPath = Root + "/Art/Resources/CTCC/AN01_TurnPage_Normal.png";
+            if (AssetImporter.GetAtPath(nrmPath) is TextureImporter nrmImp && nrmImp.textureType != TextureImporterType.NormalMap)
+            {
+                nrmImp.textureType = TextureImporterType.NormalMap;
+                nrmImp.SaveAndReimport();
+            }
+            var nrm = AssetDatabase.LoadAssetAtPath<Texture2D>(nrmPath);
+            mat.shader = shader;
+            if (tex != null) mat.SetTexture("_BaseMap", tex);
+            if (nrm != null)
+            {
+                mat.SetTexture("_BumpMap", nrm);
+                mat.SetFloat("_BumpScale", 0.42f);
+                mat.EnableKeyword("_NORMALMAP");
+            }
+            mat.SetColor("_BaseColor", Color.white);
+            mat.SetFloat("_Smoothness", smooth);
+            mat.SetFloat("_Metallic", 0f);
+            EditorUtility.SetDirty(mat);
+            return mat;
         }
 
         private static Light LightNamed(ZoneRegion region, string name) => Named(region.transform, name).GetComponent<Light>();

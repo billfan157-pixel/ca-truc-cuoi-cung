@@ -48,6 +48,7 @@ Shader "CTCC/MonsoonNightSky"
             float _CTCCReduceWeatherMotion;
             float _CTCCLayerB;
             float _CTCCLayerM;
+            float _CTCCStormLightning;
 
             struct Attributes
             {
@@ -155,11 +156,12 @@ Shader "CTCC/MonsoonNightSky"
                     float edgeThin = saturate(1.0 - density * 1.15);
                     float silverLining = (pow(moonDot, 4.0) * 0.55 + pow(moonDot, 22.0) * 0.85) * (0.25 + 0.75 * edgeThin);
 
-                    // Ultra-subtle slow non-strobe distant monsoon sheet cloud swell (every ~38s, 0 when ReducedMotion or Layer B)
+                    // Synchronized non-strobe distant monsoon sheet lightning swell (driven by EnvironmentMotion + subtle background cycle; 0 in B or ReducedMotion!)
                     float cycle = frac(_Time.y * 0.026);
-                    float slowSwell = exp(-pow((cycle - 0.52) / 0.032, 2.0)) * 0.18 * (1.0 - layerB) * motion;
-                    float stormPatch = smoothstep(0.42, 0.78, c1) * saturate(dot(normalize(float2(d.x, d.z) + 1e-5), float2(0.45, 0.89)) * 0.5 + 0.5);
-                    half3 distantSheet = half3(0.32, 0.48, 0.64) * (slowSwell * stormPatch * density);
+                    float slowSwell = exp(-pow((cycle - 0.52) / 0.032, 2.0)) * 0.14 * (1.0 - layerB) * motion;
+                    float syncedFlash = saturate(_CTCCStormLightning) * (1.0 - layerB) * motion;
+                    float stormPatch = smoothstep(0.38, 0.76, c1) * saturate(dot(normalize(float2(d.x, d.z) + 1e-5), float2(0.35, 0.94)) * 0.5 + 0.5);
+                    half3 distantSheet = half3(0.42, 0.62, 0.84) * ((slowSwell + syncedFlash * 0.85) * (0.28 + 0.72 * stormPatch) * density);
 
                     // Cloud shading: dark rain-heavy underbelly, backlit silver rim toward moon, horizon mist blend
                     half3 cloudCol = lerp(cLit, cDark, smoothstep(0.18, 0.84, density))

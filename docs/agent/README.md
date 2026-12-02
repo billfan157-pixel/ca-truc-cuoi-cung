@@ -60,7 +60,7 @@ Mã `DOCxx` trong đoạn cũ dùng bảng chuyển đổi Core 01 §4. Chẳng 
 | Tin công bố và phân loại thi thể | CH01 tiếp nhận tin báo 13 tử vong. CH03 xác thực sự tồn tại C02. CH08 dùng E04, E09 và PROP-XK12 để phân loại 13 thi thể và xác lập việc chuyển sống C12. Tra CAN02/CAN08, `07/Canon Matrix` và `Reveal order`. |
 | E10 và sửa phiếu | CH01 chỉ seed E10a. CH02 cho sửa F101 ở AN02, giữ firstDecision. E10 hoàn chỉnh sau E10b ở CH06. Tra Core 04 CH02 B05 và DEC-CH06. |
 | `CH01-D16b` có Chapter CH04 | Phát tại CH04 B06 sau H05/PT02. Tra guard riêng của `CH04-D06` trong Context. Kiểm V22-Q03 và V31-Q01. |
-| Trục thang S1 và cổng phụ LOC01 | S1 trong nhà nối LOC02 ⇄ LOC05 ⇄ LOC07 trong R. Riêng cửa xả sân S1 bị chắn ở R, thông ở M CH05. Sau T09, LOC01 dùng phản hồi chủ quan của Minh. Tra `DEC-V331-01` và `V33-Q05`. |
+| Trục thang S1 và cổng phụ LOC01 | S1 trong nhà nối LOC02 ⇄ LOC05 ⇄ LOC07 trong R. Riêng cửa xả sân S1 bị chắn ở R, thông ở M CH05. LOC01 chốt sau T08. B07 cho thử kéo một lần theo Core 04, cổng trở về chốt sau T09. WR05 giữ phản hồi chủ quan của Minh đến G08. Tra `DEC-V37-AN01-03`, `DEC-CH01-PROP-01` và `V33-Q05`. |
 
 ## Cổng sản xuất (M0–M5)
 
@@ -73,7 +73,7 @@ Mã `DOCxx` trong đoạn cũ dùng bảng chuyển đổi Core 01 §4. Chẳng 
 | M4 | Art/VO/audio, trợ năng, hiệu năng và hồ sơ giấy phép theo build. |
 | M5 | Regression toàn build, phân phối đúng phạm vi và hết P0. |
 
-Core 07 ghi M0/M1 đã hoàn thành và M2 đang làm (100 task, 150 QA). Unity 6.3 LTS `6000.3.28f1`, URP 17.3 và Windows x64 đã chốt theo `TASK029`/`DEC-V2-04`. Campus V2.0 (`5067c303b457`) đã PASS `38/38` Module QA và Benchmark 1080p Medium/High. Còn mở: `DEC-V36-CH01-02`, `TASK010` (`0/6`), `TASK026–028` (`0/3`) — toàn bộ bộ kit playtest & hồ sơ thẩm định gom trong [human-gates-and-errata.md](../operations/human-gates-and-errata.md) — và `TASK031-A/B`.
+Core 07 ghi M0/M1 đã hoàn thành và M2 đang làm. Xem số task và ca QA hiện hành trên dashboard. Unity 6.3 LTS `6000.3.28f1`, URP 17.3 và Windows x64 đã chốt theo `TASK029`/`DEC-V2-04`. Campus V2.0 (`5067c303b457`) đã PASS `38/38` Module QA và Benchmark 1080p Medium/High. Còn mở: `DEC-V36-CH01-02`, `TASK010` (`0/6`), `TASK026–028` (`0/3`) — toàn bộ bộ kit playtest & hồ sơ thẩm định gom trong [human-gates-and-errata.md](../operations/human-gates-and-errata.md) — và `TASK031-A/B`.
 
 ## Bộ CLI v2.0 Tra cứu & Kiểm cổng (`project_docs.py`)
 

@@ -33,6 +33,11 @@ namespace CTCC
             {
                 yield return null;
                 yield return null;
+                if (Argument("-ctcc-input-props-only") == "true")
+                {
+                    yield return InputMechanicalProps();
+                    yield break;
+                }
                 if (Argument("-ctcc-input-s1-only") == "true")
                 {
                     Require(scene.IsAdditiveMode, "targeted S1 QA requires additive campus scenes");
@@ -57,6 +62,102 @@ namespace CTCC
                     if (kb.added) InputSystem.EnableDevice(kb);
                 }
                 InputSystem.settings.backgroundBehavior = background;
+            }
+        }
+
+        private IEnumerator InputMechanicalProps()
+        {
+            yield return Choose("Ca trực mới");
+            yield return Until(() => !ui.IsModal && !busy && !waitForLmbRelease, "CH01-PROP-INPUT in free world input");
+            Apply(casework.TakeMailboxPackage(player.Feet, equipGateKey: true), "CH01-PROP-INPUT gate key fixture");
+            Apply(casework.OpenGate(player.Feet), "CH01-PROP-INPUT open gate fixture");
+            player.Teleport(scene.Pad("AP02"));
+            Apply(casework.AtHub(player.Feet, out _), "CH01-PROP-INPUT Layer B fixture");
+
+            const string id = "DOOR-STAFF";
+            var rig = scene.interactables;
+            var target = FindObjectsByType<SceneTarget>(FindObjectsSortMode.None).Single(t => t.id == id);
+            var physicalMice = InputSystem.devices.OfType<Mouse>().Where(d => d.enabled).ToArray();
+            foreach (var device in physicalMice) InputSystem.DisableDevice(device);
+            var mouse = InputSystem.AddDevice<Mouse>();
+            mouse.MakeCurrent();
+            try
+            {
+                AimForHandle();
+                QueueMouse(true);
+                yield return Until(() => lmbPendingDragTarget == target, "CH01-PROP-INPUT LMB captures the handle");
+                QueueMouse(false);
+                yield return Until(() => !busy && State.FindPropPose(id, Reality.B)?.openness > .99f,
+                    "CH01-PROP-INPUT short click opens STAFF door using the normal input path");
+
+                AimForHandle();
+                QueueMouse(true);
+                yield return Until(() => lmbPendingDragTarget == target || rig.IsDragging,
+                    "CH01-PROP-INPUT fresh press after saving captures the handle without another click");
+                yield return Until(() => rig.IsDragging, "CH01-PROP-INPUT held LMB begins physical grab");
+                Vector2 closeStroke = ClosingStroke();
+                for (int i = 0; i < 7; i++)
+                {
+                    QueueMouse(true, closeStroke);
+                    yield return null;
+                }
+                float held = rig.GetDragOpenness01(id);
+                Require(held is > .30f and < .91f, $"CH01-PROP-INPUT drag moves leaf toward closed, current pose {held:F3}");
+                QueueMouse(false);
+                yield return Until(() => !busy && !rig.IsDragging && State.FindPropPose(id, Reality.B)?.openness < .91f,
+                    "CH01-PROP-INPUT release writes the fractional pose");
+                float saved = State.FindPropPose(id, Reality.B).openness;
+                Require(Mathf.Abs(held - saved) < .06f, "CH01-PROP-INPUT released pose matches actual motion");
+
+                AimForHandle();
+                QueueMouse(true);
+                yield return Until(() => rig.IsDragging, "CH01-PROP-INPUT grab at partial pose");
+                QueueMouse(true, ClosingStroke() * 2f);
+                yield return Until(() => rig.GetDragOpenness01(id) < saved - .02f, "CH01-PROP-INPUT a second pull moves the leaf");
+                yield return Tap(Key.Escape);
+                Require(!rig.IsDragging && Mathf.Abs(rig.GetDragOpenness01(id) - saved) < .0001f &&
+                    State.FindPropPose(id, Reality.B).openness == saved, "CH01-PROP-INPUT Esc restores before release and changes no save");
+                QueueMouse(false);
+                yield return null;
+                verification.Add("CH01-PROP-INPUT PASS: live LMB click, view-relative grab, release to Save v7, and Esc rollback.");
+            }
+            finally
+            {
+                InputSystem.RemoveDevice(mouse);
+                foreach (var device in physicalMice)
+                    if (device.added) InputSystem.EnableDevice(device);
+                RefreshControls();
+            }
+
+            void QueueMouse(bool held, Vector2 delta = default) =>
+                InputSystem.QueueStateEvent(mouse, new MouseState { delta = delta }.WithButton(MouseButton.Left, held));
+
+            void AimForHandle()
+            {
+                Vector3 hand = target.Contact;
+                Vector3 radial = hand - scene.staffCrossDoor.pivot.position;
+                radial.y = 0f;
+                Vector3 approach = Vector3.Cross(Vector3.up, radial).normalized;
+                foreach (var offset in new[] { approach * 1.05f, -approach * 1.05f,
+                    Vector3.right, Vector3.left, Vector3.forward, Vector3.back })
+                {
+                    Vector3 point = new(hand.x + offset.x, .02f, hand.z + offset.z);
+                    if (HospitalScene.Occupied(point)) continue;
+                    player.CanPlay = false;
+                    player.Teleport(point, Quaternion.LookRotation(-offset));
+                    player.Eye.transform.LookAt(hand);
+                    if (player.Focus(Available) == target && CanKeepGrip(target)) return;
+                }
+                Require(false, "CH01-PROP-INPUT STAFF handle has no usable view at " + hand);
+            }
+
+            Vector2 ClosingStroke()
+            {
+                Vector3 radius = target.Contact - scene.staffCrossDoor.pivot.position;
+                Vector3 closeDirection = Vector3.Cross(Vector3.up, radius).normalized;
+                Vector3 local = player.Eye.transform.InverseTransformDirection(closeDirection);
+                return Mathf.Abs(local.x) > .55f ? new Vector2(Mathf.Sign(local.x) * 16f, 0f) :
+                    new Vector2(0f, Mathf.Sign(local.z) * 16f);
             }
         }
 
@@ -268,30 +369,14 @@ namespace CTCC
                     yield return Until(() => !busy && !inspector.IsInspecting && handset.activeSelf, "cancel returns the physical handset to the cradle");
                     Vector3 entryFeet = player.Feet;
                     yield return AimAndUseHere("AN01");
-                    yield return Until(() => !busy && State.layer == Reality.B && State.Happened("CH01-T03"), "reading the ledger changes reception in place");
+                    yield return Until(() => !busy && State.layer == Reality.B && State.Happened("CH01-T03") && State.Happened("CH01-T04"),
+                        "reading the ledger triggers AN01 Act 1 with Empty Chair Twist");
                     Require(Vector3.Distance(entryFeet, player.Feet) < .18f && !ui.IsModal &&
-                        !State.Happened("CH01-T04") && !State.Happened("CH01-T05") && !State.Observed(ObservationRegistry.StoppedClock0317),
-                        "Pha 1 reception flip preserves stance and leaves Lan cinematic player-initiated");
-
-                    // Pha 3: Player-initiated active cinematic dialogue scene with Lan + safe skip verification
-                    yield return WalkWithInput(new Vector3(3.35f, 0f, -3.40f));
-                    yield return AimAndUseHere("LAN_TALK");
-                    yield return Until(() => lanDirector.IsCinematicActive && player.ExternalCameraControl, "active Lan cinematic starts on player input");
-                    yield return new WaitForSecondsRealtime(0.85f);
-                    CaptureInvestigation("walkthrough-lan-cinematic");
-                    yield return null;
-                    yield return Tap(Key.Space);
-                    yield return Until(() => !busy && !lanDirector.IsCinematicActive && !player.ExternalCameraControl && State.Happened("CH01-T04"),
-                        "Lan cinematic skip restores FPS control and commits CH01-T04");
-                    Require(voice.Transcript.Any(entry => entry.LineId == "CH01-D07b") &&
+                        !lanDirector.IsCinematicActive && (scene.LanActor == null || !scene.LanActor.gameObject.activeSelf) &&
+                        voice.Transcript.Any(entry => entry.LineId == "CH01-D07b") &&
                         !State.Happened("CH01-T05") && !State.Observed(ObservationRegistry.StoppedClock0317),
-                        "Lan cinematic skip keeps full canonical transcript without auto-crediting clock or BOARD");
+                        "Director's Cut v2.0 AN01 commits T03+T04 with Empty Chair Twist, records transcript, and leaves clock & BOARD manual");
 
-                    // Optional in-world Lan reflection after cinematic
-                    yield return Until(() => NextLanReflection() != null, "Lan can answer optional question at the desk");
-                    yield return AimAndUseHere("LAN_TALK");
-                    Require(!ui.IsModal, "optional words with Lan stay in the room");
-                    yield return Until(() => voice.Transcript.Any(t => t.LineId == "CH01-D08"), "optional Lan dialogue recorded");
                     yield return Tap(Key.N);
                     yield return Until(() => IsPocketNoteOpen && ui.IsModal, "[N] opens decoupled Sổ tay nhỏ");
                     // Phase 2.5 Ch01JournalPolicy: 5-tab Journal is hidden in B03; player reads Lan transcript via Sổ tay nhỏ!
@@ -590,30 +675,41 @@ namespace CTCC
                         "B->R collapse reconciles clipped AS-05B to MemoryRef with zero R export");
                     yield return WalkWithInput(new Vector3(4.00f, 0f, -10.5f));
                     yield return WalkWithInput(new Vector3(4.00f, 0f, -19.0f));
-                    Require(scene.outerGate != null && scene.outerGate.isOpen,
-                        "Phase 3 B06: outer gate remains physically open after T08 collapse");
+                    Require(scene.outerGate != null && !scene.outerGate.isOpen,
+                        "Phase 3 B06 (DEC-V37-AN01-03): outer iron gate physically slams & latches shut after T08 collapse");
                     yield return AimAndUseHere("SEAM");
                     yield return Until(() => !busy && State.Happened("CH01-T09") && State.HasDreadEvent(DreadCatalog.B07GateSlam),
                         "B07 intentional gate pull triggers Peak Horror #2 and continuity seam");
-                    // Phase 3 B07 Live Keyboard WR05 Swept-Boundary Check: sprint straight into open gate -> 0 overshoot, 0 backward push!
-                    yield return WalkWithInput(new Vector3(4.00f, 0f, -19.55f));
+                    // Phase 3 B07 Live Keyboard WR05 Swept-Boundary Check: temporarily open gate collider strictly for
+                    // redundant WR05 keyboard sprint test -> 0 overshoot, 0 backward push, then restore latched shut gate!
+                    yield return WalkWithInput(new Vector3(4.00f, 0f, -19.45f));
                     player.transform.rotation = Quaternion.Euler(0f, 180f, 0f);
-                    InputSystem.QueueStateEvent(qaKeys, new KeyboardState(Key.W, Key.LeftShift));
+                    scene.outerGate.Set(true);
+                    Physics.SyncTransforms();
                     bool inputWr05Engaged = false;
-                    float wr05StartAt = Time.realtimeSinceStartup;
-                    while (Time.realtimeSinceStartup - wr05StartAt < 0.70f)
+                    try
                     {
-                        qaKeys.MakeCurrent();
-                        yield return null;
-                        if (player.Wr05EngagedThisFrame) inputWr05Engaged = true;
-                        Require(player.Feet.z >= Wr05ExitBoundaryFilter.ExitThresholdZ - 0.035f,
-                            $"Phase 3 Input QA WR05 blocks sprint past gate threshold (z={player.Feet.z:F3})");
+                        InputSystem.QueueStateEvent(qaKeys, new KeyboardState(Key.W, Key.LeftShift));
+                        float wr05StartAt = Time.realtimeSinceStartup;
+                        while (Time.realtimeSinceStartup - wr05StartAt < 0.70f)
+                        {
+                            qaKeys.MakeCurrent();
+                            yield return null;
+                            if (player.Wr05EngagedThisFrame) inputWr05Engaged = true;
+                            Require(player.Feet.z >= Wr05ExitBoundaryFilter.ExitThresholdZ - 0.035f,
+                                $"Phase 3 Input QA WR05 blocks sprint past gate threshold (z={player.Feet.z:F3})");
+                        }
+                        InputSystem.QueueStateEvent(qaKeys, new KeyboardState());
+                        yield return Until(() => !qaKeys[Key.W].isPressed && !player.Wr05EngagedThisFrame,
+                            "Phase 3 Input QA WR05 disengages cleanly on key release");
+                        Require(inputWr05Engaged && (scene.seamBlocker == null || !scene.seamBlocker.activeSelf),
+                            "Phase 3 Input QA WR05 engaged cleanly with zero seamBlocker collider");
                     }
-                    InputSystem.QueueStateEvent(qaKeys, new KeyboardState());
-                    yield return Until(() => !qaKeys[Key.W].isPressed && !player.Wr05EngagedThisFrame,
-                        "Phase 3 Input QA WR05 disengages cleanly on key release");
-                    Require(inputWr05Engaged && (scene.seamBlocker == null || !scene.seamBlocker.activeSelf),
-                        "Phase 3 Input QA WR05 engaged cleanly with zero seamBlocker collider");
+                    finally
+                    {
+                        scene.outerGate.Set(false);
+                        Physics.SyncTransforms();
+                    }
                     yield return WalkWithInput(new Vector3(4.00f, 0f, -10.5f));
                     yield return WalkWithInput(new Vector3(3.25f, 0f, -3.24f));
                     // Phase 3 B08 In-World Perceptual Echo check & capture at LOC02 R reception counter!
@@ -653,13 +749,7 @@ namespace CTCC
                 yield return WalkWithInput(new Vector3(4f, 0f, -10.5f));
                 yield return WalkWithInput(new Vector3(4f, 0f, -3.30f));
                 yield return AimAndUseHere("AN01");
-                yield return Until(() => !busy && State.layer == Reality.B && State.Happened("CH01-T03"), "reception R→B");
-                yield return WalkWithInput(new Vector3(3.35f, 0f, -3.40f));
-                yield return AimAndUseHere("LAN_TALK");
-                yield return Until(() => lanDirector.IsCinematicActive, "Lan cinematic started on fast route");
-                yield return new WaitForSecondsRealtime(0.38f);
-                yield return Tap(Key.Space);
-                yield return Until(() => !busy && !lanDirector.IsCinematicActive && State.Happened("CH01-T04"), "Lan cinematic skipped cleanly");
+                yield return Until(() => !busy && State.layer == Reality.B && State.Happened("CH01-T03") && State.Happened("CH01-T04"), "reception R→B + Empty Chair Twist");
                 yield return WalkWithInput(new Vector3(2.98f, 0f, -2.76f));
                 yield return AimAndUseHere("BOARD");
                 yield return Until(() => !busy && inspector.IsInspecting && ui.IsStandaloneOverlay, "BOARD inspected standalone");

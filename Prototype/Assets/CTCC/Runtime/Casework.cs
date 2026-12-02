@@ -324,6 +324,10 @@ namespace CTCC
                 candidate.layer = Reality.B;
                 candidate.checkpoint = "CH01-CP01";
                 candidate.Remember("CH01-T03");
+                // Director's Cut v2.0 (DEC-V37-AN01-02): Lan's multi-shot RPG talk scene is retired;
+                // her single haunting encounter & Empty Chair Twist resolve atomically inside AN01 Act 1!
+                candidate.Remember("CH01-LAN-NOTICED");
+                candidate.Remember("CH01-T04");
                 next = candidate;
                 return true;
             }

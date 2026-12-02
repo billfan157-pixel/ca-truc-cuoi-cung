@@ -83,6 +83,7 @@ namespace CTCC
         private PhysicalInspector inspector;
         private VoiceDirector voice;
         private LanDirector lanDirector;
+        private AnchorCinematicDirector anchorDirector;
         private GatekeeperCameo gatekeeperCameo;
         private HunterOrderlyAI orderlyAi;
         private AmbientDreadDirector dreadDirector;
@@ -135,6 +136,7 @@ namespace CTCC
         private SceneTarget lmbPendingDragTarget;
         private float lmbHoldStartTime;
         private float lmbHoldDeltaPx;
+        private Vector2 lmbHoldMotion;
         private const float LmbDragHoldSeconds = 0.16f;
         private const float LmbDragMovePixels = 10f;
 
@@ -142,8 +144,10 @@ namespace CTCC
         {
             get
             {
-                if (!live || busy) return InputContext.Pause;
-                if (lanDirector != null && lanDirector.IsCinematicActive) return InputContext.Cinematic;
+                if (!live) return InputContext.Pause;
+                if ((lanDirector != null && lanDirector.IsCinematicActive) ||
+                    (anchorDirector != null && anchorDirector.IsCinematicActive)) return InputContext.Cinematic;
+                if (busy) return InputContext.Pause;
                 if (IsDiegeticPhoneActive) return InputContext.DiegeticPhone;
                 if (IsDiegeticEnvelopeActive) return InputContext.DiegeticEnvelope;
                 if (IsAn02Clipboard3DActive) return InputContext.DiegeticAn02;
@@ -247,7 +251,9 @@ namespace CTCC
             inspector.InspectClosed += id =>
             {
                 dreadDirector?.NotifyInspectorClosed(id);
-                if (State != null) handPresenter?.SyncState(State, scene, hideViewModel: ui.IsModal || (lanDirector != null && lanDirector.IsCinematicActive));
+                if (State != null) handPresenter?.SyncState(State, scene, hideViewModel: ui.IsModal ||
+                    (lanDirector != null && lanDirector.IsCinematicActive) ||
+                    (anchorDirector != null && anchorDirector.IsCinematicActive));
             };
 
             handPresenter = gameObject.AddComponent<HandItemPresenter>();
@@ -282,10 +288,14 @@ namespace CTCC
                 player,
                 ui,
                 () => State,
-                () => !live || busy || ui.IsModal || (inspector != null && inspector.IsInspecting),
+                () => !live || busy || ui.IsModal || (inspector != null && inspector.IsInspecting) ||
+                      (anchorDirector != null && anchorDirector.IsCinematicActive),
                 () => SaveCheckpoint(() => casework.RecordDreadEventAsync(DreadCatalog.B02GlassStudied)),
                 () => SaveCheckpoint(() => casework.RecordLanNoticedAsync()),
                 LanEncounterLine);
+
+            anchorDirector = gameObject.AddComponent<AnchorCinematicDirector>();
+            anchorDirector.Initialize(scene, player, ui, lanDirector, voice, LanEncounterLine);
 
             gatekeeperCameo = gameObject.AddComponent<GatekeeperCameo>();
             gatekeeperCameo.Initialize(scene, voice, player, ui);
@@ -298,8 +308,12 @@ namespace CTCC
 
             dreadDirector = gameObject.AddComponent<AmbientDreadDirector>();
 
-            var saveDirectory = qaFolder == null ? Argument("-ctcc-save") ?? Path.Combine(Application.persistentDataPath, "Patient101")
-                : Path.Combine(Path.GetFullPath(qaFolder), "isolated-save");
+            string captureFolder = Argument("-ctcc-an01-capture");
+            var saveDirectory = qaFolder != null
+                ? Path.Combine(Path.GetFullPath(qaFolder), "isolated-save")
+                : captureFolder != null
+                    ? Path.Combine(Path.GetFullPath(captureFolder), "isolated-save")
+                    : Argument("-ctcc-save") ?? Path.Combine(Application.persistentDataPath, "Patient101");
             saves = new AtomicSaves(saveDirectory);
             transaction = new RealityTransaction(scene, saves);
             transaction.ReadCharge = () => player.BatterySeconds;
@@ -323,7 +337,8 @@ namespace CTCC
                 () => State,
                 () => !live || busy || ui.IsModal || (inspector != null && inspector.IsInspecting) ||
                       (voice != null && voice.IsSpeaking) ||
-                      (lanDirector != null && (lanDirector.IsEncounterRunning || lanDirector.IsCinematicActive)),
+                      (lanDirector != null && (lanDirector.IsEncounterRunning || lanDirector.IsCinematicActive)) ||
+                      (anchorDirector != null && anchorDirector.IsCinematicActive),
                 id => SaveCheckpoint(() => casework.RecordDreadEventAsync(id)),
                 cap => ui.Caption(cap, 4.4f),
                 dreadSeed);
@@ -337,9 +352,14 @@ namespace CTCC
                 if (zone.gatekeeperActor != null) gatekeeperCameo.StopAndHide();
                 if (zone.anActor != null) anDirector.HideImmediately();
                 orderlyAi?.OnZoneUnregistering(zone);
+                if (zone.zoneId == "LOC02") anchorDirector?.InvalidateZoneLightCache();
                 if (zone.zoneId == "LOC03") handPresenter?.ResetWorldBindings();
             };
-            scene.ZoneReloaded += () => ApplyCommitted(State);
+            scene.ZoneReloaded += () =>
+            {
+                anchorDirector?.InvalidateZoneLightCache();
+                ApplyCommitted(State);
+            };
 
             // Pre-warm BOTH R and B regional NavMesh caches + inspection/flashlight PSOs behind startup fade
             // so the very first R->B swap and first 3D document/prop inspect incur zero runtime shader compile hitch!
@@ -387,6 +407,12 @@ namespace CTCC
                 StartCoroutine(Loc02ShotRun(Path.GetFullPath(loc02Shots)));
                 yield break;
             }
+            string an01Capture = Argument("-ctcc-an01-capture");
+            if (an01Capture != null)
+            {
+                StartCoroutine(An01CutsceneCaptureRun(Path.GetFullPath(an01Capture)));
+                yield break;
+            }
             if (qaFolder != null)
             {
                 StartCoroutine(AutomatedVisit());
@@ -420,6 +446,7 @@ namespace CTCC
             if (scene.motion != null)
             {
                 scene.motion.reducedMotion = current.settings.reduceMotion;
+                scene.motion.suppressStormLightning = qaFolder != null || Argument("-ctcc-loc02-shots") != null || Argument("-ctcc-benchmark") != null;
                 if (current.layer != Reality.B)
                 {
                     scene.motion.ClearFanSlowdown();
@@ -427,7 +454,7 @@ namespace CTCC
                 }
             }
             if (scene.realGrade != null && scene.realGrade.profile.TryGet<ColorAdjustments>(out var real))
-                real.postExposure.value = 0.28f + current.settings.visibility * 0.44f;
+                real.postExposure.value = 0.22f + current.settings.visibility * 0.44f;
             if (scene.reportGrade != null && scene.reportGrade.profile.TryGet<ColorAdjustments>(out var report))
                 report.postExposure.value = -0.07f + current.settings.visibility * 0.38f;
 
@@ -440,7 +467,8 @@ namespace CTCC
 
             bool hideHeld = ui.IsModal || (inspector != null && inspector.IsInspecting) ||
                             IsDiegeticPhoneActive || IsDiegeticEnvelopeActive || IsAn02Clipboard3DActive ||
-                            (lanDirector != null && lanDirector.IsCinematicActive);
+                            (lanDirector != null && lanDirector.IsCinematicActive) ||
+                            (anchorDirector != null && anchorDirector.IsCinematicActive);
             handPresenter?.SetReducedMotion(current.settings.reduceMotion);
             handPresenter?.SyncState(current, scene, hideViewModel: hideHeld);
             backpackStage?.SetReducedMotion(current.settings.reduceMotion);
@@ -464,7 +492,8 @@ namespace CTCC
 
         private void RefreshControls()
         {
-            bool cinematic = lanDirector != null && lanDirector.IsCinematicActive;
+            bool cinematic = (lanDirector != null && lanDirector.IsCinematicActive) ||
+                             (anchorDirector != null && anchorDirector.IsCinematicActive);
             bool play = live && !ui.IsModal && !busy && !cinematic && qaFolder == null;
             bool inspectOrDevice = (inspector != null && inspector.IsInspecting) ||
                                    IsDiegeticPhoneActive || IsDiegeticEnvelopeActive ||
@@ -484,18 +513,25 @@ namespace CTCC
             }
             player.LookSuppressed = false;
             player.TorchTemporarilyLowered = scene?.interactables != null && scene.interactables.IsDragging;
-            player.TorchSuppressed = inspectOrDevice;
+            player.TorchSuppressed = inspectOrDevice || cinematic;
             player.CanPlay = play;
             if (casework != null && State != null)
                 handPresenter?.SyncState(State, scene, hideViewModel: !play || inspectOrDevice);
             if (qaFolder != null) return;
-            Cursor.lockState = play ? CursorLockMode.Locked : CursorLockMode.None;
-            Cursor.visible = !play;
-            if (play)
+            bool lockCursor = play || ((cinematic || busy) && live && !ui.IsModal);
+            Cursor.lockState = lockCursor ? CursorLockMode.Locked : CursorLockMode.None;
+            Cursor.visible = !lockCursor;
+            if (lockCursor)
                 cursorSystem?.SetHidden();
             else
                 TickFreeCursor();
             if (!play) cursorWasLocked = false;
+            else if (!cursorWasLocked && Cursor.lockState == CursorLockMode.Locked)
+            {
+                // A released mouse may be pressed afresh as soon as a save returns control.
+                cursorWasLocked = true;
+                waitForLmbRelease = Mouse.current == null || Mouse.current.leftButton.isPressed;
+            }
         }
 
         private readonly List<UnityEngine.EventSystems.RaycastResult> cursorUiHits = new(8);
@@ -614,8 +650,9 @@ namespace CTCC
                 if (!inContext) staffReactions.Clear();
                 if (!inContext || ui.IsModal) CancelStaffReaction();
             }
-            if (!bootReady || !live || busy || ui.IsModal || qaFolder != null ||
-                (lanDirector != null && lanDirector.IsCinematicActive))
+            if (!bootReady || !live || busy || b07GateAttemptRunning || ui.IsModal || qaFolder != null ||
+                (lanDirector != null && lanDirector.IsCinematicActive) ||
+                (anchorDirector != null && anchorDirector.IsCinematicActive))
                 return;
             var keys = Keyboard.current;
             if (keys == null) return;
@@ -624,7 +661,6 @@ namespace CTCC
                 lmbPendingDragTarget = null;
                 if (scene.interactables?.IsDragging == true)
                 {
-                    draggingSeamGate = false;
                     CancelWorldDrag();
                     return;
                 }
@@ -675,7 +711,6 @@ namespace CTCC
             TickWr05GatePerception();
             if (B08EchoController.ShouldManifest(State))
                 scene.B08Echo?.Sync(State, player?.Eye?.transform, scene.atmosphere, Options.reduceMotion, instantForQa: qaFolder != null);
-            if (CheckPreT09GateThreshold(feet)) return;
             if (scene.PedalBin?.HeldOpen == true && (scene.PedalBin.transform.position - feet).sqrMagnitude > 7f)
                 SetPedalBin(false);
             if (!streaming && Time.unscaledTime >= reconcileRegionsAt)
@@ -810,8 +845,13 @@ namespace CTCC
                 Ch03ArchiveAnchor();
                 return;
             }
-            var target = player.Focus(availableTarget);
             var mouse = Mouse.current;
+            if (scene.interactables?.IsDragging == true)
+            {
+                TickWorldDrag(mouse);
+                return;
+            }
+            var target = player.Focus(availableTarget);
             if (target?.id == "MAILBOX" && anchorPressed && State.Happened(E10aParts.MailboxOpened) &&
                 !State.Happened(E10aParts.MailboxPickedUp))
             {
@@ -820,9 +860,8 @@ namespace CTCC
             }
             if (target?.id == "CURTAIN-101" && anchorPressed && scene.interactables?.IsDragging != true)
             {
-                float before = scene.interactables.IntendedOpenness(target.id);
-                scene.interactables.SetCurtainAmount(before < .28f || before > .78f ? .5f : 1f, scene.atmosphere);
-                SaveWorldPose(target.id, before);
+                float before = scene.interactables.GetDragOpenness01(target.id);
+                StartCoroutine(RunWorldPropMotion(target.id, before < .28f || before > .78f ? .5f : 1f, quiet: false));
                 return;
             }
             if (target?.id == "F101" && State.chapter == "CH02" && anchorPressed)
@@ -854,140 +893,7 @@ namespace CTCC
                 return;
             }
 
-            // Phase 2.5 Universal Left-Click Interaction System (Requirement A):
-            // - Zero-bleed guard across cursor lock transitions (ignores held/stale LMB from closing a modal/device)
-            // - Short LMB click = primary interact (full parity with E/K); hold/drag on doors/drawers/curtains/B07 gate = physical drag!
-            bool lmbClickInteract = false;
-            if (mouse != null && Cursor.lockState == CursorLockMode.Locked)
-            {
-                if (!cursorWasLocked)
-                {
-                    cursorWasLocked = true;
-                    waitForLmbRelease = true;
-                    lmbPendingDragTarget = null;
-                }
-                if (waitForLmbRelease)
-                {
-                    if (!mouse.leftButton.isPressed)
-                        waitForLmbRelease = false;
-                }
-                else if (scene.interactables != null && scene.interactables.IsDragging)
-                {
-                    string dragId = scene.interactables.DraggingId;
-                    if (!Application.isFocused &&
-                        InputSystem.settings.backgroundBehavior != InputSettings.BackgroundBehavior.IgnoreFocus)
-                    {
-                        draggingSeamGate = false;
-                        CancelWorldDrag();
-                        return;
-                    }
-                    if (mouse.leftButton.isPressed)
-                    {
-                        float before = scene.interactables.GetDragOpenness01(dragId);
-                        scene.interactables.UpdateDrag(mouse.delta.ReadValue(), scene.atmosphere);
-                        float after = scene.interactables.GetDragOpenness01(dragId);
-                        if (draggingSeamGate)
-                        {
-                            if (after >= 0.45f)
-                            {
-                                draggingSeamGate = false;
-                                scene.interactables.EndDrag(null);
-                                player.LookSuppressed = false;
-                                player.TorchTemporarilyLowered = false;
-                                ExecuteB07GateAttempt();
-                                return;
-                            }
-                            ui.UpdateWorldMarker(player.Eye, target, null, WorldMarkerKind.Drag, "Kéo mạnh cánh cổng ra · Thả để buông tay");
-                            return;
-                        }
-                        if (HospitalScene.Occupied(feet) || dragId == "CHAIR-STAFF" && !scene.interactables.StaffChairClear())
-                            scene.interactables.RestorePose(dragId, before);
-                        ui.UpdateWorldMarker(player.Eye, target, null, WorldMarkerKind.Drag, "Thả để giữ vị trí · Esc để hủy");
-                        return;
-                    }
-                    if (draggingSeamGate)
-                    {
-                        draggingSeamGate = false;
-                        scene.interactables.EndDrag(null);
-                        player.LookSuppressed = false;
-                        player.TorchTemporarilyLowered = false;
-                        if (scene.outerGate?.pivot != null)
-                            scene.interactables.MoveDoor("GATE-CONG", scene.outerGate.pivot, 0f, Options.reduceMotion, scene.atmosphere);
-                        return;
-                    }
-                    float finalOpen = scene.interactables.GetDragOpenness01(dragId);
-                    scene.interactables.EndDrag(scene.atmosphere);
-                    player.LookSuppressed = false;
-                    player.TorchTemporarilyLowered = false;
-                    SaveWorldPose(dragId, dragStartPose);
-                    if (dragId == "DRAWER-DESK" && finalOpen > 0.54f && dragStartPose <= 0.5f)
-                        TryTriggerLanDrawerLook();
-                    else if (dragId == "DRAWER-NURSE" && finalOpen > 0.54f && dragStartPose <= 0.5f)
-                        dreadDirector?.NotifyStaffDrawerForcePull();
-                    return;
-                }
-                else if (lmbPendingDragTarget != null)
-                {
-                    if (!mouse.leftButton.isPressed)
-                    {
-                        // Released cleanly under threshold -> execute crisp single-click toggle/interact!
-                        SceneTarget clickTarget = lmbPendingDragTarget;
-                        lmbPendingDragTarget = null;
-                        if (target != null && target == clickTarget)
-                            lmbClickInteract = true;
-                    }
-                    else
-                    {
-                        lmbHoldDeltaPx += mouse.delta.ReadValue().magnitude;
-                        bool promoteToDrag = (Time.unscaledTime - lmbHoldStartTime) >= LmbDragHoldSeconds ||
-                                             lmbHoldDeltaPx >= LmbDragMovePixels;
-                        if (promoteToDrag && scene.interactables != null)
-                        {
-                            SceneTarget dragTarget = lmbPendingDragTarget;
-                            lmbPendingDragTarget = null;
-                            if (dragTarget.id == "SEAM" && State.chapter == "CH01" && State.Happened("CH01-T08") && !State.Happened("CH01-T09"))
-                            {
-                                if (scene.interactables.BeginDrag("GATE-CONG"))
-                                {
-                                    draggingSeamGate = true;
-                                    dragStartPose = scene.interactables.GetDragOpenness01("GATE-CONG");
-                                    player.LookSuppressed = true;
-                                    player.TorchTemporarilyLowered = true;
-                                    dreadDirector?.NotifyInteraction(0.28f);
-                                    return;
-                                }
-                            }
-                            else if (IsDraggablePhysicalRig(dragTarget.id) && scene.interactables.BeginDrag(dragTarget.id))
-                            {
-                                dragStartPose = scene.interactables.GetDragOpenness01(dragTarget.id);
-                                player.LookSuppressed = true;
-                                player.TorchTemporarilyLowered = true;
-                                dreadDirector?.NotifyInteraction(0.28f);
-                                return;
-                            }
-                        }
-                    }
-                }
-                else if (target != null && mouse.leftButton.wasPressedThisFrame)
-                {
-                    bool draggableNow = IsDraggablePhysicalRig(target.id);
-                    if (draggableNow && scene.interactables != null)
-                    {
-                        lmbPendingDragTarget = target;
-                        lmbHoldStartTime = Time.unscaledTime;
-                        lmbHoldDeltaPx = 0f;
-                    }
-                    else
-                    {
-                        lmbClickInteract = true;
-                    }
-                }
-            }
-            else
-            {
-                cursorWasLocked = false;
-                lmbPendingDragTarget = null;
-            }
+            if (ReadWorldPointer(target, mouse, out bool lmbClickInteract)) return;
 
             UpdateMinimalWorldHud(target, player.BeyondReach);
 
@@ -1253,7 +1159,6 @@ namespace CTCC
                     return "Kiểm tra hộp thư sắt gắn ở trụ cổng bên phải để lấy chìa cổng phụ và phong bì chú Bảy gửi lại (hoặc nhấn [P] mở điện thoại).";
                 if (!State.Happened("CH01-T02")) return "Dùng chìa cổng phụ đang cầm trên tay để mở khóa cổng sắt phía trước.";
                 if (!State.Happened("CH01-T03")) return "Qua sân vào sảnh và giở sổ trực trên quầy tiếp nhận.";
-                if (!State.Happened("CH01-T04")) return "Lại gần quầy và trò chuyện với Lan.";
                 if (!State.Happened("CH01-T05")) return "Xem và nhận bảng kẹp phân công Phòng 101 đặt trên mặt quầy lễ tân.";
                 if (!GateService.G01(State))
                     return tier == 1 ? "Đi dọc hành lang, mở cửa Phòng 101 bên phải để kiểm tra phiếu bàn giao F101."
@@ -1281,14 +1186,11 @@ namespace CTCC
             "CHAIR-STAFF" => State.chapter == "CH01",
             "GATE-CONG" => !State.Happened("CH01-T02"),
             "MAILBOX" => State.chapter == "CH01" && State.layer == Reality.R,
-            "SEAM" => State.Happened("CH01-T08"),
+            "SEAM" => State.Happened("CH01-T08") && !GateService.G08(State),
             "AN01" => State.Happened("CH01-T02") && !(F101SignaturePlaying && NeedsHub()),
             "BOARD" => State.layer == Reality.B && State.chapter == "CH01" && State.Happened("CH01-T03") && !State.Happened("CH01-T05"),
-            "LAN_TALK" => State.layer == Reality.B && State.chapter == "CH01" && State.Happened("CH01-T03") &&
-                !State.Happened("CH01-T08") && !GateService.G01(State) &&
-                scene.LanActor != null && scene.LanActor.gameObject.activeInHierarchy &&
-                (!State.Happened("CH01-T04") || NextLanReflection() != null),
-            "LAN_EMPTY_DESK" => State.layer == Reality.B && State.chapter == "CH01" && GateService.G01(State) && !State.Happened("CH01-T08"),
+            "LAN_TALK" => false,
+            "LAN_EMPTY_DESK" => State.layer == Reality.B && State.chapter == "CH01" && State.Happened("CH01-T04") && !State.Happened("CH01-T08"),
             "COMPARE_CLIP_AN02" => State.layer == Reality.B && State.chapter is ("CH01" or "CH02") && casework.CanRevise,
             "COMPARE_DESK_STAFF" => State.layer == Reality.B && State.chapter is ("CH01" or "CH02"),
             "COMPARE_DESK_RECEPTION" => State.Happened("CH01-T02") && State.chapter is ("CH01" or "CH02"),
@@ -1326,6 +1228,7 @@ namespace CTCC
             "CH05_HANDOFF" => State.chapter == "CH05" && State.layer == Reality.R && GateService.G05(State),
             "LOC08_RECOVERY_DESK" => State.chapter is ("CH05" or "CH06") && State.layer == Reality.R && GateService.G05(State),
             Ch01FieldObjects.BinInterior => State.chapter == "CH01" && scene.PedalBin?.CanSeeInside == true,
+            _ when Ch01InteractiveFixtures.IsFixture(target.id) => scene.Fixtures != null && scene.Fixtures.IsAvailable(target.id, State),
             _ when target.fieldObject != null => target.fieldObject.Observation.AllowsChapter(State.chapter) &&
                 target.fieldObject.Observation.AllowsLayer(State.layer) &&
                 (target.fieldObject.Drawer == null || scene.interactables?.IsDrawerOpen(target.fieldObject.Drawer) == true),
@@ -1348,6 +1251,7 @@ namespace CTCC
                     }
                     break;
                 case "STAIRWELL":
+                    scene.interactables?.RattleDoor("STAIRWELL", scene.atmosphere, source != null ? source.position : player.Feet + player.transform.forward * 0.9f);
                     ui.Caption("Cầu thang lên Khu B đã bị rào chắn và khóa xích trước ngày tháo dỡ.", 4.5f, true);
                     break;
                 case "DOOR-101":
@@ -1379,10 +1283,7 @@ namespace CTCC
                     InteractComparisonSurface(id);
                     break;
                 case "BOARD":
-                    if (!State.Happened("CH01-T04"))
-                        ui.Caption("Lan đang ở ngay quầy — nên nói chuyện với cô ấy trước khi cầm bảng kẹp.", 3.6f, true);
-                    else
-                        InspectBoardBeforeAccept(source);
+                    InspectBoardBeforeAccept(source);
                     break;
                 case "AN01":
                     if (NeedsHub() && State.chapter == "CH01") Hub(source);
@@ -1465,6 +1366,11 @@ namespace CTCC
                             "Transfer", null, new ActionChoice("Đọc dòng gạch xóa", Ch02ReadTransferNote));
                     break;
                 case "G02":
+                    if (!GateService.G02(State))
+                    {
+                        string erDoorId = player.Feet.x < 2.2f ? "GATE-CAPCUU-B" : "GATE-CAPCUU";
+                        scene.interactables?.RattleDoor(erDoorId, scene.atmosphere, source != null ? source.position : new Vector3(4f, 1.2f, 15.9f));
+                    }
                     ui.Caption(GateService.G02(State)
                         ? "Cửa cấp cứu đã mở."
                         : State.chapter == "CH01"
@@ -1566,6 +1472,14 @@ namespace CTCC
                 case "E04_E07":
                     Ch04Morgue();
                     break;
+                default:
+                    if (Ch01InteractiveFixtures.IsFixture(id) && scene.Fixtures != null)
+                    {
+                        Vector3 at = source != null ? source.position : player.Feet + Vector3.up * 1.2f;
+                        scene.Fixtures.Trigger(id, at, State, Options, scene.atmosphere, scene.motion,
+                            (text, sec, important) => ui.Caption(text, sec, important));
+                    }
+                    break;
             }
         }
 
@@ -1608,25 +1522,23 @@ namespace CTCC
                 ui.Caption("Lại gần sổ trực trên quầy.", 2.7f, true);
                 return;
             }
-            if (source != null) scene.atmosphere?.From("paperFlip", source.position, 0.6f);
-            if (collapsingR)
-            {
-                scene.atmosphere?.From("breakerCut", new Vector3(1.5f, 2.2f, -3.2f));
-                scene.atmosphere?.PulseAmbienceDip(1.4f, 0.22f);
-                scene.atmosphere?.SetPenWriting(false, Vector3.zero);
-            }
 
-            TransitionAsync(() => casework.AtHubAsync(player.Feet), false, () =>
+            if (enteringB)
             {
-                dreadDirector?.NotifyMajorBeatQuietWindow(12f);
-                if (enteringB)
+                StartAn01Transition(AnchorTransitionKind.An01EnterB_T03, () => casework.AtHubAsync(player.Feet), () =>
                 {
+                    dreadDirector?.NotifyMajorBeatQuietWindow(12f);
                     // Pha 1 complete: Lan sits quietly at the reception desk writing (CH01_PenWrite loop).
                     // Pha 2 (scripted recognition) & Pha 3 (player-initiated cinematic via LAN_TALK) unfold naturally!
-                    ui.Caption("[Ánh đèn hành lang sáng ấm lên; phía trong quầy vang nhẹ tiếng ngòi bút lướt trên giấy.]", 4.2f);
-                }
-                else if (collapsingR)
+                });
+                return;
+            }
+
+            if (collapsingR)
+            {
+                StartAn01Transition(AnchorTransitionKind.An01CollapseR_T08, () => casework.AtHubAsync(player.Feet), () =>
                 {
+                    dreadDirector?.NotifyMajorBeatQuietWindow(12f);
                     lanDirector?.StopEncounter(false);
                     scene.atmosphere?.SetPenWriting(false, Vector3.zero);
                     // Core 04 / Core 06 B06: guarantee >= 120s flashlight floor on collapse return to dark 2012 R.
@@ -1634,19 +1546,87 @@ namespace CTCC
                     scene.atmosphere?.SetReturnWalkRainScale(0.94f);
                     handPresenter?.SyncState(State, scene, hideViewModel: false);
                     PresentLine("CH01-D13", 1, "B06");
-                    if (Options.captions)
-                        ui.Caption("[Ánh đèn hành lang vụt tắt. Mưa đêm 2012 lại dội xuống khoảng sân trước quầy trực trống lạnh.]", 4.4f);
-                }
-                else if (startingCh02)
+                });
+                return;
+            }
+
+            if (startingCh02)
+            {
+                StartAn01Transition(AnchorTransitionKind.An01HandoffCh02_T10, () => casework.AtHubAsync(player.Feet), () =>
                 {
+                    dreadDirector?.NotifyMajorBeatQuietWindow(12f);
                     scene.atmosphere?.SetReturnWalkRainScale(1f);
                     handPresenter?.SyncState(State, scene, hideViewModel: false);
                     WritePlaytestTelemetryIfEnabled();
                     ui.ShowChapterCard("CHƯƠNG 02  ·  17.11.2012", "PHÒNG BỆNH TRỐNG", 4.6f);
                     scene.atmosphere?.From("phoneBuzz", scene.PhoneAnchor != null ? scene.PhoneAnchor.transform.position : new Vector3(1.8f, 1.2f, -3.2f));
                     PresentLine("CH02-D01");
-                }
+                });
+                return;
+            }
+
+            if (source != null) scene.atmosphere?.From("paperFlip", source.position, 0.6f);
+            TransitionAsync(() => casework.AtHubAsync(player.Feet), false, () =>
+            {
+                dreadDirector?.NotifyMajorBeatQuietWindow(12f);
             });
+        }
+
+        internal Coroutine StartAn01Transition(
+            AnchorTransitionKind kind,
+            Func<Task<CommitResult>> applyAsync,
+            Action after = null,
+            bool? overrideFastPath = null,
+            Action<string> onBeatMarker = null)
+        {
+            if (busy) return null;
+            return StartCoroutine(WhileAn01TransitionAsync(kind, applyAsync, after, overrideFastPath, onBeatMarker));
+        }
+
+        private IEnumerator WhileAn01TransitionAsync(
+            AnchorTransitionKind kind,
+            Func<Task<CommitResult>> applyAsync,
+            Action after,
+            bool? overrideFastPath,
+            Action<string> onBeatMarker)
+        {
+            busy = true;
+            ui.Close();
+            RefreshControls();
+            while (savingDialogue) yield return null;
+
+            bool useFastPath = overrideFastPath ?? (qaFolder != null || Argument("-ctcc-input-qa") != null);
+            CommitResult outcome = CommitResult.SaveUnavailable;
+
+            if (anchorDirector != null)
+            {
+                scene.Fixtures?.RestoreCanonicalLightsForCutscene();
+                // Act 1 & Act 2 suppress headlamp during authored cinema camera takeover; Act 3 (CH01-T10)
+                // keeps Minh's real volumetric flashlight ON over the diegetic ink-bleed ledger & dark corridor!
+                if (!useFastPath && !Options.reduceMotion && !Options.disableCameraAssist &&
+                    kind != AnchorTransitionKind.An01HandoffCh02_T10)
+                    player.TorchSuppressed = true;
+                yield return anchorDirector.PlayAn01Transition(
+                    kind,
+                    State,
+                    Options,
+                    useFastPath,
+                    applyAsync,
+                    r => outcome = r,
+                    onBeatMarker);
+            }
+            else
+            {
+                var task = applyAsync();
+                while (!task.IsCompleted) yield return null;
+                outcome = task.IsFaulted ? CommitResult.SaveUnavailable : task.GetAwaiter().GetResult();
+            }
+
+            busy = false;
+            handPresenter?.SyncState(State, scene, hideViewModel: false);
+            RefreshControls();
+            if (Report(outcome))
+                after?.Invoke();
         }
 
         [Serializable]
@@ -2106,7 +2086,6 @@ namespace CTCC
                 ? !State.Happened(E10aParts.MailboxPickedUp) ? "Kiểm tra hộp thư sắt ngoài trụ cổng."
                 : !State.Happened("CH01-T02") ? "Mở cổng phụ."
                 : !State.Happened("CH01-T03") ? "Tới bàn trực phía trong sảnh."
-                : !State.Happened("CH01-T04") ? "Nói chuyện với Lan tại quầy tiếp nhận."
                 : !State.Happened("CH01-T05") ? "Nhận bảng kẹp phân công tại quầy."
                 : !GateService.G01(State) ? "Kiểm tra Phòng 101 và xử lý phiếu."
                 : !State.Happened("CH01-T08") ? "Mang phiếu về sổ trực."

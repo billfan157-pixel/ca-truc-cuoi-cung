@@ -135,12 +135,18 @@ namespace CTCC.Editor
             Box("Motorbike collider", new Vector3(1.45f, 0.55f, -22.25f), new Vector3(0.82f, 1.10f, 1.95f),
                 Mat("Black"), perm, solid: true).GetComponent<Renderer>().enabled = false;
             staticArchitecture.Add(bike);
-            // Soft amber motorbike headlamp cone sweeping across wet asphalt & outer gate bars!
-            var headlamp = Lamp("Motorbike headlamp cone", LightType.Spot, new Vector3(1.85f, 0.96f, -21.75f), 5.8f, 12.0f,
-                new Color(1.0f, 0.88f, 0.62f), realRoot, shadow: false);
+            // Shadow-casting warm amber motorbike headlamp cone sweeping across wet asphalt & casting iron gate bar shadows!
+            var headlamp = Lamp("Motorbike headlamp cone", LightType.Spot, new Vector3(1.85f, 0.96f, -21.75f), 7.4f, 13.5f,
+                new Color(1.0f, 0.86f, 0.58f), realRoot, shadow: art);
             headlamp.transform.LookAt(new Vector3(4.35f, 0.25f, -18.8f));
-            headlamp.spotAngle = 56f;
+            headlamp.spotAngle = 58f;
             headlamp.innerSpotAngle = 24f;
+            headlamp.shadowStrength = 0.86f;
+            headlamp.shadowBias = 0.024f;
+            headlamp.shadowNormalBias = 0.16f;
+            // Subtle cool sky reflection rim under motorbike tires & wet tarmac so C03 feels physically grounded!
+            Lamp("Exterior motorbike tarmac rim R", LightType.Point, new Vector3(1.85f, 0.56f, -22.95f), 0.92f, 4.4f,
+                new Color(0.46f, 0.66f, 0.86f), realRoot);
 
             // Hero Cycles-Baked Curved Vietnamese Hospital Terrazzo Courtyard Benches (fine aggregate + An Sinh 1987 stencil!)
             staticArchitecture.Add(PlaceBlenderModel("CTCC_PROP_TerrazzoBench", perm, new Vector3(-1.35f, 0f, -13.2f), 90f, pairRB: true, castShadows: true));
@@ -346,7 +352,7 @@ namespace CTCC.Editor
 
         private B08EchoController BuildB08PerceptualEcho(Transform perm)
         {
-            var echoHolder = PlaceBlenderModel("CTCC_VFX_B08Echo", perm, new Vector3(2.02f, 1.125f, -3.24f), 0f,
+            var echoHolder = PlaceBlenderModel("CTCC_VFX_B08Echo", perm, new Vector3(1.726f, 1.152f, -3.40f), 0f,
                 pairRB: false, castShadows: false);
             echoHolder.name = "B08_PerceptualEcho";
 
@@ -358,16 +364,16 @@ namespace CTCC.Editor
             foreach (var r in echoHolder.GetComponentsInChildren<Renderer>(true))
             {
                 r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-                r.receiveShadows = false;
+                r.receiveShadows = true;
                 if (r.gameObject.name.Contains("TrayImprint")) trayRend = r;
-                else if (r.gameObject.name.Contains("GlassImprint")) glassRend = r;
-                else if (r.gameObject.name.Contains("CounterAura")) haloRend = r;
+                else if (r.gameObject.name.Contains("GlassImprint")) { glassRend = r; r.enabled = false; }
+                else if (r.gameObject.name.Contains("CounterAura")) { haloRend = r; r.enabled = false; }
             }
 
-            var echoShader = Shader.Find("CTCC/PerceptualEcho") ?? Shader.Find("CTCC/ApparitionSoft");
+            var echoShader = Shader.Find("CTCC/PerceptualEcho") ?? Shader.Find("Universal Render Pipeline/Lit");
             if (!AssetDatabase.IsValidFolder($"{Root}/Art/Materials"))
                 AssetDatabase.CreateFolder($"{Root}/Art", "Materials");
-            Material MakeEchoMat(string matName, string texName, Color tint, Color rim, float pulseSpeed, float driftAmp, float feather)
+            Material MakeEchoMat(string matName, string texName, Color tint, float wetGloss)
             {
                 string path = $"{Root}/Art/Materials/{matName}.mat";
                 var existing = AssetDatabase.LoadAssetAtPath<Material>(path);
@@ -379,68 +385,31 @@ namespace CTCC.Editor
                     var tex = AssetDatabase.LoadAssetAtPath<Texture2D>($"{Root}/Art/Textures/{texName}.png");
                     if (tex != null) mat.SetTexture("_BaseMap", tex);
                 }
-                else
-                {
-                    mat.SetTexture("_BaseMap", Texture2D.whiteTexture);
-                }
                 mat.SetColor("_BaseColor", tint);
-                mat.SetColor("_RimColor", rim);
                 mat.SetFloat("_Alpha", 0.0f);
-                mat.SetFloat("_RimPower", 2.0f);
-                mat.SetFloat("_PulseSpeed", pulseSpeed);
-                mat.SetFloat("_DriftAmp", driftAmp);
-                mat.SetFloat("_EdgeFeather", feather);
+                mat.SetFloat("_InkBleed", 1.0f);
+                mat.SetFloat("_WetGloss", wetGloss);
                 mat.SetFloat("_ReduceMotion", 0.0f);
                 if (existing == null) AssetDatabase.CreateAsset(mat, path);
                 else EditorUtility.SetDirty(mat);
                 return mat;
             }
 
-            var trayA = MakeEchoMat("CTCC_B08Echo_Tray_A", "EchoB08_Affirmed",
-                new Color(0.86f, 0.94f, 0.95f, 0.92f), new Color(0.76f, 0.95f, 0.96f, 1f), 0.85f, 0.004f, 0.12f);
-            var trayB = MakeEchoMat("CTCC_B08Echo_Tray_B", "EchoB08_Unverified",
-                new Color(0.96f, 0.90f, 0.78f, 0.92f), new Color(0.98f, 0.88f, 0.68f, 1f), 1.05f, 0.005f, 0.12f);
-            var trayC = MakeEchoMat("CTCC_B08Echo_Tray_C", "EchoB08_Refuted",
-                new Color(0.92f, 0.92f, 0.88f, 0.94f), new Color(0.92f, 0.74f, 0.66f, 1f), 0.95f, 0.005f, 0.12f);
+            var trayA = MakeEchoMat("CTCC_B08Echo_Tray_A", "EchoB08_Affirmed", new Color(0.95f, 0.96f, 0.98f, 0.96f), 0.34f);
+            var trayB = MakeEchoMat("CTCC_B08Echo_Tray_B", "EchoB08_Unverified", new Color(0.96f, 0.93f, 0.88f, 0.96f), 0.36f);
+            var trayC = MakeEchoMat("CTCC_B08Echo_Tray_C", "EchoB08_Refuted", new Color(0.98f, 0.94f, 0.92f, 0.98f), 0.42f);
 
-            var glassA = MakeEchoMat("CTCC_B08Echo_Glass_A", "EchoB08_Glass_Affirmed",
-                new Color(0.82f, 0.92f, 0.95f, 0.86f), new Color(0.76f, 0.94f, 0.98f, 1f), 0.75f, 0.004f, 0.16f);
-            var glassB = MakeEchoMat("CTCC_B08Echo_Glass_B", "EchoB08_Glass_Unverified",
-                new Color(0.95f, 0.88f, 0.74f, 0.84f), new Color(0.98f, 0.86f, 0.66f, 1f), 0.95f, 0.005f, 0.16f);
-            var glassC = MakeEchoMat("CTCC_B08Echo_Glass_C", "EchoB08_Glass_Refuted",
-                new Color(0.90f, 0.90f, 0.86f, 0.88f), new Color(0.94f, 0.74f, 0.64f, 1f), 0.88f, 0.005f, 0.16f);
+            if (trayRend != null) trayRend.sharedMaterial = trayC;
 
-            var haloMat = MakeEchoMat("CTCC_B08Echo_Halo", null,
-                new Color(0.78f, 0.90f, 0.90f, 0.36f), new Color(0.84f, 0.96f, 0.95f, 1f), 0.65f, 0.006f, 0.34f);
-
-            if (trayRend != null) trayRend.sharedMaterial = trayB;
-            if (glassRend != null) glassRend.sharedMaterial = glassB;
-            if (haloRend != null) haloRend.sharedMaterial = haloMat;
-
-            // Gentle zero-shadow local perceptual fill light at the pass-through aperture (0 GPU shadow overhead).
-            var lightGo = new GameObject("B08EchoFillLight");
-            lightGo.transform.SetParent(echoHolder.transform, false);
-            lightGo.transform.localPosition = new Vector3(0.26f, 0.36f, 0.0f);
-            var fillLight = lightGo.AddComponent<Light>();
-            fillLight.type = LightType.Point;
-            fillLight.range = 2.45f;
-            fillLight.intensity = 0.56f;
-            fillLight.color = new Color(0.84f, 0.90f, 0.88f);
-            fillLight.shadows = LightShadows.None;
-            fillLight.enabled = false;
-
+            // AAA v3.0 (DEC-V37-AN01-03): zero neon fill light — lit organically by Minh's real flashlight!
             var ctrl = echoHolder.AddComponent<B08EchoController>();
             ctrl.trayRenderer = trayRend;
             ctrl.glassRenderer = glassRend;
             ctrl.haloRenderer = haloRend;
-            ctrl.echoFillLight = fillLight;
+            ctrl.echoFillLight = null;
             ctrl.trayAffirmedMat = trayA;
             ctrl.trayUnverifiedMat = trayB;
             ctrl.trayRefutedMat = trayC;
-            ctrl.glassAffirmedMat = glassA;
-            ctrl.glassUnverifiedMat = glassB;
-            ctrl.glassRefutedMat = glassC;
-            ctrl.haloMat = haloMat;
 
             echoHolder.SetActive(false);
             return ctrl;

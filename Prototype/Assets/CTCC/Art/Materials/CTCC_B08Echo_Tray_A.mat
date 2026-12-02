@@ -32,11 +32,12 @@ Material:
     - _Alpha: 0
     - _DriftAmp: 0.004
     - _EdgeFeather: 0.12
+    - _InkBleed: 1
     - _PulseSpeed: 0.85
     - _ReduceMotion: 0
     - _RimPower: 2
     m_Colors:
-    - _BaseColor: {r: 0.86, g: 0.94, b: 0.95, a: 0.92}
+    - _BaseColor: {r: 0.95, g: 0.96, b: 0.98, a: 0.96}
     - _RimColor: {r: 0.76, g: 0.95, b: 0.96, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

@@ -248,13 +248,15 @@ namespace CTCC
                 snapshot.chapter == "CH01" && snapshot.layer == Reality.B &&
                 snapshot.Happened("CH01-T05") && !snapshot.Happened("CH01-T06"))
                 effectiveRoomPose = 0.13f; // Unlocked ajar after BOARD pickup — Minh pushes/drags DOOR-101 to step inside!
-            // Core v3.6.2 (DEC-V361-CH01-01 / B06): outer gate NEVER relocks or latches shut after T08 collapse!
-            // Post-T09 exit restriction is handled strictly by WR05 swept-boundary projection (zero seamBlocker collider).
+            // DEC-V37-AN01-03 (CH01 AAA Cutscene Upgrade): Act 2 (CH01-T08) physically slams & latches the outer
+            // iron gate shut until GateService.G08 opens in CH08; WR05 swept-boundary remains active as a redundant
+            // anti-sequence-break safety layer alongside the latched physical iron gate.
+            bool gateLatched = snapshot.Happened("CH01-T08") && !GateService.G08(snapshot);
             scene.Present(snapshot.layer == Reality.B, (int)snapshot.f101.current,
                 snapshot.Happened("CH01-T02"), snapshot.Happened("CH01-T05"),
                 snapshot.Has("E12"), GateService.G02(snapshot),
                 snapshot.layer == Reality.M, GateService.G03(snapshot), snapshot.chapter is ("CH04" or "CH05"), deferF101Visuals,
-                effectiveRoomPose, b07GateLatched: false, memoryS1Discharge: RegionStreamer.IsS1DischargeMemory(snapshot));
+                effectiveRoomPose, b07GateLatched: gateLatched, memoryS1Discharge: RegionStreamer.IsS1DischargeMemory(snapshot));
             if (restoreProps && scene.interactables != null)
             {
                 foreach (var pose in snapshot.sceneProps)

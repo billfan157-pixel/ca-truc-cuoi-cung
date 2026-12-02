@@ -54,6 +54,34 @@ namespace CTCC
             if (pivot != null)
                 pivot.localRotation = Quaternion.Euler(0, open ? openAngle : 0, 0);
         }
+
+        // Fit the legacy ward/staff hinge inside the bearing while keeping the closed leaf in place.
+        public void FitSwingClearance()
+        {
+            if (pivot == null || Mathf.Abs(openAngle) <= 90f) return;
+            BoxCollider leaf = Array.Find(pivot.GetComponentsInChildren<BoxCollider>(true),
+                box => !box.isTrigger && box.gameObject.layer == HospitalScene.SolidLayer);
+            if (leaf == null || leaf.transform == pivot) return;
+
+            Vector3 axis = pivot.InverseTransformPoint(leaf.transform.TransformPoint(leaf.center));
+            axis.y = 0f;
+            if (axis.sqrMagnitude < .001f) return;
+            axis.Normalize();
+            Vector3 bearingOffset = axis * .04f;
+            // A box has a square corner where the hinge barrel curves away from the jamb.
+            Vector3 trim = leaf.transform.InverseTransformVector(pivot.TransformVector(axis * .035f));
+            int longAxis = Mathf.Abs(trim.x) >= Mathf.Abs(trim.z) ? 0 : 2;
+            var size = leaf.size;
+            var center = leaf.center;
+            size[longAxis] -= Mathf.Abs(trim[longAxis]);
+            center[longAxis] += trim[longAxis] * .5f;
+            leaf.size = size;
+            leaf.center = center;
+            for (int i = 0; i < pivot.childCount; i++) pivot.GetChild(i).localPosition -= bearingOffset;
+            pivot.localPosition += Vector3.Scale(bearingOffset, pivot.localScale);
+            openAngle = Mathf.Sign(openAngle) * 90f;
+            Set(isOpen);
+        }
     }
 
     /// <summary>
@@ -126,7 +154,12 @@ namespace CTCC
         public Transform LanStepOutPoint { get; private set; }
         public GameObject ReceptionGlassSilhouette { get; private set; }
         public GameObject ReceptionBoard { get; private set; }
+        public Transform ReceptionHandset { get; private set; }
+        public Transform ReceptionDeskPen { get; private set; }
         public B08EchoController B08Echo { get; private set; }
+        public Transform An01TurningPage { get; private set; }
+        public Transform[] An01TurningPageBones { get; private set; } = Array.Empty<Transform>();
+        public Transform An01GlassHand { get; private set; }
         public GameObject TrolleyShadowProp { get; private set; }
         public GameObject SpareBatteryProp { get; private set; }
         public Light[] EmergencyRedLights { get; private set; } = Array.Empty<Light>();
@@ -138,6 +171,7 @@ namespace CTCC
 
         [SerializeField] private Bounds navigationBounds = new(new Vector3(8, 3.6f, 20), new Vector3(92, 22, 108));
         [NonSerialized] public bool smoothPresentation;
+        public Ch01InteractiveFixtures Fixtures { get; private set; }
 
         private readonly List<ZoneRegion> registeredZones = new();
         private readonly HashSet<string> loading = new(StringComparer.Ordinal);
@@ -315,6 +349,11 @@ namespace CTCC
         private void Awake()
         {
             Instance = this;
+            if (!IsAdditiveMode)
+            {
+                if (roomDoor?.pivot != null) ConfigureInteractiveDoor("DOOR-101", roomDoor);
+                if (staffCrossDoor?.pivot != null) ConfigureInteractiveDoor("DOOR-STAFF", staffCrossDoor);
+            }
             if (bed4TubeLight != null) bed4TubeBaseIntensity = bed4TubeLight.intensity;
             SubscribeRenderBudget();
             RebuildPadLookup();
@@ -482,7 +521,12 @@ namespace CTCC
             registeredZones.Add(region);
             zonesById[region.zoneId] = region;
             RegisterPerformanceEntries(region);
-            if (Application.isPlaying) RegisterChapterOneFieldObjects(region);
+            if (Application.isPlaying)
+            {
+                RegisterChapterOneFieldObjects(region);
+                if (Fixtures == null) Fixtures = gameObject.GetComponent<Ch01InteractiveFixtures>() ?? gameObject.AddComponent<Ch01InteractiveFixtures>();
+                Fixtures.RegisterZone(region);
+            }
 
             // Bind zone-owned doors, dynamic rigs, characters, audio anchors and motion
             if (region.outerGate != null && region.outerGate.pivot != null)
@@ -536,8 +580,16 @@ namespace CTCC
                 staffCrossDoor = region.staffCrossDoor;
                 ConfigureInteractiveDoor("DOOR-STAFF", staffCrossDoor);
             }
-            if (region.emergencyDoorA != null && region.emergencyDoorA.pivot != null) emergencyDoorA = region.emergencyDoorA;
-            if (region.emergencyDoorB != null && region.emergencyDoorB.pivot != null) emergencyDoorB = region.emergencyDoorB;
+            if (region.emergencyDoorA != null && region.emergencyDoorA.pivot != null)
+            {
+                emergencyDoorA = region.emergencyDoorA;
+                ConfigureInteractiveDoor("GATE-CAPCUU", emergencyDoorA);
+            }
+            if (region.emergencyDoorB != null && region.emergencyDoorB.pivot != null)
+            {
+                emergencyDoorB = region.emergencyDoorB;
+                ConfigureInteractiveDoor("GATE-CAPCUU-B", emergencyDoorB);
+            }
             if (region.archiveExitDoor != null && region.archiveExitDoor.pivot != null) archiveExitDoor = region.archiveExitDoor;
             if (region.s1DischargeDoor?.pivot != null) s1DischargeDoor = region.s1DischargeDoor;
             if (region.s1DischargeSalvage != null) s1DischargeSalvage = region.s1DischargeSalvage;
@@ -575,7 +627,13 @@ namespace CTCC
             if (region.spareBatteryProp != null) SpareBatteryProp = region.spareBatteryProp;
             if (region.receptionGlassSilhouette != null) ReceptionGlassSilhouette = region.receptionGlassSilhouette;
             if (region.receptionBoard != null) ReceptionBoard = region.receptionBoard;
+            if (region.receptionHandset != null) ReceptionHandset = region.receptionHandset;
+            if (region.receptionDeskPen != null) ReceptionDeskPen = region.receptionDeskPen;
             if (region.b08Echo != null) B08Echo = region.b08Echo;
+            if (region.an01TurningPage != null) An01TurningPage = region.an01TurningPage;
+            if (region.an01TurningPageBones != null && region.an01TurningPageBones.Length > 0)
+                An01TurningPageBones = region.an01TurningPageBones;
+            if (region.an01GlassHand != null) An01GlassHand = region.an01GlassHand;
             if (region.trolleyShadowProp != null) TrolleyShadowProp = region.trolleyShadowProp;
             if (region.cabinet != null)
             {
@@ -641,6 +699,7 @@ namespace CTCC
                 zonesById.Remove(region.zoneId);
             motion?.Unregister(region.movingFans, region.livingTubes, region.movingCloth);
             atmosphere?.UnregisterZoneLoops(region.roomLoops);
+            Fixtures?.UnregisterZone(region);
             ClearOwned(ref outerGate, region.outerGate);
             ClearOwned(ref roomDoor, region.roomDoor);
             ClearOwned(ref staffCrossDoor, region.staffCrossDoor);
@@ -680,7 +739,15 @@ namespace CTCC
             if (SpareBatteryProp == region.spareBatteryProp) SpareBatteryProp = null;
             if (ReceptionGlassSilhouette == region.receptionGlassSilhouette) ReceptionGlassSilhouette = null;
             if (ReceptionBoard == region.receptionBoard) ReceptionBoard = null;
+            if (ReceptionHandset == region.receptionHandset) ReceptionHandset = null;
+            if (ReceptionDeskPen == region.receptionDeskPen) ReceptionDeskPen = null;
             if (B08Echo == region.b08Echo) B08Echo = null;
+            if (An01TurningPage == region.an01TurningPage)
+            {
+                An01TurningPage = null;
+                An01TurningPageBones = Array.Empty<Transform>();
+            }
+            if (An01GlassHand == region.an01GlassHand) An01GlassHand = null;
             if (TrolleyShadowProp == region.trolleyShadowProp) TrolleyShadowProp = null;
             if (LanActor == region.lanActor) LanActor = null;
             if (GatekeeperActor == region.gatekeeperActor) GatekeeperActor = null;
@@ -774,6 +841,7 @@ namespace CTCC
 
         private void ConfigureInteractiveDoor(string id, DoorPose door)
         {
+            if (id is "DOOR-101" or "DOOR-STAFF") door.FitSwingClearance();
             interactables?.ConfigureDoor(id, door.pivot, door.isOpen ? door.openAngle : 0f, door.openAngle);
             if (!Application.isPlaying) return;
             var target = door.pivot.GetComponentInChildren<SceneTarget>();
@@ -795,6 +863,10 @@ namespace CTCC
                     if (point.id == "F101") clipboardTarget = point;
                 }
             var models = region.GetComponentsInChildren<Transform>(true);
+            if (region.zoneId is "LOC01" or "LOC03")
+                foreach (var model in models)
+                    if (model.name == ShallowWaterPatch.SurfaceName && !model.TryGetComponent<ShallowWaterPatch>(out _))
+                        model.gameObject.AddComponent<ShallowWaterPatch>();
             foreach (var item in Ch01FieldObjects.All)
             {
                 if (!item.WorldInteractive) continue;
@@ -1242,12 +1314,12 @@ namespace CTCC
             }
             else
             {
-                // Sculpted chiaroscuro R (2012) moonlight ambient — deep horror shadow weight paired with RenderGraph height-fog!
-                RenderSettings.ambientSkyColor = new Color(.165f, .225f, .262f);
-                RenderSettings.ambientEquatorColor = new Color(.115f, .148f, .166f);
-                RenderSettings.ambientGroundColor = new Color(0.048f, 0.050f, 0.046f);
-                RenderSettings.fogColor = new Color(0.056f, 0.092f, 0.118f);
-                RenderSettings.fogDensity = 0.0048f;
+                // Sculpted AAA horror chiaroscuro R (2012) moonlight ambient — balanced with RenderGraph height-fog (zero double-fog wash!)
+                RenderSettings.ambientSkyColor = new Color(.138f, .196f, .238f);
+                RenderSettings.ambientEquatorColor = new Color(.096f, .128f, .148f);
+                RenderSettings.ambientGroundColor = new Color(0.038f, 0.042f, 0.040f);
+                RenderSettings.fogColor = new Color(0.032f, 0.058f, 0.078f);
+                RenderSettings.fogDensity = 0.0022f;
             }
 
             // Mode 2: Dual-Scenario Pre-Baked LightProbes SH L2 (atomic 0.05 ms swap on R<->B!)

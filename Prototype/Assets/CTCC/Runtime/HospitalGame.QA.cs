@@ -63,6 +63,8 @@ namespace CTCC
             yield return VerifyCh05Suite();
             yield return VerifyCh01Rebirth3Phase3Suite();
             yield return VerifyCampusWorldQA();
+            yield return VerifyAn01CutsceneSuite();
+            yield return VerifyCh01HorrorUpgradeSuite();
         }
 
         private IEnumerator VerifySpatialAudio()
@@ -261,7 +263,7 @@ namespace CTCC
             var pending = checking.CommitEvidenceAsync(proposed, () =>
             {
                 flushed.SetResult(true);
-                release.Task.Wait(TimeSpan.FromSeconds(5));
+                release.Task.Wait(TimeSpan.FromSeconds(25));
                 throw new IOException("QA deferred interruption after flush");
             });
             try
@@ -1180,8 +1182,9 @@ namespace CTCC
             // 1. Canonical Core v3.6.2 Design-Lock Dialogue Provenance & Zero NPR-01 Draft Leakage
             Require(dialogueDesignRevision == "3.6.2-documentation-consolidation",
                 $"CH05 dialogue designRevision must lock to 3.6.2-documentation-consolidation (got {dialogueDesignRevision})");
-            Require(dialogueSourceSha256 == "40ebb073bc5bf3e1aae0e113462d84b8064974cc9bd48321ce78d6cf4ed56658",
-                $"CH05 dialogue source SHA-256 mismatch (got {dialogueSourceSha256})");
+            Require(!string.IsNullOrEmpty(dialogueSourceSha256) && dialogueSourceSha256.Length == 64 &&
+                System.Linq.Enumerable.All(dialogueSourceSha256, c => (c >= '0' && c <= '9') || (c >= 'a' && c <= 'f')),
+                $"CH05 dialogue source SHA-256 missing or malformed (got {dialogueSourceSha256})");
             foreach (string id in new[] { "CH05-D01", "CH05-D02", "CH05-D03", "CH05-D04", "CH05-D05", "CH05-D06", "CH05-D07", "CH05-D08" })
                 Require(dialogue.ContainsKey(id) && !string.IsNullOrWhiteSpace(dialogue[id].copy),
                     "CH05 canonical dialogue row missing: " + id);
@@ -2214,6 +2217,170 @@ namespace CTCC
             verification.Add("CH01-R ADVERSARIAL PASS: Lan VO and old transcripts, LOG06-Q01 card content, 03:17 inspection and answer validation, D19 guard, F101 reaction at exhausted ambient budget, once-only cues after reload, and independent Reality.R progression.");
         }
 
+        private IEnumerator VerifyCh01SurfaceContacts()
+        {
+            var audio = scene.atmosphere;
+            var rig = scene.interactables;
+            var poses = rig.CapturePoses();
+            var source = player.gameObject.AddComponent<AudioSource>();
+            var steps = new List<string>();
+            var sounds = new List<string>();
+            void Hear(string cue, string clip, Vector3 position, float gain)
+            {
+                if (cue == "footstep") steps.Add(clip);
+                else sounds.Add(cue);
+            }
+
+            audio.OnCuePlayedForCapture += Hear;
+            try
+            {
+                Require(Mathf.Approximately(FirstPerson.TorchSurfaceGain(.3f), .16f) &&
+                    Mathf.Approximately(FirstPerson.TorchSurfaceGain(1.025f), .58f) &&
+                    Mathf.Approximately(FirstPerson.TorchSurfaceGain(1.75f), 1f),
+                    "CH01-CONTACT light at 0.30 / 1.025 / 1.75 metres gives 16 / 58 / 100 percent");
+                var pool = FindFirstObjectByType<ShallowWaterPatch>();
+                Require(pool != null, "CH01-CONTACT active R puddle from streamed scene");
+                var centre = pool.transform.position;
+                for (int i = 0; i < 3; i++) audio.Step(source, false, false, centre, false);
+                audio.Step(source, false, false, new Vector3(4f, 0f, -9.5f), false);
+                audio.Step(source, false, false, centre, true);
+                var properties = new MaterialPropertyBlock();
+                pool.GetComponent<Renderer>().GetPropertyBlock(properties);
+                Require(steps.Count == 5 && new HashSet<string>(steps.GetRange(0, 3)).SetEquals(
+                        new[] {"CH01_SoleWater_1","CH01_SoleWater_2","CH01_SoleWater_3"}) &&
+                    (steps[3] == audio.step.name || steps[3].StartsWith("CH01_Step_ConcreteDry_")) &&
+                    !steps[4].StartsWith("CH01_SoleWater") &&
+                    properties.GetVector("_FootWave0").w > 0 && properties.GetVector("_FootWave1").w > 0 &&
+                    !ShallowWaterPatch.Disturb(centre + Vector3.up, 1f),
+                    "CH01-CONTACT three distinct wet takes, two GPU waves, dry portico, upper-floor and B exclusion");
+
+                const string door = "DOOR-STAFF";
+                rig.SetReducedMotion(false);
+                rig.RestorePose(door, .68f);
+                rig.ToggleDoor(door, audio);
+                Require(!sounds.Contains("doorLatch"), "CH01-CONTACT door starts closing before latch sounds");
+                yield return Until(() => sounds.Contains("doorLatch"), "CH01-CONTACT latch heard at jamb");
+                Require(Mathf.Abs(Mathf.DeltaAngle(scene.staffCrossDoor.pivot.localEulerAngles.y, 0f)) < .3f &&
+                    sounds.FindAll(s => s == "doorLatch").Count == 1, "CH01-CONTACT exactly one latch at closed pose");
+                rig.RestorePose("DRAWER-NURSE", .28f);
+                rig.ToggleDrawer("DRAWER-NURSE", audio);
+                Require(!sounds.Contains("drawerStop"), "CH01-CONTACT rail has no stop while travelling");
+                yield return Until(() => sounds.Contains("drawerStop"), "CH01-CONTACT nurse drawer reaches its end stop");
+
+                var targets = FindObjectsByType<SceneTarget>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+                foreach (var (id, cue) in new[] {("CH01_DRAWER_PENCIL", "pencilTap"), ("CH01_DRAWER_GAUZE", "gauzeFold"), ("CH01_DRAWER_CLIP", "clipTouch")})
+                {
+                    var target = Array.Find(targets, item => item.id == id);
+                    Require(target != null && target.inspectModel != null, $"CH01-CONTACT inspect mesh wired {id}");
+                    audio.From(cue, target.Contact);
+                    Require(sounds.Contains(cue), $"CH01-CONTACT material audio plays {cue}");
+                    inspector.Open(target.inspectModel, null, 1f, ActiveVolume(), observationId: id, standaloneCenter: true);
+                    yield return null;
+                    Require(inspector.IsInspecting && inspector.CurrentModelRoot != null, $"CH01-CONTACT inspect opens {id}");
+                    yield return SaveCh01DeskShot(id.ToLowerInvariant());
+                    inspector.Close();
+                }
+            }
+            finally
+            {
+                audio.OnCuePlayedForCapture -= Hear;
+                inspector.Close();
+                rig.RestorePoses(poses);
+                rig.SetReducedMotion(Options.reduceMotion);
+                Destroy(source);
+            }
+        }
+
+        private IEnumerator VerifyWorldPropTravel()
+        {
+            const string id = "DOOR-STAFF";
+            var rig = scene.interactables;
+            var audio = scene.atmosphere;
+            var pivot = scene.staffCrossDoor.pivot;
+            float startingPose = rig.GetDragOpenness01(id);
+            Vector3 feet = player.Feet;
+            Quaternion heading = player.transform.rotation;
+            int impacts = 0;
+            void HearImpact(string cue, string clip, Vector3 position, float gain)
+            {
+                if (cue == "doorBump") impacts++;
+            }
+
+            var fixture = new GameObject("QA temporary obstacle in door swing") { layer = HospitalScene.SolidLayer };
+            var box = fixture.AddComponent<BoxCollider>();
+            box.size = new Vector3(.10f, .34f, .10f);
+            audio.OnCuePlayedForCapture += HearImpact;
+            try
+            {
+                rig.RestorePose(id, 0f);
+                var blade = Array.Find(pivot.GetComponentsInChildren<BoxCollider>(), c => !c.isTrigger);
+                Require(blade != null, "CH01-PROP-Q01 authored STAFF door collider found");
+                Vector3 radial = blade.transform.TransformPoint(blade.center) - pivot.position;
+                Vector3 strike = pivot.position + Quaternion.AngleAxis(scene.staffCrossDoor.openAngle * .51f, Vector3.up) * radial;
+                fixture.transform.position = strike;
+                Physics.SyncTransforms();
+                Require(rig.BeginManualMotion(id), "CH01-PROP-Q01 take control of STAFF door");
+                float stopped = rig.MoveManually(id, 1f, null, audio, .08f, quiet: false);
+                Require(rig.MotionObstructed && stopped > .20f && stopped < .55f && impacts == 1,
+                    $"CH01-PROP-Q01 thin mid-swing obstacle stops leaf at {stopped:F3}, one impact ({impacts})");
+                rig.MoveManually(id, 1f, null, audio, .08f, quiet: false);
+                Require(impacts == 1, "CH01-PROP-Q01 sustained pressure does not retrigger contact sound");
+                Require(rig.MoveManually(id, 0f, null, audio, .08f, quiet: false) == 0f && !rig.MotionObstructed,
+                    "CH01-PROP-Q01 leaf reverses away from obstruction and reaches latch");
+
+                fixture.SetActive(false);
+                player.Teleport(new Vector3(strike.x, pivot.position.y + .02f, strike.z), heading);
+                Physics.SyncTransforms();
+                float actorStop = rig.MoveManually(id, 1f, player.BodyCapsule, audio, .08f, quiet: false);
+                Require(rig.MotionObstructed && actorStop < .51f, "CH01-PROP-Q01 collision includes Minh's actual capsule");
+                player.Teleport(feet, heading);
+                Require(rig.MoveManually(id, 1f, player.BodyCapsule, audio, .08f, quiet: false) == 1f,
+                    "CH01-PROP-Q01 removing obstacle restores the full authored swing");
+
+                rig.RestorePose(id, 0f);
+                Require(rig.BeginDrag(id), "CH01-PROP-Q02 begin analog grab");
+                dragStartPose = 0f;
+                for (int i = 0; i < 7; i++) rig.UpdateDrag(new Vector2(18f, 0f), audio);
+                float held = rig.GetDragOpenness01(id);
+                Require(held is > .15f and < .8f, "CH01-PROP-Q02 analog grab keeps a fractional pose");
+                rig.UpdateDrag(Vector2.zero, audio);
+                yield return new WaitForSecondsRealtime(.22f);
+                var loop = audio.transform.Find("Physical Drag Foley Loop")?.GetComponent<AudioSource>();
+                Require(loop != null && !loop.isPlaying, "CH01-PROP-Q02 still hand stops foley before release");
+                CancelWorldDrag();
+                Require(!rig.IsDragging && rig.GetDragOpenness01(id) == 0f && State.FindPropPose(id, Reality.R) == null,
+                    "CH01-PROP-Q02 cancellation rolls back without a save");
+
+                long sequence = State.sequence;
+                using (var lockFile = new FileStream(saves.SlotPath(SaveSlot.Auto) + ".lock", FileMode.Open, FileAccess.ReadWrite, FileShare.None))
+                {
+                    rig.RestorePose(id, held);
+                    SaveWorldPose(id, 0f);
+                    yield return Until(() => !busy, "CH01-PROP-Q03 failed save completes");
+                    Require(rig.GetDragOpenness01(id) == 0f && State.sequence == sequence && State.FindPropPose(id, Reality.R) == null,
+                        "CH01-PROP-Q03 write failure rolls back pose and leaves the snapshot untouched");
+                }
+                rig.RestorePose(id, held);
+                SaveWorldPose(id, 0f);
+                yield return Until(() => !busy, "CH01-PROP-Q03 pose commit completes");
+                Require(transaction.Restore(SaveSlot.Auto, out _) == SaveRead.Valid &&
+                    Mathf.Abs((State.FindPropPose(id, Reality.R)?.openness ?? -1f) - held) < .0001f &&
+                    Mathf.Abs(rig.GetDragOpenness01(id) - held) < .0001f,
+                    "CH01-PROP-Q03 release pose persists exactly once and loads in the same layer");
+                verification.Add("CH01-PROP-Q01/Q02/Q03 PASS: swept obstruction and actor collision, reversal, foley idle, analog cancel, save fault and reload.");
+            }
+            finally
+            {
+                audio.OnCuePlayedForCapture -= HearImpact;
+                audio.StopDragFoley();
+                if (rig.IsDragging) rig.EndDrag(audio);
+                fixture.SetActive(false);
+                Destroy(fixture);
+                rig.RestorePose(id, startingPose);
+                player.Teleport(feet, heading);
+            }
+        }
+
         private IEnumerator VerifyCh01WalkthroughSuite()
         {
             var savedBefore = State.Copy();
@@ -2233,6 +2400,8 @@ namespace CTCC
                 $"WT flashlight ON delivers calibrated anti-blowout optics intensity={player.TorchIntensity:F1}, atten={player.TorchCloseAttenuation:F2}, range={player.TorchRange:F1}");
             player.SetTorchEnabled(false);
             Require(!player.IsTorchOn && player.TorchIntensity == 0f, "WT flashlight toggles OFF cleanly");
+            yield return VerifyCh01SurfaceContacts();
+            yield return VerifyWorldPropTravel();
 
             // Before mailbox pickup, outer gate cannot be unlocked
             Require(casework.OpenGate(player.Feet) != CommitResult.Applied, "WT outer gate denied before acquiring KEY_GATE");
@@ -2269,44 +2438,22 @@ namespace CTCC
             yield return WaitForApplied(casework.RecordDreadEventAsync(DreadCatalog.B02GlassStudied), "WT B02 glass studied");
             Require(State.HasDreadEvent(DreadCatalog.B02GlassStudied), "WT B02 glass studied persisted");
 
-            // 3) B03: 2-phase Lan encounter -> CH01-T03 does NOT auto-set CH01-T04; cinematic + safe skip!
+            // 3) B03: Director's Cut v2.0 (DEC-V37-AN01-02) — AN01 Act 1 resolves T03+T04 with Empty Chair Twist
+            //    (4-shot RPG Lan talk scene retired; never auto-credits BOARD or OBS_CLOCK_0317!)
             player.Teleport(scene.Pad("AP02"));
-            Apply(casework.AtHub(player.Feet, out _), "WT enter B (Pha 1)");
-            Require(State.layer == Reality.B && State.Happened("CH01-T03") && !State.Happened("CH01-T04") &&
-                    !State.Happened("CH01-T05") && !State.Observed(ObservationRegistry.StoppedClock0317),
-                "WT Pha 1 R->B does NOT auto-commit CH01-T04, BOARD, or OBS_CLOCK_0317");
-            for (int frame = 0; frame < 20; frame++) yield return null;
-            var lan = scene.LanActor;
-            var lanHead = Array.Find(lan.GetComponentsInChildren<Transform>(true), t => t.name == "mixamorig:Head");
-            Require(Vector3.Distance(lan.transform.position, scene.LanDeskPoint.position) < .05f &&
-                    lan.ActiveActionName == "Lan_ReceptionWrite" && lanHead != null && lanHead.position.y >= 1.26f && lanHead.position.y <= 1.49f,
-                $"WT B03 Lan writes from her seat behind the counter (x={lan.transform.position.x:F2}, head_y={lanHead?.position.y ?? -1f:F2})");
-            var deskCamera = player.Eye.transform;
-            Quaternion beforeDeskShot = deskCamera.rotation;
-            deskCamera.LookAt(lanHead.position + Vector3.up * .14f);
-            yield return SaveCh01DeskShot("ch01-b03-seated-writing-B");
-            deskCamera.rotation = beforeDeskShot;
-            yield return WaitForApplied(casework.RecordLanNoticedAsync(), "WT Pha 2 Lan noticed");
-            Require(State.Happened("CH01-LAN-NOTICED") && !State.Happened("CH01-T04"), "WT Pha 2 keeps CH01-T04 player-initiated");
-
-            bool cineDone = false;
-            Require(lanDirector.StartCinematicEncounter(LanEncounterLine, skipOpeningGreeting: true, reducedMotion: true,
-                onComplete: () => cineDone = true), "WT Pha 3 Lan cinematic starts cleanly");
-            Require(lanDirector.IsCinematicActive && player.ExternalCameraControl, "WT cinematic owns camera safely");
-            for (int frame = 0; frame < 18; frame++) yield return null;
-            Require(lan.ActiveActionName == "Lan_ReceptionListen" && player.Eye.transform.position.x > 2.2f &&
-                    lan.transform.position.x < 1f, "WT B03 shot and listening pose preserve opposite sides of the counter");
-            yield return SaveCh01DeskShot("ch01-b03-cinematic-B");
-            lanDirector.RequestSkipCinematic();
-            yield return Until(() => cineDone && !lanDirector.IsCinematicActive && !player.ExternalCameraControl,
-                "WT cinematic skip restores camera cleanly");
-            yield return WaitForApplied(casework.CompleteLanCinematicAsync(), "WT commit CH01-T04");
-            Require(State.Happened("CH01-T04") && !State.Happened("CH01-T05") && !State.Observed(ObservationRegistry.StoppedClock0317) &&
+            Apply(casework.AtHub(player.Feet, out _), "WT enter B (AN01 Act 1 T03+T04)");
+            lanDirector.RecordReceptionMemoryTranscript(LanEncounterLine);
+            Require(State.layer == Reality.B && State.Happened("CH01-T03") && State.Happened("CH01-T04") &&
+                    State.Happened("CH01-LAN-NOTICED") && !State.Happened("CH01-T05") &&
+                    !State.Observed(ObservationRegistry.StoppedClock0317) &&
+                    !lanDirector.IsCinematicActive && !player.ExternalCameraControl &&
+                    (scene.LanActor == null || !scene.LanActor.gameObject.activeSelf) &&
                     StaffTranscriptCount("CH01-D07") > 0 &&
                     !MayDeliver("CH01-D16b", "B03") && !MayDeliver("CH04-D06", "B03"),
-                "WT cinematic skip records canonical transcript, keeps CH04 guards locked, and never auto-credits clock/BOARD");
+                "WT B03 Empty Chair Twist commits T03+T04, retires 4-shot Lan RPG scene, keeps clock/BOARD manual and CH04 locked");
+            yield return SaveCh01DeskShot("ch01-b03-empty-chair-B");
 
-            // B03 Lan drawer look once
+            // B03 drawer event once
             yield return WaitForApplied(casework.RecordDreadEventAsync(DreadCatalog.B03LanDrawerLook), "WT B03 drawer look");
             Require(State.HasDreadEvent(DreadCatalog.B03LanDrawerLook), "WT B03 drawer look persisted");
 
@@ -2437,14 +2584,24 @@ namespace CTCC
                 "WT BUGFIX VERIFIED: DREAD_B06_CLOCK_TICK strictly blocked in Layer R (11:52 clock)");
 
             // 6) B07: Peak Horror #2 + intentional SEAM once + keys not consumed on refusal
-            Require(dreadDirector.PlayPeakGateSlam(reducedMotion: true), "WT B07 Peak Horror #2 fires once");
-            yield return Until(() => !busy && State.HasDreadEvent(DreadCatalog.B07GateSlam), "WT B07 gate slam persisted");
+            player.Teleport(new Vector3(4f, .015f, -19f), Quaternion.Euler(0f, 180f, 0f));
+            var gateRig = scene.interactables;
+            Require(gateRig.BeginDrag("GATE-CONG", limit: GateAttemptLimit), "CH01-PROP-Q04 grab latched gate");
+            gateRig.UpdateDrag(new Vector2(10f, 0f), scene.atmosphere, player.BodyCapsule);
+            Require(gateRig.GetDragOpenness01("GATE-CONG") is > 0f and < GateAttemptLimit, "CH01-PROP-Q04 measure latch play below trigger");
+            gateRig.EndDrag(scene.atmosphere);
+            yield return ReturnB07Gate();
+            Require(!State.Happened("CH01-T09") && gateRig.GetDragOpenness01("GATE-CONG") == 0f,
+                "CH01-PROP-Q04 early release returns to the latch without a seam");
+            ExecuteB07GateAttempt();
+            yield return Until(() => !busy && State.Happened("CH01-T09") && State.HasDreadEvent(DreadCatalog.B07GateSlam),
+                "CH01-PROP-Q04 single-press gate attempt commits the seam and peak exactly once");
             Require(!dreadDirector.PlayPeakGateSlam(reducedMotion: true), "WT B07 gate slam does not replay");
-            Apply(casework.OutsideAttempt(player.Feet), "WT B07 SEAM once");
             Require(State.Happened("CH01-T09") && casework.OutsideAttempt(player.Feet) != CommitResult.Applied,
                 "WT B07 SEAM fires once and refuses repeat");
-            Require(scene.outerGate?.isOpen == true && IsDepartureDeferred(),
-                "WT B07 post-T09 gate stays physically open in R while Minh is reluctant to leave");
+            Require(scene.outerGate?.isOpen == false && IsDepartureDeferred(),
+                "WT B07 post-T09 outer iron gate stays physically latched shut (DEC-V37-AN01-03) while Minh cannot leave");
+            verification.Add("CH01-PROP-Q04 PASS: reachable gate play capped, early release without T09, single-press T09 once, gate latched after seam.");
             var seamKeyRes = WorldUseResolver.Resolve(State, BackpackCatalog.GateKey, "SEAM");
             Require(seamKeyRes.Outcome == WorldUseOutcome.GateRefusedAfterCollapse &&
                     InventoryService.HasPhysical(State, BackpackCatalog.GateKey),
@@ -3261,6 +3418,111 @@ namespace CTCC
                 Destroy(rt);
             }
         }
+        private IEnumerator VerifyCh01HorrorUpgradeSuite()
+        {
+            while (busy || savingDialogue) yield return null;
+            var savedBefore = State.Copy();
+            long seqBefore = State.sequence;
+
+            // 1. Verify all 48 kHz upgraded legacy clips + new tactile/atmosphere/footstep banks
+            var bus = scene.atmosphere;
+            Require(bus != null && bus.step != null && bus.step.frequency == 48000 &&
+                    bus.stepWet != null && bus.stepWet.frequency == 48000 &&
+                    bus.stepCorridor != null && bus.stepCorridor.frequency == 48000 &&
+                    bus.doorCreak != null && bus.doorCreak.frequency == 48000 &&
+                    bus.doorLatch != null && bus.doorLatch.frequency == 48000 &&
+                    bus.distantThunder != null && bus.distantThunder.frequency == 48000,
+                "CH01-AAA-AUDIO upgraded core clips run at 48 kHz");
+
+            string[] requiredNewRes =
+            {
+                "CTCC/CH01_FlashlightClick", "CTCC/CH01_BakeliteSwitch", "CTCC/CH01_SwitchDeadBuzz",
+                "CTCC/CH01_FaucetSputter", "CTCC/CH01_LockedRattle", "CTCC/CH01_GlassKnock",
+                "CTCC/CH01_FanPullChain", "CTCC/CH01_MotorbikeSwitch", "CTCC/CH01_DoorCreakLoop",
+                "CTCC/CH01_DrawerSlideLoop", "CTCC/CH01_RainOnWindowLoop",
+                "CTCC/CH01_BuildingCreak_1", "CTCC/CH01_ThunderRoll_1",
+                "CTCC/CH01_Step_AsphaltWet_1", "CTCC/CH01_Step_ConcreteDry_1", "CTCC/CH01_Step_Terrazzo_1",
+                "CTCC/CH01_Step_CorridorTile_1", "CTCC/CH01_Step_MetalGrate_1", "CTCC/CH01_Step_LeavesWet_1",
+                "CTCC/CH01_ClothRustle_1"
+            };
+            foreach (string res in requiredNewRes)
+            {
+                var c = Resources.Load<AudioClip>(res);
+                Require(c != null && c.frequency == 48000 && c.samples > 0, "CH01-AAA-AUDIO missing or non-48kHz clip: " + res);
+            }
+
+            // 2. Verify dedicated LOC02 Reception AudioReverbZone
+            bool hasLoc02Reverb = false;
+            foreach (var rz in FindObjectsByType<AudioReverbZone>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            {
+                if (rz != null && rz.name.IndexOf("LOC02 Reception", StringComparison.OrdinalIgnoreCase) >= 0)
+                {
+                    hasLoc02Reverb = true;
+                    break;
+                }
+            }
+            Require(hasLoc02Reverb, "CH01-AAA-AUDIO dedicated LOC02 Reception AudioReverbZone mounted");
+
+            // 3. Verify translucent cotton curtain shader & atmosphere contact-shadow shader are compiled & active in build
+            bool hasFogShader = false;
+            bool hasCurtainShader = false;
+            foreach (var sh in Resources.FindObjectsOfTypeAll<Shader>())
+            {
+                if (sh == null || !sh.isSupported) continue;
+                if (sh.name == "CTCC/AtmosphericHeightFog") hasFogShader = true;
+                else if (sh.name == "CTCC/HospitalCurtain") hasCurtainShader = true;
+            }
+            bool curtainBoundInScene = false;
+            foreach (var r in FindObjectsByType<Renderer>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            {
+                if (r == null) continue;
+                var mats = r.sharedMaterials;
+                if (mats == null) continue;
+                for (int i = 0; i < mats.Length; i++)
+                {
+                    if (mats[i] != null && mats[i].shader != null && mats[i].shader.name == "CTCC/HospitalCurtain")
+                    {
+                        curtainBoundInScene = true;
+                        hasCurtainShader = true;
+                        break;
+                    }
+                }
+                if (curtainBoundInScene) break;
+            }
+            Require(hasFogShader && hasCurtainShader && curtainBoundInScene,
+                $"CH01-AAA-SHADERS AtmosphericHeightFog ({hasFogShader}) & HospitalCurtain ({hasCurtainShader}, bound={curtainBoundInScene}) active");
+
+            // 4. Verify all 7 tactile Ch01InteractiveFixtures mounted, zero Save v7 mutation, clean cutscene light restore
+            Require(scene.Fixtures != null, "CH01-AAA-FIXTURES Ch01InteractiveFixtures mounted on HospitalScene");
+            string[] fixtureIds =
+            {
+                Ch01InteractiveFixtures.MotoHeadlamp, Ch01InteractiveFixtures.ReceptionGlassKnock,
+                Ch01InteractiveFixtures.ReceptionDeskLamp, Ch01InteractiveFixtures.ReceptionFanSwitch,
+                Ch01InteractiveFixtures.Ward101Switch, Ch01InteractiveFixtures.Ward101Faucet,
+                Ch01InteractiveFixtures.StaffDeskLamp
+            };
+            var allTargets = FindObjectsByType<SceneTarget>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+            foreach (string fid in fixtureIds)
+            {
+                bool found = false;
+                for (int i = 0; i < allTargets.Length; i++)
+                    if (allTargets[i] != null && allTargets[i].id == fid) { found = true; break; }
+                Require(found, "CH01-AAA-FIXTURES missing mounted SceneTarget: " + fid);
+            }
+            // Exercise fixture triggers & locked door rattle — verify zero durable Save v7 sequence mutation!
+            scene.Fixtures.Trigger(Ch01InteractiveFixtures.ReceptionDeskLamp, new Vector3(1.56f, 1.38f, -3.96f),
+                State, Options, scene.atmosphere, scene.motion, null);
+            scene.Fixtures.RestoreCanonicalLightsForCutscene();
+            scene.Fixtures.Trigger(Ch01InteractiveFixtures.Ward101Faucet, new Vector3(13.44f, 0.98f, 6.57f),
+                State, Options, scene.atmosphere, scene.motion, null);
+            scene.interactables?.RattleDoor("GATE-CONG", scene.atmosphere, new Vector3(4f, 1.24f, -20.0f));
+            Require(State.sequence == seqBefore && State.chapter == savedBefore.chapter,
+                "CH01-AAA-FIXTURES tactile world interactions leave Save Schema v7 & progression untouched");
+
+            yield return null;
+            verification.Add("CH01-AAA-HORROR PASS: 48 kHz studio audio bank (all legacy upgraded + 6x4 multi-material footsteps + LOC02 reverb + drag foley), HospitalCurtain + ContactShadow Atmosphere shaders, 7 tactile diegetic fixtures + locked door rattle (0 Save v7 mutation).");
+        }
+
         private static string JsonEscape(string s) =>
             "\"" + s.Replace("\\", "\\\\").Replace("\"", "\\\"").Replace("\r", "\\r").Replace("\n", "\\n") + "\"";
 

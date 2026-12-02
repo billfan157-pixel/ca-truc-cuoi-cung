@@ -1,5 +1,7 @@
+using System;
 using System.Collections;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 
@@ -8,6 +10,8 @@ namespace CTCC
     public sealed partial class HospitalGame
     {
         private float dragStartPose;
+        private SceneTarget grabbedProp;
+        private const float GateAttemptLimit = .045f;
         private float observeWardAgainAt;
         private float wardVisibleSeconds;
         private bool b07GateAttemptRunning;
@@ -27,6 +31,9 @@ namespace CTCC
         private string WorldPrompt(SceneTarget target)
         {
             if (target == null) return null;
+
+            if (Ch01InteractiveFixtures.IsFixture(target.id) && scene.Fixtures != null)
+                return scene.Fixtures.PromptFor(target.id, UseKey, State);
 
             if (target.id == "MAILBOX")
             {
@@ -54,9 +61,9 @@ namespace CTCC
 
             if (target.id == "SEAM")
             {
-                if (State.chapter == "CH01" && State.Happened("CH01-T08") && !State.Happened("CH01-T09"))
-                    return "[" + UseKey + "]  Bước qua cổng phụ để rời bệnh viện";
-                return "[" + UseKey + "]  Nhìn ra ngoài cổng phụ";
+                if (CanPullB07Gate)
+                    return "[" + UseKey + "]  Thử kéo cổng phụ   ·   Giữ chuột trái để kéo";
+                return "[" + UseKey + "]  Kiểm tra cổng đã chốt";
             }
 
             if (target.id is ("COMPARE_CLIP_AN02" or "COMPARE_DESK_STAFF" or "COMPARE_DESK_RECEPTION" or "COMPARE_DESK_101"))
@@ -141,7 +148,7 @@ namespace CTCC
 
             if (IsDraggablePhysicalRig(target.id) && scene.interactables != null)
             {
-                bool open = scene.interactables.IntendedOpenness(target.id) > 0.5f;
+                bool open = ToggleDestination(target.id, scene.interactables.GetDragOpenness01(target.id)) == 0f;
                 if (target.id == "DRAWER-NURSE" && !open)
                     return "[" + UseKey + "]  Kéo mạnh ngăn tủ   ·   [Q] Mở êm chốt   ·   Giữ chuột trái để kéo";
                 string action = target.id == "CHAIR-STAFF" ? (open ? "Đẩy ghế vào" : "Kéo ghế ra") :
@@ -152,50 +159,95 @@ namespace CTCC
             return "[" + UseKey + "]  " + label;
         }
 
+        private static float ToggleDestination(string id, float openness) =>
+            openness > (id is "DOOR-101" or "DOOR-STAFF" ? .35f : .5f) ? 0f : 1f;
+
         private void ToggleWorldProp(string id, bool quietNurseDrawer = false)
         {
             var rig = scene.interactables;
-            if (rig == null) return;
-            float before = rig.IntendedOpenness(id);
-            if (id is "DOOR-101" or "DOOR-STAFF" or "CHAIR-STAFF")
+            if (busy || rig == null) return;
+            float destination = ToggleDestination(id, rig.GetDragOpenness01(id));
+            StartCoroutine(RunWorldPropMotion(id, destination, quietNurseDrawer));
+        }
+
+        private IEnumerator RunWorldPropMotion(string id, float destination, bool quiet)
+        {
+            var rig = scene.interactables;
+            if (rig == null || !rig.BeginManualMotion(id)) yield break;
+            float before = rig.GetDragOpenness01(id);
+            busy = true;
+            player.PropMovementLocked = true;
+            try
             {
-                // Keep the leaf from ending over Minh if he is on the jamb or in its swing.
-                float current = rig.GetDragOpenness01(id);
-                float threshold = id == "CHAIR-STAFF" ? 0.15f : 0.35f;
-                rig.RestorePose(id, before > threshold ? 0f : 1f);
-                bool blocked = HospitalScene.Occupied(player.Feet) || id == "CHAIR-STAFF" && !rig.StaffChairClear();
-                rig.RestorePose(id, current);
-                if (blocked)
+                yield return DriveWorldProp(id, destination, quiet);
+                if (rig.MotionObstructed) ui.Caption(PropObstruction(id), 2.6f, true);
+            }
+            finally
+            {
+                scene.atmosphere?.StopDragFoley();
+                player.PropMovementLocked = false;
+                busy = false;
+            }
+            FinishWorldProp(id, before, quiet, fromDrag: false);
+        }
+
+        private IEnumerator DriveWorldProp(string id, float destination, bool quiet)
+        {
+            var rig = scene.interactables;
+            float position = rig.GetDragOpenness01(id);
+            if (Options.reduceMotion)
+            {
+                rig.MoveManually(id, destination, player.BodyCapsule, scene.atmosphere, .25f, quiet);
+                yield break;
+            }
+
+            float velocity = 0f;
+            float response = id switch
+            {
+                "GATE-CONG" => .20f,
+                "DOOR-101" or "DOOR-STAFF" or "CHAIR-STAFF" => .16f,
+                _ => .12f
+            };
+            while (Mathf.Abs(destination - position) > .0001f)
+            {
+                float dt = Mathf.Min(Time.unscaledDeltaTime, .045f);
+                if (dt > 0f)
                 {
-                    ui.Caption(id == "CHAIR-STAFF" ? "Chân ghế đang vướng." : "Lùi một bước để nhường chỗ cho cánh cửa.", 2.5f, true);
-                    return;
+                    float step = Mathf.SmoothDamp(position, destination, ref velocity, response, 7f, dt);
+                    if (Mathf.Abs(destination - step) < .003f) step = destination;
+                    position = rig.MoveManually(id, step, player.BodyCapsule, scene.atmosphere, dt, quiet);
+                    if (rig.MotionObstructed) yield break;
                 }
-                if (id == "CHAIR-STAFF") rig.ToggleDrawer(id, scene.atmosphere);
-                else
-                {
-                    rig.ToggleDoor(id, scene.atmosphere);
+                if (position != destination) yield return null;
+            }
+        }
+
+        private static string PropObstruction(string id) => id switch
+        {
+            "DOOR-101" or "DOOR-STAFF" => "Cánh cửa đang vướng.",
+            "GATE-CONG" => "Cánh cổng đang vướng.",
+            "CHAIR-STAFF" => "Chân ghế đang vướng.",
+            _ => "Ngăn kéo đang vướng."
+        };
+
+        private void FinishWorldProp(string id, float before, bool quiet, bool fromDrag)
+        {
+            float after = scene.interactables.GetDragOpenness01(id);
+            SaveWorldPose(id, before, () =>
+            {
+                if (id is "DOOR-101" or "DOOR-STAFF")
                     orderlyAi?.NotifyDoorNoise(player.Feet);
+                if (id == "CHAIR-STAFF" && Options.sfxCaptions)
+                    ui.Caption("[Chân ghế cọ nhẹ trên nền gạch]", 2f);
+
+                if (after <= .54f || before > .54f) return;
+                if (id == "DRAWER-DESK") TryTriggerLanDrawerLook();
+                else if (id == "DRAWER-NURSE")
+                {
+                    if (quiet && Options.sfxCaptions) ui.Caption("[Chốt ngăn tủ bật nhẹ]", 2.2f);
+                    else if (!quiet && (!fromDrag || after - before > .14f)) dreadDirector?.NotifyStaffDrawerForcePull();
                 }
-            }
-            else if (id == "CURTAIN-101") rig.ToggleCurtain(scene.atmosphere);
-            else rig.ToggleDrawer(id, scene.atmosphere, quiet: quietNurseDrawer);
-
-            float after = rig.IntendedOpenness(id);
-            SaveWorldPose(id, before);
-
-            if (Options.captions && id == "CHAIR-STAFF")
-                ui.Caption("[Chân ghế cọ nhẹ trên nền gạch]", 2f);
-            else if (id == "DRAWER-NURSE" && after > 0.5f && before <= 0.5f)
-            {
-                if (quietNurseDrawer)
-                    ui.Caption("[Chốt ngăn tủ bật nhẹ, trượt ra êm]", 2.2f);
-                else
-                    dreadDirector?.NotifyStaffDrawerForcePull();
-            }
-            else if (id == "DRAWER-DESK" && after > 0.5f && before <= 0.5f)
-            {
-                TryTriggerLanDrawerLook();
-            }
+            });
         }
 
         private void TryTriggerLanDrawerLook()
@@ -210,24 +262,145 @@ namespace CTCC
             SaveCheckpoint(() => casework.RecordDreadEventAsync(DreadCatalog.B03LanDrawerLook));
         }
 
+        private static bool WorldPointerReady(Mouse mouse) => mouse != null && Cursor.lockState == CursorLockMode.Locked &&
+            (Application.isFocused || InputSystem.settings.backgroundBehavior == InputSettings.BackgroundBehavior.IgnoreFocus);
+
+        private bool ReadWorldPointer(SceneTarget target, Mouse mouse, out bool tap)
+        {
+            tap = false;
+            if (!WorldPointerReady(mouse))
+            {
+                cursorWasLocked = false;
+                lmbPendingDragTarget = null;
+                return false;
+            }
+            if (!cursorWasLocked)
+            {
+                cursorWasLocked = true;
+                waitForLmbRelease = true;
+            }
+            if (waitForLmbRelease)
+            {
+                if (!mouse.leftButton.isPressed) waitForLmbRelease = false;
+                return false;
+            }
+
+            if (lmbPendingDragTarget != null)
+            {
+                var pending = lmbPendingDragTarget;
+                if (!mouse.leftButton.isPressed)
+                {
+                    lmbPendingDragTarget = null;
+                    tap = target == pending;
+                    return false;
+                }
+                var movement = mouse.delta.ReadValue();
+                lmbHoldMotion += movement;
+                lmbHoldDeltaPx += movement.magnitude;
+                if (Time.unscaledTime - lmbHoldStartTime < LmbDragHoldSeconds && lmbHoldDeltaPx < LmbDragMovePixels)
+                    return false;
+
+                lmbPendingDragTarget = null;
+                if (target != pending || !CanKeepGrip(pending)) return false;
+                bool gate = pending.id == "SEAM" && CanPullB07Gate;
+                string id = gate ? "GATE-CONG" : pending.id;
+                var rig = scene.interactables;
+                if (rig == null || !rig.BeginDrag(id, player.Eye.transform, pending.Contact, gate ? GateAttemptLimit : 1f))
+                    return false;
+
+                grabbedProp = pending;
+                draggingSeamGate = gate;
+                dragStartPose = rig.GetDragOpenness01(id);
+                player.LookSuppressed = true;
+                player.TorchTemporarilyLowered = true;
+                // Retain the motion that crossed the drag threshold in this input update.
+                AdvanceWorldDrag(lmbHoldMotion);
+                dreadDirector?.NotifyInteraction(.28f);
+                return true;
+            }
+
+            if (target == null || !mouse.leftButton.wasPressedThisFrame) return false;
+            if (scene.interactables != null && (IsDraggablePhysicalRig(target.id) || target.id == "SEAM" && CanPullB07Gate))
+            {
+                lmbPendingDragTarget = target;
+                lmbHoldStartTime = Time.unscaledTime;
+                lmbHoldDeltaPx = 0f;
+                lmbHoldMotion = Vector2.zero;
+            }
+            else tap = true;
+            return false;
+        }
+
+        private bool CanKeepGrip(SceneTarget target)
+        {
+            if (target == null || !target.isActiveAndEnabled || !Available(target)) return false;
+            Vector3 eye = player.Eye.transform.position;
+            float reach = target.EffectiveReach + .30f;
+            return (target.Contact - eye).sqrMagnitude <= reach * reach && target.VisibleFrom(eye, target.Contact);
+        }
+
+        private void TickWorldDrag(Mouse mouse)
+        {
+            if (!WorldPointerReady(mouse) || !CanKeepGrip(grabbedProp))
+            {
+                CancelWorldDrag();
+                return;
+            }
+            if (mouse.leftButton.isPressed)
+            {
+                AdvanceWorldDrag(mouse.delta.ReadValue());
+                return;
+            }
+
+            string id = scene.interactables.DraggingId;
+            bool gate = draggingSeamGate;
+            ReleaseWorldDrag();
+            if (gate) StartCoroutine(ReturnB07Gate());
+            else FinishWorldProp(id, dragStartPose, quiet: false, fromDrag: true);
+        }
+
+        private void AdvanceWorldDrag(Vector2 motion)
+        {
+            var rig = scene.interactables;
+            rig.UpdateDrag(motion, scene.atmosphere, player.BodyCapsule);
+            if (draggingSeamGate && rig.GetDragOpenness01("GATE-CONG") >= GateAttemptLimit - .00001f)
+            {
+                ReleaseWorldDrag();
+                waitForLmbRelease = true;
+                ExecuteB07GateAttempt();
+                return;
+            }
+            string prompt = rig.MotionObstructed ? "Đang vướng · Thử kéo theo hướng ngược lại" :
+                draggingSeamGate ? "Kéo thử cánh cổng · Thả tay để buông" : "Thả tay để giữ vị trí · Esc để hủy";
+            ui.UpdateWorldMarker(player.Eye, grabbedProp, null, WorldMarkerKind.Drag, prompt);
+        }
+
         private void CancelWorldDrag()
         {
             var rig = scene.interactables;
             if (rig == null || !rig.IsDragging) return;
             string id = rig.DraggingId;
-            rig.EndDrag(null);
+            ReleaseWorldDrag();
             rig.RestorePose(id, dragStartPose);
+            waitForLmbRelease = true;
+        }
+
+        private void ReleaseWorldDrag()
+        {
+            scene.interactables.EndDrag(scene.atmosphere);
+            draggingSeamGate = false;
+            grabbedProp = null;
             player.LookSuppressed = false;
             player.TorchTemporarilyLowered = false;
         }
 
-        private void SaveWorldPose(string id, float previous)
+        private void SaveWorldPose(string id, float previous, Action committed = null)
         {
             var rig = scene.interactables;
             float destination = rig.IntendedOpenness(id);
             SetDoorState(destination);
-            if (Mathf.Abs(destination - previous) < 0.004f) return;
-            SaveCheckpoint(() => casework.StorePropPoseAsync(id, destination), onFailure: () =>
+            if (Mathf.Abs(destination - previous) < .00005f) return;
+            SaveCheckpoint(() => casework.StorePropPoseAsync(id, destination), committed, onFailure: () =>
             {
                 rig.RestorePose(id, previous);
                 SetDoorState(previous);
@@ -242,32 +415,9 @@ namespace CTCC
 
         private void SpeakAtReception()
         {
-            if (lanDirector == null || lanDirector.IsCinematicActive || busy || ui.IsModal || inspector.IsInspecting)
-                return;
-
-            // Pha 3: Player-initiated active cinematic dialogue scene before CH01-T04!
-            if (!State.Happened("CH01-T04"))
-            {
-                if (lanDirector.StartCinematicEncounter(
-                    LanEncounterLine,
-                    skipOpeningGreeting: State.Happened("CH01-LAN-NOTICED"),
-                    reducedMotion: Options.reduceMotion,
-                    onComplete: () =>
-                    {
-                        SaveCheckpoint(() => casework.CompleteLanCinematicAsync(), () =>
-                        {
-                            dreadDirector?.NotifyMajorBeatQuietWindow(8f);
-                            RefreshControls();
-                        });
-                    }))
-                {
-                    RefreshControls();
-                }
-                return;
-            }
-
-            string next = NextLanReflection();
-            if (next != null) lanDirector.PlayOptionalLine(next, "Lan", Line(next), 0.25f, 0.5f, 0.22f);
+            // Director's Cut v2.0 (DEC-V37-AN01-02): The 4-shot RPG Lan conversation is retired.
+            // Interacting with the abandoned reception window shows a chilling empty-desk observation in free FPS.
+            ui.Caption("Ghế trực trống, cây bút đặt ngang mép sổ. Không còn tiếng viết hay bóng dáng Lan.", 4.4f, true);
         }
 
         private static readonly string[] LanReflections = { "CH01-D08", "CH01-D09", "CH01-D16" };
@@ -321,17 +471,17 @@ namespace CTCC
                     break;
 
                 case WorldUseOutcome.WrongKeyForOuterGate:
-                    scene.atmosphere?.From("doorLatch", new Vector3(4f, 1.24f, -20.0f), 0.72f);
+                    scene.interactables?.RattleDoor("GATE-CONG", scene.atmosphere, new Vector3(4f, 1.24f, -20.0f));
                     ui.Caption(res.Feedback, 4.4f, true);
                     break;
 
                 case WorldUseOutcome.NeedSmsBeforeGate:
-                    scene.atmosphere?.From("doorLatch", new Vector3(4f, 1.24f, -20.0f), 0.62f);
+                    scene.interactables?.RattleDoor("GATE-CONG", scene.atmosphere, new Vector3(4f, 1.24f, -20.0f));
                     ui.Caption(res.Feedback, 4.2f, true);
                     break;
 
                 default:
-                    scene.atmosphere?.From("doorLatch", new Vector3(4f, 1.24f, -20.0f), 0.60f);
+                    scene.interactables?.RattleDoor("GATE-CONG", scene.atmosphere, new Vector3(4f, 1.24f, -20.0f));
                     ui.Caption("Ổ khóa cổng phụ đang cài chặt. Kiểm tra hộp thư sắt gắn ở trụ cổng bên phải.", 3.8f, true);
                     break;
             }
@@ -346,16 +496,11 @@ namespace CTCC
                 return;
             }
 
-            StartCoroutine(RunB07PeakGateSeam());
+            if (CanPullB07Gate) StartCoroutine(RunB07PeakGateSeam());
         }
 
-        private bool CheckPreT09GateThreshold(Vector3 feet)
-        {
-            if (b07GateAttemptRunning || busy) return false;
-            if (!Wr05ExitBoundaryFilter.IsCrossingPreT09Seam(State, feet)) return false;
-            StartCoroutine(RunB07PeakGateSeam());
-            return true;
-        }
+        private bool CanPullB07Gate => State.chapter == "CH01" && State.layer == Reality.R && State.Happened("CH01-T08") &&
+            !State.Happened("CH01-T09") && !GateService.G08(State);
 
         private bool IsDepartureDeferred() => Wr05ExitBoundaryFilter.IsActive(State);
 
@@ -408,12 +553,25 @@ namespace CTCC
         private IEnumerator RunB07PeakGateSeam()
         {
             b07GateAttemptRunning = true;
+            player.PropMovementLocked = true;
+            var rig = scene.interactables;
             try
             {
-                // Core v3.6.2 B07: Outer gate stays open after T08; stepping through triggers one-time scripted T09 seam -> AP01 + CH01-D14.
+                if (rig == null || !rig.BeginManualMotion("GATE-CONG")) yield break;
+                yield return DriveWorldProp("GATE-CONG", GateAttemptLimit, quiet: false);
+                if (rig.MotionObstructed)
+                {
+                    rig.RestorePose("GATE-CONG", 0f);
+                    ui.Caption(PropObstruction("GATE-CONG"), 2.6f, true);
+                    yield break;
+                }
+
+                // The B07 pull is a temporary exception to the T08 latch, not an unlock.
                 dreadDirector?.PlayPeakGateSlam(Options.reduceMotion);
                 scene.atmosphere?.PulseAmbienceDip(1.8f, 0.24f);
+                rig.MoveDoor("GATE-CONG", scene.outerGate.pivot, 0f, Options.reduceMotion, null);
                 yield return new WaitForSecondsRealtime(Options.reduceMotion ? 0.12f : 0.38f);
+                while (busy) yield return null;
                 TransitionAsync(() => casework.OutsideAttemptAsync(player.Feet), true, () =>
                 {
                     scene.atmosphere?.SetReturnWalkRainScale(0.68f);
@@ -422,6 +580,26 @@ namespace CTCC
             }
             finally
             {
+                scene.atmosphere?.StopDragFoley();
+                player.PropMovementLocked = false;
+                b07GateAttemptRunning = false;
+            }
+        }
+
+        private IEnumerator ReturnB07Gate()
+        {
+            b07GateAttemptRunning = true;
+            player.PropMovementLocked = true;
+            try
+            {
+                if (scene.interactables.BeginManualMotion("GATE-CONG"))
+                    yield return DriveWorldProp("GATE-CONG", 0f, quiet: true);
+            }
+            finally
+            {
+                scene.interactables.RestorePose("GATE-CONG", 0f);
+                scene.atmosphere?.StopDragFoley();
+                player.PropMovementLocked = false;
                 b07GateAttemptRunning = false;
             }
         }
@@ -464,7 +642,15 @@ namespace CTCC
                 if (target.inspectModel != null && inspector != null)
                 {
                     bool handset = spec.Id == Ch01FieldObjects.Handset;
-                    string contact = handset ? "handsetCradle" : spec.Id == Ch01FieldObjects.Thermos ? "ceramicContact" : "drawerSlide";
+                    string contact = spec.Id switch
+                    {
+                        Ch01FieldObjects.Handset => "handsetCradle",
+                        Ch01FieldObjects.Thermos => "ceramicContact",
+                        "CH01_DRAWER_PENCIL" => "pencilTap",
+                        "CH01_DRAWER_GAUZE" => "gauzeFold",
+                        "CH01_DRAWER_CLIP" => "clipTouch",
+                        _ => "drawerSlide"
+                    };
                     var position = target.Contact;
                     scene.atmosphere?.From(contact, position, .65f);
                     inspector.Open(target.inspectModel, null, 1f, ActiveVolume(), observationId: spec.Id,

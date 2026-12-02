@@ -129,13 +129,15 @@ Shader "CTCC/DigitalHumanEye"
 
                 half3 diffColor = albedo * lerp(scleraDiff, irisDiff, irisMask) + _CausticTint.rgb * albedo * caustic;
 
-                // Razor-crisp wet cornea catchlight (IOR 1.376 -> F0 = 0.025)
+                // Razor-crisp wet cornea catchlight (IOR 1.376 -> F0 = 0.025) + warm desk-lamp corneal glint!
                 half3 H = normalize(L + V);
                 half NdotH = saturate(dot(N_cornea, H));
                 half VdotH = saturate(dot(V, H));
-                half fresnel = 0.025h + 0.975h * pow(1.0h - VdotH, 5.0h);
-                half corneaR = lerp(_CorneaRoughness * 2.2h, _CorneaRoughness, irisMask);
-                half spec = GGXEye(NdotH, corneaR) * fresnel * 0.25h * _CorneaSpecIntensity * saturate(dot(N_cornea, L) * 5.0h);
+                half fresnel = 0.032h + 0.968h * pow(1.0h - VdotH, 5.0h);
+                half corneaR = lerp(_CorneaRoughness * 2.0h, max(0.018h, _CorneaRoughness * 0.82h), irisMask);
+                half specSharp = GGXEye(NdotH, corneaR) * fresnel * 0.38h * _CorneaSpecIntensity;
+                half specPinpoint = pow(NdotH, 240.0h) * irisMask * 1.45h * _CorneaSpecIntensity;
+                half spec = (specSharp + specPinpoint) * saturate(dot(N_cornea, L) * 4.5h + 0.25h);
 
                 return (diffColor + spec.xxx) * radiance;
             }
@@ -209,8 +211,12 @@ Shader "CTCC/DigitalHumanEye"
                 #else
                     half3 envRefl = GlossyEnvironmentReflection(reflect(-V, N_cornea), _CorneaRoughness * 1.4h, 1.0h);
                 #endif
-                half envF = 0.025h + 0.55h * pow(1.0h - saturate(dot(N_cornea, V)), 4.0h);
-                color += albedo * gi * 0.92h + envRefl * envF * 0.85h;
+                half envF = 0.038h + 0.62h * pow(1.0h - saturate(dot(N_cornea, V)), 3.6h);
+                // Subtle tear-meniscus & warm tungsten catchlight glint so irises never go pitch-black in moody chiaroscuro!
+                half3 L_catch = normalize(half3(0.42h, 0.56h, -0.71h));
+                half3 H_catch = normalize(L_catch + V);
+                half eyeGlint = pow(saturate(dot(N_cornea, H_catch)), 220.0h) * (0.45h + 0.55h * irisMask);
+                color += albedo * gi * 0.96h + envRefl * envF * 1.05h + half3(1.0h, 0.88h, 0.68h) * eyeGlint * 0.58h;
 
                 color = MixFog(color, input.fogFactor);
                 return half4(color, 1.0h);

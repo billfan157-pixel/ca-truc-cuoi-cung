@@ -1,6 +1,6 @@
 # Trung tâm Điều hướng & Kiến trúc Tài liệu · Ca trực cuối cùng
 
-**Chuẩn tham chiếu duy nhất (Single Source of Truth):** **Core v3.6.2 · Campus V2.0 Sync (`DEC-WORLD-02`)** (`11/11` SHA-256 khóa tại [SHA256SUMS.txt](SHA256SUMS.txt)).
+**Chuẩn tham chiếu duy nhất (Single Source of Truth):** **Core v3.6.2 · Campus V2.0 + AN01 v3.0 + CH01 AAA Horror Overhaul (`DEC-WORLD-02` / `DEC-V37-AN01-03` / `DEC-V38-CH01-AAA-01`)** (`11/11` SHA-256 khóa tại [SHA256SUMS.txt](SHA256SUMS.txt)).
 
 Workspace được tổ chức tinh gọn theo **kiến trúc Dual-Audience 5 tầng**: chỉ còn **16 tài liệu Markdown cho người đọc** (cộng 7 bản chiếu 1:1 `core-mirrors/01…07.md`), phục vụ đồng thời **Người chủ dự án** và **AI Agent** trên một nguồn chân lý duy nhất — tuyệt đối **không viết đặc tả song song**.
 
@@ -10,13 +10,17 @@ Workspace được tổ chức tinh gọn theo **kiến trúc Dual-Audience 5 t�
 
 | Vai trò | Điểm vào nhanh nhất | Mục tiêu chính |
 | --- | --- | --- |
-| **Chủ dự án / Director** | Mở **[portal.html](reference/portal.html)** *(100% offline, `Ctrl+K` tìm toàn văn, ngăn kéo 360°, đọc Core 01–06 & toàn bộ hồ sơ)* · [PROJECT-HANDBOOK.md](reference/PROJECT-HANDBOOK.md) | Xem KPI sống, mục chờ duyệt (`DEC-V36-CH01-02`, `TASK010`, `TASK026–028`), 77 quyết định phân lớp & duyệt bản vẽ 2D. |
+| **Chủ dự án / Director** | Mở **[portal.html](reference/portal.html)** *(100% offline, `Ctrl+K` tìm toàn văn, ngăn kéo 360°, đọc Core 01–06 & toàn bộ hồ sơ)* · [PROJECT-HANDBOOK.md](reference/PROJECT-HANDBOOK.md) | Xem KPI sống, mục chờ duyệt (`DEC-V36-CH01-02`, `TASK010`, `TASK026–028`), sổ quyết định phân lớp & duyệt bản vẽ 2D. |
 | **Narrative / Level Designer** | [DESIGN-REFERENCE.md](reference/DESIGN-REFERENCE.md) · [Core 02](02_Narrative_Bible.docx) · [Core 04](04_Level_Chapter_Design.docx) | Tra Canon `CAN01–09`, Twist `PT01–07`, `CH01 B01–B08`, Voice Bible `DEC-VO-01` và bản đồ 8 chương. |
-| **Unity / Tech / Art Engineer** | [PROJECT-HANDBOOK.md](reference/PROJECT-HANDBOOK.md) *(Phần III · Mã nguồn)* · [Campus V2.0 Dossier](campus/an-sinh-campus-v2-acceptance-report.md) · [CH01 Visual Overhaul Dossier](graphics/ch01-visual-overhaul-dossier.md) · [ThirdPartyNotices.md](../Prototype/ThirdPartyNotices.md) | Tra cứu ánh xạ Core ↔ 86 C# scripts ↔ `ArtSource/` ↔ `tools/`, kiến trúc 6 khối + B1, tọa độ `layout.json` & bản quyền `AR03`. |
+| **Unity / Tech / Art Engineer** | [PROJECT-HANDBOOK.md](reference/PROJECT-HANDBOOK.md) *(Phần III · Mã nguồn)* · [Campus V2.0 Dossier](campus/an-sinh-campus-v2-acceptance-report.md) · [CH01 Visual Overhaul Dossier](graphics/ch01-visual-overhaul-dossier.md) · [ThirdPartyNotices.md](../Prototype/ThirdPartyNotices.md) | Tra cứu ánh xạ Core ↔ mã C# ↔ `ArtSource/` ↔ `tools/`, kiến trúc 6 khối + B1, tọa độ `layout.json` & bản quyền `AR03`. |
 | **QA / Playtest / Chuyên gia** | [human-gates-and-errata.md](operations/human-gates-and-errata.md) · [Campus V2.0 Dossier](campus/an-sinh-campus-v2-acceptance-report.md) · [CH01-R Acceptance](ch01r/acceptance.md) | Thực thi cổng con người `TASK010` (`0/6`) & `TASK026–028` (`0/3`), đối chiếu errata, QA & benchmark build Windows. |
 | **AI Agent (mọi phiên)** | [AGENTS.md](../AGENTS.md) → `python docs/agent/project_docs.py brief <ID>` / `search` / `dashboard` → `docs/reference/core-mirrors/*.md` | Đóng gói ngữ cảnh 360° trong 1 lệnh, grep tức thì, chống bỏ sót DEC kế thừa, kiểm cổng `audit-docs` cuối phiên. |
 
 ---
+
+## Tương tác cơ học Chương 1
+
+Tra `DEC-CH01-PROP-01` trong [Core 07](07_Production_Database.xlsx). [Core 06](06_Technical_Design_Document.docx) sở hữu hợp đồng điểm cầm, va chạm và ghi pose. [Core 03](03_World_Architecture_Bible.docx) giữ thông số khoảng hở hai bản lề LOC03. [Core 04](04_Level_Chapter_Design.docx) giữ cách thử cổng B07. Core 07 Research có nguồn R58–R62 và QA có kết quả CH01-PROP-Q01 đến Q04.
 
 ## Quy hoạch 5 Tầng Workspace & Quy tắc Tinh gọn
 
@@ -44,7 +48,7 @@ Workspace được tổ chức tinh gọn theo **kiến trúc Dual-Audience 5 t�
 | [04_Level_Chapter_Design.docx](04_Level_Chapter_Design.docx) | Tuyến chơi `CH01–08`, **nguồn walkthrough CH01 B01–B08 duy nhất**, trigger, checkpoint & bảng thoại | [04_Level_Chapter_Design.md](reference/core-mirrors/04_Level_Chapter_Design.md) |
 | [05_Art_Audio_Bible.docx](05_Art_Audio_Bible.docx) | Ngôn ngữ hình ảnh R/B/M & Ánh sáng trung tính `N`, kit 34 Cycles + 191 PBR/biển, âm thanh/VO (82 VO + 14 barks), `INNER_SUB_SILENT` & giấy phép | [05_Art_Audio_Bible.md](reference/core-mirrors/05_Art_Audio_Bible.md) |
 | [06_Technical_Design_Document.docx](06_Technical_Design_Document.docx) | Kiến trúc module, phân vùng 3D XYZ `zoneBounds` (8 scene additive), `Umbra Occlusion`, Save v7, `SilentThoughtSubtitle`, validator `VAL-V3-01` | [06_Technical_Design_Document.md](reference/core-mirrors/06_Technical_Design_Document.md) |
-| [07_Production_Database.xlsx](07_Production_Database.xlsx) | **28 sheet** dữ liệu chuẩn: `Dialogue` (143), `Voice Bible & Barks`, `Decisions` (77), `Backlog` (100), `QA` (150), `Assets`, `Locations` | [07_Production_Database_Summary.md](reference/core-mirrors/07_Production_Database_Summary.md) |
+| [07_Production_Database.xlsx](07_Production_Database.xlsx) | **28 sheet** dữ liệu chuẩn: `Dialogue` (143), `Voice Bible & Barks`, `Decisions` (80), `Backlog` (100), `QA` (159), `Assets`, `Locations` | [07_Production_Database_Summary.md](reference/core-mirrors/07_Production_Database_Summary.md) |
 | [dialogue_silent_exploration_runtime.json](dialogue_silent_exploration_runtime.json) | Projection JSON chuẩn runtime Unity (`DEC-VO-01`, `ch01WorldFirst`, 143 dòng, 14 `ambientBarks`) | *(JSON trực tiếp)* |
 | [RELEASE-NOTES.md](RELEASE-NOTES.md) | Ghi chú phát hành `Core v3.6.2 · Campus V2.0 Sync (DEC-WORLD-02)` và lịch sử `v3.5 → v3.6.2` | — |
 | [CHANGELOG.md](CHANGELOG.md) | Nhật ký thay đổi hợp nhất từ Core v3.0 → v3.6.2 · Campus V2.0 Sync | — |
@@ -88,7 +92,7 @@ Workspace được tổ chức tinh gọn theo **kiến trúc Dual-Audience 5 t�
 
 ### 3.2. Chương 01 & Đồ họa / Môi trường (`docs/ch01r/`, `docs/graphics/`)
 - [ch01r/acceptance.md](ch01r/acceptance.md) — Hồ sơ nghiệm thu kỹ thuật gameplay CH01-R *(giữ tách riêng vì được `07/QA` & `07/Decisions` dẫn chiếu; hợp đồng walkthrough hiện hành dùng **Core 04 — CH01 / Walkthrough B01–B08**)*.
-- [graphics/ch01-visual-overhaul-dossier.md](graphics/ch01-visual-overhaul-dossier.md) — **Hồ sơ Tổng hợp Nâng cấp Đồ họa, Ngoại thất & Mỹ thuật Chương 1** *(hợp nhất 5 báo cáo: đại tu ngoại cảnh `LOC01`, hành lang/quầy `HALL`/`STAFF`, nâng cấp AAA CH01, chi tiết đạo cụ CH01 và đợt sản xuất mỹ thuật CH01 nền)*.
+- [graphics/ch01-visual-overhaul-dossier.md](graphics/ch01-visual-overhaul-dossier.md) — **Hồ sơ Tổng hợp Nâng cấp Đồ họa, Ngoại thất, Mỹ thuật, Cutscene AN01 & Đại tu Kinh dị AAA Chương 1** *(hợp nhất 8 phần: đại tu ngoại cảnh `LOC01`, hành lang/quầy `HALL`/`STAFF`, nâng cấp AAA CH01, chi tiết đạo cụ CH01, mỹ thuật CH01 nền, Cutscene `AN01` v2.0/v3.0 `DEC-V37-AN01-02/03` và Đại tu 5 trụ cột Kinh dị AAA CH01 `DEC-V38-CH01-AAA-01`)*.
 
 ### 3.3. Mốc Nền M0 / M1 & Tọa độ Runtime (`docs/prototype/`)
 - [prototype/layout.json](prototype/layout.json) & [prototype/campus-layout-concept.json](prototype/campus-layout-concept.json) — Dữ liệu tọa độ sống (`HospitalAuthoring.cs` & `Campus-v2`).

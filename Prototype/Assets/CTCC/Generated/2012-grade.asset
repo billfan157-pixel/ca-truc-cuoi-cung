@@ -55,7 +55,7 @@ MonoBehaviour:
   active: 1
   intensity:
     m_OverrideState: 1
-    m_Value: 0.055
+    m_Value: 0.058
   tintColor:
     m_OverrideState: 1
     m_Value: {r: 0.88, g: 0.94, b: 1, a: 1}
@@ -122,10 +122,10 @@ MonoBehaviour:
   active: 1
   postExposure:
     m_OverrideState: 1
-    m_Value: 0.32
+    m_Value: 0.22
   contrast:
     m_OverrideState: 1
-    m_Value: 11
+    m_Value: 14
   colorFilter:
     m_OverrideState: 1
     m_Value: {r: 0.945, g: 0.974, b: 1, a: 1}
@@ -134,7 +134,7 @@ MonoBehaviour:
     m_Value: 0
   saturation:
     m_OverrideState: 1
-    m_Value: -14
+    m_Value: -13
 --- !u!114 &-242533875550076728
 MonoBehaviour:
   m_ObjectHideFlags: 3
@@ -153,7 +153,7 @@ MonoBehaviour:
     m_Value: 0
   intensity:
     m_OverrideState: 1
-    m_Value: 0.14
+    m_Value: 0.13
   response:
     m_OverrideState: 1
     m_Value: 0.75
@@ -200,10 +200,10 @@ MonoBehaviour:
   active: 1
   shadows:
     m_OverrideState: 1
-    m_Value: {r: 0.36, g: 0.44, b: 0.49, a: 1}
+    m_Value: {r: 0.34, g: 0.43, b: 0.49, a: 1}
   highlights:
     m_OverrideState: 1
-    m_Value: {r: 0.68, g: 0.6, b: 0.51, a: 1}
+    m_Value: {r: 0.7, g: 0.6, b: 0.5, a: 1}
   balance:
     m_OverrideState: 1
     m_Value: -18
@@ -222,7 +222,7 @@ MonoBehaviour:
   active: 1
   intensity:
     m_OverrideState: 1
-    m_Value: 0.02
+    m_Value: 0.018
 --- !u!114 &3991168545689540014
 MonoBehaviour:
   m_ObjectHideFlags: 3
@@ -244,7 +244,7 @@ MonoBehaviour:
     m_Value: {x: 0.5, y: 0.5}
   intensity:
     m_OverrideState: 1
-    m_Value: 0.24
+    m_Value: 0.26
   smoothness:
     m_OverrideState: 1
     m_Value: 0.46
@@ -285,13 +285,13 @@ MonoBehaviour:
   active: 1
   shadows:
     m_OverrideState: 1
-    m_Value: {x: 0.88, y: 0.96, z: 1.04, w: -0.04}
+    m_Value: {x: 0.85, y: 0.94, z: 1.05, w: -0.05}
   midtones:
     m_OverrideState: 1
     m_Value: {x: 0.97, y: 1, z: 0.99, w: 0}
   highlights:
     m_OverrideState: 1
-    m_Value: {x: 1.06, y: 1.01, z: 0.94, w: 0.02}
+    m_Value: {x: 1.07, y: 1.01, z: 0.93, w: 0.02}
   shadowsStart:
     m_OverrideState: 1
     m_Value: 0
@@ -371,7 +371,7 @@ MonoBehaviour:
     m_Value: 1.08
   intensity:
     m_OverrideState: 1
-    m_Value: 0.26
+    m_Value: 0.3
   scatter:
     m_OverrideState: 1
     m_Value: 0.68

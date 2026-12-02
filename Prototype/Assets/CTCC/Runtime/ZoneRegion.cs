@@ -50,6 +50,10 @@ namespace CTCC
         public GameObject receptionGlassSilhouette;
         public GameObject receptionBoard;
         public B08EchoController b08Echo;
+        public Transform an01TurningPage;
+        public Transform[] an01TurningPageBones = Array.Empty<Transform>();
+        public Transform receptionDeskPen;
+        public Transform an01GlassHand;
         public AudioSource receptionFan;
         public GameObject trolleyShadowProp;
         public Light[] emergencyRedLights = Array.Empty<Light>();

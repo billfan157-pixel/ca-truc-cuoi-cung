@@ -114,19 +114,6 @@ namespace CTCC
             return new Wr05FilterResult(displacement, false, false);
         }
 
-        /// <summary>
-        /// True when player is at the open gate threshold pre-T09 (for scripted one-time B07 departure seam trigger).
-        /// </summary>
-        public static bool IsCrossingPreT09Seam(Investigation state, Vector3 feet) =>
-            state != null &&
-            state.chapter == "CH01" &&
-            state.layer == Reality.R &&
-            state.Happened("CH01-T08") &&
-            !state.Happened("CH01-T09") &&
-            feet.z <= ExitThresholdZ + 0.03f &&
-            feet.y >= ApertureMinY && feet.y <= ApertureMaxY &&
-            InApertureX(feet.x);
-
         private static bool InApertureX(float x) => x >= ApertureMinX && x <= ApertureMaxX;
     }
 }

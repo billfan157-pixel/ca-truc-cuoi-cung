@@ -1,0 +1,297 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using UnityEngine;
+
+namespace CTCC
+{
+    public sealed partial class HospitalGame
+    {
+        /// <summary>
+        /// Automated QA suite AN01-Q00..Q07 for AN01 AAA Cutscene Upgrade v3.0 (DEC-V37-AN01-03):
+        /// Verifies Unity Cinemachine 3.1 Brain/Vcam/Perlin/Impulse rig (0 idle cost post-cutscene),
+        /// 5-bone SkinnedMesh S-curve turning page, separated DeskPen, 3D GlassHand + silhouette,
+        /// 14 preloaded 48 kHz WAV cues, 3-shot Act 1 (3/4 misty glass Lan + Empty Chair Twist),
+        /// 4-shot Act 2 (HDR corridor electrical arc blowout + 0.15s arc-flash B->R swap + physical outer gate slam &amp; latch),
+        /// 2-shot Act 3 (flashlight ON + 100% diegetic ink-bleed B08Echo + direct corridor-facing POV handoff),
+        /// zero narrator subtitles (sfxCaptions default OFF), Safe Skip, ReducedMotion, DisableCameraAssist,
+        /// save-lock rollback (0 leaked overrides), and 143/143 DEC-VO-01 contract.
+        /// </summary>
+        private IEnumerator VerifyAn01CutsceneSuite()
+        {
+            while (busy || savingDialogue) yield return null;
+            var savedBefore = State.Copy();
+            var savedPos = player.Feet;
+
+            // =========================================================================
+            // AN01-Q00: ASSETS, 5-BONE SKINNED PAGE, DESK PEN, 3D GLASS HAND & 14x 48 kHz AUDIO
+            // =========================================================================
+            Require(anchorDirector != null && !anchorDirector.IsCinematicActive &&
+                    !anchorDirector.HasAnyActiveOverrides && !anchorDirector.IsCinemachineBrainActive,
+                "AN01-Q00 AnchorCinematicDirector v3.0 mounted, clean at rest, and CinemachineBrain disabled at idle");
+            Require(scene.An01TurningPage != null && !scene.An01TurningPage.gameObject.activeSelf,
+                "AN01-Q00 5-bone SkinnedMesh turning-page prop mounted on DutyLedger and hidden at idle");
+            var pageRenderers = scene.An01TurningPage.GetComponentsInChildren<Renderer>(true);
+            Require(pageRenderers.Length > 0 && pageRenderers.Any(r => r.sharedMaterials.Length >= 2) &&
+                    scene.An01TurningPageBones != null && scene.An01TurningPageBones.Length == 5,
+                "AN01-Q00 turning-page carries dual-sided R/B materials and 5-bone armature (PageBone_0..4)");
+            Require(scene.ReceptionDeskPen != null,
+                "AN01-Q00 DeskPen separated cleanly from DutyLedger for physical roll animation");
+            Require(scene.An01GlassHand != null && !scene.An01GlassHand.gameObject.activeSelf &&
+                    scene.An01GlassHand.GetComponentsInChildren<Collider>(true).Length == 0,
+                "AN01-Q00 3D An01GlassHand + silhouette mounted behind reception glass, hidden at idle, 0 colliders");
+            Require(Resources.Load<Texture2D>("CTCC/AN01_GlassHandprintMask") != null,
+                "AN01-Q00 AN01_GlassHandprintMask.png loaded cleanly");
+            Require(scene.ReceptionHandset != null && scene.clockHandsR != null && scene.clockHandsB != null,
+                "AN01-Q00 ReceptionHandset and 3D clockHandsR/B bound on HospitalScene");
+
+            var bus = scene.atmosphere;
+            AudioClip[] requiredClips =
+            {
+                bus?.an01VacuumR2B, bus?.an01TubeIgnition, bus?.an01BreakerCascade, bus?.an01EchoDissolve,
+                bus?.an01DreadRiser, bus?.an01PhoneRing, bus?.an01ClockSnap, bus?.an01GlassHandprint,
+                bus?.an01CorridorSurge, bus?.an01BreakerHorror, bus?.an01Ch02Overture,
+                bus?.an01PenDrop, bus?.an01GateSlamLock, bus?.an01PhantomNib
+            };
+            Require(requiredClips.All(c => c != null && c.frequency == 48000 && c.samples > 0),
+                "AN01-Q00 all 14 synthesized AN01 48 kHz WAV cues preloaded non-null");
+
+            var stdSettings = new VisitSettings
+            {
+                volume = 0f, sfxVolume = 1f, ambienceVolume = 0.85f,
+                reduceMotion = false, disableCameraAssist = false, captions = true, sfxCaptions = false,
+                textScale = 1.0f, fov = 66f
+            };
+            Require(!stdSettings.sfxCaptions && new VisitSettings().sfxCaptions == false,
+                "AN01-Q00 Accessibility sfxCaptions defaults to OFF (zero narrator spoilers)");
+
+            // =========================================================================
+            // AN01-Q01: ACT 1 (3 SEAMLESS CINEMACHINE SHOTS + 3/4 MISTY LAN + EMPTY CHAIR TWIST)
+            // =========================================================================
+            Apply(casework.Begin(scene.Pad("AP00").position, stdSettings), "AN01-Q01 begin");
+            scene.interactables?.ResetSessionProps();
+            Apply(casework.TakeMailboxPackage(scene.Pad("AP00").position, equipGateKey: true), "AN01-Q01 mailbox");
+            Apply(casework.OpenGate(scene.Pad("AP00").position, BackpackCatalog.GateKey), "AN01-Q01 T02");
+            player.Teleport(scene.Pad("AP02").position, Quaternion.LookRotation(new Vector3(1.61f, 0f, -3.40f) - scene.Pad("AP02").position));
+
+            var t03Markers = new List<string>();
+            bool sawCinematicActive = false;
+            bool sawCinemachineBrain = false;
+            bool sawExternalCamera = false;
+            bool sawTurningPageVisible = false;
+            bool sawGlassHandVisible = false;
+            bool sawLanDuringReveal = false;
+
+            StartAn01Transition(
+                AnchorTransitionKind.An01EnterB_T03,
+                () => casework.AtHubAsync(player.Feet),
+                () => dreadDirector?.NotifyMajorBeatQuietWindow(12f),
+                overrideFastPath: false,
+                onBeatMarker: m => t03Markers.Add(m));
+
+            float waitStart = Time.unscaledTime;
+            while (busy || anchorDirector.IsCinematicActive)
+            {
+                if (anchorDirector.IsCinematicActive) sawCinematicActive = true;
+                if (anchorDirector.IsCinemachineBrainActive) sawCinemachineBrain = true;
+                if (player.ExternalCameraControl) sawExternalCamera = true;
+                if (scene.An01TurningPage != null && scene.An01TurningPage.gameObject.activeSelf) sawTurningPageVisible = true;
+                if (scene.An01GlassHand != null && scene.An01GlassHand.gameObject.activeSelf) sawGlassHandVisible = true;
+                if (t03Markers.Contains("T03_S08_UNCANNY_LAN_REVEAL") && !t03Markers.Contains("T03_S10_BOARD_PEN_DROP") &&
+                    scene.LanActor != null && scene.LanActor.gameObject.activeSelf)
+                    sawLanDuringReveal = true;
+                Require(Time.unscaledTime - waitStart < 40f, "AN01-Q01 3-shot Cinemachine Act 1 completed within 40s");
+                yield return null;
+            }
+
+            string[] requiredAct1Beats =
+            {
+                "T03_S01_LEDGER_MACRO", "T03_S02_PAGE_AND_FROST", "T03_S03_IMPOSSIBLE_PHONE",
+                "T03_S04_CLOCK_REWIND", "T03_S05_CORRIDOR_SILHOUETTE", "T03_S06_GLASS_HANDPRINT",
+                "T03_S07_ATOMIC_SWAP", "T03_S08_UNCANNY_LAN_REVEAL", "T03_S09_LAN_HAUNTING_LINE",
+                "T03_S10_BOARD_PEN_DROP", "T03_S11_EMPTY_CHAIR_TWIST", "T03_P6_HANDOFF"
+            };
+            foreach (string beat in requiredAct1Beats)
+                Require(t03Markers.Contains(beat), "AN01-Q01 missing Act 1 beat: " + beat);
+
+            Require(sawCinematicActive && sawCinemachineBrain && sawExternalCamera && sawTurningPageVisible && sawGlassHandVisible && sawLanDuringReveal,
+                $"AN01-Q01 Act 1 engaged full Cinemachine 3.1 horror rig (active={sawCinematicActive}, cmBrain={sawCinemachineBrain}, cam={sawExternalCamera}, page={sawTurningPageVisible}, hand3D={sawGlassHandVisible}, lanReveal={sawLanDuringReveal})");
+            Require(State.layer == Reality.B && State.Happened("CH01-T03") && State.Happened("CH01-T04") &&
+                    !State.Observed(ObservationRegistry.StoppedClock0317) && !State.Happened("CH01-T05") &&
+                    (scene.LanActor == null || !scene.LanActor.gameObject.activeSelf) &&
+                    (scene.AnActor == null || !scene.AnActor.gameObject.activeSelf) &&
+                    (scene.An01GlassHand == null || !scene.An01GlassHand.gameObject.activeSelf) &&
+                    scene.clockHandsB.activeSelf && !scene.clockHandsR.activeSelf &&
+                    !anchorDirector.IsCinemachineBrainActive && !anchorDirector.HasAnyActiveOverrides && !player.ExternalCameraControl,
+                "AN01-Q01 Act 1 Empty Chair Twist: Lan vanished, 3D GlassHand hidden, CinemachineBrain disabled at rest, clock=03:17, T03+T04 done, 0 leaked overrides");
+
+            // =========================================================================
+            // AN01-Q06 + AN01-Q02: ACT 2 (4-SHOT ELECTRICAL ARC BLOWOUT + PHYSICAL GATE SLAM & LATCH + ROLLBACK)
+            // =========================================================================
+            Apply(casework.Board(player.Feet), "AN01-Q02 T05");
+            player.Teleport(scene.Pad("AP04"));
+            Apply(casework.EnterRoom(player.Feet), "AN01-Q02 T06");
+            Apply(casework.Observe(ObservationRegistry.Bed4Card, player.Feet, "LOC03"), "AN01-Q02 obs 101B");
+            Apply(casework.Observe(ObservationRegistry.Bed2Transfer, player.Feet, "LOC03"), "AN01-Q02 obs 101C");
+            Apply(casework.Observe(ObservationRegistry.Bed3Meds, player.Feet, "LOC03"), "AN01-Q02 obs 101D");
+            Apply(casework.Observe(ObservationRegistry.ShiftGuide, player.Feet, "STAFF"), "AN01-Q02 obs shift");
+            yield return WaitForApplied(casework.AcquireItemAsync(BackpackCatalog.PaperObs101B, "LOC03"), "AN01-Q02 acq 101B");
+            yield return WaitForApplied(casework.PlaceItemAtAnchorAsync(BackpackCatalog.PaperObs101B, WorldAnchors.An02CompareClip), "AN01-Q02 place AN02");
+            var refSub = PrepareSpatialCh01RefutationSubmission();
+            Apply(casework.SubmitF101(FormStatus.Refuted, refSub, player.Feet, out var evalC), "AN01-Q02 F101 Refuted");
+            Require(evalC.Accepted && GateService.G01(State), "AN01-Q02 F101 Refuted accepted");
+            player.Teleport(scene.Pad("AP02").position, Quaternion.LookRotation(new Vector3(1.61f, 0f, -3.40f) - scene.Pad("AP02").position));
+
+            // Save-lock rollback test during Act 2 T08
+            long seqBeforeRollback = State.sequence;
+            using (var lockFile = new FileStream(saves.SlotPath(SaveSlot.Auto) + ".lock",
+                FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None))
+            {
+                StartAn01Transition(AnchorTransitionKind.An01CollapseR_T08, () => casework.AtHubAsync(player.Feet), null, overrideFastPath: false);
+                yield return new WaitForSecondsRealtime(0.45f);
+                anchorDirector.RequestSkip();
+                waitStart = Time.unscaledTime;
+                while (busy || anchorDirector.IsCinematicActive)
+                {
+                    Require(Time.unscaledTime - waitStart < 8f, "AN01-Q06 rollback completed cleanly");
+                    yield return null;
+                }
+            }
+            Require(anchorDirector.LastWasRolledBack && State.layer == Reality.B &&
+                    !State.Happened("CH01-T08") && State.sequence == seqBeforeRollback &&
+                    !anchorDirector.IsCinemachineBrainActive && !anchorDirector.HasAnyActiveOverrides && !player.ExternalCameraControl &&
+                    (scene.GatekeeperActor == null || !scene.GatekeeperActor.gameObject.activeSelf),
+                "AN01-Q06 T08 save-lock rollback preserved Layer B, sequence, disabled CinemachineBrain, and leaked 0 overrides/silhouettes");
+
+            // Full 4-shot Act 2 T08 (Refuted branch + physical outer gate slam & latch!)
+            var t08Markers = new List<string>();
+            bool t08AfterRan = false;
+            StartAn01Transition(
+                AnchorTransitionKind.An01CollapseR_T08,
+                () => casework.AtHubAsync(player.Feet),
+                () =>
+                {
+                    t08AfterRan = true;
+                    lanDirector?.StopEncounter(false);
+                    scene.atmosphere?.SetPenWriting(false, Vector3.zero);
+                    if (player.BatterySeconds < 120) player.RestoreBattery(120);
+                    scene.atmosphere?.SetReturnWalkRainScale(0.94f);
+                    PresentLine("CH01-D13", 1, "B06");
+                },
+                overrideFastPath: false,
+                onBeatMarker: m => t08Markers.Add(m));
+
+            waitStart = Time.unscaledTime;
+            while (busy || anchorDirector.IsCinematicActive)
+            {
+                Require(Time.unscaledTime - waitStart < 26f, "AN01-Q02 4-shot Act 2 completed within 26s");
+                yield return null;
+            }
+            foreach (string beat in new[] { "T08_S01_EMPTY_RHYME_Refuted", "T08_S02_BRANCH_ANOMALY_Refuted", "T08_S03_CORRIDOR_BLACKOUT_WAVE",
+                "T08_S04_DOOR_SILHOUETTE_CLICK", "T08_S05_ATOMIC_COLLAPSE", "T08_S06_MOONLIGHT_REVEAL", "T08_S07_GATE_SLAM_LOCK", "T08_S08_HANDOFF" })
+                Require(t08Markers.Contains(beat), "AN01-Q02 missing Act 2 beat: " + beat);
+            Require(t08AfterRan && State.layer == Reality.R && State.Happened("CH01-T08") && State.checkpoint == "CH01-CP03" &&
+                    scene.outerGate != null && !scene.outerGate.isOpen && player.BatterySeconds >= 120 &&
+                    (scene.GatekeeperActor == null || !scene.GatekeeperActor.gameObject.activeSelf) &&
+                    !anchorDirector.IsCinemachineBrainActive && !anchorDirector.HasAnyActiveOverrides && !player.ExternalCameraControl,
+                "AN01-Q02 Act 2 committed CP03 R, physically slammed & latched outerGate SHUT (DEC-V37-AN01-03), restored Gatekeeper hidden, guaranteed >=120s battery");
+
+            // =========================================================================
+            // AN01-Q03: ACT 3 (2-SHOT DIEGETIC INK-BLEED + FLASHLIGHT ON + DIRECT CORRIDOR HANDOFF)
+            // =========================================================================
+            player.Teleport(new Vector3(4.0f, 0.015f, -19.2f), Quaternion.Euler(0f, 180f, 0f));
+            Apply(casework.OutsideAttempt(player.Feet), "AN01-Q03 T09");
+            player.Teleport(scene.Pad("AP02").position, Quaternion.LookRotation(new Vector3(1.61f, 0f, -3.40f) - scene.Pad("AP02").position));
+            scene.B08Echo?.Sync(State, player.Eye.transform, scene.atmosphere, reducedMotion: false, instantForQa: true);
+            int evBeforeT10 = State.evidence.Count;
+
+            var t10Markers = new List<string>();
+            bool sawTorchOnInAct3 = false;
+            StartAn01Transition(
+                AnchorTransitionKind.An01HandoffCh02_T10,
+                () => casework.AtHubAsync(player.Feet),
+                () =>
+                {
+                    ui.ShowChapterCard("CHƯƠNG 02  ·  17.11.2012", "PHÒNG BỆNH TRỐNG", 4.6f);
+                    PresentLine("CH02-D01");
+                },
+                overrideFastPath: false,
+                onBeatMarker: m => t10Markers.Add(m));
+
+            waitStart = Time.unscaledTime;
+            while (busy || anchorDirector.IsCinematicActive)
+            {
+                if (player.IsTorchOn && !player.TorchSuppressed) sawTorchOnInAct3 = true;
+                Require(Time.unscaledTime - waitStart < 16f, "AN01-Q03 2-shot Act 3 completed within 16s");
+                yield return null;
+            }
+            foreach (string beat in new[] { "T10_S01_INK_BLEED", "T10_S02_LEDGER_COMMIT", "T10_S03_CORRIDOR_OVERTURE", "T10_S04_LIVE_HANDOFF" })
+                Require(t10Markers.Contains(beat), "AN01-Q03 missing Act 3 beat: " + beat);
+            // Verify direct corridor-facing handoff: player forward points positively down North Corridor (+Z)!
+            Vector3 postForward = player.Eye.transform.forward;
+            Require(sawTorchOnInAct3 && postForward.z > 0.72f &&
+                    State.chapter == "CH02" && State.layer == Reality.R && State.checkpoint == "CH01-CP04" &&
+                    GateService.G01(State) && !GateService.G02(State) && State.evidence.Count == evBeforeT10 &&
+                    IsJournalAllowedInBackpack && !anchorDirector.IsCinemachineBrainActive && !anchorDirector.HasAnyActiveOverrides,
+                $"AN01-Q03 Act 3 kept flashlight ON ({sawTorchOnInAct3}), manifested diegetic ink-bleed (0 hologram), handed off facing North Corridor (fwd.z={postForward.z:F2}) into CH02 CP04");
+
+            // =========================================================================
+            // AN01-Q04 & AN01-Q05: SAFE SKIP, REDUCED MOTION & DISABLE CAMERA ASSIST
+            // =========================================================================
+            Apply(casework.Begin(scene.Pad("AP00").position, stdSettings), "AN01-Q04 begin");
+            Apply(casework.TakeMailboxPackage(scene.Pad("AP00").position, equipGateKey: true), "AN01-Q04 mailbox");
+            Apply(casework.OpenGate(scene.Pad("AP00").position, BackpackCatalog.GateKey), "AN01-Q04 T02");
+            player.Teleport(scene.Pad("AP02").position, Quaternion.LookRotation(new Vector3(1.61f, 0f, -3.40f) - scene.Pad("AP02").position));
+
+            StartAn01Transition(AnchorTransitionKind.An01EnterB_T03, () => casework.AtHubAsync(player.Feet), null, overrideFastPath: false);
+            yield return new WaitForSecondsRealtime(0.55f);
+            anchorDirector.RequestSkip();
+            waitStart = Time.unscaledTime;
+            while (busy || anchorDirector.IsCinematicActive)
+            {
+                Require(Time.unscaledTime - waitStart < 6f, "AN01-Q04 skip completed promptly");
+                yield return null;
+            }
+            Require(anchorDirector.LastWasSkipped && State.layer == Reality.B && State.Happened("CH01-T03") &&
+                    State.Happened("CH01-T04") && !anchorDirector.IsCinemachineBrainActive && !anchorDirector.HasAnyActiveOverrides &&
+                    (scene.LanActor == null || !scene.LanActor.gameObject.activeSelf),
+                "AN01-Q04 safe skip mid-Act 1 committed T03+T04, kept chair empty, disabled CinemachineBrain, leaked 0 overrides");
+
+            var rmSettings = new VisitSettings { volume = 0f, sfxVolume = 1f, reduceMotion = true, disableCameraAssist = false, captions = true, sfxCaptions = false, textScale = 1.0f, fov = 66f };
+            Apply(casework.Begin(scene.Pad("AP00").position, rmSettings), "AN01-Q05 RM begin");
+            Apply(casework.TakeMailboxPackage(scene.Pad("AP00").position, equipGateKey: true), "AN01-Q05 RM mailbox");
+            Apply(casework.OpenGate(scene.Pad("AP00").position, BackpackCatalog.GateKey), "AN01-Q05 RM T02");
+            player.Teleport(scene.Pad("AP02"));
+            StartAn01Transition(AnchorTransitionKind.An01EnterB_T03, () => casework.AtHubAsync(player.Feet), null, overrideFastPath: false);
+            while (busy || anchorDirector.IsCinematicActive) { Require(!player.ExternalCameraControl, "RM 0 camera"); yield return null; }
+            Require(anchorDirector.LastUsedReducedMotion && !anchorDirector.LastUsedCameraTakeover && State.layer == Reality.B && !anchorDirector.HasAnyActiveOverrides,
+                "AN01-Q05 ReducedMotion clean");
+
+            var noCamSettings = new VisitSettings { volume = 0f, sfxVolume = 1f, reduceMotion = false, disableCameraAssist = true, captions = true, sfxCaptions = false, textScale = 1.0f, fov = 66f };
+            Apply(casework.Begin(scene.Pad("AP00").position, noCamSettings), "AN01-Q05 NoCam begin");
+            Apply(casework.TakeMailboxPackage(scene.Pad("AP00").position, equipGateKey: true), "AN01-Q05 NoCam mailbox");
+            Apply(casework.OpenGate(scene.Pad("AP00").position, BackpackCatalog.GateKey), "AN01-Q05 NoCam T02");
+            player.Teleport(scene.Pad("AP02"));
+            var noCamMarkers = new List<string>();
+            StartAn01Transition(AnchorTransitionKind.An01EnterB_T03, () => casework.AtHubAsync(player.Feet), null, overrideFastPath: false, onBeatMarker: m => noCamMarkers.Add(m));
+            while (busy || anchorDirector.IsCinematicActive) { Require(!player.ExternalCameraControl, "NoCam 0 camera"); yield return null; }
+            Require(anchorDirector.LastUsedNoCameraAssist && !anchorDirector.LastUsedCameraTakeover &&
+                    noCamMarkers.Contains("T03_S11_EMPTY_CHAIR_TWIST") && State.layer == Reality.B && !anchorDirector.HasAnyActiveOverrides,
+                "AN01-Q05 DisableCameraAssist ran live world horror choreography with 0 camera takeover");
+
+            // AN01-Q07: 143/143 canonical dialogue rows intact
+            Require(canonicalDialogueCount == 143, $"AN01-Q07 canonical dialogue count intact ({canonicalDialogueCount}/143)");
+
+            // Restore snapshot cleanly!
+            ui.ClearTransientMessages();
+            Apply(transaction.Commit(savedBefore, savedPos, warp: false, geometryChanges: true), "AN01 restore snapshot");
+            player.Teleport(savedPos, Quaternion.identity);
+            handPresenter?.SyncState(State, scene, hideViewModel: false);
+            scene.B08Echo?.Sync(State, player.Eye.transform, scene.atmosphere, State.settings.reduceMotion, instantForQa: true);
+
+            verification.Add("AN01 AAA V3.0 (DEC-V37-AN01-03) PASS: AN01-Q00 (Cinemachine 3.1 + 14x48kHz WAV + 5-bone SkinnedPage + DeskPen + 3D GlassHand + sfxCaptions default OFF), AN01-Q01 (3-shot seamless Act 1 + 3/4 misty Lan + Empty Chair Twist), AN01-Q02 (4-shot Act 2 HDR electrical arcs + 0.15s arc-flash B->R + physical outer gate slam & latch), AN01-Q03 (2-shot Act 3 flashlight ON + diegetic ink-bleed + direct corridor-facing handoff), AN01-Q04 (safe skip), AN01-Q05 (ReducedMotion + DisableCameraAssist), AN01-Q06 (save-lock rollback 0 leaks), AN01-Q07 (143/143 DEC-VO-01 intact).");
+        }
+    }
+}

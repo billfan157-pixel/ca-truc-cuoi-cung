@@ -19,13 +19,13 @@ namespace CTCC.Editor
             // Procedural layered monsoon storm-cloud skybox (zero white procedural sky glow; dramatic backlit moon break!)
             RenderSettings.skybox = art && materials.TryGetValue("MonsoonNightSky", out var skyMat) ? skyMat : null;
             RenderSettings.ambientMode = AmbientMode.Trilight;
-            RenderSettings.ambientSkyColor = new Color(.165f, .225f, .262f);
-            RenderSettings.ambientEquatorColor = new Color(.115f, .148f, .166f);
-            RenderSettings.ambientGroundColor = new Color(0.048f, 0.050f, 0.046f);
+            RenderSettings.ambientSkyColor = new Color(.138f, .196f, .238f);
+            RenderSettings.ambientEquatorColor = new Color(.096f, .128f, .148f);
+            RenderSettings.ambientGroundColor = new Color(0.038f, 0.042f, 0.040f);
             RenderSettings.fog = art;
             RenderSettings.fogMode = FogMode.ExponentialSquared;
-            RenderSettings.fogDensity = 0.0048f;
-            RenderSettings.reflectionIntensity = 0.92f;
+            RenderSettings.fogDensity = 0.0022f;
+            RenderSettings.reflectionIntensity = 0.94f;
 
             // Camera stays in Bootstrap persistent scene (positioned at AP00); farClipPlane 190m covers full 100x110m campus!
             Vector3 ap00Pos = layout.pads.Single(p => p.id == "AP00") is var p0 ? new Vector3(p0.x, 0.015f, p0.z) : new Vector3(4f, 0.015f, -21.2f);
@@ -50,12 +50,12 @@ namespace CTCC.Editor
             var moon = Group("Overcast monsoon moonlight", permanent).gameObject.AddComponent<Light>();
             moon.type = LightType.Directional;
             moon.transform.rotation = Quaternion.Euler(34f, 192f, 0f);
-            moon.color = new Color(.69f, .79f, .88f);
-            moon.intensity = art ? 1.38f : 1.7f;
+            moon.color = new Color(.64f, .78f, .90f);
+            moon.intensity = art ? 1.08f : 1.7f;
             moon.shadows = LightShadows.Soft;
-            moon.shadowStrength = .76f;
-            moon.shadowBias = 0.04f;
-            moon.shadowNormalBias = 0.35f;
+            moon.shadowStrength = .84f;
+            moon.shadowBias = 0.035f;
+            moon.shadowNormalBias = 0.30f;
 
             // --- R (2012) Atmospheric Warm/Cool Contrast Lighting (auto-routed to LOC01..04!) ---
             var coolNight = new Color(0.48f, 0.68f, 0.84f);
@@ -101,28 +101,46 @@ namespace CTCC.Editor
             Lamp("Staff workstation moonlight rim R", LightType.Point, new Vector3(0.45f, 1.92f, 3.35f), 0.68f, 3.8f, new Color(0.62f, 0.76f, 0.84f), real);
             Lamp("Staff north red emergency hint R", LightType.Point, new Vector3(0.05f, 2.68f, 13.65f), 1.18f, 5.8f, new Color(0.92f, 0.24f, 0.18f), real);
             Lamp("Desk readable spill R", LightType.Point, new Vector3(2.90f, 2.26f, -3.86f), 1.28f, 7.8f, new Color(0.64f, 0.75f, 0.78f), real);
-            // Focused warm tungsten desk lamp cone emanating directly from inside the sculpted green-enamel bell shade
+            // Focused shadow-casting warm tungsten desk lamp cone emanating directly from inside the green-enamel bell shade
             // (split strictly between R and B so lamps NEVER double-stack over the open AN01 duty ledger!)
-            var deskConeR = Lamp("Reception desk lamp warm glow", LightType.Spot, new Vector3(1.56f, 1.50f, -3.94f), 0.92f, 3.20f, new Color(1.0f, 0.78f, 0.50f), real, shadow: false);
+            var deskConeR = Lamp("Reception desk lamp warm glow", LightType.Spot, new Vector3(1.56f, 1.50f, -3.94f), 1.42f, 3.35f, new Color(1.0f, 0.78f, 0.48f), real, shadow: art);
             deskConeR.transform.LookAt(new Vector3(1.58f, 1.12f, -3.45f));
             deskConeR.spotAngle = 114f;
             deskConeR.innerSpotAngle = 52f;
-            var deskConeB = Lamp("Reception desk lamp active B", LightType.Spot, new Vector3(1.56f, 1.50f, -3.94f), 0.66f, 3.25f, new Color(1.0f, 0.86f, 0.64f), report, shadow: false);
+            deskConeR.shadowStrength = 0.78f;
+            deskConeR.shadowBias = 0.018f;
+            deskConeR.shadowNormalBias = 0.14f;
+            var deskConeB = Lamp("Reception desk lamp active B", LightType.Spot, new Vector3(1.56f, 1.50f, -3.94f), 1.02f, 3.35f, new Color(1.0f, 0.86f, 0.62f), report, shadow: art);
             deskConeB.transform.LookAt(new Vector3(1.52f, 1.12f, -3.40f));
             deskConeB.spotAngle = 118f;
             deskConeB.innerSpotAngle = 56f;
+            deskConeB.shadowStrength = 0.68f;
+            deskConeB.shadowBias = 0.018f;
+            deskConeB.shadowNormalBias = 0.14f;
             // Subtle cool monsoon entry spill from courtyard doorway into abandoned R lobby (sculpts counter relief & wet floor sheen!)
-            var entrySpillR = Lamp("Reception entry monsoon spill R", LightType.Spot, new Vector3(4.05f, 2.38f, -7.75f), 2.65f, 9.2f, new Color(0.56f, 0.74f, 0.90f), real, shadow: false);
+            var entrySpillR = Lamp("Reception entry monsoon spill R", LightType.Spot, new Vector3(4.05f, 2.38f, -7.75f), 2.75f, 9.2f, new Color(0.52f, 0.72f, 0.90f), real, shadow: false);
             entrySpillR.transform.LookAt(new Vector3(2.15f, 0.82f, -3.40f));
             entrySpillR.spotAngle = 96f;
             entrySpillR.innerSpotAngle = 42f;
+            // Cool exterior window moonlight graze across LOC02 East Waiting Hall stainless benches (sculpted blue-steel C11-R!)
+            var waitMoonR = Lamp("LOC02 East waiting moonlight rim R", LightType.Spot, new Vector3(6.65f, 2.55f, -7.25f), 4.8f, 9.8f, new Color(0.48f, 0.72f, 0.92f), real, shadow: false);
+            waitMoonR.transform.LookAt(new Vector3(7.35f, 0.78f, -4.15f));
+            waitMoonR.spotAngle = 108f;
+            waitMoonR.innerSpotAngle = 46f;
+            // Subtle warm desk-lamp indirect floor rebound in LOC02 R so wood wainscoting & brass trim stay readable in C09-R!
+            Lamp("Reception counter front warm bounce R", LightType.Point, new Vector3(3.15f, 1.08f, -3.75f), 0.92f, 5.8f, new Color(0.84f, 0.76f, 0.62f), real);
+            // Faint cold moonlight graze across Room 101 tarnished basin & mirror in R (sculpts ceramic & rusted tap silhouette!)
+            Lamp("Room 101 basin mirror moon rim R", LightType.Point, new Vector3(12.55f, 1.92f, 6.62f), 0.62f, 3.0f, new Color(0.50f, 0.72f, 0.88f), real);
             // Subtle warm lobby floor/apron bounce in B so carved ironwood wainscot, brass kickplate & built-in drawer read with 3D depth
             Lamp("Reception counter front fill B", LightType.Point, new Vector3(3.15f, 0.98f, -3.95f), 0.74f, 5.8f, new Color(0.92f, 0.90f, 0.80f), report);
-            // Warm localized gooseneck reading lamp pool over STAFF nursing desk in 2005 B (calibrated so open desk log stays readable!)
-            var staffSconceB = Lamp("Staff desk sconce B", LightType.Spot, new Vector3(0.68f, 1.56f, 3.30f), 1.18f, 3.6f, new Color(1.0f, 0.86f, 0.64f), report, shadow: false);
+            // Warm localized shadow-casting gooseneck reading lamp pool over STAFF nursing desk in 2005 B!
+            var staffSconceB = Lamp("Staff desk sconce B", LightType.Spot, new Vector3(0.68f, 1.56f, 3.30f), 1.48f, 3.8f, new Color(1.0f, 0.86f, 0.62f), report, shadow: art);
             staffSconceB.transform.LookAt(new Vector3(0.88f, 0.90f, 3.45f));
             staffSconceB.spotAngle = 114f;
             staffSconceB.innerSpotAngle = 50f;
+            staffSconceB.shadowStrength = 0.74f;
+            staffSconceB.shadowBias = 0.018f;
+            staffSconceB.shadowNormalBias = 0.14f;
 
             // --- B (2005) Institutional Operational Fluorescent T8 Fixtures ---
             var cleanTube = new Color(.94f, .97f, .89f);
@@ -208,15 +226,16 @@ namespace CTCC.Editor
             Fan(new Vector3(11.65f, 3.58f, 5.12f), "CTCC_LOC02_CeilingFan");
             Fan(new Vector3(4.30f, 3.58f, -3.94f), "CTCC_LOC02_CeilingFan");
 
-            // --- Weather & Atmosphere: Dense Monsoon Rain, Ground Splash Mist, Dust Motes & Volumetric Cones ---
-            Rain("Light court rain", new Vector3(9.72f, 4.1f, 9.2f), new Vector3(9.2f, .18f, 2.2f), 360,
+            // --- Weather & Atmosphere: Dense Multi-Tier Monsoon Rain, Ground Splash Mist, Dust Motes & Volumetric Cones ---
+            Rain("Light court rain", new Vector3(9.72f, 4.1f, 9.2f), new Vector3(9.2f, .18f, 2.2f), 460,
                 multiScene ? zones["LOC03"].real : real);
-            Rain("Exterior rain", new Vector3(4f, 4.6f, -15.18f), new Vector3(15f, .21f, 9.4f), 490, real);
-            Rain("Canopy eave runoff", new Vector3(5.94f, 2.73f, -11.06f), new Vector3(.66f, .025f, .060f), 28, real, runoff: true);
-            Rain("Ward 101 eave runoff", new Vector3(10.56f, 2.92f, 8.19f), new Vector3(.50f, .03f, .060f), 22,
+            Rain("Exterior rain", new Vector3(4f, 4.7f, -16.2f), new Vector3(16.5f, .24f, 13.5f), 690, real);
+            Rain("Canopy eave runoff", new Vector3(5.94f, 2.73f, -11.06f), new Vector3(.66f, .025f, .060f), 36, real, runoff: true);
+            Rain("Canopy front drip curtain", new Vector3(4.00f, 2.74f, -11.06f), new Vector3(3.8f, .025f, .060f), 42, real, runoff: true);
+            Rain("Ward 101 eave runoff", new Vector3(10.56f, 2.92f, 8.19f), new Vector3(.50f, .03f, .060f), 26,
                 multiScene ? zones["LOC03"].real : real, runoff: true);
-            RainSplashes("Exterior rain splashes", new Vector3(4.0f, 0.05f, -16.8f), new Vector3(14.0f, 0.04f, 10.6f), 85, real);
-            RainSplashes("Light court rain splashes", new Vector3(9.8f, -0.02f, 10.2f), new Vector3(7.6f, 0.04f, 3.4f), 42,
+            RainSplashes("Exterior rain splashes", new Vector3(4.0f, 0.05f, -16.8f), new Vector3(14.5f, 0.04f, 11.4f), 115, real);
+            RainSplashes("Light court rain splashes", new Vector3(9.8f, -0.02f, 10.2f), new Vector3(7.6f, 0.04f, 3.4f), 54,
                 multiScene ? zones["LOC03"].real : real);
             if (multiScene) AddCh01Puddles();
             DustMotes("Room 101 floating dust motes R", new Vector3(9.35f, 1.65f, 5.85f), new Vector3(5.6f, 2.1f, 3.4f), real,
@@ -239,19 +258,19 @@ namespace CTCC.Editor
             VolumetricCone("Gate lantern cone E", new Vector3(5.44f, 3.68f, -20.22f), new Vector3(5.44f, 0.35f, -20.55f), 0.18f, 1.35f, "BeamWarm", real, "CH01_GateLanternConeE");
             VolumetricCone("Reception desk lamp cone", new Vector3(1.56f, 1.49f, -3.94f), new Vector3(1.56f, 1.12f, -3.45f), 0.10f, 0.56f, "BeamWarm", permanent, "CH01_DeskLampCone");
 
-            // --- Filmic ACES Horror URP Post-Processing Profiles (Calibrated R 2012 vs B 2005!) ---
-            world.realGrade = Grade("2012", exposure: .32f, saturation: -14f, contrast: 11f,
-                filter: new Color(.945f, .974f, 1f), vignette: .24f, grain: .14f, ca: .020f,
-                shadowTone: new Color(.36f, .44f, .49f), highlightTone: new Color(.68f, .60f, .51f),
-                bloomStrength: .26f, wbTemp: -7f, wbTint: 2f,
-                smhShadow: new Vector4(0.88f, 0.96f, 1.04f, -0.04f),
+            // --- Filmic ACES Horror URP Post-Processing Profiles (Calibrated AAA Chiaroscuro R 2012 vs Clinical B 2005!) ---
+            world.realGrade = Grade("2012", exposure: .22f, saturation: -13f, contrast: 14f,
+                filter: new Color(.945f, .974f, 1f), vignette: .26f, grain: .13f, ca: .018f,
+                shadowTone: new Color(.34f, .43f, .49f), highlightTone: new Color(.70f, .60f, .50f),
+                bloomStrength: .30f, wbTemp: -7f, wbTint: 2f,
+                smhShadow: new Vector4(0.85f, 0.94f, 1.05f, -0.05f),
                 smhMid: new Vector4(0.97f, 1.00f, 0.99f, 0.0f),
-                smhHigh: new Vector4(1.06f, 1.01f, 0.94f, 0.02f),
-                flareStrength: 0.055f);
-            world.reportGrade = Grade("2005", exposure: -.05f, saturation: -6f, contrast: 8f,
-                filter: new Color(.985f, 1f, .968f), vignette: .14f, grain: .06f, ca: .010f,
+                smhHigh: new Vector4(1.07f, 1.01f, 0.93f, 0.02f),
+                flareStrength: 0.058f);
+            world.reportGrade = Grade("2005", exposure: -.06f, saturation: -6f, contrast: 9f,
+                filter: new Color(.985f, 1f, .968f), vignette: .14f, grain: .055f, ca: .010f,
                 shadowTone: new Color(.44f, .51f, .49f), highlightTone: new Color(.58f, .56f, .51f),
-                bloomStrength: .17f, wbTemp: 2f, wbTint: -4f,
+                bloomStrength: .18f, wbTemp: 2f, wbTint: -4f,
                 smhShadow: new Vector4(0.95f, 1.02f, 1.00f, -0.01f),
                 smhMid: new Vector4(1.00f, 1.01f, 0.99f, 0.0f),
                 smhHigh: new Vector4(1.02f, 1.01f, 0.97f, 0.01f),
@@ -261,8 +280,10 @@ namespace CTCC.Editor
             motion.blades = movingFans.ToArray();
             motion.tubes = livingTubes.ToArray();
             motion.curtains = movingCloth.ToArray();
+            motion.moonlight = moon;
             world.motion = motion;
             world.atmosphere = BuildAudio();
+            motion.stormAudio = world.atmosphere;
         }
 
         /// <summary>
@@ -577,11 +598,12 @@ namespace CTCC.Editor
                 rso.ApplyModifiedPropertiesWithoutUndo();
             }
             existing.atmosphereShader = shader;
-            existing.fogDensityR = 0.021f;
-            existing.fogDensityB = 0.0080f;
-            existing.heightFalloff = 0.44f;
-            existing.indoorFogStrength = 0.19f;
-            existing.haloStrength = 0.85f;
+            existing.fogDensityR = 0.0155f;
+            existing.fogDensityB = 0.0075f;
+            existing.heightFalloff = 0.52f;
+            existing.indoorFogStrength = 0.17f;
+            existing.haloStrength = 0.92f;
+            existing.contactShadowStrength = 0.48f;
             existing.SetActive(true);
             EditorUtility.SetDirty(existing);
             rendererData.SetDirty();
@@ -910,13 +932,14 @@ namespace CTCC.Editor
             var p = Group(name, ResolveParent(parent, position), position).gameObject.AddComponent<ParticleSystem>();
             var main = p.main;
             main.loop = true;
-            main.startLifetime = runoff ? new ParticleSystem.MinMaxCurve(.48f, .62f) : new ParticleSystem.MinMaxCurve(.48f, .65f);
+            main.startLifetime = runoff ? new ParticleSystem.MinMaxCurve(.44f, .60f) : new ParticleSystem.MinMaxCurve(.46f, .64f);
             main.startSpeed = 0f;
-            main.startSize = runoff ? new ParticleSystem.MinMaxCurve(.007f, .013f) : new ParticleSystem.MinMaxCurve(.004f, .009f);
-            main.startColor = new ParticleSystem.MinMaxGradient(new Color(.48f, .57f, .66f, .19f),
-                new Color(.66f, .76f, .84f, runoff ? .50f : .37f));
+            // Razor-fine feathered monsoon needles instead of thick rectangular sticks!
+            main.startSize = runoff ? new ParticleSystem.MinMaxCurve(.0055f, .010f) : new ParticleSystem.MinMaxCurve(.0024f, .0054f);
+            main.startColor = new ParticleSystem.MinMaxGradient(new Color(.56f, .68f, .78f, .16f),
+                new Color(.82f, .90f, .96f, runoff ? .46f : .38f));
             main.simulationSpace = ParticleSystemSimulationSpace.World;
-            main.maxParticles = runoff ? 30 : 420;
+            main.maxParticles = runoff ? 48 : 640;
             var shape = p.shape;
             shape.shapeType = ParticleSystemShapeType.Box;
             shape.scale = footprint;
@@ -925,9 +948,9 @@ namespace CTCC.Editor
             var velocity = p.velocityOverLifetime;
             velocity.enabled = true;
             velocity.space = ParticleSystemSimulationSpace.World;
-            velocity.x = runoff ? new ParticleSystem.MinMaxCurve(-.10f, .14f) : new ParticleSystem.MinMaxCurve(1.06f, 1.83f);
-            velocity.y = runoff ? new ParticleSystem.MinMaxCurve(-5.0f, -4.55f) : new ParticleSystem.MinMaxCurve(-9.7f, -7.3f);
-            velocity.z = runoff ? new ParticleSystem.MinMaxCurve(-.08f, .08f) : new ParticleSystem.MinMaxCurve(-.61f, -.14f);
+            velocity.x = runoff ? new ParticleSystem.MinMaxCurve(-.10f, .14f) : new ParticleSystem.MinMaxCurve(1.18f, 2.05f);
+            velocity.y = runoff ? new ParticleSystem.MinMaxCurve(-5.2f, -4.65f) : new ParticleSystem.MinMaxCurve(-10.8f, -8.2f);
+            velocity.z = runoff ? new ParticleSystem.MinMaxCurve(-.08f, .08f) : new ParticleSystem.MinMaxCurve(-.68f, -.18f);
             const string path = Root + "/Generated/Materials/WeatherRain.mat";
             var mat = AssetDatabase.LoadAssetAtPath<Material>(path);
             if (mat == null)
@@ -935,12 +958,14 @@ namespace CTCC.Editor
                 mat = new Material(Shader.Find("Universal Render Pipeline/Particles/Unlit"));
                 AssetDatabase.CreateAsset(mat, path);
             }
-            Transparent(mat, new Color(.79f, .87f, .92f, .62f));
+            // Feathered soft particle map gives tapered luminous monsoon threads catching sodium & moonlight!
+            mat.SetTexture("_BaseMap", Tex("SoftParticle"));
+            Transparent(mat, new Color(.84f, .91f, .96f, .58f));
             var renderer = p.GetComponent<ParticleSystemRenderer>();
             renderer.sharedMaterial = mat;
             renderer.renderMode = ParticleSystemRenderMode.Stretch;
-            renderer.lengthScale = runoff ? 1.45f : 2.1f;
-            renderer.velocityScale = runoff ? .018f : .037f;
+            renderer.lengthScale = runoff ? 2.2f : 3.2f;
+            renderer.velocityScale = runoff ? .022f : .042f;
             renderer.shadowCastingMode = ShadowCastingMode.Off;
             var particles = multiScene ? ZoneForTransform(p.transform).atmosphericParticles : atmosphericParticles;
             particles.Add(p);
@@ -1036,6 +1061,9 @@ namespace CTCC.Editor
             }
 
             AddLoop("Rain", new Vector3(4, 1.2f, -12.2f), 0.62f, 24, false, occluded: true);
+            AddLoop("RainOnWindow", new Vector3(9.4f, 1.95f, 7.85f), 0.34f, 6.4f, false, occluded: false);
+            AddLoop("RainOnWindow", new Vector3(5.6f, 1.85f, -7.85f), 0.28f, 6.8f, false, occluded: false);
+            AddLoop("RainOnWindow", new Vector3(7.15f, 1.55f, -18.55f), 0.22f, 5.5f, false, occluded: false);
             AddLoop("Roof", new Vector3(9.4f, 2.3f, 8.85f), 0.72f, 15, false, occluded: true);
             AddLoop("Roof", new Vector3(-16.0f, 3.2f, -10.0f), 0.44f, 28, false, occluded: true);
             AddLoop("Rumble", new Vector3(5.52f, 2.2f, -10.0f), 0.48f, 24, false, occluded: true);
@@ -1119,6 +1147,7 @@ namespace CTCC.Editor
                 rz.maxDistance = maxD;
                 rz.reverbPreset = preset;
             }
+            AddReverb("Reverb · LOC02 Reception Terrazzo", new Vector3(3.60f, 1.75f, -3.80f), 3.2f, 7.4f, AudioReverbPreset.Livingroom);
             AddReverb("Reverb · Room 101 Tiled Ward", new Vector3(9.64f, 1.65f, 4.98f), 2.8f, 5.6f, AudioReverbPreset.Room);
             AddReverb("Reverb · Long Tiled Corridor", new Vector3(4.00f, 1.65f, 7.50f), 2.2f, 7.8f, AudioReverbPreset.Hallway);
             AddReverb("Reverb · Dry Store Closet", new Vector3(15.50f, 1.45f, 3.60f), 1.2f, 2.8f, AudioReverbPreset.Bathroom);

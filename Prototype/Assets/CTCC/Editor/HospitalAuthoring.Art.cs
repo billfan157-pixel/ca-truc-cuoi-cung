@@ -208,6 +208,33 @@ namespace CTCC.Editor
             HeroAtlasMat("LOC03_WardBed", hasR: true, bump: 0.80f, ao: 0.92f);
             HeroAtlasMat("LOC03_WardBedLived", hasR: true, bump: 0.80f, ao: 0.92f);
             HeroAtlasMat("LOC03_Curtain", hasR: true, bump: 0.72f, ao: 0.88f, twoSided: true);
+            var curtainShader = Shader.Find("CTCC/HospitalCurtain");
+            if (curtainShader != null)
+            {
+                foreach (string ck in new[] { "LOC03_CurtainB", "LOC03_CurtainR" })
+                {
+                    if (!materials.TryGetValue(ck, out var cm) || cm == null) continue;
+                    bool isR = ck.EndsWith("R");
+                    var bTex = cm.GetTexture("_BaseMap");
+                    var nTex = cm.GetTexture("_BumpMap");
+                    var mTex = cm.GetTexture("_MetallicGlossMap");
+                    cm.shader = curtainShader;
+                    if (bTex != null) cm.SetTexture("_BaseMap", bTex);
+                    if (nTex != null) cm.SetTexture("_BumpMap", nTex);
+                    if (mTex != null) cm.SetTexture("_MetallicGlossMap", mTex);
+                    cm.SetColor("_BaseColor", isR ? new Color(0.88f, 0.90f, 0.86f, 1f) : new Color(0.96f, 0.98f, 0.95f, 1f));
+                    cm.SetFloat("_BumpScale", 0.86f);
+                    cm.SetFloat("_OcclusionStrength", 0.88f);
+                    cm.SetFloat("_WeaveScale", 320f);
+                    cm.SetFloat("_WeaveStrength", 0.09f);
+                    cm.SetColor("_SheenColor", isR ? new Color(0.72f, 0.84f, 0.88f, 1f) : new Color(0.90f, 0.95f, 0.90f, 1f));
+                    cm.SetFloat("_SheenIntensity", 0.24f);
+                    cm.SetFloat("_Translucency", isR ? 0.24f : 0.28f);
+                    cm.SetColor("_TransTint", isR ? new Color(0.60f, 0.78f, 0.86f, 1f) : new Color(0.84f, 0.92f, 0.84f, 1f));
+                    EditorUtility.SetDirty(cm);
+                }
+            }
+            Lit("CH01_GateDrainGrate", 1f, 1f, 1f, maps: "CH01_GateDrainGrate", bump: 0.92f, ao: 0.92f);
             HeroAtlasMat("LOC03_Bed4Trace", hasR: false, bump: 0.78f, ao: 0.90f);
             HeroAtlasMat("LOC03_BedsideCab", hasR: true, bump: 0.76f, ao: 0.92f);
             HeroAtlasMat("LOC03_Bed3Drawer", hasR: false, bump: 0.76f, ao: 0.90f);
@@ -672,7 +699,9 @@ namespace CTCC.Editor
                     "Sign_KF_Waste", "Sign_CourtyardCanteen", "Sign_B1_WingC_Warn", "Sign_B1_Morgue",
                     "Sign_LOC08_Director", "Sign_LOC07_Archive",
                     "Sign_PZ04_ScheduleBoard", "Sign_PZ04_WardStatusBoard", "Sign_HospitalBulletin",
-                    "Doc_Ch05_PostedMap2005", "Doc_Ch05_AsBuilt2004_E05"
+                    "Doc_Ch05_PostedMap2005", "Doc_Ch05_AsBuilt2004_E05",
+                    "Sign_Shop_1", "Sign_Shop_2", "Sign_Shop_3", "Sign_Shop_4",
+                    "Sign_Shop_5", "Sign_Shop_6", "Sign_Shop_7", "Sign_Shop_8"
                 })
                 {
                     var m = Lit(name, 1f, 1f, 1f, smooth: name is "Room101" or "Welcome" or "Emergency" or "Sign_HospitalGate" or "Sign_ReceptionWindow" or "Sign_NursingAlcove" or "Sign_MainArch" or "Sign_KB_Outpatient" or "Sign_KC_Inpatient" or "Sign_CampusMap" ? 0.42f : 0.14f, twoSided: true);
@@ -841,7 +870,10 @@ namespace CTCC.Editor
                 string family = fileName.Split('_')[0];
                 bool textBearing = !normal && !linearData && IsTextBearingTexture(fileName);
                 bool chapterDetailDecal = fileName.StartsWith("CH01_PavementRepair", StringComparison.Ordinal) ||
-                                          fileName.StartsWith("CH01_BasinRunoff", StringComparison.Ordinal);
+                                          fileName.StartsWith("CH01_BasinRunoff", StringComparison.Ordinal) ||
+                                          fileName.StartsWith("CH01_WetEntryTracks", StringComparison.Ordinal) ||
+                                          fileName.StartsWith("CH01_RustBracketDrip", StringComparison.Ordinal) ||
+                                          fileName.StartsWith("CH01_CeilingLeakStain", StringComparison.Ordinal);
                 bool clampedAtlas = leafOrHairAlpha || textBearing || family is "LanSkin" or "AnSkin" or "GatekeeperSkin"
                     or "LanEye" or "LanTeeth" or "LanTongue" or "LanBadge" or "LanHair" or "AnHair"
                     or "GatekeeperHair" or "HairCards" or "LanEyebrow" or "LanEyelash" or "ObscuredFace"
@@ -987,6 +1019,9 @@ namespace CTCC.Editor
                 ("CH01_VarnishWear", null, 0f),
                 ("CH01_PavementRepair", "CH01_PavementRepair_Normal", 0.62f),
                 ("CH01_BasinRunoff", "CH01_BasinRunoff_Normal", 0.48f),
+                ("CH01_WetEntryTracks", "CH01_WetEntryTracks_Normal", 0.54f),
+                ("CH01_RustBracketDrip", "CH01_RustBracketDrip_Normal", 0.68f),
+                ("CH01_CeilingLeakStain", "CH01_CeilingLeakStain_Normal", 0.62f),
             })
             {
                 string path = Root + "/Generated/Materials/Decal_" + spec.key + ".mat";
@@ -1446,6 +1481,39 @@ namespace CTCC.Editor
             });
             group.RecalculateBounds();
             PrefabUtility.RecordPrefabInstancePropertyModifications(group);
+        }
+
+        public static void RefreshCurtainMaterials()
+        {
+            var curtainShader = Shader.Find("CTCC/HospitalCurtain");
+            if (curtainShader == null || !curtainShader.isSupported)
+                throw new InvalidOperationException("CTCC/HospitalCurtain shader missing or unsupported.");
+            foreach (string ck in new[] { "LOC03_CurtainB", "LOC03_CurtainR" })
+            {
+                string path = Root + "/Generated/Materials/Reference_" + ck + ".mat";
+                var cm = AssetDatabase.LoadAssetAtPath<Material>(path);
+                if (cm == null) throw new InvalidOperationException("Missing material: " + path);
+                bool isR = ck.EndsWith("R");
+                var bTex = cm.GetTexture("_BaseMap");
+                var nTex = cm.GetTexture("_BumpMap");
+                var mTex = cm.GetTexture("_MetallicGlossMap");
+                cm.shader = curtainShader;
+                if (bTex != null) cm.SetTexture("_BaseMap", bTex);
+                if (nTex != null) cm.SetTexture("_BumpMap", nTex);
+                if (mTex != null) cm.SetTexture("_MetallicGlossMap", mTex);
+                cm.SetColor("_BaseColor", isR ? new Color(0.88f, 0.90f, 0.86f, 1f) : new Color(0.96f, 0.98f, 0.95f, 1f));
+                cm.SetFloat("_BumpScale", 0.86f);
+                cm.SetFloat("_OcclusionStrength", 0.88f);
+                cm.SetFloat("_WeaveScale", 320f);
+                cm.SetFloat("_WeaveStrength", 0.09f);
+                cm.SetColor("_SheenColor", isR ? new Color(0.72f, 0.84f, 0.88f, 1f) : new Color(0.90f, 0.95f, 0.90f, 1f));
+                cm.SetFloat("_SheenIntensity", 0.24f);
+                cm.SetFloat("_Translucency", isR ? 0.24f : 0.28f);
+                cm.SetColor("_TransTint", isR ? new Color(0.60f, 0.78f, 0.86f, 1f) : new Color(0.84f, 0.92f, 0.84f, 1f));
+                EditorUtility.SetDirty(cm);
+            }
+            AssetDatabase.SaveAssets();
+            Debug.Log("CTCC_CURTAIN_MATERIALS_REFRESHED");
         }
 
         public static void RefreshCharacterModels()

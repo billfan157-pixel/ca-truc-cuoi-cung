@@ -806,7 +806,7 @@ namespace CTCC.Editor
                     }
                 }
                 // Warm sodium road pool & wet asphalt glow across outer street outside GATE-CONG (grounds B07 look-back!)
-                Lamp("Outer avenue B07 sodium wash", LightType.Point, new Vector3(4.0f, 5.4f, -27.5f), 6.2f, 19f, new Color(0.96f, 0.70f, 0.36f), perm);
+                Lamp("Outer avenue B07 sodium wash", LightType.Point, new Vector3(4.0f, 5.4f, -27.5f), 4.4f, 18f, new Color(0.96f, 0.68f, 0.34f), perm);
 
                 // Tropical Hospital Campus Trees (cây bàng / xà cừ / phượng vĩ) framing courtyards & avenues
                 // Carefully placed outside every doorway, road lane, sightline cone to K-B/K-A/K-D signs, and locked core!
@@ -842,15 +842,32 @@ namespace CTCC.Editor
                         g, t.pos, t.yaw, pairRB: t.varA, scale: Vector3.one * t.scale, castShadows: false));
                 }
 
-                // Across-the-Street Continuous 2-Story Vietnamese Shophouse Row (Nhà thuốc Minh Tâm & Quán Cháo/Cơm bình dân)
+                // Across-the-Street Continuous 2-Story Vietnamese Shophouse Row (Zero Clone Repetition — 10 Unique Storefronts!)
                 // Framed around a 4.0m misty Vietnamese side alley (ngõ đối diện cổng viện) centered at x=4.0 so the
-                // B07 look-back (C06) gains layered street depth AND the x=4.0 exterior LOD QA sightline stays 100% unobstructed!
+                // B07 look-back (C06) gains layered provincial street authenticity AND the x=4.0 exterior LOD QA sightline stays 100% unobstructed!
                 var backdropFlags = UnityEditor.StaticEditorFlags.BatchingStatic | UnityEditor.StaticEditorFlags.OccludeeStatic |
                                     UnityEditor.StaticEditorFlags.ReflectionProbeStatic | UnityEditor.StaticEditorFlags.ContributeGI;
-                foreach (float sx in new[] { -23.6f, -13.3f, -3.0f, 11.0f, 21.3f, 31.6f })
+                var shopSpecs = new (float sx, float yScale, string leftSign, string rightSign)[]
                 {
-                    var shop = PlaceBlenderModel("CTCC_ENV_StreetShophouse", g, new Vector3(sx, 0f, -44.2f), 0f, pairRB: true, castShadows: false);
+                    (-23.6f, 0.97f, "Sign_Shop_1", "Sign_Shop_2"),
+                    (-13.3f, 1.03f, "Sign_Shop_3", "Sign_Shop_4"),
+                    ( -3.0f, 1.00f, "Sign_Shop_5", null),          // Right half keeps 'CHÁO DINH DƯỠNG · CƠM BÌNH DÂN' flanking alley W!
+                    ( 11.0f, 1.01f, null,          "Sign_Shop_6"), // Left half keeps 'NHÀ THUỐC MINH TÂM' flanking alley E!
+                    ( 21.3f, 0.96f, "Sign_Shop_7", "Sign_Shop_3"),
+                    ( 31.6f, 1.04f, "Sign_Shop_8", "Sign_Shop_4"),
+                };
+                foreach (var sp in shopSpecs)
+                {
+                    var shop = PlaceBlenderModel("CTCC_ENV_StreetShophouse", g, new Vector3(sp.sx, 0f, -44.2f), 0f,
+                        pairRB: true, scale: new Vector3(1f, sp.yScale, 1f), castShadows: false);
                     ApplyStaticRecursive(shop, backdropFlags);
+                    // Overlay unique weathered Vietnamese provincial storefront signboards flush in front of baked sign boxes!
+                    if (sp.leftSign != null)
+                        Sign($"ShopSign_L_{sp.sx:0}", sp.leftSign, new Vector3(sp.sx - 2.50f, 3.84f * sp.yScale, -41.91f),
+                            Vector3.forward, new Vector2(4.66f, 0.88f * sp.yScale), g, metalBacking: false);
+                    if (sp.rightSign != null)
+                        Sign($"ShopSign_R_{sp.sx:0}", sp.rightSign, new Vector3(sp.sx + 2.50f, 3.76f * sp.yScale, -41.97f),
+                            Vector3.forward, new Vector2(4.62f, 0.84f * sp.yScale), g, metalBacking: false);
                 }
                 // Wet asphalt lane receding down the misty ngõ alley directly opposite GATE-CONG (x=4.0)
                 Box("Opposite Ngo Alley Asphalt", new Vector3(4.0f, -0.105f, -46.8f), new Vector3(4.2f, 0.20f, 12.0f), Mat("WetAsphalt"), g, tile: 3.0f, isStatic: true);
@@ -908,10 +925,10 @@ namespace CTCC.Editor
                     staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_TropicalShrub", g, sp.p, sp.yaw, pairRB: false, scale: Vector3.one * sp.s, castShadows: false));
             }
 
-            // Sculpted chiaroscuro architectural moonlight fills (reduced from flat 26.0 wash so 3-story K-A has dramatic depth & rim contrast!)
-            Lamp("K-A Upper Facade Moon Wash R", LightType.Point, new Vector3(4.0f, 9.4f, -15.8f), 11.5f, 36f, new Color(0.46f, 0.68f, 0.88f), realRoot);
-            Lamp("K-A Upper Facade Flank W R", LightType.Point, new Vector3(-9.5f, 8.2f, -15.2f), 7.8f, 28f, new Color(0.44f, 0.66f, 0.86f), realRoot);
-            Lamp("K-A Upper Facade Flank E R", LightType.Point, new Vector3(15.5f, 8.2f, -15.2f), 7.8f, 28f, new Color(0.44f, 0.66f, 0.86f), realRoot);
+            // Sculpted AAA horror chiaroscuro architectural moonlight fills (rich midnight shadow depth & silver rim contrast!)
+            Lamp("K-A Upper Facade Moon Wash R", LightType.Point, new Vector3(4.0f, 9.4f, -15.8f), 7.4f, 34f, new Color(0.42f, 0.65f, 0.88f), realRoot);
+            Lamp("K-A Upper Facade Flank W R", LightType.Point, new Vector3(-9.5f, 8.2f, -15.2f), 5.4f, 26f, new Color(0.40f, 0.63f, 0.86f), realRoot);
+            Lamp("K-A Upper Facade Flank E R", LightType.Point, new Vector3(15.5f, 8.2f, -15.2f), 5.4f, 26f, new Color(0.40f, 0.63f, 0.86f), realRoot);
             Lamp("K-A Upper Facade Night Glow B", LightType.Point, new Vector3(4.0f, 8.6f, -15.5f), 16.5f, 42f, new Color(0.80f, 0.92f, 0.84f), repRoot);
             Lamp("K-B Courtyard Moon Wash R", LightType.Point, new Vector3(-20.0f, 8.0f, -13.0f), 11.0f, 34f, new Color(0.46f, 0.68f, 0.86f), realRoot);
             Lamp("K-B Courtyard Operational B", LightType.Point, new Vector3(-20.0f, 8.0f, -13.0f), 14.5f, 34f, new Color(0.80f, 0.92f, 0.84f), repRoot);

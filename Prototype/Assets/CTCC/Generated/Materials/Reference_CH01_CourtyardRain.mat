@@ -37,18 +37,18 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _BumpScale: 0.48
-    - _MacroBreakup: 0.2
-    - _OcclusionStrength: 0.82
-    - _PuddleCoverage: 0.29
-    - _PuddleSmoothness: 0.89
-    - _RippleStrength: 0.48
-    - _Smoothness: 0.4
-    - _WetDarken: 0.77
-    - _WetFilmLocalization: 0.85
-    - _WetnessScale: 0.84
+    - _BumpScale: 0.52
+    - _MacroBreakup: 0.22
+    - _OcclusionStrength: 0.84
+    - _PuddleCoverage: 0.46
+    - _PuddleSmoothness: 0.92
+    - _RippleStrength: 0.62
+    - _Smoothness: 0.48
+    - _WetDarken: 0.58
+    - _WetFilmLocalization: 0.34
+    - _WetnessScale: 0.96
     m_Colors:
-    - _BaseColor: {r: 0.88, g: 0.91, b: 0.93, a: 1}
+    - _BaseColor: {r: 0.84, g: 0.88, b: 0.92, a: 1}
     - _CanopyDryBox: {r: 1.65, g: 6.35, b: -10.95, a: -7.8}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

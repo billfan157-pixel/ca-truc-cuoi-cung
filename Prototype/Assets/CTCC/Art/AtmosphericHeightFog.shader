@@ -2,11 +2,12 @@ Shader "CTCC/AtmosphericHeightFog"
 {
     Properties
     {
-        _FogDensityR("Exterior Fog Density R", Range(0.0, 0.08)) = 0.022
-        _FogDensityB("Exterior Fog Density B", Range(0.0, 0.05)) = 0.0085
-        _HeightFalloff("Ground Mist Height Falloff", Range(0.1, 1.5)) = 0.44
-        _IndoorFogStrength("Indoor Far Corridor Haze", Range(0.0, 0.45)) = 0.22
-        _HaloStrength("Volumetric Light Halo Strength", Range(0.0, 1.5)) = 0.85
+        _FogDensityR("Exterior Fog Density R", Range(0.0, 0.08)) = 0.0155
+        _FogDensityB("Exterior Fog Density B", Range(0.0, 0.05)) = 0.0075
+        _HeightFalloff("Ground Mist Height Falloff", Range(0.1, 1.5)) = 0.52
+        _IndoorFogStrength("Indoor Far Corridor Haze", Range(0.0, 0.45)) = 0.17
+        _HaloStrength("Volumetric Light Halo Strength", Range(0.0, 1.5)) = 0.92
+        _ContactShadowStrength("Screen-Space Contact Shadow Strength", Range(0.0, 0.85)) = 0.48
     }
 
     SubShader
@@ -39,13 +40,23 @@ Shader "CTCC/AtmosphericHeightFog"
                 half _HeightFalloff;
                 half _IndoorFogStrength;
                 half _HaloStrength;
+                half _ContactShadowStrength;
             CBUFFER_END
 
-            // Driven globally by HospitalScene.ApplyIndirectLighting & HospitalGame.Graphics
+            // Driven globally by HospitalScene.ApplyIndirectLighting, FirstPerson & EnvironmentMotion
             float _CTCCLayerB;
             float _CTCCLayerM;
             float _CTCCReduceWeatherMotion;
             float _CtccAtmosQuality;
+            float _CTCCStormLightning;
+            float4 _CtccTorchPos;
+            float4 _CtccTorchDir;
+            float _CtccTorchIntensity;
+            float4 _CtccContactLightDir;
+            // Driven zero-copy by AnchorCinematicDirector during AN01/Anchor transitions (0 = disabled!)
+            float _CtccAnchorVignette;
+            float _CtccAnchorPulse;
+            float4 _CtccAnchorTint;
 
             struct Varyings
             {
@@ -155,50 +166,100 @@ Shader "CTCC/AtmosphericHeightFog"
                 float mistWave = 0.84 + 0.16 * sin(worldPos.x * 0.11 + t) * cos(worldPos.z * 0.09 - t * 0.75);
 
                 // Clear foreground 0..2.8m so mailbox, gate plaque, motorbike & Lan stay razor-crisp
-                float extStart = smoothstep(2.4, 9.5, dist);
-                float extDist = max(0.0, dist - 2.4);
+                float extStart = smoothstep(3.2, 11.5, dist);
+                float extDist = max(0.0, dist - 3.2);
                 float density = lerp(_FogDensityR, _FogDensityB, layerB);
-                float extFogFactor = (1.0 - exp(-extDist * density * (0.42 + 0.88 * groundMist) * mistWave)) * extStart * extWeight;
+                float extFogFactor = (1.0 - exp(-extDist * density * (0.36 + 0.86 * groundMist) * mistWave)) * extStart * extWeight;
 
                 // Keep upper sky dome clean so layered storm clouds & veiled moon stay sharp!
                 if (isSky)
                 {
-                    float skyHorizonBand = exp(-max(0.0, rayDir.y) * 9.5);
-                    extFogFactor *= skyHorizonBand * 0.52;
+                    float skyHorizonBand = exp(-max(0.0, rayDir.y) * 10.5);
+                    extFogFactor *= skyHorizonBand * 0.44;
                 }
-                extFogFactor = clamp(extFogFactor, 0.0, lerp(0.56, 0.28, layerB));
+                extFogFactor = clamp(extFogFactor, 0.0, lerp(0.42, 0.24, layerB));
 
-                // Directional moonlight forward in-scattering (Mie glow toward moon break!)
-                float3 moonDir = normalize(float3(-0.18, 0.56, -0.81));
+                // Directional moonlight forward in-scattering (aligned with MonsoonNightSky _MoonDir = (-0.172, 0.559, +0.811)!)
+                float3 moonDir = normalize(float3(-0.172, 0.559, 0.811));
                 float moonAlign = saturate(dot(rayDir, moonDir));
-                float mieMoon = pow(moonAlign, 5.5) * lerp(0.32, 0.12, layerB);
+                float mieMoon = pow(moonAlign, 6.5) * lerp(0.24, 0.10, layerB);
+                float stormFlash = saturate(_CTCCStormLightning) * (1.0 - layerB) * extWeight;
 
-                // Core 05 palette-faithful fog chromaticity (R: monsoon teal-slate, B: clean night sage, M: amber veil)
-                half3 fogColR = half3(0.048, 0.078, 0.096) + half3(0.10, 0.15, 0.20) * (half)mieMoon;
-                half3 fogColB = half3(0.082, 0.122, 0.116) + half3(0.08, 0.11, 0.10) * (half)mieMoon;
-                half3 fogColM = half3(0.165, 0.148, 0.108);
+                // Core 05 AAA horror chiaroscuro fog chromaticity (deep midnight slate in R, clean night sage in B, amber in M)
+                half3 fogColR = half3(0.022, 0.042, 0.056)
+                    + half3(0.075, 0.120, 0.165) * (half)mieMoon
+                    + half3(0.085, 0.125, 0.165) * (half)stormFlash;
+                half3 fogColB = half3(0.068, 0.102, 0.098) + half3(0.06, 0.09, 0.085) * (half)mieMoon;
+                half3 fogColM = half3(0.155, 0.138, 0.100);
                 half3 extFogCol = lerp(fogColR, fogColB, (half)layerB);
                 extFogCol = lerp(extFogCol, fogColM, (half)layerM);
 
                 // --- 2. SUBTLE INDOOR LONG-CORRIDOR DEPTH HAZE ---
-                // Strictly zero within 0..5.2m so F101/E01/documents/ward beds have 100% WCAG AA contrast!
+                // Strictly zero within 0..5.8m so F101/E01/documents/ward beds have 100% WCAG AA contrast!
                 float indoorMask = (1.0 - camExt) * (1.0 - hitExt);
-                float indoorStart = smoothstep(5.2, 22.0, dist);
-                float indoorFog = indoorStart * _IndoorFogStrength * lerp(1.0, 0.42, layerB) * indoorMask;
-                half3 indoorCol = lerp(half3(0.028, 0.046, 0.056), half3(0.072, 0.102, 0.092), (half)layerB);
-                indoorCol = lerp(indoorCol, half3(0.14, 0.125, 0.092), (half)layerM);
+                float indoorStart = smoothstep(5.8, 23.0, dist);
+                float indoorFog = indoorStart * _IndoorFogStrength * lerp(1.0, 0.40, layerB) * indoorMask;
+                half3 indoorCol = lerp(half3(0.018, 0.032, 0.042), half3(0.064, 0.092, 0.084), (half)layerB);
+                indoorCol = lerp(indoorCol, half3(0.135, 0.120, 0.088), (half)layerM);
 
                 // Combine absorptive fog alpha & color
-                half totalFogAlpha = saturate((half)(extFogFactor + indoorFog)) * (half)lerp(0.68, 1.0, quality);
+                half totalFogAlpha = saturate((half)(extFogFactor + indoorFog)) * (half)lerp(0.66, 1.0, quality);
                 half3 finalFogCol = lerp(extFogCol, indoorCol, (half)saturate(indoorMask));
 
-                // Fast path for Medium inside tight enclosed rooms (< 5.2m) — saves iGPU bandwidth with zero visual loss!
-                if (quality < 0.75 && indoorMask > 0.5 && dist < 5.2)
-                    return half4(0, 0, 0, 0);
+                // --- 2B. ZERO-COPY SCREEN-SPACE CONTACT SHADOWS (grounds small props, binders, bottles, slippers & tires!) ---
+                // Short-range screen-space depth march strictly within 0.35m..10.5m; High=6 steps, Medium=4 steps, Low=off.
+                half contactShadowMul = 1.0h;
+                float contactFade = (!isSky && _ContactShadowStrength > 0.01 && quality > 0.25)
+                    ? smoothstep(0.32, 0.58, dist) * smoothstep(10.8, 5.2, dist)
+                    : 0.0;
+                if (contactFade > 0.01)
+                {
+                    // Pick physically plausible local key direction:
+                    // Outdoors -> moonlight; Indoors B -> overhead fluorescent downward; Indoors R -> slight overhead + torch offset
+                    float3 keyDirWS = extWeight > 0.5
+                        ? moonDir
+                        : (layerB > 0.5 ? normalize(float3(0.14, 0.96, 0.22))
+                            : (_CtccTorchIntensity > 0.05 ? normalize(-_CtccTorchDir.xyz + float3(0.0, 0.42, 0.0))
+                                : normalize(float3(0.18, 0.92, 0.34))));
+                    if (dot(_CtccContactLightDir.xyz, _CtccContactLightDir.xyz) > 0.1)
+                        keyDirWS = normalize(_CtccContactLightDir.xyz);
 
-                // --- 3. ANALYTICAL VOLUMETRIC PRACTICAL LIGHT HALOS (High & Medium scaled) ---
+                    int steps = quality > 0.75 ? 6 : 4;
+                    float rayLen = lerp(0.16, 0.28, saturate(dist / 7.0));
+                    float thickness = lerp(0.045, 0.135, saturate(dist / 8.0));
+                    // Interleaved gradient noise per pixel breaks up step banding cleanly at zero texture cost!
+                    float dither = frac(52.9829189 * frac(dot(input.positionCS.xy, float2(0.06711056, 0.00583715))));
+                    float occ = 0.0;
+                    [loop]
+                    for (int s = 0; s < steps; s++)
+                    {
+                        float fracT = ((float)s + 0.35 + dither * 0.65) / (float)steps;
+                        float3 sampleWS = worldPos + keyDirWS * (rayLen * fracT);
+                        float4 sampleCS = TransformWorldToHClip(sampleWS);
+                        if (sampleCS.w <= 0.001) break;
+                        float4 sp = ComputeScreenPos(sampleCS);
+                        float2 sampleUV = sp.xy / sp.w;
+                        if (any(sampleUV < 0.005) || any(sampleUV > 0.995)) break;
+
+                        float sampleSceneDepth = SampleSceneDepth(sampleUV);
+                        float sceneEye = LinearEyeDepth(sampleSceneDepth, _ZBufferParams);
+                        float rayEye = sampleCS.w;
+                        float deltaEye = rayEye - sceneEye;
+                        // Hit if scene geometry sits in front of the marched ray within thin local contact shell!
+                        if (deltaEye > 0.008 && deltaEye < thickness)
+                        {
+                            float weight = (1.0 - fracT * 0.55) * (1.0 - deltaEye / thickness);
+                            occ = max(occ, weight);
+                        }
+                    }
+                    // Keep Layer B slightly softer than dramatic R chiaroscuro
+                    float csPower = _ContactShadowStrength * lerp(1.0, 0.68, layerB) * lerp(0.65, 1.0, quality) * contactFade;
+                    contactShadowMul = (half)saturate(1.0 - occ * csPower);
+                }
+
+                // --- 3. ANALYTICAL VOLUMETRIC PRACTICAL LIGHT HALOS + HANDHELD FLASHLIGHT DUST SCATTER ---
                 half3 haloAdd = half3(0.0h, 0.0h, 0.0h);
-                float haloScale = _HaloStrength * lerp(0.50, 1.0, quality);
+                float haloScale = _HaloStrength * lerp(0.52, 1.0, quality);
                 float maxHaloDist = isSky ? 90.0 : dist;
 
                 if (haloScale > 0.01)
@@ -207,34 +268,63 @@ Shader "CTCC/AtmosphericHeightFog"
                     float rBoost = lerp(1.0, 0.48, layerB);
                     if (camExt > 0.1 || (hitExt > 0.1 && quality > 0.75))
                     {
-                        float hCanopy = PointHalo(camPos, rayDir, maxHaloDist, float3(4.0, 2.58, -8.85), 1.85, 0.24 * rBoost);
-                        float hGate = PointHalo(camPos, rayDir, maxHaloDist, float3(4.0, 3.68, -20.30), 2.10, 0.20 * rBoost);
-                        float hGuard = PointHalo(camPos, rayDir, maxHaloDist, float3(6.72, 2.22, -19.35), 1.45, 0.14 * rBoost);
-                        float hStreetW = PointHalo(camPos, rayDir, maxHaloDist, float3(-7.0, 6.20, -30.0), 3.40, 0.22 * rBoost);
-                        float hStreetE = PointHalo(camPos, rayDir, maxHaloDist, float3(16.0, 6.20, -31.0), 3.40, 0.22 * rBoost);
-                        haloAdd += half3(0.95, 0.68, 0.34) * (half)((hCanopy + hGate + hGuard + hStreetW + hStreetE) * haloScale * extWeight);
+                        float hCanopy = PointHalo(camPos, rayDir, maxHaloDist, float3(4.0, 2.58, -8.85), 1.80, 0.25 * rBoost);
+                        float hGate = PointHalo(camPos, rayDir, maxHaloDist, float3(4.0, 3.68, -20.30), 1.95, 0.20 * rBoost);
+                        float hGuard = PointHalo(camPos, rayDir, maxHaloDist, float3(6.72, 2.22, -19.35), 1.35, 0.15 * rBoost);
+                        float hStreetW = PointHalo(camPos, rayDir, maxHaloDist, float3(-7.0, 6.20, -30.0), 3.30, 0.24 * rBoost);
+                        float hStreetE = PointHalo(camPos, rayDir, maxHaloDist, float3(16.0, 6.20, -31.0), 3.30, 0.24 * rBoost);
+                        haloAdd += half3(0.96, 0.68, 0.34) * (half)((hCanopy + hGate + hGuard + hStreetW + hStreetE) * haloScale * extWeight);
 
                         // Distant K-D Emergency roof crimson rain-haze beacon!
-                        float hKD = PointHalo(camPos, rayDir, maxHaloDist, float3(24.5, 5.20, 12.2), 4.20, 0.28 * lerp(1.0, 0.65, layerB));
-                        haloAdd += half3(0.92, 0.16, 0.12) * (half)(hKD * haloScale * extWeight);
+                        float hKD = PointHalo(camPos, rayDir, maxHaloDist, float3(24.5, 5.20, 12.2), 4.20, 0.30 * lerp(1.0, 0.65, layerB));
+                        haloAdd += half3(0.94, 0.16, 0.12) * (half)(hKD * haloScale * extWeight);
                     }
 
                     // Indoor HALL & STAFF crimson CẤP CỨU volumetric glow (only visible inside corridors when facing north!)
                     if (indoorMask > 0.1)
                     {
-                        float erBoost = lerp(1.0, 0.36, layerB);
-                        // Gate by X proximity so HALL crimson halo doesn't bleed sideways into Room 101!
+                        float erBoost = lerp(1.0, 0.34, layerB);
                         float hallCorr = smoothstep(5.6, 5.2, camPos.x) * smoothstep(2.3, 2.7, camPos.x);
                         float staffCorr = smoothstep(1.25, 0.85, camPos.x) * smoothstep(-1.15, -0.85, camPos.x);
-                        float hHallER = PointHalo(camPos, rayDir, maxHaloDist, float3(4.0, 2.86, 15.55), 1.95, 0.28 * erBoost) * hallCorr;
-                        float hStaffER = PointHalo(camPos, rayDir, maxHaloDist, float3(0.05, 2.86, 15.55), 1.65, 0.24 * erBoost) * staffCorr;
+                        float hHallER = PointHalo(camPos, rayDir, maxHaloDist, float3(4.0, 2.86, 15.55), 1.95, 0.30 * erBoost) * hallCorr;
+                        float hStaffER = PointHalo(camPos, rayDir, maxHaloDist, float3(0.05, 2.86, 15.55), 1.65, 0.26 * erBoost) * staffCorr;
                         haloAdd += half3(0.94, 0.18, 0.13) * (half)((hHallER + hStaffER) * haloScale);
+                    }
+
+                    // Analytical volumetric flashlight dust/mist scatter (strictly depth-clamped, zero close-wall washout!)
+                    if (_CtccTorchIntensity > 0.05 && dist > 1.35)
+                    {
+                        float3 tDir = normalize(_CtccTorchDir.xyz);
+                        float coneAlign = saturate(dot(rayDir, tDir));
+                        // Tight dusty cone shaft peaking along beam core & fading gracefully beyond 9m
+                        float shaft = pow(coneAlign, 14.0) * smoothstep(1.35, 3.6, dist) * saturate(1.0 - max(0.0, dist - 7.5) / 14.0);
+                        float dustPulse = 0.86 + 0.14 * sin((worldPos.x + worldPos.z) * 1.4 + _Time.y * 0.45 * motion);
+                        float torchVol = shaft * dustPulse * saturate(_CtccTorchIntensity) * lerp(0.038, 0.008, layerB) * haloScale;
+                        haloAdd += half3(1.0, 0.90, 0.72) * (half)torchVol;
                     }
                 }
 
                 // Premultiplied output for Blend One OneMinusSrcAlpha:
-                // Result = (finalFogCol * totalFogAlpha + haloAdd) + SceneColor * (1 - totalFogAlpha)
-                return half4(finalFogCol * totalFogAlpha + haloAdd, totalFogAlpha);
+                // Final = outRgb + SceneColor * (1 - outAlpha)
+                // We want: Final = (finalFogCol * totalFogAlpha + haloAdd) + SceneColor * contactShadowMul * (1 - totalFogAlpha)
+                half3 outRgb = finalFogCol * totalFogAlpha + haloAdd;
+                half outAlpha = saturate(1.0h - contactShadowMul * (1.0h - totalFogAlpha));
+
+                // Zero-copy non-strobe perceptual pressure vignette & soft sage veil during anchor transitions
+                bool anchorActive = (_CtccAnchorVignette > 0.001 || _CtccAnchorPulse > 0.001);
+                if (anchorActive)
+                {
+                    float2 centered = (screenUV - 0.5) * float2(1.18, 1.0);
+                    float rad = length(centered);
+                    half vigMask = (half)(smoothstep(0.32, 0.88, rad) * saturate(_CtccAnchorVignette));
+                    half pulseMask = (half)(saturate(_CtccAnchorPulse) * (0.28 + 0.72 * smoothstep(0.18, 0.92, rad)));
+                    half3 anchorCol = (_CtccAnchorTint.a > 0.01) ? (half3)_CtccAnchorTint.rgb : half3(0.032, 0.052, 0.048);
+                    half anchorAlpha = saturate(vigMask * 0.72h + pulseMask * 0.24h);
+                    outRgb = outRgb * (1.0h - anchorAlpha) + anchorCol * anchorAlpha;
+                    outAlpha = saturate(outAlpha + anchorAlpha * (1.0h - outAlpha));
+                }
+
+                return half4(outRgb, outAlpha);
             }
             ENDHLSL
         }

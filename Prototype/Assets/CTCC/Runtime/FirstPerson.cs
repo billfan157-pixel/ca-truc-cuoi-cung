@@ -24,6 +24,10 @@ namespace CTCC
         private static readonly int IdConeTop = Shader.PropertyToID("_ConeTop");
         private static readonly int IdConeBottom = Shader.PropertyToID("_ConeBottom");
         private static readonly int IdBeamTint = Shader.PropertyToID("_Tint");
+        private static readonly int IdGlobalTorchPos = Shader.PropertyToID("_CtccTorchPos");
+        private static readonly int IdGlobalTorchDir = Shader.PropertyToID("_CtccTorchDir");
+        private static readonly int IdGlobalTorchInt = Shader.PropertyToID("_CtccTorchIntensity");
+        private float torchWallPullback;
         private AudioSource footfalls;
         private EnvironmentalAudio audioBus;
         private VisitSettings settings;
@@ -34,6 +38,7 @@ namespace CTCC
         private float torchEquipBlend;
         private float stamina = 7f;
         private bool torchOn;
+        private bool leftFoot;
         public bool ReportLayer { get; set; }
         public int BatterySeconds => Mathf.CeilToInt(battery);
         private float battery = 360f;
@@ -41,12 +46,14 @@ namespace CTCC
         public Camera Eye => eye;
         public bool IsTorchOn => torchOn && battery > 0f;
         public float TorchIntensity => torch != null && torch.enabled ? torch.intensity : 0f;
-        public float TorchBaseIntensity => (13.8f + (settings != null ? settings.visibility : 0f) * 3.0f);
+        public float TorchBaseIntensity => Mathf.Min(16.4f, 15.2f + (settings != null ? settings.visibility : 0f) * 1.2f);
         public float TorchCloseAttenuation => torchCloseAtten;
         public float TorchRange => torch != null ? torch.range : 0f;
         public System.Func<bool, bool> OnTorchToggleRequested { get; set; }
         public bool CanPlay { get; set; }
         public bool LookSuppressed { get; set; }
+        internal bool PropMovementLocked { get; set; }
+        internal CharacterController BodyCapsule => capsule;
         public bool ExternalCameraControl { get; set; }
         public System.Func<Vector3, Vector3, Wr05FilterResult> BoundaryFilter { get; set; }
         public bool Wr05EngagedThisFrame { get; private set; }
@@ -90,6 +97,30 @@ namespace CTCC
             }
         }
 
+        /// <summary>
+        /// Seamlessly aligns player body yaw &amp; eye pitch toward a world look target on cutscene handoff
+        /// (e.g., Act 3 CH01-T10 direct handoff facing straight down the dark North Corridor).
+        /// </summary>
+        public void ApplyHandoffLook(Vector3 worldLookTarget, float fov)
+        {
+            ExternalCameraControl = false;
+            Vector3 eyePos = transform.position + Vector3.up * 1.62f;
+            Vector3 dir = worldLookTarget - eyePos;
+            if (dir.sqrMagnitude > 0.001f)
+            {
+                Quaternion look = Quaternion.LookRotation(dir.normalized, Vector3.up);
+                Vector3 euler = look.eulerAngles;
+                transform.rotation = Quaternion.Euler(0f, euler.y, 0f);
+                pitch = Mathf.Clamp(Mathf.DeltaAngle(0f, euler.x), -86f, 86f);
+            }
+            if (eye != null)
+            {
+                eye.transform.localPosition = Vector3.up * 1.62f;
+                eye.transform.localRotation = Quaternion.Euler(pitch, 0f, 0f);
+                eye.fieldOfView = Mathf.Clamp(settings != null ? settings.fov : fov, 55f, 82f);
+            }
+        }
+
         public void Initialize(Camera camera, EnvironmentalAudio bus)
         {
             capsule = GetComponent<CharacterController>();
@@ -115,15 +146,15 @@ namespace CTCC
 
             torch = torchPivot.gameObject.AddComponent<Light>();
             torch.type = LightType.Spot;
-            // Realistic parabolic incandescent/halogen Vietnamese hospital flashlight optics (soft hotspot + smooth spill halo)
-            torch.spotAngle = 68f;
-            torch.innerSpotAngle = 24f;
-            torch.color = new Color(1.0f, 0.955f, 0.865f);
+            // Primary shadow-casting parabolic halogen core beam (crisp RE2R / Alan Wake 2 long-throw spotlight!)
+            torch.spotAngle = 52f;
+            torch.innerSpotAngle = 18f;
+            torch.color = new Color(1.0f, 0.935f, 0.815f);
             torch.range = 24.0f;
-            torch.intensity = 11.2f;
+            torch.intensity = 15.6f;
             torch.cookie = torchCookie;
             torch.shadows = LightShadows.Soft;
-            torch.shadowStrength = 0.84f;
+            torch.shadowStrength = 0.86f;
             torch.shadowBias = 0.025f;
             torch.shadowNormalBias = 0.22f;
             torch.shadowNearPlane = 0.12f;
@@ -132,29 +163,30 @@ namespace CTCC
             if (torchUrp != null)
                 torchUrp.softShadowQuality = SoftShadowQuality.Low;
 
-            // Legacy secondary flood object retained (permanently disabled) to preserve rig hierarchy with zero GPU cost
+            // Coaxial shadowless wide halogen reflector spill corona (adds authentic long-corridor throw & soft room wrap at zero shadow cost!)
             var floodGo = new GameObject("Flashlight Wide Flood");
             floodGo.transform.SetParent(torchPivot, false);
             floodGo.transform.localPosition = Vector3.zero;
             torchFlood = floodGo.AddComponent<Light>();
             torchFlood.type = LightType.Spot;
-            torchFlood.spotAngle = 92f;
-            torchFlood.innerSpotAngle = 48f;
-            torchFlood.color = new Color(1.0f, 0.95f, 0.86f);
-            torchFlood.range = 8.0f;
+            torchFlood.spotAngle = 82f;
+            torchFlood.innerSpotAngle = 32f;
+            torchFlood.color = new Color(1.0f, 0.915f, 0.775f);
+            torchFlood.range = 16.0f;
             torchFlood.intensity = 0f;
+            torchFlood.cookie = torchCookie;
             torchFlood.shadows = LightShadows.None;
             torchFlood.enabled = false;
 
-            // Subtle close-range indirect bounce spill (calibrated low & short range so nearby paper/walls NEVER blow out white and Forward+ tile cost stays minimal!)
+            // Physically-balanced close-range warm tungsten bounce spill (simulates wall/floor indirect scatter when sweeping dark rooms!)
             var spillGo = new GameObject("Flashlight Bounce Spill");
             spillGo.transform.SetParent(torchPivot, false);
-            spillGo.transform.localPosition = new Vector3(0f, 0.02f, 0.18f);
+            spillGo.transform.localPosition = new Vector3(0f, 0.02f, 0.20f);
             torchSpill = spillGo.AddComponent<Light>();
             torchSpill.type = LightType.Point;
-            torchSpill.color = new Color(1.0f, 0.95f, 0.85f);
-            torchSpill.range = 1.65f;
-            torchSpill.intensity = 0.22f;
+            torchSpill.color = new Color(1.0f, 0.91f, 0.74f);
+            torchSpill.range = 3.1f;
+            torchSpill.intensity = 0.48f;
             torchSpill.shadows = LightShadows.None;
             torchSpill.enabled = false;
 
@@ -194,8 +226,8 @@ namespace CTCC
                         : SoftShadowQuality.High;
                 }
             }
-            if (torchFlood != null) torchFlood.enabled = false;
-            if (torchSpill != null) torchSpill.range = indoor ? 2.6f : 3.6f;
+            if (torchFlood != null) torchFlood.range = indoor ? 15.5f : 23.0f;
+            if (torchSpill != null) torchSpill.range = indoor ? 3.2f : 4.2f;
         }
 
         public void SetTorchEnabled(bool on)
@@ -203,9 +235,14 @@ namespace CTCC
             SetIndoorBudget(HospitalScene.IsEnclosedIndoorBudget(transform.position));
             torchOn = on;
             bool active = !torchSuppressed && on && battery > 0f;
+            torchEquipBlend = active ? 1f : 0f;
+            if (active && torchPivot != null)
+            {
+                torchPivot.localPosition = new Vector3(-0.15f, -0.14f, 0.14f);
+                torchPivot.localRotation = Quaternion.identity;
+            }
             if (active)
                 torchCloseAtten = SampleCloseRangeAttenuation();
-            torchEquipBlend = active ? 1f : 0f;
             ApplyTorchOutput(active, flicker: 1f);
         }
 
@@ -222,16 +259,18 @@ namespace CTCC
             // at 0.30-0.95m (reading signs/notices/walls up close), pulls beam intensity smoothly down to 0.16..0.52x
             // so paper ink, wood grain, and tiled walls stay crisp and natural with ZERO white blowout,
             // while restoring full dramatic throw beyond 1.75m in dark R rooms!
-            float t = Mathf.SmoothStep(0.30f, 1.75f, dist);
-            return Mathf.Lerp(0.16f, 1.0f, t);
+            return TorchSurfaceGain(dist);
         }
+
+        internal static float TorchSurfaceGain(float metres) =>
+            Mathf.SmoothStep(0.16f, 1f, Mathf.InverseLerp(0.30f, 1.75f, metres));
 
         private void ApplyTorchOutput(bool active, float flicker)
         {
             float vis = settings != null ? settings.visibility : 0f;
-            float baseInt = 13.8f + vis * 3.0f;
+            float baseInt = Mathf.Min(16.4f, 15.2f + vis * 1.2f);
             // In bright Layer B fluorescent rooms, pull beam output gently down so it blends naturally instead of clipping
-            float layerScale = ReportLayer ? 0.58f : 1.0f;
+            float layerScale = ReportLayer ? 0.54f : 1.0f;
             float atten = torchCloseAtten * layerScale * Mathf.Clamp01(torchEquipBlend);
 
             if (torch != null)
@@ -240,29 +279,48 @@ namespace CTCC
                 if (torch.enabled)
                 {
                     torch.intensity = baseInt * atten * flicker;
-                    torch.spotAngle = Mathf.Lerp(78f, 68f, torchCloseAtten);
-                    torch.innerSpotAngle = Mathf.Lerp(32f, 24f, torchCloseAtten);
+                    torch.spotAngle = Mathf.Lerp(62f, 50f, torchCloseAtten);
+                    torch.innerSpotAngle = Mathf.Lerp(24f, 18f, torchCloseAtten);
                 }
             }
             if (torchFlood != null)
-                torchFlood.enabled = false;
+            {
+                torchFlood.enabled = active && torchEquipBlend > 0.02f;
+                if (torchFlood.enabled)
+                {
+                    torchFlood.intensity = (11.5f + vis * 1.4f) * atten * flicker;
+                    torchFlood.spotAngle = Mathf.Lerp(88f, 78f, torchCloseAtten);
+                    torchFlood.innerSpotAngle = Mathf.Lerp(38f, 30f, torchCloseAtten);
+                }
+            }
             if (torchSpill != null)
             {
                 torchSpill.enabled = active && torchEquipBlend > 0.02f;
                 if (torchSpill.enabled)
-                    torchSpill.intensity = (0.28f + vis * 0.07f) * atten * flicker;
+                    torchSpill.intensity = (0.54f + vis * 0.08f) * atten * flicker;
             }
             if (torchBeamRenderer != null && torchBeamMat != null)
             {
-                float closeFade = Mathf.SmoothStep(0.38f, 0.92f, torchCloseAtten);
-                float beamAlpha = (active ? 0.030f : 0f) * closeFade * (ReportLayer ? 0.20f : 1.0f) * Mathf.Clamp01(torchEquipBlend) * flicker;
+                float closeFade = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(.38f, .92f, torchCloseAtten));
+                float beamAlpha = (active ? 0.042f : 0f) * closeFade * (ReportLayer ? 0.18f : 1.0f) * Mathf.Clamp01(torchEquipBlend) * flicker;
                 bool showBeam = beamAlpha > 0.002f && QualitySettings.GetQualityLevel() >= 1;
                 torchBeamRenderer.enabled = showBeam;
                 if (showBeam)
                 {
-                    torchBeamMat.SetColor(IdBeamTint, new Color(1.0f, 0.94f, 0.80f, beamAlpha));
+                    torchBeamMat.SetColor(IdBeamTint, new Color(1.0f, 0.92f, 0.76f, beamAlpha));
                     SyncFlashlightBeamAxis();
                 }
+            }
+
+            if (torch != null && torch.enabled && torchPivot != null)
+            {
+                Shader.SetGlobalVector(IdGlobalTorchPos, new Vector4(torchPivot.position.x, torchPivot.position.y, torchPivot.position.z, 1f));
+                Shader.SetGlobalVector(IdGlobalTorchDir, new Vector4(torchPivot.forward.x, torchPivot.forward.y, torchPivot.forward.z, 0f));
+                Shader.SetGlobalFloat(IdGlobalTorchInt, Mathf.Clamp01((torch.intensity / 15.2f) * flicker));
+            }
+            else
+            {
+                Shader.SetGlobalFloat(IdGlobalTorchInt, 0f);
             }
         }
 
@@ -335,11 +393,17 @@ namespace CTCC
         {
             if (torchBeamRenderer != null && torchBeamRenderer.enabled)
                 SyncFlashlightBeamAxis();
+            if (torch != null && torch.enabled && torchPivot != null)
+            {
+                Shader.SetGlobalVector(IdGlobalTorchPos, new Vector4(torchPivot.position.x, torchPivot.position.y, torchPivot.position.z, 1f));
+                Shader.SetGlobalVector(IdGlobalTorchDir, new Vector4(torchPivot.forward.x, torchPivot.forward.y, torchPivot.forward.z, 0f));
+                Shader.SetGlobalFloat(IdGlobalTorchInt, Mathf.Clamp01(torch.intensity / 15.2f));
+            }
         }
 
         private static Texture2D BuildFlashlightCookie()
         {
-            const int sz = 128;
+            const int sz = 256;
             var tex = new Texture2D(sz, sz, TextureFormat.RGBA32, false, linear: true)
             {
                 name = "CTCC_FlashlightReflectorCookie",
@@ -352,17 +416,25 @@ namespace CTCC
             {
                 for (int x = 0; x < sz; x++)
                 {
+                    if (x < 4 || x >= sz - 4 || y < 4 || y >= sz - 4)
+                    {
+                        px[y * sz + x] = Color.clear;
+                        continue;
+                    }
                     float dx = (x - half) / half;
                     float dy = (y - half) / half;
                     float r = Mathf.Sqrt(dx * dx + dy * dy);
-                    // Realistic smooth parabolic tungsten reflector profile:
-                    // gentle warm core (never a harsh razor-edged circle) + smooth mid halo + soft edge falloff to 0 at r=1
-                    float hotspot = Mathf.Exp(-r * r * 5.2f) * 0.62f;
-                    float halo = Mathf.Pow(Mathf.Clamp01(1f - r), 1.65f) * 0.44f;
-                    float ring = Mathf.Exp(-Mathf.Pow((r - 0.56f) * 7.5f, 2f)) * 0.06f;
-                    float edgeMask = 1f - Mathf.SmoothStep(0.84f, 1.0f, r);
-                    float v = Mathf.Clamp01((hotspot + halo + ring) * edgeMask);
-                    px[y * sz + x] = new Color(v, v, v, v);
+                    // Physically calibrated 1990s parabolic halogen reflector profile (RE2R / Alan Wake 2 clarity):
+                    // punchy warm central hotspot + subtle optical reflector lens rings + wide soft corona fading cleanly to 0!
+                    float hotspot = Mathf.Exp(-r * r * 7.8f) * 0.72f;
+                    float midSpill = Mathf.Pow(Mathf.Clamp01(1f - r * 1.04f), 1.45f) * 0.56f;
+                    float innerRing = Mathf.Exp(-Mathf.Pow((r - 0.34f) * 14f, 2f)) * 0.085f;
+                    float outerRing = Mathf.Exp(-Mathf.Pow((r - 0.66f) * 11f, 2f)) * 0.065f;
+                    float edgeMask = Mathf.SmoothStep(1f, 0f, Mathf.InverseLerp(0.80f, 0.96f, r));
+                    float v = Mathf.Clamp01((hotspot + midSpill + innerRing + outerRing) * edgeMask);
+                    // Subtle warm-amber edge chromaticity tint (parabolic reflector edge dispersion!)
+                    float warmShift = Mathf.Clamp01(r * 0.14f);
+                    px[y * sz + x] = new Color(v, v * (1f - warmShift * 0.16f), v * (1f - warmShift * 0.34f), v);
                 }
             }
             tex.SetPixels(px);
@@ -385,6 +457,7 @@ namespace CTCC
             capsule.enabled = false;
             transform.SetPositionAndRotation(point, rotation);
             pitch = 0f;
+            stepTravel = 0f;
             currentVelocity = Vector3.zero;
             eye.transform.localRotation = Quaternion.identity;
             capsule.enabled = true;
@@ -431,6 +504,13 @@ namespace CTCC
                 eye.transform.localRotation = Quaternion.Euler(pitch, 0f, 0f);
             }
 
+            if (PropMovementLocked)
+            {
+                Wr05EngagedThisFrame = false;
+                currentVelocity = Vector3.zero;
+                return;
+            }
+
             bool alternate = settings.alternateBindings;
             float x = Axis(k, alternate ? Key.LeftArrow : Key.A, alternate ? Key.RightArrow : Key.D);
             float z = Axis(k, alternate ? Key.DownArrow : Key.S, alternate ? Key.UpArrow : Key.W);
@@ -462,7 +542,9 @@ namespace CTCC
             stepTravel += moved;
             if (stepTravel > (running ? 1.08f : 0.72f))
             {
-                audioBus?.Step(footfalls, running, crouch, Feet, ReportLayer);
+                leftFoot = !leftFoot;
+                Vector3 contact = Feet + transform.right * (leftFoot ? -.09f : .09f);
+                audioBus?.Step(footfalls, running, crouch, contact, ReportLayer);
                 stepTravel = 0f;
             }
 
@@ -494,7 +576,7 @@ namespace CTCC
                 if (allowed)
                 {
                     SetTorchEnabled(wantOn);
-                    audioBus?.From("doorLatch", eye.transform.position, 0.55f);
+                    audioBus?.From("flashlightClick", eye.transform.position, 0.72f);
                 }
             }
             if (torchOn && !torchSuppressed && !torchTemporarilyLowered && battery > 0f) battery = Mathf.Max(0f, battery - dt);
@@ -519,7 +601,11 @@ namespace CTCC
             {
                 torchLagX = Mathf.Lerp(torchLagX, Mathf.Clamp(-lookDelta.x * 1.6f, -5.5f, 5.5f), dt * 8f);
                 torchLagY = Mathf.Lerp(torchLagY, Mathf.Clamp(lookDelta.y * 1.4f, -4.5f, 4.5f), dt * 8f);
-                torchPivot.localPosition = new Vector3(-0.15f, -0.14f - (1f - torchEquipBlend) * 0.07f, 0.14f);
+                float targetPullback = (1f - torchCloseAtten) * 0.065f;
+                torchWallPullback = Mathf.Lerp(torchWallPullback, targetPullback, 1f - Mathf.Exp(-12f * dt));
+                float stepHandBobY = moved > 0.002f ? Mathf.Sin(bobPhase - 0.35f) * (running ? 0.011f : 0.0055f) : Mathf.Sin(Time.unscaledTime * 1.45f) * 0.0025f;
+                float stepHandBobX = moved > 0.002f ? Mathf.Cos(bobPhase * 0.5f - 0.25f) * (running ? 0.008f : 0.004f) : 0f;
+                torchPivot.localPosition = new Vector3(-0.15f + stepHandBobX, -0.14f - (1f - torchEquipBlend) * 0.07f + stepHandBobY, 0.14f - torchWallPullback);
                 torchPivot.localRotation = Quaternion.Euler(torchLagY + loweredPitch, torchLagX, 0f);
             }
             else
@@ -650,6 +736,27 @@ namespace CTCC
                 torchEquipBlend = 0f;
             }
             ApplyTorchOutput(activeTorch, flicker: 1f);
+        }
+
+        /// <summary>
+        /// Keeps close-range anti-blowout attenuation and volumetric dust cone synchronized while an
+        /// external cutscene camera (e.g., Act 3 CH01-T10) drives player.Eye with Minh's flashlight ON.
+        /// </summary>
+        internal void RefreshTorchForExternalCamera(float dt)
+        {
+            bool activeTorch = !torchSuppressed && !torchTemporarilyLowered && torchOn && battery > 0f;
+            torchEquipBlend = activeTorch ? 1f : 0f;
+            if (activeTorch)
+            {
+                float targetAtten = SampleCloseRangeAttenuation();
+                torchCloseAtten = Mathf.Lerp(torchCloseAtten, targetAtten, 1f - Mathf.Exp(-14f * Mathf.Max(dt, 0.016f)));
+            }
+            ApplyTorchOutput(activeTorch, flicker: 1f);
+            if (torchPivot != null)
+            {
+                torchPivot.localPosition = new Vector3(-0.15f, -0.14f, 0.14f);
+                torchPivot.localRotation = Quaternion.identity;
+            }
         }
 
         public void ClearFocus()

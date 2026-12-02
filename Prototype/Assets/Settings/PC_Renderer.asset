@@ -71,11 +71,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CTCC.CtccAtmosphereRendererFeature
   m_Active: 1
   atmosphereShader: {fileID: 4800000, guid: 40e7fa74fbe725248952669e0aa41eb0, type: 3}
-  fogDensityR: 0.021
-  fogDensityB: 0.008
-  heightFalloff: 0.44
-  indoorFogStrength: 0.19
-  haloStrength: 0.85
+  fogDensityR: 0.0155
+  fogDensityB: 0.0075
+  heightFalloff: 0.52
+  indoorFogStrength: 0.17
+  haloStrength: 0.92
+  contactShadowStrength: 0.48
 --- !u!114 &6618209436517684002
 MonoBehaviour:
   m_ObjectHideFlags: 0

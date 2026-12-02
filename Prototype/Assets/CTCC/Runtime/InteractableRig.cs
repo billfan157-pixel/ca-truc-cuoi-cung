@@ -23,22 +23,32 @@ namespace CTCC
         private sealed class DoorChannel
         {
             public Transform pivot;
+            public Transform grip;
+            public PropTravel travel;
             public float currentAngle;
             public float targetAngle;
             public float maxOpenAngle;
+            public float angularVelocity;
+            public float rattleTime;
+            public float rattleAmp;
             public bool moving;
+            public EnvironmentalAudio latchOnContact;
         }
 
         private sealed class DrawerChannel
         {
             public Transform transform;
+            public PropTravel travel;
             public Vector3 closedLocalPos;
             public Vector3 openLocalOffset;
             public Quaternion restRotation;
             public float openYaw;
             public float currentOpen;
             public float targetOpen;
+            public float velocity;
             public bool moving;
+            public EnvironmentalAudio stopOnContact;
+            public float stopGain;
         }
 
         private readonly Dictionary<string, DoorChannel> doors = new(System.StringComparer.OrdinalIgnoreCase);
@@ -46,7 +56,6 @@ namespace CTCC
 
         private float curtainBlend;
         private float curtainTargetBlend;
-        private float curtainDragVelocity;
         private float curtainDraftImpulse;
         private Quaternion curtainBaseRot = Quaternion.identity;
         private bool curtainBaseRotCaptured;
@@ -57,12 +66,16 @@ namespace CTCC
 
         // Active hold-and-drag state
         private string draggingId;
-        private float dragAudioCooldown;
+        private Vector2 dragAxis;
+        private float dragLimit;
+        private float nextDragSound;
         private float dragTravelAccum;
+        private bool motionObstructed;
 
         public bool IsDragging => !string.IsNullOrEmpty(draggingId);
         public string DraggingId => draggingId ?? "";
         public float CurtainOpenness => curtainBlend;
+        internal bool MotionObstructed => motionObstructed;
 
         public void SetReducedMotion(bool reduced) => reducedMotion = reduced;
 
@@ -76,14 +89,18 @@ namespace CTCC
                 if (dr.transform == null) continue;
                 dr.currentOpen = 0f;
                 dr.targetOpen = 0f;
+                dr.velocity = 0f;
                 dr.moving = false;
+                dr.stopOnContact = null;
                 PlaceSlide(dr, 0f);
             }
             if (doors.TryGetValue("DOOR-STAFF", out var staff) && staff.pivot != null)
             {
                 staff.currentAngle = 0f;
                 staff.targetAngle = 0f;
+                staff.angularVelocity = staff.rattleTime = 0f;
                 staff.moving = false;
+                staff.latchOnContact = null;
                 staff.pivot.localRotation = Quaternion.identity;
             }
             Physics.SyncTransforms();
@@ -123,9 +140,13 @@ namespace CTCC
         {
             if (string.IsNullOrEmpty(id)) return;
             if (pivot == null) { doors.Remove(id); return; }
+            var grip = FindGrip(pivot, id);
             doors[id] = new DoorChannel
             {
                 pivot = pivot,
+                grip = grip != null ? grip.handhold ?? grip.transform : null,
+                travel = new PropTravel(pivot, FindSolidBox(pivot), pivot.localPosition,
+                    Quaternion.identity, Vector3.zero, maxOpenAngle),
                 currentAngle = initialAngle,
                 targetAngle = initialAngle,
                 maxOpenAngle = maxOpenAngle,
@@ -138,9 +159,13 @@ namespace CTCC
         {
             if (string.IsNullOrEmpty(id)) return;
             if (drawer == null) { drawers.Remove(id); return; }
+            BoxCollider body = FindSolidBox(drawer);
+            if (body == null && FindGrip(drawer, id) is SceneTarget grip)
+                body = grip.GetComponent<BoxCollider>();
             drawers[id] = new DrawerChannel
             {
                 transform = drawer,
+                travel = new PropTravel(drawer, body, closedLocalPos, drawer.localRotation, openLocalOffset, openYaw),
                 closedLocalPos = closedLocalPos,
                 openLocalOffset = openLocalOffset,
                 restRotation = drawer.localRotation,
@@ -150,6 +175,20 @@ namespace CTCC
                 moving = false
             };
             drawer.localPosition = closedLocalPos;
+        }
+
+        private static SceneTarget FindGrip(Transform root, string id)
+        {
+            foreach (var target in root.GetComponentsInChildren<SceneTarget>(true))
+                if (target.id == id) return target;
+            return null;
+        }
+
+        private static BoxCollider FindSolidBox(Transform root)
+        {
+            foreach (var box in root.GetComponentsInChildren<BoxCollider>(true))
+                if (!box.isTrigger && box.gameObject.layer == HospitalScene.SolidLayer) return box;
+            return null;
         }
 
         public bool IsDrawerOpen(string id) =>
@@ -164,6 +203,8 @@ namespace CTCC
             if (string.IsNullOrEmpty(id) || !drawers.TryGetValue(id, out var ch) || ch.transform == null)
                 return false;
             ch.targetOpen = ch.targetOpen > 0.5f ? 0f : 1f;
+            ch.stopOnContact = !instant && id != "CHAIR-STAFF" ? audioBus : null;
+            ch.stopGain = quiet ? .20f : ch.targetOpen > .5f ? .42f : .62f;
             if (instant || reducedMotion)
             {
                 ch.currentOpen = ch.targetOpen;
@@ -185,7 +226,26 @@ namespace CTCC
                 audioBus?.From(id == "CHAIR-STAFF" ? "chairScrape" : "drawerSlide", ch.transform.position,
                     ch.targetOpen > 0.5f ? (id == "DRAWER-NURSE" ? 0.94f : 0.82f) : 0.64f);
             }
+            if (!ch.moving) SoundDrawerStop(ch);
             return ch.targetOpen > 0.5f;
+        }
+
+        /// <summary>
+        /// Tactile locked-door handle jiggle &amp; recoil animation (honors ReducedMotion by playing crisp rattle SFX without visual shake).
+        /// </summary>
+        public void RattleDoor(string id, EnvironmentalAudio audioBus, Vector3 fallbackSoundPos)
+        {
+            Vector3 soundPos = fallbackSoundPos;
+            if (!string.IsNullOrEmpty(id) && doors.TryGetValue(id, out var ch) && ch.pivot != null)
+            {
+                soundPos = ch.pivot.position + Vector3.up * 1.12f;
+                if (!reducedMotion && Mathf.Abs(ch.currentAngle) < 2.5f)
+                {
+                    ch.rattleTime = 0.42f;
+                    ch.rattleAmp = 2.1f;
+                }
+            }
+            audioBus?.From("lockedRattle", soundPos, 0.88f);
         }
 
         public bool ToggleDoor(string id, EnvironmentalAudio audioBus, bool instant = false)
@@ -224,24 +284,41 @@ namespace CTCC
             if (pivot == null || string.IsNullOrEmpty(id)) return;
             if (!doors.TryGetValue(id, out var ch))
             {
-                ch = new DoorChannel { pivot = pivot, currentAngle = 0f, maxOpenAngle = Mathf.Abs(targetAngle) > 1f ? targetAngle : 102f };
-                doors[id] = ch;
+                ConfigureDoor(id, pivot, 0f, Mathf.Abs(targetAngle) > 1f ? targetAngle : 102f);
+                ch = doors[id];
             }
             ch.pivot = pivot;
+            float travel = Mathf.Abs(Mathf.DeltaAngle(ch.currentAngle, targetAngle));
             ch.targetAngle = targetAngle;
+            ch.latchOnContact = !instant && Mathf.Abs(targetAngle) < .25f && travel > .25f ? audioBus : null;
             if (instant || reducedMotion)
             {
                 ch.currentAngle = targetAngle;
+                ch.angularVelocity = ch.rattleTime = 0f;
                 ch.pivot.localRotation = Quaternion.Euler(0f, targetAngle, 0f);
                 ch.moving = false;
                 Physics.SyncTransforms();
+                SoundDoorLatch(ch);
                 return;
             }
-            if (Mathf.Abs(Mathf.DeltaAngle(ch.currentAngle, targetAngle)) > 1.5f)
+            if (travel > .25f)
             {
                 ch.moving = true;
-                audioBus?.From(Mathf.Abs(targetAngle) > 10f ? "doorCreak" : "doorLatch", ch.pivot.position + Vector3.up * 1.1f);
+                if (travel > 4.5f)
+                    audioBus?.From("doorCreak", ch.pivot.position + Vector3.up * 1.1f, Mathf.Abs(targetAngle) > 10f ? 1f : .52f);
             }
+        }
+
+        private static void SoundDoorLatch(DoorChannel door)
+        {
+            door.latchOnContact?.From("doorLatch", door.pivot.position + Vector3.up * 1.1f, .76f);
+            door.latchOnContact = null;
+        }
+
+        private static void SoundDrawerStop(DrawerChannel drawer)
+        {
+            drawer.stopOnContact?.From("drawerStop", drawer.transform.position, drawer.stopGain);
+            drawer.stopOnContact = null;
         }
 
         public bool ToggleCurtain(EnvironmentalAudio audioBus)
@@ -263,27 +340,10 @@ namespace CTCC
             }
         }
 
-        private readonly Collider[] chairObstacles = new Collider[16];
-
-        internal bool StaffChairClear()
-        {
-            if (!drawers.TryGetValue("CHAIR-STAFF", out var chair) || chair.transform == null) return true;
-            var body = chair.transform.GetComponentInChildren<BoxCollider>();
-            if (body == null) return true;
-            var geometry = body.transform;
-            Vector3 half = Vector3.Scale(body.size * .5f, geometry.lossyScale) - Vector3.one * .012f;
-            int count = Physics.OverlapBoxNonAlloc(geometry.TransformPoint(body.center), half, chairObstacles,
-                geometry.rotation, HospitalScene.SolidMask, QueryTriggerInteraction.Ignore);
-            for (int i = 0; i < count; i++)
-                if (!chairObstacles[i].transform.IsChildOf(chair.transform)) return false;
-            return true;
-        }
-
         public void SetCurtainPulled(bool pulled, bool instant = false)
         {
             curtainPulled = pulled;
             curtainTargetBlend = pulled ? 1f : 0f;
-            curtainDragVelocity = 0f;
             if (instant || reducedMotion)
             {
                 curtainBlend = curtainTargetBlend;
@@ -352,12 +412,14 @@ namespace CTCC
             {
                 curtainTargetBlend = curtainBlend = openness;
                 curtainPulled = openness > 0.5f;
-                curtainDragVelocity = curtainDraftImpulse = 0f;
+                curtainDraftImpulse = 0f;
                 ApplyCurtainPose();
             }
             else if (drawers.TryGetValue(id, out var drawer) && drawer.transform != null)
             {
                 drawer.targetOpen = drawer.currentOpen = openness;
+                drawer.velocity = 0f;
+                drawer.stopOnContact = null;
                 drawer.moving = false;
                 PlaceSlide(drawer, openness);
             }
@@ -390,142 +452,154 @@ namespace CTCC
             drawer.transform.localRotation = drawer.restRotation * Quaternion.Euler(0f, drawer.openYaw * openness, 0f);
         }
 
-        /// <summary>
-        /// Tactile analog hold-and-drag entry for doors (DOOR-101, DOOR-STAFF), drawers, and CURTAIN-101 (Upgrade #8).
-        /// Click/tap (E/K) remains instant & fully accessible; dragging adjusts openness continuously with damped
-        /// resistance and preserves ANY intermediate cracked-open peek position upon release!
-        /// </summary>
-        public bool BeginDrag(string id)
+        internal bool BeginManualMotion(string id)
         {
             if (string.IsNullOrEmpty(id)) return false;
+            bool available = id == "CURTAIN-101" ? curtainCloth != null :
+                doors.TryGetValue(id, out var door) ? door.pivot != null :
+                drawers.TryGetValue(id, out var drawer) && drawer.transform != null;
+            if (!available) return false;
+
+            // Take ownership from any scripted motor at its live pose.
+            RestorePose(id, GetDragOpenness01(id));
             dragTravelAccum = 0f;
-            curtainDragVelocity = 0f;
-            if (id == "CURTAIN-101" && curtainCloth != null)
-            {
-                draggingId = id;
-                curtainTargetBlend = curtainBlend;
-                return true;
-            }
-            if (drawers.ContainsKey(id) || doors.ContainsKey(id))
-            {
-                draggingId = id;
-                return true;
-            }
-            return false;
+            nextDragSound = 0f;
+            motionObstructed = false;
+            return true;
         }
 
-        public void UpdateDrag(Vector2 mouseDelta, EnvironmentalAudio audioBus)
+        public bool BeginDrag(string id, Transform view = null, Vector3 contact = default, float limit = 1f)
         {
-            if (string.IsNullOrEmpty(draggingId)) return;
-            float rawImpulse = (mouseDelta.x - mouseDelta.y * 0.55f) * 0.0040f;
-            if (Mathf.Abs(rawImpulse) < 0.0003f) return;
+            if (IsDragging || !BeginManualMotion(id)) return false;
+            draggingId = id;
+            dragLimit = Mathf.Clamp01(limit);
+            dragAxis = new Vector2(1f, -.55f).normalized;
+            if (view == null) return true;
 
-            // Clamp burst deltas so heavy doors and cloth curtains feel weighted rather than twitchy.
-            float impulse = Mathf.Clamp(rawImpulse, -0.055f, 0.055f);
-            float speedGain = Mathf.Lerp(0.24f, 0.68f, Mathf.Clamp01(Mathf.Abs(impulse) / 0.032f));
-            if (dragAudioCooldown > 0f) dragAudioCooldown -= Time.deltaTime;
-
-            if (draggingId == "CURTAIN-101" && curtainCloth != null)
+            Vector3 direction;
+            if (id == "CURTAIN-101")
             {
-                float prev = curtainBlend;
-                curtainBlend = Mathf.Clamp01(curtainBlend + impulse * 1.10f);
-                curtainTargetBlend = curtainBlend;
-                curtainPulled = curtainBlend > 0.5f;
-                float moved = curtainBlend - prev;
-                curtainDragVelocity = Mathf.Lerp(curtainDragVelocity, moved * 42f, 0.45f);
-                dragTravelAccum += Mathf.Abs(moved);
-                if (!reducedMotion && Mathf.Abs(moved) > 0.002f)
-                    curtainDraftImpulse = Mathf.Clamp01(curtainDraftImpulse + Mathf.Abs(moved) * 2.4f);
-                ApplyCurtainPose();
-                if (dragAudioCooldown <= 0f && dragTravelAccum > 0.04f)
-                {
-                    audioBus?.From("curtainSlide", curtainCloth.position, speedGain);
-                    dragAudioCooldown = 0.36f;
-                    dragTravelAccum = 0f;
-                }
+                Vector3 slide = curtainOpenPos - curtainClosedPos;
+                direction = curtainCloth.parent != null ? curtainCloth.parent.TransformVector(slide) : slide;
+            }
+            else
+            {
+                var travel = doors.TryGetValue(id, out var door) ? door.travel : drawers[id].travel;
+                direction = travel.OpeningDirection(contact, GetDragOpenness01(id));
+            }
+            Vector3 viewDirection = view.InverseTransformDirection(direction.normalized);
+            // Vertical mouse motion supplies depth when the grip moves toward or away from the eye.
+            float vertical = Mathf.Abs(viewDirection.y) > .55f
+                ? viewDirection.y : viewDirection.z + viewDirection.y * .25f;
+            Vector2 projected = new(viewDirection.x, vertical);
+            if (projected.sqrMagnitude > .01f) dragAxis = projected.normalized;
+            return true;
+        }
+
+        public void UpdateDrag(Vector2 mouseDelta, EnvironmentalAudio audioBus, CharacterController player = null)
+        {
+            if (!IsDragging) return;
+            float stroke = Vector2.Dot(mouseDelta, dragAxis);
+            if (Mathf.Abs(stroke) < .1f)
+            {
+                audioBus?.StopDragFoley();
                 return;
             }
 
-            if (drawers.TryGetValue(draggingId, out var dr) && dr.transform != null)
+            float before = GetDragOpenness01(draggingId);
+            float friction = draggingId switch
             {
-                float prev = dr.currentOpen;
-                dr.currentOpen = Mathf.Clamp01(dr.currentOpen + impulse * 1.18f);
-                dr.targetOpen = dr.currentOpen;
-                dr.moving = false;
-                PlaceSlide(dr, dr.currentOpen);
-                Physics.SyncTransforms();
-                dragTravelAccum += Mathf.Abs(dr.currentOpen - prev);
-                if (dragAudioCooldown <= 0f && dragTravelAccum > 0.05f)
+                "CURTAIN-101" => 1.12f,
+                "CHAIR-STAFF" => .69f,
+                "GATE-CONG" => .66f,
+                "DOOR-101" or "DOOR-STAFF" => Mathf.Lerp(.60f, .93f, Mathf.InverseLerp(0f, .12f, before)),
+                _ => Mathf.Lerp(.75f, 1.04f, Mathf.InverseLerp(0f, .16f, before))
+            };
+            bool gate = draggingId == "GATE-CONG";
+            float maxStep = gate ? .027f : .065f;
+            float change = Mathf.Clamp(stroke * (gate ? .0013f : .004f), -maxStep, maxStep) * friction;
+            MoveManually(draggingId, Mathf.Clamp(before + change, 0f, dragLimit), player, audioBus,
+                Time.unscaledDeltaTime, quiet: false);
+        }
+
+        internal float MoveManually(string id, float requested, CharacterController player,
+            EnvironmentalAudio audioBus, float dt, bool quiet)
+        {
+            bool door = doors.TryGetValue(id, out var hinge);
+            bool drawer = drawers.TryGetValue(id, out var slide);
+            var travel = door ? hinge.travel : drawer ? slide.travel : null;
+            float before = GetDragOpenness01(id);
+            requested = Mathf.Clamp01(requested);
+            float after = travel?.Limit(before, requested, player) ?? requested;
+            bool hit = Mathf.Abs(after - requested) > .0001f;
+            if (Mathf.Abs(after - before) > .00001f)
+            {
+                if (id == "CURTAIN-101")
                 {
-                    audioBus?.From(draggingId == "CHAIR-STAFF" ? "chairScrape" : "drawerSlide", dr.transform.position, speedGain);
-                    dragAudioCooldown = 0.40f;
-                    dragTravelAccum = 0f;
+                    curtainTargetBlend = curtainBlend = after;
+                    curtainPulled = after > .5f;
+                    if (!reducedMotion)
+                        curtainDraftImpulse = Mathf.Min(.70f, curtainDraftImpulse + Mathf.Abs(after - before) * 1.85f);
+                    ApplyCurtainPose();
                 }
-                return;
+                else
+                {
+                    RestorePose(id, after);
+                }
             }
 
-            if (doors.TryGetValue(draggingId, out var door) && door.pivot != null)
+            Vector3 contact = door
+                ? (hinge.grip != null ? hinge.grip.position : hinge.pivot.position + Vector3.up * 1.1f)
+                : drawer ? slide.transform.position : curtainCloth.position;
+            float delta = Mathf.Abs(after - before);
+            bool cloth = id == "CURTAIN-101";
+            bool chair = id == "CHAIR-STAFF";
+            float speed = door ? delta * Mathf.Abs(hinge.maxOpenAngle) / 70f :
+                delta * (travel?.SlideMeters ?? .6f) / .48f;
+            speed = Mathf.Clamp01(speed / Mathf.Max(dt, .008f));
+            float gain = Mathf.Lerp(.18f, .70f, speed) * (quiet ? .47f : 1f);
+
+            if (delta > .0003f && door && before <= .012f && after > .012f)
+                audioBus?.From(id == "GATE-CONG" ? "lockedRattle" : "latchClick", contact, gain);
+            else if (delta > .0003f && id == "DRAWER-NURSE" && before <= .025f && after > .025f)
+                audioBus?.From("latchClick", contact, quiet ? .24f : gain);
+
+            if (hit || delta <= .0003f || cloth || chair)
+                audioBus?.StopDragFoley();
+            else
+                audioBus?.UpdateDragFoley(isDrawer: drawer, contact, speed, quiet ? .45f : 1f);
+
+            if (hit && !motionObstructed)
             {
-                float sign = Mathf.Sign(door.maxOpenAngle != 0f ? door.maxOpenAngle : 1f);
-                float maxMag = Mathf.Abs(door.maxOpenAngle != 0f ? door.maxOpenAngle : 96f);
-                float prevMag = Mathf.Abs(door.currentAngle);
-                // Mild hinge resistance near closed latch so cracking DOOR-101 open feels deliberate & tense
-                float resist = prevMag < 8f ? 0.72f : 1.0f;
-                float curMag = Mathf.Clamp(prevMag + impulse * 88f * resist, 0f, maxMag);
-                door.currentAngle = curMag * sign;
-                door.targetAngle = door.currentAngle;
-                door.moving = false;
-                door.pivot.localRotation = Quaternion.Euler(0f, door.currentAngle, 0f);
-                Physics.SyncTransforms();
-                dragTravelAccum += Mathf.Abs(curMag - prevMag);
-                if (prevMag < 2f && curMag >= 2f)
-                    audioBus?.From("doorLatch", door.pivot.position + Vector3.up * 1.1f, 0.52f);
-                else if (dragAudioCooldown <= 0f && dragTravelAccum > 4.5f)
+                if (door) audioBus?.FromFiltered("doorBump", contact, gain * .65f, 1450f);
+                else audioBus?.From(chair ? "chairScrape" : "drawerStop", contact, gain * .65f);
+            }
+            else if (!hit && delta > .0003f)
+            {
+                if (door && after == 0f)
+                    audioBus?.From("doorLatch", contact, gain);
+                else if (drawer && !chair && (after == 0f || after == 1f))
+                    audioBus?.From("drawerStop", contact, gain);
+                else if (chair || cloth)
                 {
-                    audioBus?.From("doorCreak", door.pivot.position + Vector3.up * 1.1f, speedGain);
-                    dragAudioCooldown = 0.48f;
-                    dragTravelAccum = 0f;
+                    dragTravelAccum += delta;
+                    if (dragTravelAccum >= .06f && Time.unscaledTime >= nextDragSound)
+                    {
+                        audioBus?.From(chair ? "chairScrape" : "curtainSlide", contact, gain);
+                        dragTravelAccum = 0f;
+                        nextDragSound = Time.unscaledTime + .28f;
+                    }
                 }
             }
+            motionObstructed = hit;
+            return after;
         }
 
         public void EndDrag(EnvironmentalAudio audioBus)
         {
-            if (string.IsNullOrEmpty(draggingId)) return;
-            if (draggingId == "CURTAIN-101")
-            {
-                // Preserve intermediate analog curtain position; only snap inside tiny 5% end-stops
-                if (curtainBlend < 0.05f) curtainTargetBlend = 0f;
-                else if (curtainBlend > 0.95f) curtainTargetBlend = 1f;
-                else curtainTargetBlend = curtainBlend;
-                curtainPulled = curtainTargetBlend > 0.5f;
-                curtainDragVelocity = 0f;
-            }
-            if (drawers.TryGetValue(draggingId, out var dr))
-            {
-                if (dr.currentOpen < 0.06f) { dr.targetOpen = 0f; dr.moving = true; }
-                else if (dr.currentOpen > 0.94f) { dr.targetOpen = 1f; dr.moving = true; }
-                else { dr.targetOpen = dr.currentOpen; dr.moving = false; }
-            }
-            if (doors.TryGetValue(draggingId, out var door))
-            {
-                float mag = Mathf.Abs(door.currentAngle);
-                if (mag < 4.5f)
-                {
-                    door.targetAngle = 0f;
-                    door.moving = true;
-                    if (door.pivot != null)
-                        audioBus?.From("doorLatch", door.pivot.position + Vector3.up * 1.1f, 0.65f);
-                }
-                else
-                {
-                    // Hold the exact cracked-open angle so players control how far they peek into Room 101!
-                    door.targetAngle = door.currentAngle;
-                    door.moving = false;
-                }
-            }
+            audioBus?.StopDragFoley();
             draggingId = null;
-            dragTravelAccum = 0f;
+            motionObstructed = false;
         }
 
         private float lastSyncedCurtainBlend = -1f;
@@ -591,17 +665,29 @@ namespace CTCC
             foreach (var kv in doors)
             {
                 var d = kv.Value;
-                if (!d.moving || d.pivot == null || draggingId == kv.Key) continue;
-                // Smooth damped hinge motion with natural latch deceleration
-                float delta = Mathf.DeltaAngle(d.currentAngle, d.targetAngle);
-                float speed = Mathf.Lerp(55f, 150f, Mathf.Clamp01(Mathf.Abs(delta) / 45f));
-                d.currentAngle = Mathf.MoveTowardsAngle(d.currentAngle, d.targetAngle, dt * speed);
+                if (d.pivot == null || draggingId == kv.Key) continue;
+                if (d.rattleTime > 0f)
+                {
+                    d.rattleTime = Mathf.Max(0f, d.rattleTime - dt);
+                    float decay = d.rattleTime / 0.42f;
+                    float jiggle = Mathf.Sin((0.42f - d.rattleTime) * 44f) * d.rattleAmp * decay;
+                    d.pivot.localRotation = Quaternion.Euler(0f, d.currentAngle + jiggle, 0f);
+                    if (d.rattleTime <= 0.001f)
+                        d.pivot.localRotation = Quaternion.Euler(0f, d.currentAngle, 0f);
+                    continue;
+                }
+                if (!d.moving) continue;
+                // Critically-damped physical door hinge spring (heavy timber/iron weight + crisp latch deceleration!)
+                float smoothTime = reducedMotion ? 0.04f : 0.22f;
+                d.currentAngle = Mathf.SmoothDampAngle(d.currentAngle, d.targetAngle, ref d.angularVelocity, smoothTime, 240f, dt);
                 d.pivot.localRotation = Quaternion.Euler(0f, d.currentAngle, 0f);
-                if (Mathf.Abs(Mathf.DeltaAngle(d.currentAngle, d.targetAngle)) < 0.25f)
+                if (Mathf.Abs(Mathf.DeltaAngle(d.currentAngle, d.targetAngle)) < 0.25f && Mathf.Abs(d.angularVelocity) < 8f)
                 {
                     d.currentAngle = d.targetAngle;
+                    d.angularVelocity = 0f;
                     d.pivot.localRotation = Quaternion.Euler(0f, d.targetAngle, 0f);
                     d.moving = false;
+                    SoundDoorLatch(d);
                 }
                 syncPhysics = true;
             }
@@ -610,14 +696,16 @@ namespace CTCC
             {
                 var dr = kv.Value;
                 if (!dr.moving || dr.transform == null || draggingId == kv.Key) continue;
-                dr.currentOpen = Mathf.MoveTowards(dr.currentOpen, dr.targetOpen, dt * (reducedMotion ? 10f : 2.8f));
-                float ease = dr.currentOpen * dr.currentOpen * (3f - 2f * dr.currentOpen);
-                PlaceSlide(dr, ease);
-                if (Mathf.Abs(dr.currentOpen - dr.targetOpen) < 0.002f)
+                float smoothTime = reducedMotion ? 0.04f : 0.16f;
+                dr.currentOpen = Mathf.SmoothDamp(dr.currentOpen, dr.targetOpen, ref dr.velocity, smoothTime, 4.5f, dt);
+                PlaceSlide(dr, dr.currentOpen);
+                if (Mathf.Abs(dr.currentOpen - dr.targetOpen) < 0.0025f && Mathf.Abs(dr.velocity) < 0.08f)
                 {
                     dr.currentOpen = dr.targetOpen;
+                    dr.velocity = 0f;
                     PlaceSlide(dr, dr.targetOpen);
                     dr.moving = false;
+                    SoundDrawerStop(dr);
                 }
                 syncPhysics = true;
             }

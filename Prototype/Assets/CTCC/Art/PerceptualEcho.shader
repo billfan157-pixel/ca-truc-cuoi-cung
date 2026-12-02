@@ -2,30 +2,38 @@ Shader "CTCC/PerceptualEcho"
 {
     Properties
     {
-        _BaseMap("Imprint Map", 2D) = "white" {}
-        _BaseColor("Tint Color", Color) = (0.86, 0.92, 0.90, 1)
-        _RimColor("Rim Color", Color) = (0.76, 0.93, 0.91, 1)
+        _BaseMap("Diegetic Ink Stain Map", 2D) = "white" {}
+        _BaseColor("Ink Pigment Tint", Color) = (0.78, 0.72, 0.68, 1)
+        _RimColor("Wet Specular Sheen", Color) = (0.55, 0.14, 0.12, 1)
         _Alpha("Visibility Alpha", Range(0.0, 1.0)) = 0.0
-        _RimPower("Rim Power", Range(0.6, 5.0)) = 2.1
-        _PulseSpeed("Breath Speed", Range(0.0, 4.0)) = 0.90
-        _DriftAmp("Subtle Drift", Range(0.0, 0.03)) = 0.006
-        _EdgeFeather("Edge Feather", Range(0.02, 0.45)) = 0.16
+        _InkBleed("Capillary Ink Bleed Progress", Range(0.0, 1.0)) = 1.0
+        _RimPower("Wet Sheen Power", Range(2.0, 64.0)) = 28.0
+        _PulseSpeed("Unused Legacy Speed", Range(0.0, 4.0)) = 0.0
+        _DriftAmp("Unused Legacy Drift", Range(0.0, 0.03)) = 0.0
+        _EdgeFeather("Paper Margin Feather", Range(0.02, 0.45)) = 0.06
         _ReduceMotion("Reduce Motion", Range(0.0, 1.0)) = 0.0
     }
     SubShader
     {
-        Tags { "RenderPipeline"="UniversalPipeline" "RenderType"="Transparent" "Queue"="Transparent+15" }
+        // 100% Diegetic Physical Ink Bleed seated flush atop real Duty Ledger paper (ZERO Sci-Fi neon hologram!)
+        Tags { "RenderPipeline"="UniversalPipeline" "RenderType"="Transparent" "Queue"="Transparent+1" }
         Pass
         {
-            Name "PerceptualEchoForward"
+            Name "DiegeticInkForward"
+            Tags { "LightMode"="UniversalForward" }
             Cull Off
             ZWrite Off
+            Offset -2, -2
             Blend SrcAlpha OneMinusSrcAlpha
 
             HLSLPROGRAM
+            #pragma target 3.0
             #pragma vertex Vert
             #pragma fragment Frag
+            #pragma multi_compile _ _ADDITIONAL_LIGHTS_VERTEX _ADDITIONAL_LIGHTS
+            #pragma multi_compile _ _CLUSTER_LIGHT_LOOP
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
 
             TEXTURE2D(_BaseMap);
             SAMPLER(sampler_BaseMap);
@@ -35,6 +43,7 @@ Shader "CTCC/PerceptualEcho"
                 half4 _BaseColor;
                 half4 _RimColor;
                 half _Alpha;
+                half _InkBleed;
                 half _RimPower;
                 half _PulseSpeed;
                 half _DriftAmp;
@@ -56,48 +65,104 @@ Shader "CTCC/PerceptualEcho"
                 float3 normalWS : TEXCOORD1;
                 float3 viewDirWS : TEXCOORD2;
                 float3 positionWS : TEXCOORD3;
+                half3 vertexSH : TEXCOORD4;
             };
+
+            float Hash21(float2 p)
+            {
+                p = frac(p * float2(127.1, 311.7));
+                p += dot(p, p + 34.5);
+                return frac(p.x * p.y);
+            }
+
+            float Noise2(float2 p)
+            {
+                float2 i = floor(p);
+                float2 f = frac(p);
+                f = f * f * (3.0 - 2.0 * f);
+                return lerp(lerp(Hash21(i), Hash21(i + float2(1, 0)), f.x),
+                            lerp(Hash21(i + float2(0, 1)), Hash21(i + float2(1, 1)), f.x), f.y);
+            }
 
             Varyings Vert(Attributes input)
             {
                 Varyings output;
-                float motion = saturate(1.0 - _ReduceMotion);
-                float3 posOS = input.positionOS;
-                float wave = sin(_Time.y * _PulseSpeed + posOS.x * 6.5 + posOS.y * 4.2 + posOS.z * 5.0);
-                posOS += input.normalOS * (wave * _DriftAmp * motion);
-
-                VertexPositionInputs pos = GetVertexPositionInputs(posOS);
+                // Strictly stationary on the paper surface (zero floating hologram bobbing!)
+                VertexPositionInputs pos = GetVertexPositionInputs(input.positionOS);
                 output.positionCS = pos.positionCS;
                 output.uv = TRANSFORM_TEX(input.uv, _BaseMap);
                 output.normalWS = TransformObjectToWorldNormal(input.normalOS);
                 output.viewDirWS = GetWorldSpaceNormalizeViewDir(pos.positionWS);
                 output.positionWS = pos.positionWS;
+                output.vertexSH = SampleSHVertex(output.normalWS);
                 return output;
             }
 
             half4 Frag(Varyings input) : SV_Target
             {
                 half4 tex = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, input.uv);
-                half3 n = normalize(input.normalWS);
-                half3 v = normalize(input.viewDirWS);
-                half ndotv = abs(dot(n, v));
-                half rim = pow(saturate(1.0h - ndotv), _RimPower);
+                half3 N = normalize(input.normalWS);
+                half3 V = normalize(input.viewDirWS);
+                if (dot(N, V) < 0.0h) N = -N;
 
-                // Soft elliptical border feathering eliminates any hard rectangular polygon edge.
+                // Organic capillary paper-fiber bleed progression:
+                // When _InkBleed ramps 0 -> 1 in Act 3 Shot 1, ink seeps first into stroke cores (high alpha)
+                // and spreads organically outward along uneven paper fibers!
+                float fiber = Noise2(input.uv * 28.0) * 0.65 + Noise2(input.uv * 64.0) * 0.35;
+                half bleed = saturate(_InkBleed);
+                // Directional sweep from top-center ('0' cross-out) downward into blank signature box
+                float dirBias = (1.0 - input.uv.y) * 0.28 + fiber * 0.22;
+                float bleedThreshold = lerp(1.18, -0.08, bleed) + dirBias * (1.0 - bleed * 0.85);
+                half bleedMask = smoothstep((half)bleedThreshold, (half)(bleedThreshold + 0.18), tex.a);
+
+                // Clean paper border safety fade
                 half2 edge = min(input.uv, 1.0h - input.uv);
                 half edgeMask = smoothstep(0.0h, max(0.02h, _EdgeFeather), min(edge.x, edge.y));
-                half2 radial = (input.uv - 0.5h) * 2.0h;
-                half radialMask = 1.0h - smoothstep(0.76h, 1.06h, length(radial));
-                half softMask = saturate(edgeMask * (0.45h + 0.55h * radialMask));
 
-                half motion = saturate(1.0h - _ReduceMotion);
-                half breath = lerp(1.0h, 0.90h + 0.10h * sin(_Time.y * _PulseSpeed * 1.15h + input.positionWS.y * 3.0h), motion);
+                // Physically lit by real scene lights & Minh's flashlight (ZERO self-glowing hologram!)
+                half3 diffuseLight = SampleSHPixel(input.vertexSH, N) * 0.75h + half3(0.05h, 0.055h, 0.06h);
+                half wetSpec = 0.0h;
 
-                half3 col = tex.rgb * _BaseColor.rgb;
-                col = lerp(col, _RimColor.rgb * 1.12h, rim * 0.42h);
-                half alpha = saturate(tex.a * _BaseColor.a * _Alpha * softMask * breath * (0.78h + 0.22h * rim));
-                clip(alpha - 0.004h);
-                return half4(col, alpha);
+                Light mainL = GetMainLight();
+                half mainNdl = saturate(dot(N, mainL.direction));
+                diffuseLight += mainL.color * (mainNdl * mainL.distanceAttenuation * 0.65h);
+
+                #if defined(_ADDITIONAL_LIGHTS)
+                    InputData inputData = (InputData)0;
+                    inputData.positionWS = input.positionWS;
+                    inputData.normalWS = N;
+                    inputData.viewDirectionWS = V;
+                    inputData.normalizedScreenSpaceUV = GetNormalizedScreenSpaceUV(input.positionCS);
+                    half4 shadowMask = half4(1, 1, 1, 1);
+                    uint lightCount = GetAdditionalLightsCount();
+                    #if USE_CLUSTER_LIGHT_LOOP
+                    [loop] for (uint li = 0; li < min(URP_FP_DIRECTIONAL_LIGHTS_COUNT, MAX_VISIBLE_LIGHTS); li++)
+                    {
+                        CLUSTER_LIGHT_LOOP_SUBTRACTIVE_LIGHT_CHECK
+                        Light l = GetAdditionalLight(li, input.positionWS, shadowMask);
+                        half atten = l.distanceAttenuation * l.shadowAttenuation;
+                        half ndl = saturate(dot(N, l.direction));
+                        diffuseLight += l.color * (ndl * atten * 0.85h);
+                        half3 H = normalize(l.direction + V);
+                        wetSpec += pow(saturate(dot(N, H)), max(12.0h, _RimPower)) * atten * 0.28h;
+                    }
+                    #endif
+                    LIGHT_LOOP_BEGIN(lightCount)
+                        Light l = GetAdditionalLight(lightIndex, input.positionWS, shadowMask);
+                        half atten = l.distanceAttenuation * l.shadowAttenuation;
+                        half ndl = saturate(dot(N, l.direction));
+                        diffuseLight += l.color * (ndl * atten * 0.85h);
+                        half3 H = normalize(l.direction + V);
+                        wetSpec += pow(saturate(dot(N, H)), max(12.0h, _RimPower)) * atten * 0.28h;
+                    LIGHT_LOOP_END
+                #endif
+
+                half3 inkPigment = tex.rgb * _BaseColor.rgb;
+                // Wet crimson/iron ink looks dark & glossy where freshly bleeding under flashlight!
+                half3 litInk = inkPigment * min(diffuseLight, half3(2.2h, 2.2h, 2.2h)) + _RimColor.rgb * wetSpec * saturate(tex.a * 1.4h);
+                half alpha = saturate(tex.a * _BaseColor.a * _Alpha * bleedMask * edgeMask * 0.96h);
+                clip(alpha - 0.008h);
+                return half4(litInk, alpha);
             }
             ENDHLSL
         }

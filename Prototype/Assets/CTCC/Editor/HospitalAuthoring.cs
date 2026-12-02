@@ -774,6 +774,7 @@ namespace CTCC.Editor
             Surface("Staff cross soffit", new Vector3(1.80f, 2.91f, 7.50f), new Vector3(1.22f, 1.38f, 1.04f),
                 "PlasterR", "PlasterB", false, 1.8f, isStatic: true);
             var staffDoor = HingedStaffCrossDoor("DOOR-STAFF", new Vector3(2.36f, 0f, 7.03f), 0.94f, -96f);
+            staffDoor.FitSwingClearance();
             if (multiScene) zones["LOC03"].region.staffCrossDoor = staffDoor;
             else world.staffCrossDoor = staffDoor;
             if (art)
@@ -785,6 +786,7 @@ namespace CTCC.Editor
             WallOpening(false, 5.60f, 0, 16, 4.75f, 1.2f, art ? 2.84f : 2.22f);
             var room = Opening("GATE-101");
             var roomDoor = HingedWardDoor("GATE-101", room, -105);
+            roomDoor.FitSwingClearance();
             if (multiScene) zones["LOC03"].region.roomDoor = roomDoor;
             else world.roomDoor = roomDoor;
             if (art)
@@ -890,7 +892,7 @@ namespace CTCC.Editor
             var parent = ResolveParent(null, hingeWorldPos);
             Transform pivot = Group(name + " · hinge", parent, hingeWorldPos);
             Transform leaf = Group("Leaf", pivot);
-            // Runs along +Z (z=7.03 to 7.97) when closed; swings -96 deg into the x=1.2..2.4 service pocket!
+            // Closed leaf runs along +Z. FitSwingClearance fits its bearing and stop to the service pocket.
             leaf.localRotation = Quaternion.Euler(0, -90f, 0);
             var proxy = Box("Staff cross door collider", new Vector3(width * 0.5f, 1.09f, 0f), new Vector3(width - 0.02f, 2.18f, 0.055f), Mat("WoodDoorR"), leaf, solid: true);
             if (art)

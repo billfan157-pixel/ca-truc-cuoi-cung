@@ -14,6 +14,9 @@ namespace CTCC
         private Coroutine bagEchoRoutine;
         private Image cinematicSkipBacking;
         private Text cinematicSkipText;
+        private CanvasGroup cinematicSkipGroup;
+        private float cinematicSkipVisibleUntil;
+        private bool cinematicOverlayActive;
         private GameObject cinematicBarTop, cinematicBarBottom;
 
         // 4 Quick-Slots compact HUD bar (auto-fades during quiet exploration for Minimal HUD!)
@@ -33,6 +36,11 @@ namespace CTCC
                 heldBadgeGroup.alpha = Mathf.MoveTowards(heldBadgeGroup.alpha, target, step);
             if (quickSlotGroup != null)
                 quickSlotGroup.alpha = Mathf.MoveTowards(quickSlotGroup.alpha, target, step);
+            if (cinematicSkipGroup != null && cinematicOverlayActive)
+            {
+                float skipTarget = Time.unscaledTime < cinematicSkipVisibleUntil ? 0.88f : 0f;
+                cinematicSkipGroup.alpha = Mathf.MoveTowards(cinematicSkipGroup.alpha, skipTarget, Time.unscaledDeltaTime * (skipTarget > cinematicSkipGroup.alpha ? 6.5f : 1.8f));
+            }
         }
 
         private void PulseQuickHud(float seconds = 3.2f)
@@ -91,7 +99,9 @@ namespace CTCC
                 cinematicBarBottom.SetActive(false);
 
                 var skip = Fixed("CinematicSkip", canvas, new Vector2(1, 1), new Vector2(-376, -34), new Vector2(340, 44));
-                cinematicSkipBacking = Graphic(skip, new Color(0.042f, 0.065f, 0.058f, 0.82f), false);
+                cinematicSkipBacking = Graphic(skip, new Color(0.042f, 0.065f, 0.058f, 0.78f), false);
+                cinematicSkipGroup = skip.gameObject.AddComponent<CanvasGroup>();
+                cinematicSkipGroup.alpha = 0f;
                 cinematicSkipText = FillText("SkipLabel", skip, 17, Accent, TextAnchor.MiddleCenter, true);
                 cinematicSkipText.text = "[Space / Esc]  Bỏ qua cảnh";
                 cinematicSkipBacking.gameObject.SetActive(false);
@@ -138,15 +148,25 @@ namespace CTCC
         public void SetCinematicOverlay(bool active, bool reducedMotion)
         {
             EnsureWalkthroughHudElements();
+            cinematicOverlayActive = active;
+            cinematicSkipVisibleUntil = 0f;
             if (cinematicBarTop != null) cinematicBarTop.SetActive(active && !reducedMotion);
             if (cinematicBarBottom != null) cinematicBarBottom.SetActive(active && !reducedMotion);
             if (cinematicSkipBacking != null)
             {
+                // DEC-V37-AN01-03: Hide [Space / Esc] skip badge by default; only fade in briefly when a key is touched!
                 cinematicSkipBacking.gameObject.SetActive(active);
+                if (cinematicSkipGroup != null) cinematicSkipGroup.alpha = 0f;
                 if (active) cinematicSkipText.fontSize = Scaled(17);
             }
             if (hud != null && !IsModal)
                 hud.gameObject.SetActive(!active);
+        }
+
+        public void RevealCinematicSkipHint(float seconds = 2.6f)
+        {
+            if (!cinematicOverlayActive) return;
+            cinematicSkipVisibleUntil = Mathf.Max(cinematicSkipVisibleUntil, Time.unscaledTime + seconds);
         }
 
         /// <summary>
