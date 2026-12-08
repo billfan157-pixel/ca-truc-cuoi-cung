@@ -1,3 +1,4 @@
+#if !CTCC_SHIPPING_BUILD
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -211,25 +212,48 @@ namespace CTCC
                 "4.3 Casework.OpenGate is strictly idempotent after CH01-T02 with zero sequence increment");
 
             // --- 4) V36-CH01-Q01 Route B: NARRATIVE ROUTE + 4.4 CH01-D01 Sight Guard + 4.5 Two-Source signedAppointment ---
-            // 4.4 Order A: Look at lit lobby FIRST (facing North at AP00) -> read SMS 22:48 -> D01 fires once with 0 VO!
             Apply(casework.Begin(scene.Pad("AP00").position, voSettings), "P1 Narrative begin (Order A)");
-            player.Teleport(scene.Pad("AP00"));
-            observedLitLobbyInCh01 = false;
-            deliveredCh01D01 = false;
-            voice.RestoreTranscript(Array.Empty<TranscriptEntry>(), _ => true);
-            int nonVoBeforeD01 = voice.NonVoAudioPlayCount;
+            RestoreJournal(State);
+
+            // Real east pier, with the lit counter in the frame behind it.
+            player.Teleport(new Vector3(5.66f, 0f, -21.55f), Quaternion.identity);
+            player.SetViewRotation(Quaternion.LookRotation(LitReceptionSamples[0] - player.Eye.transform.position));
             TickCh01LitLobbySight();
-            Require(observedLitLobbyInCh01 && !deliveredCh01D01 && !State.Happened(E10aParts.PostponementSms) && E10aParts.ReadCount(State) == 0,
-                "4.4 Order A: looking at lit lobby sets sight flag without firing CH01-D01 before SMS 22:48");
+            Require(!IsLookingTowardLitLobby() && !transaction.HasVisitEvent(Ch01LitLobbyEvent),
+                "CH01-B01-Q03 the east gate pier blocks the in-frame lit counter");
+
+            // The old dot test admitted this view even though the counter is below the 55° frame.
+            player.Teleport(scene.Pad("AP00"));
+            float originalFov = player.Eye.fieldOfView;
+            player.Eye.fieldOfView = 55f;
+            Vector3 towardCounter = LitReceptionSamples[0] - player.Eye.transform.position;
+            player.SetViewRotation(Quaternion.LookRotation(towardCounter) * Quaternion.Euler(-36f, 0f, 0f));
+            TickCh01LitLobbySight();
+            Require(Vector3.Dot(player.Eye.transform.forward, towardCounter.normalized) > .62f &&
+                    !IsLookingTowardLitLobby() && !transaction.HasVisitEvent(Ch01LitLobbyEvent),
+                "CH01-B01-Q03 the 55° viewport rejects a counter outside the frame");
+            player.Eye.fieldOfView = originalFov;
+
+            int nonVoBeforeD01 = voice.NonVoAudioPlayCount;
+            player.SetViewRotation(Quaternion.LookRotation(towardCounter));
+            TickCh01LitLobbySight();
+            Require(transaction.HasVisitEvent(Ch01LitLobbyEvent) && !Ch01GateThoughtDelivered &&
+                    !State.Happened(E10aParts.PostponementSms) && E10aParts.ReadCount(State) == 0,
+                "CH01-B01-Q03 sight through the gate ironwork leaves SMS unread and D01 pending");
+            yield return WaitForApplied(transaction.SavePendingProgressAsync(), "B01 save sight before reading SMS");
+            yield return LoadAsync(SaveSlot.Auto);
+            player.SetViewRotation(Quaternion.LookRotation(Vector3.back));
+            Require(State.Happened(Ch01LitLobbyEvent) && !Ch01GateThoughtDelivered && !IsLookingTowardLitLobby(),
+                "CH01-B01-Q03 valid sight round-trips in Save v7 independently of reading SMS");
 
             yield return WaitForApplied(casework.RecordE10aPartReadAsync(E10aParts.PostponementSms, "BAY_SMS"), "P1 Narrative read SMS 22:48");
             Require(State.Happened(E10aParts.PostponementSms) && State.Happened("E10a.SMSRead") && E10aParts.ReadCount(State) == 1,
                 "V36-CH01-Q01 reading SMS 22:48 commits postponementSMS truthfully (1/4 parts)");
             TickCh01LitLobbySight();
-            Require(deliveredCh01D01 && !TryPresentCh01D01() &&
-                    voice.Transcript.Any(t => t.LineId == "CH01-D01") &&
+            Require(Ch01GateThoughtDelivered && !TryPresentCh01D01() &&
+                    voice.Transcript.Count(t => t.LineId == Ch01GateThought) == 1 &&
                     voice.NonVoAudioPlayCount == nonVoBeforeD01,
-                "4.4 Order A: CH01-D01 fires exactly once (0 VO) once BOTH lit lobby & SMS 22:48 are satisfied");
+                "CH01-B01-Q03 seeing first then reading the SMS fires D01 once without VO");
 
             // 4.5 Two-source signedAppointment Order 1: SMS 16/11 alone does NOT commit signedAppointment; adding mailbox note DOES!
             yield return WaitForApplied(casework.RecordSmsAppointmentViewedAsync(), "P1 Narrative read SMS 16/11");
@@ -252,20 +276,16 @@ namespace CTCC
             Require(State.Happened("CH01-T02") && State.evidence.Count == 1 && State.Has("E10a"),
                 "V36-CH01-Q01 Narrative Route commits T02 cleanly with single E10a evidence");
 
-            // 4.4 Order B & 4.5 Order 2: Face AWAY toward road (yaw=180) -> read SMS 22:48 -> D01 stays withheld ->
-            // T02 STILL unlocks (D01 never gates T02!) -> turn back toward lit lobby -> D01 fires cleanly!
-            // Also verify mailbox note alone != signedAppointment until SMS 16/11 is viewed, including across Save v7 reload!
+            // Read the postponement facing away, then open T02 before sight has been recorded.
             Apply(casework.Begin(scene.Pad("AP00").position, voSettings), "P1 D01 Order B + SignedAppt Order 2");
-            player.Teleport(scene.Pad("AP00").position, Quaternion.Euler(0f, 180f, 0f)); // facing South away from lit lobby!
-            observedLitLobbyInCh01 = false;
-            deliveredCh01D01 = false;
-            voice.RestoreTranscript(Array.Empty<TranscriptEntry>(), _ => true);
+            player.Teleport(scene.Pad("AP00").position, Quaternion.Euler(0f, 180f, 0f));
+            RestoreJournal(State);
             TickCh01LitLobbySight();
-            Require(!IsLookingTowardLitLobby() && !observedLitLobbyInCh01,
+            Require(!IsLookingTowardLitLobby() && !transaction.HasVisitEvent(Ch01LitLobbyEvent),
                 "4.4 Order B: facing away toward road (South) does NOT count as observing lit lobby");
             yield return WaitForApplied(casework.RecordE10aPartReadAsync(E10aParts.PostponementSms, "BAY_SMS"), "P1 Order B SMS 22:48");
             TickCh01LitLobbySight();
-            Require(!deliveredCh01D01 && !TryPresentCh01D01() && !voice.Transcript.Any(t => t.LineId == "CH01-D01"),
+            Require(!Ch01GateThoughtDelivered && !TryPresentCh01D01(),
                 "4.4 Order B: reading SMS 22:48 while facing away does NOT prematurely fire CH01-D01");
 
             // 4.5 Order 2: Mailbox note alone must NOT commit signedAppointment (even after Save v7 reconciliation!)
@@ -284,16 +304,44 @@ namespace CTCC
 
             // Verify T02 unlocks BEFORE CH01-D01 has ever fired (Core 04 P78: D01 never gates T02!)
             Apply(casework.OpenGate(player.Feet, BackpackCatalog.GateKey), "P1 Order B T02 without D01");
-            Require(State.Happened("CH01-T02") && !deliveredCh01D01,
+            Require(State.Happened("CH01-T02") && !State.Happened(Ch01LitLobbyEvent) && !Ch01GateThoughtDelivered,
                 "4.4 Order B: CH01-T02 unlocks freely even while CH01-D01 is still pending sight of lit lobby");
 
-            // Now rotate player North toward the lit reception lobby -> TickCh01LitLobbySight() fires CH01-D01 cleanly!
-            player.Teleport(scene.Pad("AP00").position, Quaternion.identity);
+            // Module QA drives the sight tick itself, so the first tick after loading is facing away.
+            yield return LoadAsync(SaveSlot.Auto);
+            player.SetViewRotation(Quaternion.LookRotation(Vector3.back));
             TickCh01LitLobbySight();
-            Require(observedLitLobbyInCh01 && deliveredCh01D01 &&
-                    voice.Transcript.Any(t => t.LineId == "CH01-D01") &&
+            Require(State.Happened("CH01-T02") && !State.Happened("CH01-T03") &&
+                    State.Happened(E10aParts.PostponementSms) && !transaction.HasVisitEvent(Ch01LitLobbyEvent) &&
+                    !Ch01GateThoughtDelivered && !ui.IsShowingCaption(Line(Ch01GateThought)),
+                "CH01-B01-Q02 reload after T02, facing away on the first sight tick, does not infer sight or emit D01");
+
+            player.SetViewRotation(Quaternion.LookRotation(LitReceptionSamples[0] - player.Eye.transform.position));
+            TickCh01LitLobbySight();
+            Require(transaction.HasVisitEvent(Ch01LitLobbyEvent) &&
+                    voice.Transcript.Count(t => t.LineId == Ch01GateThought) == 1 &&
                     voice.NonVoAudioPlayCount == nonVoBeforeD01,
-                "4.4 Order B: turning toward lit lobby after SMS fires CH01-D01 once cleanly with zero VO");
+                "CH01-B01-Q02 turning back to the visible counter after reload presents one silent D01");
+            yield return WaitForApplied(transaction.SavePendingProgressAsync(), "B01 save sight and D01");
+            yield return LoadAsync(SaveSlot.Auto);
+            TickCh01LitLobbySight();
+            Require(State.Happened(Ch01LitLobbyEvent) && State.transcript.Count(t => t.LineId == Ch01GateThought) == 1 &&
+                    !TryPresentCh01D01() && !ui.IsShowingCaption(Line(Ch01GateThought)),
+                "CH01-B01-Q02 another load restores exactly one transcript entry without replaying D01");
+
+            var legacyD01 = State.Copy();
+            legacyD01.events.Remove(Ch01LitLobbyEvent);
+            Apply(transaction.Commit(legacyD01, player.Feet), "B01 fixture save with legacy D01 and no reception flag");
+            yield return LoadAsync(SaveSlot.Auto);
+            player.SetViewRotation(Quaternion.LookRotation(Vector3.back));
+            TickCh01LitLobbySight();
+            Require(!transaction.HasVisitEvent(Ch01LitLobbyEvent) && !ui.IsShowingCaption(Line(Ch01GateThought)),
+                "CH01-B01-Q02 a legacy D01 transcript does not fabricate sight");
+            player.SetViewRotation(Quaternion.LookRotation(LitReceptionSamples[0] - player.Eye.transform.position));
+            TickCh01LitLobbySight();
+            Require(transaction.HasVisitEvent(Ch01LitLobbyEvent) && !TryPresentCh01D01() &&
+                    voice.Transcript.Count(t => t.LineId == Ch01GateThought) == 1 && !ui.IsShowingCaption(Line(Ch01GateThought)),
+                "CH01-B01-Q02 legacy D01 stays silent even when sight is newly recorded");
 
             // --- 5) D3 Rev 1.1: 6 Synthetic + 3 REAL Historical Prior-Build Save v7 Migration Suite (4.7) ---
             VerifyLegacySaveV7Rebirth3Migrations(savedBefore);
@@ -565,3 +613,4 @@ namespace CTCC
         }
     }
 }
+#endif

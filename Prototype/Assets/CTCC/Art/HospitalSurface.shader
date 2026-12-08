@@ -207,16 +207,21 @@ Shader "CTCC/HospitalSurface"
                 float normalSteep = saturate(length(normalTS.xy) * 1.45);
                 half microCavity = (half)lerp(1.0, 0.84, normalSteep * saturate(_BumpScale));
 
-                // Close-range procedural micro-grain normal (crisp plaster/terrazzo texture under flashlight < 3.8m)
+                // Close-range dual-octave procedural micro-grain normal (crisp limewash/terrazzo texture under flashlight < 4.0m)
                 float camDist = length(_WorldSpaceCameraPos - posWS);
-                float microFade = saturate(1.0 - (camDist - 1.6) / 3.2) * _MicroGrain;
+                float microFade = saturate(1.0 - (camDist - 1.8) / 3.4) * _MicroGrain;
                 if (microFade > 0.005)
                 {
                     float2 gp = worldProj * 38.0;
                     float g0 = Noise2(gp);
                     float gx = Noise2(gp + float2(0.18, 0.0)) - g0;
                     float gy = Noise2(gp + float2(0.0, 0.18)) - g0;
-                    normalTS.xy += half2(gx, gy) * (half)(microFade * 2.4);
+                    float2 gp2 = worldProj * 112.0 + float2(5.3, -2.7);
+                    float f0 = Noise2(gp2);
+                    float fx = Noise2(gp2 + float2(0.24, 0.0)) - f0;
+                    float fy = Noise2(gp2 + float2(0.0, 0.24)) - f0;
+                    float nearBoost = saturate(1.0 - (camDist - 0.6) / 2.2);
+                    normalTS.xy += half2(gx, gy) * (half)(microFade * 2.4) + half2(fx, fy) * (half)(microFade * nearBoost * 1.45);
                     normalTS = normalize(normalTS);
                 }
 

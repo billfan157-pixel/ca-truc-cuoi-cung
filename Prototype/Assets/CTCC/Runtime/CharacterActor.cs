@@ -86,12 +86,16 @@ namespace CTCC
         {
             public SkinnedMeshRenderer smr;
             public int blinkL = -1, blinkR = -1;
+            public int eyeWideL = -1, eyeWideR = -1;
+            public int eyeSquintL = -1, eyeSquintR = -1;
             public int vPP = -1, vFF = -1, vTH = -1, vCH = -1;
             public int vAA = -1, vEE = -1, vIH = -1, vOH = -1, vOO = -1, vUH = -1, vMM = -1;
             public int jawOpen = -1;
             public int warm = -1, concern = -1, sorrow = -1;
             public int browInnerUp = -1, browOuterUpL = -1, browOuterUpR = -1;
+            public int browDownL = -1, browDownR = -1;
             public int smileL = -1, smileR = -1;
+            public int noseWrinkle = -1;
             public bool wasVisible;
         }
 
@@ -107,6 +111,10 @@ namespace CTCC
         private float blinkPhase = -1f;
         private float targetWarm, targetConcern, targetSorrow;
         private float curWarm, curConcern, curSorrow;
+        private float targetBrowDown, targetEyeWide, targetEyeSquint, targetNoseWrinkle;
+        private float curBrowDown, curEyeWide, curEyeSquint, curNoseWrinkle;
+        private float currentLidFollow;
+        private float currentEyeWideFollow;
         private readonly float[] curVisemes = new float[12]; // PP,FF,TH,CH,AA,EE,IH,OH,OO,UH,MM,JawOpen
         private readonly float[] visemeTargets = new float[12];
         private bool poseDirty = true;
@@ -255,6 +263,10 @@ namespace CTCC
                     smr = smr,
                     blinkL = mesh.GetBlendShapeIndex("Blink_L"),
                     blinkR = mesh.GetBlendShapeIndex("Blink_R"),
+                    eyeWideL = mesh.GetBlendShapeIndex("Eye_Wide_L"),
+                    eyeWideR = mesh.GetBlendShapeIndex("Eye_Wide_R"),
+                    eyeSquintL = mesh.GetBlendShapeIndex("Eye_Squint_L"),
+                    eyeSquintR = mesh.GetBlendShapeIndex("Eye_Squint_R"),
                     vPP = mesh.GetBlendShapeIndex("Viseme_PP"),
                     vFF = mesh.GetBlendShapeIndex("Viseme_FF"),
                     vTH = mesh.GetBlendShapeIndex("Viseme_TH"),
@@ -273,8 +285,11 @@ namespace CTCC
                     browInnerUp = mesh.GetBlendShapeIndex("Brow_InnerUp"),
                     browOuterUpL = mesh.GetBlendShapeIndex("Brow_OuterUp_L"),
                     browOuterUpR = mesh.GetBlendShapeIndex("Brow_OuterUp_R"),
+                    browDownL = mesh.GetBlendShapeIndex("Brow_Down_L"),
+                    browDownR = mesh.GetBlendShapeIndex("Brow_Down_R"),
                     smileL = mesh.GetBlendShapeIndex("Mouth_Smile_L"),
                     smileR = mesh.GetBlendShapeIndex("Mouth_Smile_R"),
+                    noseWrinkle = mesh.GetBlendShapeIndex("Nose_Wrinkle"),
                 };
                 faceBindings.Add(b);
             }
@@ -490,6 +505,17 @@ namespace CTCC
             targetWarm = Mathf.Clamp01(warm) * 100f;
             targetConcern = Mathf.Clamp01(concern) * 100f;
             targetSorrow = Mathf.Clamp01(sorrow) * 100f;
+        }
+
+        /// <summary>
+        /// Sculpted FACS micro-expression controls (DEC-V39): drives Brow_Down, Eye_Wide, Eye_Squint & Nose_Wrinkle smoothly (0 B/frame).
+        /// </summary>
+        public void SetMicroExpression(float browDown, float eyeWide, float eyeSquint, float noseWrinkle = 0f)
+        {
+            targetBrowDown = Mathf.Clamp01(browDown) * 100f;
+            targetEyeWide = Mathf.Clamp01(eyeWide) * 100f;
+            targetEyeSquint = Mathf.Clamp01(eyeSquint) * 100f;
+            targetNoseWrinkle = Mathf.Clamp01(noseWrinkle) * 100f;
         }
 
         public void SetApparitionAlpha(float alpha)
@@ -827,12 +853,32 @@ namespace CTCC
                 }
                 hasLookRotation = true;
 
-                // Eyes take the remaining difference + micro-saccade lead cleanly!
+                // Eyes take the remaining difference + micro-saccade lead + binocular vergence using world-axis conjugation!
+                // (Fixes MakeHuman/Mixamo mirrored & tilted LeftEye/RightEye local bone axes that rolled eyes on raw Euler!)
                 float remYaw = Mathf.Clamp(eyeYaw - headYaw * 0.68f, -18f, 18f);
                 float remPitch = Mathf.Clamp(eyePitch - headPitch * 0.60f, -11f, 11f);
-                Quaternion eyeOff = Quaternion.Euler(remPitch, remYaw, 0f);
-                if (eyeLeft != null) eyeLeft.localRotation = eyeLeftRestLocal * eyeOff;
-                if (eyeRight != null) eyeRight.localRotation = eyeRightRestLocal * eyeOff;
+                float distToTarget = hasValidTarget ? toTarget.magnitude : 4.0f;
+                float vergenceDeg = hasValidTarget ? Mathf.Clamp(Mathf.Rad2Deg * Mathf.Atan(0.0315f / Mathf.Max(0.45f, distToTarget)), 0f, 4.2f) : 0f;
+
+                Quaternion headFrame = Quaternion.AngleAxis(headYaw * 0.72f, transform.up) *
+                                       Quaternion.AngleAxis(headPitch * 0.62f, transform.right);
+                Vector3 eyeUpAxis = headFrame * transform.up;
+                Vector3 eyeRightAxis = headFrame * transform.right;
+
+                if (eyeLeft != null && eyeLeft.parent != null)
+                {
+                    Quaternion deltaL = Quaternion.AngleAxis(remYaw + vergenceDeg, eyeUpAxis) *
+                                        Quaternion.AngleAxis(remPitch, eyeRightAxis);
+                    Quaternion pL = eyeLeft.parent.rotation;
+                    eyeLeft.localRotation = Quaternion.Inverse(pL) * deltaL * pL * eyeLeftRestLocal;
+                }
+                if (eyeRight != null && eyeRight.parent != null)
+                {
+                    Quaternion deltaR = Quaternion.AngleAxis(remYaw - vergenceDeg, eyeUpAxis) *
+                                        Quaternion.AngleAxis(remPitch, eyeRightAxis);
+                    Quaternion pR = eyeRight.parent.rotation;
+                    eyeRight.localRotation = Quaternion.Inverse(pR) * deltaR * pR * eyeRightRestLocal;
+                }
             }
 
             // 2. Subtle articulated lower-jaw pitch coupled to phonetic lip-sync (moves lower teeth & tongue!)
@@ -881,10 +927,23 @@ namespace CTCC
         {
             if (faceBindings.Count == 0) return;
 
-            // Smooth the expression base independently of the speaker's visibility.
+            // Smooth the expression & micro-expression base independently of the speaker's visibility (0 managed allocs!).
             curWarm = Mathf.MoveTowards(curWarm, targetWarm, dt * 115f);
             curConcern = Mathf.MoveTowards(curConcern, targetConcern, dt * 115f);
             curSorrow = Mathf.MoveTowards(curSorrow, targetSorrow, dt * 115f);
+            curBrowDown = Mathf.MoveTowards(curBrowDown, targetBrowDown, dt * 110f);
+            curEyeWide = Mathf.MoveTowards(curEyeWide, targetEyeWide, dt * 140f);
+            curEyeSquint = Mathf.MoveTowards(curEyeSquint, targetEyeSquint, dt * 115f);
+            curNoseWrinkle = Mathf.MoveTowards(curNoseWrinkle, targetNoseWrinkle, dt * 100f);
+
+            // Biologically coupled vertical eyelid follow: upper lids gently lower when gazing down / writing at ledger!
+            bool isWritingClip = !string.IsNullOrEmpty(ActiveActionName) &&
+                                 ActiveActionName.IndexOf("ReceptionWrite", StringComparison.OrdinalIgnoreCase) >= 0;
+            float gazeDownPitch = isWritingClip && LookTarget == null ? 16f : eyePitch;
+            float wantLidFollow = Mathf.Clamp01((gazeDownPitch - 1.5f) / 20f) * 30f;
+            float wantEyeWideFollow = Mathf.Clamp01((-gazeDownPitch - 1.5f) / 14f) * 18f;
+            currentLidFollow = Mathf.MoveTowards(currentLidFollow, wantLidFollow, dt * 165f);
+            currentEyeWideFollow = Mathf.MoveTowards(currentEyeWideFollow, wantEyeWideFollow, dt * 145f);
 
             // 2. Natural non-rhythmic blinking (3.0 - 5.6 s cadence; quick close, softer open!)
             float blinkWeight = 0f;
@@ -1019,8 +1078,27 @@ namespace CTCC
                 SetShape(b.smr, b.browOuterUpL, curBrowAccent * 0.56f);
                 SetShape(b.smr, b.browOuterUpR, curBrowAccent * 0.44f);
 
-                SetShape(b.smr, b.blinkL, currentBlink);
-                SetShape(b.smr, b.blinkR, currentBlink);
+                // All 7 newly active FACS micro-expression channels (0 B/frame GC):
+                // Brow_Down (concentration / tension), Eye_Squint (Duchenne AU6/AU7 warmth & concern), Eye_Wide (recognition/up-gaze), Nose_Wrinkle!
+                float browDownBase = Mathf.Clamp(curBrowDown + curConcern * 0.32f, 0f, 85f);
+                SetShape(b.smr, b.browDownL, browDownBase * 1.03f);
+                SetShape(b.smr, b.browDownR, browDownBase * 0.96f);
+
+                float blinkEff = Mathf.Clamp(Mathf.Max(currentBlink, currentLidFollow), 0f, 100f);
+                SetShape(b.smr, b.blinkL, blinkEff);
+                SetShape(b.smr, b.blinkR, blinkEff);
+
+                // Suppress Eye_Wide during active blinks so lids never fight!
+                float blinkGate = 1f - Mathf.Clamp01(currentBlink / 45f);
+                float eyeWideEff = Mathf.Clamp((curEyeWide + currentEyeWideFollow) * blinkGate, 0f, 70f);
+                SetShape(b.smr, b.eyeWideL, eyeWideEff);
+                SetShape(b.smr, b.eyeWideR, eyeWideEff * 0.96f);
+
+                float squintBase = Mathf.Clamp((curEyeSquint + curWarm * 0.36f + curConcern * 0.22f) * blinkGate, 0f, 75f);
+                SetShape(b.smr, b.eyeSquintL, squintBase * 1.04f);
+                SetShape(b.smr, b.eyeSquintR, squintBase * 0.95f);
+
+                SetShape(b.smr, b.noseWrinkle, Mathf.Clamp(curNoseWrinkle + curSorrow * 0.08f, 0f, 45f));
 
                 SetShape(b.smr, b.vPP, curVisemes[0]);
                 SetShape(b.smr, b.vFF, curVisemes[1]);

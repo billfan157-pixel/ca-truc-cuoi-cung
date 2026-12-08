@@ -30,22 +30,23 @@ namespace CTCC
 
         private void TickQuickHudFade()
         {
-            float target = Time.unscaledTime < quickHudVisibleUntil ? 1f : 0.14f;
-            float step = Time.unscaledDeltaTime * 1.8f;
+            // P0-3: Fade quick-slot / held-item HUD completely to 0 when idle so no ghostly bars bleed over cinematics or portraits!
+            float target = UiNow < quickHudVisibleUntil ? 1f : 0f;
+            float step = UiDt * 1.8f;
             if (heldBadgeGroup != null)
                 heldBadgeGroup.alpha = Mathf.MoveTowards(heldBadgeGroup.alpha, target, step);
             if (quickSlotGroup != null)
                 quickSlotGroup.alpha = Mathf.MoveTowards(quickSlotGroup.alpha, target, step);
             if (cinematicSkipGroup != null && cinematicOverlayActive)
             {
-                float skipTarget = Time.unscaledTime < cinematicSkipVisibleUntil ? 0.88f : 0f;
-                cinematicSkipGroup.alpha = Mathf.MoveTowards(cinematicSkipGroup.alpha, skipTarget, Time.unscaledDeltaTime * (skipTarget > cinematicSkipGroup.alpha ? 6.5f : 1.8f));
+                float skipTarget = UiNow < cinematicSkipVisibleUntil ? 0.88f : 0f;
+                cinematicSkipGroup.alpha = Mathf.MoveTowards(cinematicSkipGroup.alpha, skipTarget, UiDt * (skipTarget > cinematicSkipGroup.alpha ? 6.5f : 1.8f));
             }
         }
 
         private void PulseQuickHud(float seconds = 3.2f)
         {
-            quickHudVisibleUntil = Mathf.Max(quickHudVisibleUntil, Time.unscaledTime + seconds);
+            quickHudVisibleUntil = Mathf.Max(quickHudVisibleUntil, UiNow + seconds);
             if (heldBadgeGroup != null) heldBadgeGroup.alpha = 1f;
             if (quickSlotGroup != null) quickSlotGroup.alpha = 1f;
         }
@@ -55,7 +56,7 @@ namespace CTCC
             if (hud == null) return;
             if (heldBadgeBacking == null)
             {
-                var box = Fixed("HeldItemBadge", hud, new Vector2(1, 0), new Vector2(-496, 90), new Vector2(456, 46));
+                var box = Fixed("HeldItemBadge", hud, new Vector2(1, 0), new Vector2(-496, 102), new Vector2(456, 46));
                 heldBadgeBacking = Graphic(box, new Color(0.040f, 0.064f, 0.056f, 0.86f), false);
                 heldBadgeGroup = box.gameObject.AddComponent<CanvasGroup>();
                 Graphic(Rect("HeldAccent", box, new Vector2(0, 0), new Vector2(0, 1), Vector2.zero, new Vector2(3, 0)), Accent, false);
@@ -65,7 +66,7 @@ namespace CTCC
             }
             if (quickSlotBar == null)
             {
-                var bar = Fixed("QuickSlotBar", hud, new Vector2(1, 0), new Vector2(-856, 28), new Vector2(816, 48));
+                var bar = Fixed("QuickSlotBar", hud, new Vector2(1, 0), new Vector2(-856, 34), new Vector2(816, 48));
                 quickSlotBar = bar.gameObject;
                 quickSlotGroup = bar.gameObject.AddComponent<CanvasGroup>();
                 const float slotW = 198f;
@@ -166,7 +167,7 @@ namespace CTCC
         public void RevealCinematicSkipHint(float seconds = 2.6f)
         {
             if (!cinematicOverlayActive) return;
-            cinematicSkipVisibleUntil = Mathf.Max(cinematicSkipVisibleUntil, Time.unscaledTime + seconds);
+            cinematicSkipVisibleUntil = Mathf.Max(cinematicSkipVisibleUntil, UiNow + seconds);
         }
 
         /// <summary>

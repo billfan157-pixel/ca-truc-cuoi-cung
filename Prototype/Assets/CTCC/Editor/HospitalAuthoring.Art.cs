@@ -25,12 +25,12 @@ namespace CTCC.Editor
 
             // Physically calibrated PBR materials (ZERO smoothness override bug: smoothScale=1.0 preserves authored _Mask alpha!)
             // Authentic Vietnamese smooth-troweled limewash & oil-painted wainscot upgraded to world-space CTCC/HospitalSurface!
-            HospitalSurf("PlasterR", "PlasterR", bump: 0.28f, ao: 0.80f, macro: 0.26f, macroScale: 0.24f, risingDamp: 0.16f, ceilGrime: 0.28f, floorWear: 0f, microGrain: 0.10f);
-            HospitalSurf("PlasterB", "PlasterB", bump: 0.16f, ao: 0.66f, macro: 0.10f, macroScale: 0.22f, risingDamp: 0.04f, ceilGrime: 0.08f, floorWear: 0f, microGrain: 0.05f);
-            HospitalSurf("DadoR", "DadoR", bump: 0.28f, ao: 0.78f, macro: 0.24f, macroScale: 0.26f, risingDamp: 0.36f, ceilGrime: 0.08f, floorWear: 0f, microGrain: 0.08f);
-            HospitalSurf("DadoB", "DadoB", bump: 0.16f, ao: 0.66f, macro: 0.09f, macroScale: 0.24f, risingDamp: 0.08f, ceilGrime: 0.02f, floorWear: 0f, microGrain: 0.04f);
-            HospitalSurf("FloorR", "FloorR", bump: 0.65f, ao: 0.86f, macro: 0.22f, macroScale: 0.28f, risingDamp: 0f, ceilGrime: 0f, floorWear: 0.24f, microGrain: 0.07f);
-            HospitalSurf("FloorB", "FloorB", bump: 0.50f, ao: 0.76f, macro: 0.10f, macroScale: 0.26f, risingDamp: 0f, ceilGrime: 0f, floorWear: 0.14f, microGrain: 0.04f);
+            HospitalSurf("PlasterR", "PlasterR", bump: 0.34f, ao: 0.84f, macro: 0.28f, macroScale: 0.24f, risingDamp: 0.18f, ceilGrime: 0.30f, floorWear: 0f, microGrain: 0.13f);
+            HospitalSurf("PlasterB", "PlasterB", bump: 0.24f, ao: 0.72f, macro: 0.15f, macroScale: 0.22f, risingDamp: 0.09f, ceilGrime: 0.12f, floorWear: 0f, microGrain: 0.09f);
+            HospitalSurf("DadoR", "DadoR", bump: 0.34f, ao: 0.82f, macro: 0.26f, macroScale: 0.26f, risingDamp: 0.38f, ceilGrime: 0.10f, floorWear: 0f, microGrain: 0.10f);
+            HospitalSurf("DadoB", "DadoB", bump: 0.22f, ao: 0.70f, macro: 0.13f, macroScale: 0.24f, risingDamp: 0.11f, ceilGrime: 0.04f, floorWear: 0f, microGrain: 0.07f);
+            HospitalSurf("FloorR", "FloorR", bump: 0.72f, ao: 0.88f, macro: 0.24f, macroScale: 0.28f, risingDamp: 0f, ceilGrime: 0f, floorWear: 0.28f, microGrain: 0.09f);
+            HospitalSurf("FloorB", "FloorB", bump: 0.56f, ao: 0.78f, macro: 0.14f, macroScale: 0.26f, risingDamp: 0f, ceilGrime: 0f, floorWear: 0.20f, microGrain: 0.06f);
             if (art && multiScene) PrepareChapterOneDetailMaterials();
             // Authentic Vietnamese cast-in-place architectural concrete trim (replaces oversized spotted Dalmatian terrazzo!)
             Lit("BaseTrim", 0.92f, 0.93f, 0.90f, maps: "ExteriorConcreteR", tint: true, bump: 0.42f, ao: 0.78f);
@@ -184,12 +184,13 @@ namespace CTCC.Editor
             EditorUtility.SetDirty(Mat("WarmGlow"));
 
             // LOC02 Reception Hero Blender 4.5 Cycles-Baked PBR Materials (Paired B 2005 <-> R 2012)
-            HeroAtlasMat("LOC02_CounterTop", hasR: true, bump: 0.78f, ao: 0.92f);
-            HeroAtlasMat("LOC02_CounterBody", hasR: true, bump: 0.84f, ao: 0.94f);
-            HeroAtlasMat("LOC02_Partition", hasR: true, bump: 0.82f, ao: 0.92f);
-            HeroAtlasMat("LOC02_Notices", hasR: true, bump: 0.30f, ao: 0.72f);
-            HeroAtlasMat("LOC02_DeskProps", hasR: true, bump: 0.76f, ao: 0.92f);
-            HeroAtlasMat("LOC02_DutyChair", hasR: true, bump: 0.80f, ao: 0.90f);
+            // DEC-V39: Close-interaction hero surfaces (<1.0 m) upgraded to CTCC/CloseUpHeroPBR with distance-attenuated micro-detail!
+            CloseUpHeroAtlasMat("LOC02_CounterTop", hasR: true, microProfile: 1, microStrength: 0.36f, microScale: 72f, bump: 0.78f, ao: 0.92f);
+            CloseUpHeroAtlasMat("LOC02_CounterBody", hasR: true, microProfile: 0, microStrength: 0.40f, microScale: 62f, bump: 0.84f, ao: 0.94f);
+            CloseUpHeroAtlasMat("LOC02_Partition", hasR: true, microProfile: 0, microStrength: 0.38f, microScale: 64f, bump: 0.82f, ao: 0.92f);
+            CloseUpHeroAtlasMat("LOC02_Notices", hasR: true, microProfile: 4, microStrength: 0.28f, microScale: 84f, bump: 0.30f, ao: 0.72f, inkSpec: 0.16f);
+            CloseUpHeroAtlasMat("LOC02_DeskProps", hasR: true, microProfile: 2, microStrength: 0.34f, microScale: 78f, bump: 0.76f, ao: 0.92f);
+            CloseUpHeroAtlasMat("LOC02_DutyChair", hasR: true, microProfile: 0, microStrength: 0.34f, microScale: 60f, bump: 0.80f, ao: 0.90f);
             HeroAtlasMat("LOC02_FileRack", hasR: true, bump: 0.78f, ao: 0.92f);
             HeroAtlasMat("LOC02_Plant", hasR: true, bump: 0.74f, ao: 0.90f);
             HeroAtlasMat("LOC02_WallClock", hasR: true, bump: 0.70f, ao: 0.88f);
@@ -200,7 +201,7 @@ namespace CTCC.Editor
             HeroAtlasMat("LOC02_SwitchBoard", hasR: true, bump: 0.78f, ao: 0.90f);
             HeroAtlasMat("LOC02_CeilingArch", hasR: true, bump: 0.82f, ao: 0.90f);
             HeroAtlasMat("LOC02_CeilingFan", hasR: true, bump: 0.75f, ao: 0.90f);
-            HeroAtlasMat("LOC02_DutyBook", hasR: false, bump: 0.65f, ao: 0.88f);
+            CloseUpHeroAtlasMat("LOC02_DutyBook", hasR: false, microProfile: 4, microStrength: 0.36f, microScale: 88f, bump: 0.65f, ao: 0.88f, inkSpec: 0.22f);
             HeroAtlasMat("LOC02_TeaSet", hasR: false, bump: 0.62f, ao: 0.88f);
             HeroAtlasMat("LOC02_SpareBattery", hasR: false, bump: 0.65f, ao: 0.88f);
 
@@ -236,18 +237,18 @@ namespace CTCC.Editor
             }
             Lit("CH01_GateDrainGrate", 1f, 1f, 1f, maps: "CH01_GateDrainGrate", bump: 0.92f, ao: 0.92f);
             HeroAtlasMat("LOC03_Bed4Trace", hasR: false, bump: 0.78f, ao: 0.90f);
-            HeroAtlasMat("LOC03_BedsideCab", hasR: true, bump: 0.76f, ao: 0.92f);
+            CloseUpHeroAtlasMat("LOC03_BedsideCab", hasR: true, microProfile: 2, microStrength: 0.34f, microScale: 70f, bump: 0.76f, ao: 0.92f);
             HeroAtlasMat("LOC03_Bed3Drawer", hasR: false, bump: 0.76f, ao: 0.90f);
-            HeroAtlasMat("LOC03_MedCabinet", hasR: true, bump: 0.78f, ao: 0.92f);
-            HeroAtlasMat("LOC03_WardSink", hasR: true, bump: 0.82f, ao: 0.92f);
+            CloseUpHeroAtlasMat("LOC03_MedCabinet", hasR: true, microProfile: 2, microStrength: 0.36f, microScale: 72f, bump: 0.78f, ao: 0.92f);
+            CloseUpHeroAtlasMat("LOC03_WardSink", hasR: true, microProfile: 1, microStrength: 0.28f, microScale: 80f, bump: 0.82f, ao: 0.92f);
             HeroAtlasMat("LOC03_WardStool", hasR: true, bump: 0.74f, ao: 0.90f);
             HeroAtlasMat("LOC03_WardArch", hasR: true, bump: 0.82f, ao: 0.90f);
             HeroAtlasMat("LOC03_Bed4Conduit", hasR: true, bump: 0.76f, ao: 0.88f);
             HeroAtlasMat("LOC03_WindowWide", hasR: true, bump: 0.78f, ao: 0.90f);
             HeroAtlasMat("LOC03_WindowMid", hasR: true, bump: 0.78f, ao: 0.90f);
             HeroAtlasMat("LOC03_WindowNarrow", hasR: true, bump: 0.78f, ao: 0.90f);
-            HeroAtlasMat("LOC03_WardDoorFrame", hasR: true, bump: 0.84f, ao: 0.92f);
-            HeroAtlasMat("LOC03_WardDoorLeaf", hasR: true, bump: 0.84f, ao: 0.92f);
+            CloseUpHeroAtlasMat("LOC03_WardDoorFrame", hasR: true, microProfile: 0, microStrength: 0.36f, microScale: 58f, bump: 0.84f, ao: 0.92f);
+            CloseUpHeroAtlasMat("LOC03_WardDoorLeaf", hasR: true, microProfile: 0, microStrength: 0.40f, microScale: 58f, bump: 0.84f, ao: 0.92f);
             HeroAtlasMat("LOC03_TubeFixture", hasR: true, bump: 0.72f, ao: 0.88f);
             HeroAtlasMat("LOC03_WallOutlet", hasR: true, bump: 0.72f, ao: 0.88f);
             HeroAtlasMat("LOC03_IVStand", hasR: true, bump: 0.74f, ao: 0.90f);
@@ -256,7 +257,7 @@ namespace CTCC.Editor
             HeroAtlasMat("LOC03_Slippers", hasR: true, bump: 0.76f, ao: 0.90f);
             HeroAtlasMat("LOC03_CareProps", hasR: false, bump: 0.72f, ao: 0.88f);
             HeroAtlasMat("LOC03_PedalBin", hasR: true, bump: 0.74f, ao: 0.90f);
-            HeroAtlasMat("LOC03_Clipboard", hasR: false, bump: 0.74f, ao: 0.88f);
+            CloseUpHeroAtlasMat("LOC03_Clipboard", hasR: false, microProfile: 0, microStrength: 0.42f, microScale: 72f, bump: 0.74f, ao: 0.88f);
             HeroAtlasMat("LOC03_ChartHolder", hasR: false, bump: 0.74f, ao: 0.88f);
             HeroAtlasMat("LOC03_DryShelf", hasR: true, bump: 0.82f, ao: 0.92f);
             HeroAtlasMat("LOC03_StorePayoff", hasR: true, bump: 0.80f, ao: 0.92f);
@@ -270,7 +271,7 @@ namespace CTCC.Editor
             HeroAtlasMat("HALL_HandrailShort", hasR: true, bump: 0.78f, ao: 0.90f);
             HeroAtlasMat("HALL_Conduit", hasR: true, bump: 0.76f, ao: 0.90f);
             HeroAtlasMat("HALL_StaffDoorFrame", hasR: true, bump: 0.82f, ao: 0.92f);
-            HeroAtlasMat("HALL_StaffDoorLeaf", hasR: true, bump: 0.82f, ao: 0.92f);
+            CloseUpHeroAtlasMat("HALL_StaffDoorLeaf", hasR: true, microProfile: 0, microStrength: 0.36f, microScale: 58f, bump: 0.82f, ao: 0.92f);
             HeroAtlasMat("HALL_ERDoorFrame", hasR: true, bump: 0.80f, ao: 0.92f);
             HeroAtlasMat("HALL_ERDoorLeaf", hasR: true, bump: 0.80f, ao: 0.92f);
             HeroAtlasMat("HALL_ERLightBox", hasR: true, bump: 0.74f, ao: 0.90f);
@@ -281,8 +282,8 @@ namespace CTCC.Editor
             HeroAtlasMat("HALL_Sanitizer", hasR: true, bump: 0.70f, ao: 0.88f);
             HeroAtlasMat("HALL_BreakerPanel", hasR: true, bump: 0.76f, ao: 0.90f);
             HeroAtlasMat("HALL_VentGrille", hasR: true, bump: 0.76f, ao: 0.90f);
-            HeroAtlasMat("STAFF_NursingDesk", hasR: true, bump: 0.78f, ao: 0.92f);
-            HeroAtlasMat("STAFF_NurseDrawer", hasR: true, bump: 0.76f, ao: 0.90f);
+            CloseUpHeroAtlasMat("STAFF_NursingDesk", hasR: true, microProfile: 0, microStrength: 0.40f, microScale: 62f, bump: 0.78f, ao: 0.92f);
+            CloseUpHeroAtlasMat("STAFF_NurseDrawer", hasR: true, microProfile: 2, microStrength: 0.34f, microScale: 70f, bump: 0.76f, ao: 0.90f);
             HeroAtlasMat("STAFF_NurseChair", hasR: true, bump: 0.80f, ao: 0.90f);
             HeroAtlasMat("STAFF_WallCabinet", hasR: true, bump: 0.76f, ao: 0.92f);
             HeroAtlasMat("STAFF_BedBoard", hasR: true, bump: 0.56f, ao: 0.88f);
@@ -295,17 +296,17 @@ namespace CTCC.Editor
             HeroAtlasMat("LOC01_KAGroundFacade", hasR: true, bump: 0.82f, ao: 0.92f);
             HeroAtlasMat("LOC01_KAGroundPrints", hasR: true, bump: 0.28f, ao: 0.78f);
             HeroAtlasMat("LOC01_EntryCanopy", hasR: true, bump: 0.80f, ao: 0.92f);
-            HeroAtlasMat("LOC01_GateArch", hasR: true, bump: 0.82f, ao: 0.92f);
+            CloseUpHeroAtlasMat("LOC01_GateArch", hasR: true, microProfile: 1, microStrength: 0.36f, microScale: 58f, bump: 0.82f, ao: 0.92f);
             HeroAtlasMat("LOC01_ExteriorGate", hasR: true, bump: 0.78f, ao: 0.90f);
-            HeroAtlasMat("LOC01_Mailbox", hasR: true, bump: 0.72f, ao: 0.90f);
-            HeroAtlasMat("LOC01_MailboxLid", hasR: true, bump: 0.58f, ao: 0.86f);
+            CloseUpHeroAtlasMat("LOC01_Mailbox", hasR: true, microProfile: 2, microStrength: 0.38f, microScale: 76f, bump: 0.72f, ao: 0.90f);
+            CloseUpHeroAtlasMat("LOC01_MailboxLid", hasR: true, microProfile: 2, microStrength: 0.36f, microScale: 76f, bump: 0.58f, ao: 0.86f);
             HeroAtlasMat("LOC01_FenceBay", hasR: true, bump: 0.80f, ao: 0.90f);
             HeroAtlasMat("LOC01_Gatehouse", hasR: true, bump: 0.78f, ao: 0.92f);
             HeroAtlasMat("LOC01_GatehousePrints", hasR: true, bump: 0.24f, ao: 0.76f);
             HeroAtlasMat("LOC01_Motorbike", hasR: true, bump: 0.72f, ao: 0.90f);
             HeroAtlasMat("LOC01_MotorbikeDecals", hasR: true, bump: 0.22f, ao: 0.74f);
             HeroAtlasMat("LOC01_DirectoryBoard", hasR: true, bump: 0.76f, ao: 0.90f);
-            HeroAtlasMat("LOC01_TerrazzoBench", hasR: true, bump: 0.74f, ao: 0.90f);
+            CloseUpHeroAtlasMat("LOC01_TerrazzoBench", hasR: true, microProfile: 1, microStrength: 0.36f, microScale: 68f, bump: 0.74f, ao: 0.90f);
             HeroAtlasMat("LOC01_DrainGrate", hasR: true, bump: 0.82f, ao: 0.92f);
             HeroAtlasMat("LOC01_Planter", hasR: true, bump: 0.84f, ao: 0.92f);
             HeroAtlasMat("LOC01_CurbRun", hasR: true, bump: 0.78f, ao: 0.90f);
@@ -370,6 +371,23 @@ namespace CTCC.Editor
             HeroAtlasMat("CAMPUS2_Transformer", hasR: true, bump: 0.82f, ao: 0.92f);
             HeroAtlasMat("CAMPUS2_Canteen", hasR: true, bump: 0.78f, ao: 0.92f);
             HeroAtlasMat("CAMPUS2_SiteDetails", hasR: true, bump: 0.78f, ao: 0.92f);
+
+            // DEC-WORLD-06 AAA Hospital Realism Kits (5 Modular 2048 Cycles PBR Atlases + 15 Upgraded Interior Fixtures)
+            CloseUpHeroAtlasMat("CAMPUS2_RealArchMEP", hasR: true, microProfile: 2, microStrength: 0.28f, microScale: 72f, bump: 0.80f, ao: 0.92f, inkSpec: 0.14f);
+            CloseUpHeroAtlasMat("CAMPUS2_RealClinical", hasR: true, microProfile: 2, microStrength: 0.30f, microScale: 76f, bump: 0.80f, ao: 0.92f, inkSpec: 0.14f);
+            CloseUpHeroAtlasMat("CAMPUS2_RealWardLife", hasR: true, microProfile: 0, microStrength: 0.32f, microScale: 68f, bump: 0.82f, ao: 0.92f, inkSpec: 0.12f);
+            CloseUpHeroAtlasMat("CAMPUS2_RealAdmin", hasR: true, microProfile: 0, microStrength: 0.34f, microScale: 64f, bump: 0.82f, ao: 0.92f, inkSpec: 0.14f);
+            CloseUpHeroAtlasMat("CAMPUS2_RealService", hasR: true, microProfile: 2, microStrength: 0.32f, microScale: 70f, bump: 0.84f, ao: 0.92f, inkSpec: 0.12f);
+            CloseUpHeroAtlasMat("CAMPUS2_RealMedStd", hasR: true, microProfile: 2, microStrength: 0.28f, microScale: 74f, bump: 0.80f, ao: 0.92f, inkSpec: 0.14f);
+            foreach (string intAsset in new[]
+            {
+                "WashSink", "SoapAndTowel", "PedalBin", "WaterStation", "OverbedTable", "BedsideThings",
+                "PrepCabinet", "ClinicalSupplies", "ToiletFittings", "ToiletPaper", "GrabRail",
+                "StockShelf", "StockCartons", "LinenCart", "LinenBag"
+            })
+            {
+                CloseUpHeroAtlasMat("CAMPUS2_Int" + intAsset, hasR: true, microProfile: 2, microStrength: 0.30f, microScale: 74f, bump: 0.82f, ao: 0.92f, inkSpec: 0.14f);
+            }
 
             // Clean weathered structural concrete alias pointing to dedicated ExteriorConcreteR PBR set (zero spotted terrazzo!)
             materials["ExteriorConcrete"] = Mat("ExteriorConcreteR");
@@ -495,10 +513,11 @@ namespace CTCC.Editor
                 return Lit(name, 0.06f, 0.05f, 0.045f, smooth: 0.35f, twoSided: true);
             }
 
-            // Skin (Lan, An, Gatekeeper)
-            MakeSkinMat("LanSkin", "LanSkin", sss: 0.42f, backScatter: 0.16f, spec: 0.44f, detailScale: 0.22f, bump: 0.68f);
+            // Skin (Lan, An, Gatekeeper, Minh FP Hand)
+            MakeSkinMat("LanSkin", "LanSkin", sss: 0.44f, backScatter: 0.18f, spec: 0.50f, detailScale: 0.32f, bump: 0.72f);
             MakeSkinMat("AnSkin", "AnSkin", sss: 0.62f, backScatter: 0.28f, spec: 0.62f, detailScale: 0.24f, bump: 0.62f);
-            MakeSkinMat("GatekeeperSkin", "GatekeeperSkin", sss: 0.14f, backScatter: 0.05f, spec: 0.32f, detailScale: 0.45f, bump: 0.95f);
+            MakeSkinMat("GatekeeperSkin", "GatekeeperSkin", sss: 0.03f, backScatter: 0.01f, spec: 0.08f, detailScale: 0.45f, bump: 0.95f);
+            MakeSkinMat("MinhHandSkin", "MinhHandSkin", sss: 0.48f, backScatter: 0.16f, spec: 0.46f, detailScale: 0.38f, bump: 0.78f);
 
             // Anatomical Eyes (Cornea IOR 1.376 parallax refraction + anterior chamber caustics + wet tear-film catchlight)
             if (dhEyeShader != null && art)
@@ -516,10 +535,26 @@ namespace CTCC.Editor
                 eyeM.SetFloat("_CorneaSpecIntensity", 1.48f);
                 eyeM.SetFloat("_LimbalDarkening", 0.36f);
                 EditorUtility.SetDirty(eyeM);
+
+                // P0-2 Dedicated Gatekeeper Sunken Shadow Eye (eliminates bright glowing white eyes in dark corridors!)
+                var gkEyeM = MaterialAsset("GatekeeperEye", dhEyeShader);
+                gkEyeM.SetTexture("_BaseMap", Tex("GatekeeperEye_Color"));
+                gkEyeM.SetTexture("_BumpMap", Tex("LanEye_Normal"));
+                gkEyeM.SetColor("_BaseColor", new Color(0.26f, 0.25f, 0.24f, 1f));
+                gkEyeM.SetFloat("_BumpScale", 0.25f);
+                gkEyeM.SetFloat("_IrisRadius", 0.135f);
+                gkEyeM.SetFloat("_RefractionDepth", 0.004f);
+                gkEyeM.SetColor("_CausticTint", new Color(0.12f, 0.10f, 0.09f, 1f));
+                gkEyeM.SetFloat("_CausticStrength", 0.05f);
+                gkEyeM.SetFloat("_CorneaRoughness", 0.44f);
+                gkEyeM.SetFloat("_CorneaSpecIntensity", 0.08f);
+                gkEyeM.SetFloat("_LimbalDarkening", 0.68f);
+                EditorUtility.SetDirty(gkEyeM);
             }
             else
             {
                 Lit("LanEye", 0.85f, 0.84f, 0.82f, smooth: 0.92f);
+                Lit("GatekeeperEye", 0.10f, 0.10f, 0.10f, smooth: 0.16f);
             }
 
             // Oral cavity (Teeth & Tongue)
@@ -535,12 +570,43 @@ namespace CTCC.Editor
             MakeHairMat("LanEyebrow", "LanEyebrow_Color", null, null, cutoff: 0.38f, specInt: 0.05f);
             MakeHairMat("LanEyelash", "LanEyelash_Color", null, null, cutoff: 0.45f, specInt: 0.04f);
 
-            // Cloth-Simulated Garments (Charlie microfiber sheen)
+            // Cloth-Simulated Garments (Charlie microfiber sheen + close-range woven poplin detail)
             MakeFabricMat("NurseBlouse", "NurseBlouse", new Color(.94f, .94f, .92f), sheen: 0.16f, bump: 0.91f, tile: 1.6f);
             MakeFabricMat("NurseTrim", null, new Color(0.56f, 0.72f, 0.74f, 1f), sheen: 0.22f, bump: 0.40f, tile: 1.0f);
             MakeFabricMat("DarkTrouser", "DarkTrouser", Color.white, sheen: 0.22f, bump: 0.82f, tile: 1.5f);
             MakeFabricMat("CharredBlouse", "CharredBlouse", Color.white, sheen: 0.12f, bump: 1.05f, tile: 1.4f);
             MakeFabricMat("AnCotton", "AnCotton", Color.white, sheen: 0.28f, bump: 0.65f, tile: 1.4f);
+            MakeFabricMat("MinhSleeve", "MinhSleeve", Color.white, sheen: 0.22f, bump: 0.88f, tile: 1.0f);
+
+            // DEC-V39 Close-Up Signing Tools (2005 Vietnamese Ballpoint Pen & Hospital Rubber Stamp)
+            var closeUpPropShader = art ? (Shader.Find("CTCC/CloseUpHeroPBR") ?? Shader.Find("Universal Render Pipeline/Lit")) : Shader.Find("Universal Render Pipeline/Lit");
+            Material MakeCloseUpPropMat(string key, Color col, float metal, float smooth, int profile, float microStr, float microScale)
+            {
+                var m = MaterialAsset(key, closeUpPropShader);
+                m.SetColor("_BaseColor", col);
+                m.SetFloat("_Metallic", metal);
+                m.SetFloat("_Smoothness", smooth);
+                if (closeUpPropShader != null && closeUpPropShader.name == "CTCC/CloseUpHeroPBR")
+                {
+                    m.SetFloat("_BumpScale", 0.35f);
+                    m.SetFloat("_OcclusionStrength", 0.80f);
+                    m.SetFloat("_MicroProfile", profile);
+                    m.SetFloat("_MicroStrength", microStr);
+                    m.SetFloat("_MicroScale", microScale);
+                    m.SetFloat("_MicroFadeStart", 0.9f);
+                    m.SetFloat("_MicroFadeEnd", 2.0f);
+                    m.SetFloat("_CavityStrength", 0.14f);
+                    m.SetFloat("_InkSpecBoost", 0.10f);
+                }
+                EditorUtility.SetDirty(m);
+                return m;
+            }
+            MakeCloseUpPropMat("PenBarrel", new Color(0.08f, 0.14f, 0.26f, 1f), 0.04f, 0.66f, 2, 0.30f, 92f);
+            MakeCloseUpPropMat("PenBrass", new Color(0.78f, 0.63f, 0.35f, 1f), 0.88f, 0.72f, 3, 0.34f, 110f);
+            MakeCloseUpPropMat("PenSteelTip", new Color(0.80f, 0.82f, 0.85f, 1f), 0.94f, 0.78f, 3, 0.28f, 120f);
+            MakeCloseUpPropMat("StampWood", new Color(0.30f, 0.15f, 0.085f, 1f), 0.0f, 0.56f, 0, 0.44f, 78f);
+            MakeCloseUpPropMat("StampBrass", new Color(0.74f, 0.58f, 0.32f, 1f), 0.86f, 0.68f, 3, 0.36f, 105f);
+            MakeCloseUpPropMat("StampRubber", new Color(0.46f, 0.085f, 0.080f, 1f), 0.0f, 0.38f, 2, 0.40f, 95f);
 
             // Clinical Footwear, ID Badge, Hair Clip & Watch Trim
             Lit("ClinicalShoe", 1f, 1f, 1f, maps: "ClinicalShoe", bump: 0.52f, ao: 0.78f);
@@ -571,7 +637,7 @@ namespace CTCC.Editor
                     m.SetFloat("_BumpScale", 0.68f);
                     m.SetFloat("_Cutoff", cutoff);
                     m.SetColor("_RimColor", new Color(0.76f, 0.90f, 0.88f, 1f));
-                    m.SetFloat("_RimPower", 2.55f);
+                    m.SetFloat("_RimPower", 3.15f);
                     m.SetFloat("_RimStrength", rimStr);
                     m.SetFloat("_Desaturate", 0.12f);
                     m.SetFloat("_Alpha", 0f);
@@ -581,8 +647,8 @@ namespace CTCC.Editor
                 return Mat("AnCotton");
             }
 
-            MakeApparitionHumanMat("AnSkin_Apparition", "AnSkin_Color", "AnSkin_Normal", "AnSkin_Mask", Color.white, 0f, 0.30f);
-            MakeApparitionHumanMat("AnCotton_Apparition", "AnCotton_Color", "AnCotton_Normal", "AnCotton_Mask", Color.white, 0f, 0.34f);
+            MakeApparitionHumanMat("AnSkin_Apparition", "AnSkin_Color", "AnSkin_Normal", "AnSkin_Mask", Color.white, 0f, 0.18f);
+            MakeApparitionHumanMat("AnCotton_Apparition", "AnCotton_Color", "AnCotton_Normal", "AnCotton_Mask", Color.white, 0f, 0.18f);
             MakeApparitionHumanMat("AnHair_Apparition", "AnHair_Color", "AnHair_Normal", null, Color.white, 0.42f, 0.26f);
             MakeApparitionHumanMat("AnEye_Apparition", "LanEye_Color", "LanEye_Normal", null, Color.white, 0f, 0.18f);
             MakeApparitionHumanMat("AnTeeth_Apparition", "LanTeeth_Color", null, null, Color.white, 0f, 0.05f);
@@ -763,21 +829,34 @@ namespace CTCC.Editor
                     EditorUtility.SetDirty(rakingRef);
                 }
 
-                // Retain URP/Lit {_NORMALMAP}-without-{_METALLICSPECGLOSSMAP} variant in standalone builds for PhysicalInspector sheets!
-                var litShader = Shader.Find("Universal Render Pipeline/Lit");
-                if (litShader != null)
+                // Retain CTCC/CloseUpHeroPBR shader + Profile 4 archival paper template in standalone builds for PhysicalInspector & DiegeticAn02Surface!
+                var closeUpShader = Shader.Find("CTCC/CloseUpHeroPBR");
+                world.closeUpHeroShader = closeUpShader;
+                var inspectShader = closeUpShader ?? Shader.Find("Universal Render Pipeline/Lit");
+                if (inspectShader != null)
                 {
-                    var inspectLit = MaterialAsset("InspectPaperLit", litShader);
-                    inspectLit.SetColor("_BaseColor", new Color(0.86f, 0.85f, 0.82f, 1f));
-                    inspectLit.SetFloat("_Smoothness", 0.05f);
+                    var inspectLit = MaterialAsset("InspectPaperLit", inspectShader);
+                    inspectLit.SetColor("_BaseColor", new Color(0.88f, 0.87f, 0.83f, 1f));
+                    inspectLit.SetFloat("_Smoothness", 0.06f);
                     inspectLit.SetFloat("_Metallic", 0f);
                     inspectLit.SetFloat("_Cull", 2f);
                     var fiber = AssetDatabase.LoadAssetAtPath<Texture2D>(Root + "/Art/Resources/CTCC/PaperFiber_Normal.png");
                     if (fiber != null)
                     {
                         inspectLit.SetTexture("_BumpMap", fiber);
-                        inspectLit.SetFloat("_BumpScale", 0.16f);
+                        inspectLit.SetFloat("_BumpScale", 0.18f);
                         inspectLit.EnableKeyword("_NORMALMAP");
+                    }
+                    if (inspectShader == closeUpShader)
+                    {
+                        inspectLit.SetFloat("_MicroProfile", 4f);
+                        inspectLit.SetFloat("_MicroStrength", 0.36f);
+                        inspectLit.SetFloat("_MicroScale", 92f);
+                        inspectLit.SetFloat("_MicroFadeStart", 0.9f);
+                        inspectLit.SetFloat("_MicroFadeEnd", 2.2f);
+                        inspectLit.SetFloat("_CavityStrength", 0.10f);
+                        inspectLit.SetFloat("_InkSpecBoost", 0.24f);
+                        inspectLit.SetFloat("_OcclusionStrength", 0.65f);
                     }
                     EditorUtility.SetDirty(inspectLit);
                     world.inspectPaperTemplate = inspectLit;
@@ -822,7 +901,9 @@ namespace CTCC.Editor
                 || fileName.StartsWith("XRayChestFilm", StringComparison.Ordinal)
                 || fileName.StartsWith("LOC02_InfoCabinet", StringComparison.Ordinal)
                 || fileName.StartsWith("CAMPUS_Ambulance", StringComparison.Ordinal)
-                || fileName.StartsWith("CAMPUS_Shophouse", StringComparison.Ordinal);
+                || fileName.StartsWith("CAMPUS_Shophouse", StringComparison.Ordinal)
+                || fileName.StartsWith("CAMPUS2_Real", StringComparison.Ordinal)
+                || fileName.StartsWith("CAMPUS2_Int", StringComparison.Ordinal);
         }
 
         private void ConfigureAssetImporters()
@@ -874,8 +955,8 @@ namespace CTCC.Editor
                                           fileName.StartsWith("CH01_WetEntryTracks", StringComparison.Ordinal) ||
                                           fileName.StartsWith("CH01_RustBracketDrip", StringComparison.Ordinal) ||
                                           fileName.StartsWith("CH01_CeilingLeakStain", StringComparison.Ordinal);
-                bool clampedAtlas = leafOrHairAlpha || textBearing || family is "LanSkin" or "AnSkin" or "GatekeeperSkin"
-                    or "LanEye" or "LanTeeth" or "LanTongue" or "LanBadge" or "LanHair" or "AnHair"
+                bool clampedAtlas = leafOrHairAlpha || textBearing || family is "LanSkin" or "AnSkin" or "GatekeeperSkin" or "MinhHandSkin" or "MinhSleeve"
+                    or "LanEye" or "GatekeeperEye" or "LanTeeth" or "LanTongue" or "LanBadge" or "LanHair" or "AnHair"
                     or "GatekeeperHair" or "HairCards" or "LanEyebrow" or "LanEyelash" or "ObscuredFace"
                     or "ObsCard" or "F101" or "LOC01" or "LOC02" or "LOC03" or "LOC04" or "LOC08" or "HALL" or "STAFF" or "CAMPUS"
                     or "CAMPUS2" or "B1" or "UPPER"
@@ -883,8 +964,14 @@ namespace CTCC.Editor
                     or "B1FireSoot" or "DrainStain" || chapterDetailDecal;
                 bool heroAtlas = family is "LOC01" or "LOC02" or "LOC03" or "LOC04" or "LOC08" or "HALL" or "STAFF" or "CAMPUS" or "CAMPUS2" or "B1" or "UPPER";
                 bool noStreamCloseupHero = textBearing || path.Contains("LOC01_Mailbox") || path.Contains("LOC01_Gatehouse")
+                    || path.Contains("LOC01_GateArch")
                     || path.Contains("LOC01_Motorbike") || path.Contains("LOC01_KAGroundPrints")
                     || path.Contains("LOC01_TerrazzoBench") || path.Contains("LOC01_UtilityPole")
+                    || path.Contains("LOC02_CounterTop") || path.Contains("LOC02_CounterBody") || path.Contains("LOC02_Partition")
+                    || path.Contains("LOC02_DeskProps") || path.Contains("LOC02_DutyBook")
+                    || path.Contains("LOC03_Clipboard") || path.Contains("LOC03_MedCabinet") || path.Contains("LOC03_BedsideCab")
+                    || path.Contains("STAFF_NursingDesk") || path.Contains("STAFF_NurseDrawer")
+                    || path.Contains("MinhHandSkin") || path.Contains("MinhSleeve")
                     || path.Contains("LOC04_MonitorCart") || path.Contains("LOC04_XRayViewer") || path.Contains("LOC02_InfoCabinet")
                     || path.Contains("B1_SealedDoorE05b") || path.Contains("CAMPUS2_Wheelchair");
                 bool stream = repeat && (!clampedAtlas || heroAtlas) && !noStreamCloseupHero && family is not ("WaterRun" or "PaintLoss" or "DampFloor" or "RustRun" or "WallBaseGrime" or "SkinMicroPore" or "TubeYellowStain" or "StretcherDragTrack" or "TerrazzoRainSeep" or "FallenLeaves" or "MossDamp" or "RainSplashParticle" or "RoadCrosswalkMark" or "PlasterPeel" or "FloorScuffGrime" or "B1FireSoot" or "DrainStain");
@@ -938,10 +1025,28 @@ namespace CTCC.Editor
                 string path = f.Replace('\\', '/');
                 var importer = AssetImporter.GetAtPath(path) as ModelImporter;
                 if (importer == null) continue;
-                bool isCharacter = Path.GetFileName(path).StartsWith("CTCC_CHR_", StringComparison.Ordinal);
+                bool isFpHand = Path.GetFileName(path).Equals("CTCC_CHR_MinhHand_FP.fbx", StringComparison.Ordinal);
+                bool isCharacter = !isFpHand && Path.GetFileName(path).StartsWith("CTCC_CHR_", StringComparison.Ordinal);
                 bool needReadable = path.EndsWith("CTCC_ENV_CurtainAssembly.fbx", StringComparison.Ordinal);
 
-                if (isCharacter)
+                if (isFpHand)
+                {
+                    if (!importer.importBlendShapes && !importer.importAnimation &&
+                        importer.animationType == ModelImporterAnimationType.Generic &&
+                        importer.importTangents == ModelImporterTangents.CalculateMikk && !importer.isReadable)
+                        continue;
+                    importer.importBlendShapes = false;
+                    importer.importAnimation = false;
+                    importer.animationType = ModelImporterAnimationType.Generic;
+                    importer.importCameras = false;
+                    importer.importLights = false;
+                    importer.isReadable = false;
+                    importer.importNormals = ModelImporterNormals.Import;
+                    importer.importTangents = ModelImporterTangents.CalculateMikk;
+                    importer.generateSecondaryUV = false;
+                    importer.SaveAndReimport();
+                }
+                else if (isCharacter)
                 {
                     var defaultClips = importer.defaultClipAnimations;
                     bool clipsMatch = defaultClips != null && importer.clipAnimations != null &&
@@ -1136,6 +1241,57 @@ namespace CTCC.Editor
             return mat;
         }
 
+        private void CloseUpHeroAtlasMat(string atlas, bool hasR, int microProfile, float microStrength = 0.36f,
+            float microScale = 68f, float bump = 0.80f, float ao = 0.92f, float inkSpec = 0.16f, bool twoSided = false)
+        {
+            var shader = art ? Shader.Find("CTCC/CloseUpHeroPBR") : null;
+            if (!art || shader == null)
+            {
+                HeroAtlasMat(atlas, hasR, bump: bump, ao: ao, twoSided: twoSided);
+                return;
+            }
+            var normalTex = AssetDatabase.LoadAssetAtPath<Texture2D>(Maps + atlas + "_Normal.png");
+            void BuildVariant(string key)
+            {
+                var mat = MaterialAsset(key, shader);
+                mat.SetColor("_BaseColor", Color.white);
+                mat.SetFloat("_Metallic", 1.0f);
+                mat.SetFloat("_Smoothness", 1.0f);
+                mat.SetFloat("_Cull", twoSided ? 0f : 2f);
+                var col = AssetDatabase.LoadAssetAtPath<Texture2D>(Maps + key + "_Color.png");
+                var mask = AssetDatabase.LoadAssetAtPath<Texture2D>(Maps + key + "_Mask.png");
+                if (col != null) mat.SetTexture("_BaseMap", col);
+                if (normalTex != null)
+                {
+                    mat.SetTexture("_BumpMap", normalTex);
+                    mat.SetFloat("_BumpScale", bump);
+                }
+                else
+                {
+                    mat.SetFloat("_BumpScale", 0f);
+                }
+                if (mask != null)
+                {
+                    mat.SetTexture("_MetallicGlossMap", mask);
+                    mat.SetFloat("_OcclusionStrength", ao);
+                }
+                mat.SetFloat("_MicroProfile", microProfile);
+                mat.SetFloat("_MicroStrength", microStrength);
+                mat.SetFloat("_MicroScale", microScale);
+                mat.SetFloat("_MicroFadeStart", 1.35f);
+                mat.SetFloat("_MicroFadeEnd", 2.65f);
+                mat.SetFloat("_CavityStrength", 0.16f);
+                mat.SetFloat("_InkSpecBoost", inkSpec);
+                EditorUtility.SetDirty(mat);
+            }
+            if (hasR)
+            {
+                BuildVariant(atlas + "B");
+                BuildVariant(atlas + "R");
+            }
+            else BuildVariant(atlas);
+        }
+
         private void HeroAtlasMat(string atlas, bool hasR, float bump = 0.82f, float ao = 0.90f, bool twoSided = false)
         {
             if (!art)
@@ -1309,13 +1465,20 @@ namespace CTCC.Editor
 
             if (!string.IsNullOrEmpty(onlyPart))
             {
+                if (PrefabUtility.IsPartOfPrefabInstance(inst))
+                    PrefabUtility.UnpackPrefabInstance(inst, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
                 var toRemove = new List<GameObject>();
+                bool matched = false;
                 for (int i = 0; i < inst.transform.childCount; i++)
                 {
                     var child = inst.transform.GetChild(i);
-                    if (!string.Equals(child.name, onlyPart, StringComparison.OrdinalIgnoreCase))
+                    if (string.Equals(child.name, onlyPart, StringComparison.OrdinalIgnoreCase))
+                        matched = true;
+                    else
                         toRemove.Add(child.gameObject);
                 }
+                if (!matched)
+                    Debug.LogWarning($"[CTCC] PlaceBlenderModel({fbxName}, onlyPart={onlyPart}): part not found among {inst.transform.childCount} children.");
                 for (int i = 0; i < toRemove.Count; i++)
                     UnityEngine.Object.DestroyImmediate(toRemove[i]);
             }
@@ -1447,7 +1610,7 @@ namespace CTCC.Editor
                             "AnSkin" or "ObscuredFace" => "AnSkin_Apparition",
                             "AnCotton" => "AnCotton_Apparition",
                             "AnHairCard" or "GatekeeperHairCard" => "AnHair_Apparition",
-                            "LanEye" => "AnEye_Apparition",
+                            "LanEye" or "GatekeeperEye" => "AnEye_Apparition",
                             "LanEyebrow" => "AnEyebrow_Apparition",
                             "LanEyelash" => "AnEyelash_Apparition",
                             "LanTeeth" => "AnTeeth_Apparition",
@@ -2082,8 +2245,8 @@ namespace CTCC.Editor
             // Preserves full 2.8m main entry->corridor axis (x in [2.6..5.4]), AP02 (4,-3.3), AP03 (6.55,-4.10), STAIRWELL & corner plant!
             var loc02Benches = new (string tag, Vector3 pos, float yaw, float lenScale)[]
             {
-                ("EastS",   new Vector3(8.36f, 0f, -5.50f),  0f, 1.00f),
-                ("EastN",   new Vector3(8.36f, 0f, -2.98f),  0f, 1.00f),
+                ("EastS",   new Vector3(8.36f, 0f, multiScene ? -5.86f : -5.50f),  0f, 1.00f),
+                ("EastN",   new Vector3(8.36f, 0f, multiScene ? -3.59f : -2.98f), 0f, 1.00f),
                 ("CenterE", new Vector3(6.05f, 0f, -5.65f),  0f, 0.84f),
                 ("SouthE",  new Vector3(6.72f, 0f, -7.42f), 90f, 1.00f),
                 ("SouthW",  new Vector3(1.26f, 0f, -7.42f), 90f, 1.00f),
@@ -2319,6 +2482,46 @@ namespace CTCC.Editor
             var phoneScreen = Flat("PhoneScreenFace", "Doc_PhoneScreen", new Vector3(0f, 0.023f, -0.0082f), Vector3.back, new Vector2(0.041f, 0.051f), phoneTmpl.transform);
             if (phoneScreen != null) phoneScreen.GetComponent<Renderer>().shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             phoneTmpl.SetActive(false);
+
+            // DEC-V39 First-Person Articulated Hand + 2005 Ballpoint Pen + Hospital Rubber Stamp (holder preserves native FBX -90X conversion, 0 colliders!)
+            GameObject MakeNativeToolTemplate(string fbxName, bool castShadows)
+            {
+                var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(Models + fbxName + ".fbx");
+                if (prefab == null) throw new InvalidOperationException("Missing DEC-V39 tool FBX: " + fbxName);
+                var holder = new GameObject(fbxName + "_Template");
+                holder.transform.SetParent(templates, false);
+                holder.transform.localPosition = Vector3.zero;
+                holder.transform.localRotation = Quaternion.identity;
+                holder.transform.localScale = Vector3.one;
+                var inst = (GameObject)PrefabUtility.InstantiatePrefab(prefab, holder.transform);
+                PrefabUtility.UnpackPrefabInstance(inst, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
+                inst.transform.localPosition = Vector3.zero;
+                foreach (var col in holder.GetComponentsInChildren<Collider>(true))
+                    UnityEngine.Object.DestroyImmediate(col);
+                foreach (var rend in holder.GetComponentsInChildren<Renderer>(true))
+                {
+                    rend.shadowCastingMode = castShadows ? ShadowCastingMode.On : ShadowCastingMode.Off;
+                    if (rend is SkinnedMeshRenderer smr) smr.updateWhenOffscreen = true;
+                    var orig = rend.sharedMaterials;
+                    var mapped = new Material[orig.Length];
+                    for (int i = 0; i < orig.Length; i++)
+                    {
+                        string raw = orig[i] != null ? CleanMatName(orig[i].name) : "";
+                        mapped[i] = materials.TryGetValue(raw, out var found) ? found : Mat(ReportKey(raw));
+                    }
+                    rend.sharedMaterials = mapped;
+                }
+                holder.SetActive(false);
+                return holder;
+            }
+            var minhHandTmpl = MakeNativeToolTemplate("CTCC_CHR_MinhHand_FP", castShadows: false);
+            var ballpointPenTmpl = MakeNativeToolTemplate("CTCC_PROP_BallpointPen", castShadows: false);
+            var rubberStampTmpl = MakeNativeToolTemplate("CTCC_PROP_RubberStamp", castShadows: false);
+            // DEC-V45-P2-DIEGETIC-REFACTOR-01 (P2-2): CH03 physical 3D inspection templates
+            var e03LedgerTmpl = MakeNativeToolTemplate("CTCC_PROP_PatientRegisterE03", castShadows: false);
+            var c12BoxTmpl = MakeNativeToolTemplate("CTCC_PROP_UnnamedBoxC12", castShadows: false);
+            var c02BagTmpl = MakeNativeToolTemplate("CTCC_PROP_KnittingBagC02", castShadows: false);
+
             world.inspectModels = new[]
             {
                 new InspectModel { id = "E10a", template = envTmpl },
@@ -2326,7 +2529,13 @@ namespace CTCC.Editor
                 new InspectModel { id = "GATE_KEY", template = gateKeyTmpl },
                 new InspectModel { id = "WINGC_KEY", template = wingCKeyTmpl },
                 new InspectModel { id = "WRIST", template = wristTmpl },
-                new InspectModel { id = "PHONE", template = phoneTmpl }
+                new InspectModel { id = "PHONE", template = phoneTmpl },
+                new InspectModel { id = "MINH_HAND", template = minhHandTmpl },
+                new InspectModel { id = "BALLPOINT_PEN", template = ballpointPenTmpl },
+                new InspectModel { id = "RUBBER_STAMP", template = rubberStampTmpl },
+                new InspectModel { id = "E03_LEDGER", template = e03LedgerTmpl },
+                new InspectModel { id = "C12_BOX", template = c12BoxTmpl },
+                new InspectModel { id = "C02_BAG", template = c02BagTmpl }
             };
 
             // Ground bag & envelope at (3.17, 0, -21.44) removed per Core v3.6.2 (replaced by East Gate Pillar iron mailbox).

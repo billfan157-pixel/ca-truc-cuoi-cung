@@ -112,22 +112,30 @@ Shader "CTCC/HospitalCurtain"
                 if (atten <= 0.0001h) return 0.0h;
 
                 half3 L = light.direction;
-                half3 rad = light.color * atten;
+                // Soft highlight knee prevents close-range flashlight beams from blowing thin cotton into a flat neon strip
+                // while keeping fold depth and adjacent Room 101 Bed-4 evidence (slippers, wall plaque) clearly legible!
+                half3 rawRad = light.color * atten;
+                half radLum = dot(rawRad, half3(0.2126h, 0.7152h, 0.0722h));
+                half3 rad = rawRad / (1.0h + radLum * 0.42h);
+
                 half NdotL = dot(N, L);
-                half wrapFront = saturate((NdotL + 0.18h) / 1.18h);
+                half wrapFront = saturate((NdotL + 0.10h) / 1.10h);
                 half NdotV = saturate(dot(N, V));
 
                 // Soft microfiber cotton sheen along grazing folds (Charlie-style rim)
                 half3 H = normalize(L + V);
                 half NdotH = saturate(dot(N, H));
-                half grazing = pow(1.0h - NdotV, 2.6h);
-                half sheen = (0.25h + 0.75h * grazing) * pow(1.0h - NdotH * NdotH, 1.4h) * _SheenIntensity * saturate(NdotL + 0.25h);
+                half grazing = pow(1.0h - NdotV, 2.8h);
+                half sheen = (0.18h + 0.82h * grazing) * pow(1.0h - NdotH * NdotH, 1.5h) * _SheenIntensity * saturate(NdotL + 0.12h);
 
-                // Backlit fabric subsurface transmission (moonlight & corridor light glowing through thin cotton!)
+                // Strictly backlit fabric subsurface transmission (only glows when light enters from behind the curtain!)
                 half backDot = saturate(dot(-L, V));
-                half backFace = saturate(-NdotL * 0.75h + 0.25h);
-                half trans = (pow(backDot, 2.8h) * 0.72h + 0.28h) * backFace * _Translucency;
-                half3 transCol = albedo * _TransTint.rgb * trans * light.color * light.distanceAttenuation * (0.45h + 0.55h * light.shadowAttenuation);
+                half backFace = saturate(-NdotL * 1.35h);
+                half trans = pow(backDot, 2.4h) * backFace * _Translucency;
+                half3 backRad = light.color * light.distanceAttenuation;
+                half backLum = dot(backRad, half3(0.2126h, 0.7152h, 0.0722h));
+                backRad = backRad / (1.0h + backLum * 0.45h);
+                half3 transCol = albedo * _TransTint.rgb * trans * backRad * (0.40h + 0.60h * light.shadowAttenuation);
 
                 return (albedo * wrapFront * ao + _SheenColor.rgb * sheen * ao) * rad + transCol;
             }

@@ -229,9 +229,9 @@ def draw_master_plan():
     r_can = rect(43.0, 16.0, 49.5, 29.0, fill=(248, 226, 224), outline=(176, 36, 32), width=3)
     centered_text(draw, r_can, "Mái đón\nxe cấp\ncứu", font=font(13), fill=(140, 24, 20))
 
-    # Block K-C (Inpatient 3F, 2001-2004, 56 beds)
+    # Block K-C (inpatient planning program, with the built count noted separately)
     r_kc = rect(22.0, 46.0, 48.0, 68.0, fill=C_KC, outline=INK, width=3)
-    centered_text(draw, r_kc, "KHỐI K-C · ĐIỀU TRỊ NỘI TRÚ\n3 Tầng (+12.1m) · 2001–2004\nBan công Nam · 14P (~56 giường*)", font=font(15))
+    centered_text(draw, r_kc, "KHỐI K-C · ĐIỀU TRỊ NỘI TRÚ\n3 Tầng (+12.1m) · 2001–2004\nQuy hoạch 14P · Scene 12P", font=font(15))
 
     # Block K-E (Admin 2F, 1990s)
     r_ke = rect(-40.0, 41.0, -26.0, 63.0, fill=C_KE, outline=INK, width=3)
@@ -315,7 +315,7 @@ def draw_master_plan():
     rows = [
         ("K-A · Khối Chính (1987)", "3F + B1 · ~2.120 m² · 8P / 32G* · Lõi CH01–08", C_KA),
         ("K-B · Khám Ngoại Trú (2002)", "2F · ~1.152 m² · Khám, CLS, XN, Nhà thuốc", C_KB),
-        ("K-C · Nội Trú 3F (2004)", "3F · ~1.716 m² · 14P / 56G* · Ban công Nam", C_KC),
+        ("K-C · Nội Trú 3F (2004)", "Quy hoạch 14P/56G · Unity 12P/48G", C_KC),
         ("K-D · Cấp Cứu (1995–2000)", "1F · ~450 m² + Mái đón 85 m² · Lưu cấp cứu", C_KD),
         ("K-E · Hành Chính (1990s)", "2F · ~616 m² · Giám đốc, Tài vụ, Lưu trữ", C_KE),
         ("K-F · Hậu Cần & Đài Nước", "1F · ~336 m² + Đài +17.5m · Bếp, Giặt, Nồi hơi", C_KF),
@@ -331,7 +331,7 @@ def draw_master_plan():
     draw.text((sx0 + 40, y + 14), "TỔNG HỢP QUY MÔ (PLANNING SEED — KHÔNG PHẢI CANON)", font=font(16), fill=(26, 68, 42))
     draw.text((sx0 + 40, y + 42), "• Khu đất: 100 × 110 m = 11.000 m² (1,1 ha) · MĐXD ~29%", font=font(16), fill=INK)
     draw.text((sx0 + 40, y + 68), "• Tổng sàn xây dựng (GFA): ~6.390 m² (gồm B1 700 m²)", font=font(16), fill=INK)
-    draw.text((sx0 + 40, y + 94), "• *Giường thường quy quy hoạch: 88 giường (22P×4G) + 12G Khu C", font=font(15), fill=INK)
+    draw.text((sx0 + 40, y + 94), "• Quy hoạch 88 giường thường quy. Khu C B1 có 12 vị trí riêng.", font=font(15), fill=INK)
     y += 156
 
     draw.text((sx0 + 26, y), "4 LUỒNG GIAO THÔNG TÁCH BIỆT (CORE 03 §3.1)", font=font(22), fill=INK)

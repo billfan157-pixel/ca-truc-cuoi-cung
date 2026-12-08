@@ -19,8 +19,9 @@ namespace CTCC
         private void Form()
         {
             if (!casework.CanRevise) { CloseModal(); return; }
-            // Core v3.6.2 (Phase 2): CH01 routes 100% of F101 interactions through the 3D AN02 clipboard (zero 2-column Journal modal!).
-            if (State.chapter == "CH01")
+            // DEC-V47-F101-REBIRTH-01: Unify BOTH CH01 and CH02 F101 revisions through the live 3D handheld F101 clipboard
+            // (preserving Revision 1 firstDecision ink scar cleanly across CH01 -> CH02!).
+            if (State.chapter is ("CH01" or "CH02"))
             {
                 OpenAn02Clipboard3D();
                 return;
@@ -30,6 +31,9 @@ namespace CTCC
             DrawFormSources();
             if (formPage == FormPage.Draft)
             {
+                horrorDirector?.SetDecisionTension(
+                    reportDraft.Decision != FormStatus.Pending ? reportDraft.Decision : null,
+                    atConfirmStep: false);
                 var decisions = new[]
                 {
                     FormField(FormStatus.Affirmed, "Xác nhận số 0 theo bản kê"),
@@ -57,6 +61,9 @@ namespace CTCC
             }
             else
             {
+                horrorDirector?.SetDecisionTension(
+                    reportDraft.Decision != FormStatus.Pending ? reportDraft.Decision : null,
+                    atConfirmStep: formPage == FormPage.Seal);
                 var submission = reportDraft.Submission(State.f101Annotations);
                 var copy = new StringBuilder(FormNotation(reportDraft.Decision));
                 if (submission != null)
@@ -243,6 +250,7 @@ namespace CTCC
 
         private void PutDownForm()
         {
+            horrorDirector?.SetDecisionTension(null, false);
             formPage = FormPage.Draft;
             pickingLink = false;
             formFeedback = linkStart = null;
@@ -318,6 +326,7 @@ namespace CTCC
             }
             if (close)
             {
+                horrorDirector?.SetDecisionTension(null, false);
                 formPage = FormPage.Draft;
                 reportDraft = new F101Draft();
                 CloseModal();

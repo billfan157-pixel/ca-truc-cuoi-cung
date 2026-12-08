@@ -1,4 +1,8 @@
+using System;
+using System.Collections.Generic;
+using UnityEditor;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 namespace CTCC.Editor
 {
@@ -116,6 +120,16 @@ namespace CTCC.Editor
                 zones["LOC05"].region.loc08GateBlocker = loc08GateRoot.gameObject;
                 zones["LOC05"].region.ch05HandoffMarker = handoffMarker.gameObject;
             }
+
+            // DEC-V46-P3 (CH06 AN06): Bay's sealed inventory box on north clear side of LOC08 Director's Desk (z=32.85)
+            var an06Box = Group("LOC08 · Hộp kiểm kê niêm phong ông Bảy (AN06)", loc08Handoff, new(-0.08f, .90f, .52f));
+            Box("AN06 box body", new(0f, .11f, 0f), new(.44f, .22f, .34f), Mat("KraftPaper"), an06Box, solid: false);
+            Box("AN06 brass seal", new(-.22f, .14f, 0f), new(.02f, .07f, .14f), Mat("Brass"), an06Box, solid: false);
+            Box("AN06 tape strip", new(0f, .225f, 0f), new(.45f, .012f, .06f), Mat("Paper"), an06Box, solid: false);
+            CapsuleTarget("AN06_BAY_BOX", "Hộp kiểm kê niêm phong của ông Bảy (AN06 · CH06)",
+                new(6.77f, ArchiveLevel + 1.08f, 32.82f), new(.64f, .62f, .62f), upper);
+            an06Box.gameObject.SetActive(false);
+            if (multiScene) zones["LOC05"].region.ch06BayBoxAnchor = an06Box.gameObject;
             // Shelving breaks sightlines while leaving two ways around each end.
             Box("LOC07 · freestanding storage partition", new(1.1f, ArchiveLevel + 1f, 34f),
                 new(.55f, 2f, 3.3f), Mat("MetalOld"), upper, solid: true);
@@ -157,12 +171,13 @@ namespace CTCC.Editor
             RoomShell(service, "LOC11 · Tiền sảnh C", BasementLevel, b1Height, 10.5f, 14.5f, 39f, 45f,
                 northDoor: 12.5f, westDoor: 42f, eastDoor: 42f);
             RoomShell(service, "LOC12 · Khu C", BasementLevel, b1Height, 14.5f, 34.5f, 35f, 49f, westDoor: 42f);
-            // Solid impenetrable G06 security door collider (isStatic: false so Umbra Occlusion NEVER blocks view through wire-glass into LOC12!)
+            // Solid impenetrable G06/G07 security door collider + leaf (toggled cleanly by GateService.G07!)
             var g06Col = Box("LOC12 · Cửa khóa ngoài G06", new(14.5f, BasementLevel + 1.25f, 42.0f), new(.18f, 2.50f, 1.84f), Mat("MetalOld"), service, solid: true, isStatic: false);
             if (art)
             {
                 g06Col.GetComponent<Renderer>().enabled = false;
-                staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_GlazedSecurityDoor", service, new Vector3(14.5f, BasementLevel, 42.0f), 90f, pairRB: true, scale: new Vector3(0.76f, 0.90f, 1f), castShadows: false));
+                var secDoor = PlaceBlenderModel("CTCC_ENV_GlazedSecurityDoor", g06Col.transform, new Vector3(0f, -1.25f, 0f), 90f, pairRB: false, scale: new Vector3(0.76f, 0.90f, 1f), castShadows: false);
+                foreach (var c in secDoor.GetComponentsInChildren<Collider>(true)) UnityEngine.Object.DestroyImmediate(c);
                 Sign("B1 Wing C Hazard Plaque", "Sign_B1_WingC_Warn", new Vector3(14.34f, BasementLevel + 2.48f, 42.0f), Vector3.left, new Vector2(1.55f, 0.38f), service, metalBacking: true);
                 // B1 Technical & Wing C Overhead MEP Pipe Racks, Booster Pump Skid & Fire Soot Storytelling!
                 staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_BoosterPumpSkid", service, new Vector3(8.95f, BasementLevel, 32.35f), 180f, pairRB: true, castShadows: false));
@@ -197,6 +212,136 @@ namespace CTCC.Editor
 
             // Core 03 §3.5 / W-Q03: Accessible B1 Exterior Observation Gallery (LOC11 north door -> North perimeter -> East sunken trench facing E05b!)
             BuildB1E05bObservationGallery(service);
+
+            // DEC-V46-P3 (CH07 LOC11): AN07 Glass Door, Tarnished Mirror (PZ10), 5 Firewall Bolts, Memory M Window Stage & Symbolic Key
+            if (multiScene) zones["LOC09"].region.loc12GateBlocker = g06Col;
+            CapsuleTarget("AN07_DOOR", "Cửa kính Khu C · Bàn giao G06 / Mốc thời gian PZ09 (AN07)",
+                new(14.18f, BasementLevel + 1.32f, 42.0f), new(.46f, 1.35f, 1.35f), service);
+
+            var mirrorRoot = Group("LOC11 · Gương ố đối chất (PT04 / PZ10)", service, new(12.50f, BasementLevel + 1.48f, 39.22f));
+            Box("Mirror frame back", new(0f, 0f, -.04f), new(1.42f, 1.72f, .06f), Mat("Wood"), mirrorRoot, solid: false);
+            Box("Mirror frame top", new(0f, .86f, 0f), new(1.48f, .07f, .10f), Mat("MetalOld"), mirrorRoot, solid: false);
+            Box("Mirror frame bottom", new(0f, -.86f, 0f), new(1.48f, .09f, .14f), Mat("MetalOld"), mirrorRoot, solid: false);
+            Box("Mirror frame left", new(-.71f, 0f, 0f), new(.07f, 1.72f, .10f), Mat("MetalOld"), mirrorRoot, solid: false);
+            Box("Mirror frame right", new(.71f, 0f, 0f), new(.07f, 1.72f, .10f), Mat("MetalOld"), mirrorRoot, solid: false);
+
+            var mirrorGlass = GameObject.CreatePrimitive(PrimitiveType.Quad);
+            mirrorGlass.name = "TarnishedMirrorGlass";
+            mirrorGlass.transform.SetParent(mirrorRoot, false);
+            mirrorGlass.transform.localPosition = new Vector3(0f, 0f, 0.015f);
+            mirrorGlass.transform.localRotation = Quaternion.Euler(0f, 180f, 0f);
+            mirrorGlass.transform.localScale = new Vector3(1.28f, 1.56f, 1f);
+            UnityEngine.Object.DestroyImmediate(mirrorGlass.GetComponent<Collider>());
+            Shader mirrorShader = Shader.Find("CTCC/TarnishedMirror") ?? Shader.Find("Universal Render Pipeline/Lit");
+            if (!AssetDatabase.IsValidFolder($"{Root}/Art/Materials"))
+                AssetDatabase.CreateFolder($"{Root}/Art", "Materials");
+            string mirrorMatPath = $"{Root}/Art/Materials/CTCC_TarnishedMirror.mat";
+            var mirrorMat = AssetDatabase.LoadAssetAtPath<Material>(mirrorMatPath);
+            bool createdMirrorMat = mirrorMat == null;
+            if (createdMirrorMat) mirrorMat = new Material(mirrorShader);
+            mirrorMat.shader = mirrorShader;
+            mirrorMat.name = "CTCC_TarnishedMirror";
+            mirrorMat.SetFloat("_CrackLevel", 0f);
+            mirrorMat.SetFloat("_Distortion", 0.25f);
+            mirrorMat.SetFloat("_ReflectionEcho", 0.65f);
+            mirrorMat.SetFloat("_ReducedMotion", 0f);
+            if (createdMirrorMat) AssetDatabase.CreateAsset(mirrorMat, mirrorMatPath);
+            else EditorUtility.SetDirty(mirrorMat);
+            var mirrorRenderer = mirrorGlass.GetComponent<Renderer>();
+            mirrorRenderer.sharedMaterial = mirrorMat;
+
+            var bolts = new GameObject[5];
+            Vector3[] boltOffsets =
+            {
+                new(-0.82f, 0.56f, 0.04f),
+                new(-0.82f, 0.00f, 0.04f),
+                new(-0.82f, -0.56f, 0.04f),
+                new(0.82f, 0.34f, 0.04f),
+                new(0.82f, -0.34f, 0.04f)
+            };
+            for (int bi = 0; bi < 5; bi++)
+            {
+                var bolt = Box($"PZ10_FirewallBolt_{bi + 1}", boltOffsets[bi], new(.14f, .07f, .07f), Mat("LiveTube"), mirrorRoot, solid: false);
+                bolts[bi] = bolt;
+            }
+            Lamp("LOC11 Tarnished Mirror Light", LightType.Point, new(12.50f, BasementLevel + 2.38f, 40.35f), 2.8f, 6.2f, new Color(.72f, .84f, .86f), service);
+            CapsuleTarget("CH07_MIRROR", "Gương ố hành lang Khu C · Đối chất (PT04 / PZ10)",
+                new(12.50f, BasementLevel + 1.48f, 39.42f), new(1.48f, 1.68f, .52f), service);
+
+            // Symbolic Key on mirror ledge (appears cleanly when PZ10 5/5 solved -> unlocks G07!)
+            var symKey = Group("LOC11 · Chìa khóa biểu tượng (G07)", mirrorRoot, new(0f, -.82f, .10f));
+            Box("Symbolic key bow", new(-.05f, .03f, 0f), new(.09f, .03f, .09f), Mat("Brass"), symKey, solid: false);
+            Box("Symbolic key shaft", new(.05f, .03f, 0f), new(.14f, .02f, .03f), Mat("Brass"), symKey, solid: false);
+            Lamp("Symbolic key glint", LightType.Point, new(0f, .18f, .16f), 1.6f, 2.2f, new Color(1.0f, .84f, .50f), symKey);
+            CapsuleTarget("CH07_SYMBOLIC_KEY", "Nhặt chiếc chìa khóa biểu tượng · Mở cửa Khu C (G07)",
+                new(12.50f, BasementLevel + 0.78f, 39.46f), new(.65f, .65f, .55f), service);
+            symKey.gameObject.SetActive(false);
+
+            // CH07 B03 Memory M Glass Window Stage (warm amber smoke glow + Lan silhouette behind glass inside LOC12)
+            var memWinStage = Group("LOC11 · CH07 Memory M Window Stage", service, new(15.45f, BasementLevel, 42.0f));
+            Lamp("CH07 M Fire Glow Behind Glass", LightType.Point, new(0.6f, 1.65f, 0f), 6.5f, 9.5f, new Color(1.0f, 0.46f, 0.16f), memWinStage);
+            if (art)
+            {
+                var lanWin = PlaceCharacterActor("CTCC_CHR_Lan", memWinStage, new Vector3(-0.32f, 0f, 0f), -90f, "CH07_M_LanWindow",
+                    isApparition: false, enableBlink: false, enableLipSync: false);
+                foreach (var c in lanWin.GetComponentsInChildren<Collider>(true)) UnityEngine.Object.DestroyImmediate(c);
+                ApplySilhouetteMaterialToCharacter(lanWin, new Color(1.0f, 0.72f, 0.40f, 0.90f), "CTCC_CH07_LanWindowSilhouette");
+            }
+            memWinStage.gameObject.SetActive(false);
+
+            // DEC-V46-P3 (CH08 LOC12): Quiet 12-Bed Isolation Ward Lights, Keepsakes, Bay's Sealed Bag (PT06), AN08 Final Desk & Calm Lan Echo
+            Lamp("LOC12 Bay 1 Quiet Light", LightType.Point, new(18.4f, BasementLevel + 2.55f, 42.0f), 2.4f, 11f, new Color(.78f, .86f, .90f), service);
+            Lamp("LOC12 Bay 2 Quiet Light", LightType.Point, new(24.4f, BasementLevel + 2.55f, 42.0f), 2.4f, 11f, new Color(.78f, .86f, .90f), service);
+            Lamp("LOC12 Bay 3 Quiet Light", LightType.Point, new(30.8f, BasementLevel + 2.55f, 42.0f), 3.1f, 11f, new Color(.94f, .86f, .72f), service);
+
+            // Quiet walk marker along 12 beds (Bé An C01 vignette & C01-C12 keepsake summary)
+            CapsuleTarget("CH08_WARD_WALK", "Dãy 12 giường Khu C · Kỷ vật C01–C12 (B01)",
+                new(19.2f, BasementLevel + 1.10f, 42.0f), new(1.65f, 1.35f, 2.15f), service);
+
+            // Bay's sealed bag resting firmly on a grounded bedside locker beside Bed 12 (PT06 + PROP-XK12 auto-added to R manifest)
+            var bayStand = Group("LOC12 · Tủ đầu giường 12 & Túi niêm phong ông Bảy (B02 / PT06)", service, new(31.85f, BasementLevel, 44.35f));
+            Box("Bed12 locker body", new(0f, .38f, 0f), new(.52f, .76f, .46f), Mat("MetalOld"), bayStand, solid: true);
+            Box("Bed12 locker top", new(0f, .775f, 0f), new(.56f, .03f, .50f), Mat("Wood"), bayStand, solid: false);
+            Box("Bay bag pouch", new(0f, .86f, 0f), new(.38f, .14f, .28f), Mat("KraftPaper"), bayStand, solid: false);
+            Box("Bay bag tag", new(0f, .94f, -.04f), new(.22f, .02f, .16f), Mat("Paper"), bayStand, solid: false);
+            CapsuleTarget("CH08_BAY_BAG", "Túi niêm phong của ông Bảy cạnh Giường 12 · Liên 02:50 (PT06 / PROP-XK12)",
+                new(31.85f, BasementLevel + 1.05f, 44.35f), new(.72f, .72f, .72f), service);
+
+            // AN08 Final Handover Desk at east end of LOC12 (clear of AP13 at x=31.8, z=42.0!)
+            var an08Desk = Group("LOC12 · Bàn Bàn Giao Cuối AN08 (CH08)", service, new(33.25f, BasementLevel, 42.0f));
+            Box("AN08 table top", new(0f, .84f, 0f), new(.92f, .08f, 1.92f), Mat("Wood"), an08Desk, solid: true);
+            Box("AN08 table base", new(0f, .42f, 0f), new(.82f, .80f, 1.76f), Mat("MetalOld"), an08Desk, solid: true);
+            var an08Props = Group("AN08 · Hồ sơ & Đèn bàn", an08Desk, new(0f, .88f, 0f));
+            Box("AN08 evidence stack", new(-.10f, .05f, .26f), new(.34f, .10f, .42f), Mat("KraftPaper"), an08Props, solid: false);
+            Box("AN08 final ledger", new(-.10f, .03f, -.28f), new(.36f, .05f, .44f), Mat("Paper"), an08Props, solid: false);
+            Box("AN08 desk lamp shade", new(.20f, .36f, -.65f), new(.20f, .14f, .20f), Mat("Brass"), an08Props, solid: false);
+            Lamp("AN08 warm desk light", LightType.Point, new(0f, .78f, -.35f), 3.4f, 5.5f, new Color(1.0f, .86f, .64f), an08Props);
+            CapsuleTarget("AN08_DESK", "Bàn Bàn Giao Cuối AN08 · Chốt hồ sơ & Lựa chọn kết cục (CH08)",
+                new(32.95f, BasementLevel + 1.12f, 42.0f), new(.92f, .95f, 1.75f), service);
+
+            CharacterActor ch08Lan = null;
+            if (art)
+            {
+                ch08Lan = PlaceCharacterActor("CTCC_CHR_Lan", service, new Vector3(32.55f, BasementLevel, 40.15f), -35f, "CH08_LanFinal",
+                    isApparition: false, enableBlink: false, enableLipSync: false);
+                foreach (var c in ch08Lan.GetComponentsInChildren<Collider>(true)) UnityEngine.Object.DestroyImmediate(c);
+                ApplySilhouetteMaterialToCharacter(ch08Lan, new Color(0.95f, 0.86f, 0.70f, 0.86f), "CTCC_CH08_LanFinalSilhouette");
+                ch08Lan.gameObject.SetActive(false);
+            }
+            CapsuleTarget("CH08_LAN_FINAL", "Nói chuyện lần cuối với Lan tại Khu C (B03)",
+                new(32.55f, BasementLevel + 1.15f, 40.15f), new(.82f, 1.65f, .82f), service);
+
+            if (multiScene)
+            {
+                var r09 = zones["LOC09"].region;
+                r09.ch07MirrorRenderer = mirrorRenderer;
+                r09.ch07MirrorFrame = mirrorRoot.gameObject;
+                r09.ch07FirewallBolts = bolts;
+                r09.ch07MemoryWindowStage = memWinStage.gameObject;
+                r09.ch07SymbolicKeyProp = symKey.gameObject;
+                r09.ch08An08DeskProps = an08Props.gameObject;
+                r09.ch08LanActor = ch08Lan;
+            }
             var cabinetProxy = Box("LOC10 · tủ khô", new(-.9f, BasementLevel + .94f, 39),
                 new(.6f, 1.88f, 1.36f), Mat("MetalOld"), service, solid: true);
             var panelProxy = Box("LOC09 · bảng điện", new(9.98f, BasementLevel + 1.37f, 34.5f),
@@ -694,6 +839,136 @@ namespace CTCC.Editor
                 Segment(a, door - halfWidth, 0, height);
                 Segment(door + halfWidth, b, 0, height);
                 Segment(door - halfWidth, door + halfWidth, 2.42f, height - 2.42f);
+            }
+        }
+
+        /// <summary>
+        /// DEC-V45-P2-DIEGETIC-REFACTOR-01 (P2-1): Authors 40 named, inspector-editable Transform anchors
+        /// into each additive ZoneRegion so HorrorExperienceDirector, HunterOrderlyAI, WorldStorytellingSystem,
+        /// and Diegetic 3D CH04/CH05 puzzle stations resolve coordinates from authored scene data rather than
+        /// scattered hardcoded Vector3 arrays.
+        /// </summary>
+        private void AuthorSceneAnchors()
+        {
+            if (!multiScene) return;
+
+            var groups = new Dictionary<string, Transform>(StringComparer.OrdinalIgnoreCase);
+            void AddAnchor(string zoneId, string anchorId, Vector3 worldPos, Vector3 forward)
+            {
+                if (!zones.TryGetValue(zoneId, out var slot) || slot == null) return;
+                if (!groups.TryGetValue(zoneId, out var parent))
+                {
+                    parent = Group("Anchors · SceneRegistry", slot.permanent);
+                    groups[zoneId] = parent;
+                }
+                var t = Group(anchorId, parent, worldPos);
+                if (forward.sqrMagnitude > 0.001f)
+                    t.rotation = Quaternion.LookRotation(forward.normalized, Vector3.up);
+                slot.sceneAnchors.Add(new SceneAnchorEntry { id = anchorId, point = t });
+            }
+
+            // 1. HorrorExperienceDirector 6 Threshold Hesitation Zones
+            AddAnchor("LOC02", SceneAnchorIds.ThreshLoc02Entry, new Vector3(4.0f, 0f, -8.25f), Vector3.forward);
+            AddAnchor("LOC03", SceneAnchorIds.ThreshRoom101, new Vector3(5.35f, 0f, 4.75f), Vector3.right);
+            AddAnchor("LOC03", SceneAnchorIds.ThreshStaffCorridor, new Vector3(0.05f, 0f, 1.35f), Vector3.forward);
+            AddAnchor("LOC04", SceneAnchorIds.ThreshEmergency, new Vector3(4.0f, 0f, 15.10f), Vector3.forward);
+            AddAnchor("LOC09", SceneAnchorIds.ThreshBasementB1, new Vector3(7.0f, -3.4f, 30.8f), Vector3.forward);
+            AddAnchor("LOC09", SceneAnchorIds.ThreshMorgue, new Vector3(4.25f, -3.4f, 39.4f), Vector3.left);
+
+            // 2. HunterOrderlyAI Floor 2 Orderly scheduled stops (LOC05)
+            AddAnchor("LOC05", SceneAnchorIds.AiOrdCorridor, new Vector3(4.0f, 4.0f, 40.4f), Vector3.back);
+            AddAnchor("LOC05", SceneAnchorIds.AiOrdPharmacy, new Vector3(5.8f, 4.0f, 36.8f), Vector3.right);
+            AddAnchor("LOC05", SceneAnchorIds.AiOrdWingBDoor, new Vector3(-0.8f, 4.0f, 36.6f), Vector3.left);
+
+            // 3. HunterOrderlyAI B1 Service (CH04) & CH05 Patrol Waypoints + Morgue Trace (LOC09)
+            AddAnchor("LOC09", SceneAnchorIds.AiB1Serv0, new Vector3(13.2f, -3.4f, 40.2f), Vector3.forward);
+            AddAnchor("LOC09", SceneAnchorIds.AiB1Serv1, new Vector3(13.4f, -3.4f, 44.2f), Vector3.back);
+            AddAnchor("LOC09", SceneAnchorIds.AiB1Serv2, new Vector3(12.6f, -3.4f, 42.2f), Vector3.left);
+            AddAnchor("LOC09", SceneAnchorIds.AiB1Serv3, new Vector3(8.8f, -3.4f, 42.8f), Vector3.right);
+
+            AddAnchor("LOC09", SceneAnchorIds.AiB1Ch05_0, new Vector3(13.2f, -3.4f, 40.2f), Vector3.forward);
+            AddAnchor("LOC09", SceneAnchorIds.AiB1Ch05_1, new Vector3(13.4f, -3.4f, 43.6f), Vector3.back);
+            AddAnchor("LOC09", SceneAnchorIds.AiB1Ch05_2, new Vector3(13.2f, -3.4f, 40.2f), Vector3.left);
+            AddAnchor("LOC09", SceneAnchorIds.AiB1Ch05_3, new Vector3(12.2f, -3.4f, 42.0f), Vector3.left);
+            AddAnchor("LOC09", SceneAnchorIds.AiB1Ch05_4, new Vector3(9.1f, -3.4f, 42.0f), Vector3.back);
+            AddAnchor("LOC09", SceneAnchorIds.AiB1Ch05_5, new Vector3(9.1f, -3.4f, 34.6f), Vector3.forward);
+            AddAnchor("LOC09", SceneAnchorIds.AiB1Ch05_6, new Vector3(9.1f, -3.4f, 42.0f), Vector3.right);
+            AddAnchor("LOC09", SceneAnchorIds.AiB1Ch05_7, new Vector3(12.2f, -3.4f, 42.0f), Vector3.right);
+
+            AddAnchor("LOC09", SceneAnchorIds.AiMorgueTrace0, new Vector3(-0.2f, -3.4f, 41.15f), Vector3.right);
+            AddAnchor("LOC09", SceneAnchorIds.AiMorgueTrace1, new Vector3(3.3f, -3.4f, 41.15f), Vector3.left);
+
+            // 4. Diegetic 3D CH04/CH05 Hardware Stations (LOC09)
+            AddAnchor("LOC09", SceneAnchorIds.BreakerPanelPz05, new Vector3(9.84f, BasementLevel + 1.37f, 34.5f), Vector3.left);
+            AddAnchor("LOC09", SceneAnchorIds.BlueprintTablePz07, new Vector3(7.4f, BasementLevel + 0.972f, 44.65f), Vector3.back);
+
+            // 4b. DEC-V46-P3 CH06/CH07/CH08 Anchors (LOC05/LOC08 & LOC09/LOC11/LOC12)
+            AddAnchor("LOC05", SceneAnchorIds.An06BayBox, new Vector3(6.77f, ArchiveLevel + 0.95f, 32.82f), Vector3.left);
+            AddAnchor("LOC05", SceneAnchorIds.AiCh06ChaseL3, new Vector3(1.2f, ArchiveLevel, 32.3f), Vector3.right);
+            AddAnchor("LOC09", SceneAnchorIds.An07WingCDoor, new Vector3(14.18f, BasementLevel + 1.32f, 42.0f), Vector3.right);
+            AddAnchor("LOC09", SceneAnchorIds.Ch07Mirror, new Vector3(12.50f, BasementLevel + 1.48f, 39.22f), Vector3.forward);
+            AddAnchor("LOC09", SceneAnchorIds.Ch07MemoryWindow, new Vector3(14.50f, BasementLevel + 1.40f, 42.0f), Vector3.right);
+            AddAnchor("LOC09", SceneAnchorIds.AiCh06ChaseB1, new Vector3(9.1f, BasementLevel, 37.5f), Vector3.forward);
+            AddAnchor("LOC09", SceneAnchorIds.Ch08BayBag, new Vector3(31.85f, BasementLevel + 0.90f, 44.35f), Vector3.left);
+            AddAnchor("LOC09", SceneAnchorIds.An08FinalDesk, new Vector3(33.25f, BasementLevel + 0.95f, 42.0f), Vector3.left);
+            AddAnchor("LOC09", SceneAnchorIds.Ch08LanEcho, new Vector3(32.55f, BasementLevel, 40.15f), new Vector3(-0.6f, 0f, 0.8f));
+
+            // 5. WorldStorytellingSystem 12 Environmental Traces + 2 Risk/Reward Batteries + 1 Tactical Pipe Lure
+            foreach (var trace in WorldStorytellingSystem.Traces)
+                AddAnchor(trace.ZoneId, trace.Id, trace.Position, Vector3.forward);
+            AddAnchor("LOC05", WorldStorytellingSystem.BatteryCh03Target, new Vector3(2.48f, 9.10f, 35.15f), Vector3.back);
+            AddAnchor("LOC09", WorldStorytellingSystem.BatteryCh04Target, new Vector3(9.45f, -2.35f, 39.25f), Vector3.left);
+            AddAnchor("LOC09", WorldStorytellingSystem.PipeLureLoc09Target, new Vector3(7.85f, -2.18f, 37.85f), Vector3.left);
+        }
+
+        private void ApplySilhouetteMaterialToCharacter(CharacterActor actor, Color rimColor, string assetName)
+        {
+            if (actor == null) return;
+            var silShader = Shader.Find("CTCC/ReceptionSilhouette");
+            if (silShader == null) return;
+            if (!AssetDatabase.IsValidFolder($"{Root}/Art/Materials"))
+                AssetDatabase.CreateFolder($"{Root}/Art", "Materials");
+            string matPath = $"{Root}/Art/Materials/{assetName}.mat";
+            var mat = AssetDatabase.LoadAssetAtPath<Material>(matPath);
+            bool created = mat == null;
+            if (created) mat = new Material(silShader);
+            mat.shader = silShader;
+            mat.name = assetName;
+            mat.SetTexture("_BaseMap", null);
+            mat.SetFloat("_Cutoff", 0f);
+            mat.SetFloat("_CullMode", (float)UnityEngine.Rendering.CullMode.Back);
+            mat.SetColor("_CoreColor", new Color(0.042f, 0.032f, 0.026f, 1f));
+            mat.SetColor("_WarmRimColor", rimColor);
+            mat.SetColor("_CoolRimColor", new Color(rimColor.r * 0.88f, rimColor.g * 0.90f, rimColor.b * 0.96f, 1f));
+            mat.SetFloat("_RimPower", 2.35f);
+            mat.SetFloat("_WarmRimStrength", 0.88f);
+            mat.SetFloat("_CoolRimStrength", 0.45f);
+            mat.SetFloat("_EdgeFeather", 0.16f);
+            mat.SetFloat("_Presence", rimColor.a);
+            mat.SetFloat("_Dissolve", 0.04f);
+            mat.SetFloat("_CounterCutY", 0.0f);
+            mat.SetFloat("_ReducedMotion", 0.0f);
+            mat.renderQueue = (int)UnityEngine.Rendering.RenderQueue.Transparent - 10;
+            if (created) AssetDatabase.CreateAsset(mat, matPath);
+            else EditorUtility.SetDirty(mat);
+
+            foreach (var rend in actor.GetComponentsInChildren<Renderer>(true))
+            {
+                string rn = rend.name ?? "";
+                if (rn.IndexOf("Eye", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                    rn.IndexOf("Teeth", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                    rn.IndexOf("Tongue", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                    rn.IndexOf("Brow", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                    rn.IndexOf("Lash", StringComparison.OrdinalIgnoreCase) >= 0)
+                {
+                    rend.gameObject.SetActive(false);
+                    continue;
+                }
+                int count = Mathf.Max(1, rend.sharedMaterials.Length);
+                var mats = new Material[count];
+                for (int m = 0; m < count; m++) mats[m] = mat;
+                rend.sharedMaterials = mats;
+                rend.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             }
         }
     }

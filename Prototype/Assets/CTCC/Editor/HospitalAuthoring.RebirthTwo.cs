@@ -21,6 +21,27 @@ namespace CTCC.Editor
             Debug.Log("CTCC_CH01_WORLD Authored LOC01–LOC03 and STAFF.");
         }
 
+        public static void UpdateB02Silhouette()
+        {
+            UpdateRegion("LOC02_Reception", region =>
+            {
+                MountB02ReceptionSilhouette(region);
+                var silLight = LightNamed(region, "Reception glass silhouette backlight");
+                silLight.transform.position = new Vector3(-0.32f, 2.02f, -0.58f);
+                silLight.intensity = 1.85f;
+                silLight.range = 4.2f;
+                silLight.color = new Color(0.68f, 0.78f, 0.72f);
+                if (region.lanSilhouettePoint != null)
+                {
+                    region.lanSilhouettePoint.position = new Vector3(0.56f, 0.06f, -1.54f);
+                    region.lanSilhouettePoint.rotation = Quaternion.Euler(0f, 122f, 0f);
+                }
+            });
+            AssetDatabase.SaveAssets();
+            EditorSceneManager.OpenScene(BootstrapSceneFile);
+            Debug.Log("CTCC_B02_SILHOUETTE Mounted B02_ReceptionSilhouette in LOC02_Reception.");
+        }
+
         private static void UpdateRegion(string file, Action<ZoneRegion> dress)
         {
             var stage = EditorSceneManager.OpenScene(Root + "/Scenes/" + file + ".unity");
@@ -92,11 +113,12 @@ namespace CTCC.Editor
 
         private static void DressRebirthCourtyard(ZoneRegion region)
         {
-            LightNamed(region, "Key below entry canopy").intensity = 5.4f;
+            // DEC-V39: Warm entry canopy focal destination clearly outshines foreground gatehouse porch!
+            LightNamed(region, "Key below entry canopy").intensity = 5.55f;
             var street = LightNamed(region, "Street wash at the gate");
-            street.intensity = 2.75f;
-            street.range = 13.5f;
-            LightNamed(region, "Gatehouse warm porch light").intensity = 1.75f;
+            street.intensity = 2.45f;
+            street.range = 13.2f;
+            LightNamed(region, "Gatehouse warm porch light").intensity = 1.24f;
             var canopy = Named(region.transform, "Canopy sodium cone").GetComponent<Renderer>();
             var beam = RebirthMaterial("CH01_CanopyBeam", ReferenceMaterial("BeamWarm"));
             beam.SetColor("_Tint", new Color(.94f, .76f, .46f, .056f));
@@ -139,6 +161,7 @@ namespace CTCC.Editor
             Contact(Target(region, "AN01"), new Vector3(ledger.max.x - .035f, ledger.max.y + .02f, ledger.center.z));
             MountAn01TurningPage(region, prop, ledger);
             MountAn01GlassHand(region);
+            MountB02ReceptionSilhouette(region);
             RefreshDiegeticB08Echo(region, ledger);
             var board = region.receptionBoard.GetComponent<Renderer>().bounds;
             Contact(Target(region, "BOARD"), board.center + Vector3.up * .04f);
@@ -156,7 +179,16 @@ namespace CTCC.Editor
                 EditorUtility.SetDirty(glaze);
                 countertop.sharedMaterial = glaze;
             }
-            LightNamed(region, "Reception glass silhouette backlight").intensity = 1.49f;
+            var silLight = LightNamed(region, "Reception glass silhouette backlight");
+            silLight.transform.position = new Vector3(-0.32f, 2.02f, -0.58f);
+            silLight.intensity = 1.85f;
+            silLight.range = 4.2f;
+            silLight.color = new Color(0.68f, 0.78f, 0.72f);
+            if (region.lanSilhouettePoint != null)
+            {
+                region.lanSilhouettePoint.position = new Vector3(0.56f, 0.06f, -1.54f);
+                region.lanSilhouettePoint.rotation = Quaternion.Euler(0f, 122f, 0f);
+            }
             region.lanVoiceAnchor.minDistance = 1.35f;
             region.lanVoiceAnchor.maxDistance = 11f;
         }
@@ -313,9 +345,9 @@ namespace CTCC.Editor
             foreach (var col in pageInst.GetComponentsInChildren<Collider>(true))
                 Object.DestroyImmediate(col);
 
-            var lit = Shader.Find("Universal Render Pipeline/Lit");
-            Material matR = CreateTurnPageMat("AN01_TurnPage_R", lit, "AN01_TurnPage_R.png", smooth: 0.08f);
-            Material matB = CreateTurnPageMat("AN01_TurnPage_B", lit, "AN01_TurnPage_B.png", smooth: 0.14f);
+            var turnShader = Shader.Find("CTCC/CloseUpHeroPBR") ?? Shader.Find("Universal Render Pipeline/Lit");
+            Material matR = CreateTurnPageMat("AN01_TurnPage_R", turnShader, "AN01_TurnPage_R.png", smooth: 0.08f);
+            Material matB = CreateTurnPageMat("AN01_TurnPage_B", turnShader, "AN01_TurnPage_B.png", smooth: 0.14f);
 
             foreach (var r in pageInst.GetComponentsInChildren<Renderer>(true))
             {
@@ -373,7 +405,7 @@ namespace CTCC.Editor
                 Object.DestroyImmediate(col);
 
             var lit = Shader.Find("Universal Render Pipeline/Lit");
-            Material skinMat = CreateSimplePropMat("AN01_GlassHand_Skin", lit, new Color(0.26f, 0.23f, 0.22f), smooth: 0.32f);
+            Material skinMat = CreateSimplePropMat("AN01_GlassHand_Skin", lit, new Color(0.46f, 0.41f, 0.38f), smooth: 0.36f);
             Material silMat = CreateSimplePropMat("AN01_GlassHand_Silhouette", lit, new Color(0.038f, 0.048f, 0.056f), smooth: 0.14f);
 
             foreach (var r in inst.GetComponentsInChildren<Renderer>(true))
@@ -385,6 +417,130 @@ namespace CTCC.Editor
 
             pivotGo.SetActive(false);
             region.an01GlassHand = pivotGo.transform;
+        }
+
+        private static void MountB02ReceptionSilhouette(ZoneRegion region)
+        {
+            if (region == null) return;
+            foreach (var old in region.transform.GetComponentsInChildren<Transform>(true)
+                .Where(t => t != null && t.name == "B02_ReceptionSilhouette").ToArray())
+            {
+                if (old != null) Object.DestroyImmediate(old.gameObject);
+            }
+            region.b02Silhouette = null;
+
+            string fbxPath = Models + "CTCC_CHR_Lan.fbx";
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(fbxPath);
+            if (prefab == null)
+            {
+                Debug.LogWarning("CTCC_B02_SILHOUETTE: CTCC_CHR_Lan.fbx not found; skipping B02 silhouette mount.");
+                return;
+            }
+
+            var silShader = Shader.Find("CTCC/ReceptionSilhouette");
+            if (silShader == null)
+                throw new InvalidOperationException("Missing CTCC/ReceptionSilhouette shader.");
+
+            if (!AssetDatabase.IsValidFolder($"{Root}/Art/Materials"))
+                AssetDatabase.CreateFolder($"{Root}/Art", "Materials");
+
+            Material EnsureSilMat(string matName, Texture2D alphaMap, float cutoff, CullMode cull)
+            {
+                string path = $"{Root}/Art/Materials/{matName}.mat";
+                var mat = AssetDatabase.LoadAssetAtPath<Material>(path);
+                bool created = mat == null;
+                if (created) mat = new Material(silShader);
+                mat.shader = silShader;
+                mat.name = matName;
+                mat.SetTexture("_BaseMap", alphaMap);
+                mat.SetFloat("_Cutoff", cutoff);
+                mat.SetFloat("_CullMode", (float)cull);
+                mat.SetColor("_CoreColor", new Color(0.004f, 0.006f, 0.008f, 1.0f));
+                mat.SetColor("_WarmRimColor", new Color(0.86f, 0.72f, 0.48f, 1.0f));
+                mat.SetColor("_CoolRimColor", new Color(0.54f, 0.70f, 0.66f, 1.0f));
+                mat.SetVector("_BacklightPosWS", new Vector4(-0.32f, 2.02f, -0.58f, 0f));
+                mat.SetVector("_LampPosWS", new Vector4(1.56f, 1.50f, -3.94f, 0f));
+                mat.SetFloat("_RimPower", 3.85f);
+                mat.SetFloat("_WarmRimStrength", 0.24f);
+                mat.SetFloat("_CoolRimStrength", 0.14f);
+                mat.SetFloat("_EdgeFeather", 0.11f);
+                mat.SetFloat("_Presence", 1.0f);
+                mat.SetFloat("_Dissolve", 0.0f);
+                mat.SetFloat("_CounterCutY", 1.02f);
+                mat.SetFloat("_ReducedMotion", 0.0f);
+                mat.renderQueue = (int)RenderQueue.Transparent - 10;
+                if (created) AssetDatabase.CreateAsset(mat, path);
+                else EditorUtility.SetDirty(mat);
+                return mat;
+            }
+
+            var hairAlpha = AssetDatabase.LoadAssetAtPath<Texture2D>($"{Root}/Art/Textures/LanHair_Color.png");
+            Material bodyMat = EnsureSilMat("CTCC_B02_ReceptionSilhouette", null, 0f, CullMode.Back);
+            Material hairMat = EnsureSilMat("CTCC_B02_ReceptionSilhouetteHair", hairAlpha, 0.035f, CullMode.Off);
+
+            Transform permParent = region.transform.Find("Physical continuity") ?? region.transform;
+            var holder = new GameObject("B02_ReceptionSilhouette") { layer = 2 }; // Ignore Raycast
+            holder.transform.SetParent(permParent, false);
+            holder.transform.position = new Vector3(0.56f, 0.06f, -1.54f);
+            holder.transform.rotation = Quaternion.Euler(0f, 122f, 0f);
+            // Tall, slender, gender-ambiguous standing presence (~1.78m + booth deck lift) so full shoulders,
+            // neck, and head command the hero center glass pane above the 1.44m wooden transom!
+            holder.transform.localScale = new Vector3(1.04f, 1.11f, 1.04f);
+
+            var inst = (GameObject)PrefabUtility.InstantiatePrefab(prefab, holder.transform);
+            PrefabUtility.UnpackPrefabInstance(inst, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
+            inst.transform.localPosition = Vector3.zero;
+            inst.transform.localRotation = Quaternion.identity;
+
+            foreach (var col in holder.GetComponentsInChildren<Collider>(true))
+                Object.DestroyImmediate(col);
+            foreach (var lg in holder.GetComponentsInChildren<LODGroup>(true))
+                Object.DestroyImmediate(lg);
+
+            // Keep STRICTLY the 3 outer silhouette envelope meshes: Body_LOD1, Uniform_LOD1, and full Hair_LOD0
+            // (preserving all 26 framing temple/crown hair-card ribbons so silhouette never reads bald!) —
+            // 0 Eyes, 0 Teeth, 0 Tongue, 0 HairClip, 0 colliders!
+            var keptNames = new System.Collections.Generic.HashSet<string>(StringComparer.Ordinal)
+            {
+                "Lan_Body_LOD1", "Lan_Hair_LOD0", "Lan_Uniform_LOD1"
+            };
+            foreach (var rend in holder.GetComponentsInChildren<Renderer>(true).ToArray())
+            {
+                if (rend == null) continue;
+                if (!keptNames.Contains(rend.gameObject.name))
+                {
+                    Object.DestroyImmediate(rend.gameObject);
+                    continue;
+                }
+                bool isHair = rend.gameObject.name.IndexOf("Hair", StringComparison.OrdinalIgnoreCase) >= 0;
+                var targetMat = isHair ? hairMat : bodyMat;
+                int slots = rend is SkinnedMeshRenderer smr && smr.sharedMesh != null
+                    ? Mathf.Max(1, smr.sharedMesh.subMeshCount)
+                    : Mathf.Max(1, rend.sharedMaterials.Length);
+                var arr = new Material[slots];
+                for (int s = 0; s < slots; s++) arr[s] = targetMat;
+                rend.sharedMaterials = arr;
+                rend.shadowCastingMode = ShadowCastingMode.Off;
+                rend.receiveShadows = false;
+                if (rend is SkinnedMeshRenderer keptSmr)
+                    keptSmr.updateWhenOffscreen = true;
+            }
+
+            foreach (var tf in holder.GetComponentsInChildren<Transform>(true))
+                tf.gameObject.layer = 2;
+
+            var clips = AssetDatabase.LoadAllAssetsAtPath(fbxPath)
+                .OfType<AnimationClip>()
+                .Where(c => !c.name.StartsWith("__preview__", StringComparison.Ordinal))
+                .ToArray();
+            var actor = holder.AddComponent<ReceptionSilhouetteActor>();
+            actor.idleClip = clips.FirstOrDefault(c => c.name.EndsWith("Lan_IdleDesk", StringComparison.Ordinal));
+            actor.stepClip = clips.FirstOrDefault(c => c.name.EndsWith("Lan_StepOut", StringComparison.Ordinal));
+            actor.silhouetteMaterialAsset = bodyMat;
+            actor.silhouetteHairMaterialAsset = hairMat;
+
+            holder.SetActive(false);
+            region.b02Silhouette = actor;
         }
 
         private static void RefreshDiegeticB08Echo(ZoneRegion region, Bounds ledger)
@@ -436,7 +592,7 @@ namespace CTCC.Editor
             if (!AssetDatabase.IsValidFolder($"{Root}/Art/Materials"))
                 AssetDatabase.CreateFolder($"{Root}/Art", "Materials");
 
-            Material MakeInkMat(string matName, string texName, Color tint, float wetGloss)
+            Material MakeInkMat(string matName, string texName, string orderTexName, Color tint, float wetGloss)
             {
                 string path = $"{Root}/Art/Materials/{matName}.mat";
                 var existing = AssetDatabase.LoadAssetAtPath<Material>(path);
@@ -448,6 +604,17 @@ namespace CTCC.Editor
                     var tex = AssetDatabase.LoadAssetAtPath<Texture2D>($"{Root}/Art/Textures/{texName}.png");
                     if (tex != null) mat.SetTexture("_BaseMap", tex);
                 }
+                if (!string.IsNullOrEmpty(orderTexName))
+                {
+                    string orderPath = $"{Root}/Art/Textures/{orderTexName}.png";
+                    if (AssetImporter.GetAtPath(orderPath) is TextureImporter oImp && oImp.sRGBTexture)
+                    {
+                        oImp.sRGBTexture = false;
+                        oImp.SaveAndReimport();
+                    }
+                    var orderTex = AssetDatabase.LoadAssetAtPath<Texture2D>(orderPath);
+                    if (orderTex != null) mat.SetTexture("_OrderMap", orderTex);
+                }
                 mat.SetColor("_BaseColor", tint);
                 mat.SetFloat("_Alpha", 0.0f);
                 mat.SetFloat("_InkBleed", 1.0f);
@@ -458,9 +625,9 @@ namespace CTCC.Editor
                 return mat;
             }
 
-            var trayA = MakeInkMat("CTCC_B08Echo_Tray_A", "EchoB08_Affirmed", new Color(0.95f, 0.96f, 0.98f, 0.96f), 0.34f);
-            var trayB = MakeInkMat("CTCC_B08Echo_Tray_B", "EchoB08_Unverified", new Color(0.96f, 0.93f, 0.88f, 0.96f), 0.36f);
-            var trayC = MakeInkMat("CTCC_B08Echo_Tray_C", "EchoB08_Refuted", new Color(0.98f, 0.94f, 0.92f, 0.98f), 0.42f);
+            var trayA = MakeInkMat("CTCC_B08Echo_Tray_A", "EchoB08_Affirmed", "EchoB08_Order_Affirmed", new Color(0.95f, 0.96f, 0.98f, 0.96f), 0.34f);
+            var trayB = MakeInkMat("CTCC_B08Echo_Tray_B", "EchoB08_Unverified", "EchoB08_Order_Unverified", new Color(0.96f, 0.93f, 0.88f, 0.96f), 0.36f);
+            var trayC = MakeInkMat("CTCC_B08Echo_Tray_C", "EchoB08_Refuted", "EchoB08_Order_Refuted", new Color(0.98f, 0.94f, 0.92f, 0.98f), 0.42f);
 
             if (trayRend != null) trayRend.sharedMaterial = trayC;
 
@@ -516,12 +683,27 @@ namespace CTCC.Editor
             if (nrm != null)
             {
                 mat.SetTexture("_BumpMap", nrm);
-                mat.SetFloat("_BumpScale", 0.42f);
+                // Restrained archival laid-paper normal (0.10-0.12) eliminates coarse burlap/cardboard pebble grain!
+                mat.SetFloat("_BumpScale", matName.EndsWith("_B") ? 0.10f : 0.12f);
                 mat.EnableKeyword("_NORMALMAP");
             }
             mat.SetColor("_BaseColor", Color.white);
             mat.SetFloat("_Smoothness", smooth);
             mat.SetFloat("_Metallic", 0f);
+            if (shader != null && shader.name == "CTCC/CloseUpHeroPBR")
+            {
+                mat.SetFloat("_MicroProfile", 4f); // Profile 4: Archival Paper & Ink
+                mat.SetFloat("_MicroStrength", 0.07f);
+                mat.SetFloat("_MicroScale", 118f);
+                mat.SetFloat("_MicroFadeStart", 1.1f);
+                mat.SetFloat("_MicroFadeEnd", 2.4f);
+                mat.SetFloat("_CavityStrength", 0.04f);
+                mat.SetFloat("_InkSpecBoost", 0.16f);
+                mat.SetFloat("_OcclusionStrength", 0.65f);
+                // Warm 3200K thin-paper backlit subsurface translucency so the desk lamp softly glows through the turning page!
+                mat.SetFloat("_Translucency", 0.48f);
+                mat.SetColor("_TranslucencyColor", new Color(1.0f, 0.80f, 0.48f, 1.0f));
+            }
             EditorUtility.SetDirty(mat);
             return mat;
         }

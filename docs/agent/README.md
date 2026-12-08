@@ -25,10 +25,10 @@ Với yêu cầu đi qua nhiều khâu, chọn skill theo đầu ra chính và c
 | --- | --- | --- |
 | [Core 01 Game Design](../01_Game_Design_Document.docx) | Vòng chơi, UX, phạm vi sản phẩm và mục tiêu chất lượng | §2 hệ thống chơi, §3 quản trị sản xuất, §6 hợp đồng trải nghiệm v3.6.2 |
 | [Core 02 Narrative](../02_Narrative_Bible.docx) | Canon, tri thức nhân vật, WR, ending và hậu đề | §1.3 CAN01–09, §2 timeline, §3 các chương/ending, §4 nhân vật, §§5–10 |
-| [Core 03 World & Architecture](../03_World_Architecture_Bible.docx) | Hình học R, mặt bằng 6 khối + B1 + `UT-01..05`, cao độ, tuyến sử dụng, xuất xứ vật chứng và tính thời kỳ | §§3.1–3.6, §6.1 W-Q01–07, §8 liên tục 2005/2012, `DEC-WORLD-01`, `DEC-WORLD-02` |
+| [Core 03 World & Architecture](../03_World_Architecture_Bible.docx) | Hình học R, mặt bằng 6 khối + B1 + `UT-01..05`, cao độ, tuyến sử dụng, xuất xứ vật chứng và tính thời kỳ | §§3.1–3.6, §6.1 W-Q01–07, §8 liên tục 2005/2012, `DEC-WORLD-01/02/03` |
 | [Core 04 Level & Chapter](../04_Level_Chapter_Design.docx) | Tuyến CH01–08, **nguồn walkthrough CH01 B01–B08 duy nhất**, trigger, checkpoint và hậu đề | §1, `CH01 / Walkthrough B01–B08`, heading từng chương và phần V3.1–V3.6.2 |
 | [Core 05 Art & Audio](../05_Art_Audio_Bible.docx) | Vật liệu, kit, lighting, cue/mixer/VO (82 dòng VO + 14 bark, WCAG AA `INNER_SUB_SILENT`), license | §§01–04 và phần V3.1–V3.6.2 |
-| [Core 06 Technical Design](../06_Technical_Design_Document.docx) | Module, schema, gate, giao dịch, save, 2 kênh phụ đề (`SilentThoughtSubtitle`), validator & kiểm kỹ thuật | §§01–04, hợp đồng Save v7 và phần V3.1–V3.6.2 |
+| [Core 06 Technical Design](../06_Technical_Design_Document.docx) | Module, schema, gate, giao dịch, save, 2 kênh phụ đề (`SilentThoughtSubtitle`), validator & kiểm kỹ thuật | §§01–04, Save v7, mục validator kích thước An Sinh và phần V3.1–V3.6.2 |
 | [Core 07 Production Database](../07_Production_Database.xlsx) | 28 sheet dữ liệu theo ID, master Dialogue (10+ cột `DEC-VO-01`) & Voice Bible, 77 quyết định, 100 task và 150 QA | Nhóm sheet theo bảng dưới (hoặc dùng `brief`/`search`) |
 
 | Việc đang làm | Sheet Core 07 mở theo nhu cầu |
@@ -51,7 +51,7 @@ Mã `DOCxx` trong đoạn cũ dùng bảng chuyển đổi Core 01 §4. Chẳng 
 
 ## Giải quyết chênh lệch giữa nguồn
 
-1. Đối chiếu Core sở hữu chủ đề và sổ [PROJECT-HANDBOOK.md](../reference/PROJECT-HANDBOOK.md) *(Phần II · Sổ Quyết định)* / `07/Decisions` theo ID. Áp dụng `DEC-V31-01–08`, `DEC-V32-01–05`, `DEC-V33-01–07`, `DEC-V331-01–02`, `DEC-NPR01-01–05`, `DEC-VO-01`, `DEC-V34-01–03`, `DEC-V35-01`, `DEC-V36-CH01-01`, `DEC-V361-CH01-01` và `DEC-WORLD-02` tại các điểm sửa. Đọc Chapter và Context từ `Dialogue` khi gặp ID cũ.
+1. Đối chiếu Core sở hữu chủ đề và sổ [PROJECT-HANDBOOK.md](../reference/PROJECT-HANDBOOK.md) *(Phần II · Sổ Quyết định)* / `07/Decisions` theo ID. Áp dụng `DEC-V31-01–08`, `DEC-V32-01–05`, `DEC-V33-01–07`, `DEC-V331-01–02`, `DEC-NPR01-01–05`, `DEC-VO-01`, `DEC-V34-01–03`, `DEC-V35-01`, `DEC-V36-CH01-01`, `DEC-V361-CH01-01` và `DEC-WORLD-02/03` tại các điểm sửa. Đọc Chapter và Context từ `Dialogue` khi gặp ID cũ.
 2. Nếu skill hoặc tài liệu liên quan đến task có chỉ dẫn mâu thuẫn hay lỗi thời, áp dụng quy định trong [AGENTS.md](../../AGENTS.md#nguồn-chân-lý--luồng-tra-cứu-nhanh-dual-audience-architecture). Dừng task và báo người dùng vị trí nguồn, nội dung bị lệch, căn cứ đối chiếu, ảnh hưởng và phương án xử lý.
 3. Khi thay đổi được chốt trong phạm vi, cập nhật nơi sở hữu ở Tầng 1 trước, đồng bộ các tham chiếu bị tác động theo ID, cập nhật `SHA256SUMS.txt`, rồi chạy **`build-reference` → `check` → `audit-docs`** đạt exit 0 trước khi bàn giao.
 

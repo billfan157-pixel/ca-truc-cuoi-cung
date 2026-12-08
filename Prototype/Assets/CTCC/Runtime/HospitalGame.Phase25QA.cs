@@ -1,3 +1,4 @@
+#if !CTCC_SHIPPING_BUILD
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -323,7 +324,7 @@ namespace CTCC
                 "P25-C: Closing Physical Inspector restores renderScale, DoF, and torch cleanly");
 
             // =========================================================================
-            // G) DIEGETIC DIRECT-SURFACE 3D F101 & AN02 (0 SIDEBAR DEFAULT!)
+            // G) DIEGETIC 3/4 LIVE-WARD F101 & AN02 (DEC-V47-F101-REBIRTH-01, 0 QUIZ!)
             // =========================================================================
             Apply(casework.Observe(ObservationRegistry.F101Sheet, player.Feet, "LOC03"), "P25 examine F101");
             Apply(casework.Observe(ObservationRegistry.StoppedClock0317, player.Feet, "LOC02"), "P25 examine clock");
@@ -331,39 +332,40 @@ namespace CTCC
             yield return WaitForApplied(casework.MarkObservationDetailAsync(ObservationRegistry.Bed4Card, CorroborationService.RakingDetailId, flippedBack: true), "P25 read AS-05B raking");
             Apply(casework.Observe(ObservationRegistry.ShiftGuide, player.Feet, "STAFF"), "P25 examine shift guide");
 
-            // Open DiegeticAn02Surface directly on Room 101's physical wall clipboard!
+            // Open DiegeticAn02Surface in live 3/4 Ward 101 handheld framing facing Bed 4!
             an02LargePrint = false;
-            an02Active = true;
-            an02SavedPose = player.CaptureCameraPose();
-            player.ExternalCameraControl = true;
-            Vector3 clipCenter = scene.f101WallRenderer != null ? scene.f101WallRenderer.bounds.center : new Vector3(5.736f, 1.365f, 5.50f);
-            an02CamTargetPos = clipCenter + new Vector3(0.49f, 0.006f, 0.28f);
-            an02CamTargetRot = Quaternion.LookRotation((clipCenter + new Vector3(0f, -0.004f, 0.28f) - an02CamTargetPos).normalized, Vector3.up);
+            an02Mode = An02PresentationMode.Ward101Handheld;
+            EnterAn02Clipboard3DImmediate();
             player.Eye.transform.SetPositionAndRotation(an02CamTargetPos, an02CamTargetRot);
-
+            an02Surface.UpdateAnchorForCamera(an02CamTargetPos, an02CamTargetRot);
             RenderAn02DirectSurface3D();
             RefreshControls();
             Require(IsAn02DirectSurfaceActive && ui.IsStandaloneOverlay && ActiveInputContext == InputContext.DiegeticAn02 &&
                     an02Surface.ActiveZoneCount >= 6,
-                $"P25-G: DiegeticAn02Surface renders directly on Room 101 F101 clipboard with 0 sidebar ({an02Surface.ActiveZoneCount} clickable 3D zones)");
+                $"P25-G: DiegeticAn02Surface renders live 3/4 Ward 101 F101 clipboard with wooden tool tray ({an02Surface.ActiveZoneCount} clickable 3D zones)");
 
-            // Click F101_ZERO directly on the 3D F101 surface -> blue ballpoint circle committed!
+            // Click F101_ZERO directly on the authentic 3D F101 paper -> blue ballpoint circle committed!
             Require(an02Surface.TriggerZoneById("MARK_ZERO"), "P25-G click MARK_ZERO on 3D paper");
             yield return Until(() => !busy && State.f101Annotations.MarkedHotspot(ObservationRegistry.F101Sheet) == F101Annotations.Zero,
                 "P25-G: Direct 3D F101 paper click marks F101_ZERO");
 
-            // Click neutral Option B on 3D paper + verify Esc preserves draft cleanly!
-            Require(an02Surface.TriggerZoneById("OPT_B"), "P25-G click OPT_B on 3D paper");
-            Require(reportDraft.Decision == FormStatus.Unverified, "P25-G: 3D checkbox selects neutral Option B");
+            // Pick up physical wooden Stamp B ("CHỜ KIỂM TRA") from tool tray + verify Esc preserves draft cleanly!
+            Require(an02Surface.TriggerZoneById("TOOL_STAMP_B"), "P25-G pick Stamp B from wooden tool tray");
+            Require(reportDraft.Decision == FormStatus.Unverified, "P25-G: Wooden Stamp B arms neutral Unverified decision");
 
-            // Enter 03:17 directly via 3D margin slip digit zones (0, 3, 1, 7) and submit!
+            // Write 03:17 directly into F101's authentic graphite margin line and submit!
+            an02Ex01Editing = true;
             ex01Digits[0] = 0; ex01Digits[1] = 3; ex01Digits[2] = 1; ex01Digits[3] = 7;
             RenderAn02DirectSurface3D();
+            ui.ClearTransientMessages();
             if (canCapture)
+            {
+                yield return null;
                 yield return CaptureQaShot("p25-an02-3d-surface");
-            Require(an02Surface.TriggerZoneById("EX01_SUBMIT"), "P25-G click EX01_SUBMIT on pinned 3D margin slip");
+            }
+            SubmitAn02Ex01Timecode();
             yield return Until(() => !busy && CorroborationService.IsCorroborated(State),
-                "P25-G: Pinned 3D margin slip commits EX01 03:17 cleanly");
+                "P25-G: Authentic F101 margin graphite pencil commits EX01 03:17 cleanly");
 
             // Exit without clearing draft -> restores camera & preserves reportDraft!
             ExitAn02Clipboard3D(clearDraft: false);
@@ -371,17 +373,17 @@ namespace CTCC
                     reportDraft.Decision == FormStatus.Unverified,
                 "P25-G: Esc exits DiegeticAn02Surface, releases sharpness guard, restores camera, and preserves F101Draft");
 
-            // Reopen and finish 2-step Sign N. H. Minh -> Red Stamp directly on the 3D F101 paper!
-            an02Active = true;
-            an02SavedPose = player.CaptureCameraPose();
-            player.ExternalCameraControl = true;
+            // Reopen and finish manual cursive Sign N. H. Minh -> Hold-to-Stamp directly on the 3D F101 paper!
+            EnterAn02Clipboard3DImmediate();
             player.Eye.transform.SetPositionAndRotation(an02CamTargetPos, an02CamTargetRot);
+            an02Surface.UpdateAnchorForCamera(an02CamTargetPos, an02CamTargetRot);
             RenderAn02DirectSurface3D();
-            Require(an02Surface.TriggerZoneById("SIGN_PREVIEW") && an02View == An02View.Preview, "P25-G step 0->1 Preview on 3D paper");
-            Require(an02Surface.TriggerZoneById("SIGN_NAME") && an02View == An02View.Confirm, "P25-G step 1->2 Sign N. H. Minh on 3D paper");
-            Require(an02Surface.TriggerZoneById("SIGN_STAMP"), "P25-G step 2->Commit Red Stamp on 3D paper");
+            Require(an02Surface.TriggerZoneById("TOOL_STAMP_B") && an02View == An02View.Preview, "P25-G step 0->1 Stamp B preview armed");
+            AdvanceManualSignature(1.0f, true);
+            Require(an02SignComplete && an02View == An02View.Confirm, "P25-G step 1->2 manual cursive Sign N. H. Minh completed");
+            CompleteManualStampNow();
             yield return Until(() => !busy && !IsAn02Clipboard3DActive && GateService.G01(State) && State.f101.revision == 1,
-                "P25-G: Direct 3D F101 2-step signing commits F101 cleanly and opens G01");
+                "P25-G: Direct 3D F101 manual sign + wooden stamp commits F101 cleanly and opens G01");
 
             // =========================================================================
             // I) PLAYER-FACING TEXT HYGIENE & 100-CYCLE MULTI-SYSTEM STRESS TEST
@@ -434,7 +436,7 @@ namespace CTCC
                 }
                 else
                 {
-                    an02Surface.Open(clipCenter, Image("F101"), ActiveVolume(), true, null);
+                    an02Surface.Open(player.Eye.transform.position, player.Eye.transform.rotation, Image("F101"), ActiveVolume(), true, null);
                     an02Surface.Close();
                 }
                 if ((c & 15) == 15) yield return null;
@@ -463,3 +465,4 @@ namespace CTCC
         }
     }
 }
+#endif

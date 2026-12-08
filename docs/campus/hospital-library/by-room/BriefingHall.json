@@ -1,0 +1,456 @@
+{
+  "roomType": "BriefingHall",
+  "itemCount": 11,
+  "presetCount": 0,
+  "recommendedPresets": [],
+  "items": [
+    {
+      "libId": "LIB-MEP-008",
+      "categoryCode": "LIB-MEP",
+      "categoryFolder": "04_MEP_Signage_Safety",
+      "subFamilyCode": "04B",
+      "subFamilyFolder": "04B_HVAC_Lighting_And_Plumbing",
+      "subFamilyViName": "Điều hòa, Chiếu sáng, Quạt & Bơm",
+      "subFamilyEnName": "HVAC, Lighting, Fans & Pumps",
+      "viName": "Dàn lạnh điều hòa treo tường (Split AC Indoor)",
+      "enName": "Wall-Mounted Split AC Indoor Unit",
+      "era": "2002-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_ArchMEP",
+      "subPart": "ACIndoorUnit",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_ArchMEP.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04B_HVAC_Lighting_And_Plumbing/LIB-MEP-008_ACIndoorUnit.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-MEP-008.png",
+      "mountType": "Wall",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward",
+        "Clinic",
+        "ER_Trauma",
+        "XRay",
+        "Surgery",
+        "DirectorOffice",
+        "BriefingHall",
+        "Lab"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Gắn cao 2,94–3,22 m trên tường đặc.",
+      "measuredSizeMeters": [
+        1.032,
+        0.442,
+        0.243
+      ],
+      "triangleCount": 1064,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_ArchMEP.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
+    },
+    {
+      "libId": "LIB-MEP-010",
+      "categoryCode": "LIB-MEP",
+      "categoryFolder": "04_MEP_Signage_Safety",
+      "subFamilyCode": "04B",
+      "subFamilyFolder": "04B_HVAC_Lighting_And_Plumbing",
+      "subFamilyViName": "Điều hòa, Chiếu sáng, Quạt & Bơm",
+      "subFamilyEnName": "HVAC, Lighting, Fans & Pumps",
+      "viName": "Bộ đèn tuýp huỳnh quang đôi T8 1,2 m có chóa",
+      "enName": "Twin T8 Fluorescent Ceiling Fixture",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_ENV_FluorescentFixture",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_ENV_FluorescentFixture.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04B_HVAC_Lighting_And_Plumbing/LIB-MEP-010_ENV_FluorescentFixture.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-MEP-010.png",
+      "mountType": "Ceiling",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward",
+        "Corridor",
+        "Reception",
+        "Clinic",
+        "Lab",
+        "ER_Trauma",
+        "Archive",
+        "BriefingHall"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        0.263,
+        0.096,
+        1.264
+      ],
+      "triangleCount": 2282,
+      "sourceBlend": "ArtSource/Blender/LOC03/CTCC_ENV_FluorescentFixture.blend",
+      "generatorScript": "tools/blender_assets/build_architecture.py"
+    },
+    {
+      "libId": "LIB-MEP-011",
+      "categoryCode": "LIB-MEP",
+      "categoryFolder": "04_MEP_Signage_Safety",
+      "subFamilyCode": "04B",
+      "subFamilyFolder": "04B_HVAC_Lighting_And_Plumbing",
+      "subFamilyViName": "Điều hòa, Chiếu sáng, Quạt & Bơm",
+      "subFamilyEnName": "HVAC, Lighting, Fans & Pumps",
+      "viName": "Quạt trần 3 cánh bệnh viện (chuẩn tái sử dụng)",
+      "enName": "Hospital 3-Blade Ceiling Fan",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_LOC02_CeilingFan",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_LOC02_CeilingFan.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04B_HVAC_Lighting_And_Plumbing/LIB-MEP-011_LOC02_CeilingFan.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-MEP-011.png",
+      "mountType": "Ceiling",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward",
+        "Reception",
+        "BriefingHall",
+        "Clinic"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Bản hero Cycles thay thế cho bản cũ CTCC_ENV_CeilingFan.",
+      "measuredSizeMeters": [
+        1.148,
+        0.531,
+        1.324
+      ],
+      "triangleCount": 2484,
+      "sourceBlend": "ArtSource/Blender/LOC02/CTCC_LOC02_CeilingFan.blend",
+      "generatorScript": "tools/blender_assets/loc02/build_hall_arch.py"
+    },
+    {
+      "libId": "LIB-MEP-013",
+      "categoryCode": "LIB-MEP",
+      "categoryFolder": "04_MEP_Signage_Safety",
+      "subFamilyCode": "04B",
+      "subFamilyFolder": "04B_HVAC_Lighting_And_Plumbing",
+      "subFamilyViName": "Điều hòa, Chiếu sáng, Quạt & Bơm",
+      "subFamilyEnName": "HVAC, Lighting, Fans & Pumps",
+      "viName": "Quạt cây đứng công nghiệp cánh xanh",
+      "enName": "Pedestal Standing Fan",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_AdminArchive",
+      "subPart": "PedestalStandFan",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_AdminArchive.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04B_HVAC_Lighting_And_Plumbing/LIB-MEP-013_PedestalStandFan.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-MEP-013.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "BriefingHall",
+        "Archive",
+        "Reception",
+        "Ward"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        0.48,
+        1.52,
+        0.44
+      ],
+      "triangleCount": 844,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_AdminArchive.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
+    },
+    {
+      "libId": "LIB-MEP-027",
+      "categoryCode": "LIB-MEP",
+      "categoryFolder": "04_MEP_Signage_Safety",
+      "subFamilyCode": "04D",
+      "subFamilyFolder": "04D_Signage_Posters_And_Clocks",
+      "subFamilyViName": "Áp phích BYT, Biển hiệu & Đồng hồ",
+      "subFamilyEnName": "MOH Posters, Wayfinding & Clocks",
+      "viName": "Khung Giấy khen Thành tích Bệnh viện An Sinh",
+      "enName": "Framed Hospital Commendation Certificate",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_ArchMEP",
+      "subPart": "WallPosterCert",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_ArchMEP.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04D_Signage_Posters_And_Clocks/LIB-MEP-027_WallPosterCert.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-MEP-027.png",
+      "mountType": "Wall",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "DirectorOffice",
+        "BriefingHall",
+        "AdminOffice"
+      ],
+      "researchRefs": [
+        "R78"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        0.69,
+        0.53,
+        0.028
+      ],
+      "triangleCount": 218,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_ArchMEP.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
+    },
+    {
+      "libId": "LIB-MEP-031",
+      "categoryCode": "LIB-MEP",
+      "categoryFolder": "04_MEP_Signage_Safety",
+      "subFamilyCode": "04D",
+      "subFamilyFolder": "04D_Signage_Posters_And_Clocks",
+      "subFamilyViName": "Áp phích BYT, Biển hiệu & Đồng hồ",
+      "subFamilyEnName": "MOH Posters, Wayfinding & Clocks",
+      "viName": "Đồng hồ treo tường kim quay bệnh viện",
+      "enName": "Hospital Analog Wall Clock",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_PROP_WallClock",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_PROP_WallClock.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04D_Signage_Posters_And_Clocks/LIB-MEP-031_PROP_WallClock.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-MEP-031.png",
+      "mountType": "Wall",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Reception",
+        "NurseStation",
+        "ER_Trauma",
+        "BriefingHall",
+        "DirectorOffice"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        0.444,
+        0.444,
+        0.123
+      ],
+      "triangleCount": 4016,
+      "sourceBlend": "ArtSource/Blender/LOC02/CTCC_PROP_WallClock.blend",
+      "generatorScript": "tools/blender_assets/build_props.py"
+    },
+    {
+      "libId": "LIB-ADMN-024",
+      "categoryCode": "LIB-ADMN",
+      "categoryFolder": "05_Admin_Archive_Office",
+      "subFamilyCode": "05D",
+      "subFamilyFolder": "05D_Briefing_Hall_And_Stage",
+      "subFamilyViName": "Hội trường giao ban & Sân khấu",
+      "subFamilyEnName": "Briefing Hall & Conference Stage",
+      "viName": "Bục phát biểu gỗ hội trường có micro cổ ngỗng",
+      "enName": "Briefing Hall Wooden Lectern Podium",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_PROP_BriefingPodium",
+      "subPart": "Podium",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_PROP_BriefingPodium.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/05_Admin_Archive_Office/05D_Briefing_Hall_And_Stage/LIB-ADMN-024_Podium.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ADMN-024.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "BriefingHall"
+      ],
+      "researchRefs": [
+        "R78"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        0.78,
+        1.388,
+        0.569
+      ],
+      "triangleCount": 860,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_PROP_BriefingPodium.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_campus_v2_equipment.py"
+    },
+    {
+      "libId": "LIB-ADMN-025",
+      "categoryCode": "LIB-ADMN",
+      "categoryFolder": "05_Admin_Archive_Office",
+      "subFamilyCode": "05D",
+      "subFamilyFolder": "05D_Briefing_Hall_And_Stage",
+      "subFamilyViName": "Hội trường giao ban & Sân khấu",
+      "subFamilyEnName": "Briefing Hall & Conference Stage",
+      "viName": "Khung phông nhung sân khấu & quốc huy/biểu trưng hội trường",
+      "enName": "Briefing Hall Pleated Velvet Backdrop Frame",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_PROP_BriefingPodium",
+      "subPart": "BannerFrame",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_PROP_BriefingPodium.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/05_Admin_Archive_Office/05D_Briefing_Hall_And_Stage/LIB-ADMN-025_BannerFrame.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ADMN-025.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "BriefingHall"
+      ],
+      "researchRefs": [
+        "R78"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        4.6,
+        2.43,
+        0.184
+      ],
+      "triangleCount": 1548,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_PROP_BriefingPodium.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_campus_v2_equipment.py"
+    },
+    {
+      "libId": "LIB-ADMN-026",
+      "categoryCode": "LIB-ADMN",
+      "categoryFolder": "05_Admin_Archive_Office",
+      "subFamilyCode": "05D",
+      "subFamilyFolder": "05D_Briefing_Hall_And_Stage",
+      "subFamilyViName": "Hội trường giao ban & Sân khấu",
+      "subFamilyEnName": "Briefing Hall & Conference Stage",
+      "viName": "Dãy ghế đệm hội trường giao ban 3 chỗ",
+      "enName": "3-Seat Cushioned Briefing Hall Bench",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_PROP_BriefingPodium",
+      "subPart": "MeetingRowBench",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_PROP_BriefingPodium.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/05_Admin_Archive_Office/05D_Briefing_Hall_And_Stage/LIB-ADMN-026_MeetingRowBench.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ADMN-026.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "SolidBox",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "BriefingHall"
+      ],
+      "researchRefs": [
+        "R78"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        1.56,
+        0.85,
+        0.5
+      ],
+      "triangleCount": 1512,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_PROP_BriefingPodium.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_campus_v2_equipment.py"
+    },
+    {
+      "libId": "LIB-ADMN-027",
+      "categoryCode": "LIB-ADMN",
+      "categoryFolder": "05_Admin_Archive_Office",
+      "subFamilyCode": "05D",
+      "subFamilyFolder": "05D_Briefing_Hall_And_Stage",
+      "subFamilyViName": "Hội trường giao ban & Sân khấu",
+      "subFamilyEnName": "Briefing Hall & Conference Stage",
+      "viName": "Bàn chủ tọa phủ nỉ xanh, ấm chén & biển chức danh",
+      "enName": "Green-Baize Presidium Conference Table",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_AdminArchive",
+      "subPart": "ConferenceTableSet",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_AdminArchive.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/05_Admin_Archive_Office/05D_Briefing_Hall_And_Stage/LIB-ADMN-027_ConferenceTableSet.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ADMN-027.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "BriefingHall"
+      ],
+      "researchRefs": [
+        "R78"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        2.44,
+        1.004,
+        0.92
+      ],
+      "triangleCount": 1196,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_AdminArchive.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
+    },
+    {
+      "libId": "LIB-ADMN-029",
+      "categoryCode": "LIB-ADMN",
+      "categoryFolder": "05_Admin_Archive_Office",
+      "subFamilyCode": "05B",
+      "subFamilyFolder": "05B_Desks_Seating_And_Offices",
+      "subFamilyViName": "Bàn ghế làm việc & Văn phòng",
+      "subFamilyEnName": "Office Desks, Seating & Cabinets",
+      "viName": "Chậu cây lưỡi hổ/cau cảnh trong nhà",
+      "enName": "Potted Indoor Hospital Palm/Snake-Plant",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_WardLife",
+      "subPart": "PottedIndoorPalm",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_WardLife.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/05_Admin_Archive_Office/05B_Desks_Seating_And_Offices/LIB-ADMN-029_PottedIndoorPalm.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ADMN-029.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Reception",
+        "DirectorOffice",
+        "BriefingHall",
+        "Corridor",
+        "ER_Trauma"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        0.809,
+        1.142,
+        0.809
+      ],
+      "triangleCount": 2052,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_WardLife.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
+    }
+  ]
+}

@@ -115,6 +115,8 @@ namespace CTCC
         private static readonly int IdAnchorVignette = Shader.PropertyToID("_CtccAnchorVignette");
         private static readonly int IdAnchorPulse = Shader.PropertyToID("_CtccAnchorPulse");
         private static readonly int IdAnchorTint = Shader.PropertyToID("_CtccAnchorTint");
+        private static readonly int IdB02Mist = Shader.PropertyToID("_CtccB02SilhouetteMist");
+        private static readonly int IdB02GlassPos = Shader.PropertyToID("_CtccB02SilhouetteGlassPos");
 
         // Key LOC02, LOC01 & North Corridor world anchors
         private static readonly Vector3 An01LedgerPos = new(1.61f, 1.16f, -3.40f);
@@ -135,16 +137,19 @@ namespace CTCC
         private static readonly Vector3 ShotCorridorStart = new(4.02f, 1.56f, -1.10f);
         private static readonly Vector3 ShotCorridorEnd = new(4.02f, 1.54f, -1.78f);
         private static readonly Vector3 ShotCorridorLook = new(4.02f, 1.52f, 13.50f);
+        private static readonly Vector3 ShotT08CorridorLook = new(4.02f, 2.04f, 13.50f);
 
         // Act 1 Shot 2: Close refractive frosted glass framing 3D pressing hand & looming silhouette (img_2.png)
         private static readonly Vector3 ShotGlassStart = new(2.68f, 1.74f, -3.20f);
         private static readonly Vector3 ShotGlassEnd = new(2.52f, 1.66f, -3.24f);
         private static readonly Vector3 ShotGlassLook = new(1.98f, 1.70f, -3.24f);
 
-        // Act 1 Shot 3: 3/4 Medium Angle OUTSIDE Misty Glass (22cm clear of Z=-2.82 pillar!) onto Lan under 3200K lamp (img_1.png!)
-        private static readonly Vector3 ShotLan34Eye = new(2.44f, 1.56f, -2.98f);
-        private static readonly Vector3 ShotLan34PushEye = new(2.36f, 1.55f, -3.02f);
-        private static readonly Vector3 ShotLan34Look = new(0.56f, 1.46f, -3.24f);
+        // Act 1 Shot 3: Rule-of-Thirds 3/4 Medium Angle through misty glass:
+        //   Green desk lamp (1.56,1.38,-3.94) framed in LEFT third (17cm clear of Z=-3.66 mullion),
+        //   Lan (0.52,1.44,-3.23) framed in RIGHT third (16cm clear of Z=-2.82 mullion) cleanly over window sill!
+        private static readonly Vector3 ShotLan34Eye = new(2.64f, 1.64f, -2.88f);
+        private static readonly Vector3 ShotLan34PushEye = new(2.56f, 1.63f, -2.92f);
+        private static readonly Vector3 ShotLan34Look = new(0.72f, 1.44f, -3.76f);
         private static readonly Vector3 ShotBoardTiltEye = new(2.54f, 1.48f, -2.96f);
         private static readonly Vector3 ShotEmptyChairEye = new(2.58f, 1.58f, -3.14f);
         private static readonly Vector3 ShotEmptyChairLook = new(0.56f, 1.46f, -3.24f);
@@ -223,7 +228,8 @@ namespace CTCC
         private Light entrySpillR;
         private Light receptionBounceB;
         private Light receptionFrontFillB;
-        private float baseDeskLampR, baseDeskLampB, baseEntrySpillR, baseReceptionBounceB, baseReceptionFrontFillB;
+        private Light glassSilBacklight;
+        private float baseDeskLampR, baseDeskLampB, baseEntrySpillR, baseReceptionBounceB, baseReceptionFrontFillB, baseGlassSilBacklight;
 
         // Temporary cutscene lighting & corridor blackout cache
         private readonly Light[] corridorWaveLights = new Light[3];
@@ -309,7 +315,7 @@ namespace CTCC
         public void InvalidateZoneLightCache()
         {
             lightsCached = false;
-            deskLampR = deskLampB = entrySpillR = receptionBounceB = receptionFrontFillB = null;
+            deskLampR = deskLampB = entrySpillR = receptionBounceB = receptionFrontFillB = glassSilBacklight = null;
             pageBonesRestCached = false;
         }
 
@@ -387,6 +393,8 @@ namespace CTCC
 
             try
             {
+                if (kind == AnchorTransitionKind.An01EnterB_T03)
+                    lanDirector?.ForceHideB02SilhouetteForCutscene();
                 if (qaFastPath)
                 {
                     yield return RunFastPath(profile, applyAsync, r => outcome = r);
@@ -496,6 +504,7 @@ namespace CTCC
             {
                 lanDirector.ExternalCutsceneOverride = true;
                 lanDirector.SuppressAmbientPenLoop = true;
+                lanDirector.ForceHideB02SilhouetteForCutscene();
             }
             if (scene?.LanActor != null) scene.LanActor.gameObject.SetActive(false);
             if (scene?.ReceptionGlassSilhouette != null) scene.ReceptionGlassSilhouette.SetActive(false);
@@ -823,35 +832,41 @@ namespace CTCC
             }
 
             // ---------------------------------------------------------------------
-            // SHOT 3 (16.5 -> 26.8s): 3/4 MEDIUM ANGLE THROUGH MISTY GLASS (img_1.png!)
-            //   Warm 3200K chiaroscuro half-face light + crisp eye catchlight on Lan ->
-            //   Lan speaks CH01-D03 & CH01-D05 -> 2.0s Dead Silence -> Pen Drop & Smooth Tilt to BOARD ->
-            //   Smooth Tilt-Up to EMPTY CHAIR TWIST -> Seamless EaseInOut 0.8s Cinemachine FPS Handoff!
+            // SHOT 3 (16.5 -> 26.8s): RULE-OF-THIRDS 3/4 MEDIUM ANGLE THROUGH MISTY GLASS
+            //   Green desk lamp anchored in LEFT third + Lan in RIGHT third under soft-shadowed 3200K Rembrandt chiaroscuro ->
+            //   Exact frame-synced subtitles for CH01-D03 & CH01-D05 -> Dead Silence -> Pen Drop & Tilt to BOARD ->
+            //   Empty Chair Twist -> Seamless EaseInOut 0.8s Cinemachine FPS Handoff!
             // ---------------------------------------------------------------------
             ui?.ClearTransientMessages();
             StageLanWritingAtDesk();
-            scene?.motion?.SetAnchorCorridorMultipliers(0.35f, 0.25f, 0.45f, 0.45f, 0.45f);
+            scene?.motion?.SetAnchorCorridorMultipliers(0.04f, 0.14f, 0.30f, 0.30f, 0.30f);
             scene?.motion?.SetAnchorFanOverride(0.20f);
 
-            // Chiaroscuro 3200K Rembrandt side-lighting matching img_1.png: suppress flat front/overhead fills,
-            // cast warm 3200K key light cleanly from Lan's right green desk-lamp side so opposite cheek falls into deep teal shadow!
-            if (deskLampB != null) deskLampB.intensity = baseDeskLampB * 1.45f;
-            if (receptionBounceB != null) receptionBounceB.intensity = baseReceptionBounceB * 0.14f;
-            if (receptionFrontFillB != null) receptionFrontFillB.intensity = baseReceptionFrontFillB * 0.08f;
-            SetReportAtmosphereMood(ambientScale: 0.28f, exposureDelta: -0.45f);
-            EnsureCinemaKeyLight(LightType.Spot, new Vector3(0.68f, 1.50f, -4.18f), new Vector3(0.52f, 1.48f, -3.24f),
-                new Color(1.0f, 0.74f, 0.40f), intensity: 3.6f, range: 4.2f, spotAngle: 44f);
+            // True Chiaroscuro 3200K Rembrandt half-face lighting: kill flat overhead/front/backlight fills so the glowing
+            // green desk lamp side rakes warm golden tungsten sharply across Lan's right cheek while her opposite cheek
+            // falls into deep moody night shadow!
+            if (deskLampB != null) deskLampB.intensity = baseDeskLampB * 2.15f;
+            if (glassSilBacklight != null) glassSilBacklight.intensity = baseGlassSilBacklight * 0.05f;
+            if (receptionBounceB != null) receptionBounceB.intensity = baseReceptionBounceB * 0.02f;
+            if (receptionFrontFillB != null) receptionFrontFillB.intensity = 0f;
+            SetReportAtmosphereMood(ambientScale: 0.08f, exposureDelta: -0.68f);
+            EnsureCinemaKeyLight(LightType.Spot, new Vector3(1.12f, 1.48f, -4.38f), new Vector3(0.50f, 1.44f, -3.22f),
+                new Color(1.0f, 0.70f, 0.30f), intensity: 9.2f, range: 3.6f, spotAngle: 34f, castSoftShadows: true);
 
-            // Preserve misty condensation streaks across reception glass for depth & realism (img_1.png)!
-            SetGlassOverride(0.42f, 0.26f, 0.32f);
-            SetGlassFrostAndHand(0.52f, 0f, 0f, mist: 0.56f, refractionOn: 1f);
+            // Preserve subtle vertical condensation streaks across reception glass for depth & realism
+            SetGlassOverride(0.36f, 0.22f, 0.28f);
+            SetGlassFrostAndHand(0.46f, 0f, 0f, mist: 0.44f, refractionOn: 1f);
             scene?.atmosphere?.ClearExteriorRainOverride();
-            scene?.atmosphere?.From("an01TubeIgnition", ReceptionTubePos, 0.88f);
+            scene?.atmosphere?.From("an01TubeIgnition", ReceptionTubePos, 0.84f);
 
             Quaternion lan34Rot = LookRot(ShotLan34Eye, ShotLan34Look);
-            SetActiveVcam(vcamB, ShotLan34Eye, lan34Rot, 38f, blendSec: 0f, noiseAmp: 0.28f, noiseFreq: 0.40f);
-            ApplyBokehDof(true, 0.72f, scene?.reportGrade, focalLength: 48f, aperture: 2.2f);
+            SetActiveVcam(vcamB, ShotLan34Eye, lan34Rot, 43.5f, blendSec: 0f, noiseAmp: 0.26f, noiseFreq: 0.38f);
+            ApplyBokehDof(true, 0.72f, scene?.reportGrade, focalLength: 45f, aperture: 2.4f);
             scene?.atmosphere?.SetPenWriting(true, LanDeskAudioPos, 1f, 0.10f);
+
+            Transform lanPenTr = scene?.LanActor?.receptionPen != null ? scene.LanActor.receptionPen.transform : null;
+            Vector3 lanPenBaseLocalPos = lanPenTr != null ? lanPenTr.localPosition : Vector3.zero;
+            Quaternion lanPenBaseLocalRot = lanPenTr != null ? lanPenTr.localRotation : Quaternion.identity;
 
             onBeatMarker?.Invoke("T03_S08_UNCANNY_LAN_REVEAL");
             for (float t = 0f; t < 2.45f && !skipRequested; t += CinemaDt())
@@ -860,47 +875,80 @@ namespace CTCC
                 ui?.Fade(veil, profile.VeilColor);
 
                 float k = Smooth(t / 2.45f);
-                scene?.motion?.SetAnchorCorridorMultipliers(Mathf.Lerp(0.35f, 0.58f, k), 0.22f, 0.50f, 0.50f, 0.50f);
-                scene?.motion?.SetAnchorFanOverride(Mathf.Lerp(0.20f, 0.85f, k));
+                // Keep overhead reception tube ultra-low (0.04 -> 0.07) so 3200K green desk lamp owns Lan's half-lit face!
+                scene?.motion?.SetAnchorCorridorMultipliers(Mathf.Lerp(0.04f, 0.07f, k), 0.14f, 0.32f, 0.32f, 0.32f);
+                scene?.motion?.SetAnchorFanOverride(Mathf.Lerp(0.20f, 0.82f, k));
 
-                // Frost thins to realistic misty condensation streaks while rack-focusing cleanly onto Lan (~1.95m)!
-                float frost = Mathf.Lerp(0.52f, 0.12f, Smooth(t / 1.45f));
-                SetGlassFrostAndHand(frost, 0f, 0f, mist: 0.50f, refractionOn: 1f);
-                SetAnchorVignette(Mathf.Lerp(0.26f, 0.14f, k), 0f, new Color(0.020f, 0.038f, 0.036f, 1f));
+                // Subtle organic hand-writing pen strokes across ledger before Lan pauses to look up!
+                if (lanPenTr != null)
+                {
+                    float writeAmp = 1f - Smooth((t - 1.95f) / 0.45f);
+                    float strokeX = Mathf.Sin(t * 14.5f) * 0.0055f * writeAmp;
+                    float strokeZ = Mathf.Cos(t * 9.2f) * 0.0040f * writeAmp;
+                    float tilt = Mathf.Sin(t * 11.8f) * 4.2f * writeAmp;
+                    lanPenTr.localPosition = lanPenBaseLocalPos + new Vector3(strokeX, 0f, strokeZ);
+                    lanPenTr.localRotation = lanPenBaseLocalRot * Quaternion.Euler(tilt, 0f, tilt * 0.65f);
+                }
 
-                Vector3 curEye = Vector3.Lerp(ShotLan34Eye, ShotLan34PushEye, k * 0.55f);
-                UpdateVcamPose(vcamB, curEye, LookRot(curEye, ShotLan34Look), Mathf.Lerp(38f, 35.5f, k));
-                ApplyBokehDof(true, Mathf.Lerp(0.72f, Vector3.Distance(curEye, ShotLan34Look), Smooth((t - 0.25f) / 1.45f)),
-                    scene?.reportGrade, focalLength: 50f, aperture: 2.2f);
+                // Frost clears smoothly into light misty glass while rack-focusing onto Lan (~2.15m)
+                float frost = Mathf.Lerp(0.46f, 0.08f, Smooth(t / 1.40f));
+                SetGlassFrostAndHand(frost, 0f, 0f, mist: 0.38f, refractionOn: 1f);
+                SetAnchorVignette(Mathf.Lerp(0.28f, 0.16f, k), 0f, new Color(0.018f, 0.032f, 0.030f, 1f));
+
+                Vector3 curEye = Vector3.Lerp(ShotLan34Eye, ShotLan34PushEye, k * 0.65f);
+                UpdateVcamPose(vcamB, curEye, LookRot(curEye, ShotLan34Look), Mathf.Lerp(43.5f, 40.5f, k));
+                ApplyBokehDof(true, Mathf.Lerp(0.72f, Vector3.Distance(curEye, new Vector3(0.52f, 1.44f, -3.23f)), Smooth((t - 0.25f) / 1.40f)),
+                    scene?.reportGrade, focalLength: 46f, aperture: 2.4f);
                 yield return null;
+            }
+            if (lanPenTr != null)
+            {
+                lanPenTr.localPosition = lanPenBaseLocalPos;
+                lanPenTr.localRotation = lanPenBaseLocalRot;
             }
             ui?.Fade(0f);
 
-            // Phase 3B: Lan pauses her pen, subtly lifts her eyes 3/4 through the misty glass (NO frontal mugshot!) & delivers VO!
+            // Phase 3B: 3-Beat Act 1 Master Performance (DEC-V39):
+            //   Beat 1 (CH01-D03): Pen pauses -> micro-blink -> crossfades cleanly to Lan_ReceptionListen
+            //                      -> head & eyes lift to warm-weary 3/4 eye contact with Minh (Duchenne AU6/AU7 eye-scrunch!)
+            //   Beat 2 (CH01-D05): Eye-lead glance down-right toward BOARD 0.22s BEFORE arm gestures with Lan_ReceptionBoard ->
+            //                      mid-line eyes return to direct haunted eye contact for the eerie 0.85s silent hold!
             if (!skipRequested)
             {
                 onBeatMarker?.Invoke("T03_S09_LAN_HAUNTING_LINE");
                 scene?.atmosphere?.SetPenWriting(false, Vector3.zero);
                 if (scene?.LanActor != null)
                 {
-                    scene.LanActor.PlayAction("Lan_IdleListen", 0.35f, restart: false);
+                    scene.LanActor.PlayAction("Lan_ReceptionListen", 0.42f, restart: false);
                     scene.LanActor.LookTarget = player.Eye.transform;
-                    scene.LanActor.GazeYawBias = -4f;
-                    scene.LanActor.GazePitchBias = 1.5f;
-                    scene.LanActor.SetExpression(0.18f, 0.10f, 0.04f); // Restrained subtle expression, zero uncanny mouth gape!
+                    scene.LanActor.GazeYawBias = -2.5f;
+                    scene.LanActor.GazePitchBias = 0.0f;
+                    scene.LanActor.SetExpression(0.28f, 0.14f, 0.06f);
+                    scene.LanActor.SetMicroExpression(browDown: 0.04f, eyeWide: 0.10f, eyeSquint: 0.18f);
                     scene.LanActor.TriggerMicroBlink();
                 }
-                voice?.SetLanMotif(true, 0.24f);
+                voice?.SetLanMotif(true, 0.22f);
 
-                yield return SpeakLanCutsceneLine34("CH01-D03", options, ShotLan34PushEye, ShotLan34Look, 35.5f, 34.2f, 3.8f);
+                yield return SpeakLanCutsceneLine34("CH01-D03", options, ShotLan34PushEye, ShotLan34Look, 40.5f, 39.4f, 3.6f);
                 if (!skipRequested)
                 {
+                    // Eye-lead beat: eyes glance down-right toward BOARD 0.22s BEFORE hand gestures!
                     if (scene?.LanActor != null)
                     {
-                        scene.LanActor.GazeYawBias = 0f;
                         scene.LanActor.TriggerMicroBlink();
+                        scene.LanActor.GazeYawBias = 14.5f;
+                        scene.LanActor.GazePitchBias = 7.5f;
+                        scene.LanActor.SetExpression(0.14f, 0.18f, 0.08f);
+                        scene.LanActor.SetMicroExpression(browDown: 0.10f, eyeWide: 0.04f, eyeSquint: 0.12f);
                     }
-                    yield return SpeakLanCutsceneLine34("CH01-D05", options, ShotLan34PushEye, ShotLan34Look, 34.2f, 33.0f, 3.8f);
+                    yield return WaitCinema(0.22f);
+
+                    onBeatMarker?.Invoke("T03_S09B_LAN_BOARD_GESTURE");
+                    if (scene?.LanActor != null)
+                        scene.LanActor.PlayAction("Lan_ReceptionBoard", 0.36f, restart: true);
+
+                    yield return SpeakLanCutsceneLine34("CH01-D05", options, ShotLan34PushEye, ShotLan34Look, 39.4f, 38.2f, 5.2f,
+                        onMidlineReturnEyeLock: true);
                 }
                 voice?.SetLanMotif(false);
                 ui?.ClearTransientMessages();
@@ -997,6 +1045,7 @@ namespace CTCC
             {
                 lanDirector.ExternalCutsceneOverride = true;
                 lanDirector.SuppressAmbientPenLoop = true;
+                lanDirector.ForceHideB02SilhouetteForCutscene();
             }
             onBeatMarker?.Invoke("T03_S01_LEDGER_MACRO");
             scene?.atmosphere?.From("an01DreadRiser", An01LedgerPos, 0.80f);
@@ -1111,8 +1160,8 @@ namespace CTCC
                     else
                     {
                         float pulse = Mathf.Sin(k * Mathf.PI);
-                        SetGlassFrostAndHand(pulse * 0.78f, pulse * 0.85f, k * 0.45f, mist: 0.55f, refractionOn: 1f);
-                        Stage3DGlassHand(pulse > 0.25f, pulse, k * 0.35f);
+                        SetGlassFrostAndHand(Mathf.Lerp(0.32f, 0.94f, pulse), pulse * 0.92f, k * 0.55f, mist: 0.55f, refractionOn: 1f);
+                        Stage3DGlassHand(pulse > 0.25f, pulse, k * 0.45f);
                         SetAnchorVignette(Mathf.Lerp(0.16f, 0.34f, k), 0.14f, new Color(0.018f, 0.034f, 0.046f, 1f));
                     }
                     yield return null;
@@ -1135,9 +1184,9 @@ namespace CTCC
                 scene?.atmosphere?.PulseAmbienceDip(3.2f, 0.16f);
                 SfxCaption(options, "[Cầu dao nổ]", 2.0f);
 
-                Quaternion corrRot = LookRot(ShotCorridorEnd, ShotCorridorLook);
+                Quaternion corrRot = LookRot(ShotCorridorEnd, ShotT08CorridorLook);
                 if (takeCamera)
-                    SetActiveVcam(vcamA, ShotCorridorEnd, corrRot, 52f, blendSec: 0.40f, noiseAmp: 0.42f, noiseFreq: 0.58f);
+                    SetActiveVcam(vcamA, ShotCorridorEnd, corrRot, 54f, blendSec: 0.40f, noiseAmp: 0.42f, noiseFreq: 0.58f);
 
                 bool exp1 = false, exp2 = false, exp3 = false, exp4 = false;
                 float s3Dur = takeCamera ? 3.85f : 1.35f;
@@ -1145,29 +1194,29 @@ namespace CTCC
                 {
                     float el = (t / s3Dur) * 3.85f;
 
-                    // 4 escalating ceiling ballast explosions far -> near (aligned with AN01_BreakerBlackoutHorror.wav!)
-                    if (!exp1 && el >= 0.32f)
+                    // 4 escalating ceiling ballast explosions emitted DIRECTLY from exposed ceiling fluorescent tubes (y=3.22m)!
+                    if (!exp1 && el >= 0.30f)
                     {
                         exp1 = true;
-                        corridorArcVfx?.TriggerFixtureExplosion(new Vector3(4.02f, 3.44f, 14.0f), 0.90f, false);
+                        corridorArcVfx?.TriggerFixtureExplosion(new Vector3(4.00f, 3.22f, 13.80f), 0.95f, false);
                         TriggerImpulse(CinemachineImpulseDefinition.ImpulseShapes.Explosion, new Vector3(0.04f, -0.06f, -0.05f), 0.22f);
                     }
-                    if (!exp2 && el >= 1.35f)
+                    if (!exp2 && el >= 1.30f)
                     {
                         exp2 = true;
-                        corridorArcVfx?.TriggerFixtureExplosion(new Vector3(4.02f, 3.44f, 9.8f), 1.05f, false);
+                        corridorArcVfx?.TriggerFixtureExplosion(new Vector3(4.00f, 3.22f, 10.60f), 1.15f, false);
                         TriggerImpulse(CinemachineImpulseDefinition.ImpulseShapes.Explosion, new Vector3(-0.07f, -0.09f, -0.08f), 0.26f);
                     }
                     if (!exp3 && el >= 2.38f)
                     {
                         exp3 = true;
-                        corridorArcVfx?.TriggerFixtureExplosion(new Vector3(4.02f, 3.44f, 5.4f), 1.25f, false);
+                        corridorArcVfx?.TriggerFixtureExplosion(new Vector3(4.00f, 3.22f, 4.75f), 1.35f, false);
                         TriggerImpulse(CinemachineImpulseDefinition.ImpulseShapes.Explosion, new Vector3(0.10f, -0.13f, -0.11f), 0.30f);
                     }
-                    if (!exp4 && el >= 3.30f)
+                    if (!exp4 && el >= 3.28f)
                     {
                         exp4 = true;
-                        corridorArcVfx?.TriggerFixtureExplosion(new Vector3(4.02f, 3.44f, 1.8f), 1.40f, heavyFinalArc: true);
+                        corridorArcVfx?.TriggerFixtureExplosion(new Vector3(4.00f, 3.22f, 1.85f), 1.50f, heavyFinalArc: true);
                         TriggerImpulse(CinemachineImpulseDefinition.ImpulseShapes.Explosion, new Vector3(-0.14f, -0.18f, -0.15f), 0.34f);
                     }
 
@@ -1179,20 +1228,20 @@ namespace CTCC
                     ApplyCorridorBandLightMultipliers(farM, midM, nearM);
 
                     // Keep distant red CẤP CỨU glowing intensely so wet floor casts crimson reflections like img_3.png!
-                    ScaleEmergencyRedLights(exp2 ? 2.45f : 1.55f);
+                    ScaleEmergencyRedLights(exp2 ? 2.55f : 1.65f);
 
-                    // Brief exposure spike right on each arc explosion, then plunging progressively deeper into darkness!
+                    // Crisp 0.09-0.12s HDR arc-flash exposure punch paired with the 135-210 ice-blue wall-strobe PointLight!
                     float arcFlash =
-                        (exp1 && el < 0.48f) ? 0.85f :
-                        (exp2 && el < 1.52f) ? 1.15f :
-                        (exp3 && el < 2.56f) ? 1.45f :
-                        (exp4 && el < 3.48f) ? 1.80f : 0f;
-                    float darkStep = (exp1 ? 0.26f : 0f) + (exp2 ? 0.26f : 0f) + (exp3 ? 0.26f : 0f) + (exp4 ? 0.22f : 0f);
+                        (exp1 && el < 0.41f) ? 0.95f :
+                        (exp2 && el < 1.42f) ? 1.25f :
+                        (exp3 && el < 2.51f) ? 1.55f :
+                        (exp4 && el < 3.42f) ? 1.90f : 0f;
+                    float darkStep = (exp1 ? 0.28f : 0f) + (exp2 ? 0.28f : 0f) + (exp3 ? 0.26f : 0f) + (exp4 ? 0.18f : 0f);
                     SetReportBlackoutExposure(darkStep, arcFlash);
 
                     if (takeCamera)
-                        UpdateVcamPose(vcamA, ShotCorridorEnd, corrRot, Mathf.Lerp(52f, 56f, Smooth(el / 3.85f)));
-                    SetAnchorVignette(Mathf.Lerp(0.18f, 0.50f, Smooth(el / 3.85f)), arcFlash > 0f ? 0.28f : 0.06f,
+                        UpdateVcamPose(vcamA, ShotCorridorEnd, corrRot, Mathf.Lerp(54f, 57f, Smooth(el / 3.85f)));
+                    SetAnchorVignette(Mathf.Lerp(0.18f, 0.52f, Smooth(el / 3.85f)), arcFlash > 0f ? 0.32f : 0.06f,
                         new Color(0.012f, 0.022f, 0.032f, 1f));
                     yield return null;
                 }
@@ -1319,7 +1368,8 @@ namespace CTCC
 
                 bool slamAudioFired = false;
                 bool impactFired = false;
-                const float slamDur = 2.50f;
+                // Hold +0.75s longer after latch recoil so the iron ring decays completely in the monsoon rain!
+                const float slamDur = 3.25f;
                 for (float t = 0f; t < slamDur && !skipRequested; t += CinemaDt())
                 {
                     float k = Smooth(t / slamDur);
@@ -1391,19 +1441,21 @@ namespace CTCC
             float baseFov = Mathf.Clamp(options.fov, 55f, 82f);
 
             // ---------------------------------------------------------------------
-            // SHOT 1 (0.0 -> 4.1s): Seamless POV Tilt-Down onto Ledger -> 100% Diegetic Wet Crimson Ink-Bleed!
-            //   Minh's real volumetric flashlight illuminates the paper fibers; phantom nib scratches & crosses out '0'!
+            // SHOT 1 (0.0 -> 4.1s): Seamless POV Tilt-Down onto Ledger -> 100% Diegetic Sequential Asymmetric Ink Cross-Out!
+            //   Minh's real volumetric flashlight illuminates paper fibers while Stroke 1 -> pause -> Stroke 2 cross out '0'
+            //   and DeskPen physically trembles & rolls 3.5cm sideways in sync with the phantom nib scratch!
             // ---------------------------------------------------------------------
             onBeatMarker?.Invoke("T10_S01_INK_BLEED");
             SaveDeskPenPose();
+            Vector3 penStartLocalPos = savedDeskPenPos + new Vector3(0.068f, -0.010f, -0.028f);
+            Quaternion penStartLocalRot = savedDeskPenRot * Quaternion.Euler(0f, 14f, 0f);
             if (scene?.ReceptionDeskPen != null && deskPenSaved)
             {
-                // Rest pen cleanly at outer margin of ledger so bleeding crimson ink & 'KÝ NHẬN' box stay 100% unobstructed!
-                scene.ReceptionDeskPen.localPosition = savedDeskPenPos + new Vector3(0.11f, -0.014f, -0.05f);
-                scene.ReceptionDeskPen.localRotation = savedDeskPenRot * Quaternion.Euler(0f, 18f, 0f);
+                scene.ReceptionDeskPen.localPosition = penStartLocalPos;
+                scene.ReceptionDeskPen.localRotation = penStartLocalRot;
             }
-            scene?.atmosphere?.From("an01PhantomNib", An01LedgerPos, 0.96f);
-            scene?.atmosphere?.PulseAmbienceDip(3.4f, 0.32f);
+            scene?.atmosphere?.From("an01PhantomNib", An01LedgerPos, 0.56f);
+            scene?.atmosphere?.PulseAmbienceDip(3.4f, 0.24f);
             SfxCaption(options, "[Tiếng ngòi bút cào giấy]", 2.0f);
 
             Quaternion ledgerRot = LookRot(ShotT10LedgerEye, An01LedgerPos);
@@ -1418,11 +1470,43 @@ namespace CTCC
             {
                 float dt = CinemaDt();
                 float k = Smooth(t / s1Dur);
-                // Organic capillary ink bleed from 0.0 -> 1.0 synchronized with phantom nib scratch!
-                float bleed = Smooth(Mathf.Clamp01((t - 0.35f) / Mathf.Max(0.4f, s1Dur - 0.70f)));
+                // Sequential 2-stroke cross-out timing driven cleanly into PerceptualEcho _OrderMap:
+                //   0.00..0.38s: base printed '0' + box darkens on paper
+                //   0.38..1.25s: Stroke 1 (asymmetric diagonal top-left -> bottom-right) draws across '0' (bleed 0.16 -> 0.56)
+                //   1.25..1.52s: brief eerie tension pause (bleed holds ~0.56)
+                //   1.52..2.58s: Stroke 2 (steeper raw slash + angry scratch across KÝ NHẬN) draws & soaks (bleed 0.56 -> 1.00)
+                float bleed;
+                if (t < 0.38f)
+                    bleed = Mathf.Lerp(0.04f, 0.16f, Smooth(t / 0.38f));
+                else if (t < 1.25f)
+                    bleed = Mathf.Lerp(0.16f, 0.56f, Smooth((t - 0.38f) / 0.87f));
+                else if (t < 1.52f)
+                    bleed = 0.56f;
+                else
+                    bleed = Mathf.Lerp(0.56f, 1.00f, Smooth((t - 1.52f) / 1.06f));
+
                 if (scene?.B08Echo != null)
-                    scene.B08Echo.SetExternalInkBleed(f101Branch, alpha: Mathf.Lerp(0.18f, 0.98f, Mathf.Clamp01(bleed * 1.4f)),
+                    scene.B08Echo.SetExternalInkBleed(f101Branch, alpha: Mathf.Lerp(0.28f, 0.98f, Mathf.Clamp01(bleed * 1.55f)),
                         bleed01: bleed, reducedMotion: false);
+
+                // Physical DeskPen shudders during BOTH phantom scratches and rolls 3.6cm sideways across the margin!
+                if (scene?.ReceptionDeskPen != null && deskPenSaved)
+                {
+                    bool stroke1Active = t >= 0.40f && t <= 1.24f;
+                    bool stroke2Active = t >= 1.54f && t <= 2.48f;
+                    float shakeEnv = stroke1Active ? Mathf.Sin(((t - 0.40f) / 0.84f) * Mathf.PI) * 0.80f
+                                   : stroke2Active ? Mathf.Sin(((t - 1.54f) / 0.94f) * Mathf.PI) * 1.15f : 0f;
+                    float rollP = Smooth(Mathf.Clamp01((t - 1.58f) / 0.98f));
+                    float vibX = Mathf.Sin(t * 78f) * 0.0024f * shakeEnv;
+                    float vibZ = Mathf.Cos(t * 94f) * 0.0020f * shakeEnv;
+                    float vibY = Mathf.Abs(Mathf.Sin(t * 62f)) * 0.0014f * shakeEnv;
+                    Vector3 rollShift = new(rollP * 0.036f, -rollP * 0.004f, -rollP * 0.016f);
+                    scene.ReceptionDeskPen.localPosition = penStartLocalPos + rollShift + new Vector3(vibX, vibY, vibZ);
+                    float rollSpin = rollP * 205f;
+                    float shakeYaw = Mathf.Sin(t * 68f) * 4.8f * shakeEnv;
+                    scene.ReceptionDeskPen.localRotation = penStartLocalRot * Quaternion.Euler(rollSpin, shakeYaw + rollP * 9f, -rollP * 4f);
+                }
+
                 if (takeCamera)
                 {
                     UpdateVcamPose(vcamA, ShotT10LedgerEye, ledgerRot, Mathf.Lerp(35f, 30.5f, k));
@@ -1447,7 +1531,7 @@ namespace CTCC
             if (!skipRequested)
             {
                 onBeatMarker?.Invoke("T10_S03_CORRIDOR_OVERTURE");
-                scene?.atmosphere?.From("an01Ch02Overture", NorthCorridorPos, 0.96f);
+                scene?.atmosphere?.From("an01Ch02Overture", NorthCorridorPos, 0.62f);
                 SaveEmergencyRedLights();
 
                 // Compute Minh's exact standing eye position at AP02 facing straight down the dark North Corridor!
@@ -1951,24 +2035,45 @@ namespace CTCC
 
         private IEnumerator SpeakLanCutsceneLine34(
             string lineId, VisitSettings options, Vector3 eyePos, Vector3 lookTarget,
-            float fovStart, float fovEnd, float maxWaitSeconds)
+            float fovStart, float fovEnd, float maxWaitSeconds, bool onMidlineReturnEyeLock = false)
         {
-            if (lineLookup == null || voice == null || scene?.LanActor == null) yield break;
+            if (lineLookup == null || voice == null || scene?.LanActor == null || scene?.LanVoiceAnchor == null) yield break;
             var (speaker, text) = lineLookup(lineId);
             if (string.IsNullOrWhiteSpace(text)) yield break;
 
+            // Lock exact wait window & subtitle duration to the real VO AudioClip length (prevents early cutoff & capture desync!)
+            float clipLen = voice.GetClipLength(lineId);
+            float waitCap = clipLen > 0.1f ? Mathf.Max(clipLen + 0.50f, 1.85f) : maxWaitSeconds;
+
             bool finished = false;
-            voice.Speak(lineId, speaker, text, scene.LanVoiceAnchor, scene.LanActor, onComplete: _ => finished = true);
+            voice.Speak(lineId, speaker, text, scene.LanVoiceAnchor, scene.LanActor, onComplete: _ => finished = true,
+                suppressHudCaption: true);
             string displayLine = string.IsNullOrWhiteSpace(speaker) ? text : $"{speaker}: {text}";
             if (options == null || options.captions)
-                ui?.Caption(displayLine, maxWaitSeconds + 0.5f, essential: true, aboveModal: true);
+                ui?.Caption(displayLine, waitCap + 1.2f, essential: true, aboveModal: true);
 
             Quaternion rot = LookRot(eyePos, lookTarget);
             float elapsed = 0f;
-            while (!finished && !skipRequested && elapsed < maxWaitSeconds)
+            bool returnedEyeLock = false;
+            while (!finished && !skipRequested && elapsed < waitCap)
             {
                 elapsed += CinemaDt();
-                float k = Smooth(Mathf.Clamp01(elapsed / Mathf.Max(0.4f, maxWaitSeconds)));
+                // Mid-line eye-contact return on CH01-D05: after gesturing toward BOARD, Lan brings her gaze
+                // calmly back onto Minh with quiet sorrow/concern for the haunting silent beat before she vanishes!
+                if (onMidlineReturnEyeLock && !returnedEyeLock && elapsed >= 1.48f)
+                {
+                    returnedEyeLock = true;
+                    if (scene?.LanActor != null)
+                    {
+                        scene.LanActor.TriggerMicroBlink();
+                        scene.LanActor.GazeYawBias = -1.0f;
+                        scene.LanActor.GazePitchBias = 0.0f;
+                        scene.LanActor.SetExpression(0.06f, 0.28f, 0.18f);
+                        scene.LanActor.SetMicroExpression(browDown: 0.16f, eyeWide: 0.02f, eyeSquint: 0.14f);
+                        scene.LanActor.PlayAction("Lan_ReceptionListen", 0.48f, restart: false);
+                    }
+                }
+                float k = Smooth(Mathf.Clamp01(elapsed / Mathf.Max(0.4f, waitCap)));
                 UpdateVcamPose(vcamB, eyePos, rot, Mathf.Lerp(fovStart, fovEnd, k));
                 yield return null;
             }
@@ -1988,7 +2093,8 @@ namespace CTCC
             if (lan.receptionPen != null) lan.receptionPen.SetActive(true);
             lan.LookTarget = null;
             lan.GazeYawBias = lan.GazePitchBias = 0f;
-            lan.SetExpression(0.10f, 0.12f, 0.04f);
+            lan.SetExpression(0.06f, 0.14f, 0.04f);
+            lan.SetMicroExpression(browDown: 0.20f, eyeWide: 0.0f, eyeSquint: 0.08f);
             lan.PlayAction("Lan_ReceptionWrite", 0.05f, restart: true);
         }
 
@@ -2119,13 +2225,19 @@ namespace CTCC
             }
         }
 
-        private void EnsureCinemaKeyLight(LightType type, Vector3 pos, Vector3 aimTarget, Color color, float intensity, float range, float spotAngle)
+        private void EnsureCinemaKeyLight(LightType type, Vector3 pos, Vector3 aimTarget, Color color, float intensity, float range, float spotAngle, bool castSoftShadows = false)
         {
             if (cinemaKeyLight == null)
             {
                 var go = new GameObject("AN01_CinemaKeyLight");
                 cinemaKeyLight = go.AddComponent<Light>();
-                cinemaKeyLight.shadows = LightShadows.None;
+            }
+            cinemaKeyLight.shadows = castSoftShadows ? LightShadows.Soft : LightShadows.None;
+            if (castSoftShadows)
+            {
+                cinemaKeyLight.shadowStrength = 0.86f;
+                cinemaKeyLight.shadowBias = 0.015f;
+                cinemaKeyLight.shadowNormalBias = 0.12f;
             }
             cinemaKeyLight.type = type;
             cinemaKeyLight.transform.position = pos;
@@ -2133,7 +2245,7 @@ namespace CTCC
             {
                 cinemaKeyLight.transform.rotation = LookRot(pos, aimTarget);
                 cinemaKeyLight.spotAngle = spotAngle;
-                cinemaKeyLight.innerSpotAngle = spotAngle * 0.45f;
+                cinemaKeyLight.innerSpotAngle = spotAngle * 0.42f;
             }
             cinemaKeyLight.color = color;
             cinemaKeyLight.intensity = intensity;
@@ -2543,6 +2655,8 @@ namespace CTCC
             Shader.SetGlobalFloat(IdAnchorVignette, 0f);
             Shader.SetGlobalFloat(IdAnchorPulse, 0f);
             Shader.SetGlobalVector(IdAnchorTint, Vector4.zero);
+            Shader.SetGlobalFloat(IdB02Mist, 0f);
+            Shader.SetGlobalVector(IdB02GlassPos, Vector4.zero);
         }
 
         private void ApplyBokehDof(bool active, float focusDist, Volume vol, float focalLength = 48f, float aperture = 2.4f)
@@ -2586,6 +2700,7 @@ namespace CTCC
                     case "Reception entry monsoon spill R": entrySpillR = l; break;
                     case "Reception GI bounce B": receptionBounceB = l; break;
                     case "Reception counter front fill B": receptionFrontFillB = l; break;
+                    case "Reception glass silhouette backlight": glassSilBacklight = l; break;
                 }
             }
         }
@@ -2597,6 +2712,7 @@ namespace CTCC
             if (entrySpillR != null) baseEntrySpillR = entrySpillR.intensity;
             if (receptionBounceB != null) baseReceptionBounceB = receptionBounceB.intensity;
             if (receptionFrontFillB != null) baseReceptionFrontFillB = receptionFrontFillB.intensity;
+            if (glassSilBacklight != null) baseGlassSilBacklight = glassSilBacklight.intensity;
         }
 
         private void RestoreLoc02LightBaselines()
@@ -2606,6 +2722,7 @@ namespace CTCC
             if (entrySpillR != null) entrySpillR.intensity = baseEntrySpillR;
             if (receptionBounceB != null) receptionBounceB.intensity = baseReceptionBounceB;
             if (receptionFrontFillB != null) receptionFrontFillB.intensity = baseReceptionFrontFillB;
+            if (glassSilBacklight != null) glassSilBacklight.intensity = baseGlassSilBacklight;
         }
 
         private IEnumerator WaitCinema(float seconds)

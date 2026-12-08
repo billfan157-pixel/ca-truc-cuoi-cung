@@ -2,7 +2,8 @@ param(
     [string]$Output = 'output\m2\windows',
     [switch]$SkipGenerate,
     [switch]$SkipBuild,
-    [switch]$Development
+    [switch]$Development,
+    [switch]$Shipping
 )
 
 $ErrorActionPreference = 'Stop'
@@ -93,7 +94,8 @@ if (!$SkipBuild) {
         '-logFile', $buildLog
     )
     if ($Development) { $buildArgs += '-ctcc-development' }
-    Write-Host "[M2] Building Windows x64 Player -> $exe ..."
+    if ($Shipping) { $buildArgs += '-ctcc-shipping' }
+    Write-Host "[M2] Building Windows x64 Player (Shipping=$Shipping) -> $exe ..."
     $rc = Invoke-CleanUnity -WorkDir $project -ArgsList $buildArgs
     if ($rc -ne 0 -or !(Select-String -LiteralPath $buildLog -Quiet -Pattern '^CTCC_BUILD ')) {
         Get-Content -LiteralPath $buildLog -Tail 60
@@ -109,6 +111,7 @@ if (!$SkipBuild) {
     $lines = @(
         "revision=$revision",
         "development=$Development",
+        "shipping=$Shipping",
         "unity=$version",
         "prototype_diff=$protoDiff",
         "assembly_sha256=$((Get-FileHash -LiteralPath $managed).Hash.ToLowerInvariant())"

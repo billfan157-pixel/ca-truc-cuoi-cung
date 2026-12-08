@@ -35,14 +35,14 @@ namespace CTCC
                 new("Đọc bản chép băng họp · E06a", Ch04Meeting),
             };
             if (State.chapter == "CH04")
-                choices.Add(new ActionChoice("Xem lịch đi xe thuốc (PZ04)", Ch04OrderlySchedule));
+                choices.Add(new ActionChoice("Xem lịch đẩy xe thuốc Khu B", Ch04OrderlySchedule));
             if (CanCompareInventoryTime())
                 choices.Add(new ActionChoice("Đối chiếu mốc 02:50", Ch04CompareInventoryTime));
             choices.Add(new("Rời phòng trực", CloseModal));
             string dutyPrompt = State.chapter == "CH05"
-                ? "Phòng trực Khu B (LOC06): có thể đối chiếu lại sổ bàn giao chìa E02, sổ trực đêm 02:58 E09 và băng họp E06a."
-                : State.Happened("PT01.presented") ? "Xuống cầu thang Cấp cứu, theo biển Kỹ thuật B1. (Quan sát tuyến xe thuốc hoặc đối chiếu phiếu buồng Khu B.)" : Line("CH04-D01");
-            ui.Show("PHÒNG TRỰC · TẦNG 2 (LOC06)", "Lịch trực và tủ hồ sơ", dutyPrompt,
+                ? "Phòng trực Khu B (tầng 2): có thể xem lại sổ bàn giao chìa khóa (E02), sổ trực đêm 02:58 (E09) và cuộn băng họp (E06a)."
+                : State.Happened("PT01.presented") ? "Xuống cầu thang Cấp cứu, theo biển Kỹ thuật tầng hầm B1. (Quan sát nhịp xe đẩy thuốc hoặc đối chiếu phiếu tình trạng buồng Khu B.)" : Line("CH04-D01");
+            ui.Show("PHÒNG TRỰC KHU B · TẦNG 2", "Lịch trực và tủ hồ sơ", dutyPrompt,
                 choices.ToArray(), CloseModal);
         }
 
@@ -66,20 +66,20 @@ namespace CTCC
                     ? orderlyAi.CurrentOrderlyStopLabel
                     : (rerouted ? "Quầy thuốc Khu B" : "Hành lang phòng trực");
                 string statusText = rerouted
-                    ? $"TRẠNG THÁI TUYẾN B (ĐÃ CẬP NHẬT ĐÚNG PHIẾU): Quầy thuốc Khu B (7s) ↔ Cửa Khu B (5.5s). Hành lang phòng trực đã thông suốt.\nVị trí xe hiện tại: {liveStop}."
-                    : $"TRẠNG THÁI TUYẾN A (MẶC ĐỊNH · 3 ĐIỂM DỪNG):\n" +
-                      "1. Hành lang phòng trực (dừng 5s) — chắn cửa nam phòng trực.\n" +
-                      "2. Quầy thuốc Khu B (dừng 6s) — hướng đông, mở trống hành lang.\n" +
-                      "3. Cửa Khu B (dừng 4.5s) — hướng tây, mở trống lối cầu thang Cấp cứu.\n" +
+                    ? $"TUYẾN HIỆN TẠI (ĐÃ CẬP NHẬT ĐÚNG PHIẾU): Quầy thuốc Khu B ↔ Cửa Khu B. Hành lang trước phòng trực đã thông suốt.\nVị trí xe hiện tại: {liveStop}."
+                    : $"LỊCH TRÌNH HIỆN TẠI (3 ĐIỂM DỪNG):\n" +
+                      "1. Hành lang phòng trực — chắn ngay cửa nam phòng trực.\n" +
+                      "2. Quầy thuốc Khu B — hướng đông, để trống hành lang.\n" +
+                      "3. Cửa Khu B — hướng tây, mở lối xuống cầu thang Cấp cứu.\n" +
                       $"Vị trí xe thuốc hiện tại: {liveStop}.\n\n" +
-                      "• Tuyến A (Quan sát nhịp): Chờ xe thuốc chuyển sang Quầy thuốc hoặc Cửa Khu B rồi đi qua hành lang, không cần sửa bất kỳ giấy tờ nào.\n" +
-                      "• Tuyến B (Đối chiếu phiếu buồng): Kiểm tra phiếu tình trạng buồng Khu B treo trên tường đông phòng trực để cập nhật đúng tuyến thực tế.";
+                      "• Cách 1 (Canh nhịp đi): Chờ xe thuốc lăn sang Quầy thuốc hoặc Cửa Khu B rồi lách qua hành lang, không cần đụng đến bảng trực.\n" +
+                      "• Cách 2 (Đối chiếu phiếu buồng): Kiểm tra phiếu tình trạng buồng Khu B treo trên tường đông phòng trực để cập nhật đúng tuyến thực tế.";
 
                 var choices = new List<ActionChoice>();
                 if (!rerouted)
                     choices.Add(new ActionChoice(hasSlip ? "Đối chiếu phiếu buồng để cập nhật tuyến xe" : "Mở bảng đối chiếu tuyến xe", Ch04WardStatusBoard));
                 choices.Add(new ActionChoice("Đặt lịch xuống", CloseModal));
-                ui.Show("BẢNG LỊCH XE THUỐC · PZ04", "Lịch đẩy xe thuốc Khu B", statusText, choices.ToArray(), CloseModal);
+                ui.Show("BẢNG LỊCH XE THUỐC · KHU B", "Lịch đẩy xe thuốc ca đêm", statusText, choices.ToArray(), CloseModal);
             }
 
             if (State.Happened("PZ04.ScheduleRead")) OpenModal();
@@ -100,7 +100,7 @@ namespace CTCC
                 if (!State.Happened("PZ04.ScheduleUpdated"))
                     choices.Add(new ActionChoice("Mở bảng đối chiếu tuyến xe", Ch04WardStatusBoard));
                 choices.Add(new ActionChoice("Đóng phiếu", CloseModal));
-                ui.Show("PHIẾU TÌNH TRẠNG BUỒNG · PZ04", "Dữ kiện buồng Khu B", copy, choices.ToArray(), CloseModal);
+                ui.Show("PHIẾU TÌNH TRẠNG BUỒNG · KHU B", "Dữ kiện buồng bệnh ca đêm", copy, choices.ToArray(), CloseModal);
             }
 
             if (State.Happened("PZ04.SlipRead")) OpenModal();
@@ -112,7 +112,7 @@ namespace CTCC
             bool rerouted = State.Happened("PZ04.ScheduleUpdated");
             bool hasSlip = State.Happened("PZ04.SlipRead");
             string hint = !rerouted && PuzzleService.ShouldShowFieldHint(State, "CH04-PU01")
-                ? "\n\nGợi ý: Đọc phiếu tình trạng buồng Khu B treo trên tường đông phòng trực (chỉ buồng hành lang Bắc trống từ 22:00), hoặc bỏ qua bảng để đi theo Tuyến A khi xe rời hành lang."
+                ? "\n\nGợi ý: Đọc phiếu tình trạng buồng Khu B treo trên tường đông phòng trực (chỉ buồng hành lang Bắc trống từ 22:00), hoặc rời bảng để canh nhịp khi xe rời hành lang."
                 : "";
             string copy = rerouted
                 ? "Bảng tình trạng buồng đã được đối chiếu đúng dữ kiện.\nMũi tên chỉ tuyến phía trên cửa nam phòng trực đã chuyển xanh: xe thuốc giữ tuyến Quầy thuốc Khu B ↔ Cửa Khu B, bỏ chốt hành lang phòng trực."
@@ -129,9 +129,9 @@ namespace CTCC
                         {
                             orderlyAi?.SyncState(State);
                             scene.atmosphere?.From("doorLatch", player.Feet + Vector3.up);
-                            if (Options.captions)
-                                ui.Caption("[Bảng tuyến xe thuốc đổi mũi tên xanh — xe đẩy chuyển sang giữ Quầy thuốc ↔ Cửa Khu B]", 5.5f, true);
-                            ui.Toast("ĐÃ CẬP NHẬT TUYẾN XE THUỐC · TUYẾN B", "Xe thuốc bỏ chốt hành lang phòng trực và đi giữa Quầy thuốc ↔ Cửa Khu B.", 5.5f);
+                            if (Options.sfxCaptions)
+                                ui.Caption("[Bảng tuyến xe thuốc đổi mũi tên xanh — xe đẩy chuyển sang giữ Quầy thuốc ↔ Cửa Khu B.]", 5.5f, false);
+                            ui.Toast("ĐÃ CẬP NHẬT TUYẾN XE THUỐC", "Xe thuốc bỏ chốt hành lang phòng trực và đi giữa Quầy thuốc ↔ Cửa Khu B.", 5.5f);
                             Ch04WardStatusBoard();
                         }
                         else
@@ -140,15 +140,15 @@ namespace CTCC
                             Ch04WardStatusBoard();
                         }
                     })));
-                choices.Add(new ActionChoice("Sửa sai hồ sơ: ghi toàn bộ Khu B đã xuất viện", () =>
+                choices.Add(new ActionChoice("Ghi khống toàn bộ Khu B đã xuất viện để kéo xe đi nơi khác", () =>
                     SaveCheckpoint(() => ChapterFour.AttemptUpdateOrderlySchedule(transaction, false), () =>
                     {
-                        ui.Caption("Không được sửa sai hồ sơ để mở đường — chỉ đối chiếu đúng dữ kiện thực hoặc chờ nhịp xe (Tuyến A).", 5f, true);
+                        ui.Caption("Tay Minh dừng lại trên bút — anh không thể lại ký khống lên danh sách bệnh nhân chỉ để mở lối. Hãy đối chiếu đúng phiếu hoặc canh nhịp xe.", 5.2f, true);
                         Ch04WardStatusBoard();
                     })));
             }
-            choices.Add(new ActionChoice(rerouted ? "Rời bảng (lối hành lang đã thông)" : "Bỏ qua bảng (chọn Tuyến A theo nhịp xe)", CloseModal));
-            ui.Show("BẢNG TÌNH TRẠNG BUỒNG · PZ04", "Đối chiếu tuyến xe thuốc", copy, choices.ToArray(), CloseModal);
+            choices.Add(new ActionChoice(rerouted ? "Rời bảng (lối hành lang đã thông)" : "Rời bảng (canh nhịp xe đi qua)", CloseModal));
+            ui.Show("BẢNG TÌNH TRẠNG BUỒNG · KHU B", "Đối chiếu tuyến xe thuốc", copy, choices.ToArray(), CloseModal);
         }
 
         private bool CanCompareInventoryTime() =>
@@ -181,13 +181,13 @@ namespace CTCC
                     Ch04DutyRoom();
                 }), State.Has(EvidenceRegistry.DutyOrders) && State.Has(EvidenceRegistry.DutyLog)));
             }
-            choices.Add(new ActionChoice(presented ? "Quay lại phòng trực (đã ghi PT01)" : "Đặt băng xuống", Ch04DutyRoom));
+            choices.Add(new ActionChoice(presented ? "Quay lại phòng trực (đã ghi nhận)" : "Đặt băng xuống", Ch04DutyRoom));
             ui.Show("BĂNG HỌP 08/2003 · BẢN LAN GIỮ (E06a)", "Bản chép cassette cá nhân",
                 $"[Tiếng kéo ghế, quạt trần quay đều]\n\n" +
                 $"• Vĩnh · {Line("CH04-D02")}\n\n" +
                 $"• Lan · {Line("CH04-D03")}\n\n" +
                 $"• Lan [im lặng 3 giây] · {Line("CH04-D04")}\n\n" +
-                "Lưu ý hồ sơ: E06a là băng cassette cá nhân của Lan, độc lập và không thay thế văn bản lệnh giữ khóa E06.",
+                "Nhãn giấy viết tay dán trên vỏ băng: Bản ghi âm riêng do điều dưỡng Trần Ngọc Lan cất giữ (08/2003).",
                 choices.ToArray(), Ch04DutyRoom);
         }
 
@@ -211,7 +211,16 @@ namespace CTCC
             string hint = !ChapterFour.MorguePower(mask) && PuzzleService.ShouldShowFieldHint(State, "CH04-PU02")
                 ? "\nGợi ý: Tắt nhánh Thang (3) để tổng tải không quá 4/4, rồi bật đồng thời Kho (2) + Kỹ thuật (1)."
                 : "";
-            ui.Show("B1 · KỸ THUẬT (PZ05)", "Phân bổ tải điện",
+            if (breakerPanel3D != null)
+            {
+                breakerPanel3D.Open(mask, ActiveVolume(), bit => SetServicePower(State.servicePower ^ bit));
+                ui.ShowInspectSidebar("TẦNG HẦM B1 · PHÒNG KỸ THUẬT", "Bảng phân bổ tải điện",
+                    $"Đồng hồ tải {ChapterFour.TotalLoad(mask)}/4\nTủ khô và khóa nhà xác dùng đồng thời hai nhánh Kho (2) và Kỹ thuật (1).{liftNote}{hint}",
+                    choices.ToArray(), CloseModal, onClose: () => breakerPanel3D?.Close(),
+                    inspectHint: "Nhấp trực tiếp vào từng cần gạt cầu dao 3D hoặc chọn nhánh ở bảng phải");
+                return;
+            }
+            ui.Show("TẦNG HẦM B1 · PHÒNG KỸ THUẬT", "Bảng phân bổ tải điện",
                 $"Đồng hồ tải {ChapterFour.TotalLoad(mask)}/4\nTủ khô và khóa nhà xác dùng đồng thời hai nhánh Kho (2) và Kỹ thuật (1).{liftNote}{hint}",
                 choices.ToArray(), CloseModal);
         }
@@ -223,18 +232,22 @@ namespace CTCC
             {
                 if (!ChapterFour.ValidPower(mask))
                 {
-                    ui.Caption("Quá tải (>4). Rơ-le ngắt, toàn bộ nhánh đã về Tắt.", 4.5f, true);
+                    breakerPanel3D?.TriggerOverloadFlash();
+                    horrorDirector?.TriggerPreScareDeadAir(0.85f);
+                    horrorDirector?.TriggerFlashlightEmiSag(0.68f, 1.15f);
+                    scene.atmosphere?.From("switchDeadBuzz", player.Feet + Vector3.up * 1.2f, 0.95f);
+                    ui.Caption("Quá tải (>4). Rơ-le nổ tách ngắt mạch, toàn bộ nhánh về Tắt — tiếng động vang ra hành lang B1!", 4.8f, true);
                     orderlyAi?.TriggerDistraction(player.Feet, 16f);
                 }
                 else if (ChapterFour.MorguePower(State.servicePower) && !wasMorgue)
                 {
-                    if (Options.captions)
-                        ui.Caption("[Tiếng rơ-le đóng mạch phía tiền sảnh Khu C — khóa điện nhà xác LOC10 mở]", 4.5f, true);
-                    ui.Toast("ĐÃ CẤP ĐIỆN NHÀ XÁC · PZ05", "Khóa điện nhà xác và tủ khô LOC10 đã mở (Kho + Kỹ thuật).", 5f);
+                    if (Options.sfxCaptions)
+                        ui.Caption("[Tiếng rơ-le đóng mạch phía tiền sảnh Khu C — khóa điện nhà xác mở.]", 4.5f, false);
+                    ui.Toast("ĐÃ CẤP ĐIỆN NHÀ XÁC", "Khóa điện nhà xác và tủ khô tầng hầm B1 đã mở (Kho + Kỹ thuật).", 5f);
                     orderlyAi?.TriggerDistraction(new Vector3(13.2f, -3.4f, 40.2f), 16f);
                 }
-                else if (Options.captions)
-                    ui.Caption("[Tiếng rơ-le bảng điện Kỹ thuật B1 kêu tách]", 2.8f);
+                else if (Options.sfxCaptions)
+                    ui.Caption("[Tiếng rơ-le bảng điện Kỹ thuật B1 kêu tách.]", 2.8f, false);
                 scene.atmosphere?.From("doorLatch", player.Feet);
                 Ch04PowerBoard();
             });
@@ -260,10 +273,11 @@ namespace CTCC
                         "3. Mẩu bìa cháy còn đọc được “Bảng theo dõi liều AS-05”. Dòng tay mất phần cuối; không xác định giờ tử vong từ vật này."))
             };
             if (!GateService.H05(State))
-                choices.Add(new ActionChoice("Đối chiếu phiếu L-13", () => ui.Show("ĐỐI CHIẾU · H05 (PZ06)", "Lan được tìm thấy trong Khu C",
+                choices.Add(new ActionChoice("Đối chiếu phiếu L-13", () => ui.Show("ĐỐI CHIẾU HỒ SƠ · PHIẾU L-13", "Lan được tìm thấy trong Khu C",
                     Line("CH04-D05"), new[] { new ActionChoice("Ghi nhận đối chiếu", () =>
                         SaveCheckpoint(() => ChapterFour.MatchRecovery(transaction), () =>
                         {
+                            horrorDirector?.TriggerEmotionalStillness("EMPATHY_CH04_LAN_L13_H05", 10.5f, playSorrowResonance: true);
                             voice?.RecordTranscriptOnly("CH04-D05", "Minh", Line("CH04-D05"));
                             Ch04Morgue();
                         })) }, Ch04Morgue), e04 && e07));
@@ -272,9 +286,9 @@ namespace CTCC
                     () => casework.RecordAsync("CH04-T06", player.Feet), Ch04LanPage)));
             choices.Add(new ActionChoice("Rời nhà xác", CloseModal));
             string missingHint = !GateService.H05(State) && (e04 ^ e07)
-                ? "\n\nCần đồng thời cả E04 (biên bản tiếp nhận 13 thi thể) và E07 (thẻ tên + phiếu vị trí L-13) mới đủ căn cứ xác thực H05."
+                ? "\n\nCần đọc đồng thời cả biên bản tiếp nhận 13 thi thể (E04) và gói di vật phiếu vị trí L-13 (E07) để đối chiếu đầy đủ."
                 : "";
-            ui.Show("B1 · NHÀ XÁC (LOC10)", "Tủ hồ sơ tiếp nhận",
+            ui.Show("TẦNG HẦM B1 · NHÀ XÁC", "Tủ hồ sơ tiếp nhận",
                 $"{(e04 ? "E04 · Đã chép hồ sơ tiếp nhận" : "E04 · Bản sao kèm danh mục của Bảy")}\n" +
                 (e07 ? "E07 · Đã chép thẻ và phiếu thu hồi" : "E07 · Thẻ và phiếu vị trí L-13 trong ngăn hồ sơ") + missingHint,
                 choices.ToArray(), CloseModal);
@@ -326,7 +340,7 @@ namespace CTCC
                 if (!string.IsNullOrEmpty(afterLine))
                     voice?.RecordTranscriptOnly("CH04-D07", "Minh", afterLine);
                 CloseModal();
-                ui.Toast("G04 ĐÃ MỞ · ĐIỂM NEO AN05", "Quay lại tầng 2 tới xe bệnh nhân AN05 ở sảnh Khu B.", 5.5f);
+                ui.Toast("LỐI SẢNH KHU B · TẦNG 2", "Quay lại tầng 2 tới chiếc xe đẩy bệnh nhân ngoài sảnh Khu B.", 5.5f);
             }
             ui.Show("NHÀ XÁC · SAU ĐỐI CHIẾU", "Lan", LineAtBeat("CH04-D06", 1, beat),
                 new[]

@@ -33,14 +33,20 @@ namespace CTCC
         }
 
         /// <summary>
-        /// Returns a multiplier in [0.34..1.00]: dark Layer R rooms get full calibrated key/rim;
-        /// bright Layer B fluorescent rooms pull local inspection lights down so highlights never wash out.
+        /// Returns a multiplier in [0.34..1.48]: pitch-dark Layer R rooms (lum &lt; 0.14) receive an adaptive
+        /// scotopic reading lift so aged paper ink, kraft envelopes, and oxidized 3D props read effortlessly
+        /// with crisp contrast; bright Layer B fluorescent rooms pull local lights down to prevent washout.
         /// </summary>
         public static float AmbientCompensation(Vector3 worldPos)
         {
             float lum = EstimateRoomLuminance(worldPos);
-            float t = Mathf.InverseLerp(0.08f, 0.78f, lum);
-            return Mathf.Lerp(1.00f, 0.34f, t);
+            if (lum < 0.16f)
+            {
+                float darkT = 1f - Mathf.InverseLerp(0.03f, 0.16f, lum);
+                return Mathf.Lerp(1.04f, 1.26f, darkT);
+            }
+            float brightT = Mathf.InverseLerp(0.16f, 0.78f, lum);
+            return Mathf.Lerp(1.04f, 0.34f, brightT);
         }
 
         public static void ApplyPointRig(
@@ -55,16 +61,18 @@ namespace CTCC
             float invSqScale = clampedScale * clampedScale;
             float ambientFactor = AmbientCompensation(stageWorldPos);
             float factor = invSqScale * ambientFactor;
+            // Subtle cool-sky grazing rim boost in dark R cleanly separates dark props & paper edges from shadow!
+            float rimBoost = ambientFactor > 1.08f ? Mathf.Lerp(1.0f, 1.32f, (ambientFactor - 1.08f) / 0.40f) : 1.0f;
 
             if (keyLight != null)
             {
                 keyLight.intensity = baseKeyIntensity * factor;
-                keyLight.range = Mathf.Max(0.45f, 1.45f * clampedScale);
+                keyLight.range = Mathf.Max(0.45f, 1.55f * clampedScale);
             }
             if (rimLight != null)
             {
-                rimLight.intensity = baseRimIntensity * factor;
-                rimLight.range = Mathf.Max(0.40f, 1.25f * clampedScale);
+                rimLight.intensity = baseRimIntensity * factor * rimBoost;
+                rimLight.range = Mathf.Max(0.40f, 1.35f * clampedScale);
             }
         }
 

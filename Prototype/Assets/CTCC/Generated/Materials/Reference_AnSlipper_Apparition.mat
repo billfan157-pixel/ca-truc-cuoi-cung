@@ -41,7 +41,7 @@ Material:
     - _BumpScale: 0.68
     - _Cutoff: 0
     - _Desaturate: 0.12
-    - _RimPower: 2.55
+    - _RimPower: 3.15
     - _RimStrength: 0.28
     m_Colors:
     - _BaseColor: {r: 0.88, g: 0.72, b: 0.24, a: 1}

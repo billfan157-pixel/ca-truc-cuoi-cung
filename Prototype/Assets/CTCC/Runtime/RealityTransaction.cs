@@ -19,14 +19,32 @@ namespace CTCC
         public Func<int> ReadCharge { get; set; }
         private bool savingAsync;
         private readonly List<TranscriptEntry> newDialogue = new();
+        private readonly List<string> newVisitEvents = new();
 
         public void RecordDialogue(TranscriptEntry entry) => newDialogue.Add(entry);
-        public bool HasPendingDialogue => newDialogue.Count != 0;
+        public bool HasPendingProgress => newDialogue.Count != 0 || newVisitEvents.Count != 0;
 
-        private int IncludePendingDialogue(Investigation proposed)
+        public bool HasVisitEvent(string id) => Current.Happened(id) || newVisitEvents.Contains(id);
+
+        public void RecordVisitEvent(string id)
         {
-            proposed.transcript.AddRange(newDialogue);
-            return newDialogue.Count;
+            if (!HasVisitEvent(id)) newVisitEvents.Add(id);
+        }
+
+        private (int Dialogue, int Events) IncludePendingProgress(Investigation proposed, bool newVisit = false)
+        {
+            if (!newVisit)
+            {
+                proposed.transcript.AddRange(newDialogue);
+                foreach (string id in newVisitEvents) proposed.Remember(id);
+            }
+            return (newDialogue.Count, newVisitEvents.Count);
+        }
+
+        private void RemoveSavedProgress((int Dialogue, int Events) included)
+        {
+            newDialogue.RemoveRange(0, included.Dialogue);
+            newVisitEvents.RemoveRange(0, included.Events);
         }
 
         public RealityTransaction(HospitalScene scene, AtomicSaves saves)
@@ -61,7 +79,7 @@ namespace CTCC
                 Revert(landing, previousPoses);
                 return CommitResult.Obstructed;
             }
-            int included = newVisit ? newDialogue.Count : IncludePendingDialogue(proposed);
+            var included = IncludePendingProgress(proposed, newVisit);
             try { saves.Write(SaveSlot.Auto, proposed); }
             catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
             {
@@ -70,7 +88,7 @@ namespace CTCC
                 return CommitResult.SaveUnavailable;
             }
             Current = proposed;
-            newDialogue.RemoveRange(0, included);
+            RemoveSavedProgress(included);
             if (changedF101) scene.PresentF101(Current.layer == Reality.B, Current.f101.current);
             Committed?.Invoke(Current);
             return CommitResult.Applied;
@@ -113,7 +131,7 @@ namespace CTCC
                     return CommitResult.Obstructed;
                 }
 
-                int included = IncludePendingDialogue(proposed);
+                var included = IncludePendingProgress(proposed);
                 try { await Task.Run(() => saves.Write(SaveSlot.Auto, proposed, afterFlush)); }
                 catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
                 {
@@ -123,7 +141,7 @@ namespace CTCC
                 }
 
                 Current = proposed;
-                newDialogue.RemoveRange(0, included);
+                RemoveSavedProgress(included);
                 if (changedF101) scene.PresentF101(Current.layer == Reality.B, Current.f101.current);
                 Committed?.Invoke(Current);
                 return CommitResult.Applied;
@@ -146,7 +164,7 @@ namespace CTCC
             {
                 proposed.sequence = Current.sequence + 1;
                 proposed.torchSeconds = ReadCharge?.Invoke() ?? proposed.torchSeconds;
-                int included = IncludePendingDialogue(proposed);
+                var included = IncludePendingProgress(proposed);
                 try { await Task.Run(() => saves.Write(SaveSlot.Auto, proposed, afterFlush)); }
                 catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
                 {
@@ -154,15 +172,15 @@ namespace CTCC
                     return CommitResult.SaveUnavailable;
                 }
                 Current = proposed;
-                newDialogue.RemoveRange(0, included);
+                RemoveSavedProgress(included);
                 if (publishGameplay) Committed?.Invoke(Current);
                 return CommitResult.Applied;
             }
             finally { savingAsync = false; }
         }
 
-        public Task<CommitResult> SaveDialogueAsync() =>
-            HasPendingDialogue ? CommitEvidenceAsync(Current.Copy(), publishGameplay: false) : Task.FromResult(CommitResult.Applied);
+        public Task<CommitResult> SavePendingProgressAsync() =>
+            HasPendingProgress ? CommitEvidenceAsync(Current.Copy(), publishGameplay: false) : Task.FromResult(CommitResult.Applied);
 
         public SaveRead Inspect(SaveSlot slot) => saves.Read(slot, out _);
 
@@ -191,6 +209,7 @@ namespace CTCC
             }
             Current = proposed;
             newDialogue.Clear();
+            newVisitEvents.Clear();
             scene.motion?.ClearFanSlowdown();
             landing = checkpoint;
             Committed?.Invoke(Current);
@@ -204,7 +223,7 @@ namespace CTCC
             {
                 var snapshot = Current.Copy();
                 snapshot.torchSeconds = ReadCharge?.Invoke() ?? snapshot.torchSeconds;
-                IncludePendingDialogue(snapshot);
+                IncludePendingProgress(snapshot);
                 saves.Write(SaveSlot.Manual, snapshot);
                 return true;
             }

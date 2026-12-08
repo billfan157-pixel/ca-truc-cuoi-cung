@@ -77,6 +77,15 @@ namespace CTCC
         private Image whisperBacking;
         private Text whisperText;
 
+        // DEC-V43-AUDIO-UX-ID-01: Ultra-subtle bottom-left diegetic status micro-pip (ONLY visible during active focus/stealth/sanctuary/low-battery)
+        private RectTransform statusMicroRoot;
+        private CanvasGroup statusMicroGroup;
+        private Image statusMicroBacking;
+        private Image statusMicroBar;
+        private Text statusMicroText;
+        private string activeStatusMicroText = "";
+        private float statusMicroTargetAlpha;
+
         // Standalone 0-sidebar 3D overlay container (for Physical Inspector 2.0, Phone 3D, Envelope 3D, AN02 3D)
         private RectTransform standaloneRoot;
         private Text standaloneHintText;
@@ -93,6 +102,8 @@ namespace CTCC
         internal bool WorldMarkerVisible => worldMarkerRoot != null && worldMarkerRoot.gameObject.activeSelf;
         internal WorldMarkerKind ActiveWorldMarkerKind { get; private set; }
         internal bool LegacyCenterPromptVisible => promptBacking != null && promptBacking.gameObject.activeSelf;
+        internal string ActiveStatusMicroText => activeStatusMicroText;
+        internal bool StatusMicroVisible => statusMicroRoot != null && statusMicroRoot.gameObject.activeSelf && statusMicroTargetAlpha > 0.05f;
 
         private void InitMinimalHudElements()
         {
@@ -220,6 +231,19 @@ namespace CTCC
                 17, new Color(0.92f, 0.92f, 0.86f, 0.95f), TextAnchor.MiddleCenter, false);
             whisperBacking.gameObject.SetActive(false);
 
+            // DEC-V43-AUDIO-UX-ID-01: Quiet bottom-left tactical/sensory micro-indicator (alpha=0 & inactive during normal exploration!)
+            statusMicroRoot = Fixed("StatusMicroCue", hud, new Vector2(0f, 0f), new Vector2(36f, 38f), new Vector2(280f, 34f));
+            statusMicroBacking = Graphic(statusMicroRoot, new Color(0.030f, 0.048f, 0.044f, 0.72f), false);
+            statusMicroBar = Graphic(Rect("StatusBar", statusMicroRoot, new Vector2(0f, 0f), new Vector2(0f, 1f), Vector2.zero, new Vector2(3f, 0f)),
+                Accent, false);
+            statusMicroText = FillText("StatusLabel", Rect("StatusInset", statusMicroRoot, Vector2.zero, Vector2.one, new Vector2(12, 1), new Vector2(-10, -1)),
+                16, Ink, TextAnchor.MiddleLeft, true);
+            statusMicroGroup = statusMicroRoot.gameObject.AddComponent<CanvasGroup>();
+            statusMicroGroup.alpha = 0f;
+            statusMicroGroup.blocksRaycasts = false;
+            statusMicroGroup.interactable = false;
+            statusMicroRoot.gameObject.SetActive(false);
+
             // Standalone 0-sidebar 3D inspection overlay (inside modal, leaves 100% viewport unobstructed!)
             standaloneRoot = Rect("Standalone3DOverlay", modal, Vector2.zero, Vector2.one);
             standaloneHintText = MakeText(Rect("BottomWhisper", standaloneRoot, new Vector2(0.10f, 0.014f), new Vector2(0.90f, 0.056f)),
@@ -250,8 +274,20 @@ namespace CTCC
         {
             if (objectiveGroup != null)
             {
-                float targetAlpha = Time.unscaledTime < objectivePulseUntil ? 0.88f : 0f;
-                objectiveGroup.alpha = Mathf.MoveTowards(objectiveGroup.alpha, targetAlpha, Time.unscaledDeltaTime * 1.4f);
+                float targetAlpha = UiNow < objectivePulseUntil ? 0.88f : 0f;
+                objectiveGroup.alpha = Mathf.MoveTowards(objectiveGroup.alpha, targetAlpha, UiDt * 1.4f);
+            }
+            if (statusMicroGroup != null && statusMicroRoot != null)
+            {
+                if (statusMicroTargetAlpha > 0.01f && !statusMicroRoot.gameObject.activeSelf)
+                    statusMicroRoot.gameObject.SetActive(true);
+                if (statusMicroRoot.gameObject.activeSelf)
+                {
+                    float spd = statusMicroTargetAlpha > statusMicroGroup.alpha ? 4.2f : 2.8f;
+                    statusMicroGroup.alpha = Mathf.MoveTowards(statusMicroGroup.alpha, statusMicroTargetAlpha, UiDt * spd);
+                    if (statusMicroTargetAlpha <= 0.01f && statusMicroGroup.alpha <= 0.01f)
+                        statusMicroRoot.gameObject.SetActive(false);
+                }
             }
             if (standaloneOverlayActive && IsModal && !ModalInputBlocked && modalOpenedFrame != Time.frameCount)
             {
@@ -274,7 +310,37 @@ namespace CTCC
             if (key != lastObjectiveKey && !string.IsNullOrEmpty(objective))
             {
                 lastObjectiveKey = key;
-                objectivePulseUntil = Time.unscaledTime + 4.5f;
+                objectivePulseUntil = UiNow + 4.5f;
+            }
+        }
+
+        internal void UpdateStatusMicroCue(string text, int tone = 0)
+        {
+            if (statusMicroRoot == null || statusMicroText == null) return;
+            string next = text ?? "";
+            if (next.Length == 0)
+            {
+                activeStatusMicroText = "";
+                statusMicroTargetAlpha = 0f;
+                return;
+            }
+            statusMicroTargetAlpha = 0.86f;
+            if (!string.Equals(activeStatusMicroText, next, StringComparison.Ordinal))
+            {
+                activeStatusMicroText = next;
+                statusMicroText.fontSize = Scaled(16);
+                statusMicroText.text = next;
+                if (statusMicroBar != null)
+                {
+                    statusMicroBar.color = tone switch
+                    {
+                        1 => new Color(0.95f, 0.78f, 0.42f, 0.94f), // Warm sanctuary / amber battery
+                        2 => new Color(0.58f, 0.78f, 0.72f, 0.92f), // Shadow concealment cool sage
+                        _ => new Color(0.92f, 0.92f, 0.84f, 0.90f), // Focused listening ivory
+                    };
+                }
+                if (statusMicroRoot != null)
+                    statusMicroRoot.sizeDelta = new Vector2(Mathf.Clamp(next.Length * 9.6f + 34f, 175f, 340f), Scaled(32));
             }
         }
 
@@ -487,12 +553,12 @@ namespace CTCC
                 standaloneHintText.text = text ?? "";
         }
 
-        public void Update3DHotspotMarkers(IReadOnlyList<ProjectedHotspot3D> hotspots)
+        public void Update3DHotspotMarkers(IReadOnlyList<ProjectedHotspot3D> hotspots, bool showIdleMarkers = true)
         {
             if (standaloneRoot == null || !standaloneRoot.gameObject.activeSelf)
                 return;
             int count = hotspots != null ? hotspots.Count : 0;
-            while (hotspotPool.Count < count)
+            while (showIdleMarkers && hotspotPool.Count < count)
             {
                 var rt = new GameObject("Hotspot3D_" + hotspotPool.Count, typeof(RectTransform)).GetComponent<RectTransform>();
                 rt.SetParent(standaloneRoot, false);
@@ -520,29 +586,45 @@ namespace CTCC
             }
 
             ProjectedHotspot3D? hovered = null;
-            for (int i = 0; i < hotspotPool.Count; i++)
+            if (!showIdleMarkers)
             {
-                var slot = hotspotPool[i];
-                if (i >= count)
+                for (int i = 0; i < hotspotPool.Count; i++)
+                    hotspotPool[i].root.gameObject.SetActive(false);
+                for (int i = 0; i < count; i++)
                 {
-                    slot.root.gameObject.SetActive(false);
-                    continue;
+                    if (hotspots[i].Hovered && !string.IsNullOrEmpty(hotspots[i].Label))
+                    {
+                        hovered = hotspots[i];
+                        break;
+                    }
                 }
-                var hs = hotspots[i];
-                RectTransformUtility.ScreenPointToLocalPointInRectangle(standaloneRoot, hs.ScreenPos, null, out Vector2 lp);
-                slot.root.anchoredPosition = lp + new Vector2(standaloneRoot.rect.width * 0.5f, standaloneRoot.rect.height * 0.5f);
-                float size = hs.Hovered ? 28f : 19f;
-                slot.root.sizeDelta = new Vector2(size, size);
-                slot.ring.color = hs.Marked
-                    ? new Color(0.86f, 0.34f, 0.28f, hs.Hovered ? 0.96f : 0.78f)
-                    : hs.Hovered
-                        ? new Color(0.98f, 0.94f, 0.72f, 0.96f)
-                        : new Color(0.92f, 0.90f, 0.78f, 0.62f);
-                slot.dot.color = hs.Marked
-                    ? new Color(0.94f, 0.42f, 0.36f, 0.95f)
-                    : new Color(0.98f, 0.96f, 0.84f, hs.Hovered ? 0.96f : 0.70f);
-                slot.root.gameObject.SetActive(true);
-                if (hs.Hovered && !string.IsNullOrEmpty(hs.Label)) hovered = hs;
+            }
+            else
+            {
+                for (int i = 0; i < hotspotPool.Count; i++)
+                {
+                    var slot = hotspotPool[i];
+                    if (i >= count)
+                    {
+                        slot.root.gameObject.SetActive(false);
+                        continue;
+                    }
+                    var hs = hotspots[i];
+                    RectTransformUtility.ScreenPointToLocalPointInRectangle(standaloneRoot, hs.ScreenPos, null, out Vector2 lp);
+                    slot.root.anchoredPosition = lp + new Vector2(standaloneRoot.rect.width * 0.5f, standaloneRoot.rect.height * 0.5f);
+                    float size = hs.Hovered ? 28f : 19f;
+                    slot.root.sizeDelta = new Vector2(size, size);
+                    slot.ring.color = hs.Marked
+                        ? new Color(0.86f, 0.34f, 0.28f, hs.Hovered ? 0.96f : 0.78f)
+                        : hs.Hovered
+                            ? new Color(0.98f, 0.94f, 0.72f, 0.96f)
+                            : new Color(0.92f, 0.90f, 0.78f, 0.62f);
+                    slot.dot.color = hs.Marked
+                        ? new Color(0.94f, 0.42f, 0.36f, 0.95f)
+                        : new Color(0.98f, 0.96f, 0.84f, hs.Hovered ? 0.96f : 0.70f);
+                    slot.root.gameObject.SetActive(true);
+                    if (hs.Hovered && !string.IsNullOrEmpty(hs.Label)) hovered = hs;
+                }
             }
 
             if (hovered.HasValue)
@@ -565,7 +647,7 @@ namespace CTCC
             }
         }
 
-        private void Hide3DHotspotMarkers()
+        internal void Hide3DHotspotMarkers()
         {
             for (int i = 0; i < hotspotPool.Count; i++)
                 hotspotPool[i].root.gameObject.SetActive(false);

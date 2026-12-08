@@ -82,6 +82,11 @@ namespace CTCC
         private Vector3 lastBudgetCamPos;
         private bool hasLastBudgetCamPos;
         private int lastAppliedShadowTierQuality = -1;
+        private Camera logisticsOcclusionOverride;
+
+        // K-F's single-storey loading, utility and laundry bays in Campus V2.
+        private static readonly Bounds LogisticsWingView = new(
+            new Vector3(-.9f, 1.98f, 66f), new Vector3(27f, 4.28f, 14.8f));
 
         internal void SetShadowsAblated(bool ablated)
         {
@@ -113,6 +118,7 @@ namespace CTCC
         {
             if (performanceBudgetSubscribed || !Application.isPlaying) return;
             RenderPipelineManager.beginCameraRendering += OnBeginCameraRenderingBudget;
+            RenderPipelineManager.endCameraRendering += OnEndCameraRenderingBudget;
             performanceBudgetSubscribed = true;
         }
 
@@ -121,6 +127,10 @@ namespace CTCC
             if (performanceBudgetSubscribed)
             {
                 RenderPipelineManager.beginCameraRendering -= OnBeginCameraRenderingBudget;
+                RenderPipelineManager.endCameraRendering -= OnEndCameraRenderingBudget;
+                if (logisticsOcclusionOverride != null)
+                    logisticsOcclusionOverride.useOcclusionCulling = true;
+                logisticsOcclusionOverride = null;
                 performanceBudgetSubscribed = false;
             }
         }
@@ -129,7 +139,22 @@ namespace CTCC
         {
             if (cam == null || cam.cameraType != CameraType.Game || !cam.CompareTag("MainCamera"))
                 return;
-            UpdateRenderBudgetForPosition(cam.transform.position);
+            var viewpoint = cam.transform.position;
+            // The existing bake drops interior partitions and fixtures from several positions in K-F.
+            // Keep frustum culling and the existing render budget active in those bays.
+            if (LogisticsWingView.Contains(viewpoint) && cam.useOcclusionCulling)
+            {
+                cam.useOcclusionCulling = false;
+                logisticsOcclusionOverride = cam;
+            }
+            UpdateRenderBudgetForPosition(viewpoint);
+        }
+
+        private void OnEndCameraRenderingBudget(ScriptableRenderContext context, Camera cam)
+        {
+            if (logisticsOcclusionOverride == null || cam != logisticsOcclusionOverride) return;
+            cam.useOcclusionCulling = true;
+            logisticsOcclusionOverride = null;
         }
 
         private void RegisterPerformanceEntries(ZoneRegion region)
@@ -362,6 +387,7 @@ namespace CTCC
         {
             if (pos.y < -0.6f) return RenderBudgetBucket.Basement;
             if (pos.y >= 2.9f) return RenderBudgetBucket.UpperFloor;
+            if (LogisticsWingView.Contains(pos)) return RenderBudgetBucket.Exterior;
             if (pos.x < -2.0f || pos.x > 18.0f || pos.z < -7.6f) return RenderBudgetBucket.Exterior;
             if (pos.z <= 0.6f) return RenderBudgetBucket.Reception;
             if (pos.z < 15.2f)

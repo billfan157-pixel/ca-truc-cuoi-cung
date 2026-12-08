@@ -1,0 +1,218 @@
+DEC-WORLD-04 · TASK030-H · An Sinh · 04–05/12/2026
+
+Windows x64 · Unity 6000.3.28f1 · làm việc tại HEAD 2dba5f31396e7369682b6db6600ce7a22604ece1
+Assembly SHA-256 9512dbfd8c149d4499eea9516db66aadfde161b4341ffb0cce4de5ee42305a9c
+LOC02_Reception SHA-256 6ca5b5630e5bdc085a453abb71db701581a077f5d72625a50fd80d727e163914
+LOC01_Exterior SHA-256 3103e159a29581732c625a576991fc350ed21561333d9b560a2768b651d945ed
+LOC03_Ward101 SHA-256 ea8bc1f90fa9ef8e5a551dc91d1c06fd1d50572be259ceb98e59cabf53fc05bc
+CaTrucCuoiCung.exe SHA-256 fbd073ca59c4918edbc6704f5393cf59021173af11714c00db4212c50117492b
+
+WORLD-WEAR-Q01 · Bộ dựng kiểm hình học trước khi thêm lớp hiển thị không va chạm
+CTCC_ROUTE_PASS R / all relevant doors / AP00, AP01, AP02, AP03, AP04, AP05
+CTCC_ROUTE_PASS LOC04 / staff route / AP02, AP05
+CTCC_ROUTE_PASS LOC04 / main route / AP02, AP05
+CTCC_ROUTE_PASS F101 route 2 / AP01, AP02, AP03, AP04
+CTCC_ROUTE_PASS F101 route 3 / AP01, AP02, AP03, AP04
+CTCC_ROUTE_PASS F101 route 4 / AP01, AP02, AP03, AP04
+CTCC_ROUTE_PASS CH01-R staff loop open / AP02, AP04
+CTCC_ROUTE_PASS CH03–05 / connected hospital / AP02, AP05, AP06, AP10, AN03, AP07, AP08, AP09
+CTCC_ROUTE_PASS CH05 / G05 LOC08 unlocked / AN03, AP11
+CTCC_ROUTE_PASS W-Q02 / Khu B to courtyard without B1 / AP06, AP02, AP01
+CTCC_HOSPITAL_DIMENSION corridor_m	LOC03 · HALL	3.00	3.00	PASS	4 cross-sections, collision surfaces
+CTCC_HOSPITAL_DIMENSION corridor_m	LOC03 · STAFF	2.10	1.80	PASS	3 cross-sections, collision surfaces
+CTCC_HOSPITAL_DIMENSION corridor_m	KB · Hành lang có giường đẩy và chờ	3.04	3.00	PASS	4 cross-sections, collision surfaces
+CTCC_HOSPITAL_DIMENSION corridor_m	KA · Hành lang bên P201–203	2.84	2.40	PASS	3 cross-sections, collision surfaces
+CTCC_HOSPITAL_DIMENSION corridor_m	LOC06 · Hành lang bên Khu B	2.62	2.40	PASS	3 cross-sections, collision surfaces
+CTCC_HOSPITAL_DIMENSION corridor_m	KC-F1 · Hành lang điều dưỡng	3.44	3.00	PASS	4 cross-sections, collision surfaces
+CTCC_HOSPITAL_DIMENSION corridor_m	KC-F2 · Hành lang điều dưỡng	3.44	3.00	PASS	4 cross-sections, collision surfaces
+CTCC_HOSPITAL_DIMENSION corridor_m	KC-F3 · Hành lang điều dưỡng	3.44	3.00	PASS	4 cross-sections, collision surfaces
+CTCC_HOSPITAL_DIMENSION door_m	LOC03 · GATE-101	1.20	1.20	PASS	existing single leaf, project stretcher threshold, measured open
+CTCC_HOSPITAL_DIMENSION door_m	LOC04 · GATE-CAPCUU	1.40	1.20	PASS	secondary stretcher passage, leaf open
+CTCC_HOSPITAL_DIMENSION door_m	LOC04 · GATE-CAPCUU-B	1.40	1.20	PASS	secondary stretcher passage, leaf open
+CTCC_HOSPITAL_DIMENSION door_m	KD · Cửa X-quang	1.40	1.40	PASS	collision jambs
+CTCC_HOSPITAL_DIMENSION door_m	KD · Cửa tiểu phẫu	1.60	1.60	PASS	collision jambs
+CTCC_HOSPITAL_DIMENSION door_m	P201 · Cửa buồng bệnh	1.28	1.20	PASS	collision jambs, open
+CTCC_HOSPITAL_DIMENSION door_m	P202 · Cửa buồng bệnh	1.28	1.20	PASS	collision jambs, open
+CTCC_HOSPITAL_DIMENSION door_m	P203 · Cửa buồng bệnh	1.28	1.20	PASS	collision jambs, open
+CTCC_HOSPITAL_DIMENSION door_m	KA · WC chung tầng 2	0.86	0.80	PASS	collision jambs, open
+CTCC_HOSPITAL_DIMENSION door_m	KC-F1-W1 · Cửa buồng bệnh	1.28	1.20	PASS	collision jambs, open
+CTCC_HOSPITAL_DIMENSION door_m	KC-F1-W1 · WC	0.86	0.80	PASS	collision jambs, open
+CTCC_HOSPITAL_DIMENSION door_m	KC-F1-W2 · Cửa buồng bệnh	1.28	1.20	PASS	collision jambs, open
+CTCC_HOSPITAL_DIMENSION door_m	KC-F1-W2 · WC	0.86	0.80	PASS	collision jambs, open
+CTCC_HOSPITAL_DIMENSION door_m	KC-F1-W3 · Cửa buồng bệnh	1.28	1.20	PASS	collision jambs, open
+CTCC_HOSPITAL_DIMENSION door_m	KC-F1-W3 · WC	0.86	0.80	PASS	collision jambs, open
+CTCC_HOSPITAL_DIMENSION door_m	KC-F1-W4 · Cửa buồng bệnh	1.28	1.20	PASS	collision jambs, open
+CTCC_HOSPITAL_DIMENSION door_m	KC-F1-W4 · WC	0.86	0.80	PASS	collision jambs, open
+CTCC_HOSPITAL_DIMENSION door_m	KC-F2-W1 · Cửa buồng bệnh	1.28	1.20	PASS	collision jambs, open
+CTCC_HOSPITAL_DIMENSION door_m	KC-F2-W1 · WC	0.86	0.80	PASS	collision jambs, open
+CTCC_HOSPITAL_DIMENSION door_m	KC-F2-W2 · Cửa buồng bệnh	1.28	1.20	PASS	collision jambs, open
+CTCC_HOSPITAL_DIMENSION door_m	KC-F2-W2 · WC	0.86	0.80	PASS	collision jambs, open
+CTCC_HOSPITAL_DIMENSION door_m	KC-F2-W3 · Cửa buồng bệnh	1.28	1.20	PASS	collision jambs, open
+CTCC_HOSPITAL_DIMENSION door_m	KC-F2-W3 · WC	0.86	0.80	PASS	collision jambs, open
+CTCC_HOSPITAL_DIMENSION door_m	KC-F2-W4 · Cửa buồng bệnh	1.28	1.20	PASS	collision jambs, open
+CTCC_HOSPITAL_DIMENSION door_m	KC-F2-W4 · WC	0.86	0.80	PASS	collision jambs, open
+CTCC_HOSPITAL_DIMENSION door_m	KC-F3-W1 · Cửa buồng bệnh	1.28	1.20	PASS	collision jambs, open
+CTCC_HOSPITAL_DIMENSION door_m	KC-F3-W1 · WC	0.86	0.80	PASS	collision jambs, open
+CTCC_HOSPITAL_DIMENSION door_m	KC-F3-W2 · Cửa buồng bệnh	1.28	1.20	PASS	collision jambs, open
+CTCC_HOSPITAL_DIMENSION door_m	KC-F3-W2 · WC	0.86	0.80	PASS	collision jambs, open
+CTCC_HOSPITAL_DIMENSION door_m	KC-F3-W3 · Cửa buồng bệnh	1.28	1.20	PASS	collision jambs, open
+CTCC_HOSPITAL_DIMENSION door_m	KC-F3-W3 · WC	0.86	0.80	PASS	collision jambs, open
+CTCC_HOSPITAL_DIMENSION door_m	KC-F3-W4 · Cửa buồng bệnh	1.28	1.20	PASS	collision jambs, open
+CTCC_HOSPITAL_DIMENSION door_m	KC-F3-W4 · WC	0.86	0.80	PASS	collision jambs, open
+CTCC_HOSPITAL_DIMENSION door_m	KD · WC lưu cấp cứu	0.86	0.80	PASS	collision jambs, open
+CTCC_HOSPITAL_DIMENSION door_m	P101 · Vệ sinh liền phòng	0.86	0.80	PASS	collision jambs, open
+CTCC_HOSPITAL_DIMENSION door_m	KA-105E · P102 · Cửa buồng bệnh	1.28	1.20	PASS	collision jambs, open
+CTCC_HOSPITAL_DIMENSION area_m2_per_bed	LOC03 · P101	12.00	6.00	PASS	net=48.00 m2 (8.00 x 6.00); design beds=4; WC outside rectangle
+CTCC_HOSPITAL_DIMENSION area_m2_per_bed	P201	7.68	6.00	PASS	net=30.70 m2 (6.14 x 5.00); design beds=4; WC outside rectangle
+CTCC_HOSPITAL_DIMENSION area_m2_per_bed	P202	7.55	6.00	PASS	net=30.20 m2 (6.04 x 5.00); design beds=4; WC outside rectangle
+CTCC_HOSPITAL_DIMENSION area_m2_per_bed	P203	7.30	6.00	PASS	net=29.20 m2 (5.84 x 5.00); design beds=4; WC outside rectangle
+CTCC_HOSPITAL_DIMENSION area_m2_per_bed	KC-F1-W1	6.98	6.00	PASS	net=27.90 m2 (5.46 x 5.11); design beds=4; WC outside rectangle
+CTCC_HOSPITAL_DIMENSION area_m2_per_bed	KC-F1-W2	6.98	6.00	PASS	net=27.90 m2 (5.46 x 5.11); design beds=4; WC outside rectangle
+CTCC_HOSPITAL_DIMENSION area_m2_per_bed	KC-F1-W3	6.98	6.00	PASS	net=27.90 m2 (5.46 x 5.11); design beds=4; WC outside rectangle
+CTCC_HOSPITAL_DIMENSION area_m2_per_bed	KC-F1-W4	6.98	6.00	PASS	net=27.90 m2 (5.46 x 5.11); design beds=4; WC outside rectangle
+CTCC_HOSPITAL_DIMENSION area_m2_per_bed	KC-F2-W1	6.98	6.00	PASS	net=27.90 m2 (5.46 x 5.11); design beds=4; WC outside rectangle
+CTCC_HOSPITAL_DIMENSION area_m2_per_bed	KC-F2-W2	6.98	6.00	PASS	net=27.90 m2 (5.46 x 5.11); design beds=4; WC outside rectangle
+CTCC_HOSPITAL_DIMENSION area_m2_per_bed	KC-F2-W3	6.98	6.00	PASS	net=27.90 m2 (5.46 x 5.11); design beds=4; WC outside rectangle
+CTCC_HOSPITAL_DIMENSION area_m2_per_bed	KC-F2-W4	6.98	6.00	PASS	net=27.90 m2 (5.46 x 5.11); design beds=4; WC outside rectangle
+CTCC_HOSPITAL_DIMENSION area_m2_per_bed	KC-F3-W1	6.98	6.00	PASS	net=27.90 m2 (5.46 x 5.11); design beds=4; WC outside rectangle
+CTCC_HOSPITAL_DIMENSION area_m2_per_bed	KC-F3-W2	6.98	6.00	PASS	net=27.90 m2 (5.46 x 5.11); design beds=4; WC outside rectangle
+CTCC_HOSPITAL_DIMENSION area_m2_per_bed	KC-F3-W3	6.98	6.00	PASS	net=27.90 m2 (5.46 x 5.11); design beds=4; WC outside rectangle
+CTCC_HOSPITAL_DIMENSION area_m2_per_bed	KC-F3-W4	6.98	6.00	PASS	net=27.90 m2 (5.46 x 5.11); design beds=4; WC outside rectangle
+CTCC_HOSPITAL_DIMENSION area_m2_per_bed	KD-103 · Lưu cấp cứu	19.28	15.00	PASS	net=77.12 m2 (5.96 x 12.94); design beds=4; WC outside rectangle
+CTCC_HOSPITAL_DIMENSION area_m2_per_bed	KA-105E · P102	13.13	6.00	PASS	net=78.76 m2 (8.57 x 9.19); design beds=6; WC outside rectangle
+CTCC_HOSPITAL_DIMENSION bed_count	KA-105E · P102 · R	6.00	6.00	PASS	enabled bed footprints
+CTCC_HOSPITAL_DIMENSION route_m	KA-105E · P102 · Từ sảnh tới lối giữa · R	1.20	1.20	PASS	continuous volume, collision surfaces
+CTCC_HOSPITAL_DIMENSION route_m	KA-105E · P102 · Lối giữa hai dãy · R	2.80	2.80	PASS	continuous volume, collision surfaces
+CTCC_HOSPITAL_DIMENSION floor_support_samples	KA-105E · P102 · Ngưỡng · R	18.00	18.00	PASS	floor seats sampled every 0.02 m across the jamb
+CTCC_HOSPITAL_DIMENSION bed_count	KA-105E · P102 · B	6.00	6.00	PASS	enabled bed footprints
+CTCC_HOSPITAL_DIMENSION route_m	KA-105E · P102 · Từ sảnh tới lối giữa · B	1.20	1.20	PASS	continuous volume, collision surfaces
+CTCC_HOSPITAL_DIMENSION route_m	KA-105E · P102 · Lối giữa hai dãy · B	2.80	2.80	PASS	continuous volume, collision surfaces
+CTCC_HOSPITAL_DIMENSION floor_support_samples	KA-105E · P102 · Ngưỡng · B	18.00	18.00	PASS	floor seats sampled every 0.02 m across the jamb
+CTCC_HOSPITAL_DIMENSION door_m	KD-101 · Cửa chính mái đón xe	2.06	1.60	PASS	B, both leaves parked open
+CTCC_HOSPITAL_DIMENSION route_m	LOC05 · Khu B qua giường kê hành lang	2.40	2.40	PASS	B, continuous 4.64 m clearance sweep
+CTCC_HOSPITAL_DIMENSIONS passed=72 failed=0
+CTCC_OCCLUSION_BAKE success=True activeScene=AnSinh_Bootstrap loadedScenes=9
+CTCC_SCENE additive-8regions 4188 paired finishes, 2634 static objects
+
+WORLD-WEAR-Q02 · Bản Windows, 22 ảnh 1920×1080 High D3D11 cùng tọa độ theo kịch bản
+quality=High
+api=Direct3D11
+gpu=Intel(R) Arc(TM) Graphics
+result=PASS
+P102-tu-san-R
+P102-sau-giuong-R
+P102-hai-day-R
+P102-vet-dot-R
+P102-nep-thanh-ly-R
+P102-khung-giuong-R
+San-khe-ranh-R
+Sanh-man-vo-R
+Hanh-lang-R
+P101-goc-kho-R
+P102-tu-san-B
+P102-sau-giuong-B
+P102-hai-day-B
+P102-vet-dot-B
+P102-nep-thanh-ly-B
+P102-khung-giuong-B
+San-khe-ranh-B
+Sanh-man-vo-B
+Hanh-lang-B
+P101-goc-kho-B
+P102-sau-giuong-N
+P102-hai-day-N
+
+WORLD-WEAR-Q02 · Cùng 22 khung ở Medium D3D12 sau khi sửa phản sáng mép vật liệu
+quality=Medium
+api=Direct3D12
+gpu=Intel(R) Arc(TM) Graphics
+result=PASS
+P102-tu-san-R
+P102-sau-giuong-R
+P102-hai-day-R
+P102-vet-dot-R
+P102-nep-thanh-ly-R
+P102-khung-giuong-R
+San-khe-ranh-R
+Sanh-man-vo-R
+Hanh-lang-R
+P101-goc-kho-R
+P102-tu-san-B
+P102-sau-giuong-B
+P102-hai-day-B
+P102-vet-dot-B
+P102-nep-thanh-ly-B
+P102-khung-giuong-B
+San-khe-ranh-B
+Sanh-man-vo-B
+Hanh-lang-B
+P101-goc-kho-B
+P102-sau-giuong-N
+P102-hai-day-N
+
+Kiểm hồi quy mô-đun bản Windows Medium D3D12 ở cửa sổ game
+TASK025-A PASS Affirmed: actual controller/collision path and runtime modules; F101 r3, D=0, G01/G02, CP04, E12/E11 and slots.
+TASK025-A PASS Unverified: actual controller/collision path and runtime modules; F101 r1, D=0, G01/G02, CP04, E12/E11 and slots.
+TASK025-A PASS Refuted: actual controller/collision path and runtime modules; F101 r1, D=0, G01/G02, CP04, E12/E11 and slots.
+TASK025-B / T02 / T03 PASS: 30 denied doorway attempts, 30 valid swaps, forced rollback and 10 reloads in the same build.
+T08 PASS: fault after durable temp write retains previous commit; damaged primary recovers verified backup.
+V22-Q03 partial PASS: CH04 lines blocked before CH04.
+T08 deferred PASS: 10 main-loop frames while the worker was held after flush; previous state retained; failed publication returns SaveUnavailable.
+M2-ADDITIVE PASS: 4 boot gameplay zones + CAMPUS_EXT; duplicate zone/pad rejected; LOC04 released, rejected unloaded restore, then rebound and restored AP05.
+V22-Q03 runtime PASS: text/VO/transcript blocked in slice; CH04 B06 condition admits both guarded IDs only with both prerequisites.
+M2A-DIALOGUE PASS: interruption settles once, allowed transcript persists through the snapshot and restore.
+CHAR-Q01/Q04/Q07/Q08 PASS: named anatomy and face curves on all built LODs (incl. GK Teeth/Tongue), stride/sole slip Lan=0,008/0,008 m/s GK=0,009/0,009 m/s, required clips/sockets, skin bindings, shaders and audio tracks.
+M2 dual GI PASS: R=558, B=558.
+CH02-Q05 PASS: both escape thresholds, outside rejected, failed publication keeps cameo live, retry durably commits T06/CP04 once.
+AU01 spatial PASS: relative captions, overlapping anchors, collider low-pass, mono falloff, hot stereo switch and master mute.
+T06 keyboard subtest PASS: Tab focus within modal, Enter action, Esc dismiss, alternate binding and 130% font settings kept.
+TASK04–05 STAFF PASS: reverse discovery order, Large Print, Lan and reading guards, scene cancellation, autosave and once-only reactions.
+TASK03 F101 PASS: initial presentations, revisions, manual curtain, motion expiry, save restore, additive rebind, and R collider independence.
+CH01-R ADVERSARIAL PASS: Lan VO and old transcripts, LOG06-Q01 card content, 03:17 inspection and answer validation, D19 guard, F101 reaction at exhausted ambient budget, once-only cues after reload, and independent Reality.R progression.
+CH01-PROP-Q01/Q02/Q03 PASS: swept obstruction and actor collision, reversal, foley idle, analog cancel, save fault and reload.
+CH01-PROP-Q04 PASS: reachable gate play capped, early release without T09, single-press T09 once, gate latched after seam.
+CH01 WALKTHROUGH & PROPOSAL V1.1 100% PASS: 3D BackpackStage3D 50-cycle stress, 4 Quick-Slots, all 4 comparison surfaces (AN02/STAFF/RECEPTION/WARD101) + zone reload + remote recovery, CH02/03/04 rollout + MemoryOnly + E06a tape resolver, and complete B01-B08 reconciliation.
+D3 HISTORICAL SAVE V7 PASS: Verified 3/3 real prior-build saves (CH01-CP01/B, CH04-CP04/R, CH05-CP03/R) with strict round-trip idempotency & zero legacy FLAP fabrication.
+CH01 REBIRTH III PHASE 1 HARDENED PASS: VAL-V3-01 (143 rows / 0 forbidden WAVs / 17 CH01 VO), VO-SILENT-Q01 (WCAG AA scrim + scale + CUT_TO_JOURNAL + real v36-vo-leak probe), V36-CH01-Q01 (4.2 bypass block + 4.3 Casework.OpenGate 5-case service guard + real v36-t02-wrong-key probe + 4.4 two-way D01 sight guard + 4.5 two-source signedAppointment), D3 (6 synthetic + real historical CH01/CH04/CH05 Save v7 round-trips), Ch01JournalPolicy, D4 East-pillar mailbox, and real G08 predicate.
+CH01 REBIRTH III PHASE 2 PASS: DEC-V361-CH01-01 (0 wheel marks in B / Socket1..4 R-only / FS22 EEG hum / CHỜ KIỂM TRA), D5 (OBS101B hidden behind deniedBay + A->B restore 0 auto-OBS), V36-CH01-Q02/Q05 (4-state F101LinkProvenance + real v36-f101-unverified-link probe + A->B->C + legacy save & CH02 compat), V36-CH01-Q03 (free HH:MM EX01 + real v36-ex01-autosolve probe), and V36-CH01-Q06 (3D AN02 clipboard + 100% CH01 zero-Journal lock).
+CH01 REBIRTH III PHASE 2.5 PASS: A–I verified (LOC01 2.62m gate/2.88m pillars/1.62m eye; Minimal HUD 0-banner; Physical Inspector 2.0 1.0x renderScale + far-only Gaussian DoF + Trilinear/aniso16 + 0°/32°/raking; Inventory 2.0 + decoupled Sổ tay nhỏ; 3D Envelope 0/4 flap + v36-p25-envelope-autoread guard; 3D Phone live LCD + keypad; Diegetic Direct-Surface AN02 3D; Text hygiene + 100-cycle 5-system stress = 0 leaks).
+TASK007 / CH01-Q04–Q14 PASS: alcove safety, depleted battery + mute + reduced motion to CP04, [K] prompt, premature LOC04/stairs gate, E10a skip fallback, and CH01 spoiler boundary.
+TASK008 / CH02-Q01–Q06 & V30-Q01 PASS: each missing E11 part blocks G02, duplicate evidence idempotence, Story Mode + mute + reduced motion cameo hold & text warning, and E11/CH02-D08 boundary.
+TASK009-C ACCESSIBILITY & TOGGLE PASS: single-press E/K toggle alternative verified on all 7 draggable world rigs without mouse drag, 130% Large-Print, mute, reduced motion, and Story Mode.
+CHAR-Q05/Q06/Q08 PASS: three forced Lan face LODs + automatic distance LOD0->1->2 transitions in motion across Lan/An/GK, 150 steady-state + live speech updates at 0 managed bytes, pause/resume, interrupted voice and 12 reactivations.
+TASK011-A/B/C/E & CH03-Q03 PASS: LOS/partition, floor-isolated hearing & door noise, 3 invalid paths in 3 queries (0 raw move), radio 1,77 m, full 6-state FSM, Story Mode & safe-pad breakoff.
+TASK011-D/E & GAP-NAV-01/02 PASS: Orderly 3-stop + Route B + no-chase + gentle reset, Unrecorded max-2-loop apparition (!=C12), zero cross-doorway role teleport, dynamic morgueLock & multi-zone NavMesh stitching, and unload cleanup.
+CH04-Q01 PZ04 DUAL-ROUTE PASS: Route A timing (no record edits), falsification & missing-slip rejection + 2-strike hint, Route B factual cross-check + Orderly reroute + corridor arrow flip.
+CH03-Q01–Q05 and CH04-Q01–Q06 module PASS. PZ04 Route A+B, C02/C12, M restore, legacy schemas 1–6, local forms, 16-mask power, symmetric E04/E07 H05/guard, AN05 handoff, reloaded region save.
+CH05-Q01–Q05 & ADVERSARIAL MODULE PASS: 3c0b955 provenance, legacy CH04 save, 3x save-lock atomic rollbacks, 3-pair 6/6 invariant + skip parity (0/2/4->6), mid-evac M reload & early R return, zero M export, dual PZ07+E05b H03/G05 guard, DEC-V32-03 valve, impenetrable E05b/G06 walls, additive unload/reload, CH05 B1+L3 Hunter AI, a11y Q04, narrative/boundary Q05, and CH05-CP03 handoff.
+CH01 REBIRTH III PHASE 3 PASS: V36-CH01-Q04 (B06 all 4 Layer-B states + save-lock rollback + latched shut outer gate DEC-V37-AN01-03 + >=120s battery), V36-CH01-Q07 (latched gate + redundant WR05 swept-boundary 5/5 anti-sequence-break scenarios in R&B + 0 seamBlocker + 0 backward push + real v36-wr05-bypass probe + pure G08 allow-path unit check; G08 E2E pending CH08), B08 Perceptual Echo (diegetic ink-bleed 3 branches A/B/C + 0 colliders + 0 evidence + Reduced Motion + T10/CP04 + Q06 Journal restore), and V36-CH01-Q08 (CH05-D08 publicReportSummary guard w/o E09 + LOC08 R H08 Recovery 0/4->4/4 independent reads).
+V33-Q05 R outer gate seals PASS: visible solid fence covers K-B, K-D and K-F.
+V33-Q05 S1 discharge PASS: R salvage collider, M CH05 direct capsule and NavMesh route, R restored.
+V33-Q05 S1 streaming PASS: stair transition, hysteresis, seal-before-unload and reopen-after-reload.
+V33-Q05 S1 pre-G02 PASS: R route, B closure, load-before-open, S3/B1 closure and unchanged CH03 gates.
+WORLD-Q03/Q04 & W-Q02/W-Q03 PASS: 3D XYZ multi-wing/multi-floor zones, Campus_Interiors streaming, B1-independent S1 Khu B route, and E05b sealed door exterior pit verified.
+FAIL: System.InvalidOperationException: B02-SIL-Q03 hard proximity floor (<1.78m) + ReducedMotion guarantees instant vanish with 0 leaked globals
+  at CTCC.HospitalGame+<VerifyAn01CutsceneSuite>d__3.MoveNext () [0x02129] in <d2b3cbd1cf2e4cb08eb16b0770e920b0>:0 
+  at CTCC.HospitalGame+<FinishVerification>d__377.MoveNext () [0x00060] in <d2b3cbd1cf2e4cb08eb16b0770e920b0>:0 
+RESULT=FAIL
+
+Các lần chạy bản trung gian trước khi chốt tạo hình
+Lượt thử ẩn Medium D3D11 đã qua F101, E11 và E12. Ca kiểm khuôn mặt Lan dừng ở isVisible. Ca này qua ở lượt chạy cửa sổ D3D12.
+FAIL: System.InvalidOperationException: Lan: LOD0 did not synchronize speech (visible=False, weight=28,16)
+  at CTCC.HospitalGame+<VerifyForcedFaceLods>d__144.MoveNext () [0x001b6] in <7c92d6d8bcce4d7e9f5cb92fc3ce0ff5>:0 
+  at CTCC.HospitalGame+<FinishVerification>d__377.MoveNext () [0x00060] in <7c92d6d8bcce4d7e9f5cb92fc3ce0ff5>:0 
+RESULT=FAIL
+
+Bản trung gian chạy trong cửa sổ D3D12
+FAIL: System.InvalidOperationException: B02-SIL-Q01 CH01 B02 shows dedicated backlit silhouette (LanActor hidden=True, phase=Absent)
+  at CTCC.HospitalGame+<VerifyAn01CutsceneSuite>d__3.MoveNext () [0x01bf9] in <7c92d6d8bcce4d7e9f5cb92fc3ce0ff5>:0 
+  at CTCC.HospitalGame+<FinishVerification>d__377.MoveNext () [0x00060] in <7c92d6d8bcce4d7e9f5cb92fc3ce0ff5>:0 
+RESULT=FAIL
+
+Bản dựng B02 song song gồm P.102, dùng cùng assembly với bản trung gian, qua B02-SIL-Q01/Q02 và dừng ở B02-SIL-Q03.
+FAIL: System.InvalidOperationException: B02-SIL-Q03 hard proximity floor (<1.78m) + ReducedMotion guarantees instant vanish with 0 leaked globals
+  at CTCC.HospitalGame+<VerifyAn01CutsceneSuite>d__3.MoveNext () [0x02129] in <7c92d6d8bcce4d7e9f5cb92fc3ce0ff5>:0 
+  at CTCC.HospitalGame+<FinishVerification>d__377.MoveNext () [0x00060] in <7c92d6d8bcce4d7e9f5cb92fc3ce0ff5>:0 
+RESULT=FAIL
+
+Đối chiếu mặt bằng cũ chưa có kết quả gameplay. Lượt nhập dữ liệu sạch hết thời gian chờ.

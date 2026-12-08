@@ -121,6 +121,40 @@ def build_an_garments(body_clean_copy, rig_obj, mats):
     knee_z = rig_obj.data.bones["mixamorig:LeftLeg"].head_local.z
     hip_z = rig_obj.data.bones["mixamorig:Hips"].head_local.z
 
+    # 0. P0-1 Pediatric Chest & Belly Smoothing on cloth collider:
+    # Eliminates any adult hm08 pectoral/nipple cones or deep navel crater so the loose hospital pajama top
+    # drapes as a completely flat, authentic 6-7yo child silhouette with zero adult chest contour!
+    torso_z0 = hip_z - 0.04
+    torso_z1 = neck_z - 0.025
+    bm_sm = bmesh.new()
+    bm_sm.from_mesh(body_clean_copy.data)
+    bm_sm.verts.ensure_lookup_table()
+    # First smooth front torso heavily (Laplacian) to erase nipple cones & navel depression completely
+    front_torso = [
+        v for v in bm_sm.verts
+        if torso_z0 <= v.co.z <= torso_z1 and abs(v.co.x) <= 0.145 and v.co.y < 0.015
+    ]
+    if front_torso:
+        bmesh.ops.smooth_vert(bm_sm, verts=front_torso, factor=0.85, use_axis_x=False, use_axis_y=True, use_axis_z=False)
+        for _ in range(14):
+            bmesh.ops.smooth_vert(bm_sm, verts=front_torso, factor=0.80, use_axis_x=False, use_axis_y=True, use_axis_z=False)
+        # Clamp front chest/belly to a smooth flat pediatric convex plane (no protruding bust or sunken navel)
+        for v in front_torso:
+            tz = (v.co.z - torso_z0) / max(0.05, torso_z1 - torso_z0)
+            # Gentle child ribcage-to-belly depth profile (slightly rounder at lower belly, flat across chest)
+            x_frac = min(1.0, abs(v.co.x) / 0.135)
+            curve_y = -0.088 - 0.006 * math.sin(tz * math.pi) + 0.036 * (x_frac * x_frac)
+            if v.co.y < curve_y - 0.002:
+                v.co.y = curve_y - 0.002
+            elif tz > 0.20 and tz < 0.85 and abs(v.co.x) < 0.095 and v.co.y > curve_y + 0.006:
+                v.co.y = v.co.y * 0.25 + curve_y * 0.75
+        for _ in range(6):
+            bmesh.ops.smooth_vert(bm_sm, verts=front_torso, factor=0.65, use_axis_x=False, use_axis_y=True, use_axis_z=False)
+    bmesh.ops.recalc_face_normals(bm_sm, faces=list(bm_sm.faces))
+    bm_sm.to_mesh(body_clean_copy.data)
+    bm_sm.free()
+    body_clean_copy.data.update()
+
     # 1. Loose pediatric hospital shorts (cloth-simulated waist -> just below knee)
     z_sh_bot = knee_z - 0.025
     z_sh_top = hip_z + 0.095
@@ -193,9 +227,9 @@ def build_an_garments(body_clean_copy, rig_obj, mats):
     bpy.context.view_layer.objects.active = comb_col
     bpy.ops.object.join()
 
-    # 2. Loose continuous-shoulder striped pediatric hospital shirt (cloth-simulated!)
+    # 2. Loose continuous-shoulder striped pediatric hospital shirt (boxy loose child pajama cut, zero body cling!)
     def shirt_pred(c, f):
-        if c.z < z_shirt_bot or c.z > neck_z + 0.012:
+        if c.z < z_shirt_bot or c.z > neck_z - 0.004:
             return False
         if abs(c.x) > sleeve_cutoff_x:
             return False
@@ -205,39 +239,80 @@ def build_an_garments(body_clean_copy, rig_obj, mats):
 
     def shirt_flare(co, nrm):
         extra = Vector((0.0, 0.0, 0.0))
+        # Smoothstep vertical ramp: 0 at crew-neck collar (so neckline hugs child's neck with zero wide bowl!),
+        # smoothly ramping to 1.0 across chest/torso/hem for a natural loose child hospital pajama cut!
+        t_col = max(0.0, min(1.0, (neck_z - 0.025 - co.z) / 0.11))
+        t_col = t_col * t_col * (3.0 - 2.0 * t_col)
         if abs(co.x) < 0.155:
-            t_low = max(0.0, min(1.0, (neck_z - 0.12 - co.z) / max(0.10, neck_z - 0.12 - z_shirt_bot)))
-            rad = Vector((co.x, co.y + 0.015, 0.0))
+            t_low = max(0.0, min(1.0, (neck_z - 0.08 - co.z) / max(0.10, neck_z - 0.08 - z_shirt_bot)))
+            rad = Vector((co.x, co.y + 0.014, 0.0))
             if rad.length > 0.01:
-                extra += rad.normalized() * (0.010 + 0.020 * t_low)
-                min_rx = 0.132 + 0.018 * t_low
-                min_ry = 0.092 + 0.016 * t_low
-                ell = math.hypot(co.x / min_rx, (co.y + 0.015) / min_ry)
+                extra += rad.normalized() * ((0.008 + 0.018 * t_low) * t_col)
+                min_rx = 0.114 + 0.014 * t_low
+                min_ry = 0.082 + 0.012 * t_low
+                ell = math.hypot(co.x / min_rx, (co.y + 0.014) / min_ry)
                 if 0.05 < ell < 1.0:
-                    extra += Vector((co.x / ell - co.x, (co.y + 0.015) / ell - (co.y + 0.015), 0.0)) * ((1.0 - ell) * t_low)
+                    extra += Vector((co.x / ell - co.x, (co.y + 0.014) / ell - (co.y + 0.014), 0.0)) * ((1.0 - ell) * (0.45 + 0.45 * t_low) * t_col)
             else:
-                extra += nrm * 0.012
+                extra += nrm * (0.008 * t_col)
         else:
-            extra += nrm * 0.011
+            extra += nrm * 0.012
         return extra
 
     shirt = DH.extract_garment_shell_from_body(
         body_clean_copy, "An_Shirt", shirt_pred,
-        offset_m=0.007, smooth_iters=9, flare_fn=shirt_flare, uv_scale=2.8,
+        offset_m=0.0055, smooth_iters=12, flare_fn=shirt_flare, uv_scale=2.8,
     )
+    # Soften crew-neck collar lip gently inward against neck so top edge hugs collarbone with ZERO floating collar bowl!
+    bm_sh2 = bmesh.new()
+    bm_sh2.from_mesh(shirt.data)
+    collar_vs = [v for v in bm_sh2.verts if v.co.z >= neck_z - 0.038 and abs(v.co.x) < 0.10]
+    for v in collar_vs:
+        if v.is_boundary:
+            rad = Vector((v.co.x, v.co.y + 0.010, 0.0))
+            if rad.length > 0.01:
+                v.co.x -= rad.normalized().x * 0.004
+                v.co.y -= rad.normalized().y * 0.004
+                v.co.z -= 0.004
+    bmesh.ops.smooth_vert(bm_sh2, verts=collar_vs, factor=0.55, use_axis_x=True, use_axis_y=True, use_axis_z=True)
+    bmesh.ops.recalc_face_normals(bm_sh2, faces=list(bm_sh2.faces))
+    bm_sh2.to_mesh(shirt.data)
+    bm_sh2.free()
+    shirt.data.update()
+
     vg_bp = shirt.vertex_groups.new(name="Pin")
     for v in shirt.data.vertices:
-        if v.co.z >= neck_z - 0.055 and abs(v.co.x) < 0.16:
+        # Pin ONLY top collar ring & upper shoulder ridge (NEVER across mid-chest, which created twin vertical pin-crease mounds!)
+        if v.co.z >= neck_z - 0.028 and abs(v.co.x) < 0.14:
             vg_bp.add([v.index], 1.0, "REPLACE")
-    DH.run_cloth_simulation(shirt, comb_col, "Pin", frames=20, mass=0.22, tension=18.0, bending=1.3)
+        elif v.co.z >= neck_z - 0.050 and abs(v.co.x) >= 0.072 and abs(v.co.x) < 0.175 and v.co.y > -0.028:
+            vg_bp.add([v.index], 0.92, "REPLACE")
+    # Crisp, loose hospital cotton (higher tension/bending + fewer frames prevents cling to ribcage/belly!)
+    DH.run_cloth_simulation(shirt, comb_col, "Pin", frames=10, mass=0.28, tension=34.0, bending=4.2)
     shirt.vertex_groups.clear()
+
+    # Post-sim front-chest planar smoothing pass on An_Shirt itself: guarantees a completely flat, authentic 6-7yo child pajama front!
+    bm_post = bmesh.new()
+    bm_post.from_mesh(shirt.data)
+    chest_front = [
+        v for v in bm_post.verts
+        if hip_z + 0.01 <= v.co.z <= neck_z - 0.032 and abs(v.co.x) <= 0.125 and v.co.y < 0.0
+    ]
+    if chest_front:
+        for _ in range(12):
+            bmesh.ops.smooth_vert(bm_post, verts=chest_front, factor=0.72, use_axis_x=False, use_axis_y=True, use_axis_z=False)
+    bmesh.ops.recalc_face_normals(bm_post, faces=list(bm_post.faces))
+    bm_post.to_mesh(shirt.data)
+    bm_post.free()
+    shirt.data.update()
 
     bpy.ops.object.select_all(action="DESELECT")
     shirt.select_set(True)
     bpy.context.view_layer.objects.active = shirt
     sol_b = shirt.modifiers.new("ShirtSolid", "SOLIDIFY")
-    sol_b.thickness = 0.0018
-    sol_b.offset = -0.30
+    sol_b.thickness = 0.0014
+    sol_b.offset = -1.0
+    sol_b.use_rim = False  # No flat upward rim shelf along crew neck -> eliminates white collar ring under Fresnel!
     bpy.ops.object.modifier_apply(modifier=sol_b.name)
     DH.assign_material(shirt, mats["AnCotton"])
     bpy.data.objects.remove(comb_col, do_unlink=True)
@@ -420,14 +495,16 @@ def build_an_animations(rig_obj):
 def build_an():
     DH.fresh_metric_scene()
 
-    # 1. Calibrated 7-8yo Vietnamese boy (`1.150 m`, 100% Asian `hm08` base + balanced Vietnamese child facial features!)
+    # 1. Calibrated 6-7yo Vietnamese pediatric child (`1.150 m`, strictly flat child anatomy — zero breast morphs!)
     macro = TargetService.get_default_macro_info_dict()
     macro["gender"] = 1.0        # Male pediatric child (flat chest, zero female breast cones!)
-    macro["age"] = 0.19          # 7-8 year old child proportions!
-    macro["weight"] = 0.38
-    macro["muscle"] = 0.24
-    macro["height"] = 0.42
-    macro["proportions"] = 0.48
+    macro["cupsize"] = 0.0       # Explicitly zero out MPFB2 default cupsize=0.5!
+    macro["firmness"] = 0.0      # Explicitly zero out MPFB2 default firmness=0.5!
+    macro["age"] = 0.16          # 6-7 year old child proportions (larger head-to-body ratio, soft cheeks!)
+    macro["weight"] = 0.42
+    macro["muscle"] = 0.16
+    macro["height"] = 0.36
+    macro["proportions"] = 0.45
     macro["race"] = {"asian": 1.0, "caucasian": 0.0, "african": 0.0}
 
     facial_targets = {
@@ -523,7 +600,8 @@ def build_an():
     knee_z = rig.data.bones["mixamorig:LeftLeg"].head_local.z
 
     def an_keep_body(co):
-        if co.z > neck_z - 0.014:
+        # Extend upper torso skin cleanly 5.5cm below collar line so ZERO translucent neck gap or rim ring appears!
+        if co.z > neck_z - 0.055:
             return True
         if abs(co.x) > sleeve_x:
             return True

@@ -1,0 +1,347 @@
+{
+  "roomType": "B1_Morgue",
+  "itemCount": 7,
+  "presetCount": 1,
+  "recommendedPresets": [
+    {
+      "presetId": "PRESET-MORGUE-BAY",
+      "viName": "Khoang Nhà Đại thể Tầng hầm B1",
+      "enName": "Basement B1 Morgue Station",
+      "roomType": "B1_Morgue",
+      "footprintMeters": [
+        4.6,
+        4.2
+      ],
+      "items": [
+        {
+          "libId": "LIB-SERV-012",
+          "localPos": [
+            -1.65,
+            0.0,
+            0.0
+          ],
+          "yaw": 90.0
+        },
+        {
+          "libId": "LIB-SERV-013",
+          "localPos": [
+            0.95,
+            0.0,
+            0.35
+          ],
+          "yaw": 0.0
+        },
+        {
+          "libId": "LIB-SERV-014",
+          "localPos": [
+            0.95,
+            0.0,
+            -1.35
+          ],
+          "yaw": 12.0
+        },
+        {
+          "libId": "LIB-SERV-015",
+          "localPos": [
+            1.95,
+            0.0,
+            0.25
+          ],
+          "yaw": -90.0
+        },
+        {
+          "libId": "LIB-SERV-016",
+          "localPos": [
+            0.0,
+            0.0,
+            -1.95
+          ],
+          "yaw": 0.0
+        }
+      ],
+      "subFamilyCode": "09C",
+      "subFamilyFolder": "09C_Hygiene_Admin_And_Morgue",
+      "subFamilyViName": "Cụm Vệ sinh, Rác, Hành chính & Nhà xác",
+      "subFamilyEnName": "Hygiene, Waste, Admin & Morgue Presets",
+      "prefabPath": "Assets/CTCC/Art/Library/09_Room_Presets/09C_Hygiene_Admin_And_Morgue/PRESET-MORGUE-BAY.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/PRESET-MORGUE-BAY.png"
+    }
+  ],
+  "items": [
+    {
+      "libId": "LIB-CLIN-009",
+      "categoryCode": "LIB-CLIN",
+      "categoryFolder": "02_Clinical_Equipment",
+      "subFamilyCode": "02B",
+      "subFamilyFolder": "02B_Emergency_And_Resuscitation",
+      "subFamilyViName": "Cấp cứu, Cáng & Hồi sức",
+      "subFamilyEnName": "Emergency Stretchers & Resuscitation",
+      "viName": "Đèn tiểu phẫu/khám bệnh treo trần (Scialytic Lamp)",
+      "enName": "Ceiling-Mounted Surgical Examination Lamp",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_LOC04_ExamLamp",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_LOC04_ExamLamp.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/02_Clinical_Equipment/02B_Emergency_And_Resuscitation/LIB-CLIN-009_LOC04_ExamLamp.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-CLIN-009.png",
+      "mountType": "Ceiling",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "ER_Trauma",
+        "Surgery",
+        "B1_Morgue"
+      ],
+      "researchRefs": [
+        "R78",
+        "R81"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        0.635,
+        1.375,
+        0.548
+      ],
+      "triangleCount": 3262,
+      "sourceBlend": "ArtSource/Blender/WorldRealism/CTCC_LOC04_ExamLamp.blend",
+      "generatorScript": "tools/blender_assets/world_realism/build_interior_realism_kit.py"
+    },
+    {
+      "libId": "LIB-MEP-014",
+      "categoryCode": "LIB-MEP",
+      "categoryFolder": "04_MEP_Signage_Safety",
+      "subFamilyCode": "04B",
+      "subFamilyFolder": "04B_HVAC_Lighting_And_Plumbing",
+      "subFamilyViName": "Điều hòa, Chiếu sáng, Quạt & Bơm",
+      "subFamilyEnName": "HVAC, Lighting, Fans & Pumps",
+      "viName": "Đèn chống ẩm lồng bảo vệ tầng hầm B1",
+      "enName": "B1 Cage Bulkhead Lamp",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_PROP_BulkheadLamp",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_PROP_BulkheadLamp.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04B_HVAC_Lighting_And_Plumbing/LIB-MEP-014_PROP_BulkheadLamp.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-MEP-014.png",
+      "mountType": "Wall",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "B1_Tech",
+        "B1_Morgue",
+        "BoilerPlant"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        0.23,
+        0.142,
+        0.235
+      ],
+      "triangleCount": 1328,
+      "sourceBlend": "ArtSource/Blender/CTCC_PROP_BulkheadLamp.blend",
+      "generatorScript": "tools/blender_assets/build_props.py"
+    },
+    {
+      "libId": "LIB-SERV-012",
+      "categoryCode": "LIB-SERV",
+      "categoryFolder": "06_Logistics_Morgue_B1",
+      "subFamilyCode": "06C",
+      "subFamilyFolder": "06C_Morgue_And_Autopsy",
+      "subFamilyViName": "Nhà đại thể & Khám nghiệm B1",
+      "subFamilyEnName": "Basement Morgue & Autopsy Station",
+      "viName": "Tủ lạnh bảo quản thi thể 6 ngăn inox (Nhà đại thể)",
+      "enName": "6-Bay Stainless Morgue Refrigeration Bank",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_PROP_MorgueColdBank",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_PROP_MorgueColdBank.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/06_Logistics_Morgue_B1/06C_Morgue_And_Autopsy/LIB-SERV-012_PROP_MorgueColdBank.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-SERV-012.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "SolidBox",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "B1_Morgue"
+      ],
+      "researchRefs": [
+        "R78",
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Bắt buộc theo QĐ 1895/1997/QĐ-BYT cho thi thể lưu quá 24 giờ.",
+      "measuredSizeMeters": [
+        2.6,
+        2.25,
+        2.265
+      ],
+      "triangleCount": 9056,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_PROP_MorgueColdBank.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_campus_v2_equipment.py"
+    },
+    {
+      "libId": "LIB-SERV-013",
+      "categoryCode": "LIB-SERV",
+      "categoryFolder": "06_Logistics_Morgue_B1",
+      "subFamilyCode": "06C",
+      "subFamilyFolder": "06C_Morgue_And_Autopsy",
+      "subFamilyViName": "Nhà đại thể & Khám nghiệm B1",
+      "subFamilyEnName": "Basement Morgue & Autopsy Station",
+      "viName": "Bàn khám nghiệm & rửa thi thể inox có rãnh thoát nước",
+      "enName": "Stainless Autopsy & Prep Table",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_PROP_AutopsyTable",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_PROP_AutopsyTable.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/06_Logistics_Morgue_B1/06C_Morgue_And_Autopsy/LIB-SERV-013_PROP_AutopsyTable.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-SERV-013.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "SolidBox",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "B1_Morgue"
+      ],
+      "researchRefs": [
+        "R78",
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        0.84,
+        1.252,
+        2.24
+      ],
+      "triangleCount": 2814,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_PROP_AutopsyTable.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_campus_v2_equipment.py"
+    },
+    {
+      "libId": "LIB-SERV-014",
+      "categoryCode": "LIB-SERV",
+      "categoryFolder": "06_Logistics_Morgue_B1",
+      "subFamilyCode": "06C",
+      "subFamilyFolder": "06C_Morgue_And_Autopsy",
+      "subFamilyViName": "Nhà đại thể & Khám nghiệm B1",
+      "subFamilyEnName": "Basement Morgue & Autopsy Station",
+      "viName": "Băng ca nhà đại thể phủ tấm vải liệm có nếp gấp",
+      "enName": "Draped Morgue Transfer Gurney",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_BasementService",
+      "subPart": "MorgueGurney",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_BasementService.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/06_Logistics_Morgue_B1/06C_Morgue_And_Autopsy/LIB-SERV-014_MorgueGurney.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-SERV-014.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "B1_Morgue"
+      ],
+      "researchRefs": [
+        "R78",
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        0.8,
+        0.876,
+        1.98
+      ],
+      "triangleCount": 2064,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_BasementService.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
+    },
+    {
+      "libId": "LIB-SERV-015",
+      "categoryCode": "LIB-SERV",
+      "categoryFolder": "06_Logistics_Morgue_B1",
+      "subFamilyCode": "06C",
+      "subFamilyFolder": "06C_Morgue_And_Autopsy",
+      "subFamilyViName": "Nhà đại thể & Khám nghiệm B1",
+      "subFamilyEnName": "Basement Morgue & Autopsy Station",
+      "viName": "Giá khay dụng cụ & bình hóa chất Formalin 10% nhà xác",
+      "enName": "Morgue Prep Rack & Formalin 10% Carboys",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_BasementService",
+      "subPart": "MorguePrepRack",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_BasementService.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/06_Logistics_Morgue_B1/06C_Morgue_And_Autopsy/LIB-SERV-015_MorguePrepRack.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-SERV-015.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "B1_Morgue"
+      ],
+      "researchRefs": [
+        "R78",
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        0.988,
+        1.62,
+        0.428
+      ],
+      "triangleCount": 2100,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_BasementService.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
+    },
+    {
+      "libId": "LIB-SERV-016",
+      "categoryCode": "LIB-SERV",
+      "categoryFolder": "06_Logistics_Morgue_B1",
+      "subFamilyCode": "06C",
+      "subFamilyFolder": "06C_Morgue_And_Autopsy",
+      "subFamilyViName": "Nhà đại thể & Khám nghiệm B1",
+      "subFamilyEnName": "Basement Morgue & Autopsy Station",
+      "viName": "Tủ sắt 2 cánh bảo quản đồ khô nhà đại thể",
+      "enName": "Morgue Double-Door Dry Locker",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_PROP_MorgueDryCabinet",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_PROP_MorgueDryCabinet.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/06_Logistics_Morgue_B1/06C_Morgue_And_Autopsy/LIB-SERV-016_PROP_MorgueDryCabinet.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-SERV-016.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "SolidBox",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "B1_Morgue"
+      ],
+      "researchRefs": [
+        "R78"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        1.36,
+        1.946,
+        0.654
+      ],
+      "triangleCount": 4732,
+      "sourceBlend": "ArtSource/Blender/CTCC_PROP_MorgueDryCabinet.blend",
+      "generatorScript": "tools/blender_assets/render_m31_interiors.py"
+    }
+  ]
+}

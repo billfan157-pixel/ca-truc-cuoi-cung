@@ -1,0 +1,416 @@
+{
+  "roomType": "Laundry",
+  "itemCount": 10,
+  "presetCount": 0,
+  "recommendedPresets": [],
+  "items": [
+    {
+      "libId": "LIB-CLIN-014",
+      "categoryCode": "LIB-CLIN",
+      "categoryFolder": "02_Clinical_Equipment",
+      "subFamilyCode": "02D",
+      "subFamilyFolder": "02D_Treatment_And_Sterilization",
+      "subFamilyViName": "Tiêm truyền, Thủ thuật & Tiệt khuẩn",
+      "subFamilyEnName": "Injection, Procedures & Sterilization",
+      "viName": "Nồi hấp tiệt trùng hơi nước đứng inox (Autoclave)",
+      "enName": "Vertical Stainless Steam Autoclave",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_MedicalStandardKit",
+      "subPart": "VerticalAutoclave",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_MedicalStandardKit.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/02_Clinical_Equipment/02D_Treatment_And_Sterilization/LIB-CLIN-014_VerticalAutoclave.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-CLIN-014.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Surgery",
+        "Laundry",
+        "Lab"
+      ],
+      "researchRefs": [
+        "R78",
+        "R81"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "6 tay vặn sao nắp áp suất, van xả đồng thau, đồng hồ MPa 121/134°C.",
+      "measuredSizeMeters": [
+        0.519,
+        1.003,
+        0.522
+      ],
+      "triangleCount": 1512,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MedicalStandardKit.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_medical_standard_kit.py"
+    },
+    {
+      "libId": "LIB-HYGN-012",
+      "categoryCode": "LIB-HYGN",
+      "categoryFolder": "03_Hygiene_Sanitation",
+      "subFamilyCode": "03B",
+      "subFamilyFolder": "03B_Medical_Waste_And_Linen",
+      "subFamilyViName": "Phân loại rác y tế & Đồ vải bẩn",
+      "subFamilyEnName": "Medical Waste Sorting & Soiled Linen",
+      "viName": "Khung xe đẩy thu gom đồ vải bẩn inox có bánh xe",
+      "enName": "Rolling Stainless Soiled-Linen Cart Frame",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_INTERIOR_LinenCart",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_INTERIOR_LinenCart.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/03_Hygiene_Sanitation/03B_Medical_Waste_And_Linen/LIB-HYGN-012_INTERIOR_LinenCart.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-HYGN-012.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "SolidBox",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Laundry",
+        "Ward",
+        "Corridor"
+      ],
+      "researchRefs": [
+        "R74",
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        0.6,
+        0.494,
+        0.973
+      ],
+      "triangleCount": 1966,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_INTERIOR_LinenCart.blend",
+      "generatorScript": "tools/blender_assets/build_hospital_interior_details.py"
+    },
+    {
+      "libId": "LIB-HYGN-013",
+      "categoryCode": "LIB-HYGN",
+      "categoryFolder": "03_Hygiene_Sanitation",
+      "subFamilyCode": "03B",
+      "subFamilyFolder": "03B_Medical_Waste_And_Linen",
+      "subFamilyViName": "Phân loại rác y tế & Đồ vải bẩn",
+      "subFamilyEnName": "Medical Waste Sorting & Soiled Linen",
+      "viName": "Túi vải bạt chứa chăn ga bẩn (lồng trong xe đồ vải)",
+      "enName": "Canvas Soiled-Linen Hamper Bag w/ Sheets",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_INTERIOR_LinenBag",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_INTERIOR_LinenBag.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/03_Hygiene_Sanitation/03B_Medical_Waste_And_Linen/LIB-HYGN-013_INTERIOR_LinenBag.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-HYGN-013.png",
+      "mountType": "Floor",
+      "defaultLayer": "ReportBOnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Laundry",
+        "Ward",
+        "Corridor"
+      ],
+      "researchRefs": [
+        "R74",
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        0.506,
+        0.394,
+        0.766
+      ],
+      "triangleCount": 1836,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_INTERIOR_LinenBag.blend",
+      "generatorScript": "tools/blender_assets/build_hospital_interior_details.py"
+    },
+    {
+      "libId": "LIB-HYGN-014",
+      "categoryCode": "LIB-HYGN",
+      "categoryFolder": "03_Hygiene_Sanitation",
+      "subFamilyCode": "03B",
+      "subFamilyFolder": "03B_Medical_Waste_And_Linen",
+      "subFamilyViName": "Phân loại rác y tế & Đồ vải bẩn",
+      "subFamilyEnName": "Medical Waste Sorting & Soiled Linen",
+      "viName": "Thùng chứa đồ vải bẩn phòng nhân viên",
+      "enName": "Staff Alcove Linen Bin",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_STAFF_LinenBin",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_STAFF_LinenBin.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/03_Hygiene_Sanitation/03B_Medical_Waste_And_Linen/LIB-HYGN-014_STAFF_LinenBin.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-HYGN-014.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "NurseStation",
+        "Laundry"
+      ],
+      "researchRefs": [
+        "R74"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        0.41,
+        0.29,
+        0.74
+      ],
+      "triangleCount": 956,
+      "sourceBlend": "ArtSource/Blender/HALL_STAFF/CTCC_STAFF_LinenBin.blend",
+      "generatorScript": "tools/blender_assets/hall_staff/build_staff_kit.py"
+    },
+    {
+      "libId": "LIB-HYGN-015",
+      "categoryCode": "LIB-HYGN",
+      "categoryFolder": "03_Hygiene_Sanitation",
+      "subFamilyCode": "03C",
+      "subFamilyFolder": "03C_Ward_WC_Water_And_Cleaning",
+      "subFamilyViName": "WC bệnh nhân, Nước uống & Vệ sinh",
+      "subFamilyEnName": "Ward WC, Drinking Water & Cleaning",
+      "viName": "Biển cảnh báo sàn ướt chữ A vàng & xô vắt cây lau nhà",
+      "enName": "Yellow Wet-Floor Sign & Mop Bucket Set",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_WardLife",
+      "subPart": "WetFloorAndMopSet",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_WardLife.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/03_Hygiene_Sanitation/03C_Ward_WC_Water_And_Cleaning/LIB-HYGN-015_WetFloorAndMopSet.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-HYGN-015.png",
+      "mountType": "Floor",
+      "defaultLayer": "ReportBOnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Reception",
+        "Corridor",
+        "ER_Trauma",
+        "Laundry",
+        "NurseStation"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        0.864,
+        1.389,
+        0.45
+      ],
+      "triangleCount": 1246,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_WardLife.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
+    },
+    {
+      "libId": "LIB-MEP-003",
+      "categoryCode": "LIB-MEP",
+      "categoryFolder": "04_MEP_Signage_Safety",
+      "subFamilyCode": "04C",
+      "subFamilyFolder": "04C_Fire_Safety_And_PA",
+      "subFamilyViName": "PCCC, Thoát hiểm & Loa phát thanh",
+      "subFamilyEnName": "Fire Safety, Exit & PA Audio",
+      "viName": "Tủ chữa cháy vách tường PCCC (cuộn vòi, lăng, chuông & nút ấn)",
+      "enName": "Wall Fire-Hose Cabinet & Alarm Bell",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_ArchMEP",
+      "subPart": "FireHoseCabinet",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_ArchMEP.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04C_Fire_Safety_And_PA/LIB-MEP-003_FireHoseCabinet.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-MEP-003.png",
+      "mountType": "Wall",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Corridor",
+        "Reception",
+        "ER_Trauma",
+        "BoilerPlant",
+        "Laundry",
+        "Kitchen",
+        "B1_Tech"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "TCVN 2622:1995; gắn tâm cao 1,24 m, mặt kính hướng ra lối đi.",
+      "measuredSizeMeters": [
+        0.763,
+        0.785,
+        0.255
+      ],
+      "triangleCount": 1306,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_ArchMEP.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
+    },
+    {
+      "libId": "LIB-MEP-025",
+      "categoryCode": "LIB-MEP",
+      "categoryFolder": "04_MEP_Signage_Safety",
+      "subFamilyCode": "04D",
+      "subFamilyFolder": "04D_Signage_Posters_And_Clocks",
+      "subFamilyViName": "Áp phích BYT, Biển hiệu & Đồng hồ",
+      "subFamilyEnName": "MOH Posters, Wayfinding & Clocks",
+      "viName": "Áp phích khung kính: Nội quy Buồng bệnh & Giờ thăm",
+      "enName": "Framed Poster: Inpatient Ward Rules",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_ArchMEP",
+      "subPart": "WallPosterRules",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_ArchMEP.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04D_Signage_Posters_And_Clocks/LIB-MEP-025_WallPosterRules.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-MEP-025.png",
+      "mountType": "Wall",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward",
+        "Corridor",
+        "Laundry"
+      ],
+      "researchRefs": [
+        "R78",
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        0.57,
+        0.73,
+        0.028
+      ],
+      "triangleCount": 218,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_ArchMEP.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
+    },
+    {
+      "libId": "LIB-SERV-003",
+      "categoryCode": "LIB-SERV",
+      "categoryFolder": "06_Logistics_Morgue_B1",
+      "subFamilyCode": "06B",
+      "subFamilyFolder": "06B_Kitchen_Laundry_And_Stores",
+      "subFamilyViName": "Bếp ăn, Nhà giặt & Kho vật tư",
+      "subFamilyEnName": "Central Kitchen, Laundry & Stores",
+      "viName": "Máy giặt công nghiệp lồng ngang công suất lớn",
+      "enName": "Industrial Hospital Drum Washer",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_PROP_LogisticsMachinery",
+      "subPart": "IndustrialWasher",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_PROP_LogisticsMachinery.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/06_Logistics_Morgue_B1/06B_Kitchen_Laundry_And_Stores/LIB-SERV-003_IndustrialWasher.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-SERV-003.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "SolidBox",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Laundry"
+      ],
+      "researchRefs": [
+        "R78",
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        1.3,
+        2.25,
+        1.267
+      ],
+      "triangleCount": 898,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_PROP_LogisticsMachinery.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_campus_v2_equipment.py"
+    },
+    {
+      "libId": "LIB-SERV-006",
+      "categoryCode": "LIB-SERV",
+      "categoryFolder": "06_Logistics_Morgue_B1",
+      "subFamilyCode": "06B",
+      "subFamilyFolder": "06B_Kitchen_Laundry_And_Stores",
+      "subFamilyViName": "Bếp ăn, Nhà giặt & Kho vật tư",
+      "subFamilyEnName": "Central Kitchen, Laundry & Stores",
+      "viName": "Giá treo áo blouse & quần áo bệnh nhân đã giặt là",
+      "enName": "Rolling Hospital Laundry Garment Rack",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_BasementService",
+      "subPart": "LaundryRackSet",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_BasementService.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/06_Logistics_Morgue_B1/06B_Kitchen_Laundry_And_Stores/LIB-SERV-006_LaundryRackSet.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-SERV-006.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Laundry"
+      ],
+      "researchRefs": [
+        "R78",
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        1.52,
+        1.668,
+        0.548
+      ],
+      "triangleCount": 1688,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_BasementService.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
+    },
+    {
+      "libId": "LIB-SERV-017",
+      "categoryCode": "LIB-SERV",
+      "categoryFolder": "06_Logistics_Morgue_B1",
+      "subFamilyCode": "06D",
+      "subFamilyFolder": "06D_Internal_Transport",
+      "subFamilyViName": "Xe lăn & Xe vận chuyển nội bộ",
+      "subFamilyEnName": "Wheelchairs & Internal Trolleys",
+      "viName": "Xe đẩy hàng/băng ca vận chuyển nội bộ",
+      "enName": "Internal Transport Trolley",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_PROP_TransportTrolley",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_PROP_TransportTrolley.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/06_Logistics_Morgue_B1/06D_Internal_Transport/LIB-SERV-017_PROP_TransportTrolley.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-SERV-017.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Storage",
+        "Corridor",
+        "B1_Tech",
+        "Laundry"
+      ],
+      "researchRefs": [
+        "R78"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        0.779,
+        0.957,
+        1.998
+      ],
+      "triangleCount": 10512,
+      "sourceBlend": "ArtSource/Blender/CTCC_PROP_TransportTrolley.blend",
+      "generatorScript": "tools/blender_assets/build_furniture.py"
+    }
+  ]
+}

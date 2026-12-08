@@ -111,6 +111,7 @@ namespace CTCC
         }
 
         public static bool AllRead(Investigation state) => ReadCount(state) == All.Length;
+        public static bool AllCoreFourRead(Investigation state) => AllRead(state);
     }
 
     [Serializable]
@@ -505,6 +506,11 @@ namespace CTCC
         public const string LanRecovery = "E07";
         public const string AsBuilt2004 = "E05";
         public const string SealedWallPhoto = "E05b";
+        public const string EvacFormE01 = "E01";
+        public const string LockOrderPaperE06 = "E06";
+        public const string BayInventoryE10b = "E10b";
+        public const string SponsorContractHd03 = "PROP-HD03";
+        public const string TransferSlipXk12 = "PROP-XK12";
         public const string NonExportableTraceE08 = "E08";
 
         private sealed class Spec
@@ -544,7 +550,25 @@ namespace CTCC
             [LanRecovery] = new(Reality.R, "CH04", "LOC10"),
             [AsBuilt2004] = new(Reality.R, "CH05", "LOC09", true),
             [SealedWallPhoto] = new(Reality.R, "CH05", "LOC11", true),
+            [EvacFormE01] = new(Reality.R, "CH06", "LOC08", true),
+            [LockOrderPaperE06] = new(Reality.R, "CH06", "LOC08", true),
+            [BayInventoryE10b] = new(Reality.R, "CH06", "LOC08", true),
+            [SponsorContractHd03] = new(Reality.R, "CH06", "LOC08", true),
+            [TransferSlipXk12] = new(Reality.R, "CH08", "LOC12", true),
             [NonExportableTraceE08] = new(Reality.B, "CH04", "LOC08", false),
+        };
+
+        private static int ChapterOrder(string chapter) => chapter switch
+        {
+            "CH01" => 1,
+            "CH02" => 2,
+            "CH03" => 3,
+            "CH04" => 4,
+            "CH05" => 5,
+            "CH06" => 6,
+            "CH07" => 7,
+            "CH08" => 8,
+            _ => 0
         };
 
         public static bool Grant(Investigation state, string id, Reality provenanceLayer, string provenanceLocation)
@@ -552,9 +576,10 @@ namespace CTCC
             if (state == null || string.IsNullOrEmpty(id) || !Specs.TryGetValue(id, out var spec) || state.Has(id))
                 return false;
             // Non-exportable B/M traces (such as E08) cannot be granted into durable physical R evidence inventory!
+            int currentOrder = ChapterOrder(state.chapter);
+            int specOrder = ChapterOrder(spec.Chapter);
             bool chapterAllowed = state.chapter == spec.Chapter ||
-                (state.chapter == "CH04" && spec.Chapter == "CH03") ||
-                (state.chapter == "CH05" && spec.Chapter is ("CH03" or "CH04"));
+                (currentOrder >= 4 && specOrder >= 3 && specOrder <= currentOrder);
             if (!spec.PhysicalExportable || state.layer != spec.Layer || provenanceLayer != spec.Layer ||
                 !chapterAllowed || provenanceLocation != spec.Location)
                 return false;
@@ -620,23 +645,63 @@ namespace CTCC
         public static bool G01(Investigation state) => state.f101.current != FormStatus.Pending;
         public static bool H01Tutorial(Investigation state) =>
             state.Has("E12") && EvidenceRegistry.BundleComplete(state) && state.PatientIdentityVerified("C01");
+        public static bool H01(Investigation state) =>
+            state.Has(EvidenceRegistry.EvacFormE01) && state.Has(EvidenceRegistry.PatientRegister) &&
+            state.Happened("E01B.flipped") && state.Happened("H01.verified");
         public static bool H02(Investigation state) => state.Has("E01") && state.Has("E04");
+        public static bool H02Verified(Investigation state) => H02(state) && state.Happened("H02.verified");
         public static bool G02(Investigation state) =>
-            state.chapter is ("CH02" or "CH03" or "CH04" or "CH05") && H01Tutorial(state);
+            state.chapter is ("CH02" or "CH03" or "CH04" or "CH05" or "CH06" or "CH07" or "CH08") && H01Tutorial(state);
         // Core 07 Chapter gates: G03 opens when E03 is collected and C02 existence is confirmed (name is optional per CH03-Q02!)
         public static bool G03(Investigation state) =>
-            state.chapter is ("CH03" or "CH04" or "CH05") && state.Has(EvidenceRegistry.PatientRegister) && state.PatientConfirmed("C02");
+            state.chapter is ("CH03" or "CH04" or "CH05" or "CH06" or "CH07" or "CH08") &&
+            state.Has(EvidenceRegistry.PatientRegister) && state.PatientConfirmed("C02");
 
         public static bool H05(Investigation state) => state.Has(EvidenceRegistry.MorgueRegister) &&
             state.Has(EvidenceRegistry.LanRecovery) && state.Happened("H05.verified");
-        public static bool G04(Investigation state) => state.chapter is ("CH04" or "CH05") && H05(state) &&
+        public static bool G04(Investigation state) =>
+            state.chapter is ("CH04" or "CH05" or "CH06" or "CH07" or "CH08") && H05(state) &&
             state.Happened("PT01.presented") && state.Happened("PT02.presented");
 
         // Core 07 Chapter gates & CH05-Q03: H03/G05 strictly require BOTH PZ07 overlay (E05) AND physical R wall check (E05b)!
         public static bool H03(Investigation state) => state.Has(EvidenceRegistry.AsBuilt2004) &&
             state.Has(EvidenceRegistry.SealedWallPhoto) && state.Happened("PZ07.Aligned") && state.Happened("H03.verified");
-        public static bool G05(Investigation state) => state.chapter == "CH05" && H03(state);
-        // Core 07 Chapter gates: G08 is ONLY satisfied in CH08 once the real ending gate is committed (never stubbed in CH01-CH05).
+        public static bool G05(Investigation state) =>
+            state.chapter is ("CH05" or "CH06" or "CH07" or "CH08") && H03(state);
+
+        // Core 04 CH06 & Core 07: H08 requires full E10a (4/4 parts) + E10b provenance cross-check.
+        public static bool H08(Investigation state) =>
+            state.Has("E10a") && E10aParts.AllCoreFourRead(state) &&
+            state.Has(EvidenceRegistry.BayInventoryE10b) && state.Happened("H08.verified");
+
+        public static bool HasCoreCh06Evidence(Investigation state) =>
+            state != null &&
+            state.Has(EvidenceRegistry.EvacFormE01) && state.Happened("E01B.flipped") &&
+            state.Has(EvidenceRegistry.DutyOrders) &&
+            state.Has(EvidenceRegistry.PatientRegister) &&
+            state.Has(EvidenceRegistry.MorgueRegister) &&
+            state.Has(EvidenceRegistry.AsBuilt2004) && state.Has(EvidenceRegistry.SealedWallPhoto) &&
+            state.Has(EvidenceRegistry.LockOrderPaperE06) &&
+            state.Has(EvidenceRegistry.LanRecovery) &&
+            state.Has(EvidenceRegistry.DutyLog) &&
+            state.Has("E10a") && E10aParts.AllCoreFourRead(state) &&
+            state.Has(EvidenceRegistry.BayInventoryE10b);
+
+        // Core 04 CH06 / CH06-Q06: G06 NEVER requires E08 (non-exportable CH07 memory) or optional PROP-HD03.
+        public static bool G06(Investigation state) =>
+            state != null && state.chapter is ("CH06" or "CH07" or "CH08") &&
+            HasCoreCh06Evidence(state) &&
+            H01(state) && H02Verified(state) && H08(state) &&
+            state.Happened("PT03.presented") && state.Happened("PT05.presented");
+
+        // Core 04 CH07: G07 opens physical Wing C door (LOC12) ONLY after PZ09 + E08 memory + PT04 mirror + PZ10 5/5 rounds.
+        public static bool G07(Investigation state) =>
+            state != null && state.chapter is ("CH07" or "CH08") && G06(state) &&
+            state.Happened("CH07-PU01.solved") && state.Happened("E08.complete") &&
+            state.Happened("PT04.presented") && state.Happened("CH07-PU02.solved") &&
+            state.Happened("G07.opened");
+
+        // Core 07 Chapter gates: G08 is ONLY satisfied in CH08 once the real ending gate is committed (never stubbed in CH01-CH07).
         public static bool G08(Investigation state) =>
             state != null && state.chapter == "CH08" && state.Happened("G08.opened");
     }
@@ -667,6 +732,10 @@ namespace CTCC
                 "CH05-CP01" or "CH05-CP02" => "AP10",
                 "CH05-CP02B" => "AP08",
                 "CH05-CP03" => "AP11",
+                "CH06-CP01" or "CH06-CP02" => "AP11",
+                "CH06-CP03" => "AP12",
+                "CH07-CP01" or "CH07-CP02" or "CH07-CP03" => "AP12",
+                "CH08-CP01" or "CH08-CP02" or "CH08-CP03" => "AP13",
                 _ => null
             };
         }

@@ -74,6 +74,7 @@ namespace CTCC
         public bool IsModal => modal != null && modal.gameObject.activeSelf;
         public bool ModalInputBlocked { get; set; }
         public event Action OpenChanged;
+        public Action OnUiClick;
         internal Color ActiveCueTextColor => cue != null ? cue.color : Color.clear;
         internal Color ActiveCueBackingColor => cueBacking != null ? cueBacking.color : Color.clear;
         internal bool ActiveCueBackingEnabled => cueBacking != null && cueBacking.enabled;
@@ -198,8 +199,8 @@ namespace CTCC
             toastTitle.fontSize = Scaled(20);
             toastBody.fontSize = Scaled(19);
             help.text = options.alternateBindings
-                ? "Mũi tên  Đi    K  Tương tác    L  Đèn pin    P  Điện thoại    J  Ba lô    1-4  Ô nhanh    H  Cất đồ    Esc  Menu"
-                : "WASD  Đi    E  Tương tác    F  Đèn pin    P  Điện thoại    Tab  Ba lô    1-4  Ô nhanh    H  Cất đồ    Esc  Menu";
+                ? "Mũi tên Đi  ·  K Tương tác  ·  L Đèn pin  ·  Chuột phải/V Lắng nghe  ·  Ctrl/C Cúi  ·  P Điện thoại  ·  J Ba lô  ·  Esc Menu"
+                : "WASD Đi  ·  E Tương tác  ·  F Đèn pin  ·  Chuột phải/V Lắng nghe  ·  Ctrl/C Cúi  ·  P Điện thoại  ·  Tab Ba lô  ·  Esc Menu";
         }
 
         public void Hud(string reality, string objective)
@@ -224,6 +225,9 @@ namespace CTCC
             }
         }
 
+        private static float UiNow => Time.captureFramerate > 0 ? Time.time : Time.unscaledTime;
+        private static float UiDt => Time.captureFramerate > 0 ? Time.deltaTime : Time.unscaledDeltaTime;
+
         public void Caption(string text, float seconds = 4f, bool essential = false, bool aboveModal = false) =>
             CaptionStyled(text, seconds, essential, aboveModal, SubtitleStyle.Standard);
 
@@ -233,6 +237,7 @@ namespace CTCC
             var parent = aboveModal ? canvas : hud;
             if (cueBacking.transform.parent != parent)
                 cueBacking.transform.SetParent(parent, false);
+            if (aboveModal) cueBacking.transform.SetAsLastSibling();
             cueStyle = style;
             cue.text = text;
             cue.fontStyle = style == SubtitleStyle.Standard ? FontStyle.Normal : FontStyle.Italic;
@@ -251,15 +256,32 @@ namespace CTCC
                 _ => new Color(0.038f, 0.058f, 0.054f, 0.72f),
             };
             cueGroup.alpha = style == SubtitleStyle.SilentThought ? 0f : 1f;
-            cueRoot.anchoredPosition = style == SubtitleStyle.SilentThought ? new Vector2(0f, -22f) : Vector2.zero;
+            SyncCueLayoutForModal(aboveModal);
             float effectiveSeconds = style == SubtitleStyle.SilentThought
                 ? Mathf.Clamp(seconds * EffectiveThoughtDurationScale, 2.8f, 7.2f)
                 : seconds;
-            float now = Time.unscaledTime;
+            float now = UiNow;
             cueUntil = now + effectiveSeconds;
             cueFadeInEnd = now + (style == SubtitleStyle.SilentThought ? 0.35f : 0f);
             cueHideAt = cueUntil + (style == SubtitleStyle.SilentThought ? 0.6f : 0f);
             cueBacking.gameObject.SetActive(true);
+        }
+
+        private void SyncCueLayoutForModal(bool aboveModal)
+        {
+            if (cueRoot == null) return;
+            // P0-3: Keep subtitles inside the left 3D viewport when Inventory 2.0 right panel (x=0.555..0.972) is open,
+            // and immediately re-center whenever Inventory 2.0 closes.
+            if (inventory2Open && aboveModal)
+            {
+                cueRoot.sizeDelta = new Vector2(860f, 70f);
+                cueRoot.anchoredPosition = new Vector2(-415f, cueStyle == SubtitleStyle.SilentThought ? -22f : -12f);
+            }
+            else
+            {
+                cueRoot.sizeDelta = new Vector2(1080f, 70f);
+                cueRoot.anchoredPosition = cueStyle == SubtitleStyle.SilentThought ? new Vector2(0f, -22f) : Vector2.zero;
+            }
         }
 
         /// <summary>Core v3.6.2 DEC-VO-01 SilentThoughtSubtitle: italic #F4F1E8, soft WCAG AA scrim #101414 (0.56 / 0.80), duration scale.</summary>
@@ -289,7 +311,7 @@ namespace CTCC
         {
             toastTitle.text = title;
             toastBody.text = body;
-            toastUntil = Time.unscaledTime + seconds;
+            toastUntil = UiNow + seconds;
             toastBacking.gameObject.SetActive(true);
         }
 
@@ -298,7 +320,7 @@ namespace CTCC
             if (chapterBacking == null) return;
             chapterEyebrow.text = eyebrow;
             chapterTitle.text = title;
-            chapterUntil = Time.unscaledTime + seconds;
+            chapterUntil = UiNow + seconds;
             chapterBacking.gameObject.SetActive(true);
         }
 
@@ -440,7 +462,12 @@ namespace CTCC
                 button.interactable = spec.Enabled;
                 if (spec.Enabled)
                 {
-                    button.onClick.AddListener(() => { if (!ModalInputBlocked) spec.Press?.Invoke(); });
+                    button.onClick.AddListener(() =>
+                    {
+                        if (ModalInputBlocked) return;
+                        OnUiClick?.Invoke();
+                        spec.Press?.Invoke();
+                    });
                     focus.Add(button);
                 }
                 var label = Rect("Inset", row, Vector2.zero, Vector2.one, new Vector2(16, 1), new Vector2(-12, -1));
@@ -458,6 +485,7 @@ namespace CTCC
             ResetNotebookInput();
             modal.gameObject.SetActive(false);
             hud.gameObject.SetActive(true);
+            SyncCueLayoutForModal(cueBacking != null && cueBacking.transform.parent == canvas);
             if (EventSystem.current != null)
                 EventSystem.current.SetSelectedGameObject(null);
             dismiss = null;
@@ -473,9 +501,9 @@ namespace CTCC
 
         private void Update()
         {
+            float now = UiNow;
             if (cueBacking != null && cueBacking.gameObject.activeSelf)
             {
-                float now = Time.unscaledTime;
                 if (cueStyle == SubtitleStyle.SilentThought && cueGroup != null)
                 {
                     float alpha = 1f;
@@ -488,8 +516,8 @@ namespace CTCC
                 }
                 else if (now > cueUntil) cueBacking.gameObject.SetActive(false);
             }
-            if (toastBacking != null && Time.unscaledTime > toastUntil) toastBacking.gameObject.SetActive(false);
-            if (chapterBacking != null && Time.unscaledTime > chapterUntil) chapterBacking.gameObject.SetActive(false);
+            if (toastBacking != null && now > toastUntil) toastBacking.gameObject.SetActive(false);
+            if (chapterBacking != null && now > chapterUntil) chapterBacking.gameObject.SetActive(false);
             TickMinimalHud();
             TickQuickHudFade();
             if (modal == null || !IsModal || ModalInputBlocked || modalOpenedFrame == Time.frameCount) return;

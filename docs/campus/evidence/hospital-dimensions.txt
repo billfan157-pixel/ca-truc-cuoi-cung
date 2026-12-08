@@ -1,0 +1,70 @@
+An Sinh / DEC-WORLD-03 / Unity 6000.3.28f1
+Editor run: generate-03.log
+Windows Assembly-CSharp SHA-256: 04e815bac8175d85e7ad3a5589f5e5b21119de3c4fbca5800cde0bb0d9dc670b
+Campus_Interiors.unity SHA-256: 30df61b853eee4d57983f607aac1ac4a52f42898446e65e33147d3fcc1a1505d
+K-C generated ward inventory: 16/16/16, total 48 beds. Planning program: 88 regular beds campus-wide.
+Measurements use Unity collider surfaces. Metres and square metres.
+kind	location	value	minimum	verdict	method
+corridor_m	LOC03 · HALL	3.00	3.00	PASS	4 cross-sections, collision surfaces
+corridor_m	LOC03 · STAFF	2.10	1.80	PASS	3 cross-sections, collision surfaces
+corridor_m	KB · Hành lang có giường đẩy và chờ	3.04	3.00	PASS	4 cross-sections, collision surfaces
+corridor_m	KA · Hành lang bên P201–203	2.84	2.40	PASS	3 cross-sections, collision surfaces
+corridor_m	LOC06 · Hành lang bên Khu B	2.62	2.40	PASS	3 cross-sections, collision surfaces
+corridor_m	KC-F1 · Hành lang điều dưỡng	3.44	3.00	PASS	4 cross-sections, collision surfaces
+corridor_m	KC-F2 · Hành lang điều dưỡng	3.44	3.00	PASS	4 cross-sections, collision surfaces
+corridor_m	KC-F3 · Hành lang điều dưỡng	3.44	3.00	PASS	4 cross-sections, collision surfaces
+door_m	LOC03 · GATE-101	1.20	1.20	PASS	existing single leaf, project stretcher threshold, measured open
+door_m	LOC04 · GATE-CAPCUU	1.40	1.20	PASS	secondary stretcher passage, leaf open
+door_m	LOC04 · GATE-CAPCUU-B	1.40	1.20	PASS	secondary stretcher passage, leaf open
+door_m	KD · Cửa X-quang	1.40	1.40	PASS	collision jambs
+door_m	KD · Cửa tiểu phẫu	1.60	1.60	PASS	collision jambs
+door_m	P201 · Cửa buồng bệnh	1.28	1.20	PASS	collision jambs, open
+door_m	P202 · Cửa buồng bệnh	1.28	1.20	PASS	collision jambs, open
+door_m	P203 · Cửa buồng bệnh	1.28	1.20	PASS	collision jambs, open
+door_m	KA · WC chung tầng 2	0.86	0.80	PASS	collision jambs, open
+door_m	KC-F1-W1 · Cửa buồng bệnh	1.28	1.20	PASS	collision jambs, open
+door_m	KC-F1-W1 · WC	0.86	0.80	PASS	collision jambs, open
+door_m	KC-F1-W2 · Cửa buồng bệnh	1.28	1.20	PASS	collision jambs, open
+door_m	KC-F1-W2 · WC	0.86	0.80	PASS	collision jambs, open
+door_m	KC-F1-W3 · Cửa buồng bệnh	1.28	1.20	PASS	collision jambs, open
+door_m	KC-F1-W3 · WC	0.86	0.80	PASS	collision jambs, open
+door_m	KC-F1-W4 · Cửa buồng bệnh	1.28	1.20	PASS	collision jambs, open
+door_m	KC-F1-W4 · WC	0.86	0.80	PASS	collision jambs, open
+door_m	KC-F2-W1 · Cửa buồng bệnh	1.28	1.20	PASS	collision jambs, open
+door_m	KC-F2-W1 · WC	0.86	0.80	PASS	collision jambs, open
+door_m	KC-F2-W2 · Cửa buồng bệnh	1.28	1.20	PASS	collision jambs, open
+door_m	KC-F2-W2 · WC	0.86	0.80	PASS	collision jambs, open
+door_m	KC-F2-W3 · Cửa buồng bệnh	1.28	1.20	PASS	collision jambs, open
+door_m	KC-F2-W3 · WC	0.86	0.80	PASS	collision jambs, open
+door_m	KC-F2-W4 · Cửa buồng bệnh	1.28	1.20	PASS	collision jambs, open
+door_m	KC-F2-W4 · WC	0.86	0.80	PASS	collision jambs, open
+door_m	KC-F3-W1 · Cửa buồng bệnh	1.28	1.20	PASS	collision jambs, open
+door_m	KC-F3-W1 · WC	0.86	0.80	PASS	collision jambs, open
+door_m	KC-F3-W2 · Cửa buồng bệnh	1.28	1.20	PASS	collision jambs, open
+door_m	KC-F3-W2 · WC	0.86	0.80	PASS	collision jambs, open
+door_m	KC-F3-W3 · Cửa buồng bệnh	1.28	1.20	PASS	collision jambs, open
+door_m	KC-F3-W3 · WC	0.86	0.80	PASS	collision jambs, open
+door_m	KC-F3-W4 · Cửa buồng bệnh	1.28	1.20	PASS	collision jambs, open
+door_m	KC-F3-W4 · WC	0.86	0.80	PASS	collision jambs, open
+door_m	KD · WC lưu cấp cứu	0.86	0.80	PASS	collision jambs, open
+door_m	P101 · Vệ sinh liền phòng	0.86	0.80	PASS	collision jambs, open
+area_m2_per_bed	LOC03 · P101	12.00	6.00	PASS	net=48.00 m2 (8.00 x 6.00); design beds=4; WC outside rectangle
+area_m2_per_bed	P201	7.68	6.00	PASS	net=30.70 m2 (6.14 x 5.00); design beds=4; WC outside rectangle
+area_m2_per_bed	P202	7.55	6.00	PASS	net=30.20 m2 (6.04 x 5.00); design beds=4; WC outside rectangle
+area_m2_per_bed	P203	7.30	6.00	PASS	net=29.20 m2 (5.84 x 5.00); design beds=4; WC outside rectangle
+area_m2_per_bed	KC-F1-W1	6.98	6.00	PASS	net=27.90 m2 (5.46 x 5.11); design beds=4; WC outside rectangle
+area_m2_per_bed	KC-F1-W2	6.98	6.00	PASS	net=27.90 m2 (5.46 x 5.11); design beds=4; WC outside rectangle
+area_m2_per_bed	KC-F1-W3	6.98	6.00	PASS	net=27.90 m2 (5.46 x 5.11); design beds=4; WC outside rectangle
+area_m2_per_bed	KC-F1-W4	6.98	6.00	PASS	net=27.90 m2 (5.46 x 5.11); design beds=4; WC outside rectangle
+area_m2_per_bed	KC-F2-W1	6.98	6.00	PASS	net=27.90 m2 (5.46 x 5.11); design beds=4; WC outside rectangle
+area_m2_per_bed	KC-F2-W2	6.98	6.00	PASS	net=27.90 m2 (5.46 x 5.11); design beds=4; WC outside rectangle
+area_m2_per_bed	KC-F2-W3	6.98	6.00	PASS	net=27.90 m2 (5.46 x 5.11); design beds=4; WC outside rectangle
+area_m2_per_bed	KC-F2-W4	6.98	6.00	PASS	net=27.90 m2 (5.46 x 5.11); design beds=4; WC outside rectangle
+area_m2_per_bed	KC-F3-W1	6.98	6.00	PASS	net=27.90 m2 (5.46 x 5.11); design beds=4; WC outside rectangle
+area_m2_per_bed	KC-F3-W2	6.98	6.00	PASS	net=27.90 m2 (5.46 x 5.11); design beds=4; WC outside rectangle
+area_m2_per_bed	KC-F3-W3	6.98	6.00	PASS	net=27.90 m2 (5.46 x 5.11); design beds=4; WC outside rectangle
+area_m2_per_bed	KC-F3-W4	6.98	6.00	PASS	net=27.90 m2 (5.46 x 5.11); design beds=4; WC outside rectangle
+area_m2_per_bed	KD-103 · Lưu cấp cứu	19.28	15.00	PASS	net=77.12 m2 (5.96 x 12.94); design beds=4; WC outside rectangle
+door_m	KD-101 · Cửa chính mái đón xe	2.06	1.60	PASS	B, both leaves parked open
+route_m	LOC05 · Khu B qua giường kê hành lang	2.40	2.40	PASS	B, continuous 4.64 m clearance sweep
+CTCC_HOSPITAL_DIMENSIONS passed=62 failed=0

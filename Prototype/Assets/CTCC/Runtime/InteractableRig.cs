@@ -258,6 +258,60 @@ namespace CTCC
             return open;
         }
 
+        /// <summary>
+        /// DEC-V45-P2-DIEGETIC-REFACTOR-01 (P2-3): Finds the nearest closed interior swing door within range
+        /// so the Hunter AI can physically creak doors open to inspect behind them (excludes locked outer gate).
+        /// </summary>
+        public bool TryFindNearestClosedDoor(Vector3 worldPos, float maxDist, out string doorId, out Vector3 doorPos)
+        {
+            doorId = null;
+            doorPos = default;
+            float bestSqr = maxDist * maxDist;
+            foreach (var kv in doors)
+            {
+                if (string.Equals(kv.Key, "GATE-CONG", System.StringComparison.OrdinalIgnoreCase)) continue;
+                var ch = kv.Value;
+                if (ch?.pivot == null || !ch.pivot.gameObject.activeInHierarchy) continue;
+                float ratio = Mathf.Abs(ch.currentAngle) / Mathf.Max(1f, Mathf.Abs(ch.maxOpenAngle));
+                if (ratio >= 0.35f) continue;
+                Vector3 p = ch.pivot.position;
+                if (Mathf.Abs(p.y - worldPos.y) > 1.85f) continue;
+                float d2 = (p - worldPos).sqrMagnitude;
+                if (d2 <= bestSqr)
+                {
+                    bestSqr = d2;
+                    doorId = kv.Key;
+                    doorPos = p;
+                }
+            }
+            return doorId != null;
+        }
+
+        public bool OpenDoorFromAi(string doorId, float normalizedTarget, EnvironmentalAudio audioBus)
+        {
+            if (string.IsNullOrEmpty(doorId) || !doors.TryGetValue(doorId, out var ch) || ch?.pivot == null)
+                return false;
+            float clamped = Mathf.Clamp01(normalizedTarget);
+            MoveDoor(doorId, ch.pivot, ch.maxOpenAngle * clamped, instant: false, audioBus);
+            return true;
+        }
+
+        public bool SetDoorCrackForGaze(string doorId, float normalizedTarget)
+        {
+            if (string.IsNullOrEmpty(doorId) || !doors.TryGetValue(doorId, out var ch) || ch?.pivot == null)
+                return false;
+            float curRatio = Mathf.Abs(ch.currentAngle) / Mathf.Max(1f, Mathf.Abs(ch.maxOpenAngle));
+            if (curRatio > 0.12f) return false;
+            float target = ch.maxOpenAngle * Mathf.Clamp(normalizedTarget, 0.12f, 0.35f);
+            ch.currentAngle = target;
+            ch.targetAngle = target;
+            ch.angularVelocity = 0f;
+            ch.moving = false;
+            ch.pivot.localRotation = Quaternion.Euler(0f, target, 0f);
+            Physics.SyncTransforms();
+            return true;
+        }
+
         public void MoveCabinet(Vector3 target, bool instant, EnvironmentalAudio audioBus)
         {
             cabinetTarget = target;

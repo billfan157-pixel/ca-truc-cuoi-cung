@@ -25,10 +25,18 @@ Material:
     m_TexEnvs: []
     m_Ints: []
     m_Floats:
+    - _CrackLevel: 0
+    - _Distortion: 0.25
     - _FogMist: 0.08
+    - _ReducedMotion: 0
     - _ReflectionBoost: 1.32
+    - _ReflectionEcho: 0.65
     - _TarnishAmount: 0.22
     m_Colors:
+    - _BaseColor: {r: 0.45999992, g: 0.52, b: 0.53999996, a: 1}
+    - _CrackGlow: {r: 0.82, g: 0.92, b: 0.96, a: 1}
+    - _EdgeTarnish: {r: 0.10999996, g: 0.11999995, b: 0.09999997, a: 1}
+    - _FirewallGlow: {r: 0.86, g: 0.53999996, b: 0.21999997, a: 1}
     - _SilverTint: {r: 0.84, g: 0.89, b: 0.86, a: 1}
     - _TarnishColor: {r: 0.14, g: 0.16, b: 0.15, a: 1}
   m_BuildTextureStacks: []

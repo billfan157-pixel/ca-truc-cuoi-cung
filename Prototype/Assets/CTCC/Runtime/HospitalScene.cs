@@ -130,6 +130,7 @@ namespace CTCC
         public EnvironmentalAudio atmosphere;
         public InteractableRig interactables;
         public Shader rakingPaperShader;
+        public Shader closeUpHeroShader;
         public Material inspectPaperTemplate;
         public ParticleSystem[] atmosphericParticles = Array.Empty<ParticleSystem>();
         public bool referenceArt;
@@ -141,6 +142,7 @@ namespace CTCC
 
         // M2/M3 Zone-Bound Characters, Anchors & Horror Props
         public CharacterActor LanActor { get; private set; }
+        public ReceptionSilhouetteActor B02Silhouette { get; private set; }
         public CharacterActor GatekeeperActor { get; private set; }
         public CharacterActor AnActor { get; private set; }
         public CharacterActor OrderlyActor { get; private set; }
@@ -172,12 +174,15 @@ namespace CTCC
         [SerializeField] private Bounds navigationBounds = new(new Vector3(8, 3.6f, 20), new Vector3(92, 22, 108));
         [NonSerialized] public bool smoothPresentation;
         public Ch01InteractiveFixtures Fixtures { get; private set; }
+        public WorldStorytellingSystem Storytelling { get; private set; }
 
         private readonly List<ZoneRegion> registeredZones = new();
         private readonly HashSet<string> loading = new(StringComparer.Ordinal);
         private readonly HashSet<string> unloading = new(StringComparer.Ordinal);
         private readonly Dictionary<string, ZoneRegion> zonesById = new(StringComparer.OrdinalIgnoreCase);
         private readonly Dictionary<string, Transform> padsById = new(StringComparer.OrdinalIgnoreCase);
+        private readonly Dictionary<string, Transform> anchorsById = new(StringComparer.OrdinalIgnoreCase);
+        public int AuthoredAnchorCount => anchorsById.Count;
         private readonly List<ReflectionProbe> allProbes = new();
         private readonly List<Light> allEmergencyLights = new();
         private readonly List<ParticleSystem> allAtmosphericParticles = new();
@@ -486,6 +491,11 @@ namespace CTCC
         }
 
         public bool HasZone(string zoneId) => !string.IsNullOrEmpty(zoneId) && zonesById.ContainsKey(zoneId);
+        public bool TryGetZone(string zoneId, out ZoneRegion region)
+        {
+            region = null;
+            return !string.IsNullOrEmpty(zoneId) && zonesById.TryGetValue(zoneId, out region) && region != null;
+        }
         internal bool RegionReady(string zoneId, string sceneName) =>
             HasZone(zoneId) && !loading.Contains(sceneName) && !unloading.Contains(sceneName);
 
@@ -520,12 +530,15 @@ namespace CTCC
 
             registeredZones.Add(region);
             zonesById[region.zoneId] = region;
+            RebuildAnchorLookup();
             RegisterPerformanceEntries(region);
             if (Application.isPlaying)
             {
                 RegisterChapterOneFieldObjects(region);
                 if (Fixtures == null) Fixtures = gameObject.GetComponent<Ch01InteractiveFixtures>() ?? gameObject.AddComponent<Ch01InteractiveFixtures>();
                 Fixtures.RegisterZone(region);
+                if (Storytelling == null) Storytelling = gameObject.GetComponent<WorldStorytellingSystem>() ?? gameObject.AddComponent<WorldStorytellingSystem>();
+                Storytelling.RegisterZone(region);
             }
 
             // Bind zone-owned doors, dynamic rigs, characters, audio anchors and motion
@@ -655,6 +668,7 @@ namespace CTCC
                 }
             }
             if (region.lanActor != null) LanActor = region.lanActor;
+            if (region.b02Silhouette != null) B02Silhouette = region.b02Silhouette;
             if (region.gatekeeperActor != null) GatekeeperActor = region.gatekeeperActor;
             if (region.anActor != null) AnActor = region.anActor;
             if (region.orderlyActor != null) OrderlyActor = region.orderlyActor;
@@ -700,6 +714,7 @@ namespace CTCC
             motion?.Unregister(region.movingFans, region.livingTubes, region.movingCloth);
             atmosphere?.UnregisterZoneLoops(region.roomLoops);
             Fixtures?.UnregisterZone(region);
+            Storytelling?.UnregisterZone(region);
             ClearOwned(ref outerGate, region.outerGate);
             ClearOwned(ref roomDoor, region.roomDoor);
             ClearOwned(ref staffCrossDoor, region.staffCrossDoor);
@@ -750,6 +765,7 @@ namespace CTCC
             if (An01GlassHand == region.an01GlassHand) An01GlassHand = null;
             if (TrolleyShadowProp == region.trolleyShadowProp) TrolleyShadowProp = null;
             if (LanActor == region.lanActor) LanActor = null;
+            if (B02Silhouette == region.b02Silhouette) B02Silhouette = null;
             if (GatekeeperActor == region.gatekeeperActor) GatekeeperActor = null;
             if (AnActor == region.anActor) AnActor = null;
             if (OrderlyActor == region.orderlyActor) OrderlyActor = null;
@@ -787,6 +803,41 @@ namespace CTCC
                     foreach (var p in z.pads)
                         if (p != null && !string.IsNullOrEmpty(p.id) && p.point != null)
                             padsById[p.id] = p.point;
+            RebuildAnchorLookup();
+        }
+
+        private void RebuildAnchorLookup()
+        {
+            anchorsById.Clear();
+            foreach (var z in registeredZones)
+            {
+                if (z == null || z.sceneAnchors == null) continue;
+                for (int i = 0; i < z.sceneAnchors.Length; i++)
+                {
+                    var a = z.sceneAnchors[i];
+                    if (!string.IsNullOrEmpty(a.id) && a.point != null)
+                        anchorsById[a.id] = a.point;
+                }
+            }
+        }
+
+        public bool TryGetAnchor(string id, out Vector3 position, out Vector3 forward)
+        {
+            if (!string.IsNullOrEmpty(id) && anchorsById.TryGetValue(id, out var pt) && pt != null)
+            {
+                position = pt.position;
+                forward = pt.forward;
+                return true;
+            }
+            position = default;
+            forward = Vector3.forward;
+            return false;
+        }
+
+        public bool TryGetAnchorTransform(string id, out Transform point)
+        {
+            point = null;
+            return !string.IsNullOrEmpty(id) && anchorsById.TryGetValue(id, out point) && point != null;
         }
 
         private void RebuildProbeLookup()

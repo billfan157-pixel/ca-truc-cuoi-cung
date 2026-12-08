@@ -36,9 +36,9 @@ def create_gatekeeper_materials():
         "GatekeeperSkin", color_tex="GatekeeperSkin_Color.png", normal_tex="GatekeeperSkin_Normal.png",
         mask_tex="GatekeeperSkin_Mask.png", roughness=0.74, sss_weight=0.08, normal_strength=0.95,
     )
-    mats["LanEye"] = DH.create_pbr_material(
-        "LanEye", color_tex="LanEye_Color.png", normal_tex="LanEye_Normal.png",
-        roughness=0.14, coat_weight=0.55, normal_strength=0.35,
+    mats["GatekeeperEye"] = DH.create_pbr_material(
+        "GatekeeperEye", color_tex="GatekeeperEye_Color.png", normal_tex="LanEye_Normal.png",
+        roughness=0.78, coat_weight=0.05, normal_strength=0.20,
     )
     mats["LanTeeth"] = DH.create_pbr_material(
         "LanTeeth", color_tex="LanTeeth_Color.png", roughness=0.30, coat_weight=0.25,
@@ -209,6 +209,23 @@ def build_gatekeeper_garments(body_clean_copy, rig_obj, mats):
     l_hand = rig_obj.data.bones["mixamorig:LeftHand"]
     wrist_x = abs(l_hand.head_local.x) - 0.018
 
+    # 0. P0-2 Smooth cloth collider front torso to erase hm08 belly-button dimple & pectoral noise
+    # so the heavy scorched overcoat hangs flat, austere, and imposing down the front!
+    bm_gksm = bmesh.new()
+    bm_gksm.from_mesh(body_clean_copy.data)
+    bm_gksm.verts.ensure_lookup_table()
+    gk_front = [
+        v for v in bm_gksm.verts
+        if (hip_z - 0.05) <= v.co.z <= (neck_z - 0.06) and abs(v.co.x) <= 0.24 and v.co.y < 0.02
+    ]
+    if gk_front:
+        for _ in range(12):
+            bmesh.ops.smooth_vert(bm_gksm, verts=gk_front, factor=0.80, use_axis_x=False, use_axis_y=True, use_axis_z=False)
+    bmesh.ops.recalc_face_normals(bm_gksm, faces=list(bm_gksm.faces))
+    bm_gksm.to_mesh(body_clean_copy.data)
+    bm_gksm.free()
+    body_clean_copy.data.update()
+
     # 1. FULL-LENGTH dark worn institutional trousers (boot top -> full waist/pelvis, ZERO hollow leg gap!)
     def tr_pred(c, f):
         return 0.055 <= c.z <= hip_z + 0.18 and abs(c.x) <= 0.29
@@ -365,18 +382,19 @@ def build_gatekeeper_garments(body_clean_copy, rig_obj, mats):
                     l[uv_c].uv = ((ang / math.tau + 0.5) * 1.9, l.vert.co.z * 1.9)
             cur_e = nes
 
-    # Extrude austere standing collar rising to jawline/chin (NOT covering nose!)
+    # Extrude structured austere standing collar (tightly tailored around nape/sides, cleanly dipped under chin —
+    # pinned 100% during cloth sim so it NEVER collapses into detached lumpy collar blobs!)
     neck_edges = [
         e for e in bm_c.edges
-        if e.is_boundary and all(v.co.z > neck_z - 0.055 and abs(v.co.x) < 0.14 for v in e.verts)
+        if e.is_boundary and all(v.co.z > neck_z - 0.055 and abs(v.co.x) < 0.135 for v in e.verts)
     ]
     if neck_edges:
         neck_vs = list({v for e in neck_edges for v in e.verts})
         mean_nz = sum(v.co.z for v in neck_vs) / len(neck_vs)
         for v in neck_vs:
-            v.co.z = v.co.z * 0.35 + mean_nz * 0.65
+            v.co.z = v.co.z * 0.25 + mean_nz * 0.75
         cur_e = neck_edges
-        for dz, dr in ((0.026, 0.008), (0.024, 0.009)):
+        for dz, dr in ((0.020, 0.0015), (0.018, 0.0012)):
             ret = bmesh.ops.extrude_edge_only(bm_c, edges=cur_e)
             nvs = [g for g in ret["geom"] if isinstance(g, bmesh.types.BMVert)]
             nes = [g for g in ret["geom"] if isinstance(g, bmesh.types.BMEdge) and all(v in nvs for v in g.verts)]
@@ -385,9 +403,9 @@ def build_gatekeeper_garments(body_clean_copy, rig_obj, mats):
                 rad = Vector((v.co.x, v.co.y + 0.015, 0.0))
                 if rad.length > 1e-4:
                     rad.normalize()
-                # Higher at nape/sides, cleanly dipped below chin/mouth in front!
-                front_dip = -0.016 * max(0.0, -v.co.y / 0.08)
-                back_boost = 0.012 if v.co.y > 0.0 else front_dip
+                # Higher structured frame at nape/sides casting shadow toward jawline, cleanly dipped snug under chin!
+                front_dip = -0.022 * max(0.0, -v.co.y / 0.08)
+                back_boost = 0.016 if v.co.y > 0.0 else front_dip
                 v.co += Vector((rad.x * dr, rad.y * dr, dz + back_boost))
             for f in nfs:
                 f.smooth = True
@@ -401,21 +419,23 @@ def build_gatekeeper_garments(body_clean_copy, rig_obj, mats):
     coat.data.update()
 
     # Run real Blender Cloth Simulation on heavy scorched overcoat over combined collider!
+    # Pin entire standing collar + upper yoke & upper sleeves firmly so shoulders & collar stay tailored and imposing!
     vg_cp = coat.vertex_groups.new(name="Pin")
     for v in coat.data.vertices:
-        if v.co.z >= neck_z - 0.14 and abs(v.co.x) < 0.28:
+        if v.co.z >= neck_z - 0.16 and abs(v.co.x) < 0.30:
             vg_cp.add([v.index], 1.0, "REPLACE")
-        elif abs(v.co.x) >= 0.24 and v.co.z > neck_z - 0.24:
-            vg_cp.add([v.index], 0.85, "REPLACE")
-    DH.run_cloth_simulation(coat, comb_col, "Pin", frames=22, mass=0.45, tension=24.0, bending=2.4)
+        elif abs(v.co.x) >= 0.24 and v.co.z > neck_z - 0.30:
+            vg_cp.add([v.index], 0.92, "REPLACE")
+    DH.run_cloth_simulation(coat, comb_col, "Pin", frames=16, mass=0.52, tension=30.0, bending=3.6)
     coat.vertex_groups.clear()
 
     bpy.ops.object.select_all(action="DESELECT")
     coat.select_set(True)
     bpy.context.view_layer.objects.active = coat
     sol_c = coat.modifiers.new("CoatSolid", "SOLIDIFY")
-    sol_c.thickness = 0.0028
-    sol_c.offset = -0.35
+    sol_c.thickness = 0.0022
+    sol_c.offset = -1.0
+    sol_c.use_rim = False  # Prevents bright grey top collar rim shelf under chin!
     bpy.ops.object.modifier_apply(modifier=sol_c.name)
     DH.assign_material(coat, mats["CharredBlouse"])
     bpy.data.objects.remove(comb_col, do_unlink=True)
@@ -502,48 +522,62 @@ def build_gatekeeper_animations(rig_obj):
         RC.apply_finger_curl(rig, "Right", grip_r, grip_r + 0.08, grip_r + 0.12, grip_r + 0.14, 0.55, 0.0)
         RC.apply_finger_curl(rig, "Left", 0.34, 0.40, 0.46, 0.52, 0.24, 0.0)
 
-    # 1. GK_StalkWalk — Real CMU MoCap deliberate heavy walk (`08_04.bvh`), upright austere gait + swinging KeyRing!
+    # 1. GK_StalkWalk — Real CMU MoCap deliberate heavy walk (`08_04.bvh`), heavy lowered stalker arms (ZERO A-pose!) & swinging KeyRing!
     def post_stalk(rig, t, fi):
-        gk_hands(rig, grip_r=0.78)
+        # Stride-coupled heavy natural arm drape close to coat (fixes the old bone_scales=0.58 A-pose bug!)
+        stride = math.sin(t * math.tau * 3.0)
+        # Subtle menacing forward hunch & downward head tilt so brow deeply shadows eye sockets
+        RC.add_world_delta(rig, "mixamorig:Spine1", rx_deg=3.5)
+        RC.add_world_delta(rig, "mixamorig:Spine2", rx_deg=4.2, rz_deg=1.4 * stride)
+        RC.add_world_delta(rig, "mixamorig:Neck", rx_deg=4.5)
+        RC.add_world_delta(rig, "mixamorig:Head", rx_deg=10.5, ry_deg=2.2)
+
+        # Left arm hangs heavy & narrow against overcoat flank with slow deliberate stride swing
+        RC.aim_bone_world(rig, "mixamorig:LeftArm", Vector((0.09, -0.05 + 0.12 * stride, -0.99)))
+        RC.aim_bone_world(rig, "mixamorig:LeftForeArm", Vector((0.02, -0.16 + 0.14 * stride, -0.98)))
+        RC.aim_bone_world(rig, "mixamorig:LeftHand", Vector((0.00, -0.14 + 0.10 * stride, -0.99)))
+
+        # Right arm hangs close & slightly forward gripping heavy swinging keyring (asymmetric menacing silhouette!)
+        RC.aim_bone_world(rig, "mixamorig:RightArm", Vector((-0.10, -0.14 - 0.08 * stride, -0.98)))
+        RC.aim_bone_world(rig, "mixamorig:RightForeArm", Vector((-0.02, -0.28 - 0.10 * stride, -0.96)))
+        RC.aim_bone_world(rig, "mixamorig:RightHand", Vector((0.00, -0.22 - 0.06 * stride, -0.97)))
+
+        gk_hands(rig, grip_r=0.80)
         # Swing metal keyring rhythmically with each heavy stride (synced to SFX-KEY!)
-        sway = math.sin(t * math.tau * 2.0)
-        RC.add_world_delta(rig, "KeyRing", rx_deg=14.0 * sway, ry_deg=6.0 * math.cos(t * math.tau * 2.0))
-        # Subtle forward austere brow-down head angle (keeps eyes shadowed under brow!)
-        RC.add_world_delta(rig, "mixamorig:Head", rx_deg=5.5)
+        RC.add_world_delta(rig, "KeyRing", rx_deg=15.0 * stride, ry_deg=5.5 * math.cos(t * math.tau * 3.0))
 
     RC.retarget_cmu_clip(
         rig_obj, "GK_StalkWalk", "08_04.bvh",
         src_start=60, src_end=300, step=4,
         in_place=True, cyclic_blend=8,
-        scale_rot=0.86,
+        scale_rot=0.88,
         bone_scales={
-            "mixamorig:LeftArm": 0.65, "mixamorig:RightArm": 0.58,
-            "mixamorig:Head": 0.45, "mixamorig:Spine2": 0.72,
+            "mixamorig:Head": 0.35, "mixamorig:Spine2": 0.65,
         },
         post_frame_fn=post_stalk,
         target_world_speed=1.78,
         stride_cycles=3,
     )
 
-    # 2. GK_IdleStill — Towering motionless watchfulness, heavy breathing, slight keyring pendulum
+    # 2. GK_IdleStill — Towering motionless watchfulness, hunched brow shadow, arms narrow & heavy, slight keyring pendulum
     def idle_frame(rig, t, fi):
         s1 = math.sin(t * math.tau)
-        RC.add_world_delta(rig, "mixamorig:Hips", rx_deg=0.8, rz_deg=0.6 * s1)
+        RC.add_world_delta(rig, "mixamorig:Hips", rx_deg=1.0, rz_deg=0.5 * s1)
         RC.aim_bone_world(rig, "mixamorig:LeftUpLeg", Vector((0.04, 0.0, -1.0)))
         RC.aim_bone_world(rig, "mixamorig:LeftLeg", Vector((0.02, 0.02, -1.0)))
         RC.aim_bone_world(rig, "mixamorig:RightUpLeg", Vector((-0.04, 0.0, -1.0)))
         RC.aim_bone_world(rig, "mixamorig:RightLeg", Vector((-0.02, 0.02, -1.0)))
-        RC.add_world_delta(rig, "mixamorig:Spine1", rx_deg=1.5 - 1.2 * s1)
-        RC.add_world_delta(rig, "mixamorig:Spine2", rx_deg=2.0 - 1.4 * s1)
-        RC.add_world_delta(rig, "mixamorig:Neck", rx_deg=3.0)
-        RC.add_world_delta(rig, "mixamorig:Head", rx_deg=5.5, rz_deg=1.8 * s1)
+        RC.add_world_delta(rig, "mixamorig:Spine1", rx_deg=3.2 - 1.0 * s1)
+        RC.add_world_delta(rig, "mixamorig:Spine2", rx_deg=4.0 - 1.2 * s1)
+        RC.add_world_delta(rig, "mixamorig:Neck", rx_deg=4.5)
+        RC.add_world_delta(rig, "mixamorig:Head", rx_deg=10.5, ry_deg=2.5, rz_deg=1.6 * s1)
 
-        RC.aim_bone_world(rig, "mixamorig:LeftArm", Vector((0.14, -0.04, -0.99)))
-        RC.aim_bone_world(rig, "mixamorig:LeftForeArm", Vector((0.04, -0.18, -0.98)))
-        RC.aim_bone_world(rig, "mixamorig:RightArm", Vector((-0.14, -0.06, -0.99)))
-        RC.aim_bone_world(rig, "mixamorig:RightForeArm", Vector((-0.04, -0.22, -0.97)))
+        RC.aim_bone_world(rig, "mixamorig:LeftArm", Vector((0.09, -0.04, -0.995)))
+        RC.aim_bone_world(rig, "mixamorig:LeftForeArm", Vector((0.02, -0.14, -0.99)))
+        RC.aim_bone_world(rig, "mixamorig:RightArm", Vector((-0.10, -0.10, -0.99)))
+        RC.aim_bone_world(rig, "mixamorig:RightForeArm", Vector((-0.02, -0.24, -0.97)))
         RC.add_world_delta(rig, "KeyRing", rx_deg=4.5 * s1, ry_deg=2.5 * math.cos(t * math.tau))
-        gk_hands(rig, grip_r=0.76)
+        gk_hands(rig, grip_r=0.78)
         return Vector((0.0, 0.0, 0.0))
 
     a_idle = RC.author_layered_action(rig_obj, "GK_IdleStill", 120, idle_frame)
@@ -583,6 +617,8 @@ def build_gatekeeper():
     # 1. Calibrated gaunt towering 1.940 m austere Vietnamese male (100% Asian `hm08` base + Vietnamese facial structure!)
     macro = TargetService.get_default_macro_info_dict()
     macro["gender"] = 1.0
+    macro["cupsize"] = 0.0
+    macro["firmness"] = 0.0
     macro["age"] = 0.66          # gaunt weathered middle-older adult
     macro["weight"] = 0.25       # lean, gaunt silhouette
     macro["muscle"] = 0.42
@@ -642,7 +678,7 @@ def build_gatekeeper():
         "LanEyebrow", color_tex="LanEyebrow_Color.png", roughness=0.65, alpha_mode="BLEND",
     )
 
-    eye_l, eye_r = split_and_rig_eyes(eyes_obj, rig, mats["LanEye"])
+    eye_l, eye_r = split_and_rig_eyes(eyes_obj, rig, mats["GatekeeperEye"])
     rig_oral_cavity(teeth_obj, tongue_obj, rig, mats["LanTeeth"], mats["LanTongue"])
     DH.set_smooth(brows_obj)
     DH.assign_material(brows_obj, mats["LanEyebrow"])

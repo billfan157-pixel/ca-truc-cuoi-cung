@@ -263,6 +263,104 @@ def _k_bio_green(b, A, P, gv, rnd, edge, cav):
     return base, b.mixf(0.34, 0.54, A), 0.0, b.noise(P, 60.0, 2), 0.06
 
 
+def _k_hospital_enamel_mint(b, A, P, gv, rnd, edge, cav):
+    """1987-2005 Vietnamese hospital mint-sage baked metal enamel (cabinets, stands, racks)."""
+    streaks = b.mapr(b.noise(L._streak_coord(b, P, 5.2, 5.2, 0.65), 3.4, 4, 0.66), 0.48, 0.80)
+    rust = b.mapr(b.noise(P, 9.5, 4, 0.68), 0.56, 0.82)
+    col_b = b.mix(H.srgb(0.42, 0.56, 0.49), H.srgb(0.48, 0.62, 0.55), b.mapr(b.noise(P, 4.2, 3), 0.25, 0.78))
+    col_r = b.mix(H.srgb(0.28, 0.38, 0.33), H.srgb(0.38, 0.22, 0.12), b.math("MULTIPLY", rust, 0.62))
+    col_r = b.mix(col_r, H.srgb(0.20, 0.24, 0.20), b.math("MULTIPLY", streaks, 0.42))
+    col_r = b.mix(col_r, H.srgb(0.52, 0.54, 0.52), b.math("MULTIPLY", edge, 0.34))
+    base = b.mix(col_b, col_r, A)
+    base = b.mix(base, H.srgb(0.11, 0.15, 0.13), b.math("MULTIPLY", cav, b.mixf(0.26, 0.52, A)))
+    return base, b.mixf(0.32, 0.54, A), b.mixf(0.16, 0.22, A), b.noise(P, 75.0, 3), 0.12
+
+
+def _k_amber_bottle(b, A, P, gv, rnd, edge, cav):
+    """Glossy amber-brown apothecary/soap/antiseptic glass bottle."""
+    col_b = H.srgb(0.42, 0.19, 0.065)
+    col_r = H.srgb(0.28, 0.14, 0.055)
+    base = b.mix(col_b, col_r, A)
+    base = b.mix(base, H.srgb(0.10, 0.045, 0.02), b.math("MULTIPLY", cav, 0.45))
+    return base, b.mixf(0.12, 0.34, A), 0.04, b.noise(P, 90.0, 2), 0.04
+
+
+def _k_saline_glass(b, A, P, gv, rnd, edge, cav):
+    """Cool aqua-tinted medical IV saline bottle / suction canister glass."""
+    col_b = H.srgb(0.68, 0.82, 0.80)
+    col_r = H.srgb(0.44, 0.52, 0.48)
+    base = b.mix(col_b, col_r, A)
+    base = b.mix(base, H.srgb(0.18, 0.26, 0.24), b.math("MULTIPLY", cav, 0.38))
+    return base, b.mixf(0.14, 0.38, A), 0.08, b.noise(P, 70.0, 2), 0.04
+
+
+def _k_mirror_baked(b, A, P, gv, rnd, edge, cav):
+    """Silvered hospital wall mirror with soft glass sheen in B and damp edge foxing/tarnish in R."""
+    fox = b.mapr(b.noise(P, 7.5, 4, 0.68), 0.48, 0.78)
+    px, py, pz = b.sep(P)
+    sheen = b.mapr(b.math("SINE", b.math("ADD", b.math("MULTIPLY", px, 5.0), b.math("MULTIPLY", pz, 3.6))), -0.8, 0.95)
+    col_b = b.mix(H.srgb(0.46, 0.54, 0.53), H.srgb(0.68, 0.75, 0.74), b.math("MULTIPLY", sheen, 0.55))
+    col_r = b.mix(H.srgb(0.32, 0.37, 0.35), H.srgb(0.15, 0.17, 0.14), b.math("MULTIPLY", fox, 0.72))
+    base = b.mix(col_b, col_r, A)
+    base = b.mix(base, H.srgb(0.12, 0.14, 0.13), b.math("MULTIPLY", edge, b.mixf(0.18, 0.62, A)))
+    return base, b.mixf(0.14, b.mixf(0.24, 0.48, fox), A), b.mixf(0.38, 0.22, A), fox, 0.06
+
+
+def _k_doctor_blouse(b, A, P, gv, rnd, edge, cav):
+    """Institutional white cotton poplin doctor coat / sterile drape / gauze."""
+    fold = b.noise(P, 11.0, 4, 0.60)
+    weave = b.noise(P, 210.0, 3, 0.55)
+    col_b = b.mix(H.srgb(0.84, 0.85, 0.81), H.srgb(0.90, 0.91, 0.87), b.mapr(fold, 0.25, 0.78))
+    col_r = b.mix(H.srgb(0.58, 0.56, 0.48), H.srgb(0.68, 0.66, 0.57), b.mapr(fold, 0.25, 0.78))
+    base = b.mix(col_b, col_r, A)
+    base = b.mix(base, H.srgb(0.24, 0.24, 0.21), b.math("MULTIPLY", cav, b.mixf(0.22, 0.48, A)))
+    h = b.math("ADD", b.math("MULTIPLY", fold, 0.55), b.math("MULTIPLY", weave, 0.45))
+    return base, b.mixf(0.84, 0.92, A), 0.0, h, 0.20
+
+
+def _k_lead_apron_blue(b, A, P, gv, rnd, edge, cav):
+    """Heavy leaded-rubber medical X-ray protective apron (steel-blue)."""
+    grain = b.noise(P, 140.0, 4, 0.65)
+    col_b = H.srgb(0.16, 0.30, 0.44)
+    col_r = H.srgb(0.11, 0.20, 0.29)
+    base = b.mix(col_b, col_r, A)
+    base = b.mix(base, H.srgb(0.05, 0.09, 0.14), b.math("MULTIPLY", cav, 0.48))
+    return base, b.mixf(0.42, 0.58, A), 0.04, grain, 0.18
+
+
+def _k_foliage_tropical(b, A, P, gv, rnd, edge, cav):
+    """Lush variegated tropical Vietnamese fern/alocasia/palm foliage (wet sheen in R)."""
+    vein = b.wave(P, 26.0, "BANDS", "X", distortion=2.8, detail=3.0)
+    mottle = b.noise(P, 6.5, 4, 0.62)
+    col_b = b.mix(H.srgb(0.09, 0.26, 0.11), H.srgb(0.20, 0.40, 0.16), b.mapr(mottle, 0.25, 0.78))
+    col_r = b.mix(H.srgb(0.06, 0.18, 0.08), H.srgb(0.15, 0.28, 0.11), b.mapr(mottle, 0.25, 0.78))
+    base = b.mix(col_b, col_r, A)
+    base = b.mix(base, H.srgb(0.03, 0.08, 0.03), b.math("MULTIPLY", cav, 0.50))
+    return base, b.mixf(0.42, 0.24, A), 0.0, vein, 0.24
+
+
+def _k_laminate_oak(b, A, P, gv, rnd, edge, cav):
+    """Warm phenolic/formica laminate hospital overbed/desk top with wood grain & scratches."""
+    grain = b.wave(b.vmath("MULTIPLY", P, (1.0, 5.5, 1.0)), 9.0, "BANDS", "Y", distortion=4.5, detail=4.0)
+    col_b = b.mix(H.srgb(0.62, 0.49, 0.30), H.srgb(0.72, 0.59, 0.39), b.mapr(grain, 0.2, 0.8))
+    col_r = b.mix(H.srgb(0.42, 0.34, 0.22), H.srgb(0.52, 0.42, 0.28), b.mapr(grain, 0.2, 0.8))
+    base = b.mix(col_b, col_r, A)
+    base = b.mix(base, H.srgb(0.16, 0.13, 0.09), b.math("MULTIPLY", cav, 0.42))
+    return base, b.mixf(0.36, 0.56, A), 0.0, grain, 0.12
+
+
+def _k_linen_hospital(b, A, P, gv, rnd, edge, cav):
+    """Woven pale teal-blue hospital cotton towel, sheet & hamper canvas."""
+    weave = b.noise(P, 180.0, 3, 0.58)
+    crease = b.noise(P, 9.0, 4, 0.60)
+    col_b = b.mix(H.srgb(0.34, 0.50, 0.53), H.srgb(0.44, 0.60, 0.62), b.mapr(crease, 0.25, 0.78))
+    col_r = b.mix(H.srgb(0.28, 0.35, 0.34), H.srgb(0.36, 0.42, 0.39), b.mapr(crease, 0.25, 0.78))
+    base = b.mix(col_b, col_r, A)
+    base = b.mix(base, H.srgb(0.12, 0.17, 0.17), b.math("MULTIPLY", cav, b.mixf(0.28, 0.52, A)))
+    h = b.math("ADD", b.math("MULTIPLY", crease, 0.6), b.math("MULTIPLY", weave, 0.4))
+    return base, b.mixf(0.84, 0.92, A), 0.0, h, 0.24
+
+
 def register_campus_v2_kinds():
     H.KINDS.update({
         "inox_brushed":        _k_inox_brushed,
@@ -285,6 +383,15 @@ def register_campus_v2_kinds():
         "curtain_mint":        _k_curtain_mint,
         "plastic_blue":        _k_plastic_blue,
         "bio_green":           _k_bio_green,
+        "hospital_enamel_mint": _k_hospital_enamel_mint,
+        "amber_bottle":        _k_amber_bottle,
+        "saline_glass":        _k_saline_glass,
+        "mirror_baked":        _k_mirror_baked,
+        "doctor_blouse":       _k_doctor_blouse,
+        "lead_apron_blue":     _k_lead_apron_blue,
+        "foliage_tropical":    _k_foliage_tropical,
+        "laminate_oak":        _k_laminate_oak,
+        "linen_hospital":      _k_linen_hospital,
     })
 
 

@@ -1,0 +1,763 @@
+{
+  "category": {
+    "code": "LIB-SERV",
+    "folder": "06_Logistics_Morgue_B1",
+    "viName": "Hậu cần, Bếp, Giặt là, Kho & Nhà đại thể",
+    "enName": "Logistics Plant, Kitchen, Laundry & Morgue",
+    "itemCount": 18,
+    "subFamilyCount": 4,
+    "totalTriangles": 71929,
+    "unityPrefabDir": "Assets/CTCC/Art/Library/06_Logistics_Morgue_B1",
+    "subFamilies": [
+      {
+        "code": "06A",
+        "folder": "06A_Power_Boiler_And_Workshop",
+        "viName": "Lò hơi, Máy phát & Xưởng kỹ thuật",
+        "enName": "Boiler, 150kVA Generator & Workshop",
+        "itemCount": 4,
+        "totalTriangles": 10284,
+        "unityPrefabDir": "Assets/CTCC/Art/Library/06_Logistics_Morgue_B1/06A_Power_Boiler_And_Workshop"
+      },
+      {
+        "code": "06B",
+        "folder": "06B_Kitchen_Laundry_And_Stores",
+        "viName": "Bếp ăn, Nhà giặt & Kho vật tư",
+        "enName": "Central Kitchen, Laundry & Stores",
+        "itemCount": 7,
+        "totalTriangles": 22208,
+        "unityPrefabDir": "Assets/CTCC/Art/Library/06_Logistics_Morgue_B1/06B_Kitchen_Laundry_And_Stores"
+      },
+      {
+        "code": "06C",
+        "folder": "06C_Morgue_And_Autopsy",
+        "viName": "Nhà đại thể & Khám nghiệm B1",
+        "enName": "Basement Morgue & Autopsy Station",
+        "itemCount": 5,
+        "totalTriangles": 20766,
+        "unityPrefabDir": "Assets/CTCC/Art/Library/06_Logistics_Morgue_B1/06C_Morgue_And_Autopsy"
+      },
+      {
+        "code": "06D",
+        "folder": "06D_Internal_Transport",
+        "viName": "Xe lăn & Xe vận chuyển nội bộ",
+        "enName": "Wheelchairs & Internal Trolleys",
+        "itemCount": 2,
+        "totalTriangles": 18671,
+        "unityPrefabDir": "Assets/CTCC/Art/Library/06_Logistics_Morgue_B1/06D_Internal_Transport"
+      }
+    ]
+  },
+  "items": [
+    {
+      "libId": "LIB-SERV-001",
+      "categoryCode": "LIB-SERV",
+      "categoryFolder": "06_Logistics_Morgue_B1",
+      "subFamilyCode": "06A",
+      "subFamilyFolder": "06A_Power_Boiler_And_Workshop",
+      "subFamilyViName": "Lò hơi, Máy phát & Xưởng kỹ thuật",
+      "subFamilyEnName": "Boiler, 150kVA Generator & Workshop",
+      "viName": "Nồi hơi công nghiệp đốt than/dầu cấp hơi tiệt trùng",
+      "enName": "Industrial Hospital Steam Boiler",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_PROP_LogisticsMachinery",
+      "subPart": "SteamBoiler",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_PROP_LogisticsMachinery.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/06_Logistics_Morgue_B1/06A_Power_Boiler_And_Workshop/LIB-SERV-001_SteamBoiler.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-SERV-001.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "SolidBox",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "BoilerPlant"
+      ],
+      "researchRefs": [
+        "R78",
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        2.505,
+        2.48,
+        1.26
+      ],
+      "triangleCount": 1334,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_PROP_LogisticsMachinery.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_campus_v2_equipment.py"
+    },
+    {
+      "libId": "LIB-SERV-002",
+      "categoryCode": "LIB-SERV",
+      "categoryFolder": "06_Logistics_Morgue_B1",
+      "subFamilyCode": "06A",
+      "subFamilyFolder": "06A_Power_Boiler_And_Workshop",
+      "subFamilyViName": "Lò hơi, Máy phát & Xưởng kỹ thuật",
+      "subFamilyEnName": "Boiler, 150kVA Generator & Workshop",
+      "viName": "Máy phát điện dự phòng Diesel 150kVA có giảm thanh",
+      "enName": "150kVA Backup Diesel Generator",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_PROP_LogisticsMachinery",
+      "subPart": "BackupGenerator",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_PROP_LogisticsMachinery.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/06_Logistics_Morgue_B1/06A_Power_Boiler_And_Workshop/LIB-SERV-002_BackupGenerator.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-SERV-002.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "SolidBox",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "BoilerPlant"
+      ],
+      "researchRefs": [
+        "R78",
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        2.56,
+        2.38,
+        1.16
+      ],
+      "triangleCount": 6266,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_PROP_LogisticsMachinery.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_campus_v2_equipment.py"
+    },
+    {
+      "libId": "LIB-SERV-003",
+      "categoryCode": "LIB-SERV",
+      "categoryFolder": "06_Logistics_Morgue_B1",
+      "subFamilyCode": "06B",
+      "subFamilyFolder": "06B_Kitchen_Laundry_And_Stores",
+      "subFamilyViName": "Bếp ăn, Nhà giặt & Kho vật tư",
+      "subFamilyEnName": "Central Kitchen, Laundry & Stores",
+      "viName": "Máy giặt công nghiệp lồng ngang công suất lớn",
+      "enName": "Industrial Hospital Drum Washer",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_PROP_LogisticsMachinery",
+      "subPart": "IndustrialWasher",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_PROP_LogisticsMachinery.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/06_Logistics_Morgue_B1/06B_Kitchen_Laundry_And_Stores/LIB-SERV-003_IndustrialWasher.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-SERV-003.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "SolidBox",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Laundry"
+      ],
+      "researchRefs": [
+        "R78",
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        1.3,
+        2.25,
+        1.267
+      ],
+      "triangleCount": 898,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_PROP_LogisticsMachinery.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_campus_v2_equipment.py"
+    },
+    {
+      "libId": "LIB-SERV-004",
+      "categoryCode": "LIB-SERV",
+      "categoryFolder": "06_Logistics_Morgue_B1",
+      "subFamilyCode": "06B",
+      "subFamilyFolder": "06B_Kitchen_Laundry_And_Stores",
+      "subFamilyViName": "Bếp ăn, Nhà giặt & Kho vật tư",
+      "subFamilyEnName": "Central Kitchen, Laundry & Stores",
+      "viName": "Nồi súp hơi công nghiệp & bàn soạn bếp bệnh viện",
+      "enName": "Industrial Steam Soup Kettle & Prep Table",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_PROP_LogisticsMachinery",
+      "subPart": "KitchenSteamKettle",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_PROP_LogisticsMachinery.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/06_Logistics_Morgue_B1/06B_Kitchen_Laundry_And_Stores/LIB-SERV-004_KitchenSteamKettle.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-SERV-004.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "SolidBox",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Kitchen"
+      ],
+      "researchRefs": [
+        "R78",
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        2.24,
+        1.24,
+        1.101
+      ],
+      "triangleCount": 2396,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_PROP_LogisticsMachinery.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_campus_v2_equipment.py"
+    },
+    {
+      "libId": "LIB-SERV-005",
+      "categoryCode": "LIB-SERV",
+      "categoryFolder": "06_Logistics_Morgue_B1",
+      "subFamilyCode": "06B",
+      "subFamilyFolder": "06B_Kitchen_Laundry_And_Stores",
+      "subFamilyViName": "Bếp ăn, Nhà giặt & Kho vật tư",
+      "subFamilyEnName": "Central Kitchen, Laundry & Stores",
+      "viName": "Chụp hút mùi bếp inox, bao gạo & khay cơm bệnh nhân",
+      "enName": "Kitchen Exhaust Hood, Rice Sacks & Meal Trays",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_BasementService",
+      "subPart": "KitchenStationSet",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_BasementService.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/06_Logistics_Morgue_B1/06B_Kitchen_Laundry_And_Stores/LIB-SERV-005_KitchenStationSet.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-SERV-005.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Kitchen"
+      ],
+      "researchRefs": [
+        "R78",
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        1.97,
+        3.64,
+        1.08
+      ],
+      "triangleCount": 1620,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_BasementService.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
+    },
+    {
+      "libId": "LIB-SERV-006",
+      "categoryCode": "LIB-SERV",
+      "categoryFolder": "06_Logistics_Morgue_B1",
+      "subFamilyCode": "06B",
+      "subFamilyFolder": "06B_Kitchen_Laundry_And_Stores",
+      "subFamilyViName": "Bếp ăn, Nhà giặt & Kho vật tư",
+      "subFamilyEnName": "Central Kitchen, Laundry & Stores",
+      "viName": "Giá treo áo blouse & quần áo bệnh nhân đã giặt là",
+      "enName": "Rolling Hospital Laundry Garment Rack",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_BasementService",
+      "subPart": "LaundryRackSet",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_BasementService.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/06_Logistics_Morgue_B1/06B_Kitchen_Laundry_And_Stores/LIB-SERV-006_LaundryRackSet.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-SERV-006.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Laundry"
+      ],
+      "researchRefs": [
+        "R78",
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        1.52,
+        1.668,
+        0.548
+      ],
+      "triangleCount": 1688,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_BasementService.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
+    },
+    {
+      "libId": "LIB-SERV-007",
+      "categoryCode": "LIB-SERV",
+      "categoryFolder": "06_Logistics_Morgue_B1",
+      "subFamilyCode": "06B",
+      "subFamilyFolder": "06B_Kitchen_Laundry_And_Stores",
+      "subFamilyViName": "Bếp ăn, Nhà giặt & Kho vật tư",
+      "subFamilyEnName": "Central Kitchen, Laundry & Stores",
+      "viName": "Kệ sắt 4 tầng kho vật tư y tế sạch",
+      "enName": "4-Tier Steel Medical Supply Stock Shelf",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_INTERIOR_StockShelf",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_INTERIOR_StockShelf.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/06_Logistics_Morgue_B1/06B_Kitchen_Laundry_And_Stores/LIB-SERV-007_INTERIOR_StockShelf.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-SERV-007.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "SolidBox",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Storage",
+        "Pharmacy",
+        "Lab"
+      ],
+      "researchRefs": [
+        "R74",
+        "R78"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Hợp đồng VerifyHospitalInteriorDetails: 1 renderer, 1 cặp R/B.",
+      "measuredSizeMeters": [
+        0.938,
+        0.416,
+        1.722
+      ],
+      "triangleCount": 3522,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_INTERIOR_StockShelf.blend",
+      "generatorScript": "tools/blender_assets/build_hospital_interior_details.py"
+    },
+    {
+      "libId": "LIB-SERV-008",
+      "categoryCode": "LIB-SERV",
+      "categoryFolder": "06_Logistics_Morgue_B1",
+      "subFamilyCode": "06B",
+      "subFamilyFolder": "06B_Kitchen_Laundry_And_Stores",
+      "subFamilyViName": "Bếp ăn, Nhà giặt & Kho vật tư",
+      "subFamilyEnName": "Central Kitchen, Laundry & Stores",
+      "viName": "Bộ thùng carton vật tư, hộp bông & chai lọ xếp kệ kho",
+      "enName": "Packed Medical Supply Cartons & Bottles",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_INTERIOR_StockCartons",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_INTERIOR_StockCartons.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/06_Logistics_Morgue_B1/06B_Kitchen_Laundry_And_Stores/LIB-SERV-008_INTERIOR_StockCartons.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-SERV-008.png",
+      "mountType": "Floor",
+      "defaultLayer": "ReportBOnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Storage",
+        "Pharmacy"
+      ],
+      "researchRefs": [
+        "R74",
+        "R78"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Lắp khớp lên các tầng của LIB-SERV-007 ở Lớp B.",
+      "measuredSizeMeters": [
+        0.782,
+        0.305,
+        1.323
+      ],
+      "triangleCount": 2724,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_INTERIOR_StockCartons.blend",
+      "generatorScript": "tools/blender_assets/build_hospital_interior_details.py"
+    },
+    {
+      "libId": "LIB-SERV-009",
+      "categoryCode": "LIB-SERV",
+      "categoryFolder": "06_Logistics_Morgue_B1",
+      "subFamilyCode": "06B",
+      "subFamilyFolder": "06B_Kitchen_Laundry_And_Stores",
+      "subFamilyViName": "Bếp ăn, Nhà giặt & Kho vật tư",
+      "subFamilyEnName": "Central Kitchen, Laundry & Stores",
+      "viName": "Kệ gỗ/sắt kho đồ khô dự trữ",
+      "enName": "Dry Goods Storage Shelf",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_PROP_DryShelf",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_PROP_DryShelf.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/06_Logistics_Morgue_B1/06B_Kitchen_Laundry_And_Stores/LIB-SERV-009_PROP_DryShelf.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-SERV-009.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "SolidBox",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Storage",
+        "Kitchen",
+        "Ward"
+      ],
+      "researchRefs": [
+        "R78"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        2.126,
+        2.35,
+        0.546
+      ],
+      "triangleCount": 9360,
+      "sourceBlend": "ArtSource/Blender/LOC03/CTCC_PROP_DryShelf.blend",
+      "generatorScript": "tools/blender_assets/build_furniture.py"
+    },
+    {
+      "libId": "LIB-SERV-010",
+      "categoryCode": "LIB-SERV",
+      "categoryFolder": "06_Logistics_Morgue_B1",
+      "subFamilyCode": "06A",
+      "subFamilyFolder": "06A_Power_Boiler_And_Workshop",
+      "subFamilyViName": "Lò hơi, Máy phát & Xưởng kỹ thuật",
+      "subFamilyEnName": "Boiler, 150kVA Generator & Workshop",
+      "viName": "Bàn nguội thợ kỹ thuật, bảng treo dụng cụ & bản vẽ B1",
+      "enName": "B1 Technician Workbench & Tool Pegboard",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_BasementService",
+      "subPart": "BasementWorkbench",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_BasementService.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/06_Logistics_Morgue_B1/06A_Power_Boiler_And_Workshop/LIB-SERV-010_BasementWorkbench.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-SERV-010.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "B1_Tech",
+        "BoilerPlant"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        1.64,
+        1.8,
+        0.829
+      ],
+      "triangleCount": 1700,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_BasementService.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
+    },
+    {
+      "libId": "LIB-SERV-011",
+      "categoryCode": "LIB-SERV",
+      "categoryFolder": "06_Logistics_Morgue_B1",
+      "subFamilyCode": "06A",
+      "subFamilyFolder": "06A_Power_Boiler_And_Workshop",
+      "subFamilyViName": "Lò hơi, Máy phát & Xưởng kỹ thuật",
+      "subFamilyEnName": "Boiler, 150kVA Generator & Workshop",
+      "viName": "Cụm thùng phuy dầu/hóa chất & ống thép dự phòng",
+      "enName": "Industrial Oil Drums & Spare Pipe Stack",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_BasementService",
+      "subPart": "IndustrialDrumsAndPipes",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_BasementService.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/06_Logistics_Morgue_B1/06A_Power_Boiler_And_Workshop/LIB-SERV-011_IndustrialDrumsAndPipes.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-SERV-011.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "B1_Tech",
+        "BoilerPlant",
+        "Storage"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        1.403,
+        0.882,
+        1.131
+      ],
+      "triangleCount": 984,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_BasementService.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
+    },
+    {
+      "libId": "LIB-SERV-012",
+      "categoryCode": "LIB-SERV",
+      "categoryFolder": "06_Logistics_Morgue_B1",
+      "subFamilyCode": "06C",
+      "subFamilyFolder": "06C_Morgue_And_Autopsy",
+      "subFamilyViName": "Nhà đại thể & Khám nghiệm B1",
+      "subFamilyEnName": "Basement Morgue & Autopsy Station",
+      "viName": "Tủ lạnh bảo quản thi thể 6 ngăn inox (Nhà đại thể)",
+      "enName": "6-Bay Stainless Morgue Refrigeration Bank",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_PROP_MorgueColdBank",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_PROP_MorgueColdBank.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/06_Logistics_Morgue_B1/06C_Morgue_And_Autopsy/LIB-SERV-012_PROP_MorgueColdBank.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-SERV-012.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "SolidBox",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "B1_Morgue"
+      ],
+      "researchRefs": [
+        "R78",
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Bắt buộc theo QĐ 1895/1997/QĐ-BYT cho thi thể lưu quá 24 giờ.",
+      "measuredSizeMeters": [
+        2.6,
+        2.25,
+        2.265
+      ],
+      "triangleCount": 9056,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_PROP_MorgueColdBank.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_campus_v2_equipment.py"
+    },
+    {
+      "libId": "LIB-SERV-013",
+      "categoryCode": "LIB-SERV",
+      "categoryFolder": "06_Logistics_Morgue_B1",
+      "subFamilyCode": "06C",
+      "subFamilyFolder": "06C_Morgue_And_Autopsy",
+      "subFamilyViName": "Nhà đại thể & Khám nghiệm B1",
+      "subFamilyEnName": "Basement Morgue & Autopsy Station",
+      "viName": "Bàn khám nghiệm & rửa thi thể inox có rãnh thoát nước",
+      "enName": "Stainless Autopsy & Prep Table",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_PROP_AutopsyTable",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_PROP_AutopsyTable.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/06_Logistics_Morgue_B1/06C_Morgue_And_Autopsy/LIB-SERV-013_PROP_AutopsyTable.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-SERV-013.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "SolidBox",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "B1_Morgue"
+      ],
+      "researchRefs": [
+        "R78",
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        0.84,
+        1.252,
+        2.24
+      ],
+      "triangleCount": 2814,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_PROP_AutopsyTable.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_campus_v2_equipment.py"
+    },
+    {
+      "libId": "LIB-SERV-014",
+      "categoryCode": "LIB-SERV",
+      "categoryFolder": "06_Logistics_Morgue_B1",
+      "subFamilyCode": "06C",
+      "subFamilyFolder": "06C_Morgue_And_Autopsy",
+      "subFamilyViName": "Nhà đại thể & Khám nghiệm B1",
+      "subFamilyEnName": "Basement Morgue & Autopsy Station",
+      "viName": "Băng ca nhà đại thể phủ tấm vải liệm có nếp gấp",
+      "enName": "Draped Morgue Transfer Gurney",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_BasementService",
+      "subPart": "MorgueGurney",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_BasementService.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/06_Logistics_Morgue_B1/06C_Morgue_And_Autopsy/LIB-SERV-014_MorgueGurney.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-SERV-014.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "B1_Morgue"
+      ],
+      "researchRefs": [
+        "R78",
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        0.8,
+        0.876,
+        1.98
+      ],
+      "triangleCount": 2064,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_BasementService.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
+    },
+    {
+      "libId": "LIB-SERV-015",
+      "categoryCode": "LIB-SERV",
+      "categoryFolder": "06_Logistics_Morgue_B1",
+      "subFamilyCode": "06C",
+      "subFamilyFolder": "06C_Morgue_And_Autopsy",
+      "subFamilyViName": "Nhà đại thể & Khám nghiệm B1",
+      "subFamilyEnName": "Basement Morgue & Autopsy Station",
+      "viName": "Giá khay dụng cụ & bình hóa chất Formalin 10% nhà xác",
+      "enName": "Morgue Prep Rack & Formalin 10% Carboys",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_BasementService",
+      "subPart": "MorguePrepRack",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_BasementService.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/06_Logistics_Morgue_B1/06C_Morgue_And_Autopsy/LIB-SERV-015_MorguePrepRack.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-SERV-015.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "B1_Morgue"
+      ],
+      "researchRefs": [
+        "R78",
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        0.988,
+        1.62,
+        0.428
+      ],
+      "triangleCount": 2100,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_BasementService.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
+    },
+    {
+      "libId": "LIB-SERV-016",
+      "categoryCode": "LIB-SERV",
+      "categoryFolder": "06_Logistics_Morgue_B1",
+      "subFamilyCode": "06C",
+      "subFamilyFolder": "06C_Morgue_And_Autopsy",
+      "subFamilyViName": "Nhà đại thể & Khám nghiệm B1",
+      "subFamilyEnName": "Basement Morgue & Autopsy Station",
+      "viName": "Tủ sắt 2 cánh bảo quản đồ khô nhà đại thể",
+      "enName": "Morgue Double-Door Dry Locker",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_PROP_MorgueDryCabinet",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_PROP_MorgueDryCabinet.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/06_Logistics_Morgue_B1/06C_Morgue_And_Autopsy/LIB-SERV-016_PROP_MorgueDryCabinet.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-SERV-016.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "SolidBox",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "B1_Morgue"
+      ],
+      "researchRefs": [
+        "R78"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        1.36,
+        1.946,
+        0.654
+      ],
+      "triangleCount": 4732,
+      "sourceBlend": "ArtSource/Blender/CTCC_PROP_MorgueDryCabinet.blend",
+      "generatorScript": "tools/blender_assets/render_m31_interiors.py"
+    },
+    {
+      "libId": "LIB-SERV-017",
+      "categoryCode": "LIB-SERV",
+      "categoryFolder": "06_Logistics_Morgue_B1",
+      "subFamilyCode": "06D",
+      "subFamilyFolder": "06D_Internal_Transport",
+      "subFamilyViName": "Xe lăn & Xe vận chuyển nội bộ",
+      "subFamilyEnName": "Wheelchairs & Internal Trolleys",
+      "viName": "Xe đẩy hàng/băng ca vận chuyển nội bộ",
+      "enName": "Internal Transport Trolley",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_PROP_TransportTrolley",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_PROP_TransportTrolley.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/06_Logistics_Morgue_B1/06D_Internal_Transport/LIB-SERV-017_PROP_TransportTrolley.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-SERV-017.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Storage",
+        "Corridor",
+        "B1_Tech",
+        "Laundry"
+      ],
+      "researchRefs": [
+        "R78"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        0.779,
+        0.957,
+        1.998
+      ],
+      "triangleCount": 10512,
+      "sourceBlend": "ArtSource/Blender/CTCC_PROP_TransportTrolley.blend",
+      "generatorScript": "tools/blender_assets/build_furniture.py"
+    },
+    {
+      "libId": "LIB-SERV-018",
+      "categoryCode": "LIB-SERV",
+      "categoryFolder": "06_Logistics_Morgue_B1",
+      "subFamilyCode": "06D",
+      "subFamilyFolder": "06D_Internal_Transport",
+      "subFamilyViName": "Xe lăn & Xe vận chuyển nội bộ",
+      "subFamilyEnName": "Wheelchairs & Internal Trolleys",
+      "viName": "Xe lăn bệnh viện khung thép bọc simili xanh",
+      "enName": "Hospital Steel-Frame Wheelchair",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_PROP_HospitalWheelchair",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_PROP_HospitalWheelchair.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/06_Logistics_Morgue_B1/06D_Internal_Transport/LIB-SERV-018_PROP_HospitalWheelchair.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-SERV-018.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Reception",
+        "Corridor",
+        "ER_Trauma",
+        "Ward"
+      ],
+      "researchRefs": [
+        "R74",
+        "R78"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Cũng dùng làm hình thể nền cho điểm neo AN05.",
+      "measuredSizeMeters": [
+        0.672,
+        0.92,
+        1.043
+      ],
+      "triangleCount": 8159,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_PROP_HospitalWheelchair.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_campus_v2_equipment.py"
+    }
+  ]
+}

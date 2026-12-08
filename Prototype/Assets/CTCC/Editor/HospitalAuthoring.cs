@@ -46,8 +46,8 @@ namespace CTCC.Editor
             new()
             {
                 id = "LOC02", name = "LOC02_Reception",
-                navBounds = new Bounds(new Vector3(4f, 1f, -4f), new Vector3(14f, 8f, 12f)),
-                zoneBounds = new Bounds(new Vector3(4f, 1.8f, -4f), new Vector3(11f, 4.4f, 8.2f)),
+                navBounds = new Bounds(new Vector3(7.60f, 1f, -4f), new Vector3(21.20f, 8f, 12f)),
+                zoneBounds = new Bounds(new Vector3(8.15f, 1.8f, -4f), new Vector3(19.30f, 4.4f, 8.2f)),
                 priority = 20, isBootAdditive = true, isBackgroundCampus = false, participatesInNavMesh = true,
                 portalNeighbors = new[] { "LOC01", "LOC03", "LOC05" }
             },
@@ -113,6 +113,7 @@ namespace CTCC.Editor
             public ZoneRegion region;
             public Transform permanent, real, report, memory;
             public readonly List<MarkerPose> pads = new();
+            public readonly List<SceneAnchorEntry> sceneAnchors = new();
             public readonly List<ReflectionProbe> probes = new();
             public readonly List<Transform> fans = new();
             public readonly List<Light> tubes = new();
@@ -249,6 +250,8 @@ namespace CTCC.Editor
                 new Pose { id = "AP07", x = 4.0f, y = 4f, z = 45.7f, yaw = 0f },
                 new Pose { id = "AP08", x = 7f, y = -3.4f, z = 32.2f, yaw = 0f },
                 new Pose { id = "AP09", x = 1.5f, y = -3.4f, z = 39f, yaw = -90f },
+                new Pose { id = "AP12", x = 12.5f, y = -3.4f, z = 42.0f, yaw = 90f },
+                new Pose { id = "AP13", x = 31.8f, y = -3.4f, z = 42.0f, yaw = 90f },
             };
             foreach (var p in allPads)
             {
@@ -273,6 +276,7 @@ namespace CTCC.Editor
         {
             new HospitalAuthoring(true, multiScene: true).Generate(true);
             UpdateRebirthTwo();
+            UpdateWeathering();
         }
 
         public static void PrepareAndTest()
@@ -304,18 +308,20 @@ namespace CTCC.Editor
             Directory.CreateDirectory(Path.GetDirectoryName(destination));
             var scenePaths = new List<string> { BootstrapSceneFile };
             scenePaths.AddRange(ZoneSpecs.Select(z => Root + "/Scenes/" + z.name + ".unity"));
+            bool isShipping = Array.IndexOf(Environment.GetCommandLineArgs(), "-ctcc-shipping") >= 0;
+            bool isDevelopment = !isShipping && Array.IndexOf(Environment.GetCommandLineArgs(), "-ctcc-development") >= 0;
             var options = new BuildPlayerOptions
             {
                 scenes = scenePaths.ToArray(),
                 locationPathName = destination,
                 target = BuildTarget.StandaloneWindows64,
-                options = Array.IndexOf(Environment.GetCommandLineArgs(), "-ctcc-development") >= 0
-                    ? BuildOptions.Development : BuildOptions.None
+                options = isDevelopment ? BuildOptions.Development : BuildOptions.None,
+                extraScriptingDefines = isShipping ? new[] { "CTCC_SHIPPING_BUILD" } : Array.Empty<string>()
             };
             var result = BuildPipeline.BuildPlayer(options);
             if (result.summary.result != BuildResult.Succeeded)
                 throw new InvalidOperationException("CTCC Windows build " + result.summary.result);
-            Debug.Log($"CTCC_BUILD {result.summary.totalSize} bytes → {destination}");
+            Debug.Log($"CTCC_BUILD {result.summary.totalSize} bytes shipping={isShipping} -> {destination}");
         }
 
         private static string Argument(string key)
@@ -426,11 +432,22 @@ namespace CTCC.Editor
             BuildFurnishing();
             BuildM2ZoneDressing();
             BuildFullCampus();
-            if (art && multiScene) DressChapterOneSurfaces();
+            if (art && multiScene)
+            {
+                BuildCoreHospitalInfrastructure();
+                BuildWard102();
+                DressChapterOneSurfaces();
+                foreach (var slot in zones.Values)
+                    BuildInteriorDetails(slot.region);
+                BuildHospitalRealismOverhaul();
+            }
             MarkInteractions();
             LightAndStage();
             if (multiScene)
+            {
+                AuthorSceneAnchors();
                 FinalizeZoneRegions();
+            }
             else
                 world.atmosphericParticles = atmosphericParticles.ToArray();
 
@@ -449,7 +466,10 @@ namespace CTCC.Editor
 
             world.Present(false, 0, false, false, false, false);
             if (verify)
+            {
                 VerifyBlockout();
+                if (art && multiScene) VerifyHospitalDimensions();
+            }
 
             // Save scenes first so Unity Lightmapper & StaticOcclusionCulling have valid on-disk scene assets!
             SaveAllScenes();
@@ -473,6 +493,7 @@ namespace CTCC.Editor
             foreach (var slot in zones.Values)
             {
                 slot.region.pads = slot.pads.ToArray();
+                slot.region.sceneAnchors = slot.sceneAnchors.ToArray();
                 slot.region.reflectionProbes = slot.probes.ToArray();
                 slot.region.movingFans = slot.fans.ToArray();
                 slot.region.livingTubes = slot.tubes.ToArray();
@@ -547,6 +568,10 @@ namespace CTCC.Editor
                 n.IndexOf("DirectorDoor", StringComparison.OrdinalIgnoreCase) >= 0 ||
                 n.IndexOf("Balustrade", StringComparison.OrdinalIgnoreCase) >= 0 ||
                 n.IndexOf("CTCC_PROP_", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                n.IndexOf("CTCC_REAL_", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                n.IndexOf("CTCC_INTERIOR_", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                n.IndexOf("Baseboard", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                n.IndexOf("DadoRail", StringComparison.OrdinalIgnoreCase) >= 0 ||
                 n.IndexOf("CTCC_LOC02_", StringComparison.OrdinalIgnoreCase) >= 0 ||
                 n.IndexOf("CTCC_LOC03_", StringComparison.OrdinalIgnoreCase) >= 0 ||
                 n.IndexOf("CTCC_LOC04_", StringComparison.OrdinalIgnoreCase) >= 0 ||
@@ -669,6 +694,7 @@ namespace CTCC.Editor
                 var scale = alongX ? new Vector3(to - from, high - low, thickness) : new Vector3(thickness, high - low, to - from);
                 bool customAnchor = art && !alongX && probeX.HasValue;
                 var go = Surface(name, point, scale, r, b, solid, 2.4f, isStatic: !customAnchor);
+                if (art && multiScene && solid) hospitalWalls.Add(go.GetComponent<BoxCollider>());
                 if (customAnchor)
                 {
                     var anchor = new GameObject(name + " · probeAnchor").transform;
@@ -753,7 +779,10 @@ namespace CTCC.Editor
             }
 
             WallOpening(false, -1.1f, -8, 0, -4f, 2.7f, 2.42f);
-            Wall(false, 9.1f, -8, 0);
+            if (art && multiScene)
+                WallOpening(false, Ward102DoorX, -8f, 0f, Ward102DoorZ, WardDoorClear + .10f, 2.22f);
+            else
+                Wall(false, 9.1f, -8, 0);
             WallOpening(true, -8, -1, 9, 4, 1.8f, 2.42f);
             Wall(true, 0, 1.1f, 2.5f);
             Wall(true, 0, 5.5f, 9);
@@ -808,7 +837,15 @@ namespace CTCC.Editor
             Window(11.75f, 13.03f, 8.10f, "CTCC_ENV_SteelWindow_Narrow");
             Wall(true, 8.10f, 13.03f, 13.9f);
 
-            WallOpening(false, 13.80f, 2, 8, 3.62f, 1.22f, art ? 2.84f : 2.20f);
+            if (art && multiScene)
+            {
+                WallOpening(false, 13.80f, 2, 5.7f, 3.62f, 1.22f, 2.84f);
+                WallOpening(false, 13.80f, 5.7f, 8.10f, Ward101WcDoorZ, WcDoorClear, 2.20f);
+            }
+            else
+            {
+                WallOpening(false, 13.80f, 2, 8, 3.62f, 1.22f, art ? 2.84f : 2.20f);
+            }
             Wall(false, 17.2f, 2, 5.6f);
             Wall(true, 1.90f, 13.9f, 17.1f);
             Wall(true, 5.70f, 13.9f, 17.1f);
@@ -1010,6 +1047,20 @@ namespace CTCC.Editor
                 finally
                 {
                     upperSlot.region.loc08GateBlocker.SetActive(true);
+                    Physics.SyncTransforms();
+                }
+            }
+            if (multiScene && zones.TryGetValue("LOC09", out var wingCSlot) && wingCSlot.region.loc12GateBlocker != null)
+            {
+                wingCSlot.region.loc12GateBlocker.SetActive(false);
+                Physics.SyncTransforms();
+                try
+                {
+                    VerifyNav("CH07 / G07 LOC12 unlocked", new[] { "AP08", "AP12", "AP13" });
+                }
+                finally
+                {
+                    wingCSlot.region.loc12GateBlocker.SetActive(true);
                     Physics.SyncTransforms();
                 }
             }

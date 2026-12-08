@@ -22,9 +22,30 @@ namespace CTCC
         public string[] portalNeighbors = Array.Empty<string>();
         public Bounds navigationBounds = new(Vector3.zero, new Vector3(16, 8, 16));
         public MarkerPose[] pads = Array.Empty<MarkerPose>();
+        public SceneAnchorEntry[] sceneAnchors = Array.Empty<SceneAnchorEntry>();
         public List<LayerFinish> finishes = new();
 
         public bool ContainsPoint(Vector3 worldPos) => zoneBounds.Contains(worldPos);
+
+        public bool TryGetAnchor(string id, out Vector3 position, out Vector3 forward)
+        {
+            if (!string.IsNullOrEmpty(id) && sceneAnchors != null)
+            {
+                for (int i = 0; i < sceneAnchors.Length; i++)
+                {
+                    if (sceneAnchors[i].point != null &&
+                        string.Equals(sceneAnchors[i].id, id, StringComparison.OrdinalIgnoreCase))
+                    {
+                        position = sceneAnchors[i].point.position;
+                        forward = sceneAnchors[i].point.forward;
+                        return true;
+                    }
+                }
+            }
+            position = default;
+            forward = Vector3.forward;
+            return false;
+        }
 
         public GameObject realProps;
         public GameObject reportProps;
@@ -106,6 +127,7 @@ namespace CTCC
         public RoomLoop[] roomLoops = Array.Empty<RoomLoop>();
 
         public CharacterActor lanActor;
+        public ReceptionSilhouetteActor b02Silhouette;
         public CharacterActor gatekeeperActor;
         public CharacterActor anActor;
         public CharacterActor orderlyActor;
@@ -116,9 +138,19 @@ namespace CTCC
         public GameObject an05AnchorVisual;
         public GameObject loc08GateBlocker;
         public GameObject ch05HandoffMarker;
+        public GameObject loc12GateBlocker;
+        public GameObject ch06BayBoxAnchor;
+        public Renderer ch07MirrorRenderer;
+        public GameObject ch07MirrorFrame;
+        public GameObject[] ch07FirewallBolts = Array.Empty<GameObject>();
+        public GameObject ch07MemoryWindowStage;
+        public GameObject ch07SymbolicKeyProp;
+        public GameObject ch08An08DeskProps;
+        public CharacterActor ch08LanActor;
         public GameObject ch03MemoryStage;
         public GameObject ch05MemoryStage;
         public GameObject ch05SmokeVisuals;
+        public Ch05EvacuationStageMotion ch05Motion;
         public Transform ch05EvacWheelchair;
         public CharacterActor ch05ColleagueActor;
         public CharacterActor ch05VinhActor;
@@ -211,12 +243,51 @@ namespace CTCC
             Toggle(an05AnchorVisual, GateService.G04(state) && state.Happened("CH04-T06"));
             Toggle(loc08GateBlocker, !GateService.G05(state));
             Toggle(ch05HandoffMarker, GateService.G05(state));
+            Toggle(loc12GateBlocker, !GateService.G07(state));
+            Toggle(ch06BayBoxAnchor, state.chapter is ("CH06" or "CH07" or "CH08"));
+            Toggle(ch07MemoryWindowStage, state.chapter == "CH07" && state.layer == Reality.M);
+            Toggle(ch07SymbolicKeyProp, state.chapter == "CH07" &&
+                state.Happened(ChapterSeven.EvPz10Solved) && !GateService.G07(state));
+            Toggle(ch08An08DeskProps, state.chapter == "CH08");
+            if (ch08LanActor != null)
+            {
+                bool showLanCh08 = state.chapter == "CH08" &&
+                    state.Happened(ChapterEight.EvBayBagOpened) && !GateService.G08(state);
+                ch08LanActor.gameObject.SetActive(showLanCh08);
+            }
+            PresentCh07Mirror(state);
             Toggle(ch03MemoryStage, state.chapter == "CH03" && state.layer == Reality.M);
             Toggle(ch05MemoryStage, state.chapter == "CH05" && state.layer == Reality.M);
             Toggle(ch05SmokeVisuals, state.chapter == "CH05" && state.layer == Reality.M && !state.settings.reduceMotion);
             PresentCh05EvacuationStage(state);
             Toggle(namedMemory, state.PatientIdentityVerified("C02"));
             if (memoryMotion != null) memoryMotion.enabled = !state.settings.reduceMotion;
+        }
+
+        private void PresentCh07Mirror(Investigation state)
+        {
+            int mask = ChapterSeven.Pz10SolvedMask(state);
+            int cracked = ChapterSeven.Pz10SolvedCount(state);
+            if (ch07FirewallBolts != null)
+            {
+                for (int i = 0; i < ch07FirewallBolts.Length; i++)
+                {
+                    bool boltLocked = state.chapter is ("CH06" or "CH07") && ((mask & (1 << i)) == 0) && !GateService.G07(state);
+                    Toggle(ch07FirewallBolts[i], boltLocked);
+                }
+            }
+            if (ch07MirrorRenderer != null)
+            {
+                var mat = Application.isPlaying ? ch07MirrorRenderer.material : ch07MirrorRenderer.sharedMaterial;
+                if (mat != null)
+                {
+                    mat.SetFloat("_CrackLevel", cracked);
+                    mat.SetFloat("_ReducedMotion", state.settings.reduceMotion ? 1f : 0f);
+                    bool activeReflection = state.chapter == "CH07" && state.Happened(ChapterSeven.EvPt04Presented) && cracked < 5;
+                    mat.SetFloat("_ReflectionEcho", activeReflection ? 0.78f : (cracked >= 5 ? 0.0f : 0.25f));
+                    mat.SetFloat("_Distortion", activeReflection ? 0.42f : 0.12f);
+                }
+            }
         }
 
         private void PresentCh05EvacuationStage(Investigation state)
@@ -234,25 +305,32 @@ namespace CTCC
             }
 
             int pair = ChapterFive.ActivePairIndex(state);
-            if (ch05EvacWheelchair != null)
+            Vector3 chairPos = pair switch
             {
-                ch05EvacWheelchair.position = pair switch
-                {
-                    1 => new Vector3(-1.35f, 4f, 36.65f),
-                    2 => new Vector3(-12.25f, 4f, 22.15f),
-                    _ => new Vector3(-12.25f, 4f, -2.55f)
-                };
-            }
+                1 => new Vector3(-1.35f, 4f, 36.65f),
+                2 => new Vector3(-12.25f, 4f, 22.15f),
+                _ => new Vector3(-12.25f, 4f, -2.55f)
+            };
+            Vector3 colPos = pair switch
+            {
+                1 => new Vector3(-2.35f, 4f, 36.85f),
+                2 => new Vector3(-12.35f, 4f, 20.65f),
+                _ => new Vector3(-11.75f, 4f, -3.55f)
+            };
             if (ch05ColleagueActor != null)
             {
                 ch05ColleagueActor.gameObject.SetActive(true);
-                ch05ColleagueActor.transform.position = pair switch
-                {
-                    1 => new Vector3(-2.35f, 4f, 36.85f),
-                    2 => new Vector3(-12.35f, 4f, 20.65f),
-                    _ => new Vector3(-11.75f, 4f, -3.55f)
-                };
                 ch05ColleagueActor.PlayAction("Lan_TalkGesture", 0.2f);
+            }
+            if (ch05Motion != null)
+            {
+                bool instantSnap = !Application.isPlaying || state.settings.reduceMotion;
+                ch05Motion.SetStageTargets(pair, chairPos, colPos, state.settings.reduceMotion, snapNow: instantSnap);
+            }
+            else
+            {
+                if (ch05EvacWheelchair != null) ch05EvacWheelchair.position = chairPos;
+                if (ch05ColleagueActor != null) ch05ColleagueActor.transform.position = colPos;
             }
             if (ch05VinhActor != null)
             {

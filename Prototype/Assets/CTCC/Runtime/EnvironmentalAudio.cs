@@ -91,6 +91,44 @@ namespace CTCC
         internal AudioClip an01DreadRiser, an01PhoneRing, an01ClockSnap, an01GlassHandprint;
         internal AudioClip an01CorridorSurge, an01BreakerHorror, an01Ch02Overture;
         internal AudioClip an01PenDrop, an01GateSlamLock, an01PhantomNib;
+        internal AudioClip b02SilhouetteNotice, b02SilhouetteVanish;
+        // DEC-V41-HORROR-EXP-01: 14 mastered 48 kHz psychological horror & atmospheric stems
+        private AudioClip horrorInfrasoundClip, horrorFluorStrainClip, horrorHeartPulseClip;
+        private AudioClip horrorBreathSlowClip, horrorBreathTenseClip, horrorEegDecisionClip;
+        private AudioClip horrorDeadAirClip, horrorGlassReplyClip, horrorDistantLatchClip;
+        private AudioClip horrorPipeDropClip, horrorShadowWhisperClip, horrorSorrowClip;
+        private AudioClip horrorThresholdCreakClip, horrorSwitchGhostClip;
+        private AudioSource horrorInfrasoundSrc, horrorFluorStrainSrc, horrorHeartPulseSrc;
+        private AudioSource horrorBreathSlowSrc, horrorBreathTenseSrc, horrorEegDecisionSrc;
+        private HorrorAudioMixState horrorMixTarget;
+        private float horrorInfrasoundGain, horrorFluorStrainGain, horrorHeartGain;
+        private float horrorBreathSlowGain, horrorBreathTenseGain, horrorEegGain;
+        private float horrorRoomCompression;
+        internal float ActiveHorrorInfrasoundGain => horrorInfrasoundGain;
+        internal float ActiveHorrorHeartGain => horrorHeartGain;
+        internal float ActiveHorrorEegGain => horrorEegGain;
+        internal float ActiveHorrorRoomCompression => horrorRoomCompression;
+
+        // DEC-V43-AUDIO-UX-ID-01: Adaptive Vietnamese Minimal OST & Off-Screen Adjacent-Room Acoustics
+        public enum AcousticSpaceKind { Exterior = 0, WardCorridor = 1, UpperArchive = 2, BasementB1 = 3 }
+        private AudioClip ostSolitudeClip, ostFirewallClip, ostMemoryRepriseClip;
+        private AudioClip nextRoomChairClip, nextRoomTapClip, distantWheelRollClip, ceilingFootstepClip, pipeResonanceB1Clip;
+        private AudioSource ostSolitudeSrc, ostFirewallSrc, ostMemoryRepriseSrc, uiClickSrc;
+        private float musicScale = 0.65f;
+        private float ostSolitudeTarget, ostFirewallTarget, ostMemoryTarget;
+        private float ostSolitudeGain, ostFirewallGain, ostMemoryGain;
+        private bool finaleRepriseOverride;
+        private bool acousticSpaceInit;
+        public AcousticSpaceKind CurrentAcousticSpace { get; private set; } = AcousticSpaceKind.Exterior;
+        public int AcousticSpaceTransitionCount { get; private set; }
+        internal float MusicScale => musicScale;
+        internal float ActiveOstSolitudeGain => ostSolitudeGain;
+        internal float ActiveOstFirewallGain => ostFirewallGain;
+        internal float ActiveOstMemoryGain => ostMemoryGain;
+        internal bool HasOstAndAcousticClipsLoaded =>
+            ostSolitudeClip != null && ostFirewallClip != null && ostMemoryRepriseClip != null &&
+            nextRoomChairClip != null && nextRoomTapClip != null && distantWheelRollClip != null &&
+            ceilingFootstepClip != null && pipeResonanceB1Clip != null;
         internal Action<string, string, Vector3, float> OnCuePlayedForCapture;
         private float? exteriorRainCutoffOverride;
         private float exteriorRainGainOverride = 1f;
@@ -181,6 +219,215 @@ namespace CTCC
             an01PenDrop ??= Resources.Load<AudioClip>("CTCC/AN01_PenDropDesk");
             an01GateSlamLock ??= Resources.Load<AudioClip>("CTCC/AN01_OuterGateSlamLock");
             an01PhantomNib ??= Resources.Load<AudioClip>("CTCC/AN01_PhantomNibScratch");
+            b02SilhouetteNotice ??= Resources.Load<AudioClip>("CTCC/CH01_B02_SilhouetteNotice");
+            b02SilhouetteVanish ??= Resources.Load<AudioClip>("CTCC/CH01_B02_SilhouetteVanish");
+            // DEC-V41-HORROR-EXP-01: Preload all 14 48 kHz horror experience stems (0 disk hitch in gameplay)
+            horrorInfrasoundClip ??= Resources.Load<AudioClip>("CTCC/CTCC_Horror_InfrasoundBed");
+            horrorFluorStrainClip ??= Resources.Load<AudioClip>("CTCC/CTCC_Horror_FluorescentStrain");
+            horrorHeartPulseClip ??= Resources.Load<AudioClip>("CTCC/CTCC_Horror_HeartPulse");
+            horrorBreathSlowClip ??= Resources.Load<AudioClip>("CTCC/CTCC_Horror_BreathSlow");
+            horrorBreathTenseClip ??= Resources.Load<AudioClip>("CTCC/CTCC_Horror_BreathTense");
+            horrorEegDecisionClip ??= Resources.Load<AudioClip>("CTCC/CTCC_Horror_EegDecisionHum");
+            horrorDeadAirClip ??= Resources.Load<AudioClip>("CTCC/CTCC_Horror_DeadAirVacuum");
+            horrorGlassReplyClip ??= Resources.Load<AudioClip>("CTCC/CTCC_Horror_GlassReplyKnock");
+            horrorDistantLatchClip ??= Resources.Load<AudioClip>("CTCC/CTCC_Horror_DistantDoorLatch");
+            horrorPipeDropClip ??= Resources.Load<AudioClip>("CTCC/CTCC_Horror_CeilingPipeDrop");
+            horrorShadowWhisperClip ??= Resources.Load<AudioClip>("CTCC/CTCC_Horror_ShadowWhisperRoom");
+            horrorSorrowClip ??= Resources.Load<AudioClip>("CTCC/CTCC_Horror_SorrowResonance");
+            horrorThresholdCreakClip ??= Resources.Load<AudioClip>("CTCC/CTCC_Horror_ThresholdCreak");
+            horrorSwitchGhostClip ??= Resources.Load<AudioClip>("CTCC/CTCC_Horror_SwitchClickGhost");
+            // DEC-V43-AUDIO-UX-ID-01: Preload 3 Vietnamese minimal OST loops + 5 adjacent-room acoustic one-shots
+            ostSolitudeClip ??= Resources.Load<AudioClip>("CTCC/CTCC_OST_AnSinhSolitude");
+            ostFirewallClip ??= Resources.Load<AudioClip>("CTCC/CTCC_OST_FirewallDissonance");
+            ostMemoryRepriseClip ??= Resources.Load<AudioClip>("CTCC/CTCC_OST_MemoryReprise");
+            nextRoomChairClip ??= Resources.Load<AudioClip>("CTCC/CTCC_Acoustic_NextRoomChair");
+            nextRoomTapClip ??= Resources.Load<AudioClip>("CTCC/CTCC_Acoustic_NextRoomTap");
+            distantWheelRollClip ??= Resources.Load<AudioClip>("CTCC/CTCC_Acoustic_DistantWheelRoll");
+            ceilingFootstepClip ??= Resources.Load<AudioClip>("CTCC/CTCC_Acoustic_CeilingFootstep");
+            pipeResonanceB1Clip ??= Resources.Load<AudioClip>("CTCC/CTCC_Acoustic_PipeResonanceB1");
+        }
+
+        public float ListeningFocus01 { get; set; }
+
+        internal void SetOstMix(float solitude01, float firewall01, float memoryReprise01)
+        {
+            ostSolitudeTarget = Mathf.Clamp01(solitude01);
+            ostFirewallTarget = Mathf.Clamp01(firewall01);
+            ostMemoryTarget = Mathf.Clamp01(memoryReprise01);
+        }
+
+        internal void SetFinaleRepriseOverride(bool active)
+        {
+            finaleRepriseOverride = active;
+        }
+
+        internal void PlayUiClick(float gain = 0.22f)
+        {
+            if (sfxScale <= 0.01f || AudioListener.volume <= 0.01f) return;
+            var clip = clipTouch != null ? clipTouch : clipTouch = Resources.Load<AudioClip>("CTCC/CH01_ClipTouch");
+            if (clip == null) clip = paper;
+            if (clip == null) return;
+            if (uiClickSrc == null)
+            {
+                var go = new GameObject("UI Tactile Feedback");
+                go.transform.SetParent(transform, false);
+                uiClickSrc = go.AddComponent<AudioSource>();
+                uiClickSrc.playOnAwake = false;
+                uiClickSrc.loop = false;
+                uiClickSrc.spatialBlend = 0f;
+                uiClickSrc.reverbZoneMix = 0f;
+                uiClickSrc.ignoreListenerPause = true;
+                uiClickSrc.priority = 96;
+            }
+            uiClickSrc.pitch = UnityEngine.Random.Range(0.97f, 1.04f);
+            uiClickSrc.PlayOneShot(clip, Mathf.Clamp01(gain) * sfxScale);
+        }
+
+        internal void ResetAcousticTracking()
+        {
+            acousticSpaceInit = false;
+            AcousticSpaceTransitionCount = 0;
+            finaleRepriseOverride = false;
+        }
+
+        private static AcousticSpaceKind ClassifyAcousticSpace(Vector3 p)
+        {
+            if (p.y < -1.0f) return AcousticSpaceKind.BasementB1;
+            if (p.y > 3.2f) return AcousticSpaceKind.UpperArchive;
+            // Exterior courtyard / street / open inner light court
+            bool inMainFootprint = p.x >= -1.05f && p.x <= 17.15f && p.z >= -8.02f && p.z <= 22.05f;
+            bool inLightCourt = p.x >= 5.58f && p.x <= 14.22f && p.z >= 8.08f && p.z <= 14.12f;
+            if (!inMainFootprint || inLightCourt) return AcousticSpaceKind.Exterior;
+            return AcousticSpaceKind.WardCorridor;
+        }
+
+        private void DriveOstLoop(
+            ref AudioSource slot,
+            string label,
+            AudioClip clip,
+            ref float currentGain,
+            float target01,
+            float ceilingVol,
+            float silenceSuppress,
+            float dt)
+        {
+            if (musicScale <= 0.005f)
+            {
+                currentGain = 0f;
+                if (slot != null)
+                {
+                    slot.volume = 0f;
+                    if (slot.isPlaying) slot.Stop();
+                }
+                return;
+            }
+            float clamped = Mathf.Clamp01(target01) * silenceSuppress;
+            float rate = clamped > currentGain ? 0.42f : 0.72f;
+            currentGain = Mathf.MoveTowards(currentGain, clamped, dt * rate);
+            if (currentGain <= 0.002f)
+            {
+                if (slot != null)
+                {
+                    slot.volume = 0f;
+                    if (slot.isPlaying) slot.Stop();
+                }
+                return;
+            }
+            var src = EnsureHorrorLoop(ref slot, label, clip);
+            if (src == null) return;
+            float voiceDuck = duckGain < 0.90f ? 0.56f : 1f;
+            src.priority = 120;
+            src.volume = currentGain * ceilingVol * musicScale * voiceDuck * signatureGain;
+            if (!src.isPlaying) src.Play();
+        }
+
+        internal void SetHorrorMix(HorrorAudioMixState mix)
+        {
+            horrorMixTarget = mix;
+        }
+
+        internal void ClearHorrorMix()
+        {
+            horrorMixTarget = default;
+            horrorInfrasoundGain = 0f;
+            horrorFluorStrainGain = 0f;
+            horrorHeartGain = 0f;
+            horrorBreathSlowGain = 0f;
+            horrorBreathTenseGain = 0f;
+            horrorEegGain = 0f;
+            horrorRoomCompression = 0f;
+            StopHorrorLoop(horrorInfrasoundSrc);
+            StopHorrorLoop(horrorFluorStrainSrc);
+            StopHorrorLoop(horrorHeartPulseSrc);
+            StopHorrorLoop(horrorBreathSlowSrc);
+            StopHorrorLoop(horrorBreathTenseSrc);
+            StopHorrorLoop(horrorEegDecisionSrc);
+            ostSolitudeTarget = 0f;
+            ostFirewallTarget = 0f;
+            ostMemoryTarget = 0f;
+            ostSolitudeGain = 0f;
+            ostFirewallGain = 0f;
+            ostMemoryGain = 0f;
+            finaleRepriseOverride = false;
+            StopHorrorLoop(ostSolitudeSrc);
+            StopHorrorLoop(ostFirewallSrc);
+            StopHorrorLoop(ostMemoryRepriseSrc);
+        }
+
+        private static void StopHorrorLoop(AudioSource src)
+        {
+            if (src == null) return;
+            src.volume = 0f;
+            if (src.isPlaying) src.Stop();
+        }
+
+        private AudioSource EnsureHorrorLoop(ref AudioSource slot, string label, AudioClip clip)
+        {
+            if (slot != null) return slot;
+            if (clip == null) return null;
+            var go = new GameObject(label);
+            go.transform.SetParent(transform, false);
+            slot = go.AddComponent<AudioSource>();
+            slot.clip = clip;
+            slot.loop = true;
+            slot.playOnAwake = false;
+            slot.spatialBlend = 0f;
+            slot.reverbZoneMix = 0f;
+            slot.dopplerLevel = 0f;
+            slot.priority = 112;
+            slot.volume = 0f;
+            if (propCue != null) slot.outputAudioMixerGroup = propCue.outputAudioMixerGroup;
+            return slot;
+        }
+
+        private void DriveHorrorLoop(
+            ref AudioSource slot,
+            string label,
+            AudioClip clip,
+            ref float currentGain,
+            float target01,
+            float ceilingVol,
+            float busScale,
+            float dt,
+            float pitch = 1f)
+        {
+            float clamped = Mathf.Clamp01(target01);
+            float rate = clamped > currentGain ? 1.4f : 0.95f;
+            currentGain = Mathf.MoveTowards(currentGain, clamped, dt * rate);
+            if (currentGain <= 0.002f)
+            {
+                if (slot != null)
+                {
+                    slot.volume = 0f;
+                    if (slot.isPlaying) slot.Stop();
+                }
+                return;
+            }
+            var src = EnsureHorrorLoop(ref slot, label, clip);
+            if (src == null) return;
+            src.pitch = pitch;
+            src.volume = currentGain * ceilingVol * busScale * duckGain;
+            if (!src.isPlaying) src.Play();
         }
 
         internal void StopActiveTransitionCues()
@@ -511,7 +758,56 @@ namespace CTCC
                     source.pitch = Mathf.MoveTowards(source.pitch, pitch, dt * 0.6f);
                 }
                 float rainFactor = !loop.report && loop.exteriorOccluded ? returnWalkRainScale * exteriorRainGainOverride : 1f;
-                source.volume = loop.level * envelope * ambienceScale * duckGain * signatureGain * tensionGain * rainFactor * distance * (1f - 0.36f * loop.obstruction);
+                float compressionFactor = 1f - horrorRoomCompression * 0.48f;
+                source.volume = loop.level * envelope * ambienceScale * duckGain * signatureGain * tensionGain * compressionFactor * rainFactor * distance * (1f - 0.36f * loop.obstruction);
+            }
+
+            // DEC-V41-HORROR-EXP-01: Dynamic room-tone compression & 6 sub-perceptual 48 kHz psychological horror beds
+            horrorRoomCompression = Mathf.MoveTowards(horrorRoomCompression, Mathf.Clamp01(horrorMixTarget.RoomToneCompression), dt * 2.2f);
+            DriveHorrorLoop(ref horrorInfrasoundSrc, "Horror Infrasound Bed", horrorInfrasoundClip,
+                ref horrorInfrasoundGain, horrorMixTarget.Infrasound, 0.26f, ambienceScale, dt);
+            DriveHorrorLoop(ref horrorFluorStrainSrc, "Horror Fluorescent Strain", horrorFluorStrainClip,
+                ref horrorFluorStrainGain, horrorMixTarget.FluorescentStrain, 0.16f, ambienceScale, dt);
+            DriveHorrorLoop(ref horrorHeartPulseSrc, "Horror Heart Pulse", horrorHeartPulseClip,
+                ref horrorHeartGain, horrorMixTarget.HeartPulse, 0.24f, sfxScale, dt,
+                Mathf.Clamp(horrorMixTarget.HeartPitch > 0.1f ? horrorMixTarget.HeartPitch : 1f, 0.84f, 1.44f));
+            DriveHorrorLoop(ref horrorBreathSlowSrc, "Horror Breath Slow", horrorBreathSlowClip,
+                ref horrorBreathSlowGain, horrorMixTarget.BreathSlow, 0.15f, sfxScale, dt);
+            DriveHorrorLoop(ref horrorBreathTenseSrc, "Horror Breath Tense", horrorBreathTenseClip,
+                ref horrorBreathTenseGain, horrorMixTarget.BreathTense, 0.20f, sfxScale, dt);
+            DriveHorrorLoop(ref horrorEegDecisionSrc, "Horror EEG Decision Hum", horrorEegDecisionClip,
+                ref horrorEegGain, horrorMixTarget.EegDecisionHum, 0.18f, ambienceScale, dt);
+
+            // DEC-V43-AUDIO-UX-ID-01: Adaptive Vietnamese Minimal OST (strictly respects musicVolume & yields to Dead-Air silence)
+            float ostSilenceSuppress = finaleRepriseOverride
+                ? 1f
+                : Mathf.Clamp01(1f - horrorRoomCompression * 0.85f) * Mathf.Clamp01(tensionGain);
+            float effectiveSolitude = finaleRepriseOverride ? 0f : ostSolitudeTarget;
+            float effectiveFirewall = finaleRepriseOverride ? 0f : ostFirewallTarget;
+            float effectiveMemory = finaleRepriseOverride ? 0.88f : ostMemoryTarget;
+            DriveOstLoop(ref ostSolitudeSrc, "OST An Sinh Solitude", ostSolitudeClip,
+                ref ostSolitudeGain, effectiveSolitude, 0.24f, ostSilenceSuppress, dt);
+            DriveOstLoop(ref ostFirewallSrc, "OST Firewall Dissonance", ostFirewallClip,
+                ref ostFirewallGain, effectiveFirewall, 0.20f, ostSilenceSuppress, dt);
+            DriveOstLoop(ref ostMemoryRepriseSrc, "OST Memory Reprise", ostMemoryRepriseClip,
+                ref ostMemoryGain, effectiveMemory, 0.30f, finaleRepriseOverride ? 1f : ostSilenceSuppress, dt);
+
+            // Track physical acoustic-space transitions (Exterior <-> WardCorridor <-> UpperArchive <-> BasementB1)
+            if (listener != null)
+            {
+                var nextSpace = ClassifyAcousticSpace(listener.position);
+                if (!acousticSpaceInit)
+                {
+                    CurrentAcousticSpace = nextSpace;
+                    acousticSpaceInit = true;
+                }
+                else if (nextSpace != CurrentAcousticSpace)
+                {
+                    CurrentAcousticSpace = nextSpace;
+                    AcousticSpaceTransitionCount++;
+                    // Brief subtle room-tone pressure breath on crossing exterior/basement thresholds
+                    PulseAmbienceDip(0.55f, 0.78f);
+                }
             }
 
             if (penWriteLoop != null)
@@ -648,6 +944,7 @@ namespace CTCC
             AudioListener.volume = Mathf.Clamp01(options.volume);
             ambienceScale = Mathf.Clamp01(options.ambienceVolume);
             sfxScale = Mathf.Clamp01(options.sfxVolume);
+            musicScale = Mathf.Clamp01(options.musicVolume >= 0f ? options.musicVolume : 0.65f);
             mono = options.monoAudio;
             foreach (var loop in activeLoops)
                 if (loop?.source != null)
@@ -668,7 +965,9 @@ namespace CTCC
             cue.source.spatialBlend = mono ? 0f : 1f;
             cue.source.reverbZoneMix = mono ? 0f : cue.reverbSend;
             float wallGain = Mathf.Lerp(0.64f, 1f, Mathf.InverseLerp(2300f, 22000f, cue.filter.cutoffFrequency));
-            cue.source.volume = Mathf.Clamp01(cue.level * sfxScale * distance * wallGain);
+            // DEC-V42-DESIGN-NARR-01: Focused Listening (RMB / V) lifts distant spatial clarity up to +24%
+            float listenBoost = 1f + Mathf.Clamp01(ListeningFocus01) * 0.24f;
+            cue.source.volume = Mathf.Clamp01(cue.level * sfxScale * distance * wallGain * listenBoost);
         }
 
         private CueVoice AcquireCue(int importance, double now)
@@ -718,7 +1017,7 @@ namespace CTCC
                 "cabinetRoll" => cabinetRoll,
                 "keyJingle" => keyJingle,
                 "trolleyRoll" => trolleyRoll,
-                "phoneBuzz" => phoneBuzz,
+                "phoneBuzz" or "phonePocketBuzz" => phoneBuzz,
                 "handsetCradle" => cradleClick != null ? cradleClick : cradleClick = Resources.Load<AudioClip>("CTCC/CH01_Plastic_Cradle"),
                 "enamelPedal" => enamelPedal != null ? enamelPedal : enamelPedal = Resources.Load<AudioClip>("CTCC/CH01_Enamel_Pedal"),
                 "ceramicContact" => ceramicContact != null ? ceramicContact : ceramicContact = Resources.Load<AudioClip>("CTCC/CH01_Ceramic_Contact"),
@@ -772,10 +1071,27 @@ namespace CTCC
                 "an01PenDrop" => an01PenDrop != null ? an01PenDrop : an01PenDrop = Resources.Load<AudioClip>("CTCC/AN01_PenDropDesk"),
                 "an01GateSlamLock" => an01GateSlamLock != null ? an01GateSlamLock : an01GateSlamLock = Resources.Load<AudioClip>("CTCC/AN01_OuterGateSlamLock"),
                 "an01PhantomNib" => an01PhantomNib != null ? an01PhantomNib : an01PhantomNib = Resources.Load<AudioClip>("CTCC/AN01_PhantomNibScratch"),
+                "b02SilhouetteNotice" => b02SilhouetteNotice != null ? b02SilhouetteNotice : b02SilhouetteNotice = Resources.Load<AudioClip>("CTCC/CH01_B02_SilhouetteNotice"),
+                "b02SilhouetteVanish" => b02SilhouetteVanish != null ? b02SilhouetteVanish : b02SilhouetteVanish = Resources.Load<AudioClip>("CTCC/CH01_B02_SilhouetteVanish"),
+                "deadAirVacuum" => horrorDeadAirClip != null ? horrorDeadAirClip : horrorDeadAirClip = Resources.Load<AudioClip>("CTCC/CTCC_Horror_DeadAirVacuum"),
+                "glassReplyKnock" => horrorGlassReplyClip != null ? horrorGlassReplyClip : horrorGlassReplyClip = Resources.Load<AudioClip>("CTCC/CTCC_Horror_GlassReplyKnock"),
+                "distantDoorLatch" => horrorDistantLatchClip != null ? horrorDistantLatchClip : horrorDistantLatchClip = Resources.Load<AudioClip>("CTCC/CTCC_Horror_DistantDoorLatch"),
+                "ceilingPipeDrop" => horrorPipeDropClip != null ? horrorPipeDropClip : horrorPipeDropClip = Resources.Load<AudioClip>("CTCC/CTCC_Horror_CeilingPipeDrop"),
+                "shadowWhisperRoom" => horrorShadowWhisperClip != null ? horrorShadowWhisperClip : horrorShadowWhisperClip = Resources.Load<AudioClip>("CTCC/CTCC_Horror_ShadowWhisperRoom"),
+                "sorrowResonance" => horrorSorrowClip != null ? horrorSorrowClip : horrorSorrowClip = Resources.Load<AudioClip>("CTCC/CTCC_Horror_SorrowResonance"),
+                "thresholdCreak" => horrorThresholdCreakClip != null ? horrorThresholdCreakClip : horrorThresholdCreakClip = Resources.Load<AudioClip>("CTCC/CTCC_Horror_ThresholdCreak"),
+                "switchClickGhost" => horrorSwitchGhostClip != null ? horrorSwitchGhostClip : horrorSwitchGhostClip = Resources.Load<AudioClip>("CTCC/CTCC_Horror_SwitchClickGhost"),
+                "nextRoomChair" => nextRoomChairClip != null ? nextRoomChairClip : nextRoomChairClip = Resources.Load<AudioClip>("CTCC/CTCC_Acoustic_NextRoomChair"),
+                "nextRoomTap" => nextRoomTapClip != null ? nextRoomTapClip : nextRoomTapClip = Resources.Load<AudioClip>("CTCC/CTCC_Acoustic_NextRoomTap"),
+                "distantWheelRoll" => distantWheelRollClip != null ? distantWheelRollClip : distantWheelRollClip = Resources.Load<AudioClip>("CTCC/CTCC_Acoustic_DistantWheelRoll"),
+                "ceilingFootstep" => ceilingFootstepClip != null ? ceilingFootstepClip : ceilingFootstepClip = Resources.Load<AudioClip>("CTCC/CTCC_Acoustic_CeilingFootstep"),
+                "pipeResonanceB1" => pipeResonanceB1Clip != null ? pipeResonanceB1Clip : pipeResonanceB1Clip = Resources.Load<AudioClip>("CTCC/CTCC_Acoustic_PipeResonanceB1"),
                 _ => null
             };
             if (sound == null || propCue == null) return;
-            bool directionCue = cue is "keyJingle" or "slippers" or "trolleyRoll" or "distantSteps" or "chairScrape" or "partitionKnock" or "signKnock" or "gateSlam" or "an01GateSlamLock";
+            bool directionCue = cue is "keyJingle" or "slippers" or "trolleyRoll" or "distantSteps" or "chairScrape" or "partitionKnock" or "signKnock" or "gateSlam" or "an01GateSlamLock" or "b02SilhouetteVanish"
+                or "glassReplyKnock" or "distantDoorLatch" or "ceilingPipeDrop" or "shadowWhisperRoom" or "thresholdCreak" or "switchClickGhost"
+                or "nextRoomChair" or "nextRoomTap" or "distantWheelRoll" or "ceilingFootstep" or "pipeResonanceB1";
             bool transition = cue is "switch" or "switchToB" or "switchToR" or "an01VacuumR2B" or "an01TubeIgnition"
                 or "an01BreakerCascade" or "an01EchoDissolve" or "an01DreadRiser" or "an01PhoneRing"
                 or "an01ClockSnap" or "an01GlassHandprint" or "an01CorridorSurge" or "an01BreakerHorror" or "an01Ch02Overture"
@@ -795,7 +1111,11 @@ namespace CTCC
                     or "an01DreadRiser" or "an01PhoneRing" or "an01ClockSnap" or "an01GlassHandprint"
                     or "an01CorridorSurge" or "an01BreakerHorror" or "an01Ch02Overture"
                     or "an01PenDrop" or "an01PhantomNib" => 28f,
-                "chairScrape" or "partitionKnock" or "signKnock" => 15f,
+                "chairScrape" or "partitionKnock" or "signKnock" or "b02SilhouetteNotice" or "b02SilhouetteVanish"
+                    or "glassReplyKnock" or "distantDoorLatch" or "ceilingPipeDrop" or "shadowWhisperRoom"
+                    or "thresholdCreak" or "switchClickGhost"
+                    or "nextRoomChair" or "nextRoomTap" or "distantWheelRoll" or "ceilingFootstep" or "pipeResonanceB1" => 20f,
+                "deadAirVacuum" or "sorrowResonance" => 26f,
                 "slippers" or "clockTick" => 11f,
                 _ => propCue.maxDistance
             };
@@ -821,11 +1141,26 @@ namespace CTCC
                 "an01ClockSnap" => 0.82f,
                 "an01GlassHandprint" => 0.84f,
                 "an01CorridorSurge" => 0.84f,
-                "an01BreakerHorror" => 0.92f,
-                "an01Ch02Overture" => 0.80f,
-                "an01PenDrop" => 0.82f,
-                "an01GateSlamLock" => 0.92f,
-                "an01PhantomNib" => 0.84f,
+                "an01BreakerHorror" => 0.94f,
+                "an01Ch02Overture" => 0.56f,
+                "an01PenDrop" => 0.80f,
+                "an01GateSlamLock" => 0.94f,
+                "an01PhantomNib" => 0.50f,
+                "b02SilhouetteNotice" => 0.56f,
+                "b02SilhouetteVanish" => 0.68f,
+                "deadAirVacuum" => 0.56f,
+                "glassReplyKnock" => 0.72f,
+                "distantDoorLatch" => 0.64f,
+                "ceilingPipeDrop" => 0.62f,
+                "shadowWhisperRoom" => 0.68f,
+                "sorrowResonance" => 0.44f,
+                "thresholdCreak" => 0.62f,
+                "switchClickGhost" => 0.64f,
+                "nextRoomChair" => 0.44f,
+                "nextRoomTap" => 0.48f,
+                "distantWheelRoll" => 0.46f,
+                "ceilingFootstep" => 0.50f,
+                "pipeResonanceB1" => 0.52f,
                 "cabinetRoll" => 0.66f,
                 "doorCreak" => 0.56f,
                 "drawerSlide" => 0.56f,
@@ -845,15 +1180,18 @@ namespace CTCC
                 "trolleyRoll" => 0.62f,
                 "breakerCut" => 0.74f,
                 "distantThunder" => 0.48f,
-                "phoneBuzz" => 0.55f,
+                "phoneBuzz" or "phonePocketBuzz" => 0.55f,
                 _ => 0.58f
             };
             voice.level = baseVol * gainScale;
             voice.startedAt = now;
-            voice.endsAt = now + sound.length + 0.05;
+            // Use the first motor pulse of PhoneBuzz, before its second pulse and the alert tones.
+            double duration = cue == "phonePocketBuzz" ? .34 : sound.length;
+            voice.endsAt = now + duration + 0.05;
             voice.source.clip = sound;
             UpdateCueMix(voice);
             voice.source.Play();
+            if (cue == "phonePocketBuzz") voice.source.SetScheduledEndTime(now + duration);
             OnCuePlayedForCapture?.Invoke(cue, sound.name, at, voice.level);
         }
 

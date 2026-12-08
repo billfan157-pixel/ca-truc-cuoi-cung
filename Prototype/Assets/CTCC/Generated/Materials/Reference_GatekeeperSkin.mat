@@ -41,15 +41,15 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _BackScatter: 0.05
+    - _BackScatter: 0.01
     - _BumpScale: 0.95
     - _DetailFadeDist: 2.8
     - _DetailScale: 0.45
     - _DetailTiling: 14
     - _OcclusionStrength: 0.72
-    - _SSSStrength: 0.14
+    - _SSSStrength: 0.03
     - _SmoothnessScale: 0.9
-    - _SpecIntensity: 0.32
+    - _SpecIntensity: 0.08
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
     - _SSSColor: {r: 0.86, g: 0.24, b: 0.14, a: 1}

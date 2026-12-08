@@ -16,19 +16,46 @@ namespace CTCC.Editor
         {
             var rig = lan.transform.GetChild(0);
             var pen = Group("Lan working pen", rig, new Vector3(.15f, 1.16f, .54f));
-            PenPart("Lacquered barrel", 0f, .108f, .0037f, Mat("Black"));
-            PenPart("Brushed nib", -.057f, .014f, .0022f, Mat("Steel"));
+            var penPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(Models + "CTCC_PROP_BallpointPen.fbx");
+            if (penPrefab != null)
+            {
+                var inst = (GameObject)PrefabUtility.InstantiatePrefab(penPrefab, pen);
+                PrefabUtility.UnpackPrefabInstance(inst, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
+                inst.transform.localPosition = Vector3.zero;
+                // Keep native FBX -90X conversion on child so pen origin=(0,0,0) is nib tip & barrel extends along +Z!
+                inst.transform.localScale = Vector3.one;
+                foreach (var col in inst.GetComponentsInChildren<Collider>(true))
+                    Object.DestroyImmediate(col);
+                foreach (var rend in inst.GetComponentsInChildren<MeshRenderer>(true))
+                {
+                    rend.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+                    var orig = rend.sharedMaterials;
+                    var mapped = new Material[orig.Length];
+                    for (int i = 0; i < orig.Length; i++)
+                    {
+                        string raw = orig[i] != null ? CleanMatName(orig[i].name) : "";
+                        mapped[i] = materials.TryGetValue(raw, out var found) ? found : Mat(ReportKey(raw));
+                    }
+                    rend.sharedMaterials = mapped;
+                }
+            }
+            else
+            {
+                PenPart("Lacquered barrel", .072f, .108f, .0042f, Mat("Black"));
+                PenPart("Brushed nib", .010f, .020f, .0022f, Mat("Steel"));
+            }
             lan.receptionPen = pen.gameObject;
             lan.receptionPen.SetActive(false);
 
             BakeLanReceptionClips(lan);
 
-            void PenPart(string label, float height, float length, float radius, Material material)
+            void PenPart(string label, float zCenter, float length, float radius, Material material)
             {
                 var part = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
                 part.name = label;
                 part.transform.SetParent(pen, false);
-                part.transform.localPosition = new Vector3(0, height, 0);
+                part.transform.localPosition = new Vector3(0, 0, zCenter);
+                part.transform.localRotation = Quaternion.Euler(90f, 0f, 0f);
                 part.transform.localScale = new Vector3(radius * 2, length * .5f, radius * 2);
                 Object.DestroyImmediate(part.GetComponent<Collider>());
                 var renderer = part.GetComponent<MeshRenderer>();
@@ -142,24 +169,64 @@ namespace CTCC.Editor
                 float microStroke = strokeEnv > 0.05f ? Mathf.Sin(phase * 2 * Mathf.PI * 11f) * strokeEnv : 0f;
 
                 float reach = action == LanDeskAction.IndicateBoard && frame != samples
-                    ? Mathf.Pow(Mathf.Sin(Mathf.PI * phase), 3) : 0f;
+                    ? Mathf.Pow(Mathf.Sin(Mathf.PI * phase), 2.2f) : 0f;
                 bool writing = action == LanDeskAction.Write;
                 float glanceLift = writing && !inPhrase1 && !inPhrase2 ? -2.4f : 0f;
-                spine.rotation = Quaternion.AngleAxis(writing ? 5.5f : 1.8f, Vector3.right) * spine.rotation;
-                head.rotation = Quaternion.AngleAxis(writing ? 12.2f + glanceLift + breath * .7f : 1.3f + breath * 1.4f, Vector3.right)
-                    * Quaternion.AngleAxis(writing ? -3.5f + across * 1.6f : -1.7f, Vector3.forward) * head.rotation;
-                // Lift desk wrists cleanly above open duty book surface (~1.161m) so fingers rest naturally atop paper with zero clipping!
-                SetDeskArm("Left", -.17f, new Vector3(-.112f, 1.176f + breath * .003f, .336f));
-                SetDeskArm("Right", .17f, writing
-                    ? new Vector3(.108f + across * .026f, 1.174f + penLift * 0.65f + Mathf.Abs(microStroke) * .004f, .330f + lineZ + microStroke * .008f)
-                    : new Vector3(.140f + reach * .043f, 1.176f + .078f * reach, .312f + .100f * reach));
+                // Natural posture shift: bowed & focused while writing; upright & warmly oriented toward Minh when listening/gesturing!
+                float spinePitch = writing ? 5.2f : (action == LanDeskAction.IndicateBoard ? 1.4f - reach * 0.8f : 1.2f);
+                float spineYaw = writing ? 0f : (action == LanDeskAction.IndicateBoard ? -4.5f + reach * 8.0f : -4.2f);
+                spine.rotation = Quaternion.AngleAxis(spineYaw, Vector3.up) * Quaternion.AngleAxis(spinePitch, Vector3.right) * spine.rotation;
+                float headPitchDeg = writing ? (12.2f + glanceLift + breath * 0.7f) : (-0.6f + breath * 0.9f + reach * 2.2f);
+                float headRollDeg = writing ? (-3.2f + across * 1.5f) : (-1.6f + reach * 2.8f);
+                head.rotation = Quaternion.AngleAxis(headPitchDeg, Vector3.right)
+                    * Quaternion.AngleAxis(headRollDeg, Vector3.forward) * head.rotation;
 
-                Vector3 penAxis = writing ? new Vector3(-.34f, .79f + penLift * 2.5f, -.50f).normalized
-                    : new Vector3(-.95f, .03f, -.32f).normalized;
-                Vector3 point = writing
-                    ? new Vector3(.092f + across * .026f, 1.168f + penLift, .406f + lineZ + microStroke * .009f)
-                    : new Vector3(.162f, 1.172f, .444f);
-                pen.SetPositionAndRotation(point + penAxis * .063f, Quaternion.FromToRotation(Vector3.up, penAxis));
+                // Lift desk wrists cleanly (+2.2cm) above open duty book surface (~1.166m) so fingers & knuckles stay 100% ABOVE paper!
+                SetDeskArm("Left", -.17f, new Vector3(-.116f, 1.198f + breath * .003f, .332f), wristTiltDeg: 6f);
+                Vector3 rightWrist = writing
+                    ? new Vector3(.112f + across * .026f, 1.202f + penLift * 0.65f + Mathf.Abs(microStroke) * .004f, .322f + lineZ + microStroke * .007f)
+                    : new Vector3(.136f + reach * .115f, 1.196f + .115f * reach, .318f + .135f * reach);
+                // IndicateBoard rolls thumb UP (+72 deg) into a graceful open-palm Vietnamese nurse gesture toward BOARD!
+                float rightWristTilt = writing ? 36f : (action == LanDeskAction.IndicateBoard ? Mathf.Lerp(8f, 74f, reach) : 8f);
+                SetDeskArm("Right", .17f, rightWrist, wristTiltDeg: rightWristTilt);
+
+                // Pose ALL 30 finger bones anatomically (eliminates splayed flat claw hands!)
+                PoseLanHandFingers("Left", writing ? 0 : 1, 0f);
+                if (writing)
+                    PoseLanHandFingers("Right", 2, microStroke); // Dynamic tripod pen grip!
+                else if (action == LanDeskAction.IndicateBoard)
+                    PoseLanHandFingers("Right", 3, reach);       // Restrained open-palm nurse gesture toward BOARD!
+                else
+                    PoseLanHandFingers("Right", 1, breath * 0.25f); // Soft relaxed listening hand beside ledger!
+
+                // Lock ballpoint pen nib right under posed RightHandIndex3 fingertip, rising cleanly ~54 deg above her index-thumb web
+                // so the gleaming navy barrel & brass clip are clearly visible from across the reception glass!
+                if (writing)
+                {
+                    if (bones.TryGetValue("mixamorig:RightHandIndex3", out var rIdx3) &&
+                        bones.TryGetValue("mixamorig:RightHandIndex1", out var rIdx1) &&
+                        bones.TryGetValue("mixamorig:RightHandThumb1", out var rThm1))
+                    {
+                        Vector3 nibPoint = rIdx3.position + new Vector3(-0.004f, -0.014f, 0.008f);
+                        nibPoint.y = Mathf.Max(1.167f + penLift, nibPoint.y);
+                        Vector3 webPoint = Vector3.Lerp(rIdx1.position, rThm1.position, 0.45f) + new Vector3(0.036f, 0.062f, -0.012f);
+                        Vector3 penAxis = (webPoint - nibPoint).normalized;
+                        pen.SetPositionAndRotation(nibPoint, Quaternion.LookRotation(penAxis, Vector3.up));
+                    }
+                    else
+                    {
+                        Vector3 nibPoint = new Vector3(.086f + across * .026f, 1.167f + penLift, .404f + lineZ + microStroke * .008f);
+                        Vector3 penAxis = new Vector3(.22f, .80f, -.56f).normalized;
+                        pen.SetPositionAndRotation(nibPoint, Quaternion.LookRotation(penAxis, Vector3.up));
+                    }
+                }
+                else
+                {
+                    // Resting cleanly flat on the reception ledger beside her right hand while listening / gesturing!
+                    Vector3 restNib = new Vector3(.112f, 1.169f, .446f);
+                    Vector3 restAxis = new Vector3(.90f, .02f, -.44f).normalized;
+                    pen.SetPositionAndRotation(restNib, Quaternion.LookRotation(restAxis, Vector3.up));
+                }
 
                 foreach (var entry in positions)
                 {
@@ -206,7 +273,7 @@ namespace CTCC.Editor
             Object.DestroyImmediate(clip);
             return stored;
 
-            void SetDeskArm(string side, float outward, Vector3 end)
+            void SetDeskArm(string side, float outward, Vector3 end, float wristTiltDeg = 0f)
             {
                 Transform arm = Bone(side + "Arm");
                 Transform elbow = Bone(side + "ForeArm");
@@ -224,7 +291,7 @@ namespace CTCC.Editor
                 {
                     Vector3 aimDir = new Vector3(outward * -.26f, -.22f, 1f).normalized;
                     AimAlong(hand, palm, aimDir);
-                    // Pronate wrist gently palm-down toward desk ledger using Index1 -> Pinky1 span (prevents awkward upturned palms!)
+                    // Pronate wrist gently palm-down toward desk ledger using Index1 -> Pinky1 span, then apply natural radial/supination tilt!
                     if (bones.TryGetValue("mixamorig:" + side + "HandIndex1", out var idx) &&
                         bones.TryGetValue("mixamorig:" + side + "HandPinky1", out var pnk))
                     {
@@ -233,9 +300,95 @@ namespace CTCC.Editor
                         if (knuckleSpan.sqrMagnitude > 0.00001f && wantSpan.sqrMagnitude > 0.00001f)
                         {
                             float roll = Vector3.SignedAngle(knuckleSpan.normalized, wantSpan.normalized, aimDir);
-                            hand.rotation = Quaternion.AngleAxis(roll, aimDir) * hand.rotation;
+                            // Positive wristTiltDeg rolls thumb UP (radial tilt) for right hand (+outward) or left hand (-outward)
+                            float tiltSign = outward >= 0f ? -1f : 1f;
+                            hand.rotation = Quaternion.AngleAxis(roll + tiltSign * wristTiltDeg, aimDir) * hand.rotation;
                         }
                     }
+                }
+            }
+
+            // World-axis finger curling helper: derives exact curl axis from live Index1 -> Pinky1 span so flexion ALWAYS curls into palm!
+            // mode: 0 = left anchor paper, 1 = relaxed listen, 2 = right tripod pen grip, 3 = right open-palm gesture (param = reach)
+            void PoseLanHandFingers(string side, int mode, float param)
+            {
+                if (!bones.TryGetValue("mixamorig:" + side + "Hand", out var hand) ||
+                    !bones.TryGetValue("mixamorig:" + side + "HandIndex1", out var idx1) ||
+                    !bones.TryGetValue("mixamorig:" + side + "HandMiddle1", out var mid1) ||
+                    !bones.TryGetValue("mixamorig:" + side + "HandPinky1", out var pnk1))
+                    return;
+
+                Vector3 palmFwd = (mid1.position - hand.position).normalized;
+                Vector3 span = (pnk1.position - idx1.position).normalized;
+                Vector3 palmUp = Vector3.Cross(palmFwd, span).normalized;
+                // Ensure palmUp points toward the dorsal (back) side of the hand (roughly +Y on desk)
+                if (Vector3.Dot(palmUp, Vector3.up) < 0f) palmUp = -palmUp;
+                // Curl axis: rotating +angle around curlAxis moves palmFwd DOWN toward -palmUp (curling cleanly into palm!)
+                Vector3 curlAxis = Vector3.Cross(palmFwd, -palmUp).normalized;
+
+                void CurlChain(string finger, float mcp, float pip, float dip, float splay = 0f)
+                {
+                    for (int seg = 1; seg <= 3; seg++)
+                    {
+                        if (!bones.TryGetValue($"mixamorig:{side}Hand{finger}{seg}", out var b)) continue;
+                        float ang = seg == 1 ? mcp : (seg == 2 ? pip : dip);
+                        Quaternion rot = Quaternion.AngleAxis(ang, curlAxis);
+                        if (seg == 1 && Mathf.Abs(splay) > 0.01f)
+                            rot = Quaternion.AngleAxis(splay, palmUp) * rot;
+                        b.rotation = rot * b.rotation;
+                    }
+                }
+
+                void CurlThumb(float adduct, float flex1, float flex2, float flex3)
+                {
+                    float sideSign = side == "Right" ? 1f : -1f;
+                    if (bones.TryGetValue($"mixamorig:{side}HandThumb1", out var t1))
+                        t1.rotation = Quaternion.AngleAxis(adduct * sideSign, palmUp) *
+                                      Quaternion.AngleAxis(flex1, curlAxis) * t1.rotation;
+                    if (bones.TryGetValue($"mixamorig:{side}HandThumb2", out var t2))
+                        t2.rotation = Quaternion.AngleAxis(flex2, curlAxis) * t2.rotation;
+                    if (bones.TryGetValue($"mixamorig:{side}HandThumb3", out var t3))
+                        t3.rotation = Quaternion.AngleAxis(flex3, curlAxis) * t3.rotation;
+                }
+
+                if (mode == 2)
+                {
+                    // Dynamic tripod pen grip (micro-stroke flexes index/thumb subtly during writing!)
+                    float f = param * 6.5f;
+                    CurlThumb(adduct: -24f, flex1: 24f + f * 0.4f, flex2: 20f + f * 0.5f, flex3: 14f);
+                    CurlChain("Index", 38f + f, 46f + f * 0.6f, 26f, -4f);
+                    CurlChain("Middle", 52f + f * 0.4f, 56f, 32f, 2f);
+                    CurlChain("Ring", 66f, 70f, 44f, 5f);
+                    CurlChain("Pinky", 74f, 76f, 48f, 8f);
+                }
+                else if (mode == 3)
+                {
+                    // Graceful restrained open-palm gesture toward BOARD (opens smoothly as reach -> 1)
+                    float open = Mathf.Clamp01(param);
+                    CurlThumb(adduct: Mathf.Lerp(-12f, -4f, open), flex1: Mathf.Lerp(14f, 6f, open), flex2: 10f, flex3: 6f);
+                    CurlChain("Index", Mathf.Lerp(24f, 10f, open), Mathf.Lerp(24f, 12f, open), Mathf.Lerp(14f, 8f, open), -3f * open);
+                    CurlChain("Middle", Mathf.Lerp(28f, 12f, open), Mathf.Lerp(28f, 14f, open), Mathf.Lerp(16f, 8f, open), 0f);
+                    CurlChain("Ring", Mathf.Lerp(34f, 18f, open), Mathf.Lerp(34f, 18f, open), Mathf.Lerp(20f, 12f, open), 3f * open);
+                    CurlChain("Pinky", Mathf.Lerp(40f, 24f, open), Mathf.Lerp(40f, 22f, open), Mathf.Lerp(24f, 14f, open), 5f * open);
+                }
+                else if (mode == 0)
+                {
+                    // Left hand calmly resting flat-arched above left ledger page (zero clipping into book!)
+                    CurlThumb(adduct: -8f, flex1: 8f, flex2: 8f, flex3: 5f);
+                    CurlChain("Index", 10f, 12f, 6f, -2f);
+                    CurlChain("Middle", 13f, 14f, 8f, 0f);
+                    CurlChain("Ring", 16f, 18f, 10f, 2f);
+                    CurlChain("Pinky", 20f, 22f, 12f, 4f);
+                }
+                else
+                {
+                    // Relaxed natural listening hand resting cleanly above ledger edge
+                    float b = param * 2.5f;
+                    CurlThumb(adduct: -10f, flex1: 10f, flex2: 10f, flex3: 6f);
+                    CurlChain("Index", 14f + b, 15f, 8f, -2f);
+                    CurlChain("Middle", 18f + b, 18f, 10f, 0f);
+                    CurlChain("Ring", 22f + b, 22f, 12f, 3f);
+                    CurlChain("Pinky", 26f + b, 26f, 14f, 5f);
                 }
             }
 

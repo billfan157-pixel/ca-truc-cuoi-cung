@@ -2,202 +2,195 @@ Shader "CTCC/TarnishedMirror"
 {
     Properties
     {
-        _SilverTint("Aged Silver Glass Tint", Color) = (0.74, 0.80, 0.77, 1.0)
-        _TarnishColor("Desilvered Edge Patina", Color) = (0.11, 0.13, 0.11, 1.0)
-        _TarnishAmount("Edge Tarnish / Foxing", Range(0.0, 1.0)) = 0.58
-        _FogMist("Condensation Mist", Range(0.0, 1.0)) = 0.24
-        _ReflectionBoost("Reflection Intensity", Range(0.5, 2.5)) = 1.38
+        _BaseColor ("Tarnished Silver Tint", Color) = (0.46, 0.52, 0.54, 1)
+        _EdgeTarnish ("Edge Tarnish Color", Color) = (0.11, 0.12, 0.10, 1)
+        _FirewallGlow ("AS-05 Firewall Glow", Color) = (0.86, 0.54, 0.22, 1)
+        _CrackGlow ("Fracture Core Glow", Color) = (0.82, 0.92, 0.96, 1)
+        _CrackLevel ("Crack Level (0..5)", Range(0, 5)) = 0
+        _Distortion ("Firewall Distortion", Range(0, 1)) = 0.25
+        _ReflectionEcho ("Gatekeeper Silhouette Echo", Range(0, 1)) = 0.65
+        _ReducedMotion ("Reduced Motion", Range(0, 1)) = 0
     }
 
     SubShader
     {
-        Tags
-        {
-            "RenderPipeline" = "UniversalPipeline"
-            "RenderType" = "Opaque"
-            "Queue" = "Geometry"
-        }
-
-        HLSLINCLUDE
-        #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
-
-        CBUFFER_START(UnityPerMaterial)
-            half4 _SilverTint;
-            half4 _TarnishColor;
-            half _TarnishAmount;
-            half _FogMist;
-            half _ReflectionBoost;
-        CBUFFER_END
-        ENDHLSL
+        Tags { "RenderType"="Opaque" "RenderPipeline"="UniversalPipeline" "Queue"="Geometry" }
+        LOD 200
 
         Pass
         {
             Name "ForwardLit"
-            Tags { "LightMode" = "UniversalForward" }
+            Tags { "LightMode"="UniversalForward" }
             Cull Back
             ZWrite On
 
             HLSLPROGRAM
-            #pragma target 3.0
-            #pragma vertex Vert
-            #pragma fragment Frag
-            #pragma multi_compile _ _ADDITIONAL_LIGHTS_VERTEX _ADDITIONAL_LIGHTS
-            #pragma multi_compile_fragment _ _REFLECTION_PROBE_BLENDING
-            #pragma multi_compile_fragment _ _REFLECTION_PROBE_BOX_PROJECTION
-            #pragma multi_compile _ _CLUSTER_LIGHT_LOOP
-            #pragma multi_compile_fog
-
-            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
+            #pragma vertex vert
+            #pragma fragment frag
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
 
             struct Attributes
             {
                 float4 positionOS : POSITION;
-                float3 normalOS : NORMAL;
-                float2 uv : TEXCOORD0;
+                float3 normalOS   : NORMAL;
+                float2 uv         : TEXCOORD0;
             };
 
             struct Varyings
             {
                 float4 positionCS : SV_POSITION;
-                float2 uv : TEXCOORD0;
-                float3 positionWS : TEXCOORD1;
-                float3 normalWS : TEXCOORD2;
-                half3 vertexSH : TEXCOORD3;
-                float fogFactor : TEXCOORD4;
+                float2 uv         : TEXCOORD0;
+                float3 normalWS   : TEXCOORD1;
+                float3 viewDirWS  : TEXCOORD2;
+                float3 posWS      : TEXCOORD3;
             };
 
-            Varyings Vert(Attributes input)
-            {
-                Varyings o;
-                VertexPositionInputs pos = GetVertexPositionInputs(input.positionOS.xyz);
-                o.positionCS = pos.positionCS;
-                o.positionWS = pos.positionWS;
-                o.normalWS = TransformObjectToWorldNormal(input.normalOS);
-                o.uv = input.uv;
-                o.vertexSH = SampleSHVertex(o.normalWS);
-                o.fogFactor = ComputeFogFactor(pos.positionCS.z);
-                return o;
-            }
+            CBUFFER_START(UnityPerMaterial)
+                half4 _BaseColor;
+                half4 _EdgeTarnish;
+                half4 _FirewallGlow;
+                half4 _CrackGlow;
+                half _CrackLevel;
+                half _Distortion;
+                half _ReflectionEcho;
+                half _ReducedMotion;
+            CBUFFER_END
 
-            float Hash21(float2 p)
+            float hash21(float2 p)
             {
-                p = frac(p * float2(127.1, 311.7));
-                p += dot(p, p + 34.5);
+                p = frac(p * float2(123.34, 456.21));
+                p += dot(p, p + 45.32);
                 return frac(p.x * p.y);
             }
 
-            float Noise2(float2 p)
+            float noise2(float2 p)
             {
                 float2 i = floor(p);
                 float2 f = frac(p);
                 f = f * f * (3.0 - 2.0 * f);
-                return lerp(
-                    lerp(Hash21(i), Hash21(i + float2(1, 0)), f.x),
-                    lerp(Hash21(i + float2(0, 1)), Hash21(i + float2(1, 1)), f.x),
-                    f.y
-                );
+                float a = hash21(i);
+                float b = hash21(i + float2(1.0, 0.0));
+                float c = hash21(i + float2(0.0, 1.0));
+                float d = hash21(i + float2(1.0, 1.0));
+                return lerp(lerp(a, b, f.x), lerp(c, d, f.x), f.y);
             }
 
-            half4 Frag(Varyings input) : SV_Target
+            // Procedural radial fracture line from center (0.5, 0.54)
+            float crackRay(float2 uv, float angleRad, float maxLen, float seed)
             {
-                float3 N = normalize(input.normalWS);
-                float3 V = GetWorldSpaceNormalizeViewDir(input.positionWS);
-                float2 uv = input.uv;
-
-                // Subtle vintage glass undulation + aged silver edge oxidation (black/brown desilvering spots)
-                float n1 = Noise2(uv * 9.5 + 2.3);
-                float n2 = Noise2(uv * 24.0 - 4.1);
-                float n3 = Noise2(uv * 48.0 + 7.7);
-                float foxingNoise = n1 * 0.55 + n2 * 0.30 + n3 * 0.15;
-
-                float edgeDist = max(abs(uv.x - 0.5) * 2.0, abs(uv.y - 0.5) * 2.0);
-                float bottomMoisture = smoothstep(0.45, 0.0, uv.y) * 0.25;
-                float tarnish = smoothstep(0.54, 0.96, edgeDist + (foxingNoise - 0.5) * 0.42 + bottomMoisture) * _TarnishAmount;
-                float speckles = smoothstep(0.76, 0.90, n3 * 0.6 + n2 * 0.4) * smoothstep(0.35, 0.85, edgeDist) * _TarnishAmount;
-                tarnish = saturate(tarnish + speckles * 0.65);
-
-                // Subtle wipe-smudge & humidity haze in lower half
-                float mist = saturate((n1 * 0.6 + n2 * 0.4 - 0.25) * _FogMist * (0.65 + 0.55 * (1.0 - uv.y)));
-
-                float3 wavyN = normalize(N + float3(0.0, (n1 - 0.5) * 0.018, (n2 - 0.5) * 0.018));
-                float3 R = reflect(-V, wavyN);
-                half roughness = saturate(0.035h + (half)mist * 0.34h + (half)tarnish * 0.62h);
-
-                float2 screenUV = GetNormalizedScreenSpaceUV(input.positionCS);
-                #if USE_CLUSTER_LIGHT_LOOP
-                    half3 envRefl = GlossyEnvironmentReflection(R, input.positionWS, roughness, 1.0h, screenUV);
-                #else
-                    half3 envRefl = GlossyEnvironmentReflection(R, input.positionWS, roughness, 1.0h);
-                #endif
-
-                // Ensure subtle room bounce is visible even in dark R ward so mirror never collapses to pure void black
-                half3 shBounce = SampleSHPixel(input.vertexSH, N);
-                half3 mirrorCol = (envRefl * _ReflectionBoost + shBounce * 0.32h + half3(0.022, 0.032, 0.036)) * _SilverTint.rgb;
-
-                // Specular catch from flashlight, ward tubes, and moonlight
-                half3 directSpec = half3(0.0h, 0.0h, 0.0h);
-                Light mainLight = GetMainLight();
-                float3 Hm = normalize(mainLight.direction + V);
-                directSpec += mainLight.color * pow(saturate(dot(wavyN, Hm)), lerp(140.0, 22.0, roughness)) * 0.35h;
-
-                #if defined(_ADDITIONAL_LIGHTS) || defined(_CLUSTER_LIGHT_LOOP)
-                    InputData inputData = (InputData)0;
-                    inputData.positionWS = input.positionWS;
-                    inputData.normalizedScreenSpaceUV = screenUV;
-                    uint lightCount = GetAdditionalLightsCount();
-                    LIGHT_LOOP_BEGIN(lightCount)
-                        Light l = GetAdditionalLight(lightIndex, input.positionWS);
-                        float atten = l.distanceAttenuation * l.shadowAttenuation;
-                        float3 H = normalize(l.direction + V);
-                        float sp = pow(saturate(dot(wavyN, H)), lerp(128.0, 18.0, roughness));
-                        directSpec += l.color * (sp * atten * 0.65h);
-                    LIGHT_LOOP_END
-                #endif
-
-                half ndv = saturate(dot(wavyN, V));
-                half fresnel = 0.22h + 0.78h * pow(1.0h - ndv, 3.0h);
-                half3 cleanSurface = mirrorCol * lerp(0.76h, 1.15h, fresnel) + directSpec * (1.0h - (half)tarnish * 0.75h);
-                half3 mistTint = (shBounce * 0.55h + half3(0.10, 0.14, 0.13)) * (half)mist;
-                half3 finalCol = lerp(cleanSurface + mistTint * 0.45h, _TarnishColor.rgb * (shBounce + 0.12h), (half)tarnish);
-
-                finalCol = MixFog(finalCol, input.fogFactor);
-                return half4(finalCol, 1.0h);
+                float2 center = float2(0.50, 0.54);
+                float2 rel = uv - center;
+                float2 dir = float2(cos(angleRad), sin(angleRad));
+                float2 perp = float2(-dir.y, dir.x);
+                float along = dot(rel, dir);
+                if (along < 0.0 || along > maxLen) return 0.0;
+                float jag = (noise2(float2(along * 18.0 + seed, seed * 3.1)) - 0.5) * 0.028;
+                float dist = abs(dot(rel, perp) - jag);
+                float width = lerp(0.0055, 0.0018, along / max(0.001, maxLen));
+                return smoothstep(width, width * 0.25, dist);
             }
-            ENDHLSL
-        }
 
-        Pass
-        {
-            Name "DepthOnly"
-            Tags { "LightMode" = "DepthOnly" }
-            ZWrite On
-            ColorMask R
-            Cull Back
-            HLSLPROGRAM
-            #pragma target 2.0
-            #pragma vertex VertD
-            #pragma fragment FragD
-            struct Attributes { float4 positionOS : POSITION; };
-            struct Varyings { float4 positionCS : SV_POSITION; };
-            Varyings VertD(Attributes i) { Varyings o; o.positionCS = TransformObjectToHClip(i.positionOS.xyz); return o; }
-            half4 FragD(Varyings i) : SV_Target { return 0; }
-            ENDHLSL
-        }
+            Varyings vert(Attributes IN)
+            {
+                Varyings OUT;
+                VertexPositionInputs posInputs = GetVertexPositionInputs(IN.positionOS.xyz);
+                VertexNormalInputs normInputs = GetVertexNormalInputs(IN.normalOS);
+                OUT.positionCS = posInputs.positionCS;
+                OUT.uv = IN.uv;
+                OUT.normalWS = normInputs.normalWS;
+                OUT.viewDirWS = GetWorldSpaceViewDir(posInputs.positionWS);
+                OUT.posWS = posInputs.positionWS;
+                return OUT;
+            }
 
-        Pass
-        {
-            Name "DepthNormals"
-            Tags { "LightMode" = "DepthNormals" }
-            ZWrite On
-            Cull Back
-            HLSLPROGRAM
-            #pragma target 2.0
-            #pragma vertex VertDN
-            #pragma fragment FragDN
-            struct Attributes { float4 positionOS : POSITION; float3 normalOS : NORMAL; };
-            struct Varyings { float4 positionCS : SV_POSITION; float3 normalWS : TEXCOORD0; };
-            Varyings VertDN(Attributes i) { Varyings o; o.positionCS = TransformObjectToHClip(i.positionOS.xyz); o.normalWS = TransformObjectToWorldNormal(i.normalOS); return o; }
-            half4 FragDN(Varyings i) : SV_Target { return half4(NormalizeNormalPerPixel(i.normalWS), 0.0h); }
+            half4 frag(Varyings IN) : SV_Target
+            {
+                float motionScale = 1.0 - saturate(_ReducedMotion);
+                float t = _Time.y * motionScale;
+                float2 uv = IN.uv;
+
+                // Subtle AS-05 firewall shimmer wave on glass surface
+                float wave = sin(uv.y * 26.0 + t * 2.4) * 0.004 * _Distortion * motionScale;
+                float2 dUv = uv + float2(wave, 0.0);
+
+                // Tarnished silver base + heavy damp corrosion around frame edges
+                float2 edgeD = abs(dUv - 0.5) * 2.0;
+                float edgeMask = smoothstep(0.55, 1.0, max(edgeD.x, edgeD.y));
+                float spotNoise = noise2(dUv * 9.0) * 0.6 + noise2(dUv * 23.0) * 0.4;
+                float tarnish = saturate(edgeMask * 0.85 + smoothstep(0.62, 0.92, spotNoise) * 0.48);
+
+                float3 n = normalize(IN.normalWS);
+                float3 v = normalize(IN.viewDirWS);
+                float fresnel = pow(1.0 - saturate(dot(n, v)), 2.6);
+
+                // Cold hospital corridor reflection gradient
+                float3 col = lerp(_BaseColor.rgb * (0.68 + 0.35 * dUv.y), _EdgeTarnish.rgb, tarnish);
+                col += fresnel * half3(0.24, 0.30, 0.33);
+
+                // Gatekeeper / 2005 Minh silhouette echo inside the glass (natural head + neck + draped coat shoulders)
+                float2 headRel = (dUv - float2(0.50, 0.70)) / float2(0.095, 0.125);
+                float headSdf = length(headRel) - 1.0;
+                float2 neckRel = abs(dUv - float2(0.50, 0.56)) - float2(0.036, 0.055);
+                float neckSdf = length(max(neckRel, 0.0)) + min(max(neckRel.x, neckRel.y), 0.0);
+                // Draped doctor coat shoulders (trapezoidal rounded upper body)
+                float shoulderWidth = lerp(0.32, 0.20, saturate((dUv.y - 0.05) / 0.48));
+                float2 bodyRel = abs(dUv - float2(0.50, 0.24)) - float2(shoulderWidth, 0.27);
+                float bodySdf = length(max(bodyRel, 0.0)) + min(max(bodyRel.x, bodyRel.y), 0.0) - 0.035;
+                // Smooth union (smin) for organic head-neck-shoulders profile
+                float k = 0.06;
+                float h1 = saturate(0.5 + 0.5 * (neckSdf - headSdf) / k);
+                float headNeck = lerp(neckSdf, headSdf, h1) - k * h1 * (1.0 - h1);
+                float h2 = saturate(0.5 + 0.5 * (bodySdf - headNeck) / k);
+                float figureSdf = lerp(bodySdf, headNeck, h2) - k * h2 * (1.0 - h2);
+
+                float silhouette = (1.0 - smoothstep(-0.04, 0.035, figureSdf)) * _ReflectionEcho;
+                float rim = smoothstep(0.025, 0.002, abs(figureSdf)) * _ReflectionEcho;
+                float crackNorm = saturate(_CrackLevel / 5.0);
+                col = lerp(col, col * 0.18 + half3(0.02, 0.028, 0.036), silhouette * (1.0 - crackNorm * 0.35));
+                // Subtle collar V-line hint on coat chest
+                float collarV = smoothstep(0.014, 0.003, abs(abs(dUv.x - 0.50) - (dUv.y - 0.36) * 0.42)) *
+                    step(0.36, dUv.y) * step(dUv.y, 0.52) * silhouette;
+                col += collarV * half3(0.14, 0.16, 0.18) * (1.0 - crackNorm * 0.6);
+                col += rim * _FirewallGlow.rgb * (0.38 + 0.22 * sin(t * 3.1) * motionScale) * (1.0 - crackNorm * 0.55);
+
+                // 5 progressive fracture clusters corresponding to PZ10 rounds R1..R5
+                float cracks = 0.0;
+                if (_CrackLevel >= 0.5)
+                {
+                    cracks = max(cracks, crackRay(dUv, 0.42, 0.42, 1.1));
+                    cracks = max(cracks, crackRay(dUv, 0.85, 0.24, 1.7));
+                }
+                if (_CrackLevel >= 1.5)
+                {
+                    cracks = max(cracks, crackRay(dUv, 2.35, 0.48, 2.3));
+                    cracks = max(cracks, crackRay(dUv, 1.92, 0.28, 2.9));
+                }
+                if (_CrackLevel >= 2.5)
+                {
+                    cracks = max(cracks, crackRay(dUv, 3.72, 0.50, 3.5));
+                    cracks = max(cracks, crackRay(dUv, 4.18, 0.32, 4.1));
+                }
+                if (_CrackLevel >= 3.5)
+                {
+                    cracks = max(cracks, crackRay(dUv, 5.25, 0.52, 4.7));
+                    cracks = max(cracks, crackRay(dUv, 5.82, 0.36, 5.3));
+                }
+                if (_CrackLevel >= 4.5)
+                {
+                    cracks = max(cracks, crackRay(dUv, 1.38, 0.58, 6.1));
+                    cracks = max(cracks, crackRay(dUv, 3.05, 0.56, 6.7));
+                    cracks = max(cracks, crackRay(dUv, 4.78, 0.55, 7.3));
+                    // Shatter core glow at round 5 breakthrough
+                    float core = 1.0 - smoothstep(0.0, 0.14, length(dUv - float2(0.50, 0.54)));
+                    col += core * _CrackGlow.rgb * 0.55;
+                }
+
+                // Bright cold-amber split specular along fracture lines
+                float3 crackColor = lerp(_FirewallGlow.rgb, _CrackGlow.rgb, crackNorm);
+                col = lerp(col, crackColor * 1.35, saturate(cracks));
+
+                return half4(col, 1.0);
+            }
             ENDHLSL
         }
     }

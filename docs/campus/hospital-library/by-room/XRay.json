@@ -1,0 +1,295 @@
+{
+  "roomType": "XRay",
+  "itemCount": 7,
+  "presetCount": 0,
+  "recommendedPresets": [],
+  "items": [
+    {
+      "libId": "LIB-WARD-013",
+      "categoryCode": "LIB-WARD",
+      "categoryFolder": "01_Ward_Furniture",
+      "subFamilyCode": "01D",
+      "subFamilyFolder": "01D_Patient_Life_And_Care",
+      "subFamilyViName": "Đời sống bệnh nhân & Thăm nuôi",
+      "subFamilyEnName": "Patient Life, Care & Seating",
+      "viName": "Cặp nạng nhôm & chồng ghế đẩu nhựa xanh",
+      "enName": "Aluminum Crutches & Stacked Plastic Stools",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_WardLife",
+      "subPart": "CrutchesAndStools",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_WardLife.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/01_Ward_Furniture/01D_Patient_Life_And_Care/LIB-WARD-013_CrutchesAndStools.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-WARD-013.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward",
+        "XRay",
+        "Corridor"
+      ],
+      "researchRefs": [
+        "R74",
+        "R78"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Đặt gọn góc buồng bệnh hoặc khu chờ chụp X-quang.",
+      "measuredSizeMeters": [
+        0.76,
+        1.222,
+        0.302
+      ],
+      "triangleCount": 1000,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_WardLife.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
+    },
+    {
+      "libId": "LIB-CLIN-001",
+      "categoryCode": "LIB-CLIN",
+      "categoryFolder": "02_Clinical_Equipment",
+      "subFamilyCode": "02A",
+      "subFamilyFolder": "02A_Radiology_And_Darkroom",
+      "subFamilyViName": "Chẩn đoán hình ảnh & Buồng tối",
+      "subFamilyEnName": "Radiology, X-Ray & Darkroom",
+      "viName": "Hệ thống máy chụp X-Quang ray sàn & buồng chì",
+      "enName": "Floor-Tracked X-Ray Machine & Lead Booth",
+      "era": "1998-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_PROP_XRayMachine",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_PROP_XRayMachine.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/02_Clinical_Equipment/02A_Radiology_And_Darkroom/LIB-CLIN-001_PROP_XRayMachine.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-CLIN-001.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "SolidBox",
+      "recommendedClearanceM": 1.2,
+      "roomTypes": [
+        "XRay"
+      ],
+      "researchRefs": [
+        "R78",
+        "R81"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Nâng cấp Cycles có cáp cao áp, bàn chụp, chân đạp và kính chì.",
+      "measuredSizeMeters": [
+        2.979,
+        2.34,
+        1.54
+      ],
+      "triangleCount": 5279,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_PROP_XRayMachine.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_campus_v2_equipment.py"
+    },
+    {
+      "libId": "LIB-CLIN-002",
+      "categoryCode": "LIB-CLIN",
+      "categoryFolder": "02_Clinical_Equipment",
+      "subFamilyCode": "02A",
+      "subFamilyFolder": "02A_Radiology_And_Darkroom",
+      "subFamilyViName": "Chẩn đoán hình ảnh & Buồng tối",
+      "subFamilyEnName": "Radiology, X-Ray & Darkroom",
+      "viName": "Giá treo áo chì cản tia X & hộp phim X-Quang",
+      "enName": "X-Ray Lead Apron Rack & Cassette Bin",
+      "era": "1998-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_ClinicalProps",
+      "subPart": "XRayLeadApronRack",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_ClinicalProps.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/02_Clinical_Equipment/02A_Radiology_And_Darkroom/LIB-CLIN-002_XRayLeadApronRack.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-CLIN-002.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "XRay"
+      ],
+      "researchRefs": [
+        "R78",
+        "R81"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        1.1,
+        1.61,
+        0.4
+      ],
+      "triangleCount": 2044,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_ClinicalProps.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
+    },
+    {
+      "libId": "LIB-CLIN-004",
+      "categoryCode": "LIB-CLIN",
+      "categoryFolder": "02_Clinical_Equipment",
+      "subFamilyCode": "02A",
+      "subFamilyFolder": "02A_Radiology_And_Darkroom",
+      "subFamilyViName": "Chẩn đoán hình ảnh & Buồng tối",
+      "subFamilyEnName": "Radiology, X-Ray & Darkroom",
+      "viName": "Hộp đèn đọc phim X-Quang gắn tường",
+      "enName": "Wall-Mounted X-Ray Film Illuminator",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_LOC04_XRayViewer",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_LOC04_XRayViewer.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/02_Clinical_Equipment/02A_Radiology_And_Darkroom/LIB-CLIN-004_LOC04_XRayViewer.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-CLIN-004.png",
+      "mountType": "Wall",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "XRay",
+        "Clinic",
+        "ER_Trauma",
+        "Surgery"
+      ],
+      "researchRefs": [
+        "R78",
+        "R81"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        0.876,
+        0.15,
+        1.101
+      ],
+      "triangleCount": 902,
+      "sourceBlend": "ArtSource/Blender/WorldRealism/CTCC_LOC04_XRayViewer.blend",
+      "generatorScript": "tools/blender_assets/world_realism/build_interior_realism_kit.py"
+    },
+    {
+      "libId": "LIB-CLIN-011",
+      "categoryCode": "LIB-CLIN",
+      "categoryFolder": "02_Clinical_Equipment",
+      "subFamilyCode": "02C",
+      "subFamilyFolder": "02C_Outpatient_And_Diagnostics",
+      "subFamilyViName": "Phòng khám ngoại trú & Chẩn đoán",
+      "subFamilyEnName": "Outpatient Exam & Diagnostics",
+      "viName": "Bậc chân inox 2 tầng lên giường khám",
+      "enName": "Stainless 2-Step Exam Footstool",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_PROP_OutpatientExamSet",
+      "subPart": "StepStool",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_PROP_OutpatientExamSet.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/02_Clinical_Equipment/02C_Outpatient_And_Diagnostics/LIB-CLIN-011_StepStool.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-CLIN-011.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Clinic",
+        "Surgery",
+        "XRay"
+      ],
+      "researchRefs": [
+        "R78",
+        "R80"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        0.42,
+        0.382,
+        0.45
+      ],
+      "triangleCount": 328,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_PROP_OutpatientExamSet.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_campus_v2_equipment.py"
+    },
+    {
+      "libId": "LIB-MEP-008",
+      "categoryCode": "LIB-MEP",
+      "categoryFolder": "04_MEP_Signage_Safety",
+      "subFamilyCode": "04B",
+      "subFamilyFolder": "04B_HVAC_Lighting_And_Plumbing",
+      "subFamilyViName": "Điều hòa, Chiếu sáng, Quạt & Bơm",
+      "subFamilyEnName": "HVAC, Lighting, Fans & Pumps",
+      "viName": "Dàn lạnh điều hòa treo tường (Split AC Indoor)",
+      "enName": "Wall-Mounted Split AC Indoor Unit",
+      "era": "2002-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_ArchMEP",
+      "subPart": "ACIndoorUnit",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_ArchMEP.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04B_HVAC_Lighting_And_Plumbing/LIB-MEP-008_ACIndoorUnit.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-MEP-008.png",
+      "mountType": "Wall",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward",
+        "Clinic",
+        "ER_Trauma",
+        "XRay",
+        "Surgery",
+        "DirectorOffice",
+        "BriefingHall",
+        "Lab"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Gắn cao 2,94–3,22 m trên tường đặc.",
+      "measuredSizeMeters": [
+        1.032,
+        0.442,
+        0.243
+      ],
+      "triangleCount": 1064,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_ArchMEP.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
+    },
+    {
+      "libId": "LIB-MEP-026",
+      "categoryCode": "LIB-MEP",
+      "categoryFolder": "04_MEP_Signage_Safety",
+      "subFamilyCode": "04D",
+      "subFamilyFolder": "04D_Signage_Posters_And_Clocks",
+      "subFamilyViName": "Áp phích BYT, Biển hiệu & Đồng hồ",
+      "subFamilyEnName": "MOH Posters, Wayfinding & Clocks",
+      "viName": "Áp phích khung kính: Quy định An toàn Bức xạ Tia X",
+      "enName": "Framed Poster: X-Ray Radiation Safety",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_ArchMEP",
+      "subPart": "WallPosterXRay",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_ArchMEP.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04D_Signage_Posters_And_Clocks/LIB-MEP-026_WallPosterXRay.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-MEP-026.png",
+      "mountType": "Wall",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "XRay",
+        "Darkroom"
+      ],
+      "researchRefs": [
+        "R78",
+        "R81"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        0.53,
+        0.53,
+        0.028
+      ],
+      "triangleCount": 218,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_ArchMEP.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
+    }
+  ]
+}

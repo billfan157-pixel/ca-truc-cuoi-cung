@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace CTCC
@@ -14,72 +15,120 @@ namespace CTCC
     public sealed partial class HospitalGame
     {
         private DiegeticPhone3D phone3D;
-        private bool observedLitLobbyInCh01;
-        private bool deliveredCh01D01;
         private bool phoneReturnToBackpack;
-        private static readonly Vector3 LitLobbyLookAnchor = new(4.0f, 1.55f, -6.5f);
+        private const string Ch01SmsReminderEvent = "CH01.B01.SmsReminderPlayed";
+        private const string Ch01LitLobbyEvent = "CH01.B01.LitReceptionSeen";
+        private const string Ch01SmsReminderHint = "[P] Xem điện thoại";
+        private const string Ch01GateThought = "CH01-D01";
+        private static readonly Vector3[] LitReceptionSamples =
+        {
+            // Counter face and the warm spill beneath the desk lamp in LOC02 R.
+            new(2.12f, 1.44f, -4.05f),
+            new(2.15f, 1.22f, -4.28f),
+            new(2.85f, 1.31f, -3.86f)
+        };
+        private readonly RaycastHit[] ch01ReceptionSightHits = new RaycastHit[12];
 
         internal bool IsJournalAllowedOnAn01 => State != null && State.chapter != "CH01";
         internal bool IsJournalAllowedInBackpack => State != null && State.chapter != "CH01";
         internal bool IsDiegeticPhoneActive => phone3D != null && phone3D.IsOpen;
 
+        private bool InCh01Opening =>
+            State.chapter == "CH01" && State.layer == Reality.R && !State.Happened("CH01-T03");
+
+        private bool Ch01OpeningInFreeView =>
+            InCh01Opening && ActiveInputContext == InputContext.Exploration && !player.ExternalCameraControl;
+
+        private void TickCh01GateSmsReminder()
+        {
+            if (!Ch01OpeningInFreeView || !player.IsMoving || State.Happened("CH01-T02") ||
+                State.Happened(E10aParts.PostponementSms) || transaction.HasVisitEvent(Ch01SmsReminderEvent))
+                return;
+
+            // AP00 is 2.2 m out. Include the approach to the mailbox on the east pillar.
+            Vector3 feet = player.Feet;
+            if (Mathf.Abs(feet.x - 4f) > 2f || Mathf.Abs(feet.y) > .5f || feet.z < -21.65f || feet.z >= -20f)
+                return;
+
+            transaction.RecordVisitEvent(Ch01SmsReminderEvent);
+            dialogueSaveAt = Time.unscaledTime;
+            Vector3 pocket = feet + Vector3.up * .95f + player.transform.right * .20f;
+            scene.atmosphere?.FromFiltered("phonePocketBuzz", pocket, .8f, 475f);
+            ui.Caption(Ch01SmsReminderHint, 3.4f, essential: true);
+        }
+
         internal bool IsLookingTowardLitLobby()
         {
-            if (State == null || State.chapter != "CH01" || State.layer != Reality.R || State.Happened("CH01-T03"))
-                return false;
-            if (player?.Eye == null) return false;
+            if (!InCh01Opening || player.Eye == null || (scene.IsAdditiveMode && !scene.HasZone("LOC02"))) return false;
             Vector3 feet = player.Feet;
-            if (feet.x < -2.5f || feet.x > 10.5f || feet.z < -26.5f || feet.z > -4.0f)
+            if (feet.x < -2.5f || feet.x > 10.5f || Mathf.Abs(feet.y) > .5f || feet.z < -26.5f || feet.z > -2.5f)
                 return false;
-            Vector3 eyePos = player.Eye.transform.position;
-            Vector3 toLobby = LitLobbyLookAnchor - eyePos;
-            float dist = toLobby.magnitude;
-            if (dist > 26.0f || dist < 0.5f) return false;
-            return Vector3.Dot(player.Eye.transform.forward, toLobby / dist) >= 0.62f;
+
+            Camera eye = player.Eye;
+            foreach (Vector3 sample in LitReceptionSamples)
+            {
+                Vector3 frame = eye.WorldToViewportPoint(sample);
+                if (frame.z <= eye.nearClipPlane || frame.z >= eye.farClipPlane ||
+                    frame.x < 0f || frame.x > 1f || frame.y < 0f || frame.y > 1f)
+                    continue;
+                if (HasClearViewOfLitReception(eye.transform.position, sample)) return true;
+            }
+            return false;
+        }
+
+        private bool HasClearViewOfLitReception(Vector3 origin, Vector3 sample)
+        {
+            Vector3 offset = sample - origin;
+            float distance = offset.magnitude;
+            int hitCount = Physics.RaycastNonAlloc(origin, offset / distance, ch01ReceptionSightHits,
+                distance - .015f, HospitalScene.SightMask, QueryTriggerInteraction.Collide);
+            if (hitCount == ch01ReceptionSightHits.Length) return false;
+            for (int i = 0; i < hitCount; i++)
+                if (!PassesThroughGateIronwork(ch01ReceptionSightHits[i], origin, sample)) return false;
+            return true;
+        }
+
+        private bool PassesThroughGateIronwork(RaycastHit hit, Vector3 origin, Vector3 sample)
+        {
+            Transform hinge = scene.outerGate?.pivot;
+            if (hinge == null || hit.collider.transform.parent != hinge || hit.collider.name != "Gate collider" ||
+                !hit.collider.TryGetComponent<Renderer>(out var proxy) || proxy.enabled)
+                return false;
+
+            // The hero gate has a solid movement proxy over the openings between its iron bars.
+            Vector3 from = hinge.InverseTransformPoint(origin);
+            Vector3 to = hinge.InverseTransformPoint(sample);
+            if (from.z * to.z >= 0f) return false;
+            Vector3 atGate = Vector3.Lerp(from, to, from.z / (from.z - to.z));
+            const float picketSpacing = 2.36f / 16f;
+            float nearestPicket = Mathf.Round(atGate.x / picketSpacing) * picketSpacing;
+            return atGate.y > .91f && atGate.y < 1.63f && atGate.x > .065f && atGate.x < 2.29f &&
+                   Mathf.Abs(atGate.x - nearestPicket) > .017f;
         }
 
         internal void TickCh01LitLobbySight()
         {
-            if (State == null || State.chapter != "CH01" || State.layer != Reality.R || State.Happened("CH01-T03"))
-                return;
-            if (ui != null && ui.IsModal) return;
-            if (inspector != null && inspector.IsInspecting) return;
-
-            if (!observedLitLobbyInCh01 && IsLookingTowardLitLobby())
-                observedLitLobbyInCh01 = true;
-
-            if (!deliveredCh01D01 && observedLitLobbyInCh01 && State.Happened(E10aParts.PostponementSms))
-                TryPresentCh01D01();
+            if (!Ch01OpeningInFreeView) return;
+            if (!transaction.HasVisitEvent(Ch01LitLobbyEvent) && IsLookingTowardLitLobby())
+            {
+                transaction.RecordVisitEvent(Ch01LitLobbyEvent);
+                dialogueSaveAt = Time.unscaledTime;
+            }
+            TryPresentCh01D01();
         }
+
+        private bool Ch01GateThoughtDelivered =>
+            State.transcript.Exists(entry => entry.LineId == Ch01GateThought) ||
+            voice.Transcript.Any(entry => entry.LineId == Ch01GateThought);
 
         internal bool TryPresentCh01D01()
         {
-            if (State == null || State.chapter != "CH01" || State.layer != Reality.R || State.Happened("CH01-T03"))
+            if (!Ch01OpeningInFreeView || !State.Happened(E10aParts.PostponementSms) ||
+                !transaction.HasVisitEvent(Ch01LitLobbyEvent) || Ch01GateThoughtDelivered)
                 return false;
-            if (deliveredCh01D01 || !State.Happened(E10aParts.PostponementSms) || !observedLitLobbyInCh01)
-                return false;
-            if (ui != null && ui.IsModal) return false;
-            if (inspector != null && inspector.IsInspecting) return false;
 
-            if (State.transcript != null && State.transcript.Exists(t => t.LineId == "CH01-D01"))
-            {
-                deliveredCh01D01 = true;
-                return false;
-            }
-            if (voice?.Transcript != null)
-            {
-                for (int i = 0; i < voice.Transcript.Count; i++)
-                {
-                    if (voice.Transcript[i].LineId == "CH01-D01")
-                    {
-                        deliveredCh01D01 = true;
-                        return false;
-                    }
-                }
-            }
-
-            deliveredCh01D01 = true;
-            PresentLine("CH01-D01");
+            PresentLine(Ch01GateThought);
+            dialogueSaveAt = Time.unscaledTime;
             return true;
         }
 
@@ -101,6 +150,7 @@ namespace CTCC
         private void OpenPhone(int? tabOverride = null, bool returnToBackpack = false)
         {
             if (State == null || busy) return;
+            ui.ClearCaption(Ch01SmsReminderHint);
             phoneReturnToBackpack = returnToBackpack;
             backpackStage?.Close();
             inspector?.Close();
@@ -247,8 +297,6 @@ namespace CTCC
             phoneReturnToBackpack = false;
             if (backToBag) OpenBackpack(BackpackCompartment.Tools);
             else CloseModal();
-            if (!backToBag)
-                TryPresentCh01D01();
         }
 
         private void TickDiegeticPhone3D()

@@ -140,27 +140,60 @@ def build_skin_set(prefix: str, src_diffuse: Path, tone_mul, tone_bias, lip_tint
     col[..., 2] *= (1.0 - m_lids * 0.095)
 
     # Darken scalp area under hair to natural Vietnamese dark-brown/black root tone
+    # (DEC-V39: smooth wide-feathered forehead hairline guard eliminates blotchy dark islands on temples/brow!)
     if scalp_darken > 0.0:
-        # Fallback scalp mask from head UV island back-of-head brown stubble if scalp_solid is absent
         if m_scalp.max() < 0.05:
-            # In hm08 UV, head island is on the right half (x > 1280, y in [340..1740])
-            # and scalp stubble is darker than face skin
             yy, xx = np.mgrid[:sz, :sz].astype(np.float32) / sz
             lum = base[..., 0] * 0.299 + base[..., 1] * 0.587 + base[..., 2] * 0.114
-            m_scalp = ((xx > 0.62) & (yy > 0.16) & (yy < 0.86) & (lum < 0.56) & (m_face < 0.25) & (m_ears < 0.25)).astype(np.float32)
-            m_scalp = np.asarray(Image.fromarray((m_scalp * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(6)), dtype=np.float32) / 255.0
-        scalp_col = np.array([0.085, 0.065, 0.055], dtype=np.float32)
-        col = col * (1.0 - m_scalp[..., None] * scalp_darken) + scalp_col * (m_scalp[..., None] * scalp_darken)
+            # Continuous smooth luminance ramp instead of hard threshold + wide face-margin feather!
+            dark_ramp = np.clip((0.50 - lum) / 0.14, 0.0, 1.0)
+            face_guard = np.asarray(
+                Image.fromarray(np.clip(m_face * 255, 0, 255).astype(np.uint8))
+                .filter(ImageFilter.GaussianBlur(28)),
+                dtype=np.float32,
+            ) / 255.0
+            ear_guard = np.asarray(
+                Image.fromarray(np.clip(m_ears * 255, 0, 255).astype(np.uint8))
+                .filter(ImageFilter.GaussianBlur(18)),
+                dtype=np.float32,
+            ) / 255.0
+            region_mask = np.clip((xx - 0.62) / 0.04, 0.0, 1.0) * np.clip((yy - 0.15) / 0.04, 0.0, 1.0) * np.clip((0.87 - yy) / 0.04, 0.0, 1.0)
+            m_scalp = dark_ramp * region_mask * np.clip(1.0 - face_guard * 1.45, 0.0, 1.0) * np.clip(1.0 - ear_guard * 1.35, 0.0, 1.0)
+        # Wide multi-pass feathering + gentle warm baby-hair root transition so hair cards blend seamlessly into forehead!
+        m_scalp = np.asarray(
+            Image.fromarray(np.clip(m_scalp * 255, 0, 255).astype(np.uint8))
+            .filter(ImageFilter.GaussianBlur(24)),
+            dtype=np.float32,
+        ) / 255.0
+        if m_face.max() > 0.1:
+            face_soft = np.asarray(
+                Image.fromarray(np.clip(m_face * 255, 0, 255).astype(np.uint8))
+                .filter(ImageFilter.GaussianBlur(26)),
+                dtype=np.float32,
+            ) / 255.0
+            m_scalp = np.clip(m_scalp * (1.0 - face_soft * 0.62), 0.0, 1.0)
+        scalp_col = np.array([0.095, 0.072, 0.060], dtype=np.float32)
+        col = col * (1.0 - m_scalp[..., None] * (scalp_darken * 0.94)) + scalp_col * (m_scalp[..., None] * (scalp_darken * 0.94))
 
-    # Optional soot/ash weathering (for Gatekeeper's obscured hands/face)
+    # Optional soot/ash weathering (for Gatekeeper's obscured hands/face — deep chiaroscuro shadow over eye sockets & upper face)
     if soot_veil > 0.0:
         soot_noise = BS.fbm(sz // 2, [8, 16, 32, 64], seed=seed + 9)
         soot_noise = np.asarray(Image.fromarray((soot_noise * 255).clip(0, 255).astype(np.uint8)).resize((sz, sz), Image.Resampling.BILINEAR), dtype=np.float32) / 255.0
-        soot_m = np.clip(soot_veil * (0.65 + 0.55 * soot_noise), 0.0, 0.96)
-        ash = np.array([0.085, 0.082, 0.078], dtype=np.float32)
+        soot_m = np.clip(soot_veil * (0.72 + 0.42 * soot_noise), 0.0, 0.98)
+        ash = np.array([0.048, 0.046, 0.045], dtype=np.float32)
         col = col * (1.0 - soot_m[..., None]) + ash * soot_m[..., None]
+        # Deeply recess orbital sockets & upper facial plane into soot shadow (Core 02 §2.04 obscured visage — zero bright face reveal before CH07!)
+        if m_lids.max() > 0.05:
+            orbit_shadow = np.asarray(
+                Image.fromarray(np.clip(m_lids * 255, 0, 255).astype(np.uint8))
+                .filter(ImageFilter.GaussianBlur(42)),
+                dtype=np.float32,
+            ) / 255.0
+            col *= (1.0 - np.clip(orbit_shadow * 0.85, 0.0, 0.78))[..., None]
+        if m_face.max() > 0.05:
+            col *= (1.0 - m_face * 0.22)[..., None]
 
-    col = np.clip(col, 0.02, 0.96)
+    col = np.clip(col, 0.015, 0.96)
 
     # --- Normal map: fine skin micro-pores + gentle lip & eyelid micro-relief + optional age lines ---
     # Derive subtle high-frequency luminance detail from photo skin + procedural pores
@@ -231,6 +264,12 @@ def build_eye_and_mouth_textures():
     iris_h = (rgb[..., 0] - rgb[..., 2]) * iris_mask * 0.8 + lum * iris_mask * 0.4
     save_rgb("LanEye_Normal", BS.normal_from_height(iris_h, 2.4))
 
+    # 1b. Gatekeeper Shadowed Eye (deep charcoal-soot sunken sockets — eliminates cartoon glowing white pinprick eyes!)
+    gk_sclera = np.clip(rgb * np.array([0.16, 0.155, 0.15], dtype=np.float32), 0.02, 0.14)
+    gk_iris = np.clip(dark_iris * 0.22, 0.01, 0.06)
+    gk_eye = gk_sclera * (1.0 - iris_mask[..., None]) + gk_iris * iris_mask[..., None]
+    save_rgb("GatekeeperEye_Color", gk_eye)
+
     # 2. Teeth & Tongue (direct CC0 MakeHuman calibrated for natural ivory enamel & moist oral mucosa)
     teeth = load_rgba(MPFB_USER / "teeth/teeth_base/teeth.png", 1024)
     teeth[..., :3] = np.clip(teeth[..., :3] * np.array([0.96, 0.94, 0.88], dtype=np.float32), 0.0, 0.95)
@@ -300,22 +339,27 @@ def build_garment_textures():
     save_rgb("ClinicalShoe_Normal", sh_norm)
     save_rgba("ClinicalShoe_Mask", sh_mask)
 
-    # 4. CharredBlouse (Gatekeeper 2048²: directional smoke-charred hospital overcoat with singed edges & matte soot)
-    v_smoke = BS.fbm_aniso(sz // 2, [16, 32, 64], [4, 8, 16], seed=8230)
-    ash_fine = BS.fbm(sz // 2, [32, 64, 128], seed=8231)
+    # 4. CharredBlouse (Gatekeeper 2048²: 100% seamlessly tileable dark charcoal-ash overcoat — zero horizontal UV seam, zero camo spots!)
+    v_smoke = BS.fbm_aniso(sz // 2, [32, 64, 128], [6, 12, 24], seed=8230)
+    ash_fine = BS.fbm(sz // 2, [48, 96, 192], seed=8231)
     v_smoke2k = np.asarray(Image.fromarray((v_smoke * 255).clip(0, 255).astype(np.uint8)).resize((sz, sz), Image.Resampling.BILINEAR), dtype=np.float32) / 255.0
     ash2k = np.asarray(Image.fromarray((ash_fine * 255).clip(0, 255).astype(np.uint8)).resize((sz, sz), Image.Resampling.BILINEAR), dtype=np.float32) / 255.0
-    soot_blend = np.clip(0.56 + (v_smoke2k - 0.5) * 0.90 + (ash2k - 0.5) * 0.35, 0.0, 1.0)
-    # Smoke-damaged institutional off-white cotton turning cool charcoal-ash black (less tan, authentic fire soot!)
-    base_cloth = np.full((sz, sz, 3), (0.24, 0.245, 0.235), dtype=np.float32) + (weave2k - 0.5)[..., None] * 0.035
-    deep_char = np.full((sz, sz, 3), (0.042, 0.044, 0.046), dtype=np.float32) + (ash2k - 0.5)[..., None] * 0.020
-    singe = np.clip(soot_blend * (1.0 - soot_blend) * 3.4, 0.0, 1.0)
+    yy_c, xx_c = np.mgrid[:sz, :sz].astype(np.float32) / sz
+    # Strictly periodic / seamless soot variation (no non-periodic yy_c ramp that creates a horizontal seam across the chest!)
+    soot_blend = np.clip(0.56 + (v_smoke2k - 0.5) * 0.34 + (ash2k - 0.5) * 0.18, 0.28, 0.94)
+    base_cloth = np.full((sz, sz, 3), (0.088, 0.092, 0.090), dtype=np.float32) + (weave2k - 0.5)[..., None] * 0.018
+    deep_char = np.full((sz, sz, 3), (0.026, 0.028, 0.029), dtype=np.float32) + (ash2k - 0.5)[..., None] * 0.010
+    singe = np.clip((soot_blend - 0.55) * (0.94 - soot_blend) * 2.5, 0.0, 1.0)
     cb_col = base_cloth * (1.0 - soot_blend[..., None]) + deep_char * soot_blend[..., None]
-    cb_col += singe[..., None] * np.array([0.045, 0.028, 0.016], dtype=np.float32)
-    cb_norm = BS.normal_from_height(weave2k * 0.25 + crease2k * 0.40 + ash2k * 0.18, 2.0)
+    cb_col += singe[..., None] * np.array([0.018, 0.012, 0.008], dtype=np.float32)
+    # Subtle vertical tailored coat seams every 1/4 UV width for crisp institutional fabric structure
+    seam_dist = np.minimum(np.abs(((xx_c * 4.0) % 1.0) - 0.5), 0.5)
+    seam_line = np.exp(-((seam_dist / 0.006) ** 2))
+    cb_col *= (1.0 - seam_line * 0.24)[..., None]
+    cb_norm = BS.normal_from_height(weave2k * 0.30 + crease2k * 0.34 + ash2k * 0.14 - seam_line * 0.18, 1.9)
     cb_mask = np.zeros((sz, sz, 4), dtype=np.float32)
-    cb_mask[..., 1] = np.clip(0.88 - soot_blend * 0.28, 0.42, 1.0)
-    cb_mask[..., 3] = np.clip(0.09 - soot_blend * 0.05, 0.02, 0.13)
+    cb_mask[..., 1] = np.clip(0.84 - soot_blend * 0.24 - seam_line * 0.12, 0.38, 1.0)
+    cb_mask[..., 3] = np.clip(0.07 - soot_blend * 0.04, 0.02, 0.10)
     save_rgb("CharredBlouse_Color", cb_col)
     save_rgb("CharredBlouse_Normal", cb_norm)
     save_rgba("CharredBlouse_Mask", cb_mask)
@@ -455,47 +499,54 @@ def main():
     TEX_DIR.mkdir(parents=True, exist_ok=True)
     SRC_TEX_DIR.mkdir(parents=True, exist_ok=True)
 
-    # 1. CHAR002 Lan Skin (23yo Vietnamese young woman — natural warm ivory Southeast Asian complexion, balanced blue channel)
-    build_skin_set(
-        prefix="LanSkin",
-        src_diffuse=MPFB_USER / "skins/young_asian_female/young_lightskinned_female_diffuse3.png",
-        tone_mul=(0.82, 0.77, 0.71),
-        tone_bias=(0.008, 0.006, 0.004),
-        lip_tint=(0.56, 0.33, 0.31),
-        scalp_darken=0.90,
-        age_detail=0.05,
-        soot_veil=0.0,
-        seed=9100,
-    )
+    gk_only = "--gatekeeper-only" in sys.argv
+    if not gk_only:
+        # 1. CHAR002 Lan Skin (23yo Vietnamese young woman — natural warm ivory Southeast Asian complexion, balanced blue channel)
+        build_skin_set(
+            prefix="LanSkin",
+            src_diffuse=MPFB_USER / "skins/young_asian_female/young_lightskinned_female_diffuse3.png",
+            tone_mul=(0.82, 0.77, 0.71),
+            tone_bias=(0.008, 0.006, 0.004),
+            lip_tint=(0.56, 0.33, 0.31),
+            scalp_darken=0.90,
+            age_detail=0.05,
+            soot_veil=0.0,
+            seed=9100,
+        )
 
-    # 2. CHAR007 Bé An Skin (7-8yo Vietnamese boy — natural warm child complexion from male atlas if available)
-    an_skin_src = MPFB_USER / "skins/young_asian_male/young_lightskinned_male_diffuse.png"
-    if not an_skin_src.exists():
-        an_skin_src = MPFB_USER / "skins/young_asian_female/young_lightskinned_female_diffuse3.png"
-    build_skin_set(
-        prefix="AnSkin",
-        src_diffuse=an_skin_src,
-        tone_mul=(0.82, 0.76, 0.70),
-        tone_bias=(0.008, 0.006, 0.004),
-        lip_tint=(0.56, 0.35, 0.33),
-        scalp_darken=0.90,
-        age_detail=-0.20,
-        soot_veil=0.0,
-        seed=9200,
-    )
+        # 2. CHAR007 Bé An Skin (7-8yo Vietnamese boy — natural warm child complexion from male atlas if available)
+        an_skin_src = MPFB_USER / "skins/young_asian_male/young_lightskinned_male_diffuse.png"
+        if not an_skin_src.exists():
+            an_skin_src = MPFB_USER / "skins/young_asian_female/young_lightskinned_female_diffuse3.png"
+        build_skin_set(
+            prefix="AnSkin",
+            src_diffuse=an_skin_src,
+            tone_mul=(0.82, 0.76, 0.70),
+            tone_bias=(0.008, 0.006, 0.004),
+            lip_tint=(0.56, 0.35, 0.33),
+            scalp_darken=0.90,
+            age_detail=-0.20,
+            soot_veil=0.0,
+            seed=9200,
+        )
 
-    # 3. CHAR005 Gatekeeper Skin (shadowed, ash/soot-veiled gaunt adult male visage & hands — no gore!)
+    # 3. CHAR005 Gatekeeper Skin (gaunt ashen soot-veiled visage with deep sunken shadowed eye sockets — legible horror, never pitch-black void!)
     build_skin_set(
         prefix="GatekeeperSkin",
         src_diffuse=MPFB_USER / "skins/middleage_asian_male/middleage_lightskinned_male_diffuse2.png",
-        tone_mul=(0.42, 0.41, 0.40),
+        tone_mul=(0.38, 0.35, 0.33),
         tone_bias=(0.00, 0.00, 0.00),
         lip_tint=None,
-        scalp_darken=0.92,
-        age_detail=0.55,
-        soot_veil=0.72,
+        scalp_darken=0.96,
+        age_detail=0.65,
+        soot_veil=0.58,
         seed=9300,
     )
+
+    if "--gatekeeper-only" in sys.argv:
+        build_garment_textures()
+        print("GATEKEEPER SKIN + GARMENT TEXTURES UPDATED.")
+        return
 
     build_micro_pore_detail()
     build_eye_and_mouth_textures()

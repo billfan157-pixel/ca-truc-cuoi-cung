@@ -86,6 +86,11 @@ namespace CTCC
                     fieldSelection = "LAN_TALK";
                     DrawJournal(JournalTab.Field);
                 }));
+            entries.Add(new NotebookEntry("Hồ sơ nhân vật & bệnh nhân", () =>
+            {
+                fieldSelection = "CHARACTER_DOSSIER";
+                DrawJournal(JournalTab.Field);
+            }));
             if (voice.Transcript.Count > 0) entries.Add(new NotebookEntry("Bản ghi hội thoại", TranscriptPage));
             entries.Add(new NotebookEntry("Cách dùng sổ", () =>
             {
@@ -113,6 +118,10 @@ namespace CTCC
                         copy.Append(entry.Speaker).Append(" — ").AppendLine(entry.Text).AppendLine();
                 ui.NotebookPage("Lời Lan tại quầy", copy.ToString());
             }
+            else if (fieldSelection == "CHARACTER_DOSSIER")
+            {
+                ui.NotebookPage("Hồ sơ nhân vật & bệnh nhân", BuildCharacterDossierText());
+            }
             else if (fieldSelection == "HELP") JournalHelp();
             else
             {
@@ -131,8 +140,90 @@ namespace CTCC
                 if (State.Has(EvidenceRegistry.SealedWallPhoto)) copy += "\n\nĐã kiểm chứng tường xây bít 2004 ngoài hố kỹ thuật LOC11 (E05b).";
                 if (State.Happened("ValveSabotageFound")) copy += "\n\nGhi chú tùy chọn LOC09: vết cắt cơ học trên ổ khóa van dung môi và chốt chèn tấm chắn gió (nghi vấn đối chiếu E09, chưa đủ xác định thủ phạm).";
                 if (GateService.G05(State)) copy += "\n\nH03 đã xác minh · Cửa Phòng Hành chính (LOC08 · G05) đã mở.";
+                int traceCount = WorldStorytellingSystem.CountDiscoveredTraces(State);
+                if (traceCount > 0)
+                    copy += $"\n\nDấu vết môi trường đã tự phát hiện: {traceCount}/{WorldStorytellingSystem.Traces.Length} (xem chi tiết tại Hồ sơ nhân vật & bệnh nhân).";
                 ui.NotebookPage("Những nơi đã xem", copy);
             }
+        }
+
+        internal string BuildCharacterDossierText()
+        {
+            var sb = new StringBuilder();
+            sb.AppendLine("Tổng hợp thuần từ các hồ sơ, lời thoại và dấu vết thực địa Minh đã tự kiểm chứng (không suy đoán vượt chứng cứ):\n");
+
+            // 1. Key Staff & Protagonist (strictly spoiler-free per chapter!)
+            sb.AppendLine("NHÂN SỰ ĐÊM 17–18/11/2005");
+            sb.Append("• BS.TT Nguyễn Hoàng Minh: Giữ chìa khóa Khu C trong ca trực 17–18/11/2005, đã đưa 6 bệnh nhân Khu B ra ngoài và từng ký giấy bàn giao.");
+            if (State.Happened("ENV_LOC06_MINH_COAT_HOOK"))
+                sb.Append(" Móc áo «BS.TT N.H.M» ở phòng trực Khu B còn treo nửa khoen chìa gãy.");
+            if (State.f101.revision > 0)
+                sb.Append($" Quyết định F101 hiện tại: {Status(State.f101.current)}.");
+            sb.AppendLine();
+
+            sb.Append("• Điều dưỡng Trần Ngọc Lan: ");
+            if (GateService.H05(State))
+                sb.Append("Băng họp E06a cho thấy cô từng chấp nhận mã hóa hồ sơ để giữ tài trợ cho bệnh nhân nghèo; biên bản E04 + phiếu L-13 (E07) xác thực cô được thu hồi sát mặt trong ô kính cửa chính Khu C (không thoát ra ngoài).");
+            else if (State.Happened("PT01.presented"))
+                sb.Append("Băng cassette cá nhân E06a cho thấy cô từng đồng ý mã hóa hồ sơ dưới áp lực tài trợ từ năm 2003, sau đó dần nhận ra hệ lụy.");
+            else
+                sb.Append("Từng trực ca đêm 17–18/11/2005 tại An Sinh; gửi lá thư năm 2005 hẹn Minh đối chiếu hồ sơ.");
+            sb.AppendLine();
+
+            if (State.Has(EvidenceRegistry.DutyLog) || State.Happened("PT01.presented") || State.Has(EvidenceRegistry.AsBuilt2004))
+            {
+                sb.Append("• Giám đốc Phạm Đức Vĩnh: ");
+                if (State.Has(EvidenceRegistry.AsBuilt2004))
+                    sb.Append("Trực tiếp ký duyệt bản hoàn công 06/2004 (E05) xây gạch bít cửa thoát hiểm Đông Khu C; ra lệnh giữ khóa lúc 03:05 (E09).");
+                else
+                    sb.Append("Phê duyệt mã hóa bệnh nhân (E06a) và ban lệnh giữ khóa Khu C lúc 03:05 đêm cháy (E09).");
+                sb.AppendLine();
+            }
+
+            sb.AppendLine("• Chú Bảy (Bảo vệ): Giữ lại phong bì thư cũ của Lan cùng chìa cổng phụ tại hộp thư trụ cổng ngày 17/11/2012, nhưng phải đi cấp cứu đột xuất (SMS 22:48).");
+
+            // 2. Discovered Patients (C01-C12)
+            sb.AppendLine("\nBỆNH NHÂN KHU C ĐÃ XÁC NHẬN DẤU VẾT");
+            if (State.PatientIdentityVerified("C01"))
+                sb.AppendLine("• C01 — Bé An (~6t): Khám sốt tạm tại 101/4 ngày 17/11/2005 rồi bị chuyển lại Khu C (E11/E12); vẽ hai cánh cửa và đeo vòng mã C01.");
+            if (State.PatientConfirmed("C02"))
+                sb.AppendLine(State.PatientIdentityVerified("C02")
+                    ? "• C02 — Bà Lành (~68t): Đan chiếc khăn len đỏ nới rộng hơn một mũi cho cháu mặc qua hai mùa gió (túi K-02, thư B/2)."
+                    : "• C02 (Chưa đối chiếu tên): Giường B/2, giữ khăn len đỏ đan dở có thẻ K-02.");
+
+            // Add every observed environmental patient trace cleanly (zero spoilers before player discovers them!)
+            int discoveredTraces = 0;
+            for (int i = 0; i < WorldStorytellingSystem.Traces.Length; i++)
+            {
+                var tr = WorldStorytellingSystem.Traces[i];
+                if (!State.Happened(tr.Id)) continue;
+                discoveredTraces++;
+                if (tr.Kind == StorytellingTraceKind.PatientHumanity || tr.RelatedCharacterCode == "C07")
+                    sb.Append("• ").AppendLine(tr.JournalEntrySummary);
+            }
+
+            if (State.PatientConfirmed("C12") || State.Has(EvidenceRegistry.C12UnnamedBox))
+                sb.AppendLine("• C12 (Khuyết danh · ~15–16t): Hộp đồ trống còn vết gỉ hình chìa khóa sứt răng và dòng Lan ghi «tôi giữ chìa». Danh tính giữ nguyên khuyết danh.");
+
+            // 3. Environmental & Worldbuilding Traces
+            bool hasWorldHeader = false;
+            for (int i = 0; i < WorldStorytellingSystem.Traces.Length; i++)
+            {
+                var tr = WorldStorytellingSystem.Traces[i];
+                if (!State.Happened(tr.Id)) continue;
+                if (tr.Kind == StorytellingTraceKind.PatientHumanity || tr.RelatedCharacterCode == "C07") continue;
+                if (!hasWorldHeader)
+                {
+                    sb.AppendLine("\nDẤU VẾT KHÔNG GIAN & THẾ GIỚI AN SINH");
+                    hasWorldHeader = true;
+                }
+                sb.Append("• ").AppendLine(tr.JournalEntrySummary);
+            }
+
+            if (discoveredTraces == 0)
+                sb.AppendLine("\n(Quan sát kỹ các vật dụng, vết tích và đồ cá nhân dọc hành lang, kho hồ sơ và tầng hầm B1 sẽ tự động bổ sung vào mục này.)");
+
+            return sb.ToString().TrimEnd();
         }
 
         private static string PlaceName(string id) => id switch

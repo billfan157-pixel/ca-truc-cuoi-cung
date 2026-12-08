@@ -1,0 +1,335 @@
+{
+  "roomType": "ER_Obs",
+  "itemCount": 8,
+  "presetCount": 0,
+  "recommendedPresets": [],
+  "items": [
+    {
+      "libId": "LIB-WARD-001",
+      "categoryCode": "LIB-WARD",
+      "categoryFolder": "01_Ward_Furniture",
+      "subFamilyCode": "01A",
+      "subFamilyFolder": "01A_Beds_And_Frames",
+      "subFamilyViName": "Giường bệnh & Khung giường",
+      "subFamilyEnName": "Hospital Beds & Frames",
+      "viName": "Giường bệnh nhân inox tiêu chuẩn",
+      "enName": "Standard Stainless Hospital Ward Bed",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_PROP_WardBed",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_PROP_WardBed.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/01_Ward_Furniture/01A_Beds_And_Frames/LIB-WARD-001_PROP_WardBed.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-WARD-001.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "SolidBox",
+      "recommendedClearanceM": 0.9,
+      "roomTypes": [
+        "Ward",
+        "ER_Obs"
+      ],
+      "researchRefs": [
+        "R74",
+        "R78",
+        "R80"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Chuẩn 1900x900x540mm theo TCVN 6913:2001.",
+      "measuredSizeMeters": [
+        0.952,
+        1.141,
+        2.088
+      ],
+      "triangleCount": 30666,
+      "sourceBlend": "ArtSource/Blender/LOC03/CTCC_PROP_WardBed.blend",
+      "generatorScript": "tools/blender_assets/build_furniture.py"
+    },
+    {
+      "libId": "LIB-WARD-005",
+      "categoryCode": "LIB-WARD",
+      "categoryFolder": "01_Ward_Furniture",
+      "subFamilyCode": "01B",
+      "subFamilyFolder": "01B_Bedside_And_Tables",
+      "subFamilyViName": "Tủ đầu giường & Bàn ăn",
+      "subFamilyEnName": "Bedside Cabinets & Overbed Tables",
+      "viName": "Tủ đầu giường bệnh nhân inox/sơn tĩnh điện",
+      "enName": "Hospital Bedside Cabinet",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_PROP_BedsideCabinet",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_PROP_BedsideCabinet.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/01_Ward_Furniture/01B_Bedside_And_Tables/LIB-WARD-005_PROP_BedsideCabinet.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-WARD-005.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "SolidBox",
+      "recommendedClearanceM": 0.45,
+      "roomTypes": [
+        "Ward",
+        "ER_Obs"
+      ],
+      "researchRefs": [
+        "R74",
+        "R80"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Chuẩn 400x350x800mm có lan can chống rơi & ngăn kéo.",
+      "measuredSizeMeters": [
+        0.607,
+        0.803,
+        0.493
+      ],
+      "triangleCount": 7070,
+      "sourceBlend": "ArtSource/Blender/LOC03/CTCC_PROP_BedsideCabinet.blend",
+      "generatorScript": "tools/blender_assets/build_furniture.py"
+    },
+    {
+      "libId": "LIB-WARD-007",
+      "categoryCode": "LIB-WARD",
+      "categoryFolder": "01_Ward_Furniture",
+      "subFamilyCode": "01C",
+      "subFamilyFolder": "01C_IV_Curtains_And_Charts",
+      "subFamilyViName": "Truyền dịch, Rèm & Giá bệnh án",
+      "subFamilyEnName": "IV Stands, Curtains & Chart Racks",
+      "viName": "Cọc truyền dịch inox có bánh xe",
+      "enName": "Mobile Stainless IV Drip Stand",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_PROP_IVStand",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_PROP_IVStand.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/01_Ward_Furniture/01C_IV_Curtains_And_Charts/LIB-WARD-007_PROP_IVStand.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-WARD-007.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward",
+        "ER_Trauma",
+        "ER_Obs",
+        "Surgery"
+      ],
+      "researchRefs": [
+        "R74",
+        "R80"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Cao 1,50–1,80 m, đế chân sao 4 bánh, 2 móc treo dịch.",
+      "measuredSizeMeters": [
+        0.529,
+        1.919,
+        0.553
+      ],
+      "triangleCount": 4424,
+      "sourceBlend": "ArtSource/Blender/LOC03/CTCC_PROP_IVStand.blend",
+      "generatorScript": "tools/blender_assets/build_furniture.py"
+    },
+    {
+      "libId": "LIB-WARD-008",
+      "categoryCode": "LIB-WARD",
+      "categoryFolder": "01_Ward_Furniture",
+      "subFamilyCode": "01C",
+      "subFamilyFolder": "01C_IV_Curtains_And_Charts",
+      "subFamilyViName": "Truyền dịch, Rèm & Giá bệnh án",
+      "subFamilyEnName": "IV Stands, Curtains & Chart Racks",
+      "viName": "Chai dịch truyền treo cọc (dây nhỏ giọt)",
+      "enName": "Hanging IV Saline Drip Bottle",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_ClinicalProps",
+      "subPart": "IVSalineDrip",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_ClinicalProps.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/01_Ward_Furniture/01C_IV_Curtains_And_Charts/LIB-WARD-008_IVSalineDrip.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-WARD-008.png",
+      "mountType": "Ceiling",
+      "defaultLayer": "ReportBOnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward",
+        "ER_Trauma",
+        "ER_Obs"
+      ],
+      "researchRefs": [
+        "R74",
+        "R81"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Treo lên móc cọc truyền dịch hoặc giá cao độ ~1,95–2,00 m ở Lớp B.",
+      "measuredSizeMeters": [
+        0.09,
+        1.081,
+        0.079
+      ],
+      "triangleCount": 466,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_ClinicalProps.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
+    },
+    {
+      "libId": "LIB-WARD-009",
+      "categoryCode": "LIB-WARD",
+      "categoryFolder": "01_Ward_Furniture",
+      "subFamilyCode": "01C",
+      "subFamilyFolder": "01C_IV_Curtains_And_Charts",
+      "subFamilyViName": "Truyền dịch, Rèm & Giá bệnh án",
+      "subFamilyEnName": "IV Stands, Curtains & Chart Racks",
+      "viName": "Hệ rèm che giường bệnh ray treo trần",
+      "enName": "Ward Privacy Curtain Assembly",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_ENV_CurtainAssembly",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_ENV_CurtainAssembly.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/01_Ward_Furniture/01C_IV_Curtains_And_Charts/LIB-WARD-009_ENV_CurtainAssembly.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-WARD-009.png",
+      "mountType": "Ceiling",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward",
+        "ER_Obs"
+      ],
+      "researchRefs": [
+        "R74",
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Vải xanh bạc hà bệnh viện công lập, hỗ trợ shader HospitalCurtain.",
+      "measuredSizeMeters": [
+        2.496,
+        2.786,
+        0.133
+      ],
+      "triangleCount": 4824,
+      "sourceBlend": "ArtSource/Blender/LOC03/CTCC_ENV_CurtainAssembly.blend",
+      "generatorScript": "tools/blender_assets/build_architecture.py"
+    },
+    {
+      "libId": "LIB-CLIN-005",
+      "categoryCode": "LIB-CLIN",
+      "categoryFolder": "02_Clinical_Equipment",
+      "subFamilyCode": "02B",
+      "subFamilyFolder": "02B_Emergency_And_Resuscitation",
+      "subFamilyViName": "Cấp cứu, Cáng & Hồi sức",
+      "subFamilyEnName": "Emergency Stretchers & Resuscitation",
+      "viName": "Cáng đẩy cấp cứu inox có thanh chắn gập",
+      "enName": "Emergency Trauma Stretcher",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_PROP_EmergencyStretcher",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_PROP_EmergencyStretcher.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/02_Clinical_Equipment/02B_Emergency_And_Resuscitation/LIB-CLIN-005_PROP_EmergencyStretcher.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-CLIN-005.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "SolidBox",
+      "recommendedClearanceM": 1.2,
+      "roomTypes": [
+        "ER_Trauma",
+        "Corridor",
+        "ER_Obs"
+      ],
+      "researchRefs": [
+        "R74",
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        0.881,
+        1.885,
+        1.997
+      ],
+      "triangleCount": 4493,
+      "sourceBlend": "ArtSource/Blender/WorldRealism/CTCC_PROP_EmergencyStretcher.blend",
+      "generatorScript": "tools/blender_assets/build_m2_props.py"
+    },
+    {
+      "libId": "LIB-CLIN-007",
+      "categoryCode": "LIB-CLIN",
+      "categoryFolder": "02_Clinical_Equipment",
+      "subFamilyCode": "02B",
+      "subFamilyFolder": "02B_Emergency_And_Resuscitation",
+      "subFamilyViName": "Cấp cứu, Cáng & Hồi sức",
+      "subFamilyEnName": "Emergency Stretchers & Resuscitation",
+      "viName": "Xe đẩy màn hình theo dõi bệnh nhân (ECG Monitor)",
+      "enName": "Mobile Patient Vital-Sign Monitor Cart",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_PROP_PatientMonitorCart",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_PROP_PatientMonitorCart.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/02_Clinical_Equipment/02B_Emergency_And_Resuscitation/LIB-CLIN-007_PROP_PatientMonitorCart.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-CLIN-007.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "ER_Trauma",
+        "Surgery",
+        "ER_Obs"
+      ],
+      "researchRefs": [
+        "R74",
+        "R81"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        0.553,
+        1.404,
+        0.612
+      ],
+      "triangleCount": 5428,
+      "sourceBlend": "ArtSource/Blender/WorldRealism/CTCC_PROP_PatientMonitorCart.blend",
+      "generatorScript": "tools/blender_assets/build_m2_props.py"
+    },
+    {
+      "libId": "LIB-MEP-001",
+      "categoryCode": "LIB-MEP",
+      "categoryFolder": "04_MEP_Signage_Safety",
+      "subFamilyCode": "04A",
+      "subFamilyFolder": "04A_Medical_Gas_And_Power",
+      "subFamilyViName": "Khí y tế, Điện nguồn & Máng cáp",
+      "subFamilyEnName": "Medical Gas Headwalls & Electrical",
+      "viName": "Hộp kỹ thuật đầu giường (khí O2, bình ẩm, đèn đọc, dây gọi y tá)",
+      "enName": "Hospital Bedhead Gas & Nurse-Call Panel",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_ArchMEP",
+      "subPart": "NurseCallHeadwall",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_ArchMEP.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04A_Medical_Gas_And_Power/LIB-MEP-001_NurseCallHeadwall.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-MEP-001.png",
+      "mountType": "Wall",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward",
+        "ER_Trauma",
+        "ER_Obs"
+      ],
+      "researchRefs": [
+        "R78",
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Gắn tường đặc sau đầu giường ở cao độ ~1,38–1,54 m; tuyệt đối không gắn trên ô kính.",
+      "measuredSizeMeters": [
+        0.94,
+        0.698,
+        0.206
+      ],
+      "triangleCount": 1096,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_ArchMEP.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+#if !CTCC_SHIPPING_BUILD
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -65,6 +66,12 @@ namespace CTCC
             yield return VerifyCampusWorldQA();
             yield return VerifyAn01CutsceneSuite();
             yield return VerifyCh01HorrorUpgradeSuite();
+            yield return VerifyHorrorExperienceSuite();
+            yield return VerifyDesignAndNarrativeSuite();
+            yield return VerifyAudioUxIdentitySuite();
+            yield return VerifyPhase2DiegeticRefactorSuite();
+            yield return VerifyPhase3Ch06ToCh08FinaleSuite();
+            yield return VerifyF101RebirthV47Suite();
         }
 
         private IEnumerator VerifySpatialAudio()
@@ -191,7 +198,7 @@ namespace CTCC
             voice.Speak("CH02-D04", "Minh", Line("CH02-D04"));
             voice.StopCurrent();
             Require(interrupted == 1 && !voice.IsSpeaking, "Interrupted speech settles once and releases active playback");
-            var journalSave = transaction.SaveDialogueAsync();
+            var journalSave = transaction.SavePendingProgressAsync();
             while (!journalSave.IsCompleted) yield return null;
             Apply(journalSave.GetAwaiter().GetResult(), "transcript autosave");
             Require(saves.Read(SaveSlot.Auto, out var journal) == SaveRead.Valid &&
@@ -326,6 +333,7 @@ namespace CTCC
             lanDirector?.StopEncounter(false);
             gatekeeperCameo?.StopAndHide();
             anDirector?.HideImmediately();
+            horrorDirector?.ResetSession();
             AudioListener.pause = true;
             // Keep submitting frames during teardown so a failure on the first gameplay frame also drains uploads.
             if (player?.Eye != null) player.Eye.enabled = true;
@@ -3523,6 +3531,1501 @@ namespace CTCC
             verification.Add("CH01-AAA-HORROR PASS: 48 kHz studio audio bank (all legacy upgraded + 6x4 multi-material footsteps + LOC02 reverb + drag foley), HospitalCurtain + ContactShadow Atmosphere shaders, 7 tactile diegetic fixtures + locked door rattle (0 Save v7 mutation).");
         }
 
+        private IEnumerator VerifyHorrorExperienceSuite()
+        {
+            while (busy || savingDialogue) yield return null;
+            var savedBefore = State.Copy();
+            var savedPos = player.Feet;
+            bool prevSuppress = horrorDirector != null && horrorDirector.SuppressVisualShaderGlobals;
+
+            try
+            {
+                // HORROR-EXP-Q01: All 14 new 48 kHz psychological & atmospheric horror stems present + 0 non-VO leak
+                Require(horrorDirector != null && player.HorrorDirector == horrorDirector,
+                    "HORROR-EXP-Q01 HorrorExperienceDirector mounted and wired to FirstPerson");
+                string[] horrorClips =
+                {
+                    "CTCC/CTCC_Horror_InfrasoundBed", "CTCC/CTCC_Horror_FluorescentStrain",
+                    "CTCC/CTCC_Horror_HeartPulse", "CTCC/CTCC_Horror_BreathSlow",
+                    "CTCC/CTCC_Horror_BreathTense", "CTCC/CTCC_Horror_DeadAirVacuum",
+                    "CTCC/CTCC_Horror_GlassReplyKnock", "CTCC/CTCC_Horror_DistantDoorLatch",
+                    "CTCC/CTCC_Horror_CeilingPipeDrop", "CTCC/CTCC_Horror_ShadowWhisperRoom",
+                    "CTCC/CTCC_Horror_EegDecisionHum", "CTCC/CTCC_Horror_SorrowResonance",
+                    "CTCC/CTCC_Horror_ThresholdCreak", "CTCC/CTCC_Horror_SwitchClickGhost"
+                };
+                foreach (string res in horrorClips)
+                {
+                    var clip = Resources.Load<AudioClip>(res);
+                    Require(clip != null && clip.frequency == 48000 && clip.samples > 0,
+                        "HORROR-EXP-Q01 missing or non-48kHz horror stem: " + res);
+                }
+                Require(voice.NonVoAudioPlayCount == 0, "HORROR-EXP-Q01 preserves DEC-VO-01 (0 non-VO audio plays)");
+
+                // HORROR-EXP-Q02: Pillar 1 — Monster-free darkness atmosphere, Threshold Hesitation (once-only) & zero-copy shader globals
+                var stdSettings = new VisitSettings { volume = 0f, sfxVolume = 1f, ambienceVolume = 0.85f, reduceMotion = false, captions = true, sfxCaptions = true };
+                Apply(casework.Begin(scene.Pad("AP00").position, stdSettings), "HORROR-EXP seed CH01 R");
+                scene.interactables?.ResetSessionProps();
+                Apply(casework.TakeMailboxPackage(scene.Pad("AP00").position, equipGateKey: true), "HORROR-EXP mailbox");
+                Apply(casework.OpenGate(scene.Pad("AP00").position, BackpackCatalog.GateKey), "HORROR-EXP T02");
+
+                horrorDirector.ResetSession();
+                horrorDirector.SuppressVisualShaderGlobals = false;
+                player.Teleport(new Vector3(4.0f, 0.015f, 4.5f), Quaternion.identity);
+                player.ApplyHandoffLook(new Vector3(4.0f, 1.45f, 10.0f), 62f);
+                player.SetTorchEnabled(false);
+
+                for (int i = 0; i < 12; i++) horrorDirector.StepDeterministicForQA(0.25f);
+                Require(horrorDirector.DarknessExposure01 >= 0.55f && horrorDirector.CurrentAudioMix.Infrasound > 0.10f,
+                    $"HORROR-EXP-Q02 indoor darkness without monster raises DarknessExposure ({horrorDirector.DarknessExposure01:F2}) & Infrasound ({horrorDirector.CurrentAudioMix.Infrasound:F2})");
+
+                bool thresh1 = horrorDirector.TryEvaluateThresholdForQA(new Vector3(4.0f, 0f, -8.25f), Vector3.forward, State);
+                bool threshRepeat = horrorDirector.TryEvaluateThresholdForQA(new Vector3(4.0f, 0f, -8.25f), Vector3.forward, State);
+                Require(thresh1 && !threshRepeat && horrorDirector.ThresholdsTriggeredCount == 1,
+                    "HORROR-EXP-Q02 Threshold Hesitation fires once at dark doorway and never spams");
+
+                // HORROR-EXP-Q03: Pillar 2 — Fear Design: 14/14 Ambient Barks wired, PA-AMB broadcast, Paranoia & Cross-Chapter DreadCatalog
+                string[] requiredBarks =
+                {
+                    "PA-AMB-01", "PA-AMB-02", "PA-AMB-03", "PA-AMB-04", "PA-AMB-05", "PA-AMB-06",
+                    "BARK-GK-01", "BARK-GK-02", "BARK-GK-03", "BARK-GK-04", "BARK-GK-05",
+                    "BARK-ORD-01", "BARK-ORD-02", "BARK-ORD-03"
+                };
+                foreach (string bid in requiredBarks)
+                    Require(!string.IsNullOrWhiteSpace(LookupAmbientBark(bid)), "HORROR-EXP-Q03 missing canonical bark: " + bid);
+
+                string[] newDreadIds =
+                {
+                    DreadCatalog.ParanoiaGlassReply, DreadCatalog.ParanoiaLampReclick,
+                    DreadCatalog.PeripheralRearStep, DreadCatalog.DeniedWallReminder,
+                    DreadCatalog.Ch02CorridorLatch, DreadCatalog.Ch02AfterCameoEcho,
+                    DreadCatalog.Ch03ArchiveWhisper, DreadCatalog.Ch03StairwellSteps,
+                    DreadCatalog.Ch04MorgueDrip, DreadCatalog.Ch04B1PipeGroan,
+                    DreadCatalog.Ch05SealedWallKnock
+                };
+                foreach (string did in newDreadIds)
+                    Require(DreadCatalog.IsRegistered(did), "HORROR-EXP-Q03 unregistered dread ID: " + did);
+
+                // Verify Flashlight Exposure cone check (Vulnerability pillar)
+                player.TorchSuppressed = false;
+                player.TorchTemporarilyLowered = false;
+                player.Teleport(new Vector3(4.0f, 0.015f, 4.0f), Quaternion.identity);
+                player.ApplyHandoffLook(new Vector3(4.0f, 1.45f, 10.0f), 62f);
+                player.SetTorchEnabled(false);
+                Require(!player.IsShiningTorchAt(new Vector3(4.0f, 1.45f, 10.0f)),
+                    "HORROR-EXP-Q03 torch OFF yields zero flashlight exposure");
+                player.SetTorchEnabled(true);
+                Require(player.IsShiningTorchAt(new Vector3(4.0f, 1.45f, 10.0f)),
+                    "HORROR-EXP-Q03 torch ON aimed down clear corridor registers flashlight exposure");
+                player.SetTorchEnabled(false);
+
+                // Verify PA-AMB broadcast under canonical Layer B D_zone = 1 (Bureaucratic Uncanny Horror)
+                player.Teleport(scene.Pad("AP02"));
+                Apply(casework.AtHub(player.Feet, out _), "HORROR-EXP R->B T03");
+                Apply(casework.Board(player.Feet), "HORROR-EXP T05");
+                player.Teleport(scene.Pad("AP04"));
+                Apply(casework.EnterRoom(player.Feet), "HORROR-EXP T06");
+                Apply(casework.SubmitF101(FormStatus.Affirmed, null, player.Feet, out var evalAff), "HORROR-EXP F101 Affirmed");
+                Require(evalAff.Accepted && State.layer == Reality.B && FormService.Distortion(State) >= 1,
+                    "HORROR-EXP-Q03 canonical F101 Affirmed yields consistent Layer B D_zone=1 snapshot");
+                bool paFired = horrorDirector.TryTriggerAmbientPaBarkForQA(State);
+                Require(paFired && horrorDirector.LastAmbientPaBarkId == "PA-AMB-01" && horrorDirector.AmbientPaBroadcastCount == 1,
+                    $"HORROR-EXP-Q03 Layer B D_zone=1 broadcasts PA-AMB-01 (got={horrorDirector.LastAmbientPaBarkId})");
+
+                // HORROR-EXP-Q04 & Q05: Pillar 3 & 4 — 5-Phase Pacing (Peak -> Aftermath -> Relief), Anti-Fatigue, Dead-Air & EMI Sag
+                horrorDirector.TriggerPreScareDeadAir(1.4f);
+                horrorDirector.NotifyPeakEvent("QA_PEAK_TEST", 0.92f, aftermathSeconds: 20f, triggerDeadAir: false, emiSag: true);
+                horrorDirector.StepDeterministicForQA(0.25f);
+                Require(horrorDirector.PacingPhase == HorrorPacingPhase.Peak &&
+                        !horrorDirector.CanTriggerMajorScare &&
+                        horrorDirector.Aftermath01 > 0.70f &&
+                        horrorDirector.FlashlightEmiSag01 > 0.05f &&
+                        horrorDirector.HandTremor01 > 0.10f &&
+                        Shader.GetGlobalFloat("_CtccTensionVignette") > 0.15f &&
+                        horrorDirector.CurrentAudioMix.RoomToneCompression > 0.50f,
+                    $"HORROR-EXP-Q04/Q05 Peak locks scare spam, engages Dead-Air, EMI sag, hand tremor & zero-copy vignette (phase={horrorDirector.PacingPhase}, vig={Shader.GetGlobalFloat("_CtccTensionVignette"):F2})");
+
+                // Step past Peak into prolonged Aftermath -> verify lingering tension & still blocking spam
+                for (int i = 0; i < 16; i++) horrorDirector.StepDeterministicForQA(0.25f);
+                Require(horrorDirector.PacingPhase == HorrorPacingPhase.Aftermath && !horrorDirector.CanTriggerMajorScare && horrorDirector.Aftermath01 > 0.35f,
+                    $"HORROR-EXP-Q04 transitions cleanly from Peak to Lingering Aftermath (phase={horrorDirector.PacingPhase}, after={horrorDirector.Aftermath01:F2})");
+
+                // HORROR-EXP-Q06: Pillar 5 — F101 Decision Anxiety & Emotional Stillness empathy beat
+                horrorDirector.ResetSession();
+                horrorDirector.SuppressVisualShaderGlobals = false;
+                horrorDirector.SetDecisionTension(FormStatus.Affirmed, atConfirmStep: true);
+                for (int i = 0; i < 6; i++) horrorDirector.StepDeterministicForQA(0.25f);
+                Require(horrorDirector.DecisionAnxiety01 > 0.65f && horrorDirector.CurrentAudioMix.EegDecisionHum > 0.35f,
+                    $"HORROR-EXP-Q06 F101 Affirmed confirm raises DecisionAnxiety ({horrorDirector.DecisionAnxiety01:F2}) & AS-05 EEG hum ({horrorDirector.CurrentAudioMix.EegDecisionHum:F2})");
+                horrorDirector.SetDecisionTension(null, false);
+
+                horrorDirector.TriggerEmotionalStillness("QA_EMPATHY_BEAT", 8.0f, playSorrowResonance: true);
+                for (int i = 0; i < 6; i++) horrorDirector.StepDeterministicForQA(0.25f);
+                Require(horrorDirector.PacingPhase == HorrorPacingPhase.Relief && horrorDirector.EmotionalStillness01 > 0.50f,
+                    $"HORROR-EXP-Q06 Emotional Stillness releases panic into Relief empathy valley (phase={horrorDirector.PacingPhase}, still={horrorDirector.EmotionalStillness01:F2})");
+
+                // HORROR-EXP-Q07: Accessibility (ReducedMotion zeroes tremor/EMI/pulse) + Clean Visual Global Reset
+                var rmProbe = State.Copy();
+                rmProbe.settings.reduceMotion = true;
+                Apply(transaction.Commit(rmProbe, scene.Pad("AP02").position, warp: false, geometryChanges: true), "HORROR-EXP reduced motion");
+                horrorDirector.NotifyPeakEvent("QA_RM_CHECK", 0.90f, aftermathSeconds: 20f, triggerDeadAir: false, emiSag: true);
+                horrorDirector.StepDeterministicForQA(0.25f);
+                Require(horrorDirector.HandTremor01 == 0f && horrorDirector.FlashlightEmiSag01 == 0f &&
+                        Shader.GetGlobalFloat("_CtccTensionPulse") == 0f,
+                    "HORROR-EXP-Q07 ReducedMotion strictly zeroes hand tremor, flashlight EMI sag, and pulse oscillation");
+
+                horrorDirector.SuppressVisualShaderGlobals = true;
+                horrorDirector.ResetSession();
+                Require(Shader.GetGlobalFloat("_CtccTensionVignette") == 0f &&
+                        Shader.GetGlobalFloat("_CtccTensionDesat") == 0f &&
+                        Shader.GetGlobalFloat("_CtccDarknessCreep") == 0f &&
+                        Shader.GetGlobalFloat("_CtccTensionPulse") == 0f,
+                    "HORROR-EXP-Q07 ResetSession cleanly restores all 4 zero-copy shader globals to 0");
+
+                yield return null;
+                verification.Add("HORROR-EXP-Q01..Q07 PASS: 14x48kHz psychological horror stems, monster-free darkness & Threshold Hesitation, 14/14 canonical barks (PA-AMB + GK + ORD), Flashlight Exposure vs. darkness stealth, 5-phase Pacing (Calm->Build->Peak->Aftermath->Relief) anti-fatigue, Dead-Air & EMI sag, F101 Decision Anxiety, Emotional Stillness & ReducedMotion safety (0 non-VO leak).");
+            }
+            finally
+            {
+                if (horrorDirector != null)
+                {
+                    horrorDirector.SuppressVisualShaderGlobals = prevSuppress;
+                    horrorDirector.ResetSession();
+                }
+                Apply(transaction.Commit(savedBefore, savedPos, warp: false, geometryChanges: true), "HORROR-EXP restore state");
+                player.Teleport(savedPos, Quaternion.identity);
+                player.RestoreBattery(savedBefore.torchSeconds);
+                Require(State.chapter == savedBefore.chapter && State.layer == savedBefore.layer, "HORROR-EXP restored clean state");
+            }
+        }
+
+        private IEnumerator VerifyDesignAndNarrativeSuite()
+        {
+            while (busy || savingDialogue) yield return null;
+            var savedBefore = State.Copy();
+            var savedPos = player.Feet;
+            bool hadUpper = scene.HasZone("LOC05");
+            bool hadService = scene.HasZone("LOC09");
+            bool prevSuppress = horrorDirector != null && horrorDirector.SuppressVisualShaderGlobals;
+
+            try
+            {
+                if (scene.IsAdditiveMode)
+                {
+                    if (!hadUpper) yield return scene.LoadZoneAsync(RegionStreamer.Upper);
+                    if (!hadService) yield return scene.LoadZoneAsync(RegionStreamer.Service);
+                }
+
+                // DESIGN-NARR-Q01 + Q02 + Q05 (CH01): Clean CH01 start, 0 traces leaked in CH01, Focused Listening FOV/Audio
+                var stdSettings = new VisitSettings { volume = 0f, sfxVolume = 1f, ambienceVolume = 0.85f, reduceMotion = false, captions = true, sfxCaptions = true, hintsEnabled = true, fov = 62f };
+                Apply(casework.Begin(scene.Pad("AP00").position, stdSettings), "DESIGN-NARR seed CH01 R");
+                scene.interactables?.ResetSessionProps();
+                Apply(casework.TakeMailboxPackage(scene.Pad("AP00").position, equipGateKey: true), "DESIGN-NARR mailbox");
+                Apply(casework.OpenGate(scene.Pad("AP00").position, BackpackCatalog.GateKey), "DESIGN-NARR T02");
+
+                string hintCh01 = BuildProgressiveHintForQA(1);
+                Require(!string.IsNullOrWhiteSpace(hintCh01) && hintCh01.IndexOf("sổ trực", StringComparison.OrdinalIgnoreCase) >= 0,
+                    "DESIGN-NARR-Q01 CH01 hint matches current CH01 beat: " + hintCh01);
+
+                // Verify all 12 WorldStorytellingSystem traces: unique IDs, 0 active in CH01, 0 CH08 S-12 spoilers
+                Require(WorldStorytellingSystem.Traces.Length == 12 && scene.Storytelling != null,
+                    "DESIGN-NARR-Q05 WorldStorytellingSystem mounted with 12 canonical traces");
+                var seenIds = new HashSet<string>(StringComparer.Ordinal);
+                foreach (var tr in WorldStorytellingSystem.Traces)
+                {
+                    Require(seenIds.Add(tr.Id), "DESIGN-NARR-Q05 duplicate trace id: " + tr.Id);
+                    Require(!WorldStorytellingSystem.IsTraceAvailable(tr.Id, State),
+                        "DESIGN-NARR-Q05 CH01 strictly excludes post-CH01 environmental trace: " + tr.Id);
+                    Require(tr.RoomDeductionCopy.IndexOf("S-12", StringComparison.OrdinalIgnoreCase) < 0 &&
+                            tr.RoomDeductionCopy.IndexOf("Cơ sở 02", StringComparison.OrdinalIgnoreCase) < 0,
+                        "DESIGN-NARR-Q05 trace respects CH08 canon boundary: " + tr.Id);
+                }
+
+                // DESIGN-NARR-Q02: Focused Observation / Listening (RMB / V) narrows FOV, lifts spatial audio focus & restores cleanly
+                horrorDirector.ResetSession();
+                horrorDirector.SuppressVisualShaderGlobals = true;
+                player.SetFocusToggleForQA(true);
+                horrorDirector.StepDeterministicForQA(0.25f);
+                Require(player.IsFocusedObserving &&
+                        player.Eye.fieldOfView < stdSettings.fov - 5f &&
+                        scene.atmosphere.ListeningFocus01 >= 0.99f &&
+                        horrorDirector.CurrentAudioMix.RoomToneCompression >= 0.20f,
+                    $"DESIGN-NARR-Q02 Focused Listening narrows FOV ({player.Eye.fieldOfView:F1}), lifts audio focus ({scene.atmosphere.ListeningFocus01:F2}) & compresses room tone");
+                player.SetFocusToggleForQA(false);
+                Require(!player.IsFocusedObserving &&
+                        Mathf.Abs(player.Eye.fieldOfView - stdSettings.fov) < 0.05f &&
+                        scene.atmosphere.ListeningFocus01 <= 0.01f,
+                    "DESIGN-NARR-Q02 releasing Focused Listening restores exact base FOV and audio focus");
+
+                // DESIGN-NARR-Q06 (part 1): Minh Psychological Mirror — F101 Affirmed (D=1) yields higher Layer-B Unreality than Refuted (D=0)!
+                player.Teleport(scene.Pad("AP02"));
+                Apply(casework.AtHub(player.Feet, out _), "DESIGN-NARR R->B T03");
+                Apply(casework.Board(player.Feet), "DESIGN-NARR T05");
+                player.Teleport(scene.Pad("AP04"));
+                Apply(casework.EnterRoom(player.Feet), "DESIGN-NARR T06");
+                Apply(casework.SubmitF101(FormStatus.Affirmed, null, player.Feet, out _), "DESIGN-NARR F101 Affirmed");
+                horrorDirector.ResetSession();
+                for (int i = 0; i < 12; i++) horrorDirector.StepDeterministicForQA(0.25f);
+                float unrealityAffirmed = horrorDirector.Unreality01;
+
+                // Revise to Refuted via canonical spatial provenance -> verify Unreality drops meaningfully!
+                Apply(casework.SubmitF101(FormStatus.Unverified, null, player.Feet, out _), "DESIGN-NARR F101 Unverified to restore Bed4");
+                var refSub = PrepareSpatialCh01RefutationSubmission();
+                Apply(casework.SubmitF101(FormStatus.Refuted, refSub, player.Feet, out var evalRef), "DESIGN-NARR F101 Refuted");
+                Require(evalRef.Accepted && FormService.Distortion(State) == 0, "DESIGN-NARR-Q06 F101 Refuted clears D_zone");
+                horrorDirector.ResetSession();
+                for (int i = 0; i < 12; i++) horrorDirector.StepDeterministicForQA(0.25f);
+                float unrealityRefuted = horrorDirector.Unreality01;
+                Require(unrealityAffirmed > unrealityRefuted + 0.12f,
+                    $"DESIGN-NARR-Q06 Minh Psychological Mirror: Affirmed Unreality ({unrealityAffirmed:F2}) > Refuted ({unrealityRefuted:F2})");
+
+                // Collapse CH01 -> CH02 R cleanly
+                player.Teleport(scene.Pad("AP02"));
+                Apply(casework.AtHub(player.Feet, out _), "DESIGN-NARR T08 B->R");
+                player.Teleport(scene.Pad("AP01"));
+                Apply(casework.OutsideAttempt(player.Feet), "DESIGN-NARR T09");
+                player.Teleport(scene.Pad("AP02"));
+                Apply(casework.AtHub(player.Feet, out _), "DESIGN-NARR T10 -> CH02 R");
+                Require(State.chapter == "CH02" && State.layer == Reality.R, "DESIGN-NARR reached CH02 R");
+                Require(WorldStorytellingSystem.IsTraceAvailable("ENV_LOC02_BROKEN_CHAIR_B", State) &&
+                        WorldStorytellingSystem.IsTraceAvailable("ENV_LOC04_STRETCHER_SCORCH", State) &&
+                        !WorldStorytellingSystem.IsTraceAvailable("ENV_LOC05_C03_RADIO_LABEL", State),
+                    "DESIGN-NARR-Q05 CH02 R exposes backtracking LOC02 & LOC04 evacuation traces while gating CH03 traces");
+
+                // Complete CH02 -> CH03 cleanly
+                player.Teleport(scene.Pad("AP04"));
+                Apply(casework.Observe("LIST", player.Feet, "LOC03"), "DESIGN-NARR LIST");
+                Apply(casework.Observe("SOCKETS", player.Feet, "LOC03"), "DESIGN-NARR SOCKETS");
+                Apply(casework.Observe("WHEELS", player.Feet, "LOC03"), "DESIGN-NARR WHEELS");
+                Apply(casework.SolvePz01(player.Feet), "DESIGN-NARR PZ01");
+                Apply(casework.Take(EvidenceRegistry.DrawingFragments[0], player.Feet), "DESIGN-NARR D1");
+                Apply(casework.Take(EvidenceRegistry.DrawingFragments[1], player.Feet), "DESIGN-NARR D2");
+                Apply(casework.Take(EvidenceRegistry.DrawingFragments[2], player.Feet), "DESIGN-NARR D3");
+                Apply(casework.Take(EvidenceRegistry.Drawing, player.Feet), "DESIGN-NARR Drawing");
+                Apply(casework.Take(EvidenceRegistry.Wristband, player.Feet), "DESIGN-NARR Wrist");
+                Apply(casework.Take(EvidenceRegistry.Transfer, player.Feet), "DESIGN-NARR Transfer");
+                Apply(casework.VerifyAn(player.Feet), "DESIGN-NARR VerifyAn");
+                player.Teleport(scene.Pad("AP05"));
+                yield return WaitForApplied(casework.BeginCh03Async(player.Feet), "DESIGN-NARR Begin CH03");
+
+                // DESIGN-NARR-Q01 (CH03 hint) + Q03 (Hunter FlashlightBeam Alert & Safe-Zone Threshold Stare) + Q04 (BATTERY_CH03)
+                string hintCh03 = BuildProgressiveHintForQA(1);
+                Require(hintCh03.IndexOf("E03", StringComparison.OrdinalIgnoreCase) >= 0 &&
+                        hintCh03.IndexOf("Cấp cứu", StringComparison.OrdinalIgnoreCase) < 0,
+                    "DESIGN-NARR-Q01 CH03 hint targets E03 (never stuck on CH02 ER hint): " + hintCh03);
+                Require(WorldStorytellingSystem.IsBatteryAvailable(WorldStorytellingSystem.BatteryCh03Target, State),
+                    "DESIGN-NARR-Q04 CH03 risk/reward spare battery available on L3");
+                Apply(casework.Record(WorldStorytellingSystem.BatteryCh03Event, player.Feet), "DESIGN-NARR pick CH03 battery");
+                Require(!WorldStorytellingSystem.IsBatteryAvailable(WorldStorytellingSystem.BatteryCh03Target, State),
+                    "DESIGN-NARR-Q04 CH03 spare battery consumed once-only via Save v7 event flag");
+
+                var an03 = scene.Pad("AN03");
+                Apply(casework.TakeCh03Evidence(EvidenceRegistry.PatientRegister, "LOC07", an03.position), "DESIGN-NARR E03");
+                Apply(casework.TakeCh03Evidence(EvidenceRegistry.C02CareNote, "LOC07", an03.position), "DESIGN-NARR C02 note");
+                Apply(casework.TakeCh03Evidence(EvidenceRegistry.C02YarnBag, "LOC07", an03.position), "DESIGN-NARR C02 bag");
+                Apply(casework.AttemptCh03Pu01("C02", true, an03.position), "DESIGN-NARR PZ03 C02");
+                Apply(casework.TakeCh03Evidence(EvidenceRegistry.C12UnnamedBox, "LOC07", an03.position), "DESIGN-NARR C12 box");
+                Apply(casework.Record("CH03-T06", an03.position, "CH03-CP03"), "DESIGN-NARR CH03-T06");
+
+                // Live Hunter test in CH03 L3: FlashlightBeam diagnostic reason + Safe-Zone Threshold Stare!
+                player.Teleport(an03);
+                orderlyAi.ResetForLoad();
+                orderlyAi.SyncState(State);
+                Require(orderlyAi.ActiveRole == AIRole.Hunter && orderlyAi.ActiveActor != null,
+                    "DESIGN-NARR-Q03 CH03 L3 Hunter active for behavior check");
+                orderlyAi.ActiveActor.transform.SetPositionAndRotation(new Vector3(2.5f, 8f, 36.5f), Quaternion.Euler(0f, 180f, 0f));
+                player.Teleport(new Vector3(2.5f, 8.015f, 31.8f), Quaternion.identity);
+                player.ApplyHandoffLook(new Vector3(2.5f, 9.45f, 36.5f), 62f);
+                player.TorchSuppressed = false;
+                player.TorchTemporarilyLowered = false;
+                player.SetTorchEnabled(true);
+                orderlyAi.TransitionTo(OrderlyState.Patrol, 0f);
+                for (int i = 0; i < 45; i++) orderlyAi.Tick(State, 0.02f, false, false, false, Line);
+                Require(orderlyAi.CurrentState == OrderlyState.Suspicious &&
+                        orderlyAi.LastAlertReason == DetectionAlertReason.FlashlightBeam,
+                    $"DESIGN-NARR-Q03 flashlight detection captures FlashlightBeam diagnostic reason (state={orderlyAi.CurrentState}, reason={orderlyAi.LastAlertReason})");
+                player.SetTorchEnabled(false);
+
+                // Safe-Zone Threshold Stare (TASK011-E safe immunity + psychological threshold stare!)
+                int staresBefore = orderlyAi.SafeZoneThresholdStareCount;
+                orderlyAi.TransitionTo(OrderlyState.Chase, 12.0f);
+                player.Teleport(an03);
+                orderlyAi.Tick(State, 0.02f, false, false, false, Line);
+                Require(orderlyAi.CurrentState == OrderlyState.Return &&
+                        orderlyAi.IsPerformingThresholdStare &&
+                        orderlyAi.SafeZoneThresholdStareCount == staresBefore + 1,
+                    $"DESIGN-NARR-Q03 Safe-Zone Threshold Stare preserves Return immunity & stares at sanctuary (stares={orderlyAi.SafeZoneThresholdStareCount})");
+
+                // Complete CH03 -> CH04 cleanly
+                var ap07 = scene.Pad("AP07");
+                player.Teleport(ap07);
+                Apply(casework.CompleteCh03(player.Feet), "DESIGN-NARR Complete CH03");
+                yield return WaitForApplied(casework.BeginCh04Async(), "DESIGN-NARR Begin CH04");
+
+                // DESIGN-NARR-Q01 (CH04 hint) + Q04 (BATTERY_CH04 & B1 Pipe Lure) + Q06 (Dynamic Character Dossier)
+                string hintCh04 = BuildProgressiveHintForQA(1);
+                Require(hintCh04.IndexOf("LOC06", StringComparison.OrdinalIgnoreCase) >= 0 || hintCh04.IndexOf("E02", StringComparison.OrdinalIgnoreCase) >= 0,
+                    "DESIGN-NARR-Q01 CH04 hint targets LOC06 duty records: " + hintCh04);
+                Require(WorldStorytellingSystem.IsBatteryAvailable(WorldStorytellingSystem.BatteryCh04Target, State) &&
+                        WorldStorytellingSystem.IsPipeLureAvailable(State),
+                    "DESIGN-NARR-Q04 CH04 B1 spare battery and tactical pipe lure available");
+
+                // Test B1 Pipe Lure actually draws B1 Hunter into Investigate & enforces 14s cooldown!
+                player.Teleport(scene.Pad("AP08"));
+                orderlyAi.ResetForLoad();
+                orderlyAi.SyncState(State);
+                Require(orderlyAi.ActiveRole == AIRole.Hunter, "DESIGN-NARR-Q04 B1 Hunter active before pipe lure");
+                scene.Storytelling.ResetSession();
+                bool lure1 = scene.Storytelling.TryTriggerPipeLure(new Vector3(7.85f, -2.18f, 37.85f), scene.atmosphere, orderlyAi, null);
+                bool lureCooldown = scene.Storytelling.TryTriggerPipeLure(new Vector3(7.85f, -2.18f, 37.85f), scene.atmosphere, orderlyAi, null);
+                Require(lure1 && !lureCooldown && orderlyAi.CurrentState == OrderlyState.Investigate,
+                    $"DESIGN-NARR-Q04 B1 Pipe Lure draws Hunter into Investigate and enforces cooldown (state={orderlyAi.CurrentState})");
+
+                // DESIGN-NARR-Q06: Character/Patient Dossier dynamically reflects discovered environmental traces (0 spoilers before discovery!)
+                string dossierBefore = BuildCharacterDossierText();
+                Require(dossierBefore.IndexOf("03:22", StringComparison.Ordinal) < 0 &&
+                        dossierBefore.IndexOf("14/11/2005", StringComparison.Ordinal) < 0,
+                    "DESIGN-NARR-Q06 Dossier strictly omits undiscovered environmental traces");
+
+                Apply(casework.Record("ENV_LOC06_C07_FAST_WATCH", player.Feet), "DESIGN-NARR trace C07");
+                Apply(casework.Record("ENV_LOC06_MINH_COAT_HOOK", player.Feet), "DESIGN-NARR trace Minh hook");
+                Apply(casework.Record("ENV_LOC10_MORGUE_DRAWER_N04", player.Feet), "DESIGN-NARR trace N04");
+                horrorDirector.TriggerCognitiveResonance("ENV_LOC06_MINH_COAT_HOOK", 0.44f);
+                string dossierAfter = BuildCharacterDossierText();
+                Require(dossierAfter.IndexOf("03:22", StringComparison.Ordinal) >= 0 &&
+                        dossierAfter.IndexOf("BS.TT N.H.M", StringComparison.Ordinal) >= 0 &&
+                        dossierAfter.IndexOf("14/11/2005", StringComparison.Ordinal) >= 0 &&
+                        dossierAfter.IndexOf("Khuyết danh", StringComparison.OrdinalIgnoreCase) >= 0 &&
+                        horrorDirector.CognitiveResonanceCount >= 1,
+                    "DESIGN-NARR-Q06 Dossier dynamically incorporates C07/Minh/N04 traces, preserves C12 anonymity & triggers CognitiveResonance");
+
+                // DESIGN-NARR-Q01 (CH05 hint) + Q05 (C09 CH05 trace) via canonical CH04->CH05 entry
+                yield return WaitForApplied(ChapterFour.Take(transaction, EvidenceRegistry.DutyOrders, "LOC06"), "DESIGN-NARR E02");
+                yield return WaitForApplied(ChapterFour.Take(transaction, EvidenceRegistry.DutyLog, "LOC06"), "DESIGN-NARR E09");
+                yield return WaitForApplied(ChapterFour.Take(transaction, EvidenceRegistry.MeetingTape, "LOC06"), "DESIGN-NARR E06a");
+                yield return WaitForApplied(ChapterFour.PresentMeeting(transaction), "DESIGN-NARR PT01");
+                yield return WaitForApplied(ChapterFour.SetPower(transaction, 10), "DESIGN-NARR PZ05");
+                yield return WaitForApplied(ChapterFour.Take(transaction, EvidenceRegistry.MorgueRegister, "LOC10"), "DESIGN-NARR E04");
+                yield return WaitForApplied(ChapterFour.Take(transaction, EvidenceRegistry.LanRecovery, "LOC10"), "DESIGN-NARR E07");
+                yield return WaitForApplied(ChapterFour.MatchRecovery(transaction), "DESIGN-NARR H05");
+                yield return WaitForApplied(casework.RecordAsync("CH04-T06", scene.Pad("AP09").position), "DESIGN-NARR CH04-T06");
+                yield return WaitForApplied(ChapterFour.ReachAn05Handoff(transaction), "DESIGN-NARR Reach AN05");
+                yield return WaitForApplied(ChapterFive.CommitEntryCheckpointAsync(transaction, scene.Pad("AP07").position), "DESIGN-NARR Enter CH05");
+
+                string hintCh05 = BuildProgressiveHintForQA(1);
+                Require(State.chapter == "CH05" &&
+                        hintCh05.IndexOf("AN05", StringComparison.OrdinalIgnoreCase) >= 0 &&
+                        WorldStorytellingSystem.IsTraceAvailable("ENV_LOC05_C09_SEEDS", State),
+                    "DESIGN-NARR-Q01/Q05 CH05 hint targets AN05 and unlocks C09 seed-packet trace: " + hintCh05);
+
+                // DESIGN-NARR-Q07: Strict invariants (DEC-VO-01 0 non-VO leak & Save Schema v7 untouched)
+                Require(voice.NonVoAudioPlayCount == 0 && State.schemaVersion == Investigation.Schema,
+                    "DESIGN-NARR-Q07 preserves DEC-VO-01 (0 non-VO audio plays) and Save Schema v7");
+
+                yield return null;
+                verification.Add("DESIGN-NARR-Q01..Q07 PASS: CH01-CH05 chapter-aware hints, Focused Listening (FOV+audio focus), Minh Psychological Mirror (Affirmed vs Refuted Unreality), Hunter FlashlightBeam diagnostics + Safe-Zone Threshold Stare (TASK011-E safe parity), CH03/CH04 risk/reward batteries + B1 Pipe Lure -> Investigate + cooldown, 12 canonical environmental storytelling traces (0 CH01/CH08 leaks), and spoiler-free Journal Character/Patient Dossier.");
+            }
+            finally
+            {
+                player.SetFocusToggleForQA(false);
+                player.SetTorchEnabled(false);
+                orderlyAi?.ResetForLoad();
+                if (horrorDirector != null)
+                {
+                    horrorDirector.SuppressVisualShaderGlobals = prevSuppress;
+                    horrorDirector.ResetSession();
+                }
+                scene.Storytelling?.ResetSession();
+                Apply(transaction.Commit(savedBefore, savedPos, warp: false, geometryChanges: true), "DESIGN-NARR restore state");
+                player.Teleport(savedPos, Quaternion.identity);
+                player.RestoreBattery(savedBefore.torchSeconds);
+                Require(State.chapter == savedBefore.chapter && State.layer == savedBefore.layer, "DESIGN-NARR restored clean state");
+            }
+            if (scene.IsAdditiveMode)
+            {
+                if (!hadService && scene.HasZone("LOC09")) yield return scene.UnloadZoneAsync(RegionStreamer.Service);
+                if (!hadUpper && scene.HasZone("LOC05")) yield return scene.UnloadZoneAsync(RegionStreamer.Upper);
+            }
+        }
+
+        /// <summary>
+        /// DEC-V43-AUDIO-UX-ID-01 — Comprehensive Group D (Art, Lighting, Sound/OST), Group E (Technical & UX/Accessibility),
+        /// and Group F (Vietnamese Identity & Personalized Case Reflection) automated regression suite.
+        /// </summary>
+        private IEnumerator VerifyAudioUxIdentitySuite()
+        {
+            var savedBefore = State.Copy();
+            var savedPos = player.Feet;
+            var savedOpts = JsonUtility.FromJson<VisitSettings>(JsonUtility.ToJson(State.settings));
+            bool prevSuppress = horrorDirector != null && horrorDirector.SuppressVisualShaderGlobals;
+            try
+            {
+                // AUDIO-UX-ID-Q01: Verify all 8 new 48 kHz mono WAVs (3 minimal OST + 5 off-screen acoustic) & ReverbZones
+                Require(scene.atmosphere != null && scene.atmosphere.HasOstAndAcousticClipsLoaded,
+                    "AUDIO-UX-ID-Q01 EnvironmentalAudio preloaded all 8 OST + adjacent-room acoustic clips");
+                string[] v43Clips =
+                {
+                    "CTCC/CTCC_OST_AnSinhSolitude",
+                    "CTCC/CTCC_OST_FirewallDissonance",
+                    "CTCC/CTCC_OST_MemoryReprise",
+                    "CTCC/CTCC_Acoustic_NextRoomChair",
+                    "CTCC/CTCC_Acoustic_NextRoomTap",
+                    "CTCC/CTCC_Acoustic_DistantWheelRoll",
+                    "CTCC/CTCC_Acoustic_CeilingFootstep",
+                    "CTCC/CTCC_Acoustic_PipeResonanceB1"
+                };
+                foreach (string resPath in v43Clips)
+                {
+                    var clip = Resources.Load<AudioClip>(resPath);
+                    Require(clip != null && clip.frequency == 48000 && clip.channels == 1 && clip.length >= 2.0f,
+                        $"AUDIO-UX-ID-Q01 48kHz mono clip verified: {resPath}");
+                }
+                var reverbZones = FindObjectsByType<AudioReverbZone>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+                Require(reverbZones.Length >= 11, $"AUDIO-UX-ID-Q01 acoustic reverb coverage ({reverbZones.Length} >= 11 zones)");
+
+                // AUDIO-UX-ID-Q02: Adaptive Minimal OST Conductor, musicVolume scaling (0 vs 0.65) & Finale Reprise override
+                var loudOpts = JsonUtility.FromJson<VisitSettings>(JsonUtility.ToJson(savedOpts));
+                loudOpts.volume = 1f;
+                loudOpts.musicVolume = 0.65f;
+                scene.atmosphere.Apply(loudOpts);
+                Require(Mathf.Abs(scene.atmosphere.MusicScale - 0.65f) < 0.02f, "AUDIO-UX-ID-Q02 musicVolume wired to EnvironmentalAudio.MusicScale");
+                scene.atmosphere.SetFinaleRepriseOverride(true);
+                float ostWaitUntil = Time.realtimeSinceStartup + 0.90f;
+                while (Time.realtimeSinceStartup < ostWaitUntil && scene.atmosphere.ActiveOstMemoryGain <= 0.08f)
+                    yield return null;
+                Require(scene.atmosphere.ActiveOstMemoryGain > 0.08f,
+                    $"AUDIO-UX-ID-Q02 Finale MemoryReprise blooms with musicVolume=0.65 (gain={scene.atmosphere.ActiveOstMemoryGain:0.000})");
+
+                var mutedMusicOpts = JsonUtility.FromJson<VisitSettings>(JsonUtility.ToJson(loudOpts));
+                mutedMusicOpts.musicVolume = 0f;
+                scene.atmosphere.Apply(mutedMusicOpts);
+                yield return null;
+                yield return null;
+                Require(scene.atmosphere.MusicScale <= 0.001f && scene.atmosphere.ActiveOstMemoryGain <= 0.005f,
+                    $"AUDIO-UX-ID-Q02 musicVolume=0 cleanly silences OST (gain={scene.atmosphere.ActiveOstMemoryGain:0.000})");
+                scene.atmosphere.SetFinaleRepriseOverride(false);
+                scene.atmosphere.Apply(loudOpts);
+
+                // AUDIO-UX-ID-Q03: Off-Screen Adjacent-Room Acoustics & Acoustic-Space Transition Tracking
+                Require(horrorDirector != null, "AUDIO-UX-ID-Q03 HorrorExperienceDirector present");
+                horrorDirector.ResetSession();
+                player.Teleport(scene.Pad("AP00"));
+                yield return null;
+                yield return null;
+                Require(scene.atmosphere.CurrentAcousticSpace == EnvironmentalAudio.AcousticSpaceKind.Exterior,
+                    $"AUDIO-UX-ID-Q03 AP00 classified Exterior (got {scene.atmosphere.CurrentAcousticSpace})");
+                player.Teleport(new Vector3(4.0f, 0.02f, -3.3f), Quaternion.identity);
+                yield return null;
+                yield return null;
+                Require(scene.atmosphere.CurrentAcousticSpace == EnvironmentalAudio.AcousticSpaceKind.WardCorridor &&
+                        scene.atmosphere.AcousticSpaceTransitionCount >= 1,
+                    $"AUDIO-UX-ID-Q03 Exterior->WardCorridor acoustic space transition tracked (count={scene.atmosphere.AcousticSpaceTransitionCount})");
+                Require(horrorDirector.TriggerAdjacentRoomCueForTesting("nextRoomChair"),
+                    "AUDIO-UX-ID-Q03 off-screen nextRoomChair triggered");
+                Require(horrorDirector.TriggerAdjacentRoomCueForTesting("ceilingFootstep"),
+                    "AUDIO-UX-ID-Q03 overhead ceilingFootstep triggered");
+                Require(horrorDirector.AdjacentRoomEventCount >= 2 &&
+                        horrorDirector.LastAdjacentRoomCue == "ceilingFootstep" &&
+                        horrorDirector.LastAdjacentRoomPos.y > player.Feet.y + 2.5f,
+                    $"AUDIO-UX-ID-Q03 adjacent-room cues placed strictly off-screen/overhead (count={horrorDirector.AdjacentRoomEventCount}, y={horrorDirector.LastAdjacentRoomPos.y:0.00})");
+
+                // AUDIO-UX-ID-Q04: Calibrated Brightness/Gamma (postExposure + ShadowsMidtonesHighlights) & Shader Globals
+                ApplyVisibilityPostExposure(0f);
+                ColorAdjustments realCa = null;
+                Require(scene.realGrade != null && scene.realGrade.profile.TryGet<ColorAdjustments>(out realCa) &&
+                        Mathf.Abs(realCa.postExposure.value - 0.22f) < 0.005f,
+                    "AUDIO-UX-ID-Q04 default visibility=0 preserves exact R postExposure 0.22");
+                float baseShadowW = 0f;
+                bool hasSmh = scene.realGrade.profile.TryGet<ShadowsMidtonesHighlights>(out var realSmh);
+                if (hasSmh) baseShadowW = realSmh.shadows.value.w;
+                ApplyVisibilityPostExposure(1f);
+                Require(Mathf.Abs(realCa.postExposure.value - 0.66f) < 0.01f,
+                    $"AUDIO-UX-ID-Q04 visibility=1 lifts R postExposure cleanly ({realCa.postExposure.value:0.00})");
+                if (hasSmh)
+                    Require(realSmh.shadows.value.w > baseShadowW + 0.12f,
+                        $"AUDIO-UX-ID-Q04 visibility=1 lifts shadow floor cleanly ({realSmh.shadows.value.w:0.00} vs {baseShadowW:0.00})");
+                ApplyVisibilityPostExposure(0f);
+                Require(Mathf.Abs(realCa.postExposure.value - 0.22f) < 0.005f &&
+                        (!hasSmh || Mathf.Abs(realSmh.shadows.value.w - baseShadowW) < 0.005f),
+                    "AUDIO-UX-ID-Q04 returning visibility=0 restores exact authored baseline");
+                HorrorExperienceDirector.ClearVisualShaderGlobals();
+                Require(Mathf.Approximately(Shader.GetGlobalFloat("_CtccSanctuaryWarmth"), 0f) &&
+                        Mathf.Approximately(Shader.GetGlobalFloat("_CtccListeningFocus"), 0f),
+                    "AUDIO-UX-ID-Q04 SanctuaryWarmth & ListeningFocus shader globals zeroed cleanly");
+
+                // AUDIO-UX-ID-Q05: Controls & Mechanics Reference Dynamic Binding Parity + Tactile UI Click Hook
+                var defBind = new VisitSettings { alternateBindings = false };
+                var altBind = new VisitSettings { alternateBindings = true };
+                string defText = BuildControlsReferenceText(defBind);
+                string altText = BuildControlsReferenceText(altBind);
+                Require(defText.Contains("W A S D") && defText.Contains("Chuột phải") && defText.Contains("[V]") &&
+                        defText.Contains("Ẩn trong bóng tối") && defText.Contains("Vùng an toàn"),
+                    "AUDIO-UX-ID-Q05 default ControlsReference lists WASD, RMB/[V], Stealth, Safe Zones");
+                Require(altText.Contains("Phím Mũi tên") && altText.Contains("K hoặc Chuột trái") &&
+                        altText.Contains("L") && altText.Contains("J") && altText.Contains("[V]"),
+                    "AUDIO-UX-ID-Q05 alternateBindings ControlsReference updates dynamically");
+                Require(ui != null && ui.OnUiClick != null, "AUDIO-UX-ID-Q05 tactile UI click feedback wired");
+
+                // AUDIO-UX-ID-Q06: Minimal Diegetic Status Micro-Indicator preserves Phase 2.5 Zero-Banner Contract
+                ui.UpdateStatusMicroCue(StatusMicroListening, tone: 0);
+                yield return null;
+                Require(ui.StatusMicroVisible && ui.ActiveStatusMicroText == StatusMicroListening && !ui.LegacyCenterPromptVisible,
+                    "AUDIO-UX-ID-Q06 Listening micro-cue visible without activating legacy center prompt");
+                ui.UpdateStatusMicroCue(StatusMicroConcealed, tone: 2);
+                yield return null;
+                Require(ui.StatusMicroVisible && ui.ActiveStatusMicroText == StatusMicroConcealed && !ui.LegacyCenterPromptVisible,
+                    "AUDIO-UX-ID-Q06 Concealed micro-cue switches cleanly");
+                ui.UpdateStatusMicroCue(null);
+                yield return null;
+                Require(!ui.StatusMicroVisible && !ui.LegacyCenterPromptVisible,
+                    "AUDIO-UX-ID-Q06 micro-cue hides cleanly when idle");
+
+                // AUDIO-UX-ID-Q07: Group F — Personalized Case Reflection Dossier + P0-4 Canon & Trace Guard + DEC-VO-01 & Save v7 Invariants
+                string dossier = BuildCaseReflectionDossier();
+                Require(dossier.Contains("F101") && dossier.Contains("C12") && dossier.Contains("2004") &&
+                        dossier.Contains("Bé An (C01)") && dossier.Contains("chùm chìa khóa Khu C") &&
+                        dossier.Contains("Phòng Hành chính"),
+                    "AUDIO-UX-ID-Q07 Case Reflection Dossier synthesizes F101, Bé An C01, anonymous C12, E05/2004, Wing C keys & LOC08 boundary");
+                Require(!dossier.Contains("PT04") && !dossier.Contains("PT07") && !dossier.Contains("END01") &&
+                        !dossier.Contains("Bà Tư E02") && !dossier.Contains("Em bé An C04") &&
+                        !dossier.Contains("C12 (Giường 4") && !dossier.Contains("chú Dũng") &&
+                        !dossier.Contains("ĐD. Minh") && !dossier.Contains("FS14") && !dossier.Contains("CH06–CH08"),
+                    "AUDIO-UX-ID-Q07 Case Reflection Dossier is 100% spoiler-free, canon-accurate & zero spec-bleed");
+                State.Remember("ENV_LOC06_MINH_COAT_HOOK");
+                State.Remember("ENV_LOC06_C07_FAST_WATCH");
+                State.Remember("ENV_LOC10_MORGUE_DRAWER_N04");
+                State.Remember("ENV_LOC07_C05_SLIPPER_TAG");
+                string dossierWithTraces = BuildCaseReflectionDossier();
+                Require(dossierWithTraces.Contains("BS.TT N.H.M") && dossierWithTraces.Contains("Ông Sơn (C07)") &&
+                        dossierWithTraces.Contains("N-04") && dossierWithTraces.Contains("Mẹ Hạnh (C05)"),
+                    "AUDIO-UX-ID-Q07 Case Reflection Dossier dynamically renders live WorldStorytellingSystem trace IDs");
+                Require(voice != null && voice.NonVoAudioPlayCount == 0 && Investigation.Schema == 7 && State.schemaVersion == 7,
+                    $"AUDIO-UX-ID-Q07 DEC-VO-01 0 non-VO leak & Save v7 intact (nonVo={voice?.NonVoAudioPlayCount}, ver={State.schemaVersion})");
+
+                verification.Add("AUDIO-UX-ID-Q01..Q07 PASS: 8x 48kHz OST & adjacent-room WAVs + 11+ reverb zones, adaptive OST musicVolume/FinaleReprise scaling, off-screen/overhead acoustics & Exterior->WardCorridor space transitions, calibrated Brightness/Gamma (postExposure + ShadowsMidtonesHighlights), dynamic ControlsReference (WASD vs alternateBindings), zero-banner diegetic micro-cues, and spoiler-free Case Reflection Dossier.");
+            }
+            finally
+            {
+                scene.atmosphere?.SetFinaleRepriseOverride(false);
+                scene.atmosphere?.Apply(savedOpts);
+                ApplyVisibilityPostExposure(savedOpts.visibility);
+                ui?.UpdateStatusMicroCue(null);
+                if (horrorDirector != null)
+                {
+                    horrorDirector.SuppressVisualShaderGlobals = prevSuppress;
+                    horrorDirector.ResetSession();
+                }
+                Apply(transaction.Commit(savedBefore, savedPos, warp: false, geometryChanges: true), "AUDIO-UX-ID restore state");
+                player.Teleport(savedPos, Quaternion.identity);
+                player.RestoreBattery(savedBefore.torchSeconds);
+                Require(State.chapter == savedBefore.chapter && State.layer == savedBefore.layer, "AUDIO-UX-ID restored clean state");
+            }
+        }
+
+        private IEnumerator VerifyPhase2DiegeticRefactorSuite()
+        {
+            var savedBefore = State.Copy();
+            Vector3 savedPos = player.Feet;
+            bool hadUpper = scene.HasZone("LOC05");
+            bool hadService = scene.HasZone("LOC09");
+            RenderTexture shotRt = null;
+            if (SystemInfo.graphicsDeviceType != GraphicsDeviceType.Null)
+                shotRt = new RenderTexture(1280, 720, 24, RenderTextureFormat.ARGB32);
+
+            try
+            {
+                // Ensure both LOC05 and LOC09 additive regions are mounted for full-campus P2 verification
+                if (scene.IsAdditiveMode)
+                {
+                    if (!hadUpper) yield return scene.LoadZoneAsync(RegionStreamer.Upper);
+                    if (!hadService) yield return scene.LoadZoneAsync(RegionStreamer.Service);
+                }
+                yield return null;
+
+                // P2-Q01: SceneAnchorRegistry authored Transform verification (>= 38 anchors across LOC02/03/04/05/09)
+                Require(scene.AuthoredAnchorCount >= 38,
+                    $"P2-Q01 SceneAnchorRegistry authored >= 38 Transform anchors (got {scene.AuthoredAnchorCount})");
+                string[] requiredAnchors =
+                {
+                    SceneAnchorIds.ThreshLoc02Entry,
+                    SceneAnchorIds.ThreshBasementB1,
+                    SceneAnchorIds.AiOrdCorridor,
+                    SceneAnchorIds.AiB1Serv0,
+                    SceneAnchorIds.AiB1Ch05_5,
+                    SceneAnchorIds.AiMorgueTrace0,
+                    SceneAnchorIds.BreakerPanelPz05,
+                    SceneAnchorIds.BlueprintTablePz07,
+                    "ENV_LOC06_MINH_COAT_HOOK",
+                    WorldStorytellingSystem.BatteryCh04Target,
+                    WorldStorytellingSystem.PipeLureLoc09Target
+                };
+                foreach (string anchorId in requiredAnchors)
+                {
+                    Require(scene.TryGetAnchor(anchorId, out _, out _),
+                        $"P2-Q01 SceneAnchorRegistry resolves '{anchorId}'");
+                }
+
+                // P2-Q02: CH03 3D Prop Inspection (E03/C12/C02) + CH04 3D Diegetic Breaker Panel (PZ05)
+                Require(scene.InspectTemplate("E03_LEDGER") != null &&
+                        scene.InspectTemplate("C12_BOX") != null &&
+                        scene.InspectTemplate("C02_BAG") != null,
+                    "P2-Q02 CH03 E03_LEDGER, C12_BOX, and C02_BAG Blender templates registered in inspectModels");
+
+                // Canonical CH01 -> CH02 -> CH03 progression (100% AtomicSaves.Valid schema consistency!)
+                var p2Settings = new VisitSettings { volume = 0f, sfxVolume = 1f, ambienceVolume = 0.85f, reduceMotion = false, storyMode = false, captions = true, sfxCaptions = true, hintsEnabled = true, fov = 62f };
+                Apply(casework.Begin(scene.Pad("AP00").position, p2Settings), "P2 seed CH01");
+                scene.interactables?.ResetSessionProps();
+                Apply(casework.TakeMailboxPackage(scene.Pad("AP00").position, equipGateKey: true), "P2 mailbox");
+                Apply(casework.OpenGate(scene.Pad("AP00").position, BackpackCatalog.GateKey), "P2 T02");
+                player.Teleport(scene.Pad("AP02"));
+                Apply(casework.AtHub(player.Feet, out _), "P2 R->B");
+                Apply(casework.Board(player.Feet), "P2 T05");
+                player.Teleport(scene.Pad("AP04"));
+                Apply(casework.EnterRoom(player.Feet), "P2 T06");
+                Apply(casework.SubmitF101(FormStatus.Affirmed, null, player.Feet, out _), "P2 F101");
+                player.Teleport(scene.Pad("AP02"));
+                Apply(casework.AtHub(player.Feet, out _), "P2 B->R");
+                player.Teleport(scene.Pad("AP01"));
+                Apply(casework.OutsideAttempt(player.Feet), "P2 T09");
+                player.Teleport(scene.Pad("AP02"));
+                Apply(casework.AtHub(player.Feet, out _), "P2 T10 -> CH02");
+                player.Teleport(scene.Pad("AP04"));
+                Apply(casework.Observe("LIST", player.Feet, "LOC03"), "P2 LIST");
+                Apply(casework.Observe("SOCKETS", player.Feet, "LOC03"), "P2 SOCKETS");
+                Apply(casework.Observe("WHEELS", player.Feet, "LOC03"), "P2 WHEELS");
+                Apply(casework.SolvePz01(player.Feet), "P2 PZ01");
+                Apply(casework.Take(EvidenceRegistry.DrawingFragments[0], player.Feet), "P2 D1");
+                Apply(casework.Take(EvidenceRegistry.DrawingFragments[1], player.Feet), "P2 D2");
+                Apply(casework.Take(EvidenceRegistry.DrawingFragments[2], player.Feet), "P2 D3");
+                Apply(casework.Take(EvidenceRegistry.Drawing, player.Feet), "P2 Drawing");
+                Apply(casework.Take(EvidenceRegistry.Wristband, player.Feet), "P2 Wrist");
+                Apply(casework.Take(EvidenceRegistry.Transfer, player.Feet), "P2 Transfer");
+                Apply(casework.VerifyAn(player.Feet), "P2 VerifyAn");
+                player.Teleport(scene.Pad("AP05"));
+                yield return WaitForApplied(casework.BeginCh03Async(player.Feet), "P2 Begin CH03");
+
+                Vector3 an03Pos = scene.Pad("AN03").position;
+                player.Teleport(an03Pos, Quaternion.Euler(0f, -90f, 0f));
+                yield return null;
+                Ch03ReadRegister();
+                yield return null;
+                Require(inspector != null && inspector.IsInspecting && inspector.CurrentObservationId == "E03_LEDGER",
+                    "P2-Q02 Ch03ReadRegister opens 3D PhysicalInspector with E03_LEDGER");
+                if (shotRt != null) SaveFrame(player.Eye, shotRt, "p2-ch03-e03-inspect-3d");
+                CloseModal();
+                yield return null;
+
+                // Canonical CH03 -> CH04 progression
+                Apply(casework.TakeCh03Evidence(EvidenceRegistry.PatientRegister, "LOC07", an03Pos), "P2 E03");
+                Apply(casework.TakeCh03Evidence(EvidenceRegistry.C02CareNote, "LOC07", an03Pos), "P2 C02 note");
+                Apply(casework.TakeCh03Evidence(EvidenceRegistry.C02YarnBag, "LOC07", an03Pos), "P2 C02 bag");
+                Apply(casework.AttemptCh03Pu01("C02", true, an03Pos), "P2 PZ03 C02");
+                Apply(casework.TakeCh03Evidence(EvidenceRegistry.C12UnnamedBox, "LOC07", an03Pos), "P2 C12 box");
+                Apply(casework.Record("CH03-T06", an03Pos, "CH03-CP03"), "P2 CH03-T06");
+                player.Teleport(scene.Pad("AP07"));
+                Apply(casework.CompleteCh03(player.Feet), "P2 Complete CH03");
+                yield return WaitForApplied(casework.BeginCh04Async(), "P2 Begin CH04");
+                yield return WaitForApplied(ChapterFour.Take(transaction, EvidenceRegistry.DutyOrders, "LOC06"), "P2 E02");
+                yield return WaitForApplied(ChapterFour.Take(transaction, EvidenceRegistry.DutyLog, "LOC06"), "P2 E09");
+                yield return WaitForApplied(ChapterFour.Take(transaction, EvidenceRegistry.MeetingTape, "LOC06"), "P2 E06a");
+                yield return WaitForApplied(ChapterFour.PresentMeeting(transaction), "P2 PT01");
+                yield return WaitForApplied(ChapterFour.SetPower(transaction, ChapterFour.Archive | ChapterFour.Service), "P2 PZ05 power");
+
+                player.Teleport(new Vector3(8.5f, -3.4f, 34.5f), Quaternion.Euler(0f, 90f, 0f));
+                yield return null;
+                Require(breakerPanel3D != null && breakerPanel3D.LeverCount == 4,
+                    "P2-Q02 DiegeticBreakerPanel3D initialized with 4 physical levers");
+                breakerPanel3D.Open(State.servicePower, ActiveVolume(), _ => { });
+                breakerPanel3D.SyncMask(State.servicePower, instant: true);
+                for (int f = 0; f < 16; f++) yield return null;
+                Require(breakerPanel3D.IsOpen && breakerPanel3D.NeedleAngleDegrees > 0f,
+                    $"P2-Q02 PZ05 Breaker Panel needle climbs smoothly under 3/4 load (angle={breakerPanel3D.NeedleAngleDegrees:F1})");
+                if (shotRt != null) SaveFrame(player.Eye, shotRt, "p2-pz05-breaker-3d");
+                breakerPanel3D.TriggerOverloadFlash();
+                Require(breakerPanel3D.NeedleAngleDegrees > 45f && breakerPanel3D.CurrentMask == 0,
+                    $"P2-Q02 PZ05 Breaker Panel overload spikes needle and trips breakers to 0 (angle={breakerPanel3D.NeedleAngleDegrees:F1})");
+                breakerPanel3D.Close();
+                yield return null;
+
+                // P2-Q04: Hunter Door Inspection + SafeZone Handle Rattle (TASK011-E safe) + Darkness Breath-Hold Stealth (live CH04 B1 Hunter!)
+                orderlyAi.ResetForLoad();
+                player.SetTorchEnabled(false);
+
+                // 4a. Hunter door inspection on DOOR-STAFF (LOC03)
+                if (scene.interactables != null && scene.staffCrossDoor?.pivot != null)
+                {
+                    scene.interactables.MoveDoor("DOOR-STAFF", scene.staffCrossDoor.pivot, 0f, instant: true, null);
+                    int beforeDoorCount = orderlyAi.HunterDoorInspectCount;
+                    Require(scene.interactables.TryFindNearestClosedDoor(scene.staffCrossDoor.pivot.position, 2.15f, out string foundDoor, out _),
+                        "P2-Q04 TryFindNearestClosedDoor detects closed interior door");
+                    Require(orderlyAi.TryTriggerDoorInspectForQA(foundDoor) && orderlyAi.HunterDoorInspectCount == beforeDoorCount + 1,
+                        "P2-Q04 Hunter door inspection increments telemetry and opens closed door");
+                    scene.interactables.MoveDoor("DOOR-STAFF", scene.staffCrossDoor.pivot, 0f, instant: true, null);
+                    orderlyAi.ResetForLoad();
+                }
+
+                // 4b. Breath-Hold silences HeavyBreathing in darkness; releasing alerts Hunter
+                player.Teleport(scene.Pad("AP08"));
+                orderlyAi.SyncState(State);
+                Require(orderlyAi.ActiveRole == AIRole.Hunter && orderlyAi.ActiveActor != null, "P2-Q04 B1 Hunter active");
+                player.Teleport(new Vector3(11.8f, -3.4f, 41.8f), Quaternion.Euler(0f, 180f, 0f));
+                orderlyAi.ActiveActor.transform.SetPositionAndRotation(new Vector3(11.8f, -3.4f, 43.4f), Quaternion.Euler(0f, 0f, 0f));
+                orderlyAi.TransitionTo(OrderlyState.Patrol, 0f);
+                player.SetStaminaForQA(1.5f);
+                player.SetBreathHoldForQA(true, enableOverride: true);
+                Require(player.IsHoldingBreath && !player.IsBreathingAudibly, "P2-Q04 Breath-hold suppresses IsBreathingAudibly");
+                int beforeEvade = orderlyAi.BreathHoldEvadeCount;
+                orderlyAi.Tick(State, 0.1f, playerRunning: false, playerCrouching: true, playerMoving: false, Line);
+                Require(orderlyAi.CurrentState == OrderlyState.Patrol && orderlyAi.BreathHoldEvadeCount > beforeEvade,
+                    $"P2-Q04 Holding breath near Hunter in darkness prevents HeavyBreathing alert (state={orderlyAi.CurrentState}, evade={orderlyAi.BreathHoldEvadeCount})");
+
+                player.SetBreathHoldForQA(false, enableOverride: true);
+                Require(!player.IsHoldingBreath && player.IsBreathingAudibly, "P2-Q04 Releasing breath-hold makes exhausted breathing audible");
+                orderlyAi.Tick(State, 0.1f, playerRunning: false, playerCrouching: true, playerMoving: false, Line);
+                Require(orderlyAi.CurrentState == OrderlyState.Suspicious && orderlyAi.LastAlertReason == DetectionAlertReason.HeavyBreathing,
+                    $"P2-Q04 Audible heavy breathing within 2.85m triggers HeavyBreathing Suspicious alert (state={orderlyAi.CurrentState}, reason={orderlyAi.LastAlertReason})");
+                player.SetBreathHoldForQA(false, enableOverride: false);
+
+                // 4c. SafeZone Handle Rattle while keeping TASK011-E 100% safe/non-lethal
+                int resetsBefore = orderlyAi.EncounterResetCount;
+                int rattlesBefore = orderlyAi.SafeZoneHandleRattleCount;
+                orderlyAi.TransitionTo(OrderlyState.Chase, 8.0f);
+                if (scene.TryPad("AP08", out var ap08))
+                    player.Teleport(ap08.position, Quaternion.identity);
+                orderlyAi.Tick(State, 0.1f, false, false, false, Line);
+                Require(orderlyAi.CurrentState == OrderlyState.Return && orderlyAi.IsPerformingThresholdStare,
+                    "P2-Q04 Hunter breaks off chase at AP08 Safe Pad into Threshold Stare");
+                for (int s = 0; s < 14; s++)
+                    orderlyAi.Tick(State, 0.1f, false, false, false, Line);
+                Require(orderlyAi.SafeZoneHandleRattleCount > rattlesBefore && orderlyAi.EncounterResetCount == resetsBefore,
+                    $"P2-Q04 SafeZone Handle Rattle fired safely without capture (rattles={orderlyAi.SafeZoneHandleRattleCount}, resets={orderlyAi.EncounterResetCount})");
+
+                // P2-Q03: CH05 3D Diegetic Blueprint Light-Table (PZ07) + Warm-Amber Silhouettes & Smoke Stage (Layer M)
+                Require(blueprintTable3D != null, "P2-Q03 DiegeticBlueprintTable3D initialized");
+                player.Teleport(new Vector3(7.4f, -3.4f, 43.2f), Quaternion.Euler(0f, 0f, 0f));
+                yield return null;
+                blueprintTable3D.Open(Image("Doc_Ch05_AsBuilt2004_E05"), Image("Doc_Ch05_PostedMap2005"),
+                    -1, 1, false, ActiveVolume(), () => { }, () => { });
+                yield return null;
+                Vector3 misalignedPos = blueprintTable3D.TracingSheetLocalPosition;
+                Require(!blueprintTable3D.IsVisuallyAligned && misalignedPos.x > 0.02f && misalignedPos.y > 0.02f,
+                    $"P2-Q03 PZ07 translucent 2005 tracing sheet starts physically offset ({misalignedPos})");
+                blueprintTable3D.SyncAlignment(0, 0, true, instant: true);
+                yield return null;
+                Vector3 alignedPos = blueprintTable3D.TracingSheetLocalPosition;
+                Require(blueprintTable3D.IsVisuallyAligned && Mathf.Abs(alignedPos.x) < 0.002f && Mathf.Abs(alignedPos.y) < 0.002f,
+                    $"P2-Q03 PZ07 tracing sheet glides cleanly to (0,0) alignment ({alignedPos})");
+                if (shotRt != null) SaveFrame(player.Eye, shotRt, "p2-pz07-blueprint-3d");
+                blueprintTable3D.Close();
+                yield return null;
+
+                // Canonical CH04 -> CH05 Layer M entry so CH05 Warm-Amber Backlit Silhouettes & 9-layer smoke render live!
+                yield return WaitForApplied(ChapterFour.Take(transaction, EvidenceRegistry.MorgueRegister, "LOC10"), "P2 E04");
+                yield return WaitForApplied(ChapterFour.Take(transaction, EvidenceRegistry.LanRecovery, "LOC10"), "P2 E07");
+                yield return WaitForApplied(ChapterFour.MatchRecovery(transaction), "P2 H05");
+                yield return WaitForApplied(casework.RecordAsync("CH04-T06", scene.Pad("AP09").position), "P2 CH04-T06");
+                yield return WaitForApplied(ChapterFour.ReachAn05Handoff(transaction), "P2 Reach AN05");
+                yield return WaitForApplied(ChapterFive.CommitEntryCheckpointAsync(transaction, scene.Pad("AP07").position), "P2 Enter CH05");
+                yield return WaitForApplied(ChapterFive.EnterEvacuationMemoryAsync(transaction, scene.Pad("AP10").position), "P2 Enter CH05 M");
+
+                player.Teleport(new Vector3(0.85f, 4.0f, 36.2f), Quaternion.Euler(0f, -86f, 0f));
+                yield return null;
+                Require(scene.TryGetZone("LOC05", out var loc05Zone) && loc05Zone.ch05Motion != null &&
+                        loc05Zone.ch05Motion.smokeRibbons != null && loc05Zone.ch05Motion.smokeRibbons.Length >= 9,
+                    $"P2-Q03 CH05 Evacuation Stage mounts Ch05EvacuationStageMotion with >= 9 smoke layers (got {loc05Zone?.ch05Motion?.smokeRibbons?.Length})");
+                if (loc05Zone.ch05ColleagueActor != null)
+                {
+                    bool hasSilShader = false;
+                    bool hasExposedEyes = false;
+                    foreach (var r in loc05Zone.ch05ColleagueActor.GetComponentsInChildren<Renderer>(true))
+                    {
+                        if (r.gameObject.activeInHierarchy && r.sharedMaterial != null &&
+                            r.sharedMaterial.shader != null && r.sharedMaterial.shader.name == "CTCC/ReceptionSilhouette")
+                            hasSilShader = true;
+                        if (r.gameObject.activeInHierarchy &&
+                            (r.name.IndexOf("Eye", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                             r.name.IndexOf("Teeth", StringComparison.OrdinalIgnoreCase) >= 0))
+                            hasExposedEyes = true;
+                    }
+                    Require(hasSilShader && !hasExposedEyes,
+                        $"P2-Q03 CH05 Memory figures render as warm-amber CTCC/ReceptionSilhouette without exposed Eye/Teeth clones (sil={hasSilShader}, eyes={hasExposedEyes})");
+                }
+                if (shotRt != null) SaveFrame(player.Eye, shotRt, "p2-ch05-evac-silhouettes-M");
+
+                // P2-Q05: Gaze-Gated Subversion + ReducedMotion strict guard
+                Require(gazeDirector != null, "P2-Q05 GazeSubversionDirector mounted");
+                gazeDirector.ResetSession();
+                if (scene.interactables != null && scene.staffCrossDoor?.pivot != null)
+                    scene.interactables.MoveDoor("DOOR-STAFF", scene.staffCrossDoor.pivot, 0f, instant: true, null);
+                var rmState = State.Copy();
+                rmState.settings.reduceMotion = true;
+                Apply(transaction.Commit(rmState, scene.Pad("AP10").position, warp: false, geometryChanges: false), "P2 Gaze RM guard");
+                Require(!gazeDirector.TryTriggerForQA(GazeSubversionDirector.Loc03DoorAjarId, ignoreLookHistory: true),
+                    "P2-Q05 GazeSubversionDirector strictly disabled when reduceMotion == true");
+                rmState.settings.reduceMotion = false;
+                Apply(transaction.Commit(rmState, scene.Pad("AP10").position, warp: false, geometryChanges: false), "P2 Gaze normal");
+                Require(gazeDirector.TryTriggerForQA(GazeSubversionDirector.Loc03DoorAjarId, ignoreLookHistory: true) &&
+                        gazeDirector.GazeShiftCount >= 1 &&
+                        gazeDirector.LastGazeShiftId == GazeSubversionDirector.Loc03DoorAjarId,
+                    $"P2-Q05 GazeSubversionDirector silently cracks DOOR-STAFF ajar off-frustum (count={gazeDirector.GazeShiftCount})");
+                if (scene.interactables != null && scene.staffCrossDoor?.pivot != null)
+                    scene.interactables.MoveDoor("DOOR-STAFF", scene.staffCrossDoor.pivot, 0f, instant: true, null);
+
+                // P2-Q06: Controls Reference Breath-Hold doc + DEC-VO-01 & Save Schema v7 Invariants
+                string ctrlText = BuildControlsReferenceText(new VisitSettings());
+                Require(ctrlText.Contains("[B]") && ctrlText.Contains("nín thở"),
+                    "P2-Q06 BuildControlsReferenceText documents [B] / Shift-crouch breath-hold");
+                Require(voice != null && voice.NonVoAudioPlayCount == 0 && Investigation.Schema == 7 && State.schemaVersion == 7,
+                    $"P2-Q06 DEC-VO-01 0 non-VO leak & Save Schema v7 preserved (nonVo={voice?.NonVoAudioPlayCount}, ver={State.schemaVersion})");
+
+                verification.Add("P2-DIEG-Q01..Q06 PASS: SceneAnchorRegistry (>=38 Transform anchors), CH03 3D E03/C12/C02 inspect, CH04 3D PZ05 Breaker Panel (4 levers/ammeter/overload), CH05 3D PZ07 Translucent Blueprint Table & Warm-Amber Memory Silhouettes (9 smoke layers), Hunter Door Inspect + SafeZone Handle Rattle + Darkness Breath-Hold, and Gaze-Gated Subversion (ReducedMotion-safe).");
+            }
+            finally
+            {
+                if (shotRt != null) Destroy(shotRt);
+                breakerPanel3D?.Close();
+                blueprintTable3D?.Close();
+                CloseModal();
+                player.SetBreathHoldForQA(false, enableOverride: false);
+                orderlyAi?.ResetForLoad();
+                gazeDirector?.ResetSession();
+                Apply(transaction.Commit(savedBefore, savedPos, warp: false, geometryChanges: true), "P2 restore state");
+                player.Teleport(savedPos, Quaternion.identity);
+                player.RestoreBattery(savedBefore.torchSeconds);
+                Require(State.chapter == savedBefore.chapter && State.layer == savedBefore.layer, "P2 restored clean state");
+            }
+            if (scene.IsAdditiveMode)
+            {
+                if (!hadService && scene.HasZone("LOC09")) yield return scene.UnloadZoneAsync(RegionStreamer.Service);
+                if (!hadUpper && scene.HasZone("LOC05")) yield return scene.UnloadZoneAsync(RegionStreamer.Upper);
+            }
+        }
+
+        /// <summary>
+        /// DEC-V46-P3-CH06-CH08-FINALE-01 (P3-Q01..Q08): End-to-end verification of CH06, CH07 (PZ09/M/E08/PT04/PZ10 3D Mirror),
+        /// CH08 (LOC12 12-bed ward, PT06 + auto PROP-XK12, CH08-CP02), all 4 endings (END01-END04), Export Manifest invariants,
+        /// exclusive END04 Post-Credit (Cơ sở 02), Save Schema v7 round-trip, DEC-VO-01 0 non-VO leak, and 4 High-res proof captures.
+        /// </summary>
+        private IEnumerator VerifyPhase3Ch06ToCh08FinaleSuite()
+        {
+            var savedBefore = State.Copy();
+            var savedPos = player.Feet;
+            bool hadUpper = scene.HasZone("LOC05");
+            bool hadService = scene.HasZone("LOC09");
+            RenderTexture shotRt = null;
+
+            if (scene.IsAdditiveMode)
+            {
+                if (!hadUpper) yield return scene.LoadZoneAsync(RegionStreamer.Upper);
+                if (!hadService) yield return scene.LoadZoneAsync(RegionStreamer.Service);
+                yield return null;
+            }
+
+            try
+            {
+                shotRt = new RenderTexture(1280, 720, 24, RenderTextureFormat.ARGB32);
+
+                // P3-Q01: Full canonical CH01 -> CH05 progression through real RealityTransaction (100% Save v7 valid!)
+                var p3Settings = new VisitSettings { volume = 0f, sfxVolume = 1f, ambienceVolume = 0.85f, reduceMotion = false, storyMode = false, captions = true, sfxCaptions = true, hintsEnabled = true, fov = 62f };
+                Apply(casework.Begin(scene.Pad("AP00").position, p3Settings), "P3 seed CH01");
+                scene.interactables?.ResetSessionProps();
+                Apply(casework.TakeMailboxPackage(scene.Pad("AP00").position, equipGateKey: true), "P3 mailbox");
+                yield return WaitForApplied(casework.RecordE10aPartReadAsync(E10aParts.Letter, "LAN_LETTER"), "P3 E10a letter");
+                yield return WaitForApplied(casework.RecordSmsAppointmentViewedAsync(), "P3 E10a sms appt");
+                yield return WaitForApplied(casework.RecordMailboxNoteViewedAsync(), "P3 E10a note");
+                yield return WaitForApplied(casework.RecordE10aPartReadAsync(E10aParts.PostponementSms, "BAY_SMS"), "P3 E10a sms");
+                yield return WaitForApplied(casework.RecordE10aPartReadAsync(E10aParts.PublicReportSummary, "NEWSPAPER"), "P3 E10a news");
+                Apply(casework.OpenGate(scene.Pad("AP00").position, BackpackCatalog.GateKey), "P3 T02");
+                player.Teleport(scene.Pad("AP02"));
+                Apply(casework.AtHub(player.Feet, out _), "P3 R->B");
+                Apply(casework.Board(player.Feet), "P3 T05");
+                player.Teleport(scene.Pad("AP04"));
+                Apply(casework.EnterRoom(player.Feet), "P3 T06");
+                Apply(casework.SubmitF101(FormStatus.Affirmed, null, player.Feet, out _), "P3 F101 Affirmed");
+                player.Teleport(scene.Pad("AP02"));
+                Apply(casework.AtHub(player.Feet, out _), "P3 B->R");
+                player.Teleport(scene.Pad("AP01"));
+                Apply(casework.OutsideAttempt(player.Feet), "P3 T09");
+                player.Teleport(scene.Pad("AP02"));
+                Apply(casework.AtHub(player.Feet, out _), "P3 T10 -> CH02");
+                player.Teleport(scene.Pad("AP04"));
+                Apply(casework.Observe("LIST", player.Feet, "LOC03"), "P3 LIST");
+                Apply(casework.Observe("SOCKETS", player.Feet, "LOC03"), "P3 SOCKETS");
+                Apply(casework.Observe("WHEELS", player.Feet, "LOC03"), "P3 WHEELS");
+                Apply(casework.SolvePz01(player.Feet), "P3 PZ01");
+                Apply(casework.Take(EvidenceRegistry.DrawingFragments[0], player.Feet), "P3 D1");
+                Apply(casework.Take(EvidenceRegistry.DrawingFragments[1], player.Feet), "P3 D2");
+                Apply(casework.Take(EvidenceRegistry.DrawingFragments[2], player.Feet), "P3 D3");
+                Apply(casework.Take(EvidenceRegistry.Drawing, player.Feet), "P3 Drawing");
+                Apply(casework.Take(EvidenceRegistry.Wristband, player.Feet), "P3 Wrist");
+                Apply(casework.Take(EvidenceRegistry.Transfer, player.Feet), "P3 Transfer");
+                Apply(casework.VerifyAn(player.Feet), "P3 VerifyAn");
+                player.Teleport(scene.Pad("AP05"));
+                yield return WaitForApplied(casework.BeginCh03Async(player.Feet), "P3 Begin CH03");
+                Vector3 an03Pos = scene.Pad("AN03").position;
+                Apply(casework.TakeCh03Evidence(EvidenceRegistry.PatientRegister, "LOC07", an03Pos), "P3 E03");
+                Apply(casework.TakeCh03Evidence(EvidenceRegistry.C02CareNote, "LOC07", an03Pos), "P3 C02 note");
+                Apply(casework.TakeCh03Evidence(EvidenceRegistry.C02YarnBag, "LOC07", an03Pos), "P3 C02 bag");
+                Apply(casework.AttemptCh03Pu01("C02", true, an03Pos), "P3 PZ03 C02");
+                Apply(casework.TakeCh03Evidence(EvidenceRegistry.C12UnnamedBox, "LOC07", an03Pos), "P3 C12 box");
+                Apply(casework.Record("CH03-T06", an03Pos, "CH03-CP03"), "P3 CH03-T06");
+                player.Teleport(scene.Pad("AP07"));
+                Apply(casework.CompleteCh03(player.Feet), "P3 Complete CH03");
+                yield return WaitForApplied(casework.BeginCh04Async(), "P3 Begin CH04");
+                yield return WaitForApplied(ChapterFour.Take(transaction, EvidenceRegistry.DutyOrders, "LOC06"), "P3 E02");
+                yield return WaitForApplied(ChapterFour.Take(transaction, EvidenceRegistry.DutyLog, "LOC06"), "P3 E09");
+                yield return WaitForApplied(ChapterFour.Take(transaction, EvidenceRegistry.MeetingTape, "LOC06"), "P3 E06a");
+                yield return WaitForApplied(ChapterFour.PresentMeeting(transaction), "P3 PT01");
+                yield return WaitForApplied(ChapterFour.SetPower(transaction, ChapterFour.Archive | ChapterFour.Service), "P3 PZ05 power");
+                yield return WaitForApplied(ChapterFour.Take(transaction, EvidenceRegistry.MorgueRegister, "LOC10"), "P3 E04");
+                yield return WaitForApplied(ChapterFour.Take(transaction, EvidenceRegistry.LanRecovery, "LOC10"), "P3 E07");
+                yield return WaitForApplied(ChapterFour.MatchRecovery(transaction), "P3 H05");
+                yield return WaitForApplied(casework.RecordAsync("CH04-T06", scene.Pad("AP09").position), "P3 CH04-T06");
+                yield return WaitForApplied(ChapterFour.ReachAn05Handoff(transaction), "P3 Reach AN05");
+                yield return WaitForApplied(ChapterFive.CommitEntryCheckpointAsync(transaction, scene.Pad("AP10").position), "P3 Enter CH05");
+                yield return WaitForApplied(ChapterFive.EnterEvacuationMemoryAsync(transaction, scene.Pad("AP10").position), "P3 Enter CH05 M");
+                yield return WaitForApplied(ChapterFive.SkipEvacuationMemoryAsync(transaction), "P3 CH05 Skip Evac 6/6");
+                yield return WaitForApplied(ChapterFive.FinishEvacuationReturnAsync(transaction, scene.Pad("AP10").position), "P3 CH05 Return R");
+                yield return WaitForApplied(ChapterFive.AcquireBlueprintsAtLoc09Async(transaction), "P3 E05");
+                yield return WaitForApplied(ChapterFive.AttemptPz07OverlayAsync(transaction, true, true), "P3 PZ07");
+                yield return WaitForApplied(ChapterFive.ObserveSealedWallE05bAsync(transaction), "P3 E05b");
+                yield return WaitForApplied(ChapterFive.VerifyH03AndOpenG05Async(transaction), "P3 H03 G05");
+                yield return WaitForApplied(ChapterFive.CommitCh05HandoffAsync(transaction, scene.Pad("AP11").position), "P3 CH05 Handoff");
+                yield return null;
+
+                // Boundary guard: In CH05, LOC12 door MUST be locked and CH06 evidence cannot be granted.
+                Require(scene.TryGetZone("LOC09", out var loc09Zone) && loc09Zone.loc12GateBlocker != null && loc09Zone.loc12GateBlocker.activeSelf,
+                    "P3-Q01 LOC12 Wing C door stays physically sealed before G07");
+                Require(!EvidenceRegistry.Grant(State.Copy(), EvidenceRegistry.EvacFormE01, Reality.R, "LOC08"),
+                    "P3-Q01 CH05 strictly blocks premature CH06 E01 grant");
+
+                // Enter CH06 at LOC08 (AP11) and acquire E06 (paper), E01 (front + flip E01-B), E10b, optional PROP-HD03
+                yield return WaitForApplied(ChapterSix.EnterChapterSixAsync(transaction, scene.Pad("AP11").position), "P3 Enter CH06");
+                Require(State.chapter == "CH06" && State.checkpoint == ChapterSix.CheckpointEntry, "P3-Q01 Entered CH06 at CH06-CP01");
+
+                yield return WaitForApplied(ChapterSix.TakeBoxEvidenceAsync(transaction, EvidenceRegistry.LockOrderPaperE06), "P3 E06 paper");
+                yield return WaitForApplied(ChapterSix.TakeBoxEvidenceAsync(transaction, EvidenceRegistry.EvacFormE01), "P3 E01 front");
+                yield return WaitForApplied(ChapterSix.FlipE01BackAsync(transaction), "P3 E01-B flip");
+                yield return WaitForApplied(ChapterSix.TakeBoxEvidenceAsync(transaction, EvidenceRegistry.BayInventoryE10b), "P3 E10b");
+                yield return WaitForApplied(ChapterSix.TakeBoxEvidenceAsync(transaction, EvidenceRegistry.SponsorContractHd03), "P3 PROP-HD03");
+
+                Require(State.Has(EvidenceRegistry.LockOrderPaperE06) && State.Has(EvidenceRegistry.EvacFormE01) &&
+                        State.Happened(ChapterSix.EvE01BFlipped) && State.Has(EvidenceRegistry.BayInventoryE10b) &&
+                        State.Has(EvidenceRegistry.SponsorContractHd03),
+                    "P3-Q01 Acquired E06 (paper), E01 + E01-B flip, E10b, and optional PROP-HD03");
+
+                // Capture proof 1: 3D PhysicalInspector showing flipped E01-B (AS-05B) back side cleanly
+                var e01FrontTex = Image("Doc_Ch06_E01A_Front");
+                var e01BackTex = Image("Doc_Ch06_E01B_Back");
+                Require(e01FrontTex != null && e01BackTex != null && Image("Doc_Ch06_E06_PaperOrder") != null &&
+                        Image("Doc_Ch06_E10b_BayManifest") != null && Image("Doc_Ch06_HD03_Contract") != null &&
+                        Image("Doc_Ch08_XK12_TransferSlip") != null && Image("Doc_Post_SuspensionNotice") != null,
+                    "P3-Q01 All 7 P3 high-res Vietnamese document PNGs load non-null via Image()");
+                player.Teleport(scene.Pad("AP11"));
+                yield return null;
+                inspector.Open(null, e01FrontTex, 1024f / 1448f, ActiveVolume(),
+                    backTexture: e01BackTex, observationId: EvidenceRegistry.EvacFormE01, standaloneCenter: true);
+                inspector.Flip();
+                inspector.SetInspectAnglesForQA(0f, 0f, 0.36f);
+                for (int f = 0; f < 10; f++) yield return null;
+                if (shotRt != null) SaveFrame(player.Eye, shotRt, "p3-ch06-e01b-flip-3d");
+                inspector.Close();
+
+                // P3-Q02: PZ08 rejection + pass, F101 fair revision preserving firstDecision, H08 provenance, B06 chase, G06 without E08/HD03
+                bool pz08Ok = false;
+                yield return WaitForApplied(ChapterSix.SubmitPz08Async(transaction, true, true, false, out pz08Ok), "P3 PZ08 wrong");
+                Require(!pz08Ok && !State.Happened(ChapterSix.EvPt03Presented), "P3-Q02 PZ08 rejects missing 03:17 vs death-time distinction");
+                yield return WaitForApplied(ChapterSix.SubmitPz08Async(transaction, true, true, true, out pz08Ok), "P3 PZ08 pass");
+                Require(pz08Ok && GateService.H01(State) && GateService.H02Verified(State) && State.Happened(ChapterSix.EvPt03Presented),
+                    "P3-Q02 PZ08 verifies H01, H02 & PT03");
+
+                var origFirst = State.f101.firstDecision;
+                yield return WaitForApplied(ChapterSix.ReviseF101AtAn06Async(transaction, FormStatus.Unverified), "P3 F101 revise at AN06");
+                Require(State.f101.firstDecision == origFirst && State.f101.current == FormStatus.Unverified && State.Happened(ChapterSix.EvF101Reviewed),
+                    "P3-Q02 Fair F101 revision at AN06 preserves f101.firstDecision cleanly");
+
+                yield return WaitForApplied(ChapterSix.VerifyH08ProvenanceAsync(transaction), "P3 H08 verify");
+                Require(GateService.H08(State) && State.Happened(ChapterSix.EvPt05Presented) && State.Happened(ChapterSix.EvAlertB06),
+                    "P3-Q02 H08 verifies provenance (PT05) and arms B06 AS-05-00 alert");
+
+                // Verify G06 does NOT depend on E08 or optional PROP-HD03
+                var withoutHd03 = State.Copy();
+                withoutHd03.evidence.Remove(EvidenceRegistry.SponsorContractHd03);
+                Require(GateService.G06(withoutHd03) && !withoutHd03.Has("E08"),
+                    "P3-Q02 Gate G06 passes strictly without E08 or optional PROP-HD03");
+
+                // Verify CH06 B06 Gatekeeper chase activates on Floor 3 and breaks off at AP12 safe pad
+                orderlyAi?.SyncState(State);
+                Require(orderlyAi != null && orderlyAi.ActiveRole == AIRole.Hunter, "P3-Q02 CH06 B06 activates Gatekeeper pursuit");
+
+                player.Teleport(scene.Pad("AP12"));
+                yield return null;
+                yield return WaitForApplied(ChapterSix.OpenG06AtLoc11Async(transaction, scene.Pad("AP12").position), "P3 Open G06");
+                Require(State.Happened(ChapterSix.EvG06Opened) && State.checkpoint == ChapterSix.CheckpointLoc11Safe,
+                    "P3-Q02 G06 opened cleanly at LOC11 safe zone (AP12)");
+
+                // P3-Q03: CH07 PZ09 6-card timeline (starts 02:58, no E08 circularity) & Memory M Skip Parity -> Non-Exportable E08
+                yield return WaitForApplied(ChapterSeven.EnterChapterSevenAsync(transaction, scene.Pad("AP12").position), "P3 Enter CH07");
+                orderlyAi?.SyncState(State);
+                Require(orderlyAi == null || orderlyAi.ActiveRole == AIRole.None, "P3-Q03 Zero Hunter pursuit in CH07");
+                Require(ChapterSeven.Pz09Cards.Length == 6 && ChapterSeven.Pz09Cards[0].TimeLabel == "02:58",
+                    "P3-Q03 PZ09 has exactly 6 chronological cards starting at 02:58 (excludes 02:50)");
+                Require(!ChapterSeven.ValidatePz09Order(ChapterSeven.Pz09InitialOrder, out _), "P3-Q03 PZ09 rejects scrambled order");
+                yield return WaitForApplied(ChapterSeven.SubmitPz09Async(transaction, new[] { 0, 1, 2, 3, 4, 5 }), "P3 PZ09 solve");
+                Require(State.Happened(ChapterSeven.EvPz09Solved), "P3-Q03 PZ09 solved without requiring E08");
+
+                yield return WaitForApplied(ChapterSeven.EnterMemoryMAsync(transaction, scene.Pad("AP12").position), "P3 Enter CH07 M");
+                yield return WaitForApplied(ChapterSeven.CompleteMemoryMAsync(transaction, scene.Pad("AP12").position, skipped: true), "P3 Skip CH07 M");
+                Require(State.layer == Reality.R && State.checkpoint == ChapterSeven.CheckpointAfterMemory &&
+                        State.Happened(ChapterSeven.EvMemoryMComplete) && !State.Has("E08") &&
+                        State.transcript != null && State.transcript.Count >= 5,
+                    "P3-Q03 CH07 Memory M Skip Parity commits non-exportable E08 transcript in events[]/transcript[] and NEVER R evidence[]");
+
+                // P3-Q04: CH07 PT04 + PZ10 5-Round Mirror Confrontation 3D (persistent bitset, no reset on wrong pair) + G07 Physical Unlock
+                yield return WaitForApplied(ChapterSeven.PresentMirrorPt04Async(transaction), "P3 PT04 mirror");
+                Require(State.Happened(ChapterSeven.EvPt04Presented), "P3-Q04 PT04 presented at tarnished mirror");
+
+                bool rOk = false;
+                yield return WaitForApplied(ChapterSeven.SubmitPz10RoundAsync(transaction, 0, EvidenceRegistry.PatientRegister, EvidenceRegistry.EvacFormE01, out rOk), "P3 PZ10 R1");
+                Require(rOk && ChapterSeven.Pz10SolvedMask(State) == 0b00001, "P3-Q04 PZ10 R1 solved (E03 + E01)");
+
+                yield return WaitForApplied(ChapterSeven.SubmitPz10RoundAsync(transaction, 1, EvidenceRegistry.EvacFormE01, EvidenceRegistry.DutyLog, out rOk), "P3 PZ10 R2 wrong1");
+                yield return WaitForApplied(ChapterSeven.SubmitPz10RoundAsync(transaction, 1, EvidenceRegistry.EvacFormE01, EvidenceRegistry.DutyOrders, out rOk), "P3 PZ10 R2 wrong2");
+                Require(!rOk && ChapterSeven.Pz10SolvedMask(State) == 0b00001 && ChapterSeven.RoundFailCount(State, 1) == 2,
+                    "P3-Q04 PZ10 wrong attempts preserve solved R1 bitset and track 2-strike hint counter");
+
+                yield return WaitForApplied(ChapterSeven.SubmitPz10RoundAsync(transaction, 1, EvidenceRegistry.AsBuilt2004, EvidenceRegistry.SealedWallPhoto, out rOk), "P3 PZ10 R2");
+                Require(rOk, "P3-Q04 PZ10 R2 solved (E05 + E05b)");
+                yield return WaitForApplied(ChapterSeven.SubmitPz10RoundAsync(transaction, 2, EvidenceRegistry.DutyOrders, EvidenceRegistry.DutyLog, out rOk), "P3 PZ10 R3");
+                Require(rOk, "P3-Q04 PZ10 R3 solved (E02 + E09)");
+                yield return WaitForApplied(ChapterSeven.SubmitPz10RoundAsync(transaction, 3, EvidenceRegistry.DutyOrders, EvidenceRegistry.NonExportableTraceE08, out rOk), "P3 PZ10 R4");
+                Require(rOk && ChapterSeven.Pz10SolvedCount(State) == 4, "P3-Q04 PZ10 R4 solved (E02 + E08 non-exportable)");
+
+                // Capture proof 2: DiegeticMirrorConfrontation3D at 4/5 cracks (vivid CTCC/TarnishedMirror fractures + bolts!)
+                Require(mirrorConfront3D != null, "P3-Q04 DiegeticMirrorConfrontation3D initialized");
+                mirrorConfront3D.Open(ChapterSeven.Pz10SolvedMask(State), pt04Presented: true, ActiveVolume());
+                mirrorConfront3D.SyncState(ChapterSeven.Pz10SolvedMask(State), pt04Presented: true, triggerCrackPulse: false);
+                yield return null;
+                yield return null;
+                Require(mirrorConfront3D.IsOpen && mirrorConfront3D.SolvedCount == 4 && mirrorConfront3D.CurrentCrackLevel >= 3.9f,
+                    $"P3-Q04 Mirror 3D displays 4/5 fractures (crack={mirrorConfront3D.CurrentCrackLevel:F1})");
+                if (shotRt != null) SaveFrame(player.Eye, shotRt, "p3-ch07-mirror-pz10");
+                mirrorConfront3D.Close();
+
+                yield return WaitForApplied(ChapterSeven.SubmitPz10RoundAsync(transaction, 4, EvidenceRegistry.EvacFormE01, EvidenceRegistry.MorgueRegister, out rOk), "P3 PZ10 R5");
+                Require(rOk && ChapterSeven.Pz10SolvedMask(State) == 0b11111 && State.Happened(ChapterSeven.EvPz10Solved),
+                    "P3-Q04 PZ10 5/5 solved (E01 + E04) shattering Layer B firewall");
+
+                yield return WaitForApplied(ChapterSeven.PickupSymbolicKeyAndOpenG07Async(transaction, scene.Pad("AP12").position), "P3 G07 unlock");
+                yield return null;
+                Require(GateService.G07(State) && loc09Zone.loc12GateBlocker != null && !loc09Zone.loc12GateBlocker.activeSelf,
+                    "P3-Q04 Symbolic Key unlocks G07 and physically disables LOC12 Wing C door blocker");
+
+                // P3-Q05: CH08 LOC12 12-Bed Ward, PT06 auto PROP-XK12 (without fake 3D inspect), Lan dialogue -> CH08-CP02
+                yield return WaitForApplied(ChapterEight.EnterChapterEightAsync(transaction, scene.Pad("AP13").position), "P3 Enter CH08");
+                orderlyAi?.SyncState(State);
+                Require(orderlyAi == null || orderlyAi.ActiveRole == AIRole.None, "P3-Q05 Zero Hunter pursuit in CH08 LOC12");
+                Require(!State.PatientIdentityVerified("C12") && ChapterEight.DisplayBedLabel(State, "C12").Contains("Chưa xác định"),
+                    "P3-Q05 C12 stays permanently anonymous outside the 13");
+
+                yield return WaitForApplied(ChapterEight.DiscoverBayBagPt06Async(transaction, inspectedIn3D: false), "P3 PT06 Bay bag");
+                Require(State.Happened(ChapterEight.EvPt06Presented) &&
+                        State.Has(EvidenceRegistry.TransferSlipXk12) &&
+                        !State.Happened(ChapterEight.EvXk12Inspected3D),
+                    "P3-Q05 B02 auto-collects PROP-XK12 into physical R manifest without falsely flagging optional 3D inspect");
+
+                yield return WaitForApplied(ChapterEight.CompleteLanDialogueAsync(transaction, scene.Pad("AP13").position), "P3 Lan B03 -> CP02");
+                Require(State.checkpoint == ChapterEight.CheckpointBeforeChoice && State.Happened(ChapterEight.EvLanDialogueDone),
+                    "P3-Q05 B03 Lan dialogue commits durable CH08-CP02 replay checkpoint");
+
+                // Capture proof 3: Quiet LOC12 Wing C 12-bed ward looking toward AN08 desk & warm Lan silhouette
+                player.Teleport(new Vector3(26.5f, -3.4f, 42.0f), Quaternion.Euler(0f, 92f, 0f));
+                yield return null;
+                yield return null;
+                if (shotRt != null) SaveFrame(player.Eye, shotRt, "p3-ch08-loc12-beds");
+
+                // P3-Q06: All 4 Endings Matrix + Export Manifest + WR05 G08 Gate + CH08-CP02 Replay preservation
+                yield return WaitForApplied(ChapterEight.CommitEndingAsync(transaction, scene.Pad("AP13").position, EndingId.END01, 0), "P3 END01");
+                var m1 = ChapterEight.BuildExportManifest(State, EndingId.END01, 0);
+                Require(GateService.G08(State) && ChapterEight.CurrentEnding(State) == EndingId.END01 &&
+                        !ChapterEight.CanPlayPostCredit(State) && m1.PlayerSubmittedPhysicalItems.Count == 0 &&
+                        m1.BayIndependentOutsideItems.Count == 2,
+                    "P3-Q06 END01 commits cleanly, blocks Post-Credit, keeps Bay independent copy");
+
+                yield return WaitForApplied(ChapterEight.ReplayFromAn08CheckpointAsync(transaction, scene.Pad("AP13").position), "P3 Replay CP02 (2)");
+                Require(!GateService.G08(State) && State.Has(EvidenceRegistry.TransferSlipXk12) && State.f101.firstDecision == origFirst,
+                    "P3-Q06 Replay from CH08-CP02 preserves all evidence & F101 history");
+                yield return WaitForApplied(ChapterEight.CommitEndingAsync(transaction, scene.Pad("AP13").position, EndingId.END02, 13), "P3 END02");
+                Require(ChapterEight.CurrentEnding(State) == EndingId.END02 && !ChapterEight.CanPlayPostCredit(State),
+                    "P3-Q06 END02 commits cleanly & strictly excludes Post-Credit");
+
+                yield return WaitForApplied(ChapterEight.ReplayFromAn08CheckpointAsync(transaction, scene.Pad("AP13").position), "P3 Replay CP02 (3)");
+                yield return WaitForApplied(ChapterEight.CommitEndingAsync(transaction, scene.Pad("AP13").position, EndingId.END03, 13), "P3 END03");
+                var m3 = ChapterEight.BuildExportManifest(State, EndingId.END03, 13);
+                bool m3HasE01B = m3.PlayerSubmittedPhysicalItems.Exists(x => x.Contains("E01-B"));
+                bool m3HasXk12 = m3.PlayerSubmittedPhysicalItems.Exists(x => x.Contains("PROP-XK12"));
+                bool m3HasE08 = m3.PlayerSubmittedPhysicalItems.Exists(x => x.Contains("E08"));
+                Require(ChapterEight.CurrentEnding(State) == EndingId.END03 && !ChapterEight.CanPlayPostCredit(State) &&
+                        !m3.IncludesSignedStatement && m3HasE01B && m3HasXk12 && !m3HasE08,
+                    "P3-Q06 END03 Export Manifest contains E01-B & PROP-XK12, excludes E08 & statement, blocks Post-Credit");
+
+                yield return WaitForApplied(ChapterEight.ReplayFromAn08CheckpointAsync(transaction, scene.Pad("AP13").position), "P3 Replay CP02 (4)");
+                yield return WaitForApplied(ChapterEight.CommitEndingAsync(transaction, scene.Pad("AP13").position, EndingId.END04, 13), "P3 END04");
+                var m4 = ChapterEight.BuildExportManifest(State, EndingId.END04, 13);
+                bool m4HasE01B = m4.PlayerSubmittedPhysicalItems.Exists(x => x.Contains("E01-B"));
+                bool m4HasXk12 = m4.PlayerSubmittedPhysicalItems.Exists(x => x.Contains("PROP-XK12"));
+                bool m4HasE08 = m4.PlayerSubmittedPhysicalItems.Exists(x => x.Contains("E08"));
+                Require(ChapterEight.CurrentEnding(State) == EndingId.END04 && ChapterEight.CanPlayPostCredit(State) &&
+                        m4.IncludesSignedStatement && m4HasE01B && m4HasXk12 && !m4HasE08,
+                    "P3-Q06 END04 unlocks exclusive Post-Credit, includes E01-B + PROP-XK12 + signed statement, strictly 0 E08");
+
+                var wr05Allow = Wr05ExitBoundaryFilter.Evaluate(new Vector3(4f, 0f, -18.5f), new Vector3(0f, 0f, -5.0f),
+                    t09Happened: true, g08Open: GateService.G08(State));
+                Require(!wr05Allow.Blocked, "P3-Q06 WR05 outer gate boundary cleanly releases once CH08 opens G08");
+
+                // P3-Q07: Exclusive END04 Post-Credit capture + Save Schema v7 Round-Trip
+                yield return WaitForApplied(ChapterEight.RecordPostCreditAsync(transaction, skipped: false), "P3 Post-Credit END04");
+                Require(State.Happened(ChapterEight.EvPostCreditWatched), "P3-Q07 END04 Post-Credit Cơ sở 02 recorded");
+
+                inspector.Open(null, Image("Doc_Post_SuspensionNotice"), 1024f / 1448f, ActiveVolume(),
+                    observationId: "POST_SUSPENSION_NOTICE", standaloneCenter: true);
+                inspector.SetInspectAnglesForQA(0f, 0f, 0.36f);
+                for (int f = 0; f < 10; f++) yield return null;
+                if (shotRt != null) SaveFrame(player.Eye, shotRt, "p3-post-facility02");
+                inspector.Close();
+
+                saves.Write(SaveSlot.Auto, State);
+                var readRes = saves.Read(SaveSlot.Auto, out var reloaded);
+                Require(readRes == SaveRead.Valid && reloaded != null && reloaded.schemaVersion == 7 && reloaded.chapter == "CH08" &&
+                        GateService.G08(reloaded) && !reloaded.Has("E08") && reloaded.Has(EvidenceRegistry.TransferSlipXk12),
+                    "P3-Q07 Save Schema v7 round-trip persists CH08 G08 + PROP-XK12 cleanly with 0 E08 leak");
+
+                // P3-Q08: SceneAnchorRegistry P3 anchors + DEC-VO-01 0 non-VO leak invariant
+                int p3AnchorsFound = 0;
+                foreach (var aid in new[]
+                {
+                    SceneAnchorIds.An06BayBox, SceneAnchorIds.An07WingCDoor, SceneAnchorIds.Ch07Mirror,
+                    SceneAnchorIds.Ch07MemoryWindow, SceneAnchorIds.An08FinalDesk, SceneAnchorIds.Ch08BayBag,
+                    SceneAnchorIds.Ch08LanEcho, SceneAnchorIds.AiCh06ChaseL3, SceneAnchorIds.AiCh06ChaseB1
+                })
+                {
+                    if (scene.TryGetAnchor(aid, out _, out _)) p3AnchorsFound++;
+                }
+                Require(p3AnchorsFound == 9, $"P3-Q08 All 9 new CH06-CH08 SceneAnchors resolved from ZoneRegions (got {p3AnchorsFound}/9)");
+                Require(voice != null && voice.NonVoAudioPlayCount == 0 && Investigation.Schema == 7 && State.schemaVersion == 7,
+                    $"P3-Q08 DEC-VO-01 0 non-VO leak & Save Schema v7 intact (nonVo={voice?.NonVoAudioPlayCount}, ver={State.schemaVersion})");
+
+                verification.Add("P3-FINALE-Q01..Q08 PASS: CH06 (E06 paper, E01-A/B 3D flip, PROP-HD03 FS24, E10b, PZ08 H01/H02/03:17, fair F101 revision, H08 PT05, B06 chase, G06 w/o E08/HD03), CH07 (PZ09 6-card 02:58, Memory M skip parity -> non-exportable E08, PT04 + 3D TarnishedMirror PZ10 5/5 bitset, G07 physical LOC12 unlock), CH08 (12 beds, C12 anonymous, PT06 auto PROP-XK12, CH08-CP02 replay, END01-END04 Export Manifests, WR05 G08 release), exclusive END04 Post-Credit (Cơ sở 02), Save v7 round-trip, and DEC-VO-01 0 non-VO leak.");
+            }
+            finally
+            {
+                if (shotRt != null) Destroy(shotRt);
+                inspector?.Close();
+                mirrorConfront3D?.Close();
+                voice?.SetLanMotif(false);
+                scene?.atmosphere?.SetFinaleRepriseOverride(false);
+                CloseModal();
+                orderlyAi?.ResetForLoad();
+                Apply(transaction.Commit(savedBefore, savedPos, warp: false, geometryChanges: true), "P3 restore state");
+                player.Teleport(savedPos, Quaternion.identity);
+                player.RestoreBattery(savedBefore.torchSeconds);
+                Require(State.chapter == savedBefore.chapter && State.layer == savedBefore.layer, "P3 restored clean state");
+            }
+            if (scene.IsAdditiveMode)
+            {
+                if (!hadService && scene.HasZone("LOC09")) yield return scene.UnloadZoneAsync(RegionStreamer.Service);
+                if (!hadUpper && scene.HasZone("LOC05")) yield return scene.UnloadZoneAsync(RegionStreamer.Upper);
+            }
+        }
+
+        /// <summary>
+        /// DEC-V47-F101-REBIRTH-01 ("Nghi lễ Bàn giao / The Complicity Clipboard") End-to-End Suite (F101-V47-Q01..Q06):
+        /// Verifies all 6 redesign pillars on real 3D surfaces &amp; captures 4 crisp 1080p visual evidence frames:
+        ///   - Pillar 1: 3/4 Live Ward 101 framing facing Bed 4 + [RMB]/[V] Shoulder Peek lowering.
+        ///   - Pillar 2: Zero A/B/C quiz zones, physical wooden tool tray (1-5), equal-step neutral A/B stamps.
+        ///   - Pillar 3: Real paper-to-paper AS-05B clipping, red contradiction bridge + 3D paperclip, 2-slot handwritten
+        ///     clinical margin note mapping 1-to-1 to all 5 HypothesisService.F101Claims IDs (0 checkboxes / 0 5-option quiz).
+        ///   - Pillar 4: Manual drag/hold cursive signing pausing mid-stroke on release, 0.4s phantom "07:40 · AS-05-00"
+        ///     watermark bleed on Branch A, AS-05 somatic hand tremor on Branch C (0 in ReducedMotion), hold-to-stamp commit.
+        ///   - Pillar 5: Authentic EX01 graphite margin digits (03:17) directly on F101 upper-right margin.
+        ///   - Pillar 6: Unified CH02 3D ink-scar revision + CH06 Director's Desk side-by-side E01-B (07:40) mirror!
+        /// </summary>
+        private IEnumerator VerifyF101RebirthV47Suite()
+        {
+            var savedBefore = State.Copy();
+            var savedPos = player.Feet;
+            bool hadUpper = scene.IsAdditiveMode && scene.HasZone("LOC05");
+            bool hadService = scene.IsAdditiveMode && scene.HasZone("LOC09");
+            bool wasEyeEnabled = player?.Eye != null && player.Eye.enabled;
+            bool canCapture = SystemInfo.graphicsDeviceType != GraphicsDeviceType.Null && !string.IsNullOrEmpty(qaFolder);
+
+            // Drain any lingering async saves / dialogue coroutines from prior suites & re-enable live 3D camera!
+            float drainEnd = Time.realtimeSinceStartup + 3f;
+            while ((busy || savingDialogue || streaming) && Time.realtimeSinceStartup < drainEnd) yield return null;
+            CloseModal();
+            inspector?.Close();
+            ui?.Fade(0f);
+            ui?.ClearTransientMessages();
+            if (player?.Eye != null) player.Eye.enabled = true;
+            yield return null;
+
+            try
+            {
+                // 1) Verify deterministic 1-to-1 clinical 2-slot note mapping to ALL 5 HypothesisService claims!
+                Require(ResolveClaimFromClinicalNote(1, 1) == HypothesisService.ClaimUnreliableZero, "V47-Q03 (1,1) -> ClaimUnreliableZero");
+                Require(ResolveClaimFromClinicalNote(2, 1) == HypothesisService.ClaimPatientPresent, "V47-Q03 (2,1) -> ClaimPatientPresent");
+                Require(ResolveClaimFromClinicalNote(3, 1) == HypothesisService.ClaimClericalOk, "V47-Q03 (3,1) -> ClaimClericalOk");
+                Require(ResolveClaimFromClinicalNote(1, 2) == HypothesisService.ClaimFalsification, "V47-Q03 (1,2) -> ClaimFalsification");
+                Require(ResolveClaimFromClinicalNote(1, 3) == HypothesisService.ClaimBlankSignature, "V47-Q03 (1,3) -> ClaimBlankSignature");
+
+                // 2) Stage CH01 Layer B inside Room 101 (AP04) with real observations & SpatialFieldVerified Bed 4 link
+                var v47Settings = new VisitSettings { volume = 0f, reduceMotion = false, captions = true, textScale = 1.0f, fov = 62f };
+                Apply(casework.Begin(scene.Pad("AP00").position, v47Settings), "V47 begin");
+                scene.interactables?.ResetSessionProps();
+                Apply(casework.TakeMailboxPackage(player.Feet, equipGateKey: true), "V47 mailbox");
+                yield return WaitForApplied(casework.RecordE10aPartReadAsync(E10aParts.Letter, "LAN_LETTER"), "V47 E10a letter");
+                yield return WaitForApplied(casework.RecordSmsAppointmentViewedAsync(), "V47 E10a sms appt");
+                yield return WaitForApplied(casework.RecordMailboxNoteViewedAsync(), "V47 E10a note");
+                yield return WaitForApplied(casework.RecordE10aPartReadAsync(E10aParts.PostponementSms, "BAY_SMS"), "V47 E10a sms");
+                yield return WaitForApplied(casework.RecordE10aPartReadAsync(E10aParts.PublicReportSummary, "NEWSPAPER"), "V47 E10a news");
+                Apply(casework.OpenGate(player.Feet, BackpackCatalog.GateKey), "V47 gate");
+                player.Teleport(scene.Pad("AP02"));
+                Apply(casework.AtHub(player.Feet, out _), "V47 R->B");
+                Apply(casework.Board(player.Feet), "V47 board");
+                player.Teleport(scene.Pad("AP04"));
+                Apply(casework.EnterRoom(player.Feet), "V47 enter 101");
+                Apply(casework.Observe(ObservationRegistry.F101Sheet, player.Feet, "LOC03"), "V47 obs F101");
+                Apply(casework.Observe(ObservationRegistry.Bed4Traces, player.Feet, "LOC03"), "V47 obs Bed4Traces");
+                Apply(casework.Observe(ObservationRegistry.Bed4Card, player.Feet, "LOC03"), "V47 obs AS-05B");
+                Apply(casework.Observe(ObservationRegistry.Bed2Transfer, player.Feet, "LOC03"), "V47 obs Bed2");
+                Apply(casework.Observe(ObservationRegistry.Bed3Meds, player.Feet, "LOC03"), "V47 obs Bed3");
+                Apply(casework.Observe(ObservationRegistry.StoppedClock0317, player.Feet, "LOC02"), "V47 obs clock");
+                Apply(casework.Observe(ObservationRegistry.ShiftGuide, player.Feet, "STAFF"), "V47 obs shift guide");
+                yield return WaitForApplied(casework.MarkObservationDetailAsync(ObservationRegistry.Bed4Card, CorroborationService.RakingDetailId, flippedBack: true), "V47 raking");
+                yield return WaitForApplied(casework.ToggleF101MarkAsync(ObservationRegistry.Bed4Card, F101Annotations.Receiver), "V47 mark AS-05B");
+                Apply(casework.SetF101LinkSpatial(
+                    new EvidenceAnnotation(ObservationRegistry.Bed4Card, F101Annotations.Receiver),
+                    new EvidenceAnnotation(ObservationRegistry.Bed4Traces, F101Annotations.TraceGroup),
+                    new Vector3(11.10f, 0.015f, 3.60f)), "V47 spatial Bed4 link");
+
+                // 3) Open live 3/4 Ward 101 F101 clipboard & verify zero quiz zones + live Bed-4 facing!
+                an02LargePrint = false;
+                OpenAn02Clipboard3D();
+                player.Eye.transform.SetPositionAndRotation(an02CamTargetPos, an02CamTargetRot);
+                an02Surface.UpdateAnchorForCamera(an02CamTargetPos, an02CamTargetRot);
+                RenderAn02DirectSurface3D();
+                RefreshControls();
+                Require(IsAn02DirectSurfaceActive && An02CurrentMode == An02PresentationMode.Ward101Handheld,
+                    "V47-Q01: F101 v2.0 opens in live 3/4 Ward 101 handheld framing");
+                Require(Vector3.Dot(an02CamTargetRot * Vector3.forward, (Ward101Bed4LookTarget - an02CamTargetPos).normalized) > 0.85f,
+                    "V47-Q01: Camera faces EAST into live Room 101 toward Bed 4 curtain (not flat dead wall!)");
+                Require(!an02Surface.TriggerZoneById("OPT_A") && !an02Surface.TriggerZoneById("OPT_B") && !an02Surface.TriggerZoneById("OPT_C"),
+                    "V47-Q02: Zero legacy multiple-choice A/B/C quiz zones on F101 surface");
+
+                // 4) Pillar 3 & 5: Clip real AS-05B, mark 0, bridge red contradiction, fill 2-slot note, write EX01 03:17!
+                Require(an02Surface.TriggerZoneById("TOOL_RED_PENCIL"), "V47 pick Red Audit Pencil");
+                Require(an02Surface.TriggerZoneById("MARK_ZERO"), "V47 circle 0 on F101");
+                yield return Until(() => !busy && State.f101Annotations.MarkedHotspot(ObservationRegistry.F101Sheet) == F101Annotations.Zero, "V47 zero marked");
+                Require(an02Surface.TriggerZoneById("CLIP_" + ObservationRegistry.Bed4Card) && An02ClippedDocumentId == ObservationRegistry.Bed4Card,
+                    "V47-Q03: Real scanned AS-05B clipped beside F101");
+                Require(an02Surface.TriggerZoneById("LINK_CONTRADICTION") && An02ContradictionBridged,
+                    "V47-Q03: Red contradiction arrow + 3D metal paperclip snap F101 <-> AS-05B");
+                Require(an02Surface.TriggerZoneById("NOTE_SCOPE") && an02Surface.TriggerZoneById("NOTE_VERDICT"),
+                    "V47-Q03: 2-slot handwritten clinical note set to disciplined claim");
+                ex01Digits[0] = 0; ex01Digits[1] = 3; ex01Digits[2] = 1; ex01Digits[3] = 7;
+                SubmitAn02Ex01Timecode();
+                yield return Until(() => !busy && CorroborationService.IsCorroborated(State), "V47-Q05 EX01 graphite 03:17 committed");
+                an02Surface.SetCaptureDemoPose(MinhSigningHandController.ActionMode.HoverPen, 0.5f);
+                RenderAn02DirectSurface3D();
+                ui.Hide3DHotspotMarkers();
+                ui.ClearTransientMessages();
+                if (canCapture)
+                {
+                    yield return null;
+                    yield return null;
+                    yield return CaptureQaShot("f101-v2-live-ward-audit");
+                }
+                an02Surface.SigningHand?.ReleaseCaptureLock();
+
+                // 5) Pillar 1: Shoulder Peek ([RMB]/[V]) smoothly lowers clipboard revealing live Bed 4 curtain!
+                an02PeekToggled = true;
+                an02Surface.SetPeekTarget(1f);
+                for (int i = 0; i < 20; i++)
+                {
+                    TickAn02Clipboard3D();
+                    yield return null;
+                }
+                Require(IsAn02ShoulderPeekActive && an02Surface.CurrentPeekBlend > 0.70f,
+                    $"V47-Q01: Shoulder Peek lowers clipboard smoothly (blend={an02Surface.CurrentPeekBlend:F2})");
+                ui.ClearTransientMessages();
+                if (canCapture)
+                {
+                    yield return null;
+                    yield return CaptureQaShot("f101-v2-shoulder-peek");
+                }
+                an02PeekToggled = false;
+                an02Surface.SetPeekTarget(0f);
+                for (int i = 0; i < 20; i++)
+                {
+                    TickAn02Clipboard3D();
+                    yield return null;
+                }
+
+                // 6) Pillar 4: Branch C AS-05 somatic hand tremor (non-zero in normal motion, 0 in ReducedMotion) + mid-stroke pause!
+                Require(an02Surface.TriggerZoneById("TOOL_STAMP_C") && reportDraft.Decision == FormStatus.Refuted,
+                    "V47-Q04: Wooden Stamp C arms Branch C refutation");
+                AdvanceManualSignature(0.42f, true);
+                TickAn02AtmosphericEffects(0.05f);
+                Require(An02ManualSignProgress >= 0.40f && !an02SignComplete && !GateService.G01(State),
+                    "V47-Q04: Releasing drag/hold pauses signature mid-stroke without committing G01");
+                Require(an02Surface.SigningHand == null || an02Surface.SigningHand.SomaticTremor01 > 0.35f,
+                    "V47-Q04: Branch C triggers AS-05 firewall somatic hand tremor");
+                an02Surface.SigningHand?.SetReducedMotion(true);
+                Require(an02Surface.SigningHand == null || an02Surface.SigningHand.SomaticTremor01 <= 0.001f,
+                    "V47-Q04: ReducedMotion strictly zeroes somatic hand tremor");
+                an02Surface.SigningHand?.SetReducedMotion(false);
+
+                // 7) Pillar 4 (Branch A): Switch to Stamp A -> partial sign crosses 0.55 -> triggers 0.4s phantom "07:40 · AS-05-00" bleed -> commit!
+                Require(an02Surface.TriggerZoneById("TOOL_STAMP_A") && reportDraft.Decision == FormStatus.Affirmed,
+                    "V47-Q02: Wooden Stamp A arms Branch A");
+                AdvanceManualSignature(0.68f, true);
+                Require(An02Phantom0740Triggered && an02Phantom0740Timer > 0.15f,
+                    "V47-Q04: Branch A signing triggers fleeting 0.4s phantom '07:40 · AS-05-00' watermark bleed");
+                an02Phantom0740Timer = 0.21f; // Peak visibility of fleeting 07:40 watermark during capture frame!
+                an02Surface.SetCaptureDemoPose(MinhSigningHandController.ActionMode.CursiveSign, 0.68f);
+                RenderAn02DirectSurface3D();
+                ui.Hide3DHotspotMarkers();
+                ui.ClearTransientMessages();
+                if (canCapture)
+                {
+                    yield return null;
+                    yield return null;
+                    yield return CaptureQaShot("f101-v2-branch-a-phantom0740");
+                }
+                an02Surface.SigningHand?.ReleaseCaptureLock();
+                AdvanceManualSignature(0.40f, true);
+                Require(an02SignComplete, "V47-Q04: Completing manual cursive signature arms wooden stamp hold");
+                CompleteManualStampNow();
+                yield return Until(() => !busy && !savingDialogue && !IsAn02Clipboard3DActive && State.f101.revision == 1 && State.f101.firstDecision == FormStatus.Affirmed,
+                    "V47-Q04: Branch A stamp commits Revision 1 cleanly with G01 open");
+
+                // 8) Pillar 6 (CH02): Real canonical CH01 -> CH02 progression (100% AtomicSaves.Valid!) & verify unified 3D F101 with Revision 1 ink scar!
+                player.Teleport(scene.Pad("AP02"));
+                Apply(casework.AtHub(player.Feet, out _), "V47 B->R");
+                player.Teleport(scene.Pad("AP01"));
+                Apply(casework.OutsideAttempt(player.Feet), "V47 T09");
+                player.Teleport(scene.Pad("AP02"));
+                Apply(casework.AtHub(player.Feet, out _), "V47 T10 -> CH02");
+                player.Teleport(scene.Pad("AP04"));
+                Apply(casework.SwitchIn101(player.Feet), "V47 CH02 R->B");
+                Form();
+                Require(State.chapter == "CH02" && IsAn02DirectSurfaceActive && An02CurrentMode == An02PresentationMode.Ward101Handheld,
+                    "V47-Q06: CH02 F101 revision uses unified 3D clipboard with Revision 1 ink scar (zero legacy 2D Notebook form)");
+                ExitAn02Clipboard3D(clearDraft: true);
+
+                // 9) Pillar 6 (CH06): Canonical CH02 -> CH06 progression -> LOC08 AN06 3D Side-by-Side E01-B (07:40) mirror & A -> B revision!
+                if (scene.IsAdditiveMode)
+                {
+                    if (!scene.HasZone("LOC05")) yield return scene.LoadZoneAsync(RegionStreamer.Upper);
+                    if (!scene.HasZone("LOC09")) yield return scene.LoadZoneAsync(RegionStreamer.Service);
+                    yield return null;
+                }
+                Apply(casework.SwitchIn101(player.Feet), "V47 CH02 B->R");
+                Apply(casework.Observe("LIST", player.Feet, "LOC03"), "V47 LIST");
+                Apply(casework.Observe("SOCKETS", player.Feet, "LOC03"), "V47 SOCKETS");
+                Apply(casework.Observe("WHEELS", player.Feet, "LOC03"), "V47 WHEELS");
+                Apply(casework.SolvePz01(player.Feet), "V47 PZ01");
+                Apply(casework.Take(EvidenceRegistry.DrawingFragments[0], player.Feet), "V47 D1");
+                Apply(casework.Take(EvidenceRegistry.DrawingFragments[1], player.Feet), "V47 D2");
+                Apply(casework.Take(EvidenceRegistry.DrawingFragments[2], player.Feet), "V47 D3");
+                Apply(casework.Take(EvidenceRegistry.Drawing, player.Feet), "V47 Drawing");
+                Apply(casework.Take(EvidenceRegistry.Wristband, player.Feet), "V47 Wrist");
+                Apply(casework.Take(EvidenceRegistry.Transfer, player.Feet), "V47 Transfer");
+                Apply(casework.VerifyAn(player.Feet), "V47 VerifyAn");
+                player.Teleport(scene.Pad("AP05"));
+                yield return WaitForApplied(casework.BeginCh03Async(player.Feet), "V47 Begin CH03");
+                Vector3 an03Pos = scene.Pad("AN03").position;
+                Apply(casework.TakeCh03Evidence(EvidenceRegistry.PatientRegister, "LOC07", an03Pos), "V47 E03");
+                Apply(casework.TakeCh03Evidence(EvidenceRegistry.C02CareNote, "LOC07", an03Pos), "V47 C02 note");
+                Apply(casework.TakeCh03Evidence(EvidenceRegistry.C02YarnBag, "LOC07", an03Pos), "V47 C02 bag");
+                Apply(casework.AttemptCh03Pu01("C02", true, an03Pos), "V47 PZ03 C02");
+                Apply(casework.TakeCh03Evidence(EvidenceRegistry.C12UnnamedBox, "LOC07", an03Pos), "V47 C12 box");
+                Apply(casework.Record("CH03-T06", an03Pos, "CH03-CP03"), "V47 CH03-T06");
+                player.Teleport(scene.Pad("AP07"));
+                Apply(casework.CompleteCh03(player.Feet), "V47 Complete CH03");
+                yield return WaitForApplied(casework.BeginCh04Async(), "V47 Begin CH04");
+                yield return WaitForApplied(ChapterFour.Take(transaction, EvidenceRegistry.DutyOrders, "LOC06"), "V47 E02");
+                yield return WaitForApplied(ChapterFour.Take(transaction, EvidenceRegistry.DutyLog, "LOC06"), "V47 E09");
+                yield return WaitForApplied(ChapterFour.Take(transaction, EvidenceRegistry.MeetingTape, "LOC06"), "V47 E06a");
+                yield return WaitForApplied(ChapterFour.PresentMeeting(transaction), "V47 PT01");
+                yield return WaitForApplied(ChapterFour.SetPower(transaction, ChapterFour.Archive | ChapterFour.Service), "V47 PZ05 power");
+                yield return WaitForApplied(ChapterFour.Take(transaction, EvidenceRegistry.MorgueRegister, "LOC10"), "V47 E04");
+                yield return WaitForApplied(ChapterFour.Take(transaction, EvidenceRegistry.LanRecovery, "LOC10"), "V47 E07");
+                yield return WaitForApplied(ChapterFour.MatchRecovery(transaction), "V47 H05");
+                yield return WaitForApplied(casework.RecordAsync("CH04-T06", scene.Pad("AP09").position), "V47 CH04-T06");
+                yield return WaitForApplied(ChapterFour.ReachAn05Handoff(transaction), "V47 Reach AN05");
+                yield return WaitForApplied(ChapterFive.CommitEntryCheckpointAsync(transaction, scene.Pad("AP10").position), "V47 Enter CH05");
+                yield return WaitForApplied(ChapterFive.EnterEvacuationMemoryAsync(transaction, scene.Pad("AP10").position), "V47 Enter CH05 M");
+                yield return WaitForApplied(ChapterFive.SkipEvacuationMemoryAsync(transaction), "V47 Skip Evac 6/6");
+                yield return WaitForApplied(ChapterFive.FinishEvacuationReturnAsync(transaction, scene.Pad("AP10").position), "V47 CH05 Return R");
+                yield return WaitForApplied(ChapterFive.AcquireBlueprintsAtLoc09Async(transaction), "V47 E05");
+                yield return WaitForApplied(ChapterFive.AttemptPz07OverlayAsync(transaction, true, true), "V47 PZ07");
+                yield return WaitForApplied(ChapterFive.ObserveSealedWallE05bAsync(transaction), "V47 E05b");
+                yield return WaitForApplied(ChapterFive.VerifyH03AndOpenG05Async(transaction), "V47 H03 G05");
+                yield return WaitForApplied(ChapterFive.CommitCh05HandoffAsync(transaction, scene.Pad("AP11").position), "V47 CH05 Handoff");
+                yield return WaitForApplied(ChapterSix.EnterChapterSixAsync(transaction, scene.Pad("AP11").position), "V47 Enter CH06");
+                yield return WaitForApplied(ChapterSix.TakeBoxEvidenceAsync(transaction, EvidenceRegistry.LockOrderPaperE06), "V47 E06 paper");
+                yield return WaitForApplied(ChapterSix.TakeBoxEvidenceAsync(transaction, EvidenceRegistry.EvacFormE01), "V47 E01 front");
+                yield return WaitForApplied(ChapterSix.FlipE01BackAsync(transaction), "V47 E01-B flip");
+                yield return null;
+
+                // Stand inside LOC08 Director's Office facing the Director's Desk / AN06 bay box!
+                player.Teleport(scene.Pad("AP11"));
+                if (scene.TryGetAnchor(SceneAnchorIds.An06BayBox, out var an06BoxPos, out _))
+                {
+                    Vector3 flatDir = an06BoxPos - player.Feet;
+                    flatDir.y = 0f;
+                    if (flatDir.sqrMagnitude > 0.01f)
+                        player.Teleport(player.Feet, Quaternion.LookRotation(flatDir.normalized, Vector3.up));
+                }
+                yield return null;
+                OpenCh06F101Mirror3D();
+                RenderAn02DirectSurface3D();
+                Require(IsAn02DirectSurfaceActive && An02CurrentMode == An02PresentationMode.Ch06DirectorDesk,
+                    "V47-Q06: CH06 AN06 opens 3D Director Desk side-by-side F101 vs E01-B (07:40) mirror");
+                an02Surface.SetCaptureDemoPose(MinhSigningHandController.ActionMode.HoverPen, 0.4f);
+                ui.Hide3DHotspotMarkers();
+                ui.ClearTransientMessages();
+                if (canCapture)
+                {
+                    yield return null;
+                    yield return null;
+                    yield return CaptureQaShot("f101-v2-ch06-e01b-mirror");
+                }
+                an02Surface.SigningHand?.ReleaseCaptureLock();
+                Require(an02Surface.TriggerZoneById("TOOL_STAMP_B"), "V47-Q06 pick Stamp B in CH06 mirror");
+                AdvanceManualSignature(1.0f, true);
+                CompleteManualStampNow();
+                yield return Until(() => !busy && !savingDialogue && State.f101.current == FormStatus.Unverified && State.f101.firstDecision == FormStatus.Affirmed && State.f101.revision == 2,
+                    "V47-Q06: CH06 3D mirror revises F101 A->B preserving immutable firstDecision=Affirmed");
+
+                verification.Add("F101 REBIRTH V47 SUITE PASS: Live 3/4 Ward framing + Shoulder Peek + Wooden Tool Tray (0 A/B/C quiz) + Paper-to-Paper AS-05B red bridge + 2-slot clinical note (5/5 claims) + Manual Sign/Stamp + Phantom 07:40 bleed + AS-05 tremor + EX01 graphite margin + CH02 ink-scar & CH06 E01-B mirror.");
+            }
+            finally
+            {
+                an02Surface?.SigningHand?.ReleaseCaptureLock();
+                ResetAn02ClipboardState();
+                CloseModal();
+                if (player?.Eye != null) player.Eye.enabled = wasEyeEnabled;
+                Apply(transaction.Commit(savedBefore, savedPos, warp: false, geometryChanges: true), "V47 restore state");
+                player.Teleport(savedPos, Quaternion.identity);
+            }
+            if (scene.IsAdditiveMode)
+            {
+                if (!hadService && scene.HasZone("LOC09")) yield return scene.UnloadZoneAsync(RegionStreamer.Service);
+                if (!hadUpper && scene.HasZone("LOC05")) yield return scene.UnloadZoneAsync(RegionStreamer.Upper);
+            }
+        }
+
         private static string JsonEscape(string s) =>
             "\"" + s.Replace("\\", "\\\\").Replace("\"", "\\\"").Replace("\r", "\\r").Replace("\n", "\\n") + "\"";
 
@@ -3552,3 +5055,4 @@ namespace CTCC
         }
     }
 }
+#endif

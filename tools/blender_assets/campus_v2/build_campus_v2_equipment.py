@@ -24,6 +24,8 @@ import sys
 import time
 from pathlib import Path
 
+import bpy
+
 HERE = Path(__file__).resolve().parent
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
@@ -204,15 +206,25 @@ def build_xray_machine():
     for ex in (-0.34, 0.14):
         objs.append(H.cyl(f"TubeCap_{ex:+.2f}", (ex, -0.12, 1.72), (ex + (0.03 if ex > 0 else -0.03), -0.12, 1.72), 0.095, "plastic_black", seg=16))
     objs.append(H.box("Collimator", (-0.10, -0.12, 1.54), (0.18, 0.18, 0.16), "ind_olive_machinery", bevel=0.008))
-    # Curved heavy high-voltage rubber cables drooping from column top to tube head!
+    # Curved heavy high-voltage rubber cables + coil strain springs drooping from column top to tube head!
     for cx in (-0.28, 0.08):
         objs.append(H.pipe(f"HVCable_{cx:+.2f}", [
-            (cx, 0.62, 2.26), (cx, 0.32, 2.02), (cx, 0.05, 1.92), (cx, -0.12, 1.82)
-        ], 0.016, "rubber", res=4))
-    # Patient Bucky Table underneath tube (2.0m x 0.76m x 0.78m)
+            (cx, 0.62, 2.26), (cx, 0.44, 2.12), (cx, 0.22, 1.98), (cx, 0.02, 1.90), (cx, -0.12, 1.82)
+        ], 0.017, "rubber", res=5))
+        objs.append(H.cyl(f"HVBoot_{cx:+.2f}", (cx, -0.12, 1.80), (cx, -0.12, 1.88), 0.026, "brass", seg=10))
+    # Tube head positioning handles + collimator knobs + radiation warning badge
+    for hx in (-0.22, 0.02):
+        objs.append(H.pipe(f"TubeGrip_{hx:+.2f}", [(hx, -0.22, 1.66), (hx, -0.32, 1.66), (hx, -0.32, 1.56), (hx, -0.22, 1.56)], 0.008, "ext_moto_chrome", res=3))
+        objs.append(H.cyl(f"CollimKnob_{hx:+.2f}", (hx + 0.06, -0.21, 1.54), (hx + 0.06, -0.245, 1.54), 0.015, "plastic_black", seg=10))
+    objs.append(H.box("ColumnCounterWeight", (-0.10, 0.72, 1.15), (0.22, 0.14, 0.62), "ind_olive_machinery", bevel=0.008))
+    # Patient Bucky Table underneath tube (2.0m x 0.76m x 0.78m) + foot pedal switch + mat + side rails
     objs.append(H.box("BuckyBase", (0.0, -0.12, 0.36), (1.36, 0.54, 0.72), "enamel_white_clinic", bevel=0.012))
+    objs.append(H.box("BuckyPlinth", (0.0, -0.12, 0.03), (1.42, 0.60, 0.06), "b1_corroded_steel", bevel=0.006))
     objs.append(H.box("BuckyTop", (0.0, -0.12, 0.76), (2.04, 0.76, 0.065), "enamel_white_clinic", bevel=0.010))
-    objs.append(H.box("CassetteTray", (0.0, -0.49, 0.68), (0.48, 0.04, 0.05), "inox_brushed", bevel=0.004))
+    objs.append(H.box("BuckyPad", (0.0, -0.12, 0.805), (1.92, 0.66, 0.028), "clinic_teal_vinyl", bevel=0.008))
+    objs.append(H.box("CassetteTray", (0.0, -0.49, 0.68), (0.50, 0.04, 0.055), "inox_brushed", bevel=0.004))
+    objs.append(H.cyl("CassetteHandle", (-0.12, -0.525, 0.68), (0.12, -0.525, 0.68), 0.009, "ext_moto_chrome", seg=8))
+    objs.append(H.box("FootPedal", (-0.42, -0.62, 0.03), (0.26, 0.16, 0.055), "b1_corroded_steel", bevel=0.006))
     # Protective leaded-steel operator screen with thick yellow-green lead-glass window (at X=+1.35)
     objs.append(H.box("ShieldBot", (1.32, -0.15, 0.56), (0.08, 0.96, 1.12), "ind_olive_machinery", bevel=0.008))
     for sy in (-0.61, 0.31):
@@ -221,6 +233,9 @@ def build_xray_machine():
     pass_objs.append(H.box("LeadGlass", (1.32, -0.15, 1.52), (0.024, 0.82, 0.74), "Glass", bevel=0.0))
     objs.append(H.box("ControlConsole", (1.56, -0.15, 0.52), (0.38, 0.56, 1.04), "enamel_white_clinic", bevel=0.010))
     objs.append(H.box("ConsolePanel", (1.52, -0.15, 1.06), (0.34, 0.52, 0.08), "plastic_black", bevel=0.006, rot=(0, math.radians(-18), 0)))
+    objs.append(H.print_quad("ConsoleFace", (1.50, -0.15, 1.106), (0.30, 0.46), "Z", "print:dials_instruments_atlas", uv_rect=(0.51, 0.51, 0.99, 0.99), facing=1, rot=(0, math.radians(-18), 0)))
+    objs.append(H.pipe("TriggerCord", [(1.62, -0.35, 1.04), (1.72, -0.44, 0.78), (1.76, -0.38, 0.92)], 0.007, "rubber", res=4))
+    objs.append(H.cyl("TriggerSwitch", (1.76, -0.38, 0.92), (1.76, -0.38, 1.02), 0.018, "enamel_red", seg=10))
     return {"Body": objs, "Glass": pass_objs}
 
 
@@ -272,6 +287,10 @@ def build_outpatient_exam_set():
     couch.append(H.box("CouchCross", (0.0, 0.0, 0.26), (1.64, 0.03, 0.03), "enamel_white_clinic", bevel=0.003))
     couch.append(H.box("CouchMatMain", (0.24, 0.0, 0.74), (1.36, 0.66, 0.095), "clinic_teal_vinyl", bevel=0.018))
     couch.append(H.box("CouchMatHead", (-0.68, 0.0, 0.84), (0.54, 0.66, 0.090), "clinic_teal_vinyl", bevel=0.018, rot=(0, math.radians(-22), 0)))
+    # Draped white paper examination sheet + cylindrical bolster pillow + folded green clinic blanket!
+    couch.append(H.box("ExamPaperSheet", (0.12, 0.0, 0.793), (1.16, 0.54, 0.006), "paper", bevel=0.002))
+    couch.append(H.cyl("CouchBolster", (-0.74, -0.24, 0.94), (-0.74, 0.24, 0.94), 0.068, "doctor_blouse", seg=16))
+    couch.append(H.box("FoldedClinicBlanket", (0.72, 0.0, 0.825), (0.34, 0.56, 0.068), "curtain_mint", bevel=0.018))
     couch.append(H.cyl("ExamPaperRoll", (-0.96, -0.28, 0.68), (-0.96, 0.28, 0.68), 0.045, "paper", seg=14))
 
     stool = []
@@ -322,22 +341,34 @@ def build_pharmacy_counter():
         pass_objs.append(H.box(f"PharmGlass_{wx:+.2f}", (wx, -0.26, bot_z + h * 0.5), (1.10, 0.014, h), "Glass", bevel=0.0))
         if abs(wx) > 0.5:
             objs.append(H.box(f"CashTray_{wx:+.2f}", (wx, -0.26, 0.985), (0.38, 0.24, 0.022), "inox_brushed", bevel=0.004))
+            # Teller intercom microphone + open pharmacy dispensing ledger + stamp + prescription basket!
+            objs.append(H.box(f"IntercomBase_{wx:+.2f}", (wx + 0.34, -0.14, 0.99), (0.10, 0.12, 0.032), "plastic_black", bevel=0.004))
+            objs.append(H.pipe(f"IntercomMic_{wx:+.2f}", [(wx + 0.34, -0.14, 1.00), (wx + 0.34, -0.18, 1.14), (wx + 0.30, -0.22, 1.18)], 0.005, "plastic_black", res=3))
+            objs.append(H.box(f"PharmBasket_{wx:+.2f}", (wx - 0.32, 0.08, 1.02), (0.24, 0.18, 0.085), "plastic_blue", bevel=0.006))
+    objs.append(H.box("PharmOpenLedger", (0.0, 0.02, 0.992), (0.40, 0.28, 0.022), "paper", bevel=0.003))
+    objs.append(H.print_quad("PharmLedgerPage", (0.0, 0.02, 1.005), (0.37, 0.25), "Z", "print:dials_instruments_atlas", uv_rect=(0.01, 0.01, 0.49, 0.49), facing=1))
+    objs.append(H.box("PharmStackBoxes", (0.48, 0.08, 1.05), (0.26, 0.22, 0.15), "kraft", bevel=0.005, rot=(0, 0, 0.12)))
     # Rear stocked medicine shelving unit behind counter (Y=+0.95)
     objs.append(H.box("MedRackBack", (0.0, 1.24, 1.08), (3.44, 0.04, 2.16), "enamel_white_clinic", bevel=0.006))
     for rx in (-1.70, -0.56, 0.56, 1.70):
         objs.append(H.box(f"MedRackSide_{rx:+.2f}", (rx, 1.04, 1.08), (0.045, 0.42, 2.16), "enamel_white_clinic", bevel=0.004))
     for sz in (0.18, 0.60, 1.02, 1.44, 1.86, 2.14):
         objs.append(H.box(f"MedShelf_{sz:.2f}", (0.0, 1.04, sz), (3.42, 0.40, 0.032), "enamel_white_clinic", bevel=0.003))
-    # Colorful hospital medicine carton clusters & amber syrup bottles along shelves
-    kinds = ("enamel_white_clinic", "plastic_blue", "bio_green", "enamel_red", "yellow_hazard")
-    for s_idx, sz in enumerate((0.62, 1.04, 1.46, 1.88)):
-        for k in range(12):
-            bx = -1.52 + k * 0.275
+    # Dense varied Vietnamese pharmacy stock: amber syrup bottles, saline bottles, labeled boxes & crates!
+    kinds = ("enamel_white_clinic", "plastic_blue", "bio_green", "enamel_red", "yellow_hazard", "kraft")
+    for s_idx, sz in enumerate((0.20, 0.62, 1.04, 1.46, 1.88)):
+        for k in range(14):
+            bx = -1.56 + k * 0.24
             knd = kinds[(s_idx * 5 + k) % len(kinds)]
-            if k % 3 == 0:
-                objs.append(H.cyl(f"MedBottle_{s_idx}_{k}", (bx, 0.98, sz), (bx, 0.98, sz + 0.16), 0.042, "ext_ceramic_brown", seg=10))
+            if k % 4 == 0:
+                objs.append(H.cyl(f"MedBottle_{s_idx}_{k}", (bx, 0.96, sz), (bx, 0.96, sz + 0.17), 0.040, "amber_bottle", seg=10))
+                objs.append(H.cyl(f"MedCap_{s_idx}_{k}", (bx, 0.96, sz + 0.17), (bx, 0.96, sz + 0.195), 0.022, "plastic_black", seg=8))
+            elif k % 4 == 2:
+                objs.append(H.cyl(f"SalBottle_{s_idx}_{k}", (bx, 0.98, sz), (bx, 0.98, sz + 0.19), 0.042, "saline_glass", seg=10))
+                objs.append(H.cyl(f"SalCap_{s_idx}_{k}", (bx, 0.98, sz + 0.19), (bx, 0.98, sz + 0.21), 0.020, "plastic_blue", seg=8))
             else:
-                objs.append(H.box(f"MedBox_{s_idx}_{k}", (bx, 0.98, sz + 0.085), (0.16, 0.14, 0.16), knd, bevel=0.004))
+                bh = 0.14 + ((s_idx + k) % 3) * 0.04
+                objs.append(H.box(f"MedBox_{s_idx}_{k}", (bx, 0.98, sz + bh * 0.5), (0.16, 0.15, bh), knd, bevel=0.004))
     return {"Body": objs, "Glass": pass_objs}
 
 
@@ -345,42 +376,130 @@ def build_pharmacy_counter():
 # 8. CLINICAL LABORATORY BENCH WITH MICROSCOPE, CENTRIFUGE & RACKS (K-B Lab)
 # ======================================================================================
 
+def build_lab_sink(cabinet, countertop):
+    """Recessed stainless bowl with a rolled lip and a visible drain."""
+    x, y = 0.86, -0.045
+    cutter = H.box("LabSinkCutout", (x, y, 0.865), (0.378, 0.304, 0.32), "inox_brushed", bevel=0.033, seg=6)
+    for surface in (cabinet, countertop):
+        opening = surface.modifiers.new("Sink opening", "BOOLEAN")
+        opening.operation = "DIFFERENCE"
+        opening.object = cutter
+        bpy.context.view_layer.objects.active = surface
+        bpy.ops.object.modifier_apply(modifier=opening.name)
+    bpy.data.objects.remove(cutter, do_unlink=True)
+
+    # Half-width, half-depth, corner radius and height from the rim to the drain flange.
+    rings = (
+        (0.212, 0.174, 0.040, 0.891),
+        (0.205, 0.168, 0.038, 0.895),
+        (0.181, 0.144, 0.034, 0.893),
+        (0.168, 0.132, 0.032, 0.876),
+        (0.146, 0.109, 0.040, 0.758),
+        (0.132, 0.096, 0.040, 0.744),
+        (0.026, 0.026, 0.020, 0.737),
+    )
+
+    def bowl_surface(u, v):
+        half_w, half_d, radius, height = rings[round(v * (len(rings) - 1))]
+        corner, segment = divmod(round(u * 32) % 32, 8)
+        angle = (corner + segment / 7) * math.pi / 2
+        ox = half_w - radius if corner in (0, 3) else radius - half_w
+        oy = half_d - radius if corner in (0, 1) else radius - half_d
+        return x + ox + math.cos(angle) * radius, y + oy + math.sin(angle) * radius, height
+
+    return [
+        H.sculpted_grid("LabSinkBowl", 32, len(rings) - 1, bowl_surface, "inox_brushed", thickness=0.002),
+        H.cyl("SinkDrainRecess", (x, y, 0.722), (x, y, 0.737), 0.030, "plastic_black", seg=20),
+        H.lathe("SinkDrainFlange", ((0.016, 0), (0.029, 0), (0.031, 0.003), (0.016, 0.003)),
+                (x, y, 0.735), "inox_brushed", seg=24),
+        H.cyl("TapBaseCollar", (x, 0.195, 0.885), (x, 0.195, 0.906), 0.026, "inox_brushed", seg=16),
+        H.pipe("LabTap", [(x, 0.195, 0.901), (x, 0.195, 1.107), (x, 0.169, 1.153),
+                         (x, 0.124, 1.173), (x, 0.061, 1.161), (x, 0.034, 1.127)], 0.010, "ext_moto_chrome", res=4),
+        H.cyl("TapAerator", (x, 0.034, 1.113), (x, 0.034, 1.130), 0.013, "inox_brushed", seg=14),
+        H.cyl("TapValve", (0.97, 0.199, 0.888), (0.97, 0.199, 0.936), 0.019, "inox_brushed", seg=16),
+        H.box("TapLever", (0.965, 0.169, 0.938), (0.028, 0.083, 0.010), "inox_brushed", bevel=0.003),
+    ]
+
+
 def build_lab_bench_set():
     """2.40m x 0.78m x 0.90m ceramic-tiled hospital laboratory workbench with reagent riser,
     binocular microscope, tabletop centrifuge, test-tube rack, reagent bottles & lab sink."""
     objs = []
-    # Under-bench painted steel drawers & tiled ceramic countertop
-    objs.append(H.box("LabCabinet", (0.0, 0.0, 0.42), (2.34, 0.70, 0.80), "enamel_white_clinic", bevel=0.008))
+    # Under-bench painted steel drawers & recessed cabinet doors w/ chrome pulls + ceramic tile countertop
+    cabinet = H.box("LabCabinet", (0.0, 0.0, 0.42), (2.34, 0.70, 0.80), "enamel_white_clinic", bevel=0.008)
+    objs.append(cabinet)
     objs.append(H.box("LabPlinth", (0.0, 0.0, 0.04), (2.36, 0.72, 0.08), "b1_corroded_steel", bevel=0.004))
-    objs.append(H.box("LabTileTop", (0.0, 0.0, 0.855), (2.42, 0.78, 0.065), "tile_lab_white", bevel=0.008))
-    # Rear elevated reagent bottle shelf
+    for dx in (-0.86, -0.28, 0.30, 0.86):
+        objs.append(H.box(f"LabDrw_{dx:+.2f}", (dx, -0.356, 0.68), (0.52, 0.022, 0.16), "hospital_enamel_mint", bevel=0.004))
+        objs.append(H.box(f"LabDrwPull_{dx:+.2f}", (dx, -0.376, 0.68), (0.14, 0.018, 0.016), "ext_moto_chrome", bevel=0.003))
+        objs.append(H.box(f"LabDoor_{dx:+.2f}", (dx, -0.356, 0.34), (0.52, 0.022, 0.48), "enamel_white_clinic", bevel=0.005))
+        objs.append(H.box(f"LabDoorPull_{dx:+.2f}", (dx - 0.18, -0.376, 0.46), (0.018, 0.022, 0.12), "ext_moto_chrome", bevel=0.003))
+    countertop = H.box("LabTileTop", (0.0, 0.0, 0.855), (2.42, 0.78, 0.065), "tile_lab_white", bevel=0.008)
+    objs.append(countertop)
+    # Rear elevated double-tier reagent bottle shelf + glassware drying rack + power strip
     for px in (-0.98, 0.0, 0.98):
-        objs.append(H.box(f"RiserPost_{px:+.2f}", (px, 0.26, 1.12), (0.045, 0.045, 0.48), "inox_brushed", bevel=0.003))
-    objs.append(H.box("RiserShelf", (0.0, 0.26, 1.34), (2.28, 0.24, 0.032), "tile_lab_white", bevel=0.004))
-    # Lab sink & tall gooseneck tap on right end (+X)
-    objs.append(H.box("LabSink", (0.86, -0.04, 0.86), (0.42, 0.36, 0.06), "inox_brushed", bevel=0.006))
-    objs.append(H.pipe("LabTap", [(0.86, 0.18, 0.88), (0.86, 0.18, 1.16), (0.86, 0.04, 1.18), (0.86, 0.04, 1.08)], 0.010, "ext_moto_chrome", res=4))
-    # 1990s Binocular Clinical Microscope on left side (X=-0.72)
-    objs.append(H.box("ScopeBase", (-0.72, -0.06, 0.91), (0.18, 0.24, 0.045), "enamel_white_clinic", bevel=0.006))
-    objs.append(H.pipe("ScopeArm", [(-0.72, 0.02, 0.93), (-0.72, 0.07, 1.06), (-0.72, 0.02, 1.18)], 0.022, "enamel_white_clinic", res=4))
-    objs.append(H.box("ScopeStage", (-0.72, -0.07, 1.02), (0.14, 0.14, 0.015), "plastic_black", bevel=0.002))
-    objs.append(H.cyl("ScopeHead", (-0.72, -0.02, 1.16), (-0.72, -0.10, 1.25), 0.028, "plastic_black", seg=10))
-    for ex in (-0.75, -0.69):
-        objs.append(H.cyl(f"Eyepiece_{ex:.2f}", (ex, -0.08, 1.24), (ex, -0.14, 1.30), 0.012, "plastic_black", seg=8))
-    # Tabletop Clinical Centrifuge (X=-0.16)
+        objs.append(H.box(f"RiserPost_{px:+.2f}", (px, 0.26, 1.24), (0.045, 0.045, 0.72), "inox_brushed", bevel=0.003))
+    objs.append(H.box("RiserShelf", (0.0, 0.26, 1.32), (2.28, 0.24, 0.032), "tile_lab_white", bevel=0.004))
+    objs.append(H.box("RiserShelfHi", (0.0, 0.26, 1.60), (2.28, 0.22, 0.028), "inox_brushed", bevel=0.003))
+    objs.extend(build_lab_sink(cabinet, countertop))
+    objs.append(H.box("LabSharps", (-1.04, -0.14, 0.98), (0.14, 0.13, 0.18), "yellow_hazard", bevel=0.006))
+    objs.append(H.box("LabSharpsCap", (-1.04, -0.14, 1.075), (0.15, 0.14, 0.016), "enamel_red", bevel=0.003))
+    objs.append(H.box("LabLedgerCover", (0.44, -0.22, 0.894), (0.30, 0.22, 0.011), "cloth_navy", bevel=0.002))
+    objs.append(H.box("LabLedgerPages", (0.44, -0.22, 0.901), (0.282, 0.202, 0.006), "paper", bevel=0.002))
+    for row, py in enumerate((-0.292, -0.261, -0.230, -0.199, -0.168), start=1):
+        objs.append(H.box(f"LedgerRule{row}", (0.44, py, 0.9045), (0.249, 0.003, 0.001), "plastic_blue", bevel=0))
+    objs.append(H.box("LedgerBinding", (0.305, -0.22, 0.904), (0.009, 0.20, 0.003), "cloth_navy", bevel=0.0008))
+    objs.append(H.cyl("LabPencil", (0.354, -0.289, 0.91), (0.506, -0.191, 0.91), 0.0045, "wood", seg=6))
+    # Detailed 1990s Binocular Clinical Microscope on left side (X=-0.70) w/ 3 objectives & coaxial focus knobs
+    objs.append(H.box("ScopeBase", (-0.70, -0.06, 0.91), (0.19, 0.25, 0.045), "enamel_white_clinic", bevel=0.006))
+    objs.append(H.pipe("ScopeArm", [(-0.70, 0.02, 0.93), (-0.70, 0.08, 1.07), (-0.70, 0.02, 1.19)], 0.024, "enamel_white_clinic", res=4))
+    objs.append(H.cyl("FocusKnob", (-0.76, 0.06, 0.99), (-0.64, 0.06, 0.99), 0.022, "plastic_black", seg=12))
+    objs.append(H.box("ScopeStage", (-0.70, -0.07, 1.03), (0.15, 0.15, 0.016), "plastic_black", bevel=0.002))
+    objs.append(H.cyl("ScopeNose", (-0.70, -0.06, 1.13), (-0.70, -0.06, 1.16), 0.032, "ext_moto_chrome", seg=12))
+    for ox in (-0.72, -0.70, -0.68):
+        objs.append(H.cyl(f"ObjLens_{ox:.2f}", (ox, -0.06, 1.07), (ox, -0.06, 1.13), 0.008, "ext_moto_chrome", seg=8))
+    objs.append(H.cyl("ScopeHead", (-0.70, -0.02, 1.16), (-0.70, -0.10, 1.26), 0.030, "plastic_black", seg=10))
+    for ex in (-0.73, -0.67):
+        objs.append(H.cyl(f"Eyepiece_{ex:.2f}", (ex, -0.08, 1.25), (ex, -0.14, 1.32), 0.012, "plastic_black", seg=8))
+    # Tabletop Clinical Centrifuge w/ timer dial & indicator + Glass Beakers & Flasks!
     objs.append(H.cyl("CentrifugeBody", (-0.16, -0.04, 0.89), (-0.16, -0.04, 1.10), 0.16, "enamel_white_clinic", seg=18, r2=0.145))
     objs.append(H.cyl("CentrifugeLid", (-0.16, -0.04, 1.10), (-0.16, -0.04, 1.15), 0.145, "ind_pump_blue", seg=18, r2=0.115))
-    # Wooden/inox test tube rack w/ 6 specimen vials (X=+0.30) + amber reagent jars on riser
-    objs.append(H.box("RackBot", (0.30, -0.08, 0.90), (0.28, 0.08, 0.018), "inox_brushed", bevel=0.002))
-    objs.append(H.box("RackTop", (0.30, -0.08, 0.98), (0.28, 0.08, 0.014), "inox_brushed", bevel=0.002))
+    objs.append(H.cyl("CentTimer", (-0.16, -0.19, 0.98), (-0.16, -0.215, 0.98), 0.024, "plastic_black", seg=10))
+    objs.append(H.lathe("ErlenFlask", ((0, 0), (0.048, 0), (0.048, 0.015), (0.018, 0.12), (0.020, 0.155), (0, 0.155)), (0.08, -0.12, 0.89), "saline_glass", seg=14))
+    # Test tube rack w/ 6 blood/reagent vials + packed double-tier amber & clear reagent bottles on riser!
+    objs.append(H.box("RackBot", (0.28, -0.02, 0.90), (0.28, 0.08, 0.018), "inox_brushed", bevel=0.002))
+    objs.append(H.box("RackTop", (0.28, -0.02, 0.98), (0.28, 0.08, 0.014), "inox_brushed", bevel=0.002))
     for i in range(6):
-        vx = 0.19 + i * 0.044
-        objs.append(H.cyl(f"Vial_{i}", (vx, -0.08, 0.91), (vx, -0.08, 1.04), 0.010, "enamel_red" if i % 2 == 0 else "plastic_blue", seg=8))
-    for k in range(8):
-        jx = -0.92 + k * 0.26
-        objs.append(H.cyl(f"ReagentJar_{k}", (jx, 0.25, 1.36), (jx, 0.25, 1.54), 0.042, "ext_ceramic_brown" if k % 2 == 0 else "enamel_white_clinic", seg=10))
-        objs.append(H.cyl(f"ReagentCap_{k}", (jx, 0.25, 1.54), (jx, 0.25, 1.57), 0.024, "plastic_black", seg=8))
+        vx = 0.17 + i * 0.044
+        objs.append(H.cyl(f"Vial_{i}", (vx, -0.02, 0.91), (vx, -0.02, 1.05), 0.010, "enamel_red" if i % 2 == 0 else "plastic_blue", seg=8))
+    jars = (
+        (-0.94, 0.23, 1.336, 0.043, 0.13, "amber_bottle", "plastic_black"),
+        (-0.81, 0.27, 1.336, 0.043, 0.13, "amber_bottle", "plastic_black"),
+        (-0.51, 0.22, 1.336, 0.034, 0.090, "saline_glass", "enamel_white_clinic"),
+        (0.44, 0.26, 1.336, 0.048, 0.096, "enamel_white_clinic", "plastic_red"),
+        (0.57, 0.21, 1.336, 0.048, 0.096, "enamel_white_clinic", "plastic_red"),
+        (0.92, 0.25, 1.336, 0.057, 0.129, "amber_bottle", "plastic_black"),
+        (-0.93, 0.26, 1.614, 0.048, 0.157, "enamel_white_clinic", "plastic_red"),
+        (-0.76, 0.23, 1.614, 0.034, 0.122, "saline_glass", "plastic_black"),
+        (0.46, 0.24, 1.614, 0.055, 0.14, "amber_bottle", "plastic_black"),
+        (0.63, 0.27, 1.614, 0.042, 0.108, "saline_glass", "plastic_red"),
+        (0.91, 0.23, 1.614, 0.047, 0.144, "amber_bottle", "enamel_white_clinic"),
+    )
+    for i, (jx, jy, z, radius, height, bottle, cap) in enumerate(jars, start=1):
+        shoulder = z + height * 0.85
+        objs.append(H.cyl(f"ReagentBottle{i}", (jx, jy, z), (jx, jy, shoulder), radius, bottle, seg=14, bevel=0.003))
+        objs.append(H.cyl(f"ReagentNeck{i}", (jx, jy, shoulder), (jx, jy, z + height), radius, bottle, seg=14, r2=radius * 0.47))
+        objs.append(H.cyl(f"ReagentCap{i}", (jx, jy, z + height), (jx, jy, z + height + 0.018),
+                          radius * 0.55, cap, seg=12, bevel=0.0015))
+        objs.append(H.box(f"ReagentLabel{i}", (jx, jy - radius + 0.004, z + height * 0.40),
+                          (radius * 0.94, 0.010, height * 0.30), "paper", bevel=0.002))
     return objs
+
+
+def export_lab_bench_set(render=False):
+    return V2.export_v2_asset("CTCC_PROP_LabBenchSet", build_lab_bench_set,
+                              {"CAMPUS2_LabBench": {"res": 1024, "bake_r": True, "parts": None}},
+                              make_lods=True, render=render, ao_samples=8, cam_dir=(0.95, -1.90, 1.15))
 
 
 # ======================================================================================
@@ -507,43 +626,102 @@ def build_archive_equipment():
 # ======================================================================================
 
 def build_logistics_machinery():
-    """Authentic 1987-2005 Vietnamese district hospital K-F plant machinery."""
+    """Authentic 1987-2005 Vietnamese district hospital K-F plant machinery — museum-grade industrial detail."""
     boiler = []
-    # Horizontal cylindrical cast-iron hospital steam boiler (2.4m x 1.35m x 1.85m)
-    boiler.append(H.box("BoilerPlinth", (0.0, 0.0, 0.14), (2.25, 1.24, 0.28), "ext_concrete_washed", bevel=0.012))
-    boiler.append(H.cyl("BoilerDrum", (-1.05, 0.0, 0.98), (1.05, 0.0, 0.98), 0.56, "b1_corroded_steel", seg=20))
-    boiler.append(H.cyl("BoilerSmokebox", (-1.05, 0.0, 0.98), (-1.28, 0.0, 0.98), 0.54, "ext_iron_wrought", seg=18))
-    boiler.append(H.cyl("BoilerFlueStack", (-1.12, 0.0, 1.48), (-1.12, 0.0, 2.38), 0.20, "b1_corroded_steel", seg=14))
-    boiler.append(H.cyl("BoilerSteamDome", (0.18, 0.0, 1.48), (0.18, 0.0, 1.82), 0.18, "pipe_insul_canvas", seg=14))
-    boiler.append(H.box("FireboxDoor", (1.06, 0.0, 0.86), (0.08, 0.44, 0.46), "ext_iron_wrought", bevel=0.008))
-    boiler.append(H.cyl("BoilerGauge", (1.08, 0.30, 1.24), (1.14, 0.30, 1.24), 0.075, "brass", seg=14))
+    # Horizontal riveted cast-iron hospital steam boiler (2.4m x 1.35m x 2.38m) w/ firebox wheel, sight glass, header valves!
+    boiler.append(H.box("BoilerPlinth", (0.0, 0.0, 0.14), (2.28, 1.26, 0.28), "ext_concrete_washed", bevel=0.012))
+    boiler.append(H.cyl("BoilerDrum", (-1.05, 0.0, 0.98), (1.05, 0.0, 0.98), 0.56, "b1_corroded_steel", seg=24))
+    for rx in (-0.75, -0.25, 0.25, 0.75):
+        boiler.append(H.cyl(f"BoilerBand_{rx:+.2f}", (rx - 0.025, 0.0, 0.98), (rx + 0.025, 0.0, 0.98), 0.578, "ext_iron_wrought", seg=24))
+    boiler.append(H.cyl("BoilerSmokebox", (-1.05, 0.0, 0.98), (-1.30, 0.0, 0.98), 0.54, "ext_iron_wrought", seg=20))
+    boiler.append(H.cyl("BoilerFlueStack", (-1.14, 0.0, 1.48), (-1.14, 0.0, 2.48), 0.21, "b1_corroded_steel", seg=16))
+    boiler.append(H.cyl("BoilerSteamDome", (0.18, 0.0, 1.48), (0.18, 0.0, 1.84), 0.19, "pipe_insul_canvas", seg=16))
+    boiler.append(H.pipe("SteamHeader", [(0.18, 0.0, 1.84), (0.18, 0.0, 2.22), (0.85, 0.0, 2.22), (0.85, 0.0, 1.56)], 0.055, "pipe_insul_canvas", res=4))
+    # Red cast-iron gate handwheel on top steam header
+    wh_p = [(0.085, -0.012), (0.105, -0.012), (0.105, 0.012), (0.085, 0.012), (0.085, -0.012)]
+    boiler.append(H.lathe("BoilerValveWheel", wh_p, (0.52, -0.14, 2.22), "enamel_red", seg=16, rot=(math.radians(90), 0, 0)))
+    boiler.append(H.cyl("BoilerValveStem", (0.52, 0.0, 2.22), (0.52, -0.14, 2.22), 0.018, "brass", seg=10))
+    boiler.append(H.box("FireboxDoor", (1.06, 0.0, 0.86), (0.08, 0.48, 0.50), "ext_iron_wrought", bevel=0.008))
+    boiler.append(H.box("AshPitDoor", (1.06, 0.0, 0.44), (0.07, 0.42, 0.22), "ext_iron_wrought", bevel=0.006))
+    boiler.append(H.cyl("SightGlass", (1.09, -0.30, 0.96), (1.09, -0.30, 1.28), 0.016, "saline_glass", seg=10))
+    boiler.append(H.cyl("BoilerGauge", (1.08, 0.30, 1.24), (1.15, 0.30, 1.24), 0.082, "brass", seg=16))
+    boiler.append(H.print_quad("BoilerGaugeFace", (1.155, 0.30, 1.24), (0.13, 0.13), "X", "print:dials_instruments_atlas", uv_rect=(0.01, 0.51, 0.49, 0.99), facing=1))
 
     gen = []
-    # 150kVA olive-grey backup diesel generator skid (2.5m x 1.15m x 1.62m)
-    gen.append(H.box("GenSkid", (0.0, 0.0, 0.10), (2.50, 1.12, 0.20), "b1_corroded_steel", bevel=0.010))
+    # 150kVA Industrial Backup Diesel Generator Skid — Louvered Access Doors, Exhaust Muffler, Day Tank & Analog Panel!
+    gen.append(H.box("GenSkid", (0.0, 0.0, 0.10), (2.56, 1.16, 0.20), "b1_corroded_steel", bevel=0.010))
     gen.append(H.box("GenCanopy", (0.0, 0.0, 0.86), (2.36, 1.04, 1.32), "ind_olive_machinery", bevel=0.014))
-    gen.append(H.box("GenRadiator", (-1.19, 0.0, 0.86), (0.06, 0.82, 0.96), "plastic_black", bevel=0.006))
-    gen.append(H.cyl("GenExhaust", (0.45, 0.0, 1.50), (0.45, 0.0, 2.15), 0.065, "b1_corroded_steel", seg=10))
-    gen.append(H.box("GenControlPanel", (1.19, 0.0, 1.06), (0.05, 0.52, 0.48), "enamel_white_clinic", bevel=0.006))
-    gen.append(H.box("GenHazard", (0.0, -0.53, 0.24), (2.26, 0.02, 0.12), "hazard_stripes", bevel=0.002))
+    gen.append(H.box("GenRoofCap", (0.0, 0.0, 1.54), (2.42, 1.10, 0.055), "b1_corroded_steel", bevel=0.008))
+    # Side recessed hinged engine access doors + horizontal louver vents + chrome T-latches on BOTH long sides!
+    for side in (-1.0, 1.0):
+        sy = side * 0.526
+        for dx in (-0.64, 0.02, 0.68):
+            gen.append(H.box(f"GenDoor_{side:+.0f}_{dx:+.2f}", (dx, sy, 0.88), (0.58, 0.022, 0.96), "ind_olive_machinery", bevel=0.006))
+            gen.append(H.box(f"GenLatch_{side:+.0f}_{dx:+.2f}", (dx + 0.22, sy + side * 0.018, 0.86), (0.04, 0.024, 0.11), "ext_moto_chrome", bevel=0.003))
+            for lv in range(5):
+                gen.append(H.box(f"GenLouv_{side:+.0f}_{dx:+.2f}_{lv}", (dx, sy + side * 0.014, 0.62 + lv * 0.065), (0.42, 0.012, 0.024), "plastic_black", bevel=0.002))
+    # Front radiator core grille louvers (-X)
+    gen.append(H.box("GenRadiator", (-1.19, 0.0, 0.86), (0.06, 0.84, 0.98), "plastic_black", bevel=0.006))
+    for rz in range(8):
+        gen.append(H.box(f"RadBar_{rz}", (-1.224, 0.0, 0.44 + rz * 0.12), (0.016, 0.80, 0.024), "b1_corroded_steel", bevel=0.002))
+    # Top cylindrical acoustic exhaust silencer drum + vertical stack + flex bellows!
+    gen.append(H.cyl("GenMuffler", (-0.52, 0.0, 1.72), (0.42, 0.0, 1.72), 0.17, "b1_corroded_steel", seg=18))
+    gen.append(H.cyl("GenExhaust", (0.45, 0.0, 1.54), (0.45, 0.0, 2.38), 0.068, "b1_corroded_steel", seg=12))
+    gen.append(H.pipe("GenExhaustBend", [(0.42, 0.0, 1.72), (0.45, 0.0, 1.72), (0.45, 0.0, 1.98)], 0.065, "b1_corroded_steel", res=3))
+    # Rear control console w/ 2 analog gauges, emergency stop button & HV warning sign (+X)
+    gen.append(H.box("GenControlPanel", (1.20, 0.0, 1.06), (0.08, 0.56, 0.54), "enamel_white_clinic", bevel=0.006))
+    for gy in (-0.14, 0.14):
+        gen.append(H.print_quad(f"GenDial_{gy:+.2f}", (1.245, gy, 1.18), (0.16, 0.16), "X", "print:dials_instruments_atlas", uv_rect=(0.01, 0.51, 0.49, 0.99), facing=1))
+    gen.append(H.cyl("GenEStop", (1.24, 0.0, 0.92), (1.28, 0.0, 0.92), 0.032, "enamel_red", seg=12))
+    gen.append(H.print_quad("GenHV", (0.68, -0.542, 1.18), (0.24, 0.24), "Y", "print:labels_medical_atlas", uv_rect=(0.26, 0.26, 0.49, 0.49), facing=-1))
+    gen.append(H.box("GenHazard", (0.0, -0.532, 0.24), (2.26, 0.02, 0.12), "hazard_stripes", bevel=0.002))
 
     washer = []
-    # Industrial hospital rotary stainless laundry washer / linen autoclave (1.28m x 1.08m x 1.48m)
-    washer.append(H.box("WashBody", (0.0, 0.0, 0.74), (1.26, 1.02, 1.46), "inox_brushed", bevel=0.012))
-    washer.append(H.cyl("WashDoorRing", (0.0, -0.52, 0.78), (0.0, -0.56, 0.78), 0.34, "ext_moto_chrome", seg=20))
-    washer.append(H.cyl("WashDoorGlass", (0.0, -0.555, 0.78), (0.0, -0.565, 0.78), 0.27, "Glass", seg=18))
-    washer.append(H.box("WashPanel", (0.0, -0.52, 1.30), (1.12, 0.04, 0.22), "ind_pump_blue", bevel=0.006))
+    # Industrial hospital rotary stainless laundry washer / autoclave w/ bolted chrome porthole, dials & pipes!
+    washer.append(H.box("WashPlinth", (0.0, 0.0, 0.05), (1.30, 1.06, 0.10), "b1_corroded_steel", bevel=0.006))
+    washer.append(H.box("WashBody", (0.0, 0.0, 0.78), (1.26, 1.02, 1.40), "inox_brushed", bevel=0.012))
+    washer.append(H.cyl("WashDoorRing", (0.0, -0.52, 0.78), (0.0, -0.57, 0.78), 0.35, "ext_moto_chrome", seg=24))
+    washer.append(H.cyl("WashDoorGlass", (0.0, -0.562, 0.78), (0.0, -0.575, 0.78), 0.27, "saline_glass", seg=22))
+    washer.append(H.box("WashLatch", (0.33, -0.575, 0.78), (0.06, 0.055, 0.18), "ext_moto_chrome", bevel=0.005))
+    washer.append(H.box("WashPanel", (0.0, -0.52, 1.32), (1.14, 0.045, 0.24), "ind_pump_blue", bevel=0.006))
+    for kx in (-0.38, -0.18, 0.18, 0.38):
+        washer.append(H.cyl(f"WashKnob_{kx:+.2f}", (kx, -0.542, 1.32), (kx, -0.568, 1.32), 0.028, "plastic_black", seg=12))
+    washer.append(H.print_quad("WashGauge", (0.0, -0.546, 1.32), (0.14, 0.14), "Y", "print:dials_instruments_atlas", uv_rect=(0.01, 0.51, 0.49, 0.99), facing=-1))
+    # Rear steam & hot water supply pipes with shutoff valves
+    for px, col in ((-0.32, "enamel_red"), (0.32, "ind_pump_blue")):
+        washer.append(H.pipe(f"WashPipe_{px:+.2f}", [(px, 0.52, 1.15), (px, 0.64, 1.15), (px, 0.64, 2.25)], 0.026, col, res=3))
 
     kettle = []
-    # Institutional kitchen stainless steam cauldron (nồi nấu cháo/cơm bệnh nhân) + prep counter
-    kettle.append(H.cyl("KettlePed", (-0.55, 0.0, 0.0), (-0.55, 0.0, 0.32), 0.32, "b1_corroded_steel", seg=16))
-    kettle.append(H.cyl("KettleVat", (-0.55, 0.0, 0.32), (-0.55, 0.0, 0.96), 0.44, "inox_brushed", seg=20))
-    kettle.append(H.cyl("KettleLid", (-0.55, 0.0, 0.96), (-0.55, 0.0, 1.05), 0.45, "inox_brushed", seg=20, r2=0.14))
+    # Authentic Vietnamese hospital stainless jacketed steam cauldron + hinged domed lid + brass spigot + cluttered prep table!
+    for a in (0, 120, 240):
+        rad = math.radians(a)
+        lx, ly = -0.55 + math.cos(rad) * 0.34, math.sin(rad) * 0.34
+        kettle.append(H.cyl(f"KettleLeg_{a}", (lx, ly, 0.0), (lx, ly, 0.40), 0.036, "b1_corroded_steel", seg=10))
+        kettle.append(H.cyl(f"KettleFoot_{a}", (lx, ly, 0.0), (lx, ly, 0.03), 0.056, "b1_corroded_steel", seg=12))
+    kettle.append(H.lathe("KettleVat", ((0, 0.28), (0.34, 0.29), (0.43, 0.42), (0.45, 0.94), (0.48, 0.97), (0.44, 0.97), (0.42, 0.92)),
+                          (-0.55, 0.0, 0.0), "inox_brushed", seg=28))
+    kettle.append(H.lathe("KettleLid", ((0, 1.10), (0.16, 1.09), (0.45, 0.98), (0.47, 0.96), (0.45, 0.95)),
+                          (-0.55, 0.0, 0.0), "inox_brushed", seg=28))
+    kettle.append(H.pipe("KettleLidHandle", [(-0.68, -0.34, 1.01), (-0.68, -0.42, 1.04), (-0.42, -0.42, 1.04), (-0.42, -0.34, 1.01)], 0.011, "plastic_black", res=3))
+    kettle.append(H.box("KettleHinge", (-0.55, 0.46, 0.96), (0.14, 0.08, 0.10), "ext_moto_chrome", bevel=0.005))
+    kettle.append(H.cyl("KettleVent", (-0.55, 0.22, 1.04), (-0.55, 0.22, 1.24), 0.045, "inox_brushed", seg=12))
+    # Front brass draw-off drain spigot valve + steam pressure gauge on side!
+    kettle.append(H.pipe("KettleSpigot", [(-0.55, -0.42, 0.42), (-0.55, -0.58, 0.42), (-0.55, -0.58, 0.34)], 0.022, "brass", res=3))
+    kettle.append(H.box("SpigotLever", (-0.55, -0.54, 0.46), (0.11, 0.022, 0.018), "enamel_red", bevel=0.003))
+    kettle.append(H.cyl("KettleGauge", (-0.98, 0.0, 0.88), (-1.04, 0.0, 0.88), 0.055, "brass", seg=14))
+    # Stainless prep table populated with thick timber chopping block, soup pot, stacked aluminum trays & ladle!
     kettle.append(H.box("PrepTop", (0.58, 0.0, 0.84), (1.24, 0.76, 0.055), "inox_brushed", bevel=0.008))
+    kettle.append(H.box("PrepBackRim", (0.58, 0.36, 0.92), (1.24, 0.036, 0.12), "inox_brushed", bevel=0.006))
     kettle.append(H.box("PrepShelf", (0.58, 0.0, 0.28), (1.16, 0.68, 0.035), "inox_brushed", bevel=0.004))
     for lx in (0.02, 1.14):
         for ly in (-0.34, 0.34):
             kettle.append(H.cyl(f"PrepLeg_{lx:.2f}_{ly:+.2f}", (lx, ly, 0.0), (lx, ly, 0.84), 0.022, "inox_brushed", seg=8))
+    kettle.append(H.cyl("ChopBlock", (0.28, -0.06, 0.87), (0.28, -0.06, 0.96), 0.17, "wood_light", seg=18))
+    kettle.append(H.cyl("SoupPot", (0.86, 0.06, 0.87), (0.86, 0.06, 1.10), 0.145, "inox_brushed", seg=18))
+    kettle.append(H.cyl("SoupPotBot", (0.34, 0.0, 0.30), (0.34, 0.0, 0.56), 0.165, "inox_brushed", seg=18))
+    for k in range(5):
+        kettle.append(H.box(f"TrayStack_{k}", (0.88, -0.10, 0.31 + k * 0.024), (0.34, 0.26, 0.018), "inox_brushed", bevel=0.004))
+    kettle.append(H.cyl("LongLadle", (0.64, -0.22, 0.88), (0.98, 0.12, 0.88), 0.009, "ext_moto_chrome", seg=8))
 
     return {"SteamBoiler": boiler, "BackupGenerator": gen, "IndustrialWasher": washer, "KitchenSteamKettle": kettle}
 
@@ -558,8 +736,12 @@ def build_briefing_podium():
     podium.append(H.box("PodBase", (0.0, 0.0, 0.05), (0.76, 0.56, 0.10), "ext_ironwood_wet", bevel=0.008))
     podium.append(H.box("PodBody", (0.0, 0.0, 0.60), (0.64, 0.44, 1.02), "ext_ironwood_wet", bevel=0.010))
     podium.append(H.box("PodCloth", (0.0, -0.228, 0.64), (0.52, 0.018, 0.82), "cloth_maroon", bevel=0.004))
+    podium.append(H.box("PodFringe", (0.0, -0.236, 0.23), (0.52, 0.016, 0.04), "brass", bevel=0.003))
     podium.append(H.box("PodDesk", (0.0, -0.02, 1.14), (0.78, 0.54, 0.05), "wood", bevel=0.008, rot=(math.radians(10), 0, 0)))
-    podium.append(H.pipe("PodMic", [(0.16, -0.10, 1.16), (0.12, -0.04, 1.32), (0.02, 0.04, 1.36)], 0.007, "plastic_black", res=4))
+    podium.append(H.box("PodNotes", (-0.06, -0.02, 1.175), (0.34, 0.24, 0.016), "paper", bevel=0.002, rot=(math.radians(10), 0, 0)))
+    podium.append(H.cyl("PodWaterGlass", (-0.28, -0.14, 1.15), (-0.28, -0.14, 1.24), 0.030, "saline_glass", seg=12))
+    podium.append(H.pipe("PodMic", [(0.18, -0.10, 1.16), (0.14, -0.04, 1.33), (0.03, 0.04, 1.37)], 0.007, "plastic_black", res=4))
+    podium.append(H.sphere("PodMicFoam", (0.02, 0.05, 1.375), (0.026, 0.038, 0.026), "rubber", seg=10, rings=6))
 
     bench = []
     # 3-seat linked Vietnamese wooden/steel hospital auditorium row (1.68m x 0.54m x 0.84m)
@@ -570,12 +752,19 @@ def build_briefing_podium():
     for sx in (-0.54, 0.0, 0.54):
         bench.append(H.box(f"Seat_{sx:+.2f}", (sx, -0.02, 0.43), (0.48, 0.44, 0.042), "wood", bevel=0.008))
         bench.append(H.box(f"Back_{sx:+.2f}", (sx, 0.21, 0.67), (0.48, 0.038, 0.36), "wood", bevel=0.008))
+        bench.append(H.box(f"SeatPad_{sx:+.2f}", (sx, -0.02, 0.456), (0.42, 0.38, 0.018), "cloth_maroon", bevel=0.006))
 
     banner = []
-    # Deep velvet-green/maroon Vietnamese hospital conference backdrop curtain + gold wooden valance
+    # Sculpted pleated dark-green/maroon Vietnamese hospital conference velvet curtain + gold valance & emblem!
     banner.append(H.box("BackValance", (0.0, 0.0, 2.52), (4.60, 0.16, 0.18), "ext_ironwood_wet", bevel=0.008))
-    banner.append(H.box("BackCurtain", (0.0, 0.04, 1.32), (4.48, 0.06, 2.28), "cloth_olive", bevel=0.006))
-    banner.append(H.box("BannerStrip", (0.0, -0.01, 2.08), (3.80, 0.025, 0.36), "cloth_maroon", bevel=0.004))
+    def pleat_fn(u, v):
+        x = (u - 0.5) * 4.48
+        y = 0.04 + 0.048 * math.sin(u * math.tau * 11.0)
+        z = 0.18 + v * 2.28
+        return (x, y, z)
+    banner.append(H.sculpted_grid("BackCurtainPleat", 44, 6, pleat_fn, "cloth_olive", thickness=0.016))
+    banner.append(H.box("BannerStrip", (0.0, -0.025, 2.08), (3.80, 0.028, 0.36), "cloth_maroon", bevel=0.004))
+    banner.append(H.cyl("EmblemDisc", (0.0, -0.02, 1.56), (0.0, -0.048, 1.56), 0.22, "brass", seg=20))
 
     return {"Podium": podium, "MeetingRowBench": bench, "BannerFrame": banner}
 
@@ -598,8 +787,7 @@ def main():
                        {"CAMPUS2_ExamSet": {"res": 1024, "bake_r": True, "parts": None}}, make_lods=False, separate_parts=True, ao_samples=8)
     V2.export_v2_asset("CTCC_PROP_PharmacyCounter", build_pharmacy_counter,
                        {"CAMPUS2_Pharmacy": {"res": 1024, "bake_r": True, "parts": ["Body"]}}, make_lods=True, ao_samples=8)
-    V2.export_v2_asset("CTCC_PROP_LabBenchSet", build_lab_bench_set,
-                       {"CAMPUS2_LabBench": {"res": 1024, "bake_r": True, "parts": None}}, make_lods=True, ao_samples=8)
+    export_lab_bench_set()
     V2.export_v2_asset("CTCC_PROP_AdminOfficeSet", build_admin_office_set,
                        {"UPPER_AdminSet": {"res": 1024, "bake_r": True, "parts": None}}, make_lods=False, separate_parts=True, ao_samples=8)
     V2.export_v2_asset("CTCC_PROP_ArchiveEquipment", build_archive_equipment,

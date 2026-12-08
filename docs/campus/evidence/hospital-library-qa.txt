@@ -1,0 +1,89 @@
+=== DEC-WORLD-07 / TASK030-K — HOSPITAL PROP & FURNITURE LIBRARY QA VERIFICATION ===
+Date: 2026-12-08
+Decision: DEC-WORLD-07 (Deep Vietnamese District Hospital Research + Reusable Studio Asset Library)
+Unity Version: 6000.3.28f1 (URP 17.3 Forward+, Direct3D 12 Level 12.2)
+Blender Version: 4.5.10 LTS (Cycles Multi-Pass PBR Bake)
+
+1. BUILD IDENTITY (Windows x64)
+- Executable: CaTrucCuoiCung.exe (667,136 bytes; package total 3,460,789,341 bytes)
+- Assembly-CSharp.dll SHA-256: 8ef1872243993d122affb7438aed02a171568b1f73472caddfe0deeca8d202d9
+- assembly_sha256=8ef1872243993d122affb7438aed02a171568b1f73472caddfe0deeca8d202d9
+- scene_AnSinh_Bootstrap_sha256=98ac5d48abc5fc4ed4acfa0e39ed1d604b86478bd97fc1c7631a953a27ab116b
+- scene_Campus_Grounds_sha256=b1868e147b290eba2b950dd673f18df19d51b382ff9bc1d802ac32ca61c56874
+- scene_Campus_Interiors_sha256=ac6403055502d3e74eaec2f443c84bc028997d6a8c6f5b98f6a389e6537b7081
+- scene_LOC01_Exterior_sha256=bb91ceabbc2fecff44a720d1ebdffad647c0ecc899a0ba8ac11e790a713b35ba
+- scene_LOC02_Reception_sha256=5ca9b15cf1d6f88d0c2fa3b5ac639e2b0923e1ee1239be994d6fc51a77bf6ace
+- scene_LOC03_Ward101_sha256=f556c79a30b127e196d88f0a7b8ef9bfb1ca217e55204a050001e367d21bd83b
+- scene_LOC04_Emergency_sha256=4a470cbfd1ebaf5b49ca77bd25ebcfa326e5a4ddef00c4f9cf8333fecd792d69
+- scene_LOC05_ArchiveWing_sha256=60f999718bde0bbafad56491b0d8cb5e41288b240b083c97e46d564ce1ead979
+- scene_LOC09_ServiceWing_sha256=0443369823f7614b4cb867536591455694ae49ba0cf58efb4520daf6950822ad
+
+2. REUSABLE LIBRARY CATALOG & PREFAB INTEGRITY (WORLD-LIBRARY-Q01)
+- Manifest: docs/campus/hospital-prop-library.json (schema v1.1.0)
+- Reusable Prefabs: 228/228 across 8 categories (01_Ward_Furniture .. 08_Modular_Architecture)
+- Room Dressing Presets: 10/10 Nested Prefabs (09_Room_Presets)
+- Governed Non-Library FBXs: 42 (30 StoryExclusive, 7 LegacySuperseded, 4 CharacterRig, 1 StoryVFX)
+- FBX Coverage: 212/212 FBX files in Assets/CTCC/Art/Meshes/ 100% governed (0 orphans, 0 broken refs)
+- Total Measured Catalog Triangles: 1,010,605 (avg 4432.5 tris/item, 228/228 Unity-measured)
+- CLI Validation (`python tools/hospital_library_tool.py validate`): PASS
+- Unity Editor Check (`HospitalPropLibraryBuilder.VerifyLibraryIntegrity`):
+  CTCC_PROP_LIBRARY_VERIFY PASS items=228/228 presets=10/10 missingMeshes=0 missingMaterials=0 invalidBounds=0
+
+3. HOSPITAL DIMENSIONS, INTERIOR CONTRACT & DUAL-GI (WORLD-LIBRARY-Q02)
+- `HospitalAuthoring.ReferenceScene()`:
+  - CTCC_GREYBOX_PASS (R, three B branches, LOC04 routes, upper & basement safe pads, 0.72 m stretcher, W-Q02 S1 independence, W-Q03 E05b seal)
+  - CTCC_HOSPITAL_DIMENSIONS: passed=72 failed=0 (TCVN 4470:2012 / TCVN 9213:2012 corridors, doors, ward area/bed)
+  - Dual-GI LightProbes: R=558, B=558; Multi-scene Umbra Occlusion: success=True (9 additive scenes)
+- `HospitalAuthoring.VerifyHospitalInteriorDetails`:
+  - CTCC_INTERIOR_ROUTE R & B PASS: P.102 1.20 m entry / 2.80 m center aisle / 6 beds / 18/18 threshold support
+  - CTCC_INTERIOR_CHECK PASS assets=15 fixed=47 B=32 solidColliders=17
+- Windows D3D12 Medium 1080p Regression (`tools/verify_windows.ps1`):
+  - RESULT=PASS (49 suite PASS markers, exit=0, Save v7 & DEC-VO-01 143/143 preserved)
+
+4. VISUAL & AR03 AUDIT OF 8 NEW MOH STANDARD PROPS (WORLD-LIBRARY-Q03)
+- New Kit: CTCC_REAL_MedicalStandardKit.fbx (14,172 tris, 8 sub-assets, 2048x2048 Cycles PBR B<->R maps CAMPUS2_RealMedStd_*)
+- Print Atlas: ArtSource/CampusV2/prints/labels_moh_standard_atlas.png (2048x2048, AR03 100% original An Sinh, 0 spoiler, 0 real brands)
+- Visual Inspection Rounds (1080p D3D12 Medium):
+  - Round 1 (18 frames): caught LIB-ADMN-017 mounted across glass bay in K-C North Corridor & door-jamb edge in K-B Waiting Hall; rotated K-D Autoclave & K-D ECG cart to face player.
+  - Round 2 (20 frames, build DLL 8ef187224399): verified all 8 MOH props clean, solid-wall mounted, zero clipping, crisp Vietnamese typography, clear B (2005) <-> R (2012) weathering swap.
+- Visual Showcase Board: docs/campus/evidence/hospital-prop-library-catalog.jpg
+- Open Human Gates (unchanged, honest boundary): TASK010 Playtest (0/6), TASK026-028 Expert Review (0/3), TASK009-B Studio VO Actors.
+
+=== DEC-WORLD-08 / TASK030-L — SCIENTIFIC 3-TIER MANAGEMENT DIRECTORY & VISUAL BROWSER VERIFICATION ===
+Date: 2026-12-08
+Build Identity (Windows x64):
+- Executable: CaTrucCuoiCung.exe (667,136 bytes; package total 3,460,772,195 bytes)
+- Assembly-CSharp.dll SHA-256: 6f5ff9906fa2503fbfe424ae2ec2906b6fad97ef87313ff8c288e3d0b830489a
+- assembly_sha256=6f5ff9906fa2503fbfe424ae2ec2906b6fad97ef87313ff8c288e3d0b830489a
+- scene_AnSinh_Bootstrap_sha256=d073c4adb074d2b26cdc05c6c9e5ad56281bf221747231bd58dd440cef4ff188
+- scene_Campus_Grounds_sha256=bd0d8a40e2b75e512c2ac464c852f1ee255a8f2a859b4e00b304bbe6949ebed3
+- scene_Campus_Interiors_sha256=53c40836ee6c947179abe5369622a1b8eb9c947e31530f0a9875822218bab205
+- scene_LOC01_Exterior_sha256=9db4a612fbce82e9031502fc4f4fd72685391fff1220acdb15f40035204f049e
+- scene_LOC02_Reception_sha256=a2e78986b2272f18985fe19155c9976e77db703f7cabdebf103e22814c278784
+- scene_LOC03_Ward101_sha256=0321288ea7a8c8ce13fc02df4fb939d0152e2ac78d27f332f8a521b0e1b4f8b4
+- scene_LOC04_Emergency_sha256=443256a1753e8d91adf10dd4712551c4f926114b6a7acf929fc3dd4acb2bea48
+- scene_LOC05_ArchiveWing_sha256=165ac0db6b5f966ce87cc918fa69aec042c1de411f26f6f397c780bf55833e35
+- scene_LOC09_ServiceWing_sha256=996ee7b10152dcc488b3c44e8948408f089c01799be44d1e5de25f090042c966
+
+1. 3-TIER SCIENTIFIC DIRECTORY & SOURCE TRACEABILITY (WORLD-LIBRARY-Q04)
+- Unity Library Tree: Prototype/Assets/CTCC/Art/Library/
+  * 00_Catalog_Index/HospitalPropLibrary.asset (single canonical ScriptableObject; 238 legacy flat prefabs cleaned)
+  * 8 Categories -> 32 Item Sub-Family Folders (01A..08D): 228/228 Prefabs (+Z forward native identity)
+  * 09_Room_Presets -> 3 Sub-Groups (09A..09C): 10/10 Nested Prefabs
+  * Total Sub-Folders: 35 scientific folders | Total Measured Triangles: 1,010,605
+- Offline Management Vault: docs/campus/hospital-library/
+  * catalog.html (336,039 bytes, schema v2.0.0, 100% offline Visual Asset Manager)
+  * inventory.csv (UTF-8 BOM Excel BOM, 228 props + 10 presets) & governed-non-library.csv (42 FBXs)
+  * by-category/ (10 JSONs) & by-room/ (25 Room BOM JSONs) & manifest.json
+  * thumbnails/: 238/238 Unity URP 3D studio PNG renders (256x256, THUMB_AUDIT bad_or_blank=0, visual front-face verified)
+- Unity Editor Window: Prototype/Assets/CTCC/Editor/HospitalPropLibraryWindow.cs (CTCC -> Library -> Hospital Asset Manager)
+- CLI Validation (`python tools/hospital_library_tool.py validate`):
+  LIBRARY VALIDATE PASS: 228 items (228/228 3-tier Prefabs, 228/228 measured) | 10/10 room presets | 238/238 3D thumbnails | 212/212 FBX+.blend+.py 100% traced (0 orphans).
+
+2. UNITY INTEGRITY, DIMENSIONS & WINDOWS REGRESSION (WORLD-LIBRARY-Q05)
+- Unity `VerifyLibraryIntegrity`:
+  CTCC_PROP_LIBRARY_VERIFY PASS items=228/228 presets=10/10 subFolders=35 thumbs=238/238 missingMeshes=0 missingMaterials=0 invalidBounds=0
+- Unity `ReferenceScene`: CTCC_HOSPITAL_DIMENSIONS passed=72 failed=0 | Dual-GI R=558/B=558 | Occlusion 9/9 PASS
+- Unity `VerifyHospitalInteriorDetails`: CTCC_INTERIOR_CHECK PASS assets=15 fixed=47 B=32 solidColliders=17
+- Windows D3D12 Medium 1080p (`tools/verify_windows.ps1`): RESULT=PASS (48/48 groups, exit=0, Save v7 & DEC-VO-01 143/143 preserved)
+- Visual Overview Contact Sheet: docs/campus/evidence/hospital-library-thumbnails-overview.jpg

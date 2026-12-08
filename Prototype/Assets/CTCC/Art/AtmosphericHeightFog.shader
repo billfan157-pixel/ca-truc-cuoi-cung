@@ -57,6 +57,14 @@ Shader "CTCC/AtmosphericHeightFog"
             float _CtccAnchorVignette;
             float _CtccAnchorPulse;
             float4 _CtccAnchorTint;
+            // Driven zero-copy by HorrorExperienceDirector (DEC-V41-HORROR-EXP-01, strictly 0 at calm/QA/capture!)
+            float _CtccTensionVignette;
+            float _CtccTensionDesat;
+            float _CtccDarknessCreep;
+            float _CtccTensionPulse;
+            // Driven zero-copy by DEC-V43-AUDIO-UX-ID-01 (safe-zone tungsten warmth & focused-listening rim; 0 at idle/QA!)
+            float _CtccSanctuaryWarmth;
+            float _CtccListeningFocus;
 
             struct Varyings
             {
@@ -197,9 +205,11 @@ Shader "CTCC/AtmosphericHeightFog"
                 // --- 2. SUBTLE INDOOR LONG-CORRIDOR DEPTH HAZE ---
                 // Strictly zero within 0..5.8m so F101/E01/documents/ward beds have 100% WCAG AA contrast!
                 float indoorMask = (1.0 - camExt) * (1.0 - hitExt);
-                float indoorStart = smoothstep(5.8, 23.0, dist);
-                float indoorFog = indoorStart * _IndoorFogStrength * lerp(1.0, 0.40, layerB) * indoorMask;
+                float darknessCreep = saturate(_CtccDarknessCreep);
+                float indoorStart = smoothstep(lerp(5.8, 4.6, darknessCreep), lerp(23.0, 17.5, darknessCreep), dist);
+                float indoorFog = indoorStart * (_IndoorFogStrength + darknessCreep * 0.14) * lerp(1.0, 0.48, layerB) * indoorMask;
                 half3 indoorCol = lerp(half3(0.018, 0.032, 0.042), half3(0.064, 0.092, 0.084), (half)layerB);
+                indoorCol = lerp(indoorCol, half3(0.010, 0.017, 0.024), (half)(darknessCreep * 0.55));
                 indoorCol = lerp(indoorCol, half3(0.135, 0.120, 0.088), (half)layerM);
 
                 // Combine absorptive fog alpha & color
@@ -322,6 +332,33 @@ Shader "CTCC/AtmosphericHeightFog"
                     half anchorAlpha = saturate(vigMask * 0.72h + pulseMask * 0.24h);
                     outRgb = outRgb * (1.0h - anchorAlpha) + anchorCol * anchorAlpha;
                     outAlpha = saturate(outAlpha + anchorAlpha * (1.0h - outAlpha));
+                }
+
+                // DEC-V41-HORROR-EXP-01: Zero-copy somatic tension tunnel & cold institutional dread veil (0 cost when idle!)
+                float tVig = saturate(_CtccTensionVignette);
+                float tDesat = saturate(_CtccTensionDesat);
+                float lFocus = saturate(_CtccListeningFocus);
+                float sWarm = saturate(_CtccSanctuaryWarmth);
+                if (!anchorActive && (tVig > 0.002 || tDesat > 0.002 || lFocus > 0.002))
+                {
+                    float2 centered = (screenUV - 0.5) * float2(1.16, 1.02);
+                    float rad = length(centered);
+                    // Preserve crystal-clear center (r < 0.36) for document/clue legibility; close softly at outer periphery
+                    float breathPulse = 1.0 + saturate(_CtccTensionPulse) * 0.085 * motion;
+                    half periph = (half)(smoothstep(0.36, 0.94, rad) * tVig * breathPulse);
+                    half focusRim = (half)(smoothstep(0.42, 0.96, rad) * lFocus * 0.34);
+                    half3 dreadTint = lerp(half3(0.012, 0.020, 0.026), half3(0.030, 0.048, 0.046), (half)layerB);
+                    half veilAlpha = saturate(periph * 0.54h + focusRim + (half)(tDesat * 0.095) * (0.25h + 0.75h * (half)smoothstep(0.20, 0.88, rad)));
+                    outRgb = outRgb * (1.0h - veilAlpha) + dreadTint * veilAlpha;
+                    outAlpha = saturate(outAlpha + veilAlpha * (1.0h - outAlpha));
+                }
+                // DEC-V43-AUDIO-UX-ID-01: Subtle 2900K warm tungsten refuge glow inside safe sanctuaries vs cold dark corridors
+                if (!anchorActive && sWarm > 0.002)
+                {
+                    float2 centeredW = (screenUV - 0.5) * float2(1.10, 1.0);
+                    float radW = length(centeredW);
+                    half warmEdge = (half)(smoothstep(0.30, 0.96, radW) * sWarm * 0.075);
+                    outRgb += half3(0.95, 0.68, 0.34) * warmEdge * (1.0h - outAlpha);
                 }
 
                 return half4(outRgb, outAlpha);

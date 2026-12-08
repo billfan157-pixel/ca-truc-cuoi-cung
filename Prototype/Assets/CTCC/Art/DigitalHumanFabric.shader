@@ -143,6 +143,22 @@ Shader "CTCC/DigitalHumanFabric"
                 float3 T_ws = normalize(input.tangentWS.xyz);
                 float3 B_ws = normalize(cross(N_geom, T_ws) * input.tangentWS.w);
                 half3 nTS = UnpackNormalScale(SAMPLE_TEXTURE2D(_BumpMap, sampler_BumpMap, input.uv), _BumpScale);
+
+                // Close-range woven cotton poplin micro-thread normal (< 2.2m) so collar/cuffs read crisply at portrait POV!
+                float camDist = length(_WorldSpaceCameraPos - input.positionWS);
+                float weaveFade = saturate(1.0 - (camDist - 0.55) / 1.65);
+                UNITY_BRANCH if (weaveFade > 0.01)
+                {
+                    float2 wuv = input.uv * 210.0;
+                    float wx = sin(wuv.x * 6.2831853);
+                    float wy = sin(wuv.y * 6.2831853);
+                    float twill = sin((wuv.x + wuv.y) * 3.14159265) * 0.45;
+                    nTS.xy += half2(wx * 0.055 + twill * 0.03, wy * 0.055 - twill * 0.03) * (half)weaveFade;
+                    nTS = normalize(nTS);
+                    // Subtle micro-thread shadow modulates high-frequency cloth diffuse depth
+                    albedo *= (half)(1.0 + (wx * wy) * 0.022 * weaveFade);
+                }
+
                 half3 N = normalize(mul(nTS, float3x3(T_ws, B_ws, N_geom)));
                 half3 V = normalize(_WorldSpaceCameraPos - input.positionWS);
 

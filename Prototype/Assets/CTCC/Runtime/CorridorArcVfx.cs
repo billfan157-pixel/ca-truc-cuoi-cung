@@ -76,7 +76,8 @@ namespace CTCC
         {
             EnsureResources();
 
-            // 1) HDR Blue-White Jagged Electrical Arc Bolt + Intense Flash Point Light
+            // 1) HDR Blue-White Jagged Electrical Arc Bolt at ceiling tube + Intense Wall-Illuminating Flash PointLight
+            //    mounted cleanly below concrete crossbeams (y - 0.65m) so BOTH corridor walls flash ice-blue!
             var boltGo = new GameObject("AN01_ArcBolt");
             boltGo.transform.SetParent(transform, false);
             boltGo.transform.position = ceilingPos;
@@ -85,22 +86,26 @@ namespace CTCC
             lr.sharedMaterial = boltMat;
             lr.useWorldSpace = true;
             lr.positionCount = heavyFinalArc ? 14 : 10;
-            lr.startWidth = heavyFinalArc ? 0.042f : 0.026f;
+            lr.startWidth = heavyFinalArc ? 0.046f : 0.030f;
             lr.endWidth = heavyFinalArc ? 0.014f : 0.008f;
             lr.numCapVertices = 2;
             lr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             lr.receiveShadows = false;
             var colGrad = new Gradient();
             colGrad.SetKeys(
-                new[] { new GradientColorKey(new Color(0.82f, 0.96f, 1f), 0f), new GradientColorKey(new Color(0.45f, 0.80f, 1f), 1f) },
-                new[] { new GradientAlphaKey(1f, 0f), new GradientAlphaKey(0.85f, 1f) });
+                new[] { new GradientColorKey(new Color(0.88f, 0.97f, 1f), 0f), new GradientColorKey(new Color(0.42f, 0.82f, 1f), 1f) },
+                new[] { new GradientAlphaKey(1f, 0f), new GradientAlphaKey(0.88f, 1f) });
             lr.colorGradient = colGrad;
 
-            var light = boltGo.AddComponent<Light>();
+            var flashGo = new GameObject("AN01_ArcFlashLight");
+            flashGo.transform.SetParent(boltGo.transform, false);
+            flashGo.transform.position = new Vector3(ceilingPos.x, Mathf.Max(2.35f, ceilingPos.y - 0.65f), ceilingPos.z);
+            var light = flashGo.AddComponent<Light>();
             light.type = LightType.Point;
-            light.color = heavyFinalArc ? new Color(0.76f, 0.93f, 1.0f) : new Color(0.68f, 0.88f, 1.0f);
-            light.range = heavyFinalArc ? 16.0f : 11.5f;
-            light.intensity = (heavyFinalArc ? 48f : 28f) * intensityScale;
+            light.renderMode = LightRenderMode.ForcePixel;
+            light.color = heavyFinalArc ? new Color(0.68f, 0.92f, 1.0f) : new Color(0.56f, 0.86f, 1.0f);
+            light.range = heavyFinalArc ? 23.0f : 21.0f;
+            light.intensity = (heavyFinalArc ? 260f : 185f) * intensityScale;
             light.shadows = LightShadows.None;
 
             var bolt = new ActiveBolt
@@ -110,45 +115,52 @@ namespace CTCC
                 flashLight = light,
                 origin = ceilingPos,
                 elapsed = 0f,
-                duration = heavyFinalArc ? 0.24f : 0.17f,
+                duration = heavyFinalArc ? 0.24f : 0.19f,
                 peakIntensity = light.intensity
             };
-            UpdateBoltVertices(bolt, heavyFinalArc ? 0.72f : 0.48f);
+            UpdateBoltVertices(bolt, heavyFinalArc ? 1.15f : 0.85f);
             activeBolts.Add(bolt);
 
-            // 2) Molten Incandescent Spark Shower (Stretched Billboards bouncing off the wet tile floor!)
+            // 2) Chaotic Molten Incandescent Spark Cascade erupting directly from shattered ceiling tube & bouncing on wet tiles!
             var sparkGo = new GameObject("AN01_ArcSparks");
             sparkGo.transform.SetParent(transform, false);
-            sparkGo.transform.position = ceilingPos + Vector3.down * 0.08f;
+            sparkGo.transform.position = ceilingPos;
             var ps = sparkGo.AddComponent<ParticleSystem>();
             var main = ps.main;
             main.loop = false;
             main.playOnAwake = false;
-            main.duration = 0.25f;
-            main.startLifetime = new ParticleSystem.MinMaxCurve(0.95f, 1.85f);
-            main.startSpeed = new ParticleSystem.MinMaxCurve(2.6f, heavyFinalArc ? 7.4f : 5.8f);
-            main.startSize = new ParticleSystem.MinMaxCurve(0.014f, 0.036f);
-            main.gravityModifier = 1.60f;
+            main.duration = 0.36f;
+            main.startLifetime = new ParticleSystem.MinMaxCurve(0.85f, 1.75f);
+            main.startSpeed = new ParticleSystem.MinMaxCurve(1.1f, heavyFinalArc ? 8.8f : 7.6f);
+            main.startSize = new ParticleSystem.MinMaxCurve(0.006f, 0.016f);
+            main.gravityModifier = 1.55f;
             main.simulationSpace = ParticleSystemSimulationSpace.World;
-            main.maxParticles = 240;
+            main.maxParticles = 340;
             main.startColor = new ParticleSystem.MinMaxGradient(
-                new Color(1.0f, 0.95f, 0.76f, 1f),
-                new Color(1.0f, 0.60f, 0.20f, 1f));
+                new Color(1.0f, 0.96f, 0.84f, 1f),
+                new Color(1.0f, 0.56f, 0.16f, 1f));
 
             var em = ps.emission;
             em.rateOverTime = 0f;
-            int count = Mathf.RoundToInt((heavyFinalArc ? 175 : 120) * intensityScale);
+            int count = Mathf.RoundToInt((heavyFinalArc ? 150 : 115) * intensityScale);
             em.SetBursts(new[]
             {
-                new ParticleSystem.Burst(0f, (short)count),
-                new ParticleSystem.Burst(0.06f, (short)(count / 3))
+                new ParticleSystem.Burst(0.00f, (short)count),
+                new ParticleSystem.Burst(0.035f, (short)(count / 2)),
+                new ParticleSystem.Burst(0.095f, (short)(count / 2)),
+                new ParticleSystem.Burst(0.18f, (short)(count / 3))
             });
 
             var shape = ps.shape;
-            shape.shapeType = ParticleSystemShapeType.Cone;
-            shape.angle = heavyFinalArc ? 56f : 42f;
-            shape.radius = 0.18f;
-            shape.rotation = new Vector3(90f, 0f, 0f); // downward shower toward corridor floor
+            shape.shapeType = ParticleSystemShapeType.Sphere;
+            shape.radius = 0.28f;
+
+            var vel = ps.velocityOverLifetime;
+            vel.enabled = true;
+            vel.space = ParticleSystemSimulationSpace.World;
+            vel.x = new ParticleSystem.MinMaxCurve(0f);
+            vel.y = new ParticleSystem.MinMaxCurve(-2.2f);
+            vel.z = new ParticleSystem.MinMaxCurve(0f);
 
             var colOverLife = ps.colorOverLifetime;
             colOverLife.enabled = true;
@@ -156,15 +168,15 @@ namespace CTCC
             g.SetKeys(
                 new[]
                 {
-                    new GradientColorKey(new Color(0.88f, 0.96f, 1.0f), 0f),
-                    new GradientColorKey(new Color(1.0f, 0.84f, 0.42f), 0.18f),
-                    new GradientColorKey(new Color(1.0f, 0.46f, 0.12f), 0.72f),
-                    new GradientColorKey(new Color(0.45f, 0.12f, 0.02f), 1f)
+                    new GradientColorKey(new Color(0.84f, 0.96f, 1.0f), 0f),
+                    new GradientColorKey(new Color(1.0f, 0.86f, 0.48f), 0.14f),
+                    new GradientColorKey(new Color(1.0f, 0.48f, 0.14f), 0.68f),
+                    new GradientColorKey(new Color(0.42f, 0.10f, 0.02f), 1f)
                 },
                 new[]
                 {
                     new GradientAlphaKey(1f, 0f),
-                    new GradientAlphaKey(0.95f, 0.65f),
+                    new GradientAlphaKey(0.96f, 0.68f),
                     new GradientAlphaKey(0f, 1f)
                 });
             colOverLife.color = g;
@@ -173,18 +185,51 @@ namespace CTCC
             collision.enabled = true;
             collision.type = ParticleSystemCollisionType.Planes;
             collision.SetPlane(0, floorPlaneCollider.transform);
-            collision.bounce = new ParticleSystem.MinMaxCurve(0.42f, 0.68f);
-            collision.dampen = new ParticleSystem.MinMaxCurve(0.28f, 0.48f);
+            collision.bounce = new ParticleSystem.MinMaxCurve(0.40f, 0.62f);
+            collision.dampen = new ParticleSystem.MinMaxCurve(0.26f, 0.46f);
 
             var rend = sparkGo.GetComponent<ParticleSystemRenderer>();
             rend.sharedMaterial = sparkMat;
             rend.renderMode = ParticleSystemRenderMode.Stretch;
-            rend.velocityScale = 0.058f;
-            rend.lengthScale = 3.8f;
+            rend.velocityScale = 0.022f;
+            rend.lengthScale = 1.35f;
             rend.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             rend.receiveShadows = false;
             ps.Play();
             activeSystems.Add(ps);
+
+            // 2B) Brief blinding white-blue plasma flash core right inside the exploding fluorescent ballast!
+            var coreGo = new GameObject("AN01_ArcPlasmaCore");
+            coreGo.transform.SetParent(transform, false);
+            coreGo.transform.position = ceilingPos;
+            var cps = coreGo.AddComponent<ParticleSystem>();
+            var cmain = cps.main;
+            cmain.loop = false;
+            cmain.playOnAwake = false;
+            cmain.duration = 0.12f;
+            cmain.startLifetime = new ParticleSystem.MinMaxCurve(0.08f, 0.13f);
+            cmain.startSpeed = 0f;
+            cmain.startSize = heavyFinalArc ? 1.35f : 0.95f;
+            cmain.startColor = new Color(0.84f, 0.95f, 1.0f, 1f);
+            var cem = cps.emission;
+            cem.rateOverTime = 0f;
+            cem.SetBursts(new[] { new ParticleSystem.Burst(0f, 2) });
+            var cshape = cps.shape;
+            cshape.shapeType = ParticleSystemShapeType.Sphere;
+            cshape.radius = 0.08f;
+            var ccol = cps.colorOverLifetime;
+            ccol.enabled = true;
+            var cg = new Gradient();
+            cg.SetKeys(
+                new[] { new GradientColorKey(Color.white, 0f), new GradientColorKey(new Color(0.42f, 0.78f, 1f), 1f) },
+                new[] { new GradientAlphaKey(1f, 0f), new GradientAlphaKey(0f, 1f) });
+            ccol.color = cg;
+            var crend = coreGo.GetComponent<ParticleSystemRenderer>();
+            crend.sharedMaterial = sparkMat;
+            crend.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            crend.receiveShadows = false;
+            cps.Play();
+            activeSystems.Add(cps);
 
             // 3) Volumetric Electrical Smoke Plume billowing out from blown ballast!
             var smokeGo = new GameObject("AN01_ArcSmoke");
@@ -246,14 +291,18 @@ namespace CTCC
                     activeBolts.RemoveAt(i);
                     continue;
                 }
-                float k = 1f - (b.elapsed / b.duration);
-                float flicker = (Mathf.Sin(b.elapsed * 145f) > -0.35f) ? 1f : 0.25f;
+                float u = b.elapsed / b.duration;
+                // Double-strike high-voltage arc envelope: blinding initial strike (0..0.28) + vivid secondary re-strike (0.44..0.68)!
+                float env = u < 0.28f ? 1.0f
+                          : u < 0.44f ? Mathf.Lerp(1.0f, 0.26f, (u - 0.28f) / 0.16f)
+                          : u < 0.68f ? 0.94f
+                          : Mathf.Pow(1.0f - (u - 0.68f) / 0.32f, 1.8f) * 0.94f;
                 if (b.flashLight != null)
-                    b.flashLight.intensity = b.peakIntensity * k * k * flicker;
+                    b.flashLight.intensity = b.peakIntensity * env;
                 if (b.line != null)
                 {
-                    b.line.widthMultiplier = k * flicker;
-                    UpdateBoltVertices(b, 0.55f);
+                    b.line.widthMultiplier = Mathf.Max(0.25f, env);
+                    UpdateBoltVertices(b, 0.95f);
                 }
             }
 

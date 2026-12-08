@@ -214,6 +214,7 @@ namespace CTCC
             zoom = zoomTarget = Mathf.Clamp(zoomDist, 0.19f, 0.62f);
             openBlend = 1f;
             unfoldProgress = 1f;
+            flipAngle = flipTarget;
             if (stage != null)
                 stage.localPosition = new Vector3(standaloneCentered ? 0f : -0.095f, -0.008f, zoom);
             if (holder != null)
@@ -315,7 +316,7 @@ namespace CTCC
                     : Quaternion.Euler(-14f, 10f, -3f);
                 currentModel = pivot;
                 BindModelPartHotspots(inst);
-                baseKeyIntensity = 0.40f;
+                baseKeyIntensity = 0.34f;
                 baseRimIntensity = 0.14f;
                 if (liftModel && prefabOrTemplate.activeSelf)
                 {
@@ -327,8 +328,8 @@ namespace CTCC
             {
                 currentModel = BuildDualSidedPaperSheet(documentTexture, backTexture, aspect, backIndentNormal, backIndentMask);
                 currentModel.transform.SetParent(holder, false);
-                baseKeyIntensity = 0.26f;
-                baseRimIntensity = 0.10f;
+                baseKeyIntensity = 0.36f;
+                baseRimIntensity = 0.16f;
                 SetMarkedField(markedField);
                 if (liftSheet != null)
                 {

@@ -178,18 +178,28 @@ def build_glass_hand() -> None:
     ]
     add_tapered_limb(skin_bm, forearm_pts, segs=14, flatten_x=None)
 
-    # 4) LOOMING DARK FIGURE SILHOUETTE (upper arm + shoulders + head shadow 26-38cm behind frosted glass!)
+    # 4) LOOMING DARK FIGURE SILHOUETTE (upper arm + full coat/torso extending BELOW counter sill + head!)
+    # Torso reaches z = -0.78m (world Y = 0.96m, 17cm BELOW the opaque Y=1.13m countertop!) so the solid desk
+    # naturally occludes the lower body — ZERO floating oval/egg cutout anywhere in the glass frame!
     upper_arm_pts = [
-        (Vector((-0.185, -0.212, -0.172)), 0.045, 0.048),
-        (Vector((-0.245, -0.195, -0.085)), 0.054, 0.056),
-        (Vector((-0.275, -0.145, 0.005)), 0.064, 0.066),
+        (Vector((-0.185, -0.212, -0.172)), 0.044, 0.047),
+        (Vector((-0.265, -0.205, -0.095)), 0.052, 0.055),
+        (Vector((-0.345, -0.185, -0.015)), 0.062, 0.065),
     ]
     add_tapered_limb(sil_bm, upper_arm_pts, segs=12, flatten_x=None)
-    # Torso & slumped eerie shoulders behind the frosted mist
-    add_metaball_ellipsoid(sil_bm, (-0.310, -0.020, -0.120), (0.105, 0.215, 0.245), (0.0, 0.14, 0.0), 16, 12)
-    # Neck + shadowed head tilted slightly behind the palm (directly echoed from img_2.png!)
-    add_metaball_ellipsoid(sil_bm, (-0.285, -0.012, 0.095), (0.054, 0.056, 0.068), (0.0, 0.12, 0.0), 12, 8)
-    add_metaball_ellipsoid(sil_bm, (-0.268, -0.008, 0.195), (0.098, 0.086, 0.114), (0.06, 0.18, 0.0), 16, 12)
+
+    torso_pts = [
+        (Vector((-0.455, -0.032, -0.780)), 0.125, 0.215),  # lower coat well below Y=1.13m counter!
+        (Vector((-0.425, -0.028, -0.460)), 0.118, 0.208),  # waist / lower ribs
+        (Vector((-0.388, -0.022, -0.180)), 0.115, 0.218),  # mid chest leaning forward
+        (Vector((-0.362, -0.016,  0.005)), 0.102, 0.206),  # slumped shoulders
+        (Vector((-0.342, -0.012,  0.088)), 0.072, 0.128),  # trapezius / collar slope
+    ]
+    add_tapered_limb(sil_bm, torso_pts, segs=18, flatten_x=None)
+
+    # Neck + shadowed head tilted slightly behind the palm (softly blurred by frosted refraction!)
+    add_metaball_ellipsoid(sil_bm, (-0.326, -0.010, 0.132), (0.052, 0.054, 0.062), (0.0, 0.10, 0.0), 12, 8)
+    add_metaball_ellipsoid(sil_bm, (-0.308, -0.008, 0.228), (0.094, 0.082, 0.110), (0.05, 0.16, 0.0), 16, 12)
 
     bmesh.ops.recalc_face_normals(skin_bm, faces=skin_bm.faces)
     bmesh.ops.recalc_face_normals(sil_bm, faces=sil_bm.faces)

@@ -1,4 +1,5 @@
-﻿using System;
+#if !CTCC_SHIPPING_BUILD
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
@@ -473,3 +474,4 @@ namespace CTCC
     }
 }
 
+#endif

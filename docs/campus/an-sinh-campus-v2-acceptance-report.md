@@ -1,5 +1,102 @@
 # BÁO CÁO NGHIỆM THU — PROJECT AN SINH: CAMPUS V2.0
 
+## Hệ thống Thư mục Quản lý Khoa học 3 Tầng, Thumbnail 3D & Trình duyệt Trực quan (`DEC-WORLD-08`) · 08/12/2026
+
+`DEC-WORLD-08` / `TASK030-L`. Tiếp nối `DEC-WORLD-07`, tổ chức lại toàn bộ vật dụng, nội thất, trang thiết bị và cấu kiện bệnh viện thành **Hệ thống Thư mục Quản lý Khoa học 3 tầng** đồng bộ 1:1 giữa Unity Editor và thư mục quản trị dự án (giữ nguyên 100% GUID của `212/212` FBX nguồn, `Save v7` và `143/143` thoại `DEC-VO-01`):
+
+- **Cây thư mục Unity 3 tầng (`Prototype/Assets/CTCC/Art/Library/` — `35` thư mục con khoa học):**
+  - `00_Catalog_Index/HospitalPropLibrary.asset` (mục lục `ScriptableObject` schema v2.0.0; đã dọn sạch `238` Prefab phẳng cũ).
+  - `01_Ward_Furniture/` .. `08_Modular_Architecture/` chia sâu vào **32 tiểu mục khoa học (`01A`..`08D`)** chứa `228/228` Prefab chuẩn hướng mặt trước `+Z` bản địa (`Quaternion.identity`, sửa triệt để lỗi xoay ngược `180°`).
+  - `09_Room_Presets/` chia vào **3 tiểu mục (`09A`..`09C`)** chứa `10/10` cụm bài trí phòng lắp ghép sẵn (`Nested Prefab`).
+  - **Cửa sổ Trực quan trong Unity (`HospitalPropLibraryWindow.cs`):** Menu `CTCC -> Library -> Hospital Asset Manager (Visual Browser)` — lọc 3 tầng + 25 loại phòng + kiểu gắn + lớp R/B, hiển thị thumbnail 3D, bấm 1 nút `Spawn in Scene` (có `Undo`), `Ping Prefab` và `Copy PlaceLib(...) C#`.
+- **Thư mục Quản trị Dự án & Cổng Trực quan Offline (`docs/campus/hospital-library/`):**
+  - [catalog.html](hospital-library/catalog.html) (trình duyệt quản lý tài sản 100% offline, lọc 3 tầng, tab BOM 25 loại phòng & tab kiểm soát 42 FBX phi thư viện), [inventory.csv](hospital-library/inventory.csv) (Excel BOM `228+10`), [governed-non-library.csv](hospital-library/governed-non-library.csv) (`42` FBX), [manifest.json](hospital-library/manifest.json), `by-category/` (10 tệp JSON), `by-room/` (25 tệp JSON) và `thumbnails/` (**238/238 ảnh 3D URP 256×256 chính diện**, `bad_or_blank=0`).
+  - Truy vết 100% chuỗi nguồn `212/212` FBX ↔ `ArtSource/Blender/*.blend` ↔ `tools/*.py` (`0` orphan).
+- **Xác minh kỹ thuật (`WORLD-LIBRARY-Q04..Q05`, build Windows x64 `DLL 6f5ff9906fa2`, `3.460.772.195 bytes`):**
+  - `CTCC_PROP_LIBRARY_VERIFY PASS items=228/228 presets=10/10 subFolders=35 thumbs=238/238 missingMeshes=0 missingMaterials=0 invalidBounds=0`.
+  - `python tools/hospital_library_tool.py validate`: **`LIBRARY VALIDATE PASS`** (`228/228` 3-tier Prefabs, `10/10` presets, `238/238` 3D thumbnails, `212/212` FBX+`.blend`+`.py`, `0` orphans).
+  - `CTCC_HOSPITAL_DIMENSIONS` (`72/72`), `VerifyHospitalInteriorDetails` (`PASS`), Dual-GI `558/558` và `verify_windows.ps1` D3D12 Medium 1080p **`RESULT=PASS` (48/48 nhóm)**.
+  - [Tổng quan 3D 35 tiểu mục](evidence/hospital-library-thumbnails-overview.jpg) · [Cổng Visual Asset Manager](hospital-library/catalog.html) · [Cẩm nang Thư viện](hospital-prop-library-guide.md) · [Nhật ký QA](evidence/hospital-library-qa.txt)
+
+## Nghiên cứu Chuyên sâu & Thư viện Vật dụng – Nội thất Chuẩn hóa Tái sử dụng (`DEC-WORLD-07`) · 08/12/2026
+
+`DEC-WORLD-07` / `TASK030-K`. Thực hiện nghiên cứu chuyên sâu theo 6 nhóm quy chuẩn bệnh viện đa khoa tuyến huyện Việt Nam 1987–2012 (`Core 07/Research` `R78–R83`: `QĐ 1895/1997/QĐ-BYT`, `QĐ 437/2002/QĐ-BYT`, `TCVN 4470:2012 & TCVN 9213:2012`, `TCVN 6913:2001`, `QĐ 43/2007/QĐ-BYT` phân loại rác 4 màu, và `WHO Priority Medical Devices`), lấp đủ 8 đạo cụ chuẩn Bộ Y tế còn thiếu và tổ chức lại toàn bộ **212/212 tệp FBX** thành **Thư viện Vật dụng & Nội thất Tái sử dụng chuẩn Studio** (giữ nguyên 100% đường dẫn/GUID FBX gốc, `Save v7` và `143/143` thoại `DEC-VO-01`):
+
+- **8 đạo cụ chuẩn Bộ Y tế mới (`CTCC_REAL_MedicalStandardKit.fbx`, `14.172 tris`, 5 bản đồ Cycles PBR 2048² `CAMPUS2_RealMedStd_*` cặp B 2005 ↔ R 2012 + atlas nhãn 4×4 `labels_moh_standard_atlas.png` sạch `AR03`):** Xe tiêm inox 2 tầng kèm hộp chống sốc phản vệ (`LIB-CLIN-013`), Cụm 4 thùng rác y tế phân loại 4 màu Vàng–Xanh–Đen–Trắng có vạch 3/4 (`LIB-HYGN-004`), Nồi hấp tiệt trùng hơi nước đứng inox (`LIB-CLIN-014`), Đèn khám bệnh cổ ngỗng 5 bánh xe (`LIB-CLIN-015`), Máy đo điện tim 3 cần ECG trên xe đẩy (`LIB-CLIN-016`), Hòm thư góp ý & Đường dây nóng (`LIB-ADMN-017`), Tủ sấy dụng cụ y tế để bàn AS-180 (`LIB-CLIN-017`) và Giá treo hồ sơ bệnh án inox 12 ngăn (`LIB-WARD-015`).
+- **Tổ chức lại quy củ & Tái sử dụng (`Assets/CTCC/Art/Library/` + `tools/hospital_library_tool.py`):**
+  - **228 Prefab Unity chuẩn hóa** (hướng mặt trước `+Z`, tâm đặt chuẩn theo `mountType`, gắn sẵn vật liệu cặp R/B và siêu dữ liệu `HospitalPropMeta`) chia rõ theo **8 thư mục danh mục** (`01_Ward_Furniture`..`08_Modular_Architecture`, tổng `1.010.605` tam giác đo thực tế Unity, trung bình `4.432,5` tris/Prefab).
+  - **10 Cụm Bài trí Phòng lắp ghép sẵn (`09_Room_Presets/PRESET-*.prefab`)** dùng kéo-thả trực tiếp trong Unity Editor và lập chỉ mục qua `HospitalPropLibrary.asset` (`ScriptableObject`) cùng API mã hóa `PlaceLib("LIB-...")` đã chạy thực tế trong `HospitalAuthoring.RealismOverhaul.cs`.
+  - **42 FBX phi thư viện quản trị rõ ràng** (`30 StoryExclusive`, `7 LegacySuperseded`, `4 CharacterRig`, `1 StoryVFX`) — đạt **0 tệp mồ côi trên 212/212 FBX**.
+- **Kiểm định thực địa & Soi mắt 2 vòng (`WORLD-LIBRARY-Q01..Q03`, bản Windows x64 `DLL 8ef187224399`, `3.460.789.341 bytes`):**
+  - `python tools/hospital_library_tool.py validate`: **`LIBRARY VALIDATE PASS`** (`228/228` Unity Prefabs, `228/228` measured, `10/10` presets, `212/212` FBX, `0` orphans).
+  - `HospitalPropLibraryBuilder.VerifyLibraryIntegrity`: **`CTCC_PROP_LIBRARY_VERIFY PASS items=228/228 presets=10/10 missingMeshes=0 missingMaterials=0 invalidBounds=0`**.
+  - `CTCC_HOSPITAL_DIMENSIONS`: **`passed=72 failed=0`**; `VerifyHospitalInteriorDetails`: **`PASS assets=15 fixed=47 B=32 solidColliders=17`**; Dual-GI `R=558 / B=558`; `verify_windows.ps1` (`D3D12 Medium 1080p`): **`RESULT=PASS` (48/48 nhóm)**.
+  - Soi trực quan 2 vòng 1080p (18 + 20 khung B/R): phát hiện và khắc phục dứt điểm vị trí Hòm thư góp ý K-C/K-B lên trụ tường đặc (không đè cửa kính) và xoay hướng Nồi hấp/ECG K-D về phía hành lang. Cổng con người (`TASK010 0/6`, `TASK026–028 0/3`, `TASK009-B` diễn viên thật) giữ nguyên trạng thái mở trung thực.
+  - [Cẩm nang Nghiên cứu & Vận hành Thư viện](hospital-prop-library-guide.md) · [Danh mục JSON máy đọc được (228+10)](hospital-prop-library.json) · [Bảng đối chiếu 8 đạo cụ chuẩn BYT (1080p)](evidence/hospital-prop-library-catalog.jpg) · [Nhật ký QA & SHA-256 build](evidence/hospital-library-qa.txt)
+
+## Tinh chỉnh bàn xét nghiệm và máng đèn
+
+`WORLD-REALISM-Q04` theo Core 05/07. Tệp FBX của bàn xét nghiệm giữ dấu chân 2,42 × 0,78 m, 3 mức LOD và một khe vật liệu. Blender xác nhận 11.624 / 5.578 / 2.551 tam giác theo LOD và render hai bộ vật liệu B 2005, R 2012. R77 đối chiếu cách xếp chai lọ bằng ảnh phòng xét nghiệm ở Việt Nam năm 2006. [Ảnh dựng Blender R/B](evidence/lab-bench-rb-blender.png)
+
+So tệp cảnh đã chỉnh với nguồn sinh cảnh, đạt 16/16 máng ở K-B, K-C và K-D, đồng trục và ngay dưới dầm. Roslyn Unity 6000.3.28f1 biên dịch thành công assembly Editor. Module QA chạy lại đạt `RESULT=PASS` trên Windows x64 `c54284e10143` ở Medium D3D12 1080p. Lượt tinh chỉnh đang chờ ảnh trong game và hồi quy trên build mới do Unity Licensing chưa khởi tạo được trong phiên này.
+
+## Nâng cấp Độ chân thực Toàn diện Nội thất, Vật dụng & Cơ sở vật chất (`DEC-WORLD-06`) · 07/12/2026
+
+`DEC-WORLD-06` / `TASK030-J`. Bản Windows x64 (`Assembly-CSharp.dll` SHA-256 `c54284e10143`, tổng `3.429.075.085 bytes`) nâng cấp toàn diện độ chi tiết nội thất, thiết bị y tế, kiến trúc vi mô và không gian sống động trên toàn bộ 6 khối `K-A..K-F`, tầng hầm `B1`, Phòng `102` và sân vườn (sạch tuyệt đối `AR03`, 0 spoiler, bảo toàn 100% tọa độ khóa, `Save v7` và `143/143` thoại `DEC-VO-01`):
+
+- **15 cụm `CTCC_INTERIOR_*` nâng cấp bake Cycles PBR thực thụ** (`tools/blender_assets/build_hospital_interior_details.py`, 75 bản đồ `CAMPUS2_Int*_{B,R}_{Color,Mask}` + `_Normal`, giữ nguyên hợp đồng 1 renderer / 1 material slot / 1 `LayerFinish` R↔B): gạch men vát cạnh 3D sau bồn rửa, gương bạc mờ phản chiếu ánh đèn, van chữ T và dây cấp nước, nhãn `XÀ PHÒNG SÁT KHUẨN` đọc sắc nét, phích nước hoa đỏ, cà mèn inox, thùng carton đóng nhãn vật tư 2005 và chăn ga gấp trong xe đồ vải.
+- **5 bộ kit hiện thực mới `CTCC_REAL_*` gồm 31 sub-asset** (`tools/blender_assets/campus_v2/build_hospital_realism_kits.py`, 25 bản đồ `CAMPUS2_Real*` 2048² Cycles PBR + 9 bảng in tiếng Việt nguyên bản `tools/bake_hospital_realism_prints.py`): tủ chữa cháy PCCC, điều hòa tách khối trong/ngoài, hộp đầu giường khí y tế & dây gọi y tá, tủ điện 380V có đồng hồ ampe, 6 mẫu áp phích y tế/quy trình/giấy khen/bảng tin 6 cột, cụm bàn bác sĩ (đèn bàn xanh, máy đo huyết áp thủy ngân, ống nghe), giá áo chì X-quang, bộ 3 bể tráng phim buồng tối đèn đỏ, khay Mayo, máy hút dịch, tủ lạnh mẫu xét nghiệm, giỏ thăm nuôi, kệ nạng/ghế nhựa xếp, biển sàn ướt & xô lau, cây cảnh trong nhà & bồn cây nhiệt đới sân viện, bàn thợ & thùng phuy B1, băng ca nhà đại thể phủ vải, bếp công nghiệp chụp hút mùi inox và giá treo áo blouse giặt là.
+- **Nâng cấp 6 cụm thiết bị lớn `CTCC_PROP_*`** (`XRayMachine`, `OutpatientExamSet`, `PharmacyCounter`, `LabBenchSet`, `LogisticsMachinery`, `BriefingPodium`), bổ sung vi hạt bề mặt 2 tầng (`< 4,0 m`) cho `HospitalSurface.shader`, và bố trí **176+ cụm prop** cùng dầm BTCT trần, phào chân tường/chỉ ốp gỗ `1,15 m`, bóng tiếp xúc `BedContact`, vệt phong hóa R và đèn cục bộ ấm/tiểu phẫu qua `HospitalAuthoring.RealismOverhaul.cs`.
+- **Kiểm định thực tế & Soi mắt 2 vòng (`WORLD-REALISM-Q01..Q03`):**
+  - `CTCC_HOSPITAL_DIMENSIONS`: **`passed=72 failed=0`** (giữ nguyên 100% kích thước TCVN và hành lang).
+  - `VerifyHospitalInteriorDetails`: **`CTCC_INTERIOR_CHECK PASS assets=15 fixed=47 B=32 solidColliders=17`** (thông tuyến P.102 `1,20 m` / `2,80 m` cả R và B, `18/18` điểm sàn giường).
+  - `CTCC_GI_PROBES_BAKE`: `okR=True (558 probes)`, `okB=True (558 probes)`; `CTCC_OCCLUSION_BAKE success=True (loadedScenes=9)`.
+  - `verify_windows.ps1` (`D3D12 Medium 1920×1080`): **`RESULT=PASS`** toàn bộ nhóm hồi quy.
+  - Chụp và soi trực quan **92 khung 1080p** (46 khung toàn viện + 46 khung đối chiếu nội thất ở cả B, R và ánh sáng trung tính N); đã phát hiện và khắc phục dứt điểm 9 lỗi nhỏ ở vòng 1 (gương bạc `WashSink`, chậu cây `LOC02`, biển sàn ướt `LOC04`, bình phong phòng khám `K-B`, tủ lạnh giữa sàn Lab `K-B`, tủ thuốc treo & áp phích không chắn kính/cửa tại `K-C`/`K-D`, băng rôn hội trường `K-E` và tủ chữa cháy hành lang giặt là `K-F`), đồng thời xác nhận sạch 100% trên bản build cuối. Cổng con người (`TASK010 0/6`, `TASK026–028 0/3`) giữ nguyên trạng thái mở trung thực.
+  - [Bảng ảnh Lâm sàng & Kỹ thuật](evidence/hospital-realism-showcase-clinical.jpg) · [Bảng ảnh Nội trú, Hành chính & B1](evidence/hospital-realism-showcase-campus.jpg) · [Cận cảnh 15 cụm Cycles](evidence/hospital-interiors-detail.jpg) · [Đối chiếu R ↔ B](evidence/hospital-interiors-rb.jpg) · [Log kiểm định & SHA-256 build](evidence/hospital-realism-qa.txt)
+
+## Nội thất vận hành An Sinh · 07/12/2026
+
+`DEC-WORLD-05` / `TASK030-I`. Bản Windows x64 `92ff283eeea5` dựng 15 mẫu FBX và 79 cụm ở sảnh, Phòng 102, WC Phòng 101, LOC04, Khu B và các khối K-B, K-C, K-D, K-F. Nhãn và hình học tự dựng. Đối chiếu công năng tại Core 07/Research `R74–R75`. [Ảnh thiết bị](evidence/hospital-interiors-detail.jpg) · [Ảnh R và B](evidence/hospital-interiors-rb.jpg)
+
+Hộp va chạm của thiết bị dùng SolidLayer. Phép quét Unity đạt dải vào Phòng 102 1,20 m và dải giữa 2,80 m ở R và B, sáu vị trí giường và 18/18 điểm sàn qua ngưỡng mỗi lớp. Kiểm 17 hộp va chạm cùng model và cặp vật liệu. Module QA Windows đạt 48/48 nhóm trên Medium D3D12. [Định danh build và log](evidence/hospital-interiors-qa.txt)
+
+Kiểm trực quan 46 khung Medium D3D12 và 18 khung High D3D11 từ Player ở 1920×1080. Tại K-F, khung xe và kệ hiện trong R, túi vải và vật tư còn bày ở B. Camera trong thể tích K-F dùng ngân sách ngoại cảnh và tạm bỏ che khuất từ dữ liệu bake trong lượt render. Thẩm định chuyên gia và playtest theo Core 07.
+
+## Phòng Nội 102 và dấu xuống cấp · 04–05/12/2026
+
+`DEC-WORLD-04` dùng Core 03 để giải quyết chênh lệch công năng ở khu Đông tầng trệt K-A. Bản dựng trước đó đặt phòng khám và khu lấy máu tại đây. Cảnh mới đưa Phòng Nội 102 vào vùng sảnh `LOC02_Reception` và dành sáu vị trí theo Core 03. Core 05 mô tả dấu hao mòn theo lớp. Core 07/Research `R63–R73` ghi nguồn quan sát, phạm vi sử dụng và cách áp dụng.
+
+Lượt quét đầu phát hiện lan can cầu thang lấn dải đi từ sảnh. Cửa buồng dịch về nam 0,48 m và hai ghế chờ lùi dọc tường đông. Lượt đo lại đạt **72/72** kiểm tra hình học. P.102 có 78,76 m² (13,13 m²/vị trí), cửa thông thủy 1,28 m và dải giữa hai dãy thông suốt tối thiểu 2,80 m. Cả R và B đạt phép quét từ sảnh và đủ 18 điểm có mặt sàn qua ngưỡng.
+
+Bản Windows x64 dùng Unity 6000.3.28f1. Ca `WORLD-WEAR-Q02` chụp 22 khung 1920×1080 trên mỗi cấu hình High D3D11 và Medium D3D12 ở Intel Arc. Các cặp ảnh dùng cùng tọa độ máy và so vệt dột, sơn tróc, nệm/khung, tủ treo và khe sân. Mép trong suốt của vệt ố đã hết viền phản sáng ở cả hai cấu hình sau khi chỉnh vật liệu. [Ảnh Phòng 102](evidence/ward102-rb.jpg) · [Ảnh sân, sảnh và hành lang](evidence/hospital-weathering-rb.jpg) · [Dấu vân tay bản dựng và log kiểm thử](evidence/ward102-weathering-qa.txt)
+
+Trên bản Windows chạy trong cửa sổ Medium D3D12, cả ba nhánh F101 qua kiểm tra va chạm, E11/E12, chuyển vùng và lưu. Bộ kiểm tra toàn game qua ca khuôn mặt Lan và hai ca đầu của cảnh bóng người B02. Ca `B02-SIL-Q03` về bóng người biến mất ở sát quầy khi bật giảm chuyển động còn lỗi. Hạng mục Phòng 102 và phong hóa đạt `WORLD-WEAR-Q01–Q02`. Chưa tổ chức playtest người chơi cho hạng mục này.
+
+## Cơ sở vật chất An Sinh · 03/12/2026
+
+Theo `DEC-WORLD-03`, 88 giường là quy mô thường quy của quy hoạch. Unity là mốc cho số đo và phạm vi đã dựng. Khối K-C có 4 buồng mỗi tầng, tổng 12 buồng và 48 giường. Khu B nằm ở K-A tầng 2. Sơ đồ quy hoạch và dữ liệu kỹ thuật theo [Core 03](../03_World_Architecture_Bible.docx).
+
+Ngưỡng so sánh dùng TCVN 9213:2012 cho bệnh viện quận huyện, các điều 6.1.2 và 6.3 viện dẫn TCVN 4470:2012, cùng Bảng 6 của TCVN 9213 cho lưu cấp cứu. Đồ họa biển, cửa và bình chữa cháy tham chiếu bố trí theo thời kỳ của công trình. Thẩm định chuyên gia vẫn theo TASK026–028. [TCVN 9213:2012](https://tieuchuan.vsqi.gov.vn/tieuchuan/view?sohieu=TCVN+9213%3A2012) · [TCVN 4470:2012, kích thước và diện tích](https://ktxdbinhdinh.vn/thu-vien-phap-luat/tcvn-4470-2012/) · [TCVN 2622:1995](https://tieuchuan.vsqi.gov.vn/tieuchuan/view?sohieu=TCVN+2622%3A1995)
+
+### Kiểm hình học theo M3.1
+
+`VerifyHospitalDimensions` triển khai phép đo của đề xuất A-01–A-03 trong kế hoạch M3.1 (`05a5bfa`) trên luồng `ReferenceScene`. Giá trị hành lang là mặt cắt hẹp nhất trong các điểm lấy mẫu. Cửa đo lúc mở. Diện tích buồng tính tới mặt trong vách kết cấu, với khu vệ sinh tính riêng.
+
+| Phép kiểm | Kết quả Unity |
+| --- | --- |
+| Hành lang và đường qua giường kê B | 9/9. HALL 3,00 m, STAFF 2,10 m, K-B 3,04 m, hành lang P201–203 2,84 m, LOC06 2,62 m, hành lang điều dưỡng K-C 3,44 m. Khu B có dải thông 2,40 m qua đoạn 4,64 m có giường kê. |
+| Cửa | 36/36. Cửa cáng chính K-D 2,06 m so với ngưỡng 1,60 m. Hai cửa phụ LOC04 1,40 m. Cửa X-quang 1,40 m, cửa tiểu phẫu 1,60 m, cửa buồng mới 1,28 m và cửa WC 0,86 m. |
+| Diện tích trên mỗi giường | 17/17. Phòng 101 12,00 m²/giường, P201–203 7,30–7,68 m²/giường, K-C 6,98 m²/giường và lưu cấp cứu K-D 19,28 m²/giường. |
+
+Validator kiểm ngưỡng tối thiểu theo từng chức năng. Khu đặt bốn giường ở mỗi buồng K-C đạt 27,90 m², trong dải tham chiếu 24–28 m² của Bảng 6 TCVN 4470:2012. Ghế chờ và WC nằm trong sảnh đệm. Kết quả hồi quy NavMesh gồm ba nhánh F101, hai nhánh LOC04, S1 ra sân độc lập B1 và quan sát E05b. [Log kích thước và danh mục giường](evidence/hospital-dimensions.txt)
+
+### Kiểm bản chơi Windows
+
+Bản Windows x64 dựng bằng Unity `6000.3.28f1`, `Campus_Interiors` SHA-256 bắt đầu bằng `30df61b853ee` và assembly bắt đầu bằng `04e815bac817`. Bake đủ 531 probe cho mỗi lớp R/B. Module QA chạy trên Direct3D 12, preset Medium, đạt 42/42 nhóm. Bộ kiểm tra hình ảnh ghi 31 ảnh ở lớp R, B và ánh sáng trung tính N. [Log Module QA](evidence/hospital-module.txt) · [Ảnh kiểm tra các hạng mục](evidence/hospital-infrastructure-gallery.jpg)
+
+## Hồ sơ bản dựng 30/11/2026
+
 - **Dự án:** *Ca Trực Cuối Cùng* (*The Last Night Shift*)
 - **Phiên bản kiến trúc:** **An Sinh Campus V2.0** (*Real Hospital First — Horror Game Second*)
 - **Chuẩn thiết kế tham chiếu:** **Core v3.6.2 — Documentation Consolidation (26/11/2026)** (`docs/01…07` + `dialogue_silent_exploration_runtime.json`, `7/7` Core SHA-256 nguyên vẹn), `DEC-WORLD-01`, `DEC-V31-01..08`, `DEC-V331-01`, `DEC-VO-01`, `DEC-V36-CH01-01`, `DEC-V361-CH01-01`, `AR03`.
@@ -24,7 +121,7 @@ Toàn bộ công trình đã được kiểm định trung thực dưới **Ch�
 | **Khối K-A (Nhà chính 1987, 3F + B1)** | Khung BTCT nhịp 4 m, mặt tiền kính–vữa vôi–sơn dầu chân tường 1,15 m, gạch bông gió cầu thang, buồng 4 giường, hố thang tách sàn 2F/3F. | Ngoài lõi CH01–02 (`LOC01–04`), phần phụ trợ 1F–3F rỗng không sàn/vách; cầu nối `K-D` cụt vào tường & lấn `Sân Sáng`; hở tường 1–2 m ở 3F & `Sân Sáng`; `S1` 2F/3F hở vực 4–8 m trong void đen. | Đóng kín 100% khe tường/mái; lấp đầy phụ trợ 1F (`KA-101W..108N`, `KA-KD-LINK` không lấn `Sân Sáng`), buồng bệnh 2F (`P.201–P.207`, tách sạch hố thang `S1` tại `x=[-11..-0.9]`), phòng 3F (`KA-301..303`); bọc kín cầu thang `S1/S3` kèm lan can terrazzo–gỗ lim & gạch bông gió tối ưu (`956 tris`). | **Đạt chuẩn kiến trúc & an toàn thực tế** (`BOARD_01`, `BOARD_04`, `BOARD_05`). |
 | **Khối K-B (Ngoại trú 2F, 1998–2002)** | Sảnh chờ ghế inox, Quầy Đón tiếp–Thu ngân BHYT, Quầy Phát thuốc, phòng khám chuyên khoa (giường khám, bình phong, bàn BS), tầng 2 Xét nghiệm/Siêu âm. | Lớp vỏ ngoài kín kính mờ, bên trong rỗng hoàn toàn (`0` phòng, `0` nội thất); xe máy bãi gửi bay lơ lửng `+24 cm` trên cỏ. | Mặt đứng kính trong nhìn xuyên nội thất; tầng 1 có Sảnh chờ + Quầy Đón tiếp BHYT + Quầy Phát thuốc xoay đúng hướng sảnh + 4 Phòng khám (Nội/Ngoại/Nhi/TMH) + Phòng Xét nghiệm gạch men trắng (kính hiển vi, máy ly tâm); tầng 2 Siêu âm/CLS; bãi xe đổ nền bê tông chống bay. | **Đạt chuẩn thực tế** về bố cục & trang bị (`BOARD_03`). |
 | **Khối K-D (Cấp cứu & X-Quang 1F, 1995–2000)** | Mái đón xe 115, khu phân loại, khoang hồi sức (cáng, bình oxy, đèn mổ trần, xe cấp cứu ngừng tuần hoàn), lưu cấp cứu, tiểu phẫu, phòng X-Quang chì có buồng tối. | Chỉ có 3 cáng + 1 bình oxy chìm `−4 cm` đặt trên sàn phẳng, hở 1 m mặt Nam/Bắc và chồng 2 m mặt Đông. | Vá kín toàn bộ vỏ; hoàn thiện 5 khu công năng thật (`KD-101..105`): Mái đón xe 115, Tiếp nhận–Phân loại, Hồi sức 3 khoang (cáng, bình phong, `CrashCart` đỏ, đèn tiểu phẫu trần), Lưu bệnh 4 giường, Tiểu phẫu–Bó bột, và Phòng X-Quang 1998 có máy trục đứng ray sàn + vách chì (`BOARD_03`). | **Đạt chuẩn thực tế** (mặt nhìn xuyên cả `N`, `B`, `R` tại `BOARD_02`, `BOARD_03`). |
-| **Khối K-C (Nội trú 3F, 2001–2004, 56 giường*)** | Hành lang giữa, 14 buồng 4 giường mở ban công Nam đón gió nhiệt đới, trạm điều dưỡng nối cầu có mái `K-A ↔ K-C`, tháp thang Đông gạch bông gió. | Vỏ ngoài thiếu 2 m ở 4 mặt, bên trong rỗng hoàn toàn (`0` sàn/buồng/thang). | Vá kín 4 mặt kính trong, tháp cầu thang Đông thực thể, hoàn thiện sàn–vách–nội thất cả 3 tầng (14 buồng × 4 giường, tủ đầu giường, cọc truyền, quạt trần, đèn huỳnh quang) và cầu nối 1F/2F `K-A ↔ K-C` (`BOARD_04`). | **Đạt chuẩn thực tế** cho bệnh viện nội trú tuyến huyện 2000s. |
+| **Khối K-C (Nội trú 3F, 2001–2004)** | Quy hoạch 14 buồng 4 giường, ban công Nam, trạm điều dưỡng và tháp thang Đông. | Vỏ ngoài thiếu 2 m ở 4 mặt, bên trong rỗng. | Unity sinh 4 cụm 4 giường mỗi tầng, tổng 12 cụm và 48 giường. Các ảnh `BOARD_04` ghi lại vỏ, thang và nội thất của bản dựng. | Số buồng thực tế đã đối chiếu lại theo `DEC-WORLD-03`. |
 | **Khối K-E (Hành chính 2F, 1990s)** | Sảnh vào hướng sân, phòng KHTH, Kế toán, Lưu trữ hồ sơ bệnh án tầng 1; Hội trường Giao ban bệnh viện & TCHC tầng 2. | Vỏ rỗng chồng bay 2 m ở Nam/Bắc, **không có cửa hay sảnh vào**. | Vá kín bay, bổ sung mái sảnh vào phía Đông (`x=-26, z=52`), hoàn thiện phòng KHTH/Kế toán/Lưu trữ tầng 1 và **Hội trường Giao ban tầng 2** (bục phát biểu, phông rèm nỉ, biển hội trường, 5 dãy × 3 băng ghế khán phòng, `BOARD_04`). | **Đạt chuẩn thực tế** về công năng hành chính bệnh viện Việt Nam. |
 | **Khối K-F (Hậu cần, Kỹ thuật & Đài nước)** | Bếp ăn bệnh nhân (nồi hơi inox, sàn gạch men), Nhà giặt/hấp tiệt khuẩn, Phòng nồi hơi nối ống khói gạch + Máy phát dự phòng 150kVA, Đài nước +17,5 m & nhà bơm. | Một khối hộp kín đặc `Box("K-F main shell")`, không có ống khói hay không gian bên trong. | Thay hoàn toàn bằng nhà xưởng 4 khoang thực thể có cửa cuốn mở hé, lanh-tô kín góc, sàn bê tông/gạch men, **Ống khói gạch 12,2 m**, Nồi hơi, Máy phát 150kVA, Máy giặt công nghiệp, Bếp nồi nấu inox và cụm bơm tăng áp cạnh Đài nước +17,5 m (`BOARD_01`, `BOARD_04`). | **Đạt chuẩn thực tế** (loại bỏ hoàn toàn hộp giả). |
 | **Tầng trên `LOC05–08` & Hầm `B1` (`LOC09–12`, `E05b`)** | Hành lang tay vịn chuẩn 0,8 m, biển khoa phòng rõ ràng, hầm kỹ thuật có dàn ống MEP/bơm, nhà đại thể ốp gạch men trắng với tủ lạnh inox 6 ngăn & bàn khám nghiệm, cửa lưới thép an ninh, hố kỹ thuật bê tông thoát nước. | Trần B1 nhô `+6 cm` xuyên bãi cỏ; tay vịn `LOC06` bay lơ lửng & xoay ngang 90°; bảng `PZ04` chồng chéo; `AN05` dùng cáng scale làm xe lăn giả; hố `E05b` lát gạch hoa nội thất & bậc hộp thô; `LOC09/10` thiếu thiết bị đặc trưng. | Hạ trần B1 xuống `-0,175 m` (dưới cỏ `-0,16 m`); sửa tay vịn `LOC06` gắn sàn đúng chiều; tách rõ `PZ04`/`BedStatusBoard`; thay bằng **Xe lăn inox thật (`AN05`)**; trang bị **Tủ lạnh nhà xác 6 ngăn & Bàn khám nghiệm inox (`LOC10`)**, **Giàn ống MEP & cụm bơm (`LOC09`)**, **Cửa kính lưới thép `G06`** nhìn xuyên `LOC12` không bị Umbra che; đổ sàn **bê tông ngoài trời + cửa bịt gạch 2004 & bậc vỡ Cycles** cho hố `E05b`; trang bị đầy đủ `LOC07` & `LOC08` (`BOARD_05`, `BOARD_06`). | **Vượt trội về độ chân thực & độ chính xác kỹ thuật** (không còn lỗi va chạm hay che khuất). |
@@ -193,7 +290,7 @@ Cuộc kiểm toán trực tiếp toàn bộ mã nguồn Unity (`HospitalAuthori
 
 - **Diện tích khu đất:** `100 × 110 m = 11.000 m²` (`1,1 ha`), `X ∈ [-42..+58]`, `Z ∈ [-30..+80]`.
 - **Tổng diện tích sàn xây dựng (GFA):** `~6.680 m²` (gồm B1 `~740 m²` và toàn bộ sàn nổi `K-A..K-F` đã đóng kín công năng).
-- **Quy mô giường quy hoạch (`DEC-WORLD-01`, Planning Seed — không phải canon thoại):** **88 giường thường quy** = `22 buồng chuẩn × 4 giường` (`K-A Tầng 2`: 8 buồng = 32 giường; `K-C 3 tầng`: 2 + 6 + 6 = 14 buồng = 56 giường), tách biệt hoàn toàn với 4 giường lưu cấp cứu `K-D`, giường tạm `101/4` và 12 vị trí đặc biệt Khu C (`LOC12`).
+- **Quy mô quy hoạch theo `DEC-WORLD-01/03`.** 88 giường thường quy gồm 32 ở K-A tầng 2 và 56 ở K-C. K-C trong Unity có 48 giường. Giường lưu K-D, giường tạm 101/4 và 12 vị trí Khu C (`LOC12`) có phép đếm riêng.
 - **4 Luồng giao thông & 4 Cổng độc lập (`W-Q01 / W-Q04`):**
   1. **Luồng 1 (Ngoại trú / Công cộng):** Cổng chính `G1 (-30, -30)` → Sảnh `K-B` → Quầy thuốc / Phòng khám / Căng-tin → Cầu nối có mái `K-B ↔ K-A`.
   2. **Luồng 2 (Cấp cứu Ưu tiên):** Cổng Cấp cứu `G3 (53, -30)` có barie & vòm biển đỏ → Đường riêng vạch đỏ-trắng → Mái đón xe cấp cứu `K-D` → Sảnh phân loại / Hồi sức / X-quang → Hành lang chuyển `K-D ↔ LOC04`.
@@ -208,7 +305,7 @@ Cuộc kiểm toán trực tiếp toàn bộ mã nguồn Unity (`HospitalAuthori
 | **K-A (1987)** | **1F (±0,00m)** | `KA-101W` Sảnh nối K-B | `[-14.8..-8.0], [2.5..7.5]` | Đón cầu nối `K-B ↔ K-A`, cửa kính 2 cánh, băng ghế chờ, sơ đồ chỉ dẫn |
 | **K-A (1987)** | **1F (±0,00m)** | `KA-102W` Phòng Tiêm – Thay băng | `[-14.8..-8.0], [-7.8..2.4]` | Giường thủ thuật, xe dụng cụ inox, tủ thuốc treo tường, bồn rửa tay |
 | **K-A (1987)** | **1F (±0,00m)** | `KA-103W` Khu WC & Phòng Đồ bẩn 1F | `[-7.8..-3.1], [-2.4..10.0]` | Khu vệ sinh lát gạch men, bồn rửa, hốc thu gom đồ bẩn (tránh chân thang `S1`) |
-| **K-A (1987)** | **1F (±0,00m)** | `KA-105E` Phòng Bệnh Nội 102 | `[9.2..17.8], [-7.8..1.8]` | Buồng 4 giường tiêu chuẩn, tủ đầu giường inox, quạt trần, biển `PHÒNG 102` |
+| **K-A (1987)** | **1F (±0,00m)** | `KA-105E` Phòng Nội 102 | `[9.20..17.77], [-7.72..1.47]` | Sáu vị trí ngoài phân bổ 88 giường quy hoạch, cửa hai cánh từ sảnh. Xem Core 03 và `DEC-WORLD-04`. |
 | **K-A (1987)** | **1F (±0,00m)** | `KA-106E` Phòng Đồ sạch 1F | `[14.3..17.8], [5.8..13.9]` | Kệ đồ vải sạch, xe thuốc, cửa sổ nhìn ra `Sân Sáng` |
 | **K-A (1987)** | **1F (±0,00m)** | `KA-107N..109N` Lõi Bắc 1F + Vách thang S2/S3 | `[-7.8..17.8], [22.2..49.8]` | Vách bao bê tông thang `S2`/`S3`, Phòng trực bác sĩ, kho vật tư, sảnh nối cầu `K-C` |
 | **K-A ↔ K-D** | **1F (±0,00m)** | `KA-KD-LINK` Hành lang chuyển Cấp cứu | `[9.2..17.9], [14.2..22.0]` | Hành lang dầm trần, thanh chống va, cửa đẩy `ER` vào `K-D`, xe đẩy & tủ vật tư (không lấn `Sân Sáng`) |
@@ -226,7 +323,7 @@ Cuộc kiểm toán trực tiếp toàn bộ mã nguồn Unity (`HospitalAuthori
 | **K-D (1998)** | **1F (±0,00m)** | `KD-103` Phòng Lưu bệnh Cấp cứu (4G) | `[18.2..25.4], [14.2..23.5]` | 4 giường lưu theo dõi, cọc truyền dịch, trạm điều dưỡng, nối sang `KA-KD-LINK` |
 | **K-D (1998)** | **1F (±0,00m)** | `KD-104` Phòng Tiểu phẫu – Bó bột | `[18.2..29.5], [23.7..31.8]` | Bàn tiểu phẫu, đèn trần, tủ dụng cụ thủy tinh, nồi hấp tiệt trùng, chậu rửa |
 | **K-D (1998)** | **1F (±0,00m)** | `KD-105` Phòng Chụp X-Quang & Buồng tối Tráng phim | `[29.7..42.8], [23.7..31.8]` | Cửa chì cảnh báo tia X, máy chụp X-quang trục đứng & bàn chụp, buồng điều khiển kính chì, buồng tối tráng phim ướt đèn đỏ |
-| **K-C (2004)** | **1F–3F** | `KC-1F..3F` (14 buồng × 4G = 56G) + Thang Đông + Trạm trực | `[22.2..47.8], [46.2..67.8]` | Hành lang giữa 2,8 m, lõi cầu thang bộ trong tháp gạch bông gió Đông, trạm điều dưỡng Tây nối cầu 2 tầng `K-A ↔ K-C`, 14 buồng bệnh mở ra ban công Nam đầy đủ ghế nhựa/sào phơi (B) |
+| **K-C (2004)** | **1F–3F** | 12 buồng dựng × 4 giường, thang Đông và trạm trực. Quy hoạch 14 buồng. | `[22.2..47.8], [46.2..67.8]` | Hành lang điều dưỡng phía Bắc, buồng bệnh hướng ban công Nam và tháp thang gạch bông gió phía Đông. Số đo theo validator mới. |
 | **K-E (1990s)** | **1F–2F** | `KE-101..104` (KHTH, Kế toán, Lưu trữ) & `KE-201..202` (Hội trường Giao ban, TCHC) | `[-39.8..-26.2], [41.2..62.8]` | Thêm mái sảnh vào phía Đông (`x=-26, z=52`), bàn làm việc, két sắt, 4 dãy giá lưu trữ hồ sơ bệnh án; Tầng 2 có Hội trường Giao ban bàn phủ nỉ xanh, bục phát biểu & bảng giao ban |
 | **K-F (1987)** | **1F (±0,00m)** | `KF-101` Bếp ăn, `KF-102` Giặt là/Tiệt khuẩn, `KF-103` Nồi hơi & Máy phát, `KF-104` Nhà bơm Đài nước | `[-13.8..9.8], [59.2..72.8]` + Đài nước `(-18.5, 66.5)` | Thay hoàn toàn khối hộp đặc bằng công trình hậu cần thực thụ: cửa cuốn mở hé, bếp nồi hơi inox, máy giặt công nghiệp/nồi hấp, nồi hơi nối ống khói gạch mới, máy phát điện 150kVA, nhà bơm chân đài nước |
 | **B1 (-3,40m)** | **B1 (-3,40m)** | `LOC09` Kỹ thuật, `LOC10` Nhà xác, `LOC11` Tiền C, `LOC12` Khu C, Hành lang `E05b` | Lõi khóa (`Expansion.cs`) | Dầm cột BTCT, **giàn ống MEP & máng cáp trần**, cụm máy bơm tăng áp, bàn bản vẽ `PZ07` & cụm van `AS-05` Cycles, **Tủ lạnh bảo quản thi thể 6 ngăn inox + Bàn khám nghiệm inox** (`LOC10`), **Cửa sắt ô kính quan sát `G06`** (`LOC11→LOC12`), hố `E05b` đổ bê tông ngoài trời + mương thoát nước + bậc vỡ Cycles + cửa bịt gạch 2004 siêu thực |
@@ -238,7 +335,7 @@ Cuộc kiểm toán trực tiếp toàn bộ mã nguồn Unity (`HospitalAuthori
 
 - **Ngân sách hiệu năng `TASK031-D` (1080p Medium, Intel Arc iGPU):** Giữ `gpu50 ≤ 14,73 ms`, `wall50 ≤ 16,60 ms` nhờ:
   1. Tối ưu `CTCC_ENV_StairwellBreezeBay_1987` từ `26.796 tris` xuống `~4.800 tris` (`LOD0`) kèm `LOD1/LOD2`.
-  2. Gắn hệ thống `CampusWingRenderGroup` theo từng khối (`KB`, `KC`, `KD`, `KE`, `KF`, `KA_Annex`) vào `HospitalScene.Performance.cs`: tự động ẩn nội thất khối xa khi người chơi đứng trong phòng kín (`LOC03`, `LOC04`, `LOC09`), nhưng luôn hiển thị 100% khi nhìn từ sân, cửa sổ, trên cao hoặc đứng gần/trong khối đó.
+  2. Mã hiện hành trong `HospitalScene.Performance.cs` quản lý đèn và các renderer xa theo vị trí camera. `DEC-WORLD-05` xác minh hiển thị đồ nội thất ở K-F và bổ sung phạm vi camera cục bộ cho khối hậu cần.
   3. Cấu hình đồng bộ `PC_Low_RPAsset`, `PC_RPAsset` (Medium) và `PC_High_RPAsset` (High).
   4. Mở rộng `LightProbeGroup` Dual-GI (`R` & `B`) phủ toàn bộ `K-B..K-F`, `LOC05–12` và `S1–S3`, thêm `ReflectionProbe` cho `LOC05`, `LOC09` và `CAMPUS_EXT`.
 - **Kiểm định Ánh sáng Trung tính (Neutral Architectural Light Mode):** Bổ sung kênh ảnh `N` trong `HospitalGame.Loc02Shots.cs` (tắt sương mù kinh dị, tắt color grading tối, dùng ánh sáng ngày trung tính đều + đèn nội thất trung tính) để thẩm định hình khối, tỷ lệ, UV, khớp nối, nội thất và chữ biển hiệu của **tất cả 6 khối + B1** mà không giấu khuyết điểm dưới bóng tối.

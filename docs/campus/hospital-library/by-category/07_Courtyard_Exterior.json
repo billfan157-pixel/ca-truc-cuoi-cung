@@ -1,0 +1,1346 @@
+{
+  "category": {
+    "code": "LIB-EXT",
+    "folder": "07_Courtyard_Exterior",
+    "viName": "Ngoại thất, Sân vườn & Hạ tầng Quần thể",
+    "enName": "Courtyard, Landscaping & Site Utilities",
+    "itemCount": 34,
+    "subFamilyCount": 4,
+    "totalTriangles": 180933,
+    "unityPrefabDir": "Assets/CTCC/Art/Library/07_Courtyard_Exterior",
+    "subFamilies": [
+      {
+        "code": "07A",
+        "folder": "07A_Gates_Guardhouse_And_Fences",
+        "viName": "Cổng bệnh viện, Bảo vệ & Hàng rào",
+        "enName": "Campus Gates, Guardhouse & Seals",
+        "itemCount": 7,
+        "totalTriangles": 56612,
+        "unityPrefabDir": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07A_Gates_Guardhouse_And_Fences"
+      },
+      {
+        "code": "07B",
+        "folder": "07B_Site_Utilities_And_Kiosks",
+        "viName": "Trạm Oxy, TBA, Căng-tin & Hạ tầng",
+        "enName": "O2 Shed, Transformer & Site Utilities",
+        "itemCount": 10,
+        "totalTriangles": 27624,
+        "unityPrefabDir": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07B_Site_Utilities_And_Kiosks"
+      },
+      {
+        "code": "07C",
+        "folder": "07C_Landscape_And_Street_Furniture",
+        "viName": "Cảnh quan, Ghế đá, Cây & Đèn sân",
+        "enName": "Landscaping, Benches & Site Lighting",
+        "itemCount": 15,
+        "totalTriangles": 40593,
+        "unityPrefabDir": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07C_Landscape_And_Street_Furniture"
+      },
+      {
+        "code": "07D",
+        "folder": "07D_Campus_Vehicles",
+        "viName": "Xe cứu thương & Phương tiện sân viện",
+        "enName": "Ambulance & Commuter Vehicles",
+        "itemCount": 2,
+        "totalTriangles": 56104,
+        "unityPrefabDir": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07D_Campus_Vehicles"
+      }
+    ]
+  },
+  "items": [
+    {
+      "libId": "LIB-EXT-001",
+      "categoryCode": "LIB-EXT",
+      "categoryFolder": "07_Courtyard_Exterior",
+      "subFamilyCode": "07A",
+      "subFamilyFolder": "07A_Gates_Guardhouse_And_Fences",
+      "subFamilyViName": "Cổng bệnh viện, Bảo vệ & Hàng rào",
+      "subFamilyEnName": "Campus Gates, Guardhouse & Seals",
+      "viName": "Cổng chính bệnh viện đa khoa (Khối K-B)",
+      "enName": "Main Hospital Entrance Arch Gate",
+      "era": "2002-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_ENV_MainHospitalArchGate",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_ENV_MainHospitalArchGate.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07A_Gates_Guardhouse_And_Fences/LIB-EXT-001_ENV_MainHospitalArchGate.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-EXT-001.png",
+      "mountType": "ExteriorGround",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Courtyard"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        10.3,
+        5.93,
+        0.92
+      ],
+      "triangleCount": 6166,
+      "sourceBlend": "ArtSource/Blender/CTCC_ENV_MainHospitalArchGate.blend",
+      "generatorScript": "tools/blender_assets/build_campus_kit.py"
+    },
+    {
+      "libId": "LIB-EXT-002",
+      "categoryCode": "LIB-EXT",
+      "categoryFolder": "07_Courtyard_Exterior",
+      "subFamilyCode": "07A",
+      "subFamilyFolder": "07A_Gates_Guardhouse_And_Fences",
+      "subFamilyViName": "Cổng bệnh viện, Bảo vệ & Hàng rào",
+      "subFamilyEnName": "Campus Gates, Guardhouse & Seals",
+      "viName": "Cổng cấp cứu ưu tiên vòm đỏ & thanh chắn barie (Khối K-D)",
+      "enName": "Emergency Ambulance Arch Gate & Boom",
+      "era": "1998-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_ENV_AmbulanceArchGate",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_ENV_AmbulanceArchGate.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07A_Gates_Guardhouse_And_Fences/LIB-EXT-002_ENV_AmbulanceArchGate.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-EXT-002.png",
+      "mountType": "ExteriorGround",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Courtyard"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        7.38,
+        4.38,
+        0.88
+      ],
+      "triangleCount": 2536,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_ENV_AmbulanceArchGate.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_campus_v2_arch.py"
+    },
+    {
+      "libId": "LIB-EXT-003",
+      "categoryCode": "LIB-EXT",
+      "categoryFolder": "07_Courtyard_Exterior",
+      "subFamilyCode": "07A",
+      "subFamilyFolder": "07A_Gates_Guardhouse_And_Fences",
+      "subFamilyViName": "Cổng bệnh viện, Bảo vệ & Hàng rào",
+      "subFamilyEnName": "Campus Gates, Guardhouse & Seals",
+      "viName": "Cổng thép hậu cần & nhà đại thể phía Bắc (Khối K-F)",
+      "enName": "North Logistics & Service Steel Gate",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_ENV_ServiceSteelGate",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_ENV_ServiceSteelGate.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07A_Gates_Guardhouse_And_Fences/LIB-EXT-003_ENV_ServiceSteelGate.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-EXT-003.png",
+      "mountType": "ExteriorGround",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Courtyard"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        6.58,
+        2.94,
+        0.68
+      ],
+      "triangleCount": 3684,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_ENV_ServiceSteelGate.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_campus_v2_arch.py"
+    },
+    {
+      "libId": "LIB-EXT-004",
+      "categoryCode": "LIB-EXT",
+      "categoryFolder": "07_Courtyard_Exterior",
+      "subFamilyCode": "07A",
+      "subFamilyFolder": "07A_Gates_Guardhouse_And_Fences",
+      "subFamilyViName": "Cổng bệnh viện, Bảo vệ & Hàng rào",
+      "subFamilyEnName": "Campus Gates, Guardhouse & Seals",
+      "viName": "Trụ cổng gạch vữa 1987 & cặp đèn lồng gang rèn (Cổng phụ)",
+      "enName": "1987 Masonry Gate Arch & Pillars",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_LOC01_GateArchAndPillars",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_LOC01_GateArchAndPillars.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07A_Gates_Guardhouse_And_Fences/LIB-EXT-004_LOC01_GateArchAndPillars.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-EXT-004.png",
+      "mountType": "ExteriorGround",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Courtyard"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        3.64,
+        4.131,
+        0.56
+      ],
+      "triangleCount": 6158,
+      "sourceBlend": "ArtSource/Blender/LOC01/CTCC_LOC01_GateArchAndPillars.blend",
+      "generatorScript": "tools/blender_assets/loc01/build_loc01_arch_kit.py"
+    },
+    {
+      "libId": "LIB-EXT-005",
+      "categoryCode": "LIB-EXT",
+      "categoryFolder": "07_Courtyard_Exterior",
+      "subFamilyCode": "07A",
+      "subFamilyFolder": "07A_Gates_Guardhouse_And_Fences",
+      "subFamilyViName": "Cổng bệnh viện, Bảo vệ & Hàng rào",
+      "subFamilyEnName": "Campus Gates, Guardhouse & Seals",
+      "viName": "Cánh cổng sắt rào ngoài cổng phụ",
+      "enName": "Exterior Iron Swing Gate",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_PROP_ExteriorGate",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_PROP_ExteriorGate.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07A_Gates_Guardhouse_And_Fences/LIB-EXT-005_PROP_ExteriorGate.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-EXT-005.png",
+      "mountType": "ExteriorGround",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Courtyard"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        2.396,
+        2.62,
+        0.168
+      ],
+      "triangleCount": 15706,
+      "sourceBlend": "ArtSource/Blender/LOC01/CTCC_PROP_ExteriorGate.blend",
+      "generatorScript": "tools/blender_assets/build_props.py"
+    },
+    {
+      "libId": "LIB-EXT-006",
+      "categoryCode": "LIB-EXT",
+      "categoryFolder": "07_Courtyard_Exterior",
+      "subFamilyCode": "07A",
+      "subFamilyFolder": "07A_Gates_Guardhouse_And_Fences",
+      "subFamilyViName": "Cổng bệnh viện, Bảo vệ & Hàng rào",
+      "subFamilyEnName": "Campus Gates, Guardhouse & Seals",
+      "viName": "Nhà bảo vệ cổng trực có nội thất bên trong kính",
+      "enName": "Hospital Gatehouse Guard Booth",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_ENV_Gatehouse",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_ENV_Gatehouse.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07A_Gates_Guardhouse_And_Fences/LIB-EXT-006_ENV_Gatehouse.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-EXT-006.png",
+      "mountType": "ExteriorGround",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "SolidBox",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Courtyard"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        3.72,
+        3.031,
+        3.381
+      ],
+      "triangleCount": 18494,
+      "sourceBlend": "ArtSource/Blender/LOC01/CTCC_ENV_Gatehouse.blend",
+      "generatorScript": "tools/blender_assets/build_m2_architecture.py"
+    },
+    {
+      "libId": "LIB-EXT-007",
+      "categoryCode": "LIB-EXT",
+      "categoryFolder": "07_Courtyard_Exterior",
+      "subFamilyCode": "07A",
+      "subFamilyFolder": "07A_Gates_Guardhouse_And_Fences",
+      "subFamilyViName": "Cổng bệnh viện, Bảo vệ & Hàng rào",
+      "subFamilyEnName": "Campus Gates, Guardhouse & Seals",
+      "viName": "Hàng rào tôn niêm phong khu vực tháo dỡ (Lớp R 2012)",
+      "enName": "Corrugated Demolition Fence Seal",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_ENV_DemolitionFenceSeal",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_ENV_DemolitionFenceSeal.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07A_Gates_Guardhouse_And_Fences/LIB-EXT-007_ENV_DemolitionFenceSeal.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-EXT-007.png",
+      "mountType": "ExteriorGround",
+      "defaultLayer": "RealROnly",
+      "colliderPolicy": "SolidBox",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Courtyard"
+      ],
+      "researchRefs": [
+        "R72",
+        "R73"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        6.14,
+        2.48,
+        0.997
+      ],
+      "triangleCount": 3868,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_ENV_DemolitionFenceSeal.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_campus_v2_arch.py"
+    },
+    {
+      "libId": "LIB-EXT-008",
+      "categoryCode": "LIB-EXT",
+      "categoryFolder": "07_Courtyard_Exterior",
+      "subFamilyCode": "07B",
+      "subFamilyFolder": "07B_Site_Utilities_And_Kiosks",
+      "subFamilyViName": "Trạm Oxy, TBA, Căng-tin & Hạ tầng",
+      "subFamilyEnName": "O2 Shed, Transformer & Site Utilities",
+      "viName": "Trạm cung cấp Oxy y tế trung tâm có mái che & hàng rào",
+      "enName": "Central Medical Oxygen Manifold Shed",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_ENV_OxygenManifoldShed",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_ENV_OxygenManifoldShed.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07B_Site_Utilities_And_Kiosks/LIB-EXT-008_ENV_OxygenManifoldShed.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-EXT-008.png",
+      "mountType": "ExteriorGround",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "SolidBox",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Courtyard"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        4.48,
+        2.831,
+        2.735
+      ],
+      "triangleCount": 7112,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_ENV_OxygenManifoldShed.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_campus_v2_mep_site.py"
+    },
+    {
+      "libId": "LIB-EXT-009",
+      "categoryCode": "LIB-EXT",
+      "categoryFolder": "07_Courtyard_Exterior",
+      "subFamilyCode": "07B",
+      "subFamilyFolder": "07B_Site_Utilities_And_Kiosks",
+      "subFamilyViName": "Trạm Oxy, TBA, Căng-tin & Hạ tầng",
+      "subFamilyEnName": "O2 Shed, Transformer & Site Utilities",
+      "viName": "Trạm biến áp treo/nền khuôn viên bệnh viện",
+      "enName": "Campus Electrical Transformer Station",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_ENV_TransformerStation",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_ENV_TransformerStation.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07B_Site_Utilities_And_Kiosks/LIB-EXT-009_ENV_TransformerStation.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-EXT-009.png",
+      "mountType": "ExteriorGround",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "SolidBox",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Courtyard"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        3.56,
+        2.86,
+        2.96
+      ],
+      "triangleCount": 8334,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_ENV_TransformerStation.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_campus_v2_mep_site.py"
+    },
+    {
+      "libId": "LIB-EXT-010",
+      "categoryCode": "LIB-EXT",
+      "categoryFolder": "07_Courtyard_Exterior",
+      "subFamilyCode": "07B",
+      "subFamilyFolder": "07B_Site_Utilities_And_Kiosks",
+      "subFamilyViName": "Trạm Oxy, TBA, Căng-tin & Hạ tầng",
+      "subFamilyEnName": "O2 Shed, Transformer & Site Utilities",
+      "viName": "Căng-tin & quầy nước sôi phục vụ người nhà sân viện",
+      "enName": "Courtyard Canteen & Hot-Water Kiosk",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_ENV_CourtyardCanteenKiosk",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_ENV_CourtyardCanteenKiosk.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07B_Site_Utilities_And_Kiosks/LIB-EXT-010_ENV_CourtyardCanteenKiosk.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-EXT-010.png",
+      "mountType": "ExteriorGround",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "SolidBox",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Courtyard"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        4.65,
+        2.993,
+        3.233
+      ],
+      "triangleCount": 3820,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_ENV_CourtyardCanteenKiosk.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_campus_v2_mep_site.py"
+    },
+    {
+      "libId": "LIB-EXT-011",
+      "categoryCode": "LIB-EXT",
+      "categoryFolder": "07_Courtyard_Exterior",
+      "subFamilyCode": "07B",
+      "subFamilyFolder": "07B_Site_Utilities_And_Kiosks",
+      "subFamilyViName": "Trạm Oxy, TBA, Căng-tin & Hạ tầng",
+      "subFamilyEnName": "O2 Shed, Transformer & Site Utilities",
+      "viName": "Nhà để xe nhân viên & bệnh nhân có mái tôn",
+      "enName": "Covered Motorbike & Bike Parking Shed",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_ENV_ParkingShedBay",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_ENV_ParkingShedBay.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07B_Site_Utilities_And_Kiosks/LIB-EXT-011_ENV_ParkingShedBay.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-EXT-011.png",
+      "mountType": "ExteriorGround",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Courtyard"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        6.24,
+        2.786,
+        4.831
+      ],
+      "triangleCount": 1262,
+      "sourceBlend": "ArtSource/Blender/CTCC_ENV_ParkingShedBay.blend",
+      "generatorScript": "tools/blender_assets/build_campus_kit.py"
+    },
+    {
+      "libId": "LIB-EXT-012",
+      "categoryCode": "LIB-EXT",
+      "categoryFolder": "07_Courtyard_Exterior",
+      "subFamilyCode": "07B",
+      "subFamilyFolder": "07B_Site_Utilities_And_Kiosks",
+      "subFamilyViName": "Trạm Oxy, TBA, Căng-tin & Hạ tầng",
+      "subFamilyEnName": "O2 Shed, Transformer & Site Utilities",
+      "viName": "Bảng sơ đồ chỉ dẫn 6 khối khuôn viên ngoài trời",
+      "enName": "Outdoor Campus Directory Board",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_LOC01_CampusDirectoryBoard",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_LOC01_CampusDirectoryBoard.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07B_Site_Utilities_And_Kiosks/LIB-EXT-012_LOC01_CampusDirectoryBoard.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-EXT-012.png",
+      "mountType": "ExteriorGround",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Courtyard"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        2.02,
+        2.224,
+        0.575
+      ],
+      "triangleCount": 4784,
+      "sourceBlend": "ArtSource/Blender/LOC01/CTCC_LOC01_CampusDirectoryBoard.blend",
+      "generatorScript": "tools/blender_assets/loc01/build_loc01_landscape_props.py"
+    },
+    {
+      "libId": "LIB-EXT-013",
+      "categoryCode": "LIB-EXT",
+      "categoryFolder": "07_Courtyard_Exterior",
+      "subFamilyCode": "07C",
+      "subFamilyFolder": "07C_Landscape_And_Street_Furniture",
+      "subFamilyViName": "Cảnh quan, Ghế đá, Cây & Đèn sân",
+      "subFamilyEnName": "Landscaping, Benches & Site Lighting",
+      "viName": "Ghế đá mài granito sân vườn bệnh viện",
+      "enName": "Courtyard Terrazzo Concrete Bench",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_PROP_TerrazzoBench",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_PROP_TerrazzoBench.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07C_Landscape_And_Street_Furniture/LIB-EXT-013_PROP_TerrazzoBench.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-EXT-013.png",
+      "mountType": "ExteriorGround",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "SolidBox",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Courtyard"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        1.54,
+        0.854,
+        0.603
+      ],
+      "triangleCount": 1950,
+      "sourceBlend": "ArtSource/Blender/LOC01/CTCC_PROP_TerrazzoBench.blend",
+      "generatorScript": "tools/blender_assets/build_m2_props.py"
+    },
+    {
+      "libId": "LIB-EXT-014",
+      "categoryCode": "LIB-EXT",
+      "categoryFolder": "07_Courtyard_Exterior",
+      "subFamilyCode": "07B",
+      "subFamilyFolder": "07B_Site_Utilities_And_Kiosks",
+      "subFamilyViName": "Trạm Oxy, TBA, Căng-tin & Hạ tầng",
+      "subFamilyEnName": "O2 Shed, Transformer & Site Utilities",
+      "viName": "Trụ cứu hỏa ngoài trời 3 ngả màu đỏ",
+      "enName": "Outdoor Red Fire Hydrant",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_ENV_CampusSiteDetails",
+      "subPart": "FireHydrant",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_ENV_CampusSiteDetails.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07B_Site_Utilities_And_Kiosks/LIB-EXT-014_FireHydrant.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-EXT-014.png",
+      "mountType": "ExteriorGround",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Courtyard"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        0.4,
+        0.93,
+        0.34
+      ],
+      "triangleCount": 308,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_ENV_CampusSiteDetails.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_campus_v2_mep_site.py"
+    },
+    {
+      "libId": "LIB-EXT-015",
+      "categoryCode": "LIB-EXT",
+      "categoryFolder": "07_Courtyard_Exterior",
+      "subFamilyCode": "07C",
+      "subFamilyFolder": "07C_Landscape_And_Street_Furniture",
+      "subFamilyViName": "Cảnh quan, Ghế đá, Cây & Đèn sân",
+      "subFamilyEnName": "Landscaping, Benches & Site Lighting",
+      "viName": "Bệ cột cờ đá mài sân lễ tân",
+      "enName": "Courtyard Flagpole Plinth",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_ENV_CampusSiteDetails",
+      "subPart": "FlagpolePlinth",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_ENV_CampusSiteDetails.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07C_Landscape_And_Street_Furniture/LIB-EXT-015_FlagpolePlinth.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-EXT-015.png",
+      "mountType": "ExteriorGround",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Courtyard"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        1.8,
+        8.715,
+        1.8
+      ],
+      "triangleCount": 544,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_ENV_CampusSiteDetails.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_campus_v2_mep_site.py"
+    },
+    {
+      "libId": "LIB-EXT-016",
+      "categoryCode": "LIB-EXT",
+      "categoryFolder": "07_Courtyard_Exterior",
+      "subFamilyCode": "07C",
+      "subFamilyFolder": "07C_Landscape_And_Street_Furniture",
+      "subFamilyViName": "Cảnh quan, Ghế đá, Cây & Đèn sân",
+      "subFamilyEnName": "Landscaping, Benches & Site Lighting",
+      "viName": "Tủ kính bảng tin Công đoàn sân viện",
+      "enName": "Outdoor Union Bulletin Vitrine",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_ENV_CampusSiteDetails",
+      "subPart": "BulletinVitrine",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_ENV_CampusSiteDetails.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07C_Landscape_And_Street_Furniture/LIB-EXT-016_BulletinVitrine.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-EXT-016.png",
+      "mountType": "ExteriorGround",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Courtyard"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        2.36,
+        2.421,
+        0.643
+      ],
+      "triangleCount": 552,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_ENV_CampusSiteDetails.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_campus_v2_mep_site.py"
+    },
+    {
+      "libId": "LIB-EXT-017",
+      "categoryCode": "LIB-EXT",
+      "categoryFolder": "07_Courtyard_Exterior",
+      "subFamilyCode": "07B",
+      "subFamilyFolder": "07B_Site_Utilities_And_Kiosks",
+      "subFamilyViName": "Trạm Oxy, TBA, Căng-tin & Hạ tầng",
+      "subFamilyEnName": "O2 Shed, Transformer & Site Utilities",
+      "viName": "Cụm thùng rác y tế phân loại ngoài sân",
+      "enName": "Outdoor Medical Waste Bin Cluster",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_ENV_CampusSiteDetails",
+      "subPart": "MedicalWasteBinSet",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_ENV_CampusSiteDetails.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07B_Site_Utilities_And_Kiosks/LIB-EXT-017_MedicalWasteBinSet.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-EXT-017.png",
+      "mountType": "ExteriorGround",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Courtyard"
+      ],
+      "researchRefs": [
+        "R82"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        1.3,
+        0.96,
+        0.62
+      ],
+      "triangleCount": 608,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_ENV_CampusSiteDetails.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_campus_v2_mep_site.py"
+    },
+    {
+      "libId": "LIB-EXT-018",
+      "categoryCode": "LIB-EXT",
+      "categoryFolder": "07_Courtyard_Exterior",
+      "subFamilyCode": "07B",
+      "subFamilyFolder": "07B_Site_Utilities_And_Kiosks",
+      "subFamilyViName": "Trạm Oxy, TBA, Căng-tin & Hạ tầng",
+      "subFamilyEnName": "O2 Shed, Transformer & Site Utilities",
+      "viName": "Giá sắt để xe đạp ngoài sân",
+      "enName": "Outdoor Steel Bicycle Rack",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_ENV_CampusSiteDetails",
+      "subPart": "BikeRack",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_ENV_CampusSiteDetails.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07B_Site_Utilities_And_Kiosks/LIB-EXT-018_BikeRack.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-EXT-018.png",
+      "mountType": "ExteriorGround",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Courtyard"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        2.9,
+        0.524,
+        0.604
+      ],
+      "triangleCount": 512,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_ENV_CampusSiteDetails.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_campus_v2_mep_site.py"
+    },
+    {
+      "libId": "LIB-EXT-019",
+      "categoryCode": "LIB-EXT",
+      "categoryFolder": "07_Courtyard_Exterior",
+      "subFamilyCode": "07B",
+      "subFamilyFolder": "07B_Site_Utilities_And_Kiosks",
+      "subFamilyViName": "Trạm Oxy, TBA, Căng-tin & Hạ tầng",
+      "subFamilyEnName": "O2 Shed, Transformer & Site Utilities",
+      "viName": "Ống thoát nước mưa đứng mặt tiền",
+      "enName": "Facade Rainwater Downspout",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_ENV_CampusSiteDetails",
+      "subPart": "WallDownspout",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_ENV_CampusSiteDetails.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07B_Site_Utilities_And_Kiosks/LIB-EXT-019_WallDownspout.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-EXT-019.png",
+      "mountType": "Wall",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Courtyard"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        0.14,
+        3.937,
+        0.3
+      ],
+      "triangleCount": 396,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_ENV_CampusSiteDetails.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_campus_v2_mep_site.py"
+    },
+    {
+      "libId": "LIB-EXT-020",
+      "categoryCode": "LIB-EXT",
+      "categoryFolder": "07_Courtyard_Exterior",
+      "subFamilyCode": "07C",
+      "subFamilyFolder": "07C_Landscape_And_Street_Furniture",
+      "subFamilyViName": "Cảnh quan, Ghế đá, Cây & Đèn sân",
+      "subFamilyEnName": "Landscaping, Benches & Site Lighting",
+      "viName": "Thùng rác công cộng ngoài sân cổng phụ",
+      "enName": "Courtyard Public Trash Bin",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_LOC01_CourtyardProps",
+      "subPart": "TrashBin",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_LOC01_CourtyardProps.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07C_Landscape_And_Street_Furniture/LIB-EXT-020_TrashBin.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-EXT-020.png",
+      "mountType": "ExteriorGround",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Courtyard"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        0.47,
+        1.0,
+        0.463
+      ],
+      "triangleCount": 1666,
+      "sourceBlend": "ArtSource/Blender/LOC01/CTCC_LOC01_CourtyardProps.blend",
+      "generatorScript": "tools/blender_assets/loc01/build_loc01_landscape_props.py"
+    },
+    {
+      "libId": "LIB-EXT-021",
+      "categoryCode": "LIB-EXT",
+      "categoryFolder": "07_Courtyard_Exterior",
+      "subFamilyCode": "07C",
+      "subFamilyFolder": "07C_Landscape_And_Street_Furniture",
+      "subFamilyViName": "Cảnh quan, Ghế đá, Cây & Đèn sân",
+      "subFamilyEnName": "Landscaping, Benches & Site Lighting",
+      "viName": "Cọc chắn lối đi bê tông/sắt sân trước",
+      "enName": "Courtyard Walkway Bollard",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_LOC01_CourtyardProps",
+      "subPart": "Bollard",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_LOC01_CourtyardProps.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07C_Landscape_And_Street_Furniture/LIB-EXT-021_Bollard.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-EXT-021.png",
+      "mountType": "ExteriorGround",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Courtyard"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        0.263,
+        0.715,
+        0.27
+      ],
+      "triangleCount": 352,
+      "sourceBlend": "ArtSource/Blender/LOC01/CTCC_LOC01_CourtyardProps.blend",
+      "generatorScript": "tools/blender_assets/loc01/build_loc01_landscape_props.py"
+    },
+    {
+      "libId": "LIB-EXT-022",
+      "categoryCode": "LIB-EXT",
+      "categoryFolder": "07_Courtyard_Exterior",
+      "subFamilyCode": "07B",
+      "subFamilyFolder": "07B_Site_Utilities_And_Kiosks",
+      "subFamilyViName": "Trạm Oxy, TBA, Căng-tin & Hạ tầng",
+      "subFamilyEnName": "O2 Shed, Transformer & Site Utilities",
+      "viName": "Tủ điện chiếu sáng sân vườn ngoài trời",
+      "enName": "Outdoor Courtyard Electrical Cabinet",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_LOC01_CourtyardProps",
+      "subPart": "ElectricalCabinet",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_LOC01_CourtyardProps.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07B_Site_Utilities_And_Kiosks/LIB-EXT-022_ElectricalCabinet.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-EXT-022.png",
+      "mountType": "ExteriorGround",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Courtyard"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        0.48,
+        1.74,
+        0.241
+      ],
+      "triangleCount": 488,
+      "sourceBlend": "ArtSource/Blender/LOC01/CTCC_LOC01_CourtyardProps.blend",
+      "generatorScript": "tools/blender_assets/loc01/build_loc01_landscape_props.py"
+    },
+    {
+      "libId": "LIB-EXT-023",
+      "categoryCode": "LIB-EXT",
+      "categoryFolder": "07_Courtyard_Exterior",
+      "subFamilyCode": "07C",
+      "subFamilyFolder": "07C_Landscape_And_Street_Furniture",
+      "subFamilyViName": "Cảnh quan, Ghế đá, Cây & Đèn sân",
+      "subFamilyEnName": "Landscaping, Benches & Site Lighting",
+      "viName": "Cụm cây lá nhiệt đới đa tầng trong bồn gạch sân viện",
+      "enName": "Lush Multi-Tier Tropical Planter Foliage",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_BasementService",
+      "subPart": "LushCourtyardPlanter",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_BasementService.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07C_Landscape_And_Street_Furniture/LIB-EXT-023_LushCourtyardPlanter.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-EXT-023.png",
+      "mountType": "ExteriorGround",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Courtyard"
+      ],
+      "researchRefs": [
+        "R73",
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        1.523,
+        1.013,
+        1.389
+      ],
+      "triangleCount": 3024,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_BasementService.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
+    },
+    {
+      "libId": "LIB-EXT-024",
+      "categoryCode": "LIB-EXT",
+      "categoryFolder": "07_Courtyard_Exterior",
+      "subFamilyCode": "07C",
+      "subFamilyFolder": "07C_Landscape_And_Street_Furniture",
+      "subFamilyViName": "Cảnh quan, Ghế đá, Cây & Đèn sân",
+      "subFamilyEnName": "Landscaping, Benches & Site Lighting",
+      "viName": "Bồn gạch trồng cây xây gờ đá mài & lối đi",
+      "enName": "Raised Brick Planter Curb & Walkway",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_LOC01_PlanterCurbAndWalkway",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_LOC01_PlanterCurbAndWalkway.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07C_Landscape_And_Street_Furniture/LIB-EXT-024_LOC01_PlanterCurbAndWalkway.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-EXT-024.png",
+      "mountType": "ExteriorGround",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Courtyard"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        4.64,
+        0.385,
+        4.02
+      ],
+      "triangleCount": 6144,
+      "sourceBlend": "ArtSource/Blender/LOC01/CTCC_LOC01_PlanterCurbAndWalkway.blend",
+      "generatorScript": "tools/blender_assets/loc01/build_loc01_landscape_props.py"
+    },
+    {
+      "libId": "LIB-EXT-025",
+      "categoryCode": "LIB-EXT",
+      "categoryFolder": "07_Courtyard_Exterior",
+      "subFamilyCode": "07C",
+      "subFamilyFolder": "07C_Landscape_And_Street_Furniture",
+      "subFamilyViName": "Cảnh quan, Ghế đá, Cây & Đèn sân",
+      "subFamilyEnName": "Landscaping, Benches & Site Lighting",
+      "viName": "Bồn cây sân khuôn viên tiêu chuẩn",
+      "enName": "Standard Brick Courtyard Planter",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_ENV_CourtyardPlanter",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_ENV_CourtyardPlanter.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07C_Landscape_And_Street_Furniture/LIB-EXT-025_ENV_CourtyardPlanter.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-EXT-025.png",
+      "mountType": "ExteriorGround",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Courtyard"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        2.4,
+        0.42,
+        2.4
+      ],
+      "triangleCount": 3018,
+      "sourceBlend": "ArtSource/Blender/WorldRealism/CTCC_ENV_CourtyardPlanter.blend",
+      "generatorScript": "tools/blender_assets/world_realism/build_exterior_realism_kit.py"
+    },
+    {
+      "libId": "LIB-EXT-026",
+      "categoryCode": "LIB-EXT",
+      "categoryFolder": "07_Courtyard_Exterior",
+      "subFamilyCode": "07C",
+      "subFamilyFolder": "07C_Landscape_And_Street_Furniture",
+      "subFamilyViName": "Cảnh quan, Ghế đá, Cây & Đèn sân",
+      "subFamilyEnName": "Landscaping, Benches & Site Lighting",
+      "viName": "Cây bóng mát sân viện — Biến thể A",
+      "enName": "Courtyard Shade Tree Variant A",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_ENV_CourtyardTree_A",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_ENV_CourtyardTree_A.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07C_Landscape_And_Street_Furniture/LIB-EXT-026_ENV_CourtyardTree_A.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-EXT-026.png",
+      "mountType": "ExteriorGround",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Courtyard"
+      ],
+      "researchRefs": [
+        "R73"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        7.654,
+        5.796,
+        7.734
+      ],
+      "triangleCount": 6513,
+      "sourceBlend": "ArtSource/Blender/LOC01/CTCC_ENV_CourtyardTree_A.blend",
+      "generatorScript": "tools/blender_assets/build_vegetation.py"
+    },
+    {
+      "libId": "LIB-EXT-027",
+      "categoryCode": "LIB-EXT",
+      "categoryFolder": "07_Courtyard_Exterior",
+      "subFamilyCode": "07C",
+      "subFamilyFolder": "07C_Landscape_And_Street_Furniture",
+      "subFamilyViName": "Cảnh quan, Ghế đá, Cây & Đèn sân",
+      "subFamilyEnName": "Landscaping, Benches & Site Lighting",
+      "viName": "Cây bóng mát sân viện — Biến thể B",
+      "enName": "Courtyard Shade Tree Variant B",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_ENV_CourtyardTree_B",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_ENV_CourtyardTree_B.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07C_Landscape_And_Street_Furniture/LIB-EXT-027_ENV_CourtyardTree_B.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-EXT-027.png",
+      "mountType": "ExteriorGround",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Courtyard"
+      ],
+      "researchRefs": [
+        "R73"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        6.668,
+        4.749,
+        6.285
+      ],
+      "triangleCount": 4209,
+      "sourceBlend": "ArtSource/Blender/CTCC_ENV_CourtyardTree_B.blend",
+      "generatorScript": "tools/blender_assets/build_vegetation.py"
+    },
+    {
+      "libId": "LIB-EXT-028",
+      "categoryCode": "LIB-EXT",
+      "categoryFolder": "07_Courtyard_Exterior",
+      "subFamilyCode": "07C",
+      "subFamilyFolder": "07C_Landscape_And_Street_Furniture",
+      "subFamilyViName": "Cảnh quan, Ghế đá, Cây & Đèn sân",
+      "subFamilyEnName": "Landscaping, Benches & Site Lighting",
+      "viName": "Bụi cây môn/nhiệt đới thấp",
+      "enName": "Low Tropical Elephant-Ear Shrub",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_ENV_TropicalShrub",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_ENV_TropicalShrub.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07C_Landscape_And_Street_Furniture/LIB-EXT-028_ENV_TropicalShrub.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-EXT-028.png",
+      "mountType": "ExteriorGround",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Courtyard"
+      ],
+      "researchRefs": [
+        "R73"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        1.449,
+        1.523,
+        0.894
+      ],
+      "triangleCount": 280,
+      "sourceBlend": "ArtSource/Blender/CTCC_ENV_TropicalShrub.blend",
+      "generatorScript": "tools/blender_assets/build_m2_props.py"
+    },
+    {
+      "libId": "LIB-EXT-029",
+      "categoryCode": "LIB-EXT",
+      "categoryFolder": "07_Courtyard_Exterior",
+      "subFamilyCode": "07C",
+      "subFamilyFolder": "07C_Landscape_And_Street_Furniture",
+      "subFamilyViName": "Cảnh quan, Ghế đá, Cây & Đèn sân",
+      "subFamilyEnName": "Landscaping, Benches & Site Lighting",
+      "viName": "Cột điện bê tông & đèn đường sân bệnh viện",
+      "enName": "Utility Pole & Courtyard Street Lamp",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_ENV_UtilityPoleAndLamp",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_ENV_UtilityPoleAndLamp.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07C_Landscape_And_Street_Furniture/LIB-EXT-029_ENV_UtilityPoleAndLamp.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-EXT-029.png",
+      "mountType": "ExteriorGround",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Courtyard"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        1.76,
+        8.6,
+        2.29
+      ],
+      "triangleCount": 5723,
+      "sourceBlend": "ArtSource/Blender/LOC01/CTCC_ENV_UtilityPoleAndLamp.blend",
+      "generatorScript": "tools/blender_assets/build_campus_kit.py"
+    },
+    {
+      "libId": "LIB-EXT-030",
+      "categoryCode": "LIB-EXT",
+      "categoryFolder": "07_Courtyard_Exterior",
+      "subFamilyCode": "07C",
+      "subFamilyFolder": "07C_Landscape_And_Street_Furniture",
+      "subFamilyViName": "Cảnh quan, Ghế đá, Cây & Đèn sân",
+      "subFamilyEnName": "Landscaping, Benches & Site Lighting",
+      "viName": "Đèn nấm dẫn lối sân vườn",
+      "enName": "Low Courtyard Garden Bollard Light",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_ENV_GardenBollard",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_ENV_GardenBollard.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07C_Landscape_And_Street_Furniture/LIB-EXT-030_ENV_GardenBollard.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-EXT-030.png",
+      "mountType": "ExteriorGround",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Courtyard"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        0.26,
+        0.26,
+        0.895
+      ],
+      "triangleCount": 560,
+      "sourceBlend": "ArtSource/Blender/WorldRealism/CTCC_ENV_GardenBollard.blend",
+      "generatorScript": "tools/blender_assets/world_realism/build_exterior_realism_kit.py"
+    },
+    {
+      "libId": "LIB-EXT-031",
+      "categoryCode": "LIB-EXT",
+      "categoryFolder": "07_Courtyard_Exterior",
+      "subFamilyCode": "07C",
+      "subFamilyFolder": "07C_Landscape_And_Street_Furniture",
+      "subFamilyViName": "Cảnh quan, Ghế đá, Cây & Đèn sân",
+      "subFamilyEnName": "Landscaping, Benches & Site Lighting",
+      "viName": "Mương thoát nước vỉa hè & ghi gang",
+      "enName": "Courtyard Drain Grate & Curb",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_ENV_DrainGrateAndCurb",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_ENV_DrainGrateAndCurb.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07C_Landscape_And_Street_Furniture/LIB-EXT-031_ENV_DrainGrateAndCurb.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-EXT-031.png",
+      "mountType": "ExteriorGround",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Courtyard"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        1.182,
+        0.056,
+        0.458
+      ],
+      "triangleCount": 4590,
+      "sourceBlend": "ArtSource/Blender/LOC01/CTCC_ENV_DrainGrateAndCurb.blend",
+      "generatorScript": "tools/blender_assets/build_m2_architecture.py"
+    },
+    {
+      "libId": "LIB-EXT-032",
+      "categoryCode": "LIB-EXT",
+      "categoryFolder": "07_Courtyard_Exterior",
+      "subFamilyCode": "07C",
+      "subFamilyFolder": "07C_Landscape_And_Street_Furniture",
+      "subFamilyViName": "Cảnh quan, Ghế đá, Cây & Đèn sân",
+      "subFamilyEnName": "Landscaping, Benches & Site Lighting",
+      "viName": "Bó vỉa lối đi sân bệnh viện",
+      "enName": "Courtyard Walkway Curb Run",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_LOC01_WalkwayCurbRun",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_LOC01_WalkwayCurbRun.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07C_Landscape_And_Street_Furniture/LIB-EXT-032_LOC01_WalkwayCurbRun.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-EXT-032.png",
+      "mountType": "ExteriorGround",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Courtyard"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        0.28,
+        0.052,
+        3.376
+      ],
+      "triangleCount": 1468,
+      "sourceBlend": "ArtSource/Blender/LOC01/CTCC_LOC01_WalkwayCurbRun.blend",
+      "generatorScript": "tools/blender_assets/loc01/build_loc01_landscape_props.py"
+    },
+    {
+      "libId": "LIB-EXT-033",
+      "categoryCode": "LIB-EXT",
+      "categoryFolder": "07_Courtyard_Exterior",
+      "subFamilyCode": "07D",
+      "subFamilyFolder": "07D_Campus_Vehicles",
+      "subFamilyViName": "Xe cứu thương & Phương tiện sân viện",
+      "subFamilyEnName": "Ambulance & Commuter Vehicles",
+      "viName": "Xe cứu thương cổ bệnh viện An Sinh (1990s–2005)",
+      "enName": "Vintage District Hospital Ambulance",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_PROP_VintageAmbulance",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_PROP_VintageAmbulance.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07D_Campus_Vehicles/LIB-EXT-033_PROP_VintageAmbulance.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-EXT-033.png",
+      "mountType": "ExteriorGround",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "SolidBox",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Courtyard"
+      ],
+      "researchRefs": [
+        "R78"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        2.222,
+        2.328,
+        5.34
+      ],
+      "triangleCount": 27379,
+      "sourceBlend": "ArtSource/Blender/WorldRealism/CTCC_PROP_VintageAmbulance.blend",
+      "generatorScript": "tools/blender_assets/build_campus_kit.py"
+    },
+    {
+      "libId": "LIB-EXT-034",
+      "categoryCode": "LIB-EXT",
+      "categoryFolder": "07_Courtyard_Exterior",
+      "subFamilyCode": "07D",
+      "subFamilyFolder": "07D_Campus_Vehicles",
+      "subFamilyViName": "Xe cứu thương & Phương tiện sân viện",
+      "subFamilyEnName": "Ambulance & Commuter Vehicles",
+      "viName": "Xe máy số phổ thông thập niên 2000",
+      "enName": "2000s Vietnamese Commuter Motorbike",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_PROP_CommuterMotorbike",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_PROP_CommuterMotorbike.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07D_Campus_Vehicles/LIB-EXT-034_PROP_CommuterMotorbike.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-EXT-034.png",
+      "mountType": "ExteriorGround",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Courtyard"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        0.704,
+        1.291,
+        1.948
+      ],
+      "triangleCount": 28725,
+      "sourceBlend": "ArtSource/Blender/LOC01/CTCC_PROP_CommuterMotorbike.blend",
+      "generatorScript": "tools/blender_assets/build_m2_props.py"
+    }
+  ]
+}

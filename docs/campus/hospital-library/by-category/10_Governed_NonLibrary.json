@@ -1,0 +1,340 @@
+{
+  "governedNonLibraryFbx": [
+    {
+      "sourceFbx": "CTCC_CHR_Lan",
+      "classification": "CharacterRig",
+      "note": "Nhân vật Điều dưỡng Lan (Digital Human M2-C)",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_CHR_Lan.fbx",
+      "sourceBlend": "ArtSource/Blender/CTCC_CHR_Lan.blend",
+      "generatorScript": "tools/character_pipeline/build_lan.py"
+    },
+    {
+      "sourceFbx": "CTCC_CHR_AnApparition",
+      "classification": "CharacterRig",
+      "note": "Nhân vật Bé An C01 (Digital Human P0)",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_CHR_AnApparition.fbx",
+      "sourceBlend": "ArtSource/Blender/CTCC_CHR_AnApparition.blend",
+      "generatorScript": "tools/character_pipeline/build_an.py"
+    },
+    {
+      "sourceFbx": "CTCC_CHR_Gatekeeper",
+      "classification": "CharacterRig",
+      "note": "Nhân vật Kẻ Giữ Cửa CHAR005 (Digital Human P0)",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_CHR_Gatekeeper.fbx",
+      "sourceBlend": "ArtSource/Blender/CTCC_CHR_Gatekeeper.blend",
+      "generatorScript": "tools/character_pipeline/build_gatekeeper.py"
+    },
+    {
+      "sourceFbx": "CTCC_CHR_MinhHand_FP",
+      "classification": "CharacterRig",
+      "note": "Bàn tay góc nhìn thứ nhất của Minh (F101 Signing)",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_CHR_MinhHand_FP.fbx",
+      "sourceBlend": "ArtSource/Blender/CTCC_CHR_MinhHand_FP.blend",
+      "generatorScript": "tools/blender_assets/build_fp_hand_signing.py"
+    },
+    {
+      "sourceFbx": "CTCC_VFX_B08Echo",
+      "classification": "StoryVFX",
+      "note": "Ấn tích nhận thức B08 độc quyền cuối CH01",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_VFX_B08Echo.fbx",
+      "sourceBlend": "ArtSource/Blender/CTCC_VFX_B08Echo.blend",
+      "generatorScript": "tools/blender_assets/build_ch01_p3_echo.py"
+    },
+    {
+      "sourceFbx": "CTCC_PROP_ClipboardF101",
+      "classification": "StoryExclusive",
+      "note": "Phiếu F101 độc quyền AN02 (CH01/02/06)",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_PROP_ClipboardF101.fbx",
+      "sourceBlend": "ArtSource/Blender/LOC03/CTCC_PROP_ClipboardF101.blend",
+      "generatorScript": "tools/blender_assets/build_props.py"
+    },
+    {
+      "sourceFbx": "CTCC_PROP_BayEnvelope",
+      "classification": "StoryExclusive",
+      "note": "Phong bì ông Bảy B01 (tĩnh)",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_PROP_BayEnvelope.fbx",
+      "sourceBlend": "ArtSource/Blender/CTCC_PROP_BayEnvelope.blend",
+      "generatorScript": "tools/blender_assets/build_props.py"
+    },
+    {
+      "sourceFbx": "CTCC_PROP_EnvelopeInteractive",
+      "classification": "StoryExclusive",
+      "note": "Phong bì ông Bảy mở nắp 3D B01",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_PROP_EnvelopeInteractive.fbx",
+      "sourceBlend": "ArtSource/Blender/CTCC_PROP_EnvelopeInteractive.blend",
+      "generatorScript": "tools/blender_assets/build_ch01_rebirth3_props.py"
+    },
+    {
+      "sourceFbx": "CTCC_PROP_GateMailbox",
+      "classification": "StoryExclusive",
+      "note": "Hộp thư trụ cổng Đông B01 (T01/T02)",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_PROP_GateMailbox.fbx",
+      "sourceBlend": "ArtSource/Blender/LOC01/CTCC_PROP_GateMailbox.blend",
+      "generatorScript": "tools/blender_assets/build_ch01_rebirth3_props.py"
+    },
+    {
+      "sourceFbx": "CTCC_PROP_GateKey",
+      "classification": "StoryExclusive",
+      "note": "Chìa khóa cổng phụ T02",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_PROP_GateKey.fbx",
+      "sourceBlend": "ArtSource/Blender/CTCC_PROP_GateKey.blend",
+      "generatorScript": "tools/blender_assets/build_ch01_rebirth3_props.py"
+    },
+    {
+      "sourceFbx": "CTCC_PROP_WingCKey",
+      "classification": "StoryExclusive",
+      "note": "Chìa khóa Khu C (G07)",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_PROP_WingCKey.fbx",
+      "sourceBlend": "ArtSource/Blender/CTCC_PROP_WingCKey.blend",
+      "generatorScript": "tools/blender_assets/build_ch01_rebirth3_props.py"
+    },
+    {
+      "sourceFbx": "CTCC_PROP_MinhPhone",
+      "classification": "StoryExclusive",
+      "note": "Điện thoại phím bấm của Minh B01",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_PROP_MinhPhone.fbx",
+      "sourceBlend": "ArtSource/Blender/CTCC_PROP_MinhPhone.blend",
+      "generatorScript": "tools/blender_assets/build_ch01_rebirth3_props.py"
+    },
+    {
+      "sourceFbx": "CTCC_PROP_WristbandC01",
+      "classification": "StoryExclusive",
+      "note": "Vòng tay bệnh nhân C01",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_PROP_WristbandC01.fbx",
+      "sourceBlend": "ArtSource/Blender/CTCC_PROP_WristbandC01.blend",
+      "generatorScript": "tools/blender_assets/build_props.py"
+    },
+    {
+      "sourceFbx": "CTCC_PROP_PatientRegisterE03",
+      "classification": "StoryExclusive",
+      "note": "Sổ đăng ký bệnh nhân E03 (CH03)",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_PROP_PatientRegisterE03.fbx",
+      "sourceBlend": "ArtSource/Blender/CTCC_PROP_PatientRegisterE03.blend",
+      "generatorScript": "tools/blender_assets/build_m3_ch03.py"
+    },
+    {
+      "sourceFbx": "CTCC_PROP_KnittingBagC02",
+      "classification": "StoryExclusive",
+      "note": "Túi đan len bệnh nhân C02 (CH03)",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_PROP_KnittingBagC02.fbx",
+      "sourceBlend": "ArtSource/Blender/CTCC_PROP_KnittingBagC02.blend",
+      "generatorScript": "tools/blender_assets/build_m3_ch03.py"
+    },
+    {
+      "sourceFbx": "CTCC_PROP_UnnamedBoxC12",
+      "classification": "StoryExclusive",
+      "note": "Hộp vô danh C12 tầng 3 (CH03)",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_PROP_UnnamedBoxC12.fbx",
+      "sourceBlend": "ArtSource/Blender/CTCC_PROP_UnnamedBoxC12.blend",
+      "generatorScript": "tools/blender_assets/build_m3_ch03.py"
+    },
+    {
+      "sourceFbx": "CTCC_PROP_VintageRadio",
+      "classification": "StoryExclusive",
+      "note": "Đài radio kho hồ sơ LOC07",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_PROP_VintageRadio.fbx",
+      "sourceBlend": "ArtSource/Blender/CTCC_PROP_VintageRadio.blend",
+      "generatorScript": "tools/blender_assets/build_m3_ch03.py"
+    },
+    {
+      "sourceFbx": "CTCC_PROP_Loc08RecoveryBlotter",
+      "classification": "StoryExclusive",
+      "note": "Tấm lót bàn phục hồi H08 tại LOC08 R",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_PROP_Loc08RecoveryBlotter.fbx",
+      "sourceBlend": "ArtSource/Blender/CTCC_PROP_Loc08RecoveryBlotter.blend",
+      "generatorScript": "tools/blender_assets/build_ch01_p3_loc08_blotter.py"
+    },
+    {
+      "sourceFbx": "CTCC_PROP_PatientBag",
+      "classification": "StoryExclusive",
+      "note": "Túi đồ bệnh nhân kho Phòng 101",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_PROP_PatientBag.fbx",
+      "sourceBlend": "ArtSource/Blender/LOC03/CTCC_PROP_PatientBag.blend",
+      "generatorScript": "tools/blender_assets/build_props.py"
+    },
+    {
+      "sourceFbx": "CTCC_PROP_Bed4ChartHolder",
+      "classification": "StoryExclusive",
+      "note": "Kẹp bệnh án Giường 4 Phòng 101",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_PROP_Bed4ChartHolder.fbx",
+      "sourceBlend": "ArtSource/Blender/LOC03/CTCC_PROP_Bed4ChartHolder.blend",
+      "generatorScript": "tools/blender_assets/build_ch01r_props.py"
+    },
+    {
+      "sourceFbx": "CTCC_PROP_Bed4BlanketTrace",
+      "classification": "StoryExclusive",
+      "note": "Dấu chăn gấp Giường 4 Phòng 101",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_PROP_Bed4BlanketTrace.fbx",
+      "sourceBlend": "ArtSource/Blender/CTCC_PROP_Bed4BlanketTrace.blend",
+      "generatorScript": "tools/blender_assets/build_ch01r_props.py"
+    },
+    {
+      "sourceFbx": "CTCC_PROP_Bed4TracesWorking",
+      "classification": "StoryExclusive",
+      "note": "Bộ dấu vết Giường 4 CH01",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_PROP_Bed4TracesWorking.fbx",
+      "sourceBlend": "ArtSource/Blender/LOC03/CTCC_PROP_Bed4TracesWorking.blend",
+      "generatorScript": "tools/blender_assets/loc03/build_all.py"
+    },
+    {
+      "sourceFbx": "CTCC_PROP_An01GlassHand",
+      "classification": "StoryExclusive",
+      "note": "Bàn tay áp kính cutscene AN01",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_PROP_An01GlassHand.fbx",
+      "sourceBlend": "ArtSource/Blender/LOC02/CTCC_PROP_An01GlassHand.blend",
+      "generatorScript": "tools/blender_assets/loc02/build_an01_glass_hand.py"
+    },
+    {
+      "sourceFbx": "CTCC_PROP_An01TurningPage",
+      "classification": "StoryExclusive",
+      "note": "Trang sổ lật 5 xương cutscene AN01",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_PROP_An01TurningPage.fbx",
+      "sourceBlend": "ArtSource/Blender/LOC02/CTCC_PROP_An01TurningPage.blend",
+      "generatorScript": "tools/blender_assets/loc02/build_an01_turning_page.py"
+    },
+    {
+      "sourceFbx": "CTCC_PROP_BallpointPen",
+      "classification": "StoryExclusive",
+      "note": "Bút bi xanh ký F101",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_PROP_BallpointPen.fbx",
+      "sourceBlend": "ArtSource/Blender/CTCC_PROP_BallpointPen.blend",
+      "generatorScript": "tools/blender_assets/build_fp_hand_signing.py"
+    },
+    {
+      "sourceFbx": "CTCC_PROP_RubberStamp",
+      "classification": "StoryExclusive",
+      "note": "Con dấu gỗ đóng F101",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_PROP_RubberStamp.fbx",
+      "sourceBlend": "ArtSource/Blender/CTCC_PROP_RubberStamp.blend",
+      "generatorScript": "tools/blender_assets/build_fp_hand_signing.py"
+    },
+    {
+      "sourceFbx": "CTCC_PROP_CH01DutyBook",
+      "classification": "StoryExclusive",
+      "note": "Sổ trực ca đêm LOC02 (AN01)",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_PROP_CH01DutyBook.fbx",
+      "sourceBlend": "ArtSource/Blender/LOC02/CTCC_PROP_CH01DutyBook.blend",
+      "generatorScript": "tools/blender_assets/build_ch01_art.py"
+    },
+    {
+      "sourceFbx": "CTCC_PROP_CH01DrawerContents",
+      "classification": "StoryExclusive",
+      "note": "Đồ trong ngăn kéo bàn trực CH01",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_PROP_CH01DrawerContents.fbx",
+      "sourceBlend": "ArtSource/Blender/CTCC_PROP_CH01DrawerContents.blend",
+      "generatorScript": "tools/blender_assets/build_ch01_rebirth.py"
+    },
+    {
+      "sourceFbx": "CTCC_PROP_InteractiveDrawer",
+      "classification": "StoryExclusive",
+      "note": "Ngăn kéo tương tác cơ học CH01",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_PROP_InteractiveDrawer.fbx",
+      "sourceBlend": "ArtSource/Blender/CTCC_PROP_InteractiveDrawer.blend",
+      "generatorScript": "tools/blender_assets/build_ch01r_props.py"
+    },
+    {
+      "sourceFbx": "CTCC_LOC02_DeskDrawer",
+      "classification": "StoryExclusive",
+      "note": "Ngăn kéo bàn lễ tân LOC02",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_LOC02_DeskDrawer.fbx",
+      "sourceBlend": "ArtSource/Blender/LOC02/CTCC_LOC02_DeskDrawer.blend",
+      "generatorScript": "tools/blender_assets/loc02/build_workstation.py"
+    },
+    {
+      "sourceFbx": "CTCC_LOC02_SpareBattery",
+      "classification": "StoryExclusive",
+      "note": "Pin dự phòng quầy trực LOC02",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_LOC02_SpareBattery.fbx",
+      "sourceBlend": "ArtSource/Blender/LOC02/CTCC_LOC02_SpareBattery.blend",
+      "generatorScript": "tools/blender_assets/loc02/build_workstation.py"
+    },
+    {
+      "sourceFbx": "CTCC_LOC02_WallFittings",
+      "classification": "StoryExclusive",
+      "note": "Cụm phụ kiện tường riêng LOC02",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_LOC02_WallFittings.fbx",
+      "sourceBlend": "ArtSource/Blender/LOC02/CTCC_LOC02_WallFittings.blend",
+      "generatorScript": "tools/blender_assets/loc02/build_hall_arch.py"
+    },
+    {
+      "sourceFbx": "CTCC_LOC03_Bed3Drawer",
+      "classification": "StoryExclusive",
+      "note": "Ngăn kéo Giường 3 Phòng 101 (E11)",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_LOC03_Bed3Drawer.fbx",
+      "sourceBlend": "ArtSource/Blender/LOC03/CTCC_LOC03_Bed3Drawer.blend",
+      "generatorScript": "tools/blender_assets/loc03/build_ward_furniture_arch.py"
+    },
+    {
+      "sourceFbx": "CTCC_LOC03_Bed4ConduitR",
+      "classification": "StoryExclusive",
+      "note": "Ống dây hốc Giường 4 Lớp R",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_LOC03_Bed4ConduitR.fbx",
+      "sourceBlend": "ArtSource/Blender/LOC03/CTCC_LOC03_Bed4ConduitR.blend",
+      "generatorScript": "tools/blender_assets/loc03/build_all.py"
+    },
+    {
+      "sourceFbx": "CTCC_STAFF_NurseDrawer",
+      "classification": "StoryExclusive",
+      "note": "Ngăn kéo bàn điều dưỡng STAFF",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_STAFF_NurseDrawer.fbx",
+      "sourceBlend": "ArtSource/Blender/HALL_STAFF/CTCC_STAFF_NurseDrawer.blend",
+      "generatorScript": "tools/blender_assets/hall_staff/build_all.py"
+    },
+    {
+      "sourceFbx": "CTCC_ENV_CeilingFan",
+      "classification": "LegacySuperseded",
+      "note": "Thay bằng LIB-MEP-011 (CTCC_LOC02_CeilingFan)",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_ENV_CeilingFan.fbx",
+      "sourceBlend": "ArtSource/Blender/CTCC_ENV_CeilingFan.blend",
+      "generatorScript": "tools/blender_assets/build_architecture.py"
+    },
+    {
+      "sourceFbx": "CTCC_ENV_HospitalFacade",
+      "classification": "LegacySuperseded",
+      "note": "Thay bằng bộ mặt đứng mô-đun LIB-ARCH-001..011",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_ENV_HospitalFacade.fbx",
+      "sourceBlend": "ArtSource/Blender/CTCC_ENV_HospitalFacade.blend",
+      "generatorScript": "tools/blender_assets/build_m2_architecture.py"
+    },
+    {
+      "sourceFbx": "CTCC_PROP_WaitingBench",
+      "classification": "LegacySuperseded",
+      "note": "Thay bằng LIB-ADMN-010 (CTCC_LOC02_WaitingBench)",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_PROP_WaitingBench.fbx",
+      "sourceBlend": "ArtSource/Blender/CTCC_PROP_WaitingBench.blend",
+      "generatorScript": "tools/blender_assets/build_furniture.py"
+    },
+    {
+      "sourceFbx": "CTCC_PROP_PedalBin",
+      "classification": "LegacySuperseded",
+      "note": "Thay bằng LIB-HYGN-003 (CTCC_INTERIOR_PedalBin)",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_PROP_PedalBin.fbx",
+      "sourceBlend": "ArtSource/Blender/CTCC_PROP_PedalBin.blend",
+      "generatorScript": "tools/blender_assets/build_props.py"
+    },
+    {
+      "sourceFbx": "CTCC_PROP_PedalBinWorking",
+      "classification": "LegacySuperseded",
+      "note": "Thay bằng LIB-HYGN-003 (CTCC_INTERIOR_PedalBin)",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_PROP_PedalBinWorking.fbx",
+      "sourceBlend": "ArtSource/Blender/LOC03/CTCC_PROP_PedalBinWorking.blend",
+      "generatorScript": "tools/blender_assets/build_ch01_rebirth.py"
+    },
+    {
+      "sourceFbx": "CTCC_PROP_ReceptionDetails",
+      "classification": "LegacySuperseded",
+      "note": "Thay bằng LIB-ADMN-004 (CTCC_PROP_ReceptionProps)",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_PROP_ReceptionDetails.fbx",
+      "sourceBlend": "ArtSource/Blender/LOC02/CTCC_PROP_ReceptionDetails.blend",
+      "generatorScript": "tools/blender_assets/build_m2_props.py"
+    },
+    {
+      "sourceFbx": "CTCC_PROP_ReceptionWorking",
+      "classification": "LegacySuperseded",
+      "note": "Thay bằng LIB-ADMN-004 (CTCC_PROP_ReceptionProps)",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_PROP_ReceptionWorking.fbx",
+      "sourceBlend": "ArtSource/Blender/LOC02/CTCC_PROP_ReceptionWorking.blend",
+      "generatorScript": "tools/blender_assets/build_ch01_rebirth.py"
+    }
+  ]
+}

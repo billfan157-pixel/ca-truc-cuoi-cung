@@ -1,3 +1,4 @@
+#if !CTCC_SHIPPING_BUILD
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -83,6 +84,7 @@ namespace CTCC
             bool sawTurningPageVisible = false;
             bool sawGlassHandVisible = false;
             bool sawLanDuringReveal = false;
+            bool sawLanListenOrBoardClip = false;
 
             StartAn01Transition(
                 AnchorTransitionKind.An01EnterB_T03,
@@ -101,7 +103,12 @@ namespace CTCC
                 if (scene.An01GlassHand != null && scene.An01GlassHand.gameObject.activeSelf) sawGlassHandVisible = true;
                 if (t03Markers.Contains("T03_S08_UNCANNY_LAN_REVEAL") && !t03Markers.Contains("T03_S10_BOARD_PEN_DROP") &&
                     scene.LanActor != null && scene.LanActor.gameObject.activeSelf)
+                {
                     sawLanDuringReveal = true;
+                    string act = scene.LanActor.ActiveActionName ?? "";
+                    if (act.Contains("Lan_ReceptionListen") || act.Contains("Lan_ReceptionBoard"))
+                        sawLanListenOrBoardClip = true;
+                }
                 Require(Time.unscaledTime - waitStart < 40f, "AN01-Q01 3-shot Cinemachine Act 1 completed within 40s");
                 yield return null;
             }
@@ -111,13 +118,13 @@ namespace CTCC
                 "T03_S01_LEDGER_MACRO", "T03_S02_PAGE_AND_FROST", "T03_S03_IMPOSSIBLE_PHONE",
                 "T03_S04_CLOCK_REWIND", "T03_S05_CORRIDOR_SILHOUETTE", "T03_S06_GLASS_HANDPRINT",
                 "T03_S07_ATOMIC_SWAP", "T03_S08_UNCANNY_LAN_REVEAL", "T03_S09_LAN_HAUNTING_LINE",
-                "T03_S10_BOARD_PEN_DROP", "T03_S11_EMPTY_CHAIR_TWIST", "T03_P6_HANDOFF"
+                "T03_S09B_LAN_BOARD_GESTURE", "T03_S10_BOARD_PEN_DROP", "T03_S11_EMPTY_CHAIR_TWIST", "T03_P6_HANDOFF"
             };
             foreach (string beat in requiredAct1Beats)
                 Require(t03Markers.Contains(beat), "AN01-Q01 missing Act 1 beat: " + beat);
 
-            Require(sawCinematicActive && sawCinemachineBrain && sawExternalCamera && sawTurningPageVisible && sawGlassHandVisible && sawLanDuringReveal,
-                $"AN01-Q01 Act 1 engaged full Cinemachine 3.1 horror rig (active={sawCinematicActive}, cmBrain={sawCinemachineBrain}, cam={sawExternalCamera}, page={sawTurningPageVisible}, hand3D={sawGlassHandVisible}, lanReveal={sawLanDuringReveal})");
+            Require(sawCinematicActive && sawCinemachineBrain && sawExternalCamera && sawTurningPageVisible && sawGlassHandVisible && sawLanDuringReveal && sawLanListenOrBoardClip,
+                $"AN01-Q01 Act 1 engaged full Cinemachine 3.1 horror rig + Lan Listen/Board choreography (active={sawCinematicActive}, cmBrain={sawCinemachineBrain}, cam={sawExternalCamera}, page={sawTurningPageVisible}, hand3D={sawGlassHandVisible}, lanReveal={sawLanDuringReveal}, lanListenOrBoard={sawLanListenOrBoardClip})");
             Require(State.layer == Reality.B && State.Happened("CH01-T03") && State.Happened("CH01-T04") &&
                     !State.Observed(ObservationRegistry.StoppedClock0317) && !State.Happened("CH01-T05") &&
                     (scene.LanActor == null || !scene.LanActor.gameObject.activeSelf) &&
@@ -281,8 +288,105 @@ namespace CTCC
                     noCamMarkers.Contains("T03_S11_EMPTY_CHAIR_TWIST") && State.layer == Reality.B && !anchorDirector.HasAnyActiveOverrides,
                 "AN01-Q05 DisableCameraAssist ran live world horror choreography with 0 camera takeover");
 
-            // AN01-Q07: 143/143 canonical dialogue rows intact
+            // AN01-Q07: 143/143 canonical dialogue rows intact + DEC-V39 POV Fidelity asset/shader/rig checks
             Require(canonicalDialogueCount == 143, $"AN01-Q07 canonical dialogue count intact ({canonicalDialogueCount}/143)");
+            Require(scene.closeUpHeroShader != null && scene.closeUpHeroShader.name == "CTCC/CloseUpHeroPBR",
+                "POV-Q01 CTCC/CloseUpHeroPBR shader retained and bound in standalone player");
+            Require(scene.InspectTemplate("MINH_HAND") != null && scene.InspectTemplate("BALLPOINT_PEN") != null &&
+                    scene.InspectTemplate("RUBBER_STAMP") != null && an02Surface != null &&
+                    an02Surface.SigningHand != null && an02Surface.SigningHand.IsMounted,
+                "POV-Q02 Minh 19-bone FP signing hand, 2005 ballpoint pen, rubber stamp & MinhSigningHandController mounted cleanly");
+            Require(DiegeticInkGraphic.CursiveMinhSignature.Length >= 6,
+                "POV-Q03 DiegeticInkGraphic multi-stroke cursive N.H.Minh spline catalog valid");
+
+            // =========================================================================
+            // B02-SIL-Q01..Q03: CH01 B02 RECEPTION SILHOUETTE (ZERO SOLID LAN, APPROACH VANISH, HARD PROXIMITY FLOOR)
+            // =========================================================================
+            Require(bus?.b02SilhouetteNotice != null && bus.b02SilhouetteNotice.frequency == 48000 && bus.b02SilhouetteNotice.samples > 0 &&
+                    bus?.b02SilhouetteVanish != null && bus.b02SilhouetteVanish.frequency == 48000 && bus.b02SilhouetteVanish.samples > 0,
+                "B02-SIL-Q01 48 kHz B02 silhouette notice & vanish audio cues preloaded cleanly");
+
+            bool prevCanPlay = player.CanPlay;
+            try
+            {
+                Apply(casework.Begin(scene.Pad("AP00").position, stdSettings), "B02-SIL-Q01 begin");
+                scene.interactables?.ResetSessionProps();
+                Apply(casework.TakeMailboxPackage(scene.Pad("AP00").position, equipGateKey: true), "B02-SIL-Q01 mailbox");
+                Apply(casework.OpenGate(scene.Pad("AP00").position, BackpackCatalog.GateKey), "B02-SIL-Q01 T02");
+                yield return null;
+
+                var sil = scene.B02Silhouette;
+                Require(sil != null && sil.gameObject.activeSelf && sil.HasValidMaterial &&
+                        sil.GetComponentsInChildren<Collider>(true).Length == 0 &&
+                        (scene.LanActor == null || !scene.LanActor.gameObject.activeSelf) &&
+                        lanDirector.CurrentPhase == LanDirector.SilhouettePhase.PresentStill,
+                    $"B02-SIL-Q01 CH01 B02 shows dedicated backlit silhouette (LanActor hidden={scene.LanActor == null || !scene.LanActor.gameObject.activeSelf}, phase={lanDirector.CurrentSilhouettePhaseName})");
+
+                var silRends = sil.GetComponentsInChildren<Renderer>(true);
+                Require(silRends.Length == 3 &&
+                        silRends.All(r => r != null && r.sharedMaterial != null &&
+                                          r.sharedMaterial.shader != null &&
+                                          r.sharedMaterial.shader.name == "CTCC/ReceptionSilhouette" &&
+                                          !r.name.Contains("Eye") && !r.name.Contains("Teeth") && !r.name.Contains("Tongue")),
+                    $"B02-SIL-Q01 silhouette keeps strictly 3 faceless outer envelope meshes with CTCC/ReceptionSilhouette (count={silRends.Length})");
+
+                // B02-SIL-Q02: Visible from lobby entry/discovery (~3.83m), triggers smooth vanish on approach (~2.71m), persists cleanly!
+                player.CanPlay = true;
+                player.Teleport(new Vector3(4.20f, 0.015f, -6.20f),
+                    Quaternion.LookRotation(new Vector3(1.55f, 0f, -3.05f) - new Vector3(4.20f, 0f, -6.20f)));
+                for (int i = 0; i < 4; i++) yield return null;
+                Require(sil.gameObject.activeSelf &&
+                        (lanDirector.CurrentPhase == LanDirector.SilhouettePhase.PresentStill ||
+                         lanDirector.CurrentPhase == LanDirector.SilhouettePhase.AwareGaze),
+                    $"B02-SIL-Q02 silhouette stays hauntingly visible from mid-lobby discovery (~3.8m, phase={lanDirector.CurrentSilhouettePhaseName})");
+
+                // Step into approach zone (~2.71m from glass) -> must initiate Vanishing and complete < 2.5s!
+                player.Teleport(new Vector3(3.85f, 0.015f, -5.05f),
+                    Quaternion.LookRotation(new Vector3(1.55f, 0f, -3.05f) - new Vector3(3.85f, 0f, -5.05f)));
+                yield return null;
+                yield return null;
+                Require(lanDirector.CurrentPhase == LanDirector.SilhouettePhase.Vanishing ||
+                        lanDirector.CurrentPhase == LanDirector.SilhouettePhase.Vanished,
+                    $"B02-SIL-Q02 approaching counter triggers vanish (phase={lanDirector.CurrentSilhouettePhaseName})");
+
+                float silWait = Time.unscaledTime;
+                while (lanDirector.CurrentPhase != LanDirector.SilhouettePhase.Vanished && Time.unscaledTime - silWait < 3.0f)
+                    yield return null;
+                while (busy) yield return null;
+
+                Require(lanDirector.CurrentPhase == LanDirector.SilhouettePhase.Vanished &&
+                        !sil.gameObject.activeSelf &&
+                        (scene.LanActor == null || !scene.LanActor.gameObject.activeSelf) &&
+                        (scene.ReceptionGlassSilhouette == null || !scene.ReceptionGlassSilhouette.activeSelf) &&
+                        Shader.GetGlobalFloat("_CtccB02SilhouetteMist") <= 0.001f &&
+                        State.HasDreadEvent(DreadCatalog.B02SilhouetteVanished),
+                    "B02-SIL-Q02 approach vanish hides silhouette & backlight, clears glass globals, and persists DREAD_B02_SILHOUETTE_VANISHED");
+
+                // Re-syncing state (simulating reload near counter) must keep silhouette vanished!
+                lanDirector.SyncState(State);
+                Require(!sil.gameObject.activeSelf && lanDirector.CurrentPhase == LanDirector.SilhouettePhase.Vanished,
+                    "B02-SIL-Q02 vanished state persists across SyncState/reload");
+
+                // B02-SIL-Q03: Full-sprint close proximity floor + ReducedMotion guarantees zero close-up silhouette!
+                Apply(casework.Begin(scene.Pad("AP00").position, rmSettings), "B02-SIL-Q03 RM begin");
+                Apply(casework.TakeMailboxPackage(scene.Pad("AP00").position, equipGateKey: true), "B02-SIL-Q03 RM mailbox");
+                Apply(casework.OpenGate(scene.Pad("AP00").position, BackpackCatalog.GateKey), "B02-SIL-Q03 RM T02");
+                yield return null;
+                Require(sil.gameObject.activeSelf && lanDirector.CurrentPhase == LanDirector.SilhouettePhase.PresentStill,
+                    "B02-SIL-Q03 fresh ReducedMotion B02 spawns silhouette cleanly");
+                player.CanPlay = true;
+                player.Teleport(new Vector3(3.45f, 0.015f, -3.20f),
+                    Quaternion.LookRotation(new Vector3(1.55f, 0f, -3.20f) - new Vector3(3.45f, 0f, -3.20f)));
+                for (int i = 0; i < 4; i++) yield return null;
+                while (busy) yield return null;
+                Require(!sil.gameObject.activeSelf && lanDirector.CurrentPhase == LanDirector.SilhouettePhase.Vanished &&
+                        Shader.GetGlobalFloat("_CtccB02SilhouetteMist") <= 0.001f,
+                    $"B02-SIL-Q03 hard proximity floor (<1.78m) + ReducedMotion guarantees instant vanish with 0 leaked globals (active={sil.gameObject.activeSelf}, phase={lanDirector.CurrentSilhouettePhaseName}, mist={Shader.GetGlobalFloat("_CtccB02SilhouetteMist"):F3})");
+            }
+            finally
+            {
+                player.CanPlay = prevCanPlay;
+            }
 
             // Restore snapshot cleanly!
             ui.ClearTransientMessages();
@@ -291,7 +395,8 @@ namespace CTCC
             handPresenter?.SyncState(State, scene, hideViewModel: false);
             scene.B08Echo?.Sync(State, player.Eye.transform, scene.atmosphere, State.settings.reduceMotion, instantForQa: true);
 
-            verification.Add("AN01 AAA V3.0 (DEC-V37-AN01-03) PASS: AN01-Q00 (Cinemachine 3.1 + 14x48kHz WAV + 5-bone SkinnedPage + DeskPen + 3D GlassHand + sfxCaptions default OFF), AN01-Q01 (3-shot seamless Act 1 + 3/4 misty Lan + Empty Chair Twist), AN01-Q02 (4-shot Act 2 HDR electrical arcs + 0.15s arc-flash B->R + physical outer gate slam & latch), AN01-Q03 (2-shot Act 3 flashlight ON + diegetic ink-bleed + direct corridor-facing handoff), AN01-Q04 (safe skip), AN01-Q05 (ReducedMotion + DisableCameraAssist), AN01-Q06 (save-lock rollback 0 leaks), AN01-Q07 (143/143 DEC-VO-01 intact).");
+            verification.Add("AN01 AAA V3.0 (DEC-V37-AN01-03) + B02 SILHOUETTE PASS: AN01-Q00..Q07, POV-Q01..Q03, B02-SIL-Q01 (0 solid Lan in R + 3-mesh faceless CTCC/ReceptionSilhouette + 2x48kHz WAV), B02-SIL-Q02 (approach vanish + persistence), B02-SIL-Q03 (hard proximity floor + ReducedMotion).");
         }
     }
 }
+#endif

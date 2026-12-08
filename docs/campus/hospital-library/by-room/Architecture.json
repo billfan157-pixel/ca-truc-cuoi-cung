@@ -1,0 +1,1908 @@
+{
+  "roomType": "Architecture",
+  "itemCount": 50,
+  "presetCount": 0,
+  "recommendedPresets": [],
+  "items": [
+    {
+      "libId": "LIB-ARCH-001",
+      "categoryCode": "LIB-ARCH",
+      "categoryFolder": "08_Modular_Architecture",
+      "subFamilyCode": "08A",
+      "subFamilyFolder": "08A_Exterior_Facades_And_Canopies",
+      "subFamilyViName": "Mặt đứng 6 khối, Mái đón & Cầu nối",
+      "subFamilyEnName": "Block Facades, Canopies & Walkways",
+      "viName": "Mô-đun mặt đứng khối K-A 1987",
+      "enName": "1987 K-A Main Facade Bay",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_ENV_MainFacadeBay_1987",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_ENV_MainFacadeBay_1987.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/08_Modular_Architecture/08A_Exterior_Facades_And_Canopies/LIB-ARCH-001_ENV_MainFacadeBay_1987.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ARCH-001.png",
+      "mountType": "Structural",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Architecture"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        4.02,
+        4.0,
+        0.7
+      ],
+      "triangleCount": 6506,
+      "sourceBlend": "ArtSource/Blender/LOC01/CTCC_ENV_MainFacadeBay_1987.blend",
+      "generatorScript": "tools/blender_assets/build_campus_kit.py"
+    },
+    {
+      "libId": "LIB-ARCH-002",
+      "categoryCode": "LIB-ARCH",
+      "categoryFolder": "08_Modular_Architecture",
+      "subFamilyCode": "08A",
+      "subFamilyFolder": "08A_Exterior_Facades_And_Canopies",
+      "subFamilyViName": "Mặt đứng 6 khối, Mái đón & Cầu nối",
+      "subFamilyEnName": "Block Facades, Canopies & Walkways",
+      "viName": "Mô-đun mặt đứng kính khối K-A",
+      "enName": "K-A Glazed Facade Bay",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_ENV_MainFacadeBay_Glazed",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_ENV_MainFacadeBay_Glazed.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/08_Modular_Architecture/08A_Exterior_Facades_And_Canopies/LIB-ARCH-002_ENV_MainFacadeBay_Glazed.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ARCH-002.png",
+      "mountType": "Structural",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Architecture"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        4.12,
+        4.0,
+        0.872
+      ],
+      "triangleCount": 1624,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_ENV_MainFacadeBay_Glazed.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_campus_v2_arch.py"
+    },
+    {
+      "libId": "LIB-ARCH-003",
+      "categoryCode": "LIB-ARCH",
+      "categoryFolder": "08_Modular_Architecture",
+      "subFamilyCode": "08A",
+      "subFamilyFolder": "08A_Exterior_Facades_And_Canopies",
+      "subFamilyViName": "Mặt đứng 6 khối, Mái đón & Cầu nối",
+      "subFamilyEnName": "Block Facades, Canopies & Walkways",
+      "viName": "Mặt đứng tầng trệt sảnh chính K-A",
+      "enName": "K-A Ground Entrance Facade",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_LOC01_KAGroundFacade",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_LOC01_KAGroundFacade.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/08_Modular_Architecture/08A_Exterior_Facades_And_Canopies/LIB-ARCH-003_LOC01_KAGroundFacade.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ARCH-003.png",
+      "mountType": "Structural",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Architecture"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        11.74,
+        4.08,
+        0.835
+      ],
+      "triangleCount": 14998,
+      "sourceBlend": "ArtSource/Blender/LOC01/CTCC_LOC01_KAGroundFacade.blend",
+      "generatorScript": "tools/blender_assets/loc01/build_loc01_arch_kit.py"
+    },
+    {
+      "libId": "LIB-ARCH-004",
+      "categoryCode": "LIB-ARCH",
+      "categoryFolder": "08_Modular_Architecture",
+      "subFamilyCode": "08A",
+      "subFamilyFolder": "08A_Exterior_Facades_And_Canopies",
+      "subFamilyViName": "Mặt đứng 6 khối, Mái đón & Cầu nối",
+      "subFamilyEnName": "Block Facades, Canopies & Walkways",
+      "viName": "Mái đón sảnh đón tiếp K-A",
+      "enName": "K-A Main Entry Canopy",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_LOC01_EntryCanopy",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_LOC01_EntryCanopy.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/08_Modular_Architecture/08A_Exterior_Facades_And_Canopies/LIB-ARCH-004_LOC01_EntryCanopy.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ARCH-004.png",
+      "mountType": "Structural",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Architecture"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        5.06,
+        3.89,
+        3.14
+      ],
+      "triangleCount": 11069,
+      "sourceBlend": "ArtSource/Blender/LOC01/CTCC_LOC01_EntryCanopy.blend",
+      "generatorScript": "tools/blender_assets/loc01/build_loc01_arch_kit.py"
+    },
+    {
+      "libId": "LIB-ARCH-005",
+      "categoryCode": "LIB-ARCH",
+      "categoryFolder": "08_Modular_Architecture",
+      "subFamilyCode": "08A",
+      "subFamilyFolder": "08A_Exterior_Facades_And_Canopies",
+      "subFamilyViName": "Mặt đứng 6 khối, Mái đón & Cầu nối",
+      "subFamilyEnName": "Block Facades, Canopies & Walkways",
+      "viName": "Chi tiết hiên & cột sảnh đón K-A",
+      "enName": "K-A Portico Architectural Details",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_LOC01_PorticoDetails",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_LOC01_PorticoDetails.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/08_Modular_Architecture/08A_Exterior_Facades_And_Canopies/LIB-ARCH-005_LOC01_PorticoDetails.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ARCH-005.png",
+      "mountType": "Structural",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Architecture"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        1.51,
+        0.849,
+        0.85
+      ],
+      "triangleCount": 1328,
+      "sourceBlend": "ArtSource/Blender/WorldRealism/CTCC_LOC01_PorticoDetails.blend",
+      "generatorScript": "tools/blender_assets/world_realism/build_exterior_realism_kit.py"
+    },
+    {
+      "libId": "LIB-ARCH-006",
+      "categoryCode": "LIB-ARCH",
+      "categoryFolder": "08_Modular_Architecture",
+      "subFamilyCode": "08A",
+      "subFamilyFolder": "08A_Exterior_Facades_And_Canopies",
+      "subFamilyViName": "Mặt đứng 6 khối, Mái đón & Cầu nối",
+      "subFamilyEnName": "Block Facades, Canopies & Walkways",
+      "viName": "Mô-đun mặt đứng khối khám K-B 2002",
+      "enName": "2002 K-B Outpatient Facade Bay",
+      "era": "2002-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_ENV_ClinicFacadeBay_2002",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_ENV_ClinicFacadeBay_2002.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/08_Modular_Architecture/08A_Exterior_Facades_And_Canopies/LIB-ARCH-006_ENV_ClinicFacadeBay_2002.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ARCH-006.png",
+      "mountType": "Structural",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Architecture"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        4.1,
+        4.0,
+        0.76
+      ],
+      "triangleCount": 3778,
+      "sourceBlend": "ArtSource/Blender/CTCC_ENV_ClinicFacadeBay_2002.blend",
+      "generatorScript": "tools/blender_assets/build_campus_kit.py"
+    },
+    {
+      "libId": "LIB-ARCH-007",
+      "categoryCode": "LIB-ARCH",
+      "categoryFolder": "08_Modular_Architecture",
+      "subFamilyCode": "08A",
+      "subFamilyFolder": "08A_Exterior_Facades_And_Canopies",
+      "subFamilyViName": "Mặt đứng 6 khối, Mái đón & Cầu nối",
+      "subFamilyEnName": "Block Facades, Canopies & Walkways",
+      "viName": "Mô-đun mặt đứng kính khối K-B",
+      "enName": "K-B Glazed Facade Bay",
+      "era": "2002-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_ENV_ClinicFacadeBay_Glazed",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_ENV_ClinicFacadeBay_Glazed.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/08_Modular_Architecture/08A_Exterior_Facades_And_Canopies/LIB-ARCH-007_ENV_ClinicFacadeBay_Glazed.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ARCH-007.png",
+      "mountType": "Structural",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Architecture"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        4.1,
+        4.0,
+        0.78
+      ],
+      "triangleCount": 1086,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_ENV_ClinicFacadeBay_Glazed.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_campus_v2_arch.py"
+    },
+    {
+      "libId": "LIB-ARCH-008",
+      "categoryCode": "LIB-ARCH",
+      "categoryFolder": "08_Modular_Architecture",
+      "subFamilyCode": "08A",
+      "subFamilyFolder": "08A_Exterior_Facades_And_Canopies",
+      "subFamilyViName": "Mặt đứng 6 khối, Mái đón & Cầu nối",
+      "subFamilyEnName": "Block Facades, Canopies & Walkways",
+      "viName": "Mô-đun ban công nội trú khối K-C 2004",
+      "enName": "2004 K-C Ward Balcony Bay",
+      "era": "2004-2012",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_ENV_WardBalconyBay_2004",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_ENV_WardBalconyBay_2004.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/08_Modular_Architecture/08A_Exterior_Facades_And_Canopies/LIB-ARCH-008_ENV_WardBalconyBay_2004.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ARCH-008.png",
+      "mountType": "Structural",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Architecture"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        4.03,
+        4.0,
+        1.59
+      ],
+      "triangleCount": 3732,
+      "sourceBlend": "ArtSource/Blender/CTCC_ENV_WardBalconyBay_2004.blend",
+      "generatorScript": "tools/blender_assets/build_campus_kit.py"
+    },
+    {
+      "libId": "LIB-ARCH-009",
+      "categoryCode": "LIB-ARCH",
+      "categoryFolder": "08_Modular_Architecture",
+      "subFamilyCode": "08A",
+      "subFamilyFolder": "08A_Exterior_Facades_And_Canopies",
+      "subFamilyViName": "Mặt đứng 6 khối, Mái đón & Cầu nối",
+      "subFamilyEnName": "Block Facades, Canopies & Walkways",
+      "viName": "Mô-đun ban công kính khối K-C",
+      "enName": "K-C Glazed Balcony Bay",
+      "era": "2004-2012",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_ENV_WardBalconyBay_Glazed",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_ENV_WardBalconyBay_Glazed.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/08_Modular_Architecture/08A_Exterior_Facades_And_Canopies/LIB-ARCH-009_ENV_WardBalconyBay_Glazed.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ARCH-009.png",
+      "mountType": "Structural",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Architecture"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        4.037,
+        4.0,
+        1.597
+      ],
+      "triangleCount": 1338,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_ENV_WardBalconyBay_Glazed.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_campus_v2_arch.py"
+    },
+    {
+      "libId": "LIB-ARCH-010",
+      "categoryCode": "LIB-ARCH",
+      "categoryFolder": "08_Modular_Architecture",
+      "subFamilyCode": "08A",
+      "subFamilyFolder": "08A_Exterior_Facades_And_Canopies",
+      "subFamilyViName": "Mặt đứng 6 khối, Mái đón & Cầu nối",
+      "subFamilyEnName": "Block Facades, Canopies & Walkways",
+      "viName": "Mái đón xe cấp cứu khối K-D",
+      "enName": "K-D Ambulance Drop-Off Canopy",
+      "era": "1998-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_ENV_AmbulanceCanopy",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_ENV_AmbulanceCanopy.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/08_Modular_Architecture/08A_Exterior_Facades_And_Canopies/LIB-ARCH-010_ENV_AmbulanceCanopy.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ARCH-010.png",
+      "mountType": "Structural",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Architecture"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        13.38,
+        6.26,
+        6.79
+      ],
+      "triangleCount": 8226,
+      "sourceBlend": "ArtSource/Blender/CTCC_ENV_AmbulanceCanopy.blend",
+      "generatorScript": "tools/blender_assets/build_campus_kit.py"
+    },
+    {
+      "libId": "LIB-ARCH-011",
+      "categoryCode": "LIB-ARCH",
+      "categoryFolder": "08_Modular_Architecture",
+      "subFamilyCode": "08A",
+      "subFamilyFolder": "08A_Exterior_Facades_And_Canopies",
+      "subFamilyViName": "Mặt đứng 6 khối, Mái đón & Cầu nối",
+      "subFamilyEnName": "Block Facades, Canopies & Walkways",
+      "viName": "Mô-đun tường công nghiệp nhà hậu cần K-F",
+      "enName": "K-F Logistics Industrial Bay",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_ENV_KF_IndustrialBay",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_ENV_KF_IndustrialBay.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/08_Modular_Architecture/08A_Exterior_Facades_And_Canopies/LIB-ARCH-011_ENV_KF_IndustrialBay.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ARCH-011.png",
+      "mountType": "Structural",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Architecture"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        4.04,
+        4.0,
+        0.69
+      ],
+      "triangleCount": 3350,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_ENV_KF_IndustrialBay.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_campus_v2_arch.py"
+    },
+    {
+      "libId": "LIB-ARCH-012",
+      "categoryCode": "LIB-ARCH",
+      "categoryFolder": "08_Modular_Architecture",
+      "subFamilyCode": "08A",
+      "subFamilyFolder": "08A_Exterior_Facades_And_Canopies",
+      "subFamilyViName": "Mặt đứng 6 khối, Mái đón & Cầu nối",
+      "subFamilyEnName": "Block Facades, Canopies & Walkways",
+      "viName": "Cửa cuốn sắt kho & nhà giặt K-F",
+      "enName": "K-F Steel Roller Shutter",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_ENV_KF_RollerShutter",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_ENV_KF_RollerShutter.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/08_Modular_Architecture/08A_Exterior_Facades_And_Canopies/LIB-ARCH-012_ENV_KF_RollerShutter.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ARCH-012.png",
+      "mountType": "Structural",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Architecture"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        3.76,
+        3.5,
+        0.85
+      ],
+      "triangleCount": 1984,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_ENV_KF_RollerShutter.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_campus_v2_arch.py"
+    },
+    {
+      "libId": "LIB-ARCH-013",
+      "categoryCode": "LIB-ARCH",
+      "categoryFolder": "08_Modular_Architecture",
+      "subFamilyCode": "08B",
+      "subFamilyFolder": "08B_Roofs_Chimney_And_Site_Walls",
+      "subFamilyViName": "Mái tôn, Đài nước, Ống khói & Tường",
+      "subFamilyEnName": "Roofs, Water Tower & Site Fences",
+      "viName": "Ống khói gạch lò hơi khối K-F",
+      "enName": "K-F Brick Boiler Chimney",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_ENV_KF_BrickChimney",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_ENV_KF_BrickChimney.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/08_Modular_Architecture/08B_Roofs_Chimney_And_Site_Walls/LIB-ARCH-013_ENV_KF_BrickChimney.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ARCH-013.png",
+      "mountType": "Structural",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Architecture"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        2.15,
+        12.22,
+        2.15
+      ],
+      "triangleCount": 2536,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_ENV_KF_BrickChimney.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_campus_v2_arch.py"
+    },
+    {
+      "libId": "LIB-ARCH-014",
+      "categoryCode": "LIB-ARCH",
+      "categoryFolder": "08_Modular_Architecture",
+      "subFamilyCode": "08A",
+      "subFamilyFolder": "08A_Exterior_Facades_And_Canopies",
+      "subFamilyViName": "Mặt đứng 6 khối, Mái đón & Cầu nối",
+      "subFamilyEnName": "Block Facades, Canopies & Walkways",
+      "viName": "Mảng gạch bông gió lồng cầu thang 1987",
+      "enName": "1987 Stairwell Breeze-Block Bay",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_ENV_StairwellBreezeBay_1987",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_ENV_StairwellBreezeBay_1987.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/08_Modular_Architecture/08A_Exterior_Facades_And_Canopies/LIB-ARCH-014_ENV_StairwellBreezeBay_1987.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ARCH-014.png",
+      "mountType": "Structural",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Architecture"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        4.04,
+        4.0,
+        0.51
+      ],
+      "triangleCount": 1624,
+      "sourceBlend": "ArtSource/Blender/LOC01/CTCC_ENV_StairwellBreezeBay_1987.blend",
+      "generatorScript": "tools/blender_assets/build_campus_kit.py"
+    },
+    {
+      "libId": "LIB-ARCH-015",
+      "categoryCode": "LIB-ARCH",
+      "categoryFolder": "08_Modular_Architecture",
+      "subFamilyCode": "08A",
+      "subFamilyFolder": "08A_Exterior_Facades_And_Canopies",
+      "subFamilyViName": "Mặt đứng 6 khối, Mái đón & Cầu nối",
+      "subFamilyEnName": "Block Facades, Canopies & Walkways",
+      "viName": "Hành lang cầu nối có mái che giữa các khối",
+      "enName": "Covered Inter-Block Walkway Bay",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_ENV_CoveredWalkwayBay",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_ENV_CoveredWalkwayBay.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/08_Modular_Architecture/08A_Exterior_Facades_And_Canopies/LIB-ARCH-015_ENV_CoveredWalkwayBay.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ARCH-015.png",
+      "mountType": "Structural",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Architecture"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        4.08,
+        3.695,
+        4.727
+      ],
+      "triangleCount": 4636,
+      "sourceBlend": "ArtSource/Blender/CTCC_ENV_CoveredWalkwayBay.blend",
+      "generatorScript": "tools/blender_assets/build_campus_kit.py"
+    },
+    {
+      "libId": "LIB-ARCH-016",
+      "categoryCode": "LIB-ARCH",
+      "categoryFolder": "08_Modular_Architecture",
+      "subFamilyCode": "08B",
+      "subFamilyFolder": "08B_Roofs_Chimney_And_Site_Walls",
+      "subFamilyViName": "Mái tôn, Đài nước, Ống khói & Tường",
+      "subFamilyEnName": "Roofs, Water Tower & Site Fences",
+      "viName": "Đoạn hàng rào sắt trụ gạch khuôn viên",
+      "enName": "Courtyard Masonry & Iron Fence Bay",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_ENV_CourtyardFenceBay",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_ENV_CourtyardFenceBay.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/08_Modular_Architecture/08B_Roofs_Chimney_And_Site_Walls/LIB-ARCH-016_ENV_CourtyardFenceBay.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ARCH-016.png",
+      "mountType": "Structural",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Architecture"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        4.07,
+        2.308,
+        0.46
+      ],
+      "triangleCount": 11768,
+      "sourceBlend": "ArtSource/Blender/LOC01/CTCC_ENV_CourtyardFenceBay.blend",
+      "generatorScript": "tools/blender_assets/build_m2_architecture.py"
+    },
+    {
+      "libId": "LIB-ARCH-017",
+      "categoryCode": "LIB-ARCH",
+      "categoryFolder": "08_Modular_Architecture",
+      "subFamilyCode": "08B",
+      "subFamilyFolder": "08B_Roofs_Chimney_And_Site_Walls",
+      "subFamilyViName": "Mái tôn, Đài nước, Ống khói & Tường",
+      "subFamilyEnName": "Roofs, Water Tower & Site Fences",
+      "viName": "Mô-đun mái tôn lợp chống nóng",
+      "enName": "Corrugated Metal Roof Module",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_ENV_CorrugatedRoofModule",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_ENV_CorrugatedRoofModule.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/08_Modular_Architecture/08B_Roofs_Chimney_And_Site_Walls/LIB-ARCH-017_ENV_CorrugatedRoofModule.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ARCH-017.png",
+      "mountType": "Structural",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Architecture"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        8.06,
+        1.87,
+        8.74
+      ],
+      "triangleCount": 2792,
+      "sourceBlend": "ArtSource/Blender/CTCC_ENV_CorrugatedRoofModule.blend",
+      "generatorScript": "tools/blender_assets/build_campus_kit.py"
+    },
+    {
+      "libId": "LIB-ARCH-018",
+      "categoryCode": "LIB-ARCH",
+      "categoryFolder": "08_Modular_Architecture",
+      "subFamilyCode": "08B",
+      "subFamilyFolder": "08B_Roofs_Chimney_And_Site_Walls",
+      "subFamilyViName": "Mái tôn, Đài nước, Ống khói & Tường",
+      "subFamilyEnName": "Roofs, Water Tower & Site Fences",
+      "viName": "Đài nước & cụm bồn chứa mái",
+      "enName": "Water Tower & Roof Tank Kit",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_ENV_WaterTowerAndRoofKit",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_ENV_WaterTowerAndRoofKit.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/08_Modular_Architecture/08B_Roofs_Chimney_And_Site_Walls/LIB-ARCH-018_ENV_WaterTowerAndRoofKit.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ARCH-018.png",
+      "mountType": "Structural",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Architecture"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        5.397,
+        17.5,
+        5.578
+      ],
+      "triangleCount": 1724,
+      "sourceBlend": "ArtSource/Blender/CTCC_ENV_WaterTowerAndRoofKit.blend",
+      "generatorScript": "tools/blender_assets/build_campus_kit.py"
+    },
+    {
+      "libId": "LIB-ARCH-019",
+      "categoryCode": "LIB-ARCH",
+      "categoryFolder": "08_Modular_Architecture",
+      "subFamilyCode": "08B",
+      "subFamilyFolder": "08B_Roofs_Chimney_And_Site_Walls",
+      "subFamilyViName": "Mái tôn, Đài nước, Ống khói & Tường",
+      "subFamilyEnName": "Roofs, Water Tower & Site Fences",
+      "viName": "Cụm bồn nước inox sân thượng",
+      "enName": "Rooftop Stainless Water Tank Cluster",
+      "era": "1998-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_ENV_RooftopTankCluster",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_ENV_RooftopTankCluster.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/08_Modular_Architecture/08B_Roofs_Chimney_And_Site_Walls/LIB-ARCH-019_ENV_RooftopTankCluster.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ARCH-019.png",
+      "mountType": "Structural",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Architecture"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        7.805,
+        5.4,
+        4.45
+      ],
+      "triangleCount": 2242,
+      "sourceBlend": "ArtSource/Blender/CTCC_ENV_RooftopTankCluster.blend",
+      "generatorScript": "tools/blender_assets/build_campus_kit.py"
+    },
+    {
+      "libId": "LIB-ARCH-020",
+      "categoryCode": "LIB-ARCH",
+      "categoryFolder": "08_Modular_Architecture",
+      "subFamilyCode": "08C",
+      "subFamilyFolder": "08C_Structural_Beams_Arches_And_Rails",
+      "subFamilyViName": "Dầm trần, Vòm, Tay vịn & Lan can",
+      "subFamilyEnName": "Beams, Arches, Handrails & Stairs",
+      "viName": "Dầm BTCT hành lang chính",
+      "enName": "Main Corridor Concrete Ceiling Beams",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_HALL_CorridorBeams",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_HALL_CorridorBeams.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/08_Modular_Architecture/08C_Structural_Beams_Arches_And_Rails/LIB-ARCH-020_HALL_CorridorBeams.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ARCH-020.png",
+      "mountType": "Structural",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Architecture"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        3.02,
+        16.07,
+        3.6
+      ],
+      "triangleCount": 8160,
+      "sourceBlend": "ArtSource/Blender/HALL_STAFF/CTCC_HALL_CorridorBeams.blend",
+      "generatorScript": "tools/blender_assets/hall_staff/build_all.py"
+    },
+    {
+      "libId": "LIB-ARCH-021",
+      "categoryCode": "LIB-ARCH",
+      "categoryFolder": "08_Modular_Architecture",
+      "subFamilyCode": "08C",
+      "subFamilyFolder": "08C_Structural_Beams_Arches_And_Rails",
+      "subFamilyViName": "Dầm trần, Vòm, Tay vịn & Lan can",
+      "subFamilyEnName": "Beams, Arches, Handrails & Stairs",
+      "viName": "Dầm trần sảnh lễ tân LOC02",
+      "enName": "LOC02 Reception Ceiling Beams",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_LOC02_CeilingBeams",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_LOC02_CeilingBeams.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/08_Modular_Architecture/08C_Structural_Beams_Arches_And_Rails/LIB-ARCH-021_LOC02_CeilingBeams.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ARCH-021.png",
+      "mountType": "Structural",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Architecture"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        10.02,
+        8.02,
+        3.6
+      ],
+      "triangleCount": 3024,
+      "sourceBlend": "ArtSource/Blender/LOC02/CTCC_LOC02_CeilingBeams.blend",
+      "generatorScript": "tools/blender_assets/loc02/build_hall_arch.py"
+    },
+    {
+      "libId": "LIB-ARCH-022",
+      "categoryCode": "LIB-ARCH",
+      "categoryFolder": "08_Modular_Architecture",
+      "subFamilyCode": "08C",
+      "subFamilyFolder": "08C_Structural_Beams_Arches_And_Rails",
+      "subFamilyViName": "Dầm trần, Vòm, Tay vịn & Lan can",
+      "subFamilyEnName": "Beams, Arches, Handrails & Stairs",
+      "viName": "Vòm hành lang nhân viên STAFF",
+      "enName": "STAFF Corridor Archway",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_STAFF_CorridorArch",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_STAFF_CorridorArch.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/08_Modular_Architecture/08C_Structural_Beams_Arches_And_Rails/LIB-ARCH-022_STAFF_CorridorArch.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ARCH-022.png",
+      "mountType": "Structural",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Architecture"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        2.121,
+        16.04,
+        3.6
+      ],
+      "triangleCount": 12528,
+      "sourceBlend": "ArtSource/Blender/HALL_STAFF/CTCC_STAFF_CorridorArch.blend",
+      "generatorScript": "tools/blender_assets/hall_staff/build_all.py"
+    },
+    {
+      "libId": "LIB-ARCH-023",
+      "categoryCode": "LIB-ARCH",
+      "categoryFolder": "08_Modular_Architecture",
+      "subFamilyCode": "08C",
+      "subFamilyFolder": "08C_Structural_Beams_Arches_And_Rails",
+      "subFamilyViName": "Dầm trần, Vòm, Tay vịn & Lan can",
+      "subFamilyEnName": "Beams, Arches, Handrails & Stairs",
+      "viName": "Vòm cửa buồng bệnh nội trú",
+      "enName": "Inpatient Ward Ceiling Arch",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_LOC03_WardArch",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_LOC03_WardArch.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/08_Modular_Architecture/08C_Structural_Beams_Arches_And_Rails/LIB-ARCH-023_LOC03_WardArch.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ARCH-023.png",
+      "mountType": "Structural",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Architecture"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        8.02,
+        6.02,
+        3.595
+      ],
+      "triangleCount": 3652,
+      "sourceBlend": "ArtSource/Blender/LOC03/CTCC_LOC03_WardArch.blend",
+      "generatorScript": "tools/blender_assets/loc03/build_all.py"
+    },
+    {
+      "libId": "LIB-ARCH-024",
+      "categoryCode": "LIB-ARCH",
+      "categoryFolder": "08_Modular_Architecture",
+      "subFamilyCode": "08C",
+      "subFamilyFolder": "08C_Structural_Beams_Arches_And_Rails",
+      "subFamilyViName": "Dầm trần, Vòm, Tay vịn & Lan can",
+      "subFamilyEnName": "Beams, Arches, Handrails & Stairs",
+      "viName": "Vòm trần ngưỡng cấp cứu LOC04",
+      "enName": "LOC04 Emergency Ceiling Arch",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_LOC04_CeilingArch",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_LOC04_CeilingArch.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/08_Modular_Architecture/08C_Structural_Beams_Arches_And_Rails/LIB-ARCH-024_LOC04_CeilingArch.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ARCH-024.png",
+      "mountType": "Structural",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Architecture"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        10.042,
+        6.042,
+        3.6
+      ],
+      "triangleCount": 6724,
+      "sourceBlend": "ArtSource/Blender/WorldRealism/CTCC_LOC04_CeilingArch.blend",
+      "generatorScript": "tools/blender_assets/world_realism/build_interior_realism_kit.py"
+    },
+    {
+      "libId": "LIB-ARCH-025",
+      "categoryCode": "LIB-ARCH",
+      "categoryFolder": "08_Modular_Architecture",
+      "subFamilyCode": "08C",
+      "subFamilyFolder": "08C_Structural_Beams_Arches_And_Rails",
+      "subFamilyViName": "Dầm trần, Vòm, Tay vịn & Lan can",
+      "subFamilyEnName": "Beams, Arches, Handrails & Stairs",
+      "viName": "Vòm hành lang tầng 2–3",
+      "enName": "Upper Floor Corridor Arch",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_ENV_UpperCorridorArch",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_ENV_UpperCorridorArch.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/08_Modular_Architecture/08C_Structural_Beams_Arches_And_Rails/LIB-ARCH-025_ENV_UpperCorridorArch.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ARCH-025.png",
+      "mountType": "Structural",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Architecture"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        3.26,
+        3.3,
+        3.9
+      ],
+      "triangleCount": 1562,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_ENV_UpperCorridorArch.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_campus_v2_arch.py"
+    },
+    {
+      "libId": "LIB-ARCH-026",
+      "categoryCode": "LIB-ARCH",
+      "categoryFolder": "08_Modular_Architecture",
+      "subFamilyCode": "08C",
+      "subFamilyFolder": "08C_Structural_Beams_Arches_And_Rails",
+      "subFamilyViName": "Dầm trần, Vòm, Tay vịn & Lan can",
+      "subFamilyEnName": "Beams, Arches, Handrails & Stairs",
+      "viName": "Cột áp bổ trụ tường hành lang",
+      "enName": "Wall Structural Column Pilaster",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_ENV_ColumnPilaster",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_ENV_ColumnPilaster.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/08_Modular_Architecture/08C_Structural_Beams_Arches_And_Rails/LIB-ARCH-026_ENV_ColumnPilaster.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ARCH-026.png",
+      "mountType": "Structural",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Architecture"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        0.307,
+        3.6,
+        0.404
+      ],
+      "triangleCount": 3234,
+      "sourceBlend": "ArtSource/Blender/HALL_STAFF/CTCC_ENV_ColumnPilaster.blend",
+      "generatorScript": "tools/blender_assets/build_architecture.py"
+    },
+    {
+      "libId": "LIB-ARCH-027",
+      "categoryCode": "LIB-ARCH",
+      "categoryFolder": "08_Modular_Architecture",
+      "subFamilyCode": "08C",
+      "subFamilyFolder": "08C_Structural_Beams_Arches_And_Rails",
+      "subFamilyViName": "Dầm trần, Vòm, Tay vịn & Lan can",
+      "subFamilyEnName": "Beams, Arches, Handrails & Stairs",
+      "viName": "Tay vịn hành lang bệnh nhân 0,78 m (nhịp tiêu chuẩn)",
+      "enName": "Corridor Patient Handrail Bay (Standard)",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_ENV_HandrailBay",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_ENV_HandrailBay.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/08_Modular_Architecture/08C_Structural_Beams_Arches_And_Rails/LIB-ARCH-027_ENV_HandrailBay.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ARCH-027.png",
+      "mountType": "Structural",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Architecture"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        0.099,
+        0.275,
+        3.805
+      ],
+      "triangleCount": 3580,
+      "sourceBlend": "ArtSource/Blender/HALL_STAFF/CTCC_ENV_HandrailBay.blend",
+      "generatorScript": "tools/blender_assets/build_architecture.py"
+    },
+    {
+      "libId": "LIB-ARCH-028",
+      "categoryCode": "LIB-ARCH",
+      "categoryFolder": "08_Modular_Architecture",
+      "subFamilyCode": "08C",
+      "subFamilyFolder": "08C_Structural_Beams_Arches_And_Rails",
+      "subFamilyViName": "Dầm trần, Vòm, Tay vịn & Lan can",
+      "subFamilyEnName": "Beams, Arches, Handrails & Stairs",
+      "viName": "Tay vịn hành lang bệnh nhân 0,78 m (nhịp ngắn)",
+      "enName": "Corridor Patient Handrail Bay (Short)",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_ENV_HandrailBay_Short",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_ENV_HandrailBay_Short.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/08_Modular_Architecture/08C_Structural_Beams_Arches_And_Rails/LIB-ARCH-028_ENV_HandrailBay_Short.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ARCH-028.png",
+      "mountType": "Structural",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Architecture"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        0.099,
+        0.275,
+        2.203
+      ],
+      "triangleCount": 3046,
+      "sourceBlend": "ArtSource/Blender/HALL_STAFF/CTCC_ENV_HandrailBay_Short.blend",
+      "generatorScript": "tools/blender_assets/hall_staff/build_hall_arch_kit.py"
+    },
+    {
+      "libId": "LIB-ARCH-029",
+      "categoryCode": "LIB-ARCH",
+      "categoryFolder": "08_Modular_Architecture",
+      "subFamilyCode": "08C",
+      "subFamilyFolder": "08C_Structural_Beams_Arches_And_Rails",
+      "subFamilyViName": "Dầm trần, Vòm, Tay vịn & Lan can",
+      "subFamilyEnName": "Beams, Arches, Handrails & Stairs",
+      "viName": "Lan can cầu thang terrazzo – gỗ lim",
+      "enName": "Upper Stairwell Balustrade",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_ENV_StairBalustrade",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_ENV_StairBalustrade.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/08_Modular_Architecture/08C_Structural_Beams_Arches_And_Rails/LIB-ARCH-029_ENV_StairBalustrade.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ARCH-029.png",
+      "mountType": "Structural",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Architecture"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        2.02,
+        1.069,
+        0.14
+      ],
+      "triangleCount": 1540,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_ENV_StairBalustrade.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_campus_v2_arch.py"
+    },
+    {
+      "libId": "LIB-ARCH-030",
+      "categoryCode": "LIB-ARCH",
+      "categoryFolder": "08_Modular_Architecture",
+      "subFamilyCode": "08D",
+      "subFamilyFolder": "08D_Doors_Windows_And_Thresholds",
+      "subFamilyViName": "Cửa bệnh viện, Cửa sổ & Ngưỡng cửa",
+      "subFamilyEnName": "Hospital Doors, Windows & Sills",
+      "viName": "Khung cửa buồng bệnh gỗ/thép",
+      "enName": "Ward Door Frame",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_ENV_WardDoorFrame",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_ENV_WardDoorFrame.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/08_Modular_Architecture/08D_Doors_Windows_And_Thresholds/LIB-ARCH-030_ENV_WardDoorFrame.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ARCH-030.png",
+      "mountType": "Structural",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Architecture"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        1.392,
+        2.935,
+        0.284
+      ],
+      "triangleCount": 5364,
+      "sourceBlend": "ArtSource/Blender/LOC03/CTCC_ENV_WardDoorFrame.blend",
+      "generatorScript": "tools/blender_assets/loc03/build_all.py"
+    },
+    {
+      "libId": "LIB-ARCH-031",
+      "categoryCode": "LIB-ARCH",
+      "categoryFolder": "08_Modular_Architecture",
+      "subFamilyCode": "08D",
+      "subFamilyFolder": "08D_Doors_Windows_And_Thresholds",
+      "subFamilyViName": "Cửa bệnh viện, Cửa sổ & Ngưỡng cửa",
+      "subFamilyEnName": "Hospital Doors, Windows & Sills",
+      "viName": "Cánh cửa buồng bệnh gỗ ô kính trên",
+      "enName": "Ward Door Leaf w/ Transom Glass",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_ENV_WardDoorLeaf",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_ENV_WardDoorLeaf.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/08_Modular_Architecture/08D_Doors_Windows_And_Thresholds/LIB-ARCH-031_ENV_WardDoorLeaf.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ARCH-031.png",
+      "mountType": "Structural",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Architecture"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        1.195,
+        2.238,
+        0.283
+      ],
+      "triangleCount": 4614,
+      "sourceBlend": "ArtSource/Blender/LOC03/CTCC_ENV_WardDoorLeaf.blend",
+      "generatorScript": "tools/blender_assets/loc03/build_all.py"
+    },
+    {
+      "libId": "LIB-ARCH-032",
+      "categoryCode": "LIB-ARCH",
+      "categoryFolder": "08_Modular_Architecture",
+      "subFamilyCode": "08D",
+      "subFamilyFolder": "08D_Doors_Windows_And_Thresholds",
+      "subFamilyViName": "Cửa bệnh viện, Cửa sổ & Ngưỡng cửa",
+      "subFamilyEnName": "Hospital Doors, Windows & Sills",
+      "viName": "Khung cửa hành lang nhân viên",
+      "enName": "Staff Cross-Corridor Door Frame",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_ENV_StaffCrossDoorFrame",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_ENV_StaffCrossDoorFrame.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/08_Modular_Architecture/08D_Doors_Windows_And_Thresholds/LIB-ARCH-032_ENV_StaffCrossDoorFrame.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ARCH-032.png",
+      "mountType": "Structural",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Architecture"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        1.294,
+        2.337,
+        1.255
+      ],
+      "triangleCount": 4996,
+      "sourceBlend": "ArtSource/Blender/HALL_STAFF/CTCC_ENV_StaffCrossDoorFrame.blend",
+      "generatorScript": "tools/blender_assets/hall_staff/build_hall_doors_mep.py"
+    },
+    {
+      "libId": "LIB-ARCH-033",
+      "categoryCode": "LIB-ARCH",
+      "categoryFolder": "08_Modular_Architecture",
+      "subFamilyCode": "08D",
+      "subFamilyFolder": "08D_Doors_Windows_And_Thresholds",
+      "subFamilyViName": "Cửa bệnh viện, Cửa sổ & Ngưỡng cửa",
+      "subFamilyEnName": "Hospital Doors, Windows & Sills",
+      "viName": "Cánh cửa hành lang nhân viên",
+      "enName": "Staff Cross-Corridor Door Leaf",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_ENV_StaffCrossDoor",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_ENV_StaffCrossDoor.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/08_Modular_Architecture/08D_Doors_Windows_And_Thresholds/LIB-ARCH-033_ENV_StaffCrossDoor.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ARCH-033.png",
+      "mountType": "Structural",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Architecture"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        0.955,
+        2.216,
+        0.266
+      ],
+      "triangleCount": 4826,
+      "sourceBlend": "ArtSource/Blender/HALL_STAFF/CTCC_ENV_StaffCrossDoor.blend",
+      "generatorScript": "tools/blender_assets/build_ch01r_props.py"
+    },
+    {
+      "libId": "LIB-ARCH-034",
+      "categoryCode": "LIB-ARCH",
+      "categoryFolder": "08_Modular_Architecture",
+      "subFamilyCode": "08D",
+      "subFamilyFolder": "08D_Doors_Windows_And_Thresholds",
+      "subFamilyViName": "Cửa bệnh viện, Cửa sổ & Ngưỡng cửa",
+      "subFamilyEnName": "Hospital Doors, Windows & Sills",
+      "viName": "Khung cửa đôi cấp cứu đẩy cáng",
+      "enName": "Emergency Double-Swing Door Frame",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_ENV_EmergencyDoorFrame",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_ENV_EmergencyDoorFrame.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/08_Modular_Architecture/08D_Doors_Windows_And_Thresholds/LIB-ARCH-034_ENV_EmergencyDoorFrame.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ARCH-034.png",
+      "mountType": "Structural",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Architecture"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        1.64,
+        0.322,
+        2.315
+      ],
+      "triangleCount": 2268,
+      "sourceBlend": "ArtSource/Blender/HALL_STAFF/CTCC_ENV_EmergencyDoorFrame.blend",
+      "generatorScript": "tools/blender_assets/hall_staff/build_all.py"
+    },
+    {
+      "libId": "LIB-ARCH-035",
+      "categoryCode": "LIB-ARCH",
+      "categoryFolder": "08_Modular_Architecture",
+      "subFamilyCode": "08D",
+      "subFamilyFolder": "08D_Doors_Windows_And_Thresholds",
+      "subFamilyViName": "Cửa bệnh viện, Cửa sổ & Ngưỡng cửa",
+      "subFamilyEnName": "Hospital Doors, Windows & Sills",
+      "viName": "Cánh cửa đẩy cấp cứu bọc inox chống va",
+      "enName": "Emergency Swing Door Leaf w/ Inox Kickplate",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_ENV_EmergencySwingDoorLeaf",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_ENV_EmergencySwingDoorLeaf.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/08_Modular_Architecture/08D_Doors_Windows_And_Thresholds/LIB-ARCH-035_ENV_EmergencySwingDoorLeaf.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ARCH-035.png",
+      "mountType": "Structural",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Architecture"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        0.712,
+        2.18,
+        0.187
+      ],
+      "triangleCount": 2596,
+      "sourceBlend": "ArtSource/Blender/HALL_STAFF/CTCC_ENV_EmergencySwingDoorLeaf.blend",
+      "generatorScript": "tools/blender_assets/hall_staff/build_all.py"
+    },
+    {
+      "libId": "LIB-ARCH-036",
+      "categoryCode": "LIB-ARCH",
+      "categoryFolder": "08_Modular_Architecture",
+      "subFamilyCode": "08D",
+      "subFamilyFolder": "08D_Doors_Windows_And_Thresholds",
+      "subFamilyViName": "Cửa bệnh viện, Cửa sổ & Ngưỡng cửa",
+      "subFamilyEnName": "Hospital Doors, Windows & Sills",
+      "viName": "Cửa sắt ô kính lưới thép an ninh B1 (G06)",
+      "enName": "B1 Wire-Glass Security Door",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_ENV_GlazedSecurityDoor",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_ENV_GlazedSecurityDoor.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/08_Modular_Architecture/08D_Doors_Windows_And_Thresholds/LIB-ARCH-036_ENV_GlazedSecurityDoor.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ARCH-036.png",
+      "mountType": "Structural",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Architecture"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        2.42,
+        2.755,
+        0.22
+      ],
+      "triangleCount": 5478,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_ENV_GlazedSecurityDoor.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_campus_v2_arch.py"
+    },
+    {
+      "libId": "LIB-ARCH-037",
+      "categoryCode": "LIB-ARCH",
+      "categoryFolder": "08_Modular_Architecture",
+      "subFamilyCode": "08D",
+      "subFamilyFolder": "08D_Doors_Windows_And_Thresholds",
+      "subFamilyViName": "Cửa bệnh viện, Cửa sổ & Ngưỡng cửa",
+      "subFamilyEnName": "Hospital Doors, Windows & Sills",
+      "viName": "Cửa gỗ lim phòng Giám đốc (G05)",
+      "enName": "Executive Ironwood Director Door",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_ENV_DirectorDoor",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_ENV_DirectorDoor.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/08_Modular_Architecture/08D_Doors_Windows_And_Thresholds/LIB-ARCH-037_ENV_DirectorDoor.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ARCH-037.png",
+      "mountType": "Structural",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Architecture"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        1.22,
+        2.55,
+        0.2
+      ],
+      "triangleCount": 3052,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_ENV_DirectorDoor.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_campus_v2_arch.py"
+    },
+    {
+      "libId": "LIB-ARCH-038",
+      "categoryCode": "LIB-ARCH",
+      "categoryFolder": "08_Modular_Architecture",
+      "subFamilyCode": "08D",
+      "subFamilyFolder": "08D_Doors_Windows_And_Thresholds",
+      "subFamilyViName": "Cửa bệnh viện, Cửa sổ & Ngưỡng cửa",
+      "subFamilyEnName": "Hospital Doors, Windows & Sills",
+      "viName": "Cửa bịt tường gạch 2004 tầng hầm B1 (E05b)",
+      "enName": "2004 Brick-Infilled B1 Sealed Door",
+      "era": "2004-2012",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_ENV_B1SealedDoorE05b",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_ENV_B1SealedDoorE05b.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/08_Modular_Architecture/08D_Doors_Windows_And_Thresholds/LIB-ARCH-038_ENV_B1SealedDoorE05b.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ARCH-038.png",
+      "mountType": "Structural",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Architecture"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        2.6,
+        2.64,
+        0.51
+      ],
+      "triangleCount": 11498,
+      "sourceBlend": "ArtSource/Blender/CTCC_ENV_B1SealedDoorE05b.blend",
+      "generatorScript": "tools/blender_assets/build_campus_kit.py"
+    },
+    {
+      "libId": "LIB-ARCH-039",
+      "categoryCode": "LIB-ARCH",
+      "categoryFolder": "08_Modular_Architecture",
+      "subFamilyCode": "08C",
+      "subFamilyFolder": "08C_Structural_Beams_Arches_And_Rails",
+      "subFamilyViName": "Dầm trần, Vòm, Tay vịn & Lan can",
+      "subFamilyEnName": "Beams, Arches, Handrails & Stairs",
+      "viName": "Cụm bậc thang ngoài trời sụt lở tầng hầm B1",
+      "enName": "Broken Exterior Concrete B1 Steps",
+      "era": "1987-2012",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_ENV_B1BrokenSteps",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_ENV_B1BrokenSteps.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/08_Modular_Architecture/08C_Structural_Beams_Arches_And_Rails/LIB-ARCH-039_ENV_B1BrokenSteps.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ARCH-039.png",
+      "mountType": "Structural",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Architecture"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        2.74,
+        5.17,
+        4.31
+      ],
+      "triangleCount": 6744,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_ENV_B1BrokenSteps.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_campus_v2_arch.py"
+    },
+    {
+      "libId": "LIB-ARCH-040",
+      "categoryCode": "LIB-ARCH",
+      "categoryFolder": "08_Modular_Architecture",
+      "subFamilyCode": "08D",
+      "subFamilyFolder": "08D_Doors_Windows_And_Thresholds",
+      "subFamilyViName": "Cửa bệnh viện, Cửa sổ & Ngưỡng cửa",
+      "subFamilyEnName": "Hospital Doors, Windows & Sills",
+      "viName": "Cửa vào cầu thang S1",
+      "enName": "S1 Stairwell Door",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_LOC02_S1Door",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_LOC02_S1Door.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/08_Modular_Architecture/08D_Doors_Windows_And_Thresholds/LIB-ARCH-040_LOC02_S1Door.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ARCH-040.png",
+      "mountType": "Structural",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Architecture"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        0.178,
+        2.496,
+        2.8
+      ],
+      "triangleCount": 13198,
+      "sourceBlend": "ArtSource/Blender/LOC02/CTCC_LOC02_S1Door.blend",
+      "generatorScript": "tools/blender_assets/loc02/build_hall_arch.py"
+    },
+    {
+      "libId": "LIB-ARCH-041",
+      "categoryCode": "LIB-ARCH",
+      "categoryFolder": "08_Modular_Architecture",
+      "subFamilyCode": "08D",
+      "subFamilyFolder": "08D_Doors_Windows_And_Thresholds",
+      "subFamilyViName": "Cửa bệnh viện, Cửa sổ & Ngưỡng cửa",
+      "subFamilyEnName": "Hospital Doors, Windows & Sills",
+      "viName": "Cửa lối kỹ thuật cấp cứu LOC04",
+      "enName": "LOC04 Service Door",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_LOC04_ServiceDoor",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_LOC04_ServiceDoor.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/08_Modular_Architecture/08D_Doors_Windows_And_Thresholds/LIB-ARCH-041_LOC04_ServiceDoor.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ARCH-041.png",
+      "mountType": "Structural",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Architecture"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        2.76,
+        2.482,
+        0.222
+      ],
+      "triangleCount": 7022,
+      "sourceBlend": "ArtSource/Blender/WorldRealism/CTCC_LOC04_ServiceDoor.blend",
+      "generatorScript": "tools/blender_assets/world_realism/build_interior_realism_kit.py"
+    },
+    {
+      "libId": "LIB-ARCH-042",
+      "categoryCode": "LIB-ARCH",
+      "categoryFolder": "08_Modular_Architecture",
+      "subFamilyCode": "08D",
+      "subFamilyFolder": "08D_Doors_Windows_And_Thresholds",
+      "subFamilyViName": "Cửa bệnh viện, Cửa sổ & Ngưỡng cửa",
+      "subFamilyEnName": "Hospital Doors, Windows & Sills",
+      "viName": "Cửa sổ khung thép — Khổ hẹp",
+      "enName": "Steel-Frame Hospital Window (Narrow)",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_ENV_SteelWindow_Narrow",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_ENV_SteelWindow_Narrow.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/08_Modular_Architecture/08D_Doors_Windows_And_Thresholds/LIB-ARCH-042_ENV_SteelWindow_Narrow.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ARCH-042.png",
+      "mountType": "Structural",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Architecture"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        1.5,
+        1.953,
+        0.625
+      ],
+      "triangleCount": 10890,
+      "sourceBlend": "ArtSource/Blender/LOC03/CTCC_ENV_SteelWindow_Narrow.blend",
+      "generatorScript": "tools/blender_assets/loc03/build_all.py"
+    },
+    {
+      "libId": "LIB-ARCH-043",
+      "categoryCode": "LIB-ARCH",
+      "categoryFolder": "08_Modular_Architecture",
+      "subFamilyCode": "08D",
+      "subFamilyFolder": "08D_Doors_Windows_And_Thresholds",
+      "subFamilyViName": "Cửa bệnh viện, Cửa sổ & Ngưỡng cửa",
+      "subFamilyEnName": "Hospital Doors, Windows & Sills",
+      "viName": "Cửa sổ khung thép — Khổ trung",
+      "enName": "Steel-Frame Hospital Window (Mid)",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_ENV_SteelWindow_Mid",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_ENV_SteelWindow_Mid.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/08_Modular_Architecture/08D_Doors_Windows_And_Thresholds/LIB-ARCH-043_ENV_SteelWindow_Mid.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ARCH-043.png",
+      "mountType": "Structural",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Architecture"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        2.31,
+        1.953,
+        0.625
+      ],
+      "triangleCount": 15393,
+      "sourceBlend": "ArtSource/Blender/LOC03/CTCC_ENV_SteelWindow_Mid.blend",
+      "generatorScript": "tools/blender_assets/loc03/build_all.py"
+    },
+    {
+      "libId": "LIB-ARCH-044",
+      "categoryCode": "LIB-ARCH",
+      "categoryFolder": "08_Modular_Architecture",
+      "subFamilyCode": "08D",
+      "subFamilyFolder": "08D_Doors_Windows_And_Thresholds",
+      "subFamilyViName": "Cửa bệnh viện, Cửa sổ & Ngưỡng cửa",
+      "subFamilyEnName": "Hospital Doors, Windows & Sills",
+      "viName": "Cửa sổ khung thép — Khổ rộng",
+      "enName": "Steel-Frame Hospital Window (Wide)",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_ENV_SteelWindow_Wide",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_ENV_SteelWindow_Wide.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/08_Modular_Architecture/08D_Doors_Windows_And_Thresholds/LIB-ARCH-044_ENV_SteelWindow_Wide.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ARCH-044.png",
+      "mountType": "Structural",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Architecture"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        2.36,
+        1.953,
+        0.625
+      ],
+      "triangleCount": 15393,
+      "sourceBlend": "ArtSource/Blender/LOC03/CTCC_ENV_SteelWindow_Wide.blend",
+      "generatorScript": "tools/blender_assets/loc03/build_all.py"
+    },
+    {
+      "libId": "LIB-ARCH-045",
+      "categoryCode": "LIB-ARCH",
+      "categoryFolder": "08_Modular_Architecture",
+      "subFamilyCode": "08C",
+      "subFamilyFolder": "08C_Structural_Beams_Arches_And_Rails",
+      "subFamilyViName": "Dầm trần, Vòm, Tay vịn & Lan can",
+      "subFamilyEnName": "Beams, Arches, Handrails & Stairs",
+      "viName": "Bậc tam cấp đá mài terrazzo",
+      "enName": "Terrazzo Concrete Stair Tread",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_ENV_TerrazzoTread",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_ENV_TerrazzoTread.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/08_Modular_Architecture/08C_Structural_Beams_Arches_And_Rails/LIB-ARCH-045_ENV_TerrazzoTread.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ARCH-045.png",
+      "mountType": "Structural",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Architecture"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        1.006,
+        0.248,
+        1.025
+      ],
+      "triangleCount": 1378,
+      "sourceBlend": "ArtSource/Blender/CTCC_ENV_TerrazzoTread.blend",
+      "generatorScript": "tools/blender_assets/build_m31_service_kit.py"
+    },
+    {
+      "libId": "LIB-ARCH-046",
+      "categoryCode": "LIB-ARCH",
+      "categoryFolder": "08_Modular_Architecture",
+      "subFamilyCode": "08D",
+      "subFamilyFolder": "08D_Doors_Windows_And_Thresholds",
+      "subFamilyViName": "Cửa bệnh viện, Cửa sổ & Ngưỡng cửa",
+      "subFamilyEnName": "Hospital Doors, Windows & Sills",
+      "viName": "Ngưỡng cửa inox – terrazzo buồng bệnh",
+      "enName": "Inox-Terrazzo Door Threshold Sill",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_ENV_CH01DoorSill",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_ENV_CH01DoorSill.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/08_Modular_Architecture/08D_Doors_Windows_And_Thresholds/LIB-ARCH-046_ENV_CH01DoorSill.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ARCH-046.png",
+      "mountType": "Structural",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Architecture"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        1.18,
+        0.232,
+        0.02
+      ],
+      "triangleCount": 1064,
+      "sourceBlend": "ArtSource/Blender/LOC01/CTCC_ENV_CH01DoorSill.blend",
+      "generatorScript": "tools/blender_assets/build_ch01_threshold.py"
+    },
+    {
+      "libId": "LIB-ARCH-047",
+      "categoryCode": "LIB-ARCH",
+      "categoryFolder": "08_Modular_Architecture",
+      "subFamilyCode": "08D",
+      "subFamilyFolder": "08D_Doors_Windows_And_Thresholds",
+      "subFamilyViName": "Cửa bệnh viện, Cửa sổ & Ngưỡng cửa",
+      "subFamilyEnName": "Hospital Doors, Windows & Sills",
+      "viName": "Cửa chớp gỗ thay thế mặt đứng",
+      "enName": "Replacement Timber Louver Shutter",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_ENV_CH01ReplacementShutter",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_ENV_CH01ReplacementShutter.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/08_Modular_Architecture/08D_Doors_Windows_And_Thresholds/LIB-ARCH-047_ENV_CH01ReplacementShutter.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ARCH-047.png",
+      "mountType": "Structural",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Architecture"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        0.63,
+        0.49,
+        0.107
+      ],
+      "triangleCount": 1650,
+      "sourceBlend": "ArtSource/Blender/CTCC_ENV_CH01ReplacementShutter.blend",
+      "generatorScript": "tools/blender_assets/build_ch01_art.py"
+    },
+    {
+      "libId": "LIB-ARCH-048",
+      "categoryCode": "LIB-ARCH",
+      "categoryFolder": "08_Modular_Architecture",
+      "subFamilyCode": "08C",
+      "subFamilyFolder": "08C_Structural_Beams_Arches_And_Rails",
+      "subFamilyViName": "Dầm trần, Vòm, Tay vịn & Lan can",
+      "subFamilyEnName": "Beams, Arches, Handrails & Stairs",
+      "viName": "Ống thoát mái sảnh trước CH01",
+      "enName": "Canopy Rainwater Drain Assembly",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_ENV_CH01CanopyDrain",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_ENV_CH01CanopyDrain.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/08_Modular_Architecture/08C_Structural_Beams_Arches_And_Rails/LIB-ARCH-048_ENV_CH01CanopyDrain.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ARCH-048.png",
+      "mountType": "Structural",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Architecture"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        0.357,
+        2.681,
+        0.294
+      ],
+      "triangleCount": 1155,
+      "sourceBlend": "ArtSource/Blender/CTCC_ENV_CH01CanopyDrain.blend",
+      "generatorScript": "tools/blender_assets/build_ch01_art.py"
+    },
+    {
+      "libId": "LIB-ARCH-049",
+      "categoryCode": "LIB-ARCH",
+      "categoryFolder": "08_Modular_Architecture",
+      "subFamilyCode": "08C",
+      "subFamilyFolder": "08C_Structural_Beams_Arches_And_Rails",
+      "subFamilyViName": "Dầm trần, Vòm, Tay vịn & Lan can",
+      "subFamilyEnName": "Beams, Arches, Handrails & Stairs",
+      "viName": "Rào chắn cầu thang nội bộ",
+      "enName": "Stairwell Safety Barrier",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_ENV_StairwellBarrier",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_ENV_StairwellBarrier.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/08_Modular_Architecture/08C_Structural_Beams_Arches_And_Rails/LIB-ARCH-049_ENV_StairwellBarrier.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ARCH-049.png",
+      "mountType": "Structural",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Architecture"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        2.14,
+        1.41,
+        0.497
+      ],
+      "triangleCount": 1787,
+      "sourceBlend": "ArtSource/Blender/WorldRealism/CTCC_ENV_StairwellBarrier.blend",
+      "generatorScript": "tools/blender_assets/build_m2_architecture.py"
+    },
+    {
+      "libId": "LIB-ARCH-050",
+      "categoryCode": "LIB-ARCH",
+      "categoryFolder": "08_Modular_Architecture",
+      "subFamilyCode": "08A",
+      "subFamilyFolder": "08A_Exterior_Facades_And_Canopies",
+      "subFamilyViName": "Mặt đứng 6 khối, Mái đón & Cầu nối",
+      "subFamilyEnName": "Block Facades, Canopies & Walkways",
+      "viName": "Dãy nhà phố bối cảnh ngoại vi ngoài cổng",
+      "enName": "Background Street Shophouse Row",
+      "era": "1987-2012",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_ENV_StreetShophouse",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_ENV_StreetShophouse.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/08_Modular_Architecture/08A_Exterior_Facades_And_Canopies/LIB-ARCH-050_ENV_StreetShophouse.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ARCH-050.png",
+      "mountType": "Structural",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Architecture"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        10.06,
+        7.76,
+        5.639
+      ],
+      "triangleCount": 9634,
+      "sourceBlend": "ArtSource/Blender/WorldRealism/CTCC_ENV_StreetShophouse.blend",
+      "generatorScript": "tools/blender_assets/world_realism/build_exterior_realism_kit.py"
+    }
+  ]
+}

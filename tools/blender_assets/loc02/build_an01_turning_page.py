@@ -157,18 +157,28 @@ def generate_textures() -> None:
         img = Image.alpha_composite(img, overlay)
         return img.convert("RGB")
 
-    # Also bake subtle tangent-space paper-tooth normal map for crisp grazing light response!
+    # Bake fine smooth 1024x1024 laid-cotton archival paper normal map (zero burlap/cardboard pebble grain!)
     rng = np.random.default_rng(707)
-    n1 = rng.normal(0.0, 1.0, (256, 256)).astype(np.float32)
+    sz = 1024
+    fine = rng.normal(0.0, 1.0, (sz, sz)).astype(np.float32)
+    med = np.asarray(
+        Image.fromarray(np.clip((rng.normal(0.0, 1.0, (256, 256)) * 0.18 + 0.5) * 255, 0, 255).astype(np.uint8), mode="L")
+        .resize((sz, sz), Image.Resampling.BICUBIC)
+        .filter(ImageFilter.GaussianBlur(radius=2.2)),
+        dtype=np.float32,
+    ) / 255.0 - 0.5
+    yy, xx = np.mgrid[:sz, :sz].astype(np.float32) / float(sz)
+    laid_lines = np.sin(yy * math.pi * 2.0 * 140.0) * 0.022 + np.sin(xx * math.pi * 2.0 * 28.0) * 0.010
+    gutter_fold = -0.09 * np.exp(-((xx / 0.085) ** 2))
+    hmap = fine * 0.016 + med * 0.048 + laid_lines + gutter_fold
     hmap = np.asarray(
-        Image.fromarray(np.clip((n1 * 0.25 + 0.5) * 255, 0, 255).astype(np.uint8), mode="L")
-        .resize((512, 512), Image.Resampling.BICUBIC)
-        .filter(ImageFilter.GaussianBlur(radius=0.8)),
+        Image.fromarray(np.clip((hmap * 0.45 + 0.5) * 255, 0, 255).astype(np.uint8), mode="L")
+        .filter(ImageFilter.GaussianBlur(radius=1.15)),
         dtype=np.float32,
     ) / 255.0
-    gx = (np.roll(hmap, -1, axis=1) - np.roll(hmap, 1, axis=1)) * 1.4
-    gy = (np.roll(hmap, -1, axis=0) - np.roll(hmap, 1, axis=0)) * 1.4
-    nz = np.sqrt(np.clip(1.0 - gx * gx - gy * gy, 0.01, 1.0))
+    gx = (np.roll(hmap, -1, axis=1) - np.roll(hmap, 1, axis=1)) * 0.14
+    gy = (np.roll(hmap, -1, axis=0) - np.roll(hmap, 1, axis=0)) * 0.14
+    nz = np.sqrt(np.clip(1.0 - gx * gx - gy * gy, 0.65, 1.0))
     nrm = np.stack([(-gx * 0.5 + 0.5), (-gy * 0.5 + 0.5), (nz * 0.5 + 0.5)], axis=-1)
     nrm_path = RES_DIR / "AN01_TurnPage_Normal.png"
     Image.fromarray(np.clip(nrm * 255, 0, 255).astype(np.uint8), mode="RGB").save(nrm_path, optimize=True)

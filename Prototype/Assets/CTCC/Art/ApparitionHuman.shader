@@ -9,8 +9,8 @@ Shader "CTCC/ApparitionHuman"
         _MaskMap("Mask (G=AO, A=Smoothness)", 2D) = "white" {}
         _Cutoff("Texture Alpha Cutoff (Hair/Lashes)", Range(0.0, 0.85)) = 0.0
         _RimColor("Memory Halo Rim Color", Color) = (0.78, 0.90, 0.88, 1.0)
-        _RimPower("Halo Rim Power", Range(0.8, 5.0)) = 2.6
-        _RimStrength("Halo Rim Strength", Range(0.0, 1.2)) = 0.34
+        _RimPower("Halo Rim Power", Range(0.8, 5.0)) = 3.2
+        _RimStrength("Halo Rim Strength", Range(0.0, 1.2)) = 0.20
         _Desaturate("Memory Desaturation", Range(0.0, 0.6)) = 0.14
         _Alpha("Visibility Alpha", Range(0.0, 1.0)) = 0.82
     }
@@ -183,13 +183,14 @@ Shader "CTCC/ApparitionHuman"
                     LIGHT_LOOP_END
                 #endif
 
-                // Subtle gentle memory Fresnel halo (preserves full human child materials beneath!)
-                half rim = pow(1.0h - saturate(dot(N, V)), _RimPower) * _RimStrength;
+                // Subtle gentle memory Fresnel halo computed on smooth N_geom (suppresses grazing collar-edge bright rings!)
+                half ndotv = saturate(dot(half3(N_geom), V));
+                half rim = pow(1.0h - ndotv, _RimPower) * _RimStrength * smoothstep(0.04h, 0.28h, ndotv);
                 half3 finalCol = lit + _RimColor.rgb * rim;
                 finalCol = MixFog(finalCol, input.fogFactor);
 
                 half texAlpha = (_Cutoff > 0.01h) ? 1.0h : baseSample.a;
-                half outAlpha = saturate(_Alpha * texAlpha * (0.76h + 0.24h * rim));
+                half outAlpha = saturate(_Alpha * texAlpha * (0.82h + 0.18h * rim));
                 return half4(finalCol, outAlpha);
             }
             ENDHLSL

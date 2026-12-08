@@ -61,10 +61,12 @@ namespace CTCC
             ClearStandaloneOverlayState();
             ClearModalPanel();
             inventory2Open = true;
+            SyncCueLayoutForModal(cueBacking != null && cueBacking.transform.parent == canvas);
             dismiss = close;
             onCloseExtra = () =>
             {
                 inventory2Open = false;
+                SyncCueLayoutForModal(cueBacking != null && cueBacking.transform.parent == canvas);
                 onCloseBag?.Invoke();
             };
             focus.Clear();

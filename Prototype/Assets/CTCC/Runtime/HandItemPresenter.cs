@@ -27,6 +27,10 @@ namespace CTCC
         private Func<string, Texture> textureLookup;
         private Transform handRoot;
         private GameObject activeHeldModel;
+        private GameObject fpHandTemplate;
+        private GameObject fpHandInstance;
+        private MinhHandRig fpHandRig;
+        private MinhHandPose fpHandPose = MinhHandPose.KeyPinch;
         private string currentItemDefId = "";
         private bool reducedMotion;
         private float equipBlend = 1f;
@@ -127,6 +131,58 @@ namespace CTCC
             }
         }
 
+        /// <summary>
+        /// DEC-V39: Mounts Minh's articulated 19-bone first-person right hand gripping equipped keys, tools & evidence sheets!
+        /// </summary>
+        public void SetMinhHandTemplate(GameObject handAsset)
+        {
+            fpHandTemplate = handAsset;
+            if (fpHandInstance != null)
+            {
+                Destroy(fpHandInstance);
+                fpHandInstance = null;
+                fpHandRig = null;
+            }
+            if (fpHandTemplate == null || handRoot == null) return;
+            fpHandInstance = Instantiate(fpHandTemplate, handRoot, false);
+            fpHandInstance.name = "MinhEquippedHand_FP";
+            foreach (var col in fpHandInstance.GetComponentsInChildren<Collider>(true)) Destroy(col);
+            fpHandInstance.SetActive(true);
+            fpHandRig = MinhHandRig.Bind(fpHandInstance.transform);
+            PositionFpHandForCurrentItem();
+        }
+
+        private void PositionFpHandForCurrentItem()
+        {
+            if (fpHandInstance == null || fpHandRig == null || !fpHandRig.IsValid) return;
+            bool isKey = currentItemDefId is (BackpackCatalog.GateKey or BackpackCatalog.WingCKey);
+            bool isProp = isKey || currentItemDefId is (BackpackCatalog.Ch04Tape or BackpackCatalog.Ch02Wristband);
+            // Note: Blender Armature +Y imports as Unity -Z, so +180 deg Y points fingers forward (+Z) gripping the item
+            // while the dark jacket forearm sweeps cleanly back-down-right toward Minh's shoulder!
+            if (isKey)
+            {
+                fpHandPose = MinhHandPose.KeyPinch;
+                fpHandInstance.transform.localPosition = new Vector3(0.062f, -0.068f, -0.118f);
+                fpHandInstance.transform.localRotation = Quaternion.Euler(-12f, -18f, 42f) * Quaternion.Euler(0f, 180f, 0f);
+                fpHandInstance.transform.localScale = Vector3.one * 0.84f;
+            }
+            else if (isProp)
+            {
+                fpHandPose = MinhHandPose.KeyPinch;
+                fpHandInstance.transform.localPosition = new Vector3(0.066f, -0.072f, -0.108f);
+                fpHandInstance.transform.localRotation = Quaternion.Euler(-10f, -22f, 36f) * Quaternion.Euler(0f, 180f, 0f);
+                fpHandInstance.transform.localScale = Vector3.one * 0.84f;
+            }
+            else
+            {
+                fpHandPose = MinhHandPose.PaperHold;
+                fpHandInstance.transform.localPosition = new Vector3(0.105f, -0.102f, -0.068f);
+                fpHandInstance.transform.localRotation = Quaternion.Euler(-18f, -28f, 52f) * Quaternion.Euler(0f, 180f, 0f);
+                fpHandInstance.transform.localScale = Vector3.one * 0.84f;
+            }
+            fpHandRig.ApplyPose(fpHandPose, 0f);
+        }
+
         public GameObject GetInspectTemplate(string itemDefId) => itemDefId switch
         {
             BackpackCatalog.GateKey => gateKeyTemplate,
@@ -220,6 +276,7 @@ namespace CTCC
                 }
             }
             equipBlend = reducedMotion ? 1f : 0f;
+            PositionFpHandForCurrentItem();
         }
 
         private GameObject BuildHeldPaperVisual(string label, Texture tex)
@@ -458,6 +515,16 @@ namespace CTCC
             return st;
         }
 
+        private bool an02CompareClipSuppressed;
+        private bool lastAn02CompareClipAllowed;
+
+        internal void SetAn02CompareClipSuppressed(bool suppressed)
+        {
+            an02CompareClipSuppressed = suppressed;
+            if (compareClipAn02Root != null)
+                compareClipAn02Root.SetActive(!an02CompareClipSuppressed && lastAn02CompareClipAllowed);
+        }
+
         private void SyncComparisonSurfaces(Investigation state, HospitalScene scene)
         {
             if (state == null || scene == null) return;
@@ -466,8 +533,9 @@ namespace CTCC
             bool ch01Or02 = state.chapter is ("CH01" or "CH02");
             bool inLayerB = state.layer == Reality.B;
 
+            lastAn02CompareClipAllowed = hasLoc03 && ch01Or02 && inLayerB;
             if (compareClipAn02Root != null)
-                compareClipAn02Root.SetActive(hasLoc03 && ch01Or02 && inLayerB);
+                compareClipAn02Root.SetActive(!an02CompareClipSuppressed && lastAn02CompareClipAllowed);
             if (compareDeskStaffRoot != null)
                 compareDeskStaffRoot.SetActive(hasLoc03 && ch01Or02 && inLayerB);
             if (compareDeskReceptionRoot != null)
@@ -622,10 +690,16 @@ namespace CTCC
             Vector3 rest = new(0.24f + swayX, -0.20f + swayY, 0.44f + thrust);
             Vector3 lowered = new(0.26f, -0.34f, 0.36f);
             handRoot.localPosition = Vector3.Lerp(lowered, rest, ease);
+            // Natural wrist twist on key turn / item use + subtle living finger micro-flexion
+            float twistZ = Mathf.Sin(usePulse * Mathf.PI) * -28f;
+            handRoot.localRotation = Quaternion.Euler(swayY * 180f, swayX * -140f, twistZ);
+            if (fpHandRig != null && fpHandRig.IsValid)
+                fpHandRig.ApplyPose(fpHandPose, usePulse * 0.45f);
         }
 
         private void OnDestroy()
         {
+            if (fpHandInstance != null) Destroy(fpHandInstance);
             if (activeHeldModel != null) Destroy(activeHeldModel);
             if (gateKeyTemplate != null) Destroy(gateKeyTemplate);
             if (wingCKeyTemplate != null) Destroy(wingCKeyTemplate);

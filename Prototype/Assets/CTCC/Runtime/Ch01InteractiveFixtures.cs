@@ -31,8 +31,12 @@ namespace CTCC
         private bool recepLampOn = true;
         private bool staffLampOn = true;
         private int fanSpeedStep = 1; // 0 = slow, 1 = normal, 2 = brisk
+        private int glassKnockCount;
         private float lastInteractAt = -10f;
+        private AmbientDreadDirector dreadDirector;
         private readonly HashSet<string> mountedZones = new(StringComparer.OrdinalIgnoreCase);
+
+        public void SetDreadDirector(AmbientDreadDirector dread) => dreadDirector = dread;
 
         public static bool IsFixture(string id) => id is
             MotoHeadlamp or ReceptionGlassKnock or ReceptionDeskLamp or ReceptionFanSwitch
@@ -153,7 +157,13 @@ namespace CTCC
                     break;
 
                 case ReceptionGlassKnock:
+                    glassKnockCount++;
                     audioBus?.From("glassKnock", sourcePos, 0.88f);
+                    // Pillar 2 (Paranoia): On 2nd knock when reception is empty, schedule a single eerie reply knock from inside!
+                    bool emptyBooth = layerB ? state != null && state.Happened("CH01-T04")
+                        : state != null && state.HasDreadEvent(DreadCatalog.B02SilhouetteVanished);
+                    if (glassKnockCount >= 2 && emptyBooth)
+                        dreadDirector?.ScheduleGlassKnockReply(sourcePos);
                     caption?.Invoke(layerB
                         ? "[Cốc, cốc] Mặt kính quầy mát lạnh dưới khớp tay. Phía sau quầy trực im ắng."
                         : "[Cốc, cốc] Tiếng gõ vang rỗng qua lớp kính phủ bụi. Hành lang sâu tối im lìm.", 3.6f, true);
@@ -164,6 +174,19 @@ namespace CTCC
                     if (recepLampR != null) recepLampR.enabled = recepLampOn;
                     if (recepLampB != null) recepLampB.enabled = recepLampOn;
                     audioBus?.From("bakeliteSwitch", sourcePos, 0.82f);
+                    if (!recepLampOn)
+                    {
+                        dreadDirector?.ScheduleGhostLampReclick(sourcePos, () =>
+                        {
+                            recepLampOn = true;
+                            if (recepLampR != null) recepLampR.enabled = true;
+                            if (recepLampB != null) recepLampB.enabled = true;
+                        });
+                    }
+                    else
+                    {
+                        dreadDirector?.CancelGhostLampReclick();
+                    }
                     caption?.Invoke(recepLampOn
                         ? "[Tách] Đèn bàn chụp xanh bật lên, rọi vòng sáng ấm xuống mặt sổ trực."
                         : "[Tách] Tắt đèn bàn quầy trực.", 2.8f, true);

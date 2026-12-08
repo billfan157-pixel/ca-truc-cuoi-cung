@@ -3,6 +3,7 @@ Shader "CTCC/PerceptualEcho"
     Properties
     {
         _BaseMap("Diegetic Ink Stain Map", 2D) = "white" {}
+        _OrderMap("Sequential Stroke Order Mask", 2D) = "gray" {}
         _BaseColor("Ink Pigment Tint", Color) = (0.78, 0.72, 0.68, 1)
         _RimColor("Wet Specular Sheen", Color) = (0.55, 0.14, 0.12, 1)
         _Alpha("Visibility Alpha", Range(0.0, 1.0)) = 0.0
@@ -37,6 +38,8 @@ Shader "CTCC/PerceptualEcho"
 
             TEXTURE2D(_BaseMap);
             SAMPLER(sampler_BaseMap);
+            TEXTURE2D(_OrderMap);
+            SAMPLER(sampler_OrderMap);
 
             CBUFFER_START(UnityPerMaterial)
                 float4 _BaseMap_ST;
@@ -101,19 +104,20 @@ Shader "CTCC/PerceptualEcho"
             half4 Frag(Varyings input) : SV_Target
             {
                 half4 tex = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, input.uv);
+                half orderVal = SAMPLE_TEXTURE2D(_OrderMap, sampler_OrderMap, input.uv).r;
                 half3 N = normalize(input.normalWS);
                 half3 V = normalize(input.viewDirWS);
                 if (dot(N, V) < 0.0h) N = -N;
 
-                // Organic capillary paper-fiber bleed progression:
-                // When _InkBleed ramps 0 -> 1 in Act 3 Shot 1, ink seeps first into stroke cores (high alpha)
-                // and spreads organically outward along uneven paper fibers!
-                float fiber = Noise2(input.uv * 28.0) * 0.65 + Noise2(input.uv * 64.0) * 0.35;
+                // Sequential asymmetric stroke-order reveal with organic cellulose-fiber capillary soak!
+                // As _InkBleed advances 0 -> 1, Stroke 1 literally writes across '0', pauses, then Stroke 2 slashes
+                // sequentially down into the unsigned KÝ NHẬN box with wet sheen trailing the phantom nib tip!
+                float fiber = Noise2(input.uv * 32.0) * 0.65 + Noise2(input.uv * 72.0) * 0.35;
                 half bleed = saturate(_InkBleed);
-                // Directional sweep from top-center ('0' cross-out) downward into blank signature box
-                float dirBias = (1.0 - input.uv.y) * 0.28 + fiber * 0.22;
-                float bleedThreshold = lerp(1.18, -0.08, bleed) + dirBias * (1.0 - bleed * 0.85);
-                half bleedMask = smoothstep((half)bleedThreshold, (half)(bleedThreshold + 0.18), tex.a);
+                float advFront = (float)bleed * 1.12 - 0.03;
+                float soakJitter = (fiber - 0.5) * 0.075 * (1.0 - (float)bleed * 0.60);
+                half bleedMask = smoothstep((half)(orderVal + soakJitter - 0.025), (half)(orderVal + soakJitter + 0.055), (half)advFront);
+                half freshWet = saturate(1.0h - abs((half)advFront - orderVal) * 7.5h) * step(0.05h, bleed) * (1.0h - smoothstep(0.92h, 1.0h, bleed));
 
                 // Clean paper border safety fade
                 half2 edge = min(input.uv, 1.0h - input.uv);
@@ -158,8 +162,9 @@ Shader "CTCC/PerceptualEcho"
                 #endif
 
                 half3 inkPigment = tex.rgb * _BaseColor.rgb;
-                // Wet crimson/iron ink looks dark & glossy where freshly bleeding under flashlight!
-                half3 litInk = inkPigment * min(diffuseLight, half3(2.2h, 2.2h, 2.2h)) + _RimColor.rgb * wetSpec * saturate(tex.a * 1.4h);
+                // Freshly drawn crimson/iron ink glistens right behind the invisible nib under flashlight!
+                half wetBoost = 1.0h + freshWet * 1.65h;
+                half3 litInk = inkPigment * min(diffuseLight, half3(2.2h, 2.2h, 2.2h)) + _RimColor.rgb * wetSpec * wetBoost * saturate(tex.a * 1.4h);
                 half alpha = saturate(tex.a * _BaseColor.a * _Alpha * bleedMask * edgeMask * 0.96h);
                 clip(alpha - 0.008h);
                 return half4(litInk, alpha);

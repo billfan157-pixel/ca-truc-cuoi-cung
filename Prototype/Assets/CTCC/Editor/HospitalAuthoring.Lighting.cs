@@ -62,82 +62,89 @@ namespace CTCC.Editor
             var warmSodium = new Color(0.95f, 0.72f, 0.44f);
             var subtleBounce = new Color(.65f, .73f, .76f);
 
-            var canopyLamp = Lamp("Key below entry canopy", LightType.Spot, new Vector3(4.0f, 2.68f, -8.65f), 4.1f, 12.0f, warmSodium, permanent, shadow: art);
+            var canopyLamp = Lamp("Key below entry canopy", LightType.Spot, new Vector3(4.0f, 2.68f, -8.65f), 4.65f, 13.0f, warmSodium, permanent, shadow: art);
             canopyLamp.transform.rotation = Quaternion.Euler(90f, 0f, 0f);
-            canopyLamp.spotAngle = 124f;
-            canopyLamp.innerSpotAngle = 68f;
+            canopyLamp.spotAngle = 118f;
+            canopyLamp.innerSpotAngle = 60f;
             canopyLamp.shadowStrength = 0.85f;
-            Lamp("Street wash at the gate", LightType.Point, new Vector3(5.85f, 4.10f, -21.15f), 4.2f, 15.0f, new Color(.82f, .83f, .78f), permanent);
+            Lamp("Street wash at the gate", LightType.Point, new Vector3(5.85f, 4.10f, -21.15f), 3.65f, 14.5f, new Color(.82f, .83f, .78f), permanent);
             if (art)
             {
-                Lamp("Sodium spill reflected by the wet court", LightType.Point, new Vector3(3.07f, 1.65f, -12.8f),
-                    1.45f, 11.2f, new Color(.85f, .78f, .65f), real);
+                // Eye-guiding warm wet-courtyard specular lead pulling player gaze from GATE-CONG drain grate straight to AN SINH portico!
+                Lamp("Sodium spill reflected by the wet court", LightType.Point, new Vector3(4.00f, 1.48f, -14.15f),
+                    1.92f, 10.8f, new Color(.94f, .78f, .54f), real);
                 var threshold = Lamp("Street-side wash along gate ironwork", LightType.Spot, new Vector3(3.9f, 3.85f, -23.3f),
-                    3.8f, 10.5f, new Color(.82f, .80f, .72f), real);
+                    3.6f, 10.5f, new Color(.82f, .80f, .72f), real);
                 threshold.transform.LookAt(new Vector3(4.15f, 1.55f, -20.0f));
-                threshold.spotAngle = 91f;
-                threshold.innerSpotAngle = 51f;
-                Lamp("Return from under the entry eave", LightType.Point, new Vector3(5.42f, 1.53f, -10.8f),
-                    .91f, 8.6f, subtleBounce, real);
+                threshold.spotAngle = 86f;
+                threshold.innerSpotAngle = 46f;
+                Lamp("Return from under the entry eave", LightType.Point, new Vector3(4.25f, 1.58f, -10.55f),
+                    1.18f, 8.6f, new Color(.92f, .79f, .58f), real);
             }
-            Lamp("Bounced entry spill", LightType.Point, new Vector3(4.6f, 2.35f, -4.5f), 1.24f, 8.8f, coolNight, permanent);
+            Lamp("Bounced entry spill", LightType.Point, new Vector3(4.6f, 2.35f, -4.5f), 1.15f, 8.6f, coolNight, permanent);
             Lamp("Emergency glass return", LightType.Point, new Vector3(6.20f, 2.65f, 19.48f), 1.48f, 9.8f, coolNight, permanent);
             Lamp("Wayfinding on staff corridor", LightType.Point, new Vector3(0.2f, 2.66f, 8.3f), 0.72f, 11.0f, coolNight, permanent);
 
             // Sculpted horror chiaroscuro bounce fills in R (tight Forward+ cluster ranges so moonlight gobo bars & crimson ER glow pop!)
-            Lamp("Room 101 floor bounce R", LightType.Point, new Vector3(9.32f, 1.76f, 5.46f), 1.15f, 6.4f, subtleBounce, real);
-            Lamp("Back wall warm dust bounce R", LightType.Point, new Vector3(12.15f, 2.50f, 4.02f), .82f, 4.8f, new Color(0.80f, 0.74f, 0.60f), real);
-            Lamp("Dry store readable spill R", LightType.Point, new Vector3(15.6f, 2.45f, 3.65f), 1.68f, 4.6f, new Color(0.86f, 0.78f, 0.62f), real);
-            var corrSpill = Lamp("Corridor doorway spill R", LightType.Spot, new Vector3(6.6f, 2.45f, 4.75f), 3.6f, 9.2f, coolNight, real, shadow: art);
-            corrSpill.transform.LookAt(new Vector3(3.1f, 0.35f, 4.75f));
-            corrSpill.spotAngle = 82f;
-            corrSpill.innerSpotAngle = 42f;
-            Lamp("Corridor south spill R", LightType.Point, new Vector3(4.0f, 2.55f, 2.45f), 0.78f, 5.6f, coolNight, real);
-            Lamp("Corridor ambient depth R", LightType.Point, new Vector3(4.0f, 2.55f, 5.25f), 0.85f, 7.2f, coolNight, real);
-            Lamp("Corridor mid bounce R", LightType.Point, new Vector3(4.0f, 2.55f, 10.6f), 0.82f, 6.8f, coolNight, real);
-            Lamp("Corridor far red emergency hint R", LightType.Point, new Vector3(4.0f, 2.75f, 14.15f), 1.48f, 7.8f, new Color(0.92f, 0.24f, 0.18f), real);
-            // STAFF Corridor R (2012): tightly clustered ranges (<=5.4m) so STAFF lights never bleed into HALL Forward+ tiles!
-            Lamp("Staff desk ambient R", LightType.Point, new Vector3(-0.12f, 2.15f, 3.55f), 0.72f, 5.0f, new Color(0.50f, 0.66f, 0.76f), real);
-            Lamp("Staff workstation moonlight rim R", LightType.Point, new Vector3(0.45f, 1.92f, 3.35f), 0.68f, 3.8f, new Color(0.62f, 0.76f, 0.84f), real);
-            Lamp("Staff north red emergency hint R", LightType.Point, new Vector3(0.05f, 2.68f, 13.65f), 1.18f, 5.8f, new Color(0.92f, 0.24f, 0.18f), real);
-            Lamp("Desk readable spill R", LightType.Point, new Vector3(2.90f, 2.26f, -3.86f), 1.28f, 7.8f, new Color(0.64f, 0.75f, 0.78f), real);
+            Lamp("Room 101 floor bounce R", LightType.Point, new Vector3(9.32f, 1.76f, 5.46f), 1.05f, 6.4f, subtleBounce, real);
+            Lamp("Back wall warm dust bounce R", LightType.Point, new Vector3(12.15f, 2.50f, 4.02f), .96f, 5.0f, new Color(0.80f, 0.76f, 0.64f), real);
+            // Subtle Bed 4 alcove investigative trace rim (keeps slippers, wheel tracks & wall "4" plaque readable in dark R without breaking dread!)
+            Lamp("Room 101 Bed4 alcove trace rim R", LightType.Point, new Vector3(11.85f, 1.42f, 3.42f), 0.78f, 3.8f, new Color(0.62f, 0.78f, 0.88f), real);
+            Lamp("Dry store readable spill R", LightType.Point, new Vector3(15.6f, 2.45f, 3.65f), 1.76f, 4.8f, new Color(0.86f, 0.78f, 0.62f), real);
+            // Eye-guiding moonlit doorway floor slash spilling out of ajar DOOR-101 across dark HALL tiles (contrasts crimson ER ahead!)
+            var corrSpill = Lamp("Corridor doorway spill R", LightType.Spot, new Vector3(6.55f, 2.38f, 4.75f), 5.35f, 9.6f, new Color(0.56f, 0.78f, 0.94f), real, shadow: art);
+            corrSpill.transform.LookAt(new Vector3(3.25f, 0.12f, 4.75f));
+            corrSpill.spotAngle = 64f;
+            corrSpill.innerSpotAngle = 28f;
+            Lamp("Corridor south spill R", LightType.Point, new Vector3(4.0f, 2.55f, 2.45f), 0.74f, 5.4f, coolNight, real);
+            Lamp("Corridor ambient depth R", LightType.Point, new Vector3(4.0f, 2.55f, 5.25f), 0.82f, 7.0f, coolNight, real);
+            Lamp("Corridor mid bounce R", LightType.Point, new Vector3(4.0f, 2.55f, 10.6f), 0.78f, 6.6f, coolNight, real);
+            Lamp("Corridor far red emergency hint R", LightType.Point, new Vector3(4.0f, 2.75f, 14.15f), 1.62f, 8.0f, new Color(0.94f, 0.22f, 0.16f), real);
+            // STAFF Corridor R (2012): tightly clustered ranges (<=5.4m) + focused grazing spot onto nursing desk logbook & DRAWER-NURSE pull!
+            Lamp("Staff desk ambient R", LightType.Point, new Vector3(-0.18f, 2.15f, 3.55f), 0.54f, 4.6f, new Color(0.48f, 0.64f, 0.76f), real);
+            var staffDeskMoonSpot = Lamp("Staff workstation moonlight rim R", LightType.Spot, new Vector3(-0.32f, 2.08f, 3.02f), 2.15f, 4.4f, new Color(0.68f, 0.82f, 0.90f), real);
+            staffDeskMoonSpot.transform.LookAt(new Vector3(0.88f, 0.88f, 3.58f));
+            staffDeskMoonSpot.spotAngle = 68f;
+            staffDeskMoonSpot.innerSpotAngle = 30f;
+            Lamp("Staff north red emergency hint R", LightType.Point, new Vector3(0.05f, 2.68f, 13.65f), 1.24f, 5.8f, new Color(0.92f, 0.24f, 0.18f), real);
+            Lamp("Desk readable spill R", LightType.Point, new Vector3(2.90f, 2.26f, -3.86f), 1.12f, 7.2f, new Color(0.60f, 0.72f, 0.78f), real);
             // Focused shadow-casting warm tungsten desk lamp cone emanating directly from inside the green-enamel bell shade
-            // (split strictly between R and B so lamps NEVER double-stack over the open AN01 duty ledger!)
-            var deskConeR = Lamp("Reception desk lamp warm glow", LightType.Spot, new Vector3(1.56f, 1.50f, -3.94f), 1.42f, 3.35f, new Color(1.0f, 0.78f, 0.48f), real, shadow: art);
-            deskConeR.transform.LookAt(new Vector3(1.58f, 1.12f, -3.45f));
-            deskConeR.spotAngle = 114f;
-            deskConeR.innerSpotAngle = 52f;
-            deskConeR.shadowStrength = 0.78f;
+            // Tightened warm sanctuary cone (DEC-V39-POV-FIDELITY-01) so eye snaps straight to AN01 DutyLedger, Lan & BOARD in BOTH R and B!
+            var deskConeR = Lamp("Reception desk lamp warm glow", LightType.Spot, new Vector3(1.56f, 1.50f, -3.94f), 2.35f, 3.60f, new Color(1.0f, 0.75f, 0.42f), real, shadow: art);
+            deskConeR.transform.LookAt(new Vector3(1.58f, 1.12f, -3.42f));
+            deskConeR.spotAngle = 86f;
+            deskConeR.innerSpotAngle = 38f;
+            deskConeR.shadowStrength = 0.80f;
             deskConeR.shadowBias = 0.018f;
             deskConeR.shadowNormalBias = 0.14f;
-            var deskConeB = Lamp("Reception desk lamp active B", LightType.Spot, new Vector3(1.56f, 1.50f, -3.94f), 1.02f, 3.35f, new Color(1.0f, 0.86f, 0.62f), report, shadow: art);
-            deskConeB.transform.LookAt(new Vector3(1.52f, 1.12f, -3.40f));
-            deskConeB.spotAngle = 118f;
-            deskConeB.innerSpotAngle = 56f;
-            deskConeB.shadowStrength = 0.68f;
+            var deskConeB = Lamp("Reception desk lamp active B", LightType.Spot, new Vector3(1.56f, 1.50f, -3.94f), 2.18f, 3.65f, new Color(1.0f, 0.82f, 0.50f), report, shadow: art);
+            deskConeB.transform.LookAt(new Vector3(1.54f, 1.12f, -3.38f));
+            deskConeB.spotAngle = 88f;
+            deskConeB.innerSpotAngle = 40f;
+            deskConeB.shadowStrength = 0.72f;
             deskConeB.shadowBias = 0.018f;
             deskConeB.shadowNormalBias = 0.14f;
             // Subtle cool monsoon entry spill from courtyard doorway into abandoned R lobby (sculpts counter relief & wet floor sheen!)
-            var entrySpillR = Lamp("Reception entry monsoon spill R", LightType.Spot, new Vector3(4.05f, 2.38f, -7.75f), 2.75f, 9.2f, new Color(0.52f, 0.72f, 0.90f), real, shadow: false);
+            var entrySpillR = Lamp("Reception entry monsoon spill R", LightType.Spot, new Vector3(4.05f, 2.38f, -7.75f), 2.65f, 9.2f, new Color(0.50f, 0.70f, 0.90f), real, shadow: false);
             entrySpillR.transform.LookAt(new Vector3(2.15f, 0.82f, -3.40f));
-            entrySpillR.spotAngle = 96f;
-            entrySpillR.innerSpotAngle = 42f;
+            entrySpillR.spotAngle = 92f;
+            entrySpillR.innerSpotAngle = 40f;
             // Cool exterior window moonlight graze across LOC02 East Waiting Hall stainless benches (sculpted blue-steel C11-R!)
-            var waitMoonR = Lamp("LOC02 East waiting moonlight rim R", LightType.Spot, new Vector3(6.65f, 2.55f, -7.25f), 4.8f, 9.8f, new Color(0.48f, 0.72f, 0.92f), real, shadow: false);
+            var waitMoonR = Lamp("LOC02 East waiting moonlight rim R", LightType.Spot, new Vector3(6.65f, 2.55f, -7.25f), 4.4f, 9.6f, new Color(0.48f, 0.72f, 0.92f), real, shadow: false);
             waitMoonR.transform.LookAt(new Vector3(7.35f, 0.78f, -4.15f));
-            waitMoonR.spotAngle = 108f;
-            waitMoonR.innerSpotAngle = 46f;
+            waitMoonR.spotAngle = 104f;
+            waitMoonR.innerSpotAngle = 44f;
             // Subtle warm desk-lamp indirect floor rebound in LOC02 R so wood wainscoting & brass trim stay readable in C09-R!
-            Lamp("Reception counter front warm bounce R", LightType.Point, new Vector3(3.15f, 1.08f, -3.75f), 0.92f, 5.8f, new Color(0.84f, 0.76f, 0.62f), real);
+            Lamp("Reception counter front warm bounce R", LightType.Point, new Vector3(3.15f, 1.08f, -3.75f), 0.86f, 5.6f, new Color(0.86f, 0.74f, 0.56f), real);
             // Faint cold moonlight graze across Room 101 tarnished basin & mirror in R (sculpts ceramic & rusted tap silhouette!)
             Lamp("Room 101 basin mirror moon rim R", LightType.Point, new Vector3(12.55f, 1.92f, 6.62f), 0.62f, 3.0f, new Color(0.50f, 0.72f, 0.88f), real);
-            // Subtle warm lobby floor/apron bounce in B so carved ironwood wainscot, brass kickplate & built-in drawer read with 3D depth
-            Lamp("Reception counter front fill B", LightType.Point, new Vector3(3.15f, 0.98f, -3.95f), 0.74f, 5.8f, new Color(0.92f, 0.90f, 0.80f), report);
+            // Restrained lobby floor/apron bounce in B so warm desk lamp pool leads the player's eye across reception!
+            Lamp("Reception counter front fill B", LightType.Point, new Vector3(3.15f, 0.98f, -3.95f), 0.56f, 5.4f, new Color(0.90f, 0.88f, 0.78f), report);
             // Warm localized shadow-casting gooseneck reading lamp pool over STAFF nursing desk in 2005 B!
-            var staffSconceB = Lamp("Staff desk sconce B", LightType.Spot, new Vector3(0.68f, 1.56f, 3.30f), 1.48f, 3.8f, new Color(1.0f, 0.86f, 0.62f), report, shadow: art);
+            var staffSconceB = Lamp("Staff desk sconce B", LightType.Spot, new Vector3(0.68f, 1.56f, 3.30f), 1.85f, 3.8f, new Color(1.0f, 0.84f, 0.56f), report, shadow: art);
             staffSconceB.transform.LookAt(new Vector3(0.88f, 0.90f, 3.45f));
-            staffSconceB.spotAngle = 114f;
-            staffSconceB.innerSpotAngle = 50f;
+            staffSconceB.spotAngle = 96f;
+            staffSconceB.innerSpotAngle = 42f;
             staffSconceB.shadowStrength = 0.74f;
             staffSconceB.shadowBias = 0.018f;
             staffSconceB.shadowNormalBias = 0.14f;
@@ -146,8 +153,8 @@ namespace CTCC.Editor
             var cleanTube = new Color(.94f, .97f, .89f);
             Tube(new Vector3(4.00f, 3.59f, 4.75f), 0f, cleanTube, 3.1f, castShadow: art);
             Tube(new Vector3(4.00f, 3.59f, 10.60f), 0f, cleanTube, 2.5f, castShadow: false);
-            Tube(new Vector3(1.28f, 3.59f, -3.21f), 0f, cleanTube, 2.35f, castShadow: art);
-            Tube(new Vector3(6.32f, 3.59f, -4.58f), 0f, cleanTube, 2.75f, castShadow: false);
+            Tube(new Vector3(1.28f, 3.59f, -3.21f), 0f, cleanTube, 2.05f, castShadow: art);
+            Tube(new Vector3(6.32f, 3.59f, -4.58f), 0f, cleanTube, 2.15f, castShadow: false);
             // Room 101 T8 fluorescent fixtures offset cleanly clear of ceiling fan sweep circles (West N bay & East S Bed-4 bay!)
             Tube(new Vector3(7.70f, 3.59f, 6.55f), 90f, cleanTube, 3.4f, castShadow: art);
             var bed4Tube = Tube(new Vector3(11.65f, 3.59f, 3.45f), 90f, cleanTube, 3.1f, castShadow: art);
@@ -164,27 +171,31 @@ namespace CTCC.Editor
             // while keeping 2012 R purely crimson-dramatic (tight Forward+ ranges prevent cross-corridor tile overlap)!
             Lamp("Hall north ER threshold fill B", LightType.Point, new Vector3(4.00f, 3.05f, 14.35f), 0.95f, 4.4f, new Color(0.90f, 0.95f, 0.88f), report);
             Lamp("Staff north ER threshold fill B", LightType.Point, new Vector3(0.05f, 3.05f, 14.35f), 0.82f, 3.8f, new Color(0.90f, 0.95f, 0.88f), report);
-            Lamp("Reception GI bounce B", LightType.Point, new Vector3(3.35f, 1.10f, -3.5f), .83f, 7.4f, new Color(.86f, .87f, .81f), report);
+            Lamp("Reception GI bounce B", LightType.Point, new Vector3(3.35f, 1.10f, -3.5f), .64f, 7.0f, new Color(.84f, .86f, .80f), report);
 
             if (!art)
                 return;
 
             // --- Hero Shadow-Casting Window Spotlights in R with 1987 Steel Security Grille & Louver Light Cookie! ---
+            // Deliberate 3-point eye-guiding investigative choreography (DEC-V39-POV-FIDELITY-01):
+            //   1) West window -> doorway floor & West wall F101 clipboard (AN02)
+            //   2) Mid window  -> diagonal leading slash across floor wheel tracks & Bed 4 slippers!
+            //   3) East window -> backlights HospitalCurtain onto Bed 4 wall "4" plaque, medicine cabinet & KHO GIƯỜNG!
             var windowCookie = AssetDatabase.LoadAssetAtPath<Texture2D>(Maps + "WindowGrateCookie_R.png");
-            var winSpecs = new (float x, float intensity, bool shadow)[]
+            var winSpecs = new (float x, Vector3 aim, float intensity, float spotAngle, bool shadow)[]
             {
-                (7.35f, 11.2f, true),
-                (10.28f, 10.2f, true),
-                (12.39f, 6.8f, false)
+                (7.35f,  new Vector3(6.48f,  0.88f, 5.38f), 11.8f, 66f, true),
+                (10.28f, new Vector3(11.15f, 0.10f, 3.65f), 11.4f, 64f, true),
+                (12.39f, new Vector3(12.68f, 1.02f, 3.12f),  8.2f, 68f, false)
             };
             foreach (var w in winSpecs)
             {
                 var from = new Vector3(w.x, 2.58f, 10.45f);
-                var to = new Vector3(w.x + 0.35f, 0.15f, 4.35f);
-                var beam = Lamp("Window key moonlight", LightType.Spot, from, w.intensity, 10.4f, new Color(0.54f, 0.78f, 0.96f), real, shadow: w.shadow);
+                var to = w.aim;
+                var beam = Lamp("Window key moonlight", LightType.Spot, from, w.intensity, 11.2f, new Color(0.56f, 0.80f, 0.98f), real, shadow: w.shadow);
                 beam.transform.LookAt(to);
-                beam.spotAngle = 64f;
-                beam.innerSpotAngle = 36f;
+                beam.spotAngle = w.spotAngle;
+                beam.innerSpotAngle = w.spotAngle * 0.56f;
                 if (windowCookie != null)
                     beam.cookie = windowCookie;
                 if (w.shadow)
@@ -315,6 +326,7 @@ namespace CTCC.Editor
             AddGrid(1.0f, 7.0f, 3, -22.0f, -9.0f, 5, exteriorHeights);
             // LOC02 Reception Lobby & Desk (around Lan!)
             AddGrid(0.2f, 7.8f, 4, -7.2f, -0.8f, 3, interiorHeights);
+            AddGrid(10.35f, 16.50f, 3, -6.65f, -.70f, 3, interiorHeights);
             // Four levels of falloff across the glass and the chair, shared between the R/B bakes.
             AddGrid(.32f, 2.28f, 3, -3.94f, -2.66f, 3, new[] { 1.20f, 1.94f });
             AddGrid(2.05f, 5.98f, 3, -11.05f, -10.44f, 2, new[] { .44f, 1.42f });
@@ -385,6 +397,10 @@ namespace CTCC.Editor
                 bool okR = Lightmapping.Bake();
                 double secR = EditorApplication.timeSinceStartup - t0;
                 world.realLightProbes = SaveBakedProbesAsset(Root + "/Generated/LightProbes_R.asset");
+                Lightmapping.ClearLightingDataAsset();
+                Lightmapping.Clear();
+                EditorUtility.UnloadUnusedAssetsImmediate();
+                GC.Collect();
 
                 // 2) Bake Scenario B (2005)
                 world.Present(true, 0, true, true, false, false);
@@ -392,6 +408,10 @@ namespace CTCC.Editor
                 bool okB = Lightmapping.Bake();
                 double secB = EditorApplication.timeSinceStartup - t1;
                 world.reportLightProbes = SaveBakedProbesAsset(Root + "/Generated/LightProbes_B.asset");
+                Lightmapping.ClearLightingDataAsset();
+                Lightmapping.Clear();
+                EditorUtility.UnloadUnusedAssetsImmediate();
+                GC.Collect();
 
                 int countR = world.realLightProbes != null ? world.realLightProbes.count : 0;
                 int countB = world.reportLightProbes != null ? world.reportLightProbes.count : 0;

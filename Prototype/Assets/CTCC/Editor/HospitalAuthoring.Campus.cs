@@ -176,8 +176,8 @@ namespace CTCC.Editor
             // GATE 1: MAIN PUBLIC ENTRANCE ARCHWAY (Cổng chính at -30, -30) + Main Security Guardhouse
             var mainArch = PlaceBlenderModel("CTCC_ENV_MainHospitalArchGate", g, new Vector3(-30f, 0f, -30f), 0f, pairRB: true);
             staticArchitecture.Add(mainArch);
-            Sign("Main hospital arch sign S", "Sign_MainArch", new Vector3(-30f, 4.66f, -30.32f), Vector3.back, new Vector2(5.48f, 0.88f), g, metalBacking: false);
-            Sign("Main hospital arch sign N", "Sign_MainArch", new Vector3(-30f, 4.66f, -29.68f), Vector3.forward, new Vector2(5.48f, 0.88f), g, metalBacking: false);
+            Sign("Main hospital arch sign S", "Sign_MainArch", new Vector3(-30f, 4.66f, -30.36f), Vector3.back, new Vector2(4.68f, 0.86f), g, metalBacking: false);
+            Sign("Main hospital arch sign N", "Sign_MainArch", new Vector3(-30f, 4.66f, -29.64f), Vector3.forward, new Vector2(4.68f, 0.86f), g, metalBacking: false);
             var mainGuard = PlaceBlenderModel("CTCC_ENV_Gatehouse", g, new Vector3(-23.2f, 0f, -27.5f), 0f, pairRB: true);
             staticArchitecture.Add(mainGuard);
             Lamp("Main gate archway warm glow", LightType.Point, new Vector3(-30f, 4.2f, -31.8f), 6.5f, 19f, new Color(0.98f, 0.74f, 0.42f), perm);
@@ -381,14 +381,12 @@ namespace CTCC.Editor
                 staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_RooftopTankCluster", g, new Vector3(-8.5f, 11.95f, 34.0f), 180f, pairRB: true, castShadows: false));
 
                 // Background contextual plaques on K-A outer/upper facades
-                Sign("K-A Ward 102 sign", "Sign_Ward102", new Vector3(14.08f, 2.72f, 11.1f), Vector3.left, new Vector2(0.82f, 0.30f), g, metalBacking: true);
                 Sign("K-A Ward 201 sign", "Sign_Ward201", new Vector3(7.9f, 6.72f, 14.02f), Vector3.back, new Vector2(0.92f, 0.32f), g, metalBacking: true);
                 Sign("K-A Ward 202 sign", "Sign_Ward202", new Vector3(11.9f, 6.72f, 14.02f), Vector3.back, new Vector2(0.92f, 0.32f), g, metalBacking: true);
             }
 
             // B-layer warm interior window glow fills inside K-A South ground flanks & light-court rooms
             Lamp("K-A West flank interior B", LightType.Point, new Vector3(-9.0f, 2.5f, -5.0f), 2.8f, 11f, new Color(0.86f, 0.96f, 0.86f), wingRep);
-            Lamp("K-A East flank interior B", LightType.Point, new Vector3(13.5f, 2.5f, -4.5f), 2.8f, 10f, new Color(0.86f, 0.96f, 0.86f), wingRep);
         }
 
         // -----------------------------------------------------------------------------------------
@@ -501,7 +499,10 @@ namespace CTCC.Editor
                 {
                     float step = 18.0f / 5f;
                     float bz = 14.0f + (i + 0.5f) * step;
-                    staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_ClinicFacadeBay_Glazed", g, new Vector3(43f, 0f, bz), -90f, pairRB: true, scale: new Vector3(step / 4f, 1f, 1f), castShadows: false));
+                    if (i == 2)
+                        AddAmbulanceEntrance(g, realRoot, repRoot, bz, step);
+                    else
+                        staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_ClinicFacadeBay_Glazed", g, new Vector3(43f, 0f, bz), -90f, pairRB: true, scale: new Vector3(step / 4f, 1f, 1f), castShadows: false));
                 }
 
                 // HERO AMBULANCE PORTE-COCHÈRE (Mái đón xe cấp cứu: x=[43..49.5], z=[16..29], yaw=-90 projects East!)

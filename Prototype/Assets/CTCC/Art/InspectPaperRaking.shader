@@ -88,11 +88,14 @@ Shader "CTCC/InspectPaperRaking"
                 half indentMask = SAMPLE_TEXTURE2D(_IndentMaskMap, sampler_IndentMaskMap, input.uv).r;
 
                 // Blend indentation normal strength from subtle paper tooth when flat to crisp ballpoint relief at raking angle.
-                half effectiveScale = lerp(0.18h, _IndentScale, saturate(_RakingReveal));
+                half effectiveScale = lerp(0.20h, _IndentScale, saturate(_RakingReveal));
                 half3 normalTS = UnpackNormalScale(SAMPLE_TEXTURE2D(_IndentNormalMap, sampler_IndentNormalMap, input.uv), effectiveScale);
                 float3x3 tbn = float3x3(normalize(input.tangentWS), normalize(input.bitangentWS), normalize(input.normalWS));
                 float3 N = normalize(mul(normalTS, tbn));
-                half3 fiber = UnpackNormalScale(SAMPLE_TEXTURE2D(_PaperFiber, sampler_PaperFiber, input.uv), .16h);
+                // Dual-frequency fine cellulose paper tooth so close-up inspection (< 0.4m) reveals real woven rag paper!
+                half3 fiber1 = UnpackNormalScale(SAMPLE_TEXTURE2D(_PaperFiber, sampler_PaperFiber, input.uv * 2.4h), 0.18h);
+                half3 fiber2 = UnpackNormalScale(SAMPLE_TEXTURE2D(_PaperFiber, sampler_PaperFiber, input.uv * 7.2h + float2(0.37, 0.61)), 0.09h);
+                half3 fiber = normalize(fiber1 + half3(fiber2.xy, 0.0h));
                 float3 fiberN = normalize(mul(normalize(normalTS + half3(fiber.xy, 0)), tbn));
                 float3 flatN = normalize(input.normalWS);
 
@@ -100,29 +103,34 @@ Shader "CTCC/InspectPaperRaking"
                 float3 Lkey = normalize(_LightDirWS.xyz);
                 float3 Lrim = normalize(_RimDirWS.xyz);
 
-                // Calibrated key + soft rim + gentle ambient keeping paper typography crisp with zero white washout
+                // Calibrated key + soft rim + gentle ambient keeping paper typography crisp in dark R with zero washout!
                 half ndlKey = saturate(dot(N, Lkey));
                 half flatNdl = saturate(dot(flatN, Lkey));
                 half ndlRim = saturate(dot(fiberN, Lrim));
                 half ndlPaper = saturate(dot(fiberN, Lkey));
 
+                // Subtle ink specular contrast: dark ballpoint ink catches slight grazing sheen while bare paper stays matte
+                half paperLuma = dot(albedo, half3(0.2126h, 0.7152h, 0.0722h));
+                half inkMask = saturate((0.52h - paperLuma) * 2.8h);
+
                 // Grazing raking specular catch + directional groove shadow along depressed pen strokes
                 float3 H = normalize(Lkey + V);
                 half ndh = saturate(dot(N, H));
                 half flatNdh = saturate(dot(flatN, H));
-                half grazingDelta = saturate((ndh - flatNdh) * 6.5h + abs(ndlKey - flatNdl) * 3.8h);
-                half grooveShadow = saturate((flatNdl - ndlKey) * 4.5h) * indentMask;
-                half grooveRimSpec = pow(ndh, 24.0h) * indentMask * (0.45h + 1.35h * _RakingReveal);
+                half grazingDelta = saturate((ndh - flatNdh) * 7.4h + abs(ndlKey - flatNdl) * 4.4h);
+                half grooveShadow = saturate((flatNdl - ndlKey) * 5.2h) * indentMask;
+                half grooveRimSpec = pow(ndh, 28.0h) * indentMask * (0.52h + 1.55h * _RakingReveal);
+                half inkSpec = pow(saturate(dot(fiberN, H)), 32.0h) * inkMask * 0.09h;
 
-                half3 ambient = half3(0.46h, 0.45h, 0.43h);
-                half3 diffuse = ambient + _LightColor.rgb * (ndlPaper * 0.56h) + _RimColor.rgb * (ndlRim * 0.18h);
-                half3 lit = albedo * diffuse;
+                half3 ambient = half3(0.50h, 0.49h, 0.46h);
+                half3 diffuse = ambient + _LightColor.rgb * (ndlPaper * 0.62h) + _RimColor.rgb * (ndlRim * 0.22h);
+                half3 lit = albedo * diffuse + _LightColor.rgb * inkSpec;
 
-                // Under grazing light, ballpoint indentation troughs darken slightly while pressed ridge edges catch warm light!
+                // Under grazing light, ballpoint indentation troughs darken crisply while pressed ridge edges catch warm light!
                 half reveal = saturate(_RakingReveal);
-                half troughDarken = indentMask * reveal * (0.34h + 0.24h * grooveShadow);
+                half troughDarken = indentMask * reveal * (0.40h + 0.28h * grooveShadow);
                 lit *= (1.0h - troughDarken);
-                lit += _LightColor.rgb * (grooveRimSpec * 0.32h + grazingDelta * indentMask * reveal * 0.28h);
+                lit += _LightColor.rgb * (grooveRimSpec * 0.38h + grazingDelta * indentMask * reveal * 0.34h);
 
                 return half4(lit, 1.0h);
             }
@@ -152,6 +160,35 @@ Shader "CTCC/InspectPaperRaking"
             }
 
             half DepthFrag(DepthVaryings input) : SV_TARGET { return input.positionCS.z; }
+            ENDHLSL
+        }
+        Pass
+        {
+            Name "DepthNormals"
+            Tags { "LightMode"="DepthNormals" }
+            ZWrite On
+            Cull [_Cull]
+
+            HLSLPROGRAM
+            #pragma target 2.0
+            #pragma vertex VertDN
+            #pragma fragment FragDN
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+
+            struct Attributes { float4 positionOS : POSITION; float3 normalOS : NORMAL; };
+            struct Varyings { float4 positionCS : SV_POSITION; float3 normalWS : TEXCOORD0; };
+
+            Varyings VertDN(Attributes input)
+            {
+                Varyings o;
+                o.positionCS = TransformObjectToHClip(input.positionOS.xyz);
+                o.normalWS = TransformObjectToWorldNormal(input.normalOS);
+                return o;
+            }
+            half4 FragDN(Varyings input) : SV_Target
+            {
+                return half4(NormalizeNormalPerPixel(input.normalWS), 0.0h);
+            }
             ENDHLSL
         }
     }

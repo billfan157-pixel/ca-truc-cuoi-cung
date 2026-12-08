@@ -18,6 +18,7 @@ namespace CTCC
             lanDirector?.StopEncounter(false);
             gatekeeperCameo?.StopAndHide();
             anDirector?.HideImmediately();
+            scene?.atmosphere?.SetFinaleRepriseOverride(false);
 
             var choices = new List<ActionChoice>();
             SaveRead automatic = transaction.Inspect(SaveSlot.Auto);
@@ -32,6 +33,7 @@ namespace CTCC
                 else ui.Show("Bắt đầu lại", "Ca trực mới", "Bắt đầu một lượt mới sẽ thay mốc tự lưu của lượt hiện tại.",
                     new[] { new ActionChoice("Quay lại", MainMenu), new ActionChoice("Bắt đầu", Begin) }, MainMenu);
             }));
+            choices.Add(new ActionChoice("Điều khiển & Hướng dẫn", () => ControlsReference(MainMenu)));
             choices.Add(new ActionChoice("Cài đặt & Trợ năng", () => Settings(MainMenu)));
             choices.Add(new ActionChoice("Thoát", () => Application.Quit()));
             string warning = automatic == SaveRead.Unsupported ? "\n\nBản tự lưu được tạo bằng phiên bản khác."
@@ -49,10 +51,9 @@ namespace CTCC
             heardLobbySilhouette = false;
             playedHe04CorridorCut = false;
             playedCh01Ex01Monologue = false;
-            pendingCh01D01AfterLetter = false;
-            observedLitLobbyInCh01 = false;
-            deliveredCh01D01 = false;
             pocketNoteOpen = false;
+            ui.ClearCaption(Ch01SmsReminderHint);
+            ui.ClearCaption(Line(Ch01GateThought));
             phone3D?.Close();
             envelope3D?.Close();
             InspectionSharpnessGuard.ResetAll();
@@ -61,21 +62,21 @@ namespace CTCC
             ch01StartUnscaledTime = Time.unscaledTime;
             scene.atmosphere?.SetReturnWalkRainScale(1f);
             scene.atmosphere?.SetPenWriting(false, Vector3.zero);
+            scene.atmosphere?.SetFinaleRepriseOverride(false);
             if (!Report(casework.Begin(player.Feet, startOptions))) return;
             ResetNotebookSession();
             orderlyAi?.ResetForLoad();
             scene.interactables?.ResetSessionProps();
             if (scene.staffCrossDoor != null) scene.staffCrossDoor.isOpen = false;
             dreadDirector?.ResetSeed(State.dreadSeed);
+            horrorDirector?.ResetSession();
+            scene.Storytelling?.ResetSession();
+            lastRadioDistractionAt = -30f;
             RestoreJournal(State);
             live = true;
             player.Teleport(scene.Pad("AP00"));
             player.RestoreBattery(State.torchSeconds);
             ui.ShowChapterCard("CHƯƠNG 01  ·  17.11.2012", "NGƯỜI TRỞ VỀ", 4.4f);
-            // Epistemic SMS arrival cue (4.2): passive notification only — NEVER auto-marks postponementSMS as read!
-            scene.atmosphere?.From("phoneSmsChime", player.Eye.transform.position + player.Eye.transform.forward * 0.25f, 0.45f);
-            ui.Toast("ĐIỆN THOẠI · 2 TIN NHẮN TỪ CHÚ BẢY",
-                "Nhấn [P] để mở điện thoại · Hộp thư sắt ở trụ cổng bên phải.", 4.8f);
             CloseModal();
         }
 
@@ -125,15 +126,15 @@ namespace CTCC
             anDirector?.HideImmediately();
             scene.atmosphere?.SetPenWriting(false, Vector3.zero);
             scene.atmosphere?.SetReturnWalkRainScale(1f);
-            pendingCh01D01AfterLetter = false;
+            scene.atmosphere?.SetFinaleRepriseOverride(false);
             pocketNoteOpen = false;
+            ui.ClearCaption(Ch01SmsReminderHint);
+            ui.ClearCaption(Line(Ch01GateThought));
             phone3D?.Close();
             envelope3D?.Close();
             InspectionSharpnessGuard.ResetAll();
             ResetAn02ClipboardState();
             b01SignKnockAt = 0f;
-            deliveredCh01D01 = State != null && (State.Happened("CH01-T03") || State.transcript.Exists(t => t.LineId == "CH01-D01"));
-            observedLitLobbyInCh01 = deliveredCh01D01 || (State != null && State.Happened("CH01-T02"));
             heardLobbySilhouette = State != null && (State.Happened("CH01-T03") || State.transcript.Exists(t => t.LineId == "CH01-D02"));
             playedHe04CorridorCut = State != null && (State.Happened("CH01-T08") || State.transcript.Exists(t => t.LineId == "CH01-PA04"));
             playedCh01Ex01Monologue = State != null && State.transcript.Exists(t => t.LineId == "CH01-D19");
@@ -143,6 +144,9 @@ namespace CTCC
             player.Teleport(safe);
             orderlyAi?.ResetForLoad();
             orderlyAi?.SyncState(State);
+            horrorDirector?.ResetSession();
+            scene.Storytelling?.ResetSession();
+            lastRadioDistractionAt = -30f;
             player.RestoreBattery(State.torchSeconds);
             CloseModal();
             if (result == SaveRead.Backup)
@@ -172,6 +176,7 @@ namespace CTCC
                         transaction.AtRequiredPlace(player.Feet, RealityTransaction.ReceptionDesk)),
                     new ActionChoice("Tải điểm lưu tự động", () => Load(SaveSlot.Auto), automatic == SaveRead.Valid || automatic == SaveRead.Backup),
                     new ActionChoice("Mở bản lưu tay", () => Load(SaveSlot.Manual), manual == SaveRead.Valid || manual == SaveRead.Backup),
+                    new ActionChoice("Điều khiển & Hướng dẫn", () => ControlsReference(Pause)),
                     new ActionChoice("Cài đặt & Trợ năng", () => Settings(Pause)),
                     new ActionChoice("Về màn hình đầu", MainMenu)
                 }, CloseModal);
@@ -197,6 +202,7 @@ namespace CTCC
                     inspector?.SetCameraAssist(!next.disableCameraAssist);
                     scene.atmosphere?.Apply(next);
                     voice?.Apply(next);
+                    ApplyVisibilityPostExposure(next.visibility);
                 }
                 Settings(back);
             }
@@ -246,6 +252,41 @@ namespace CTCC
                 }, back);
         }
 
+        internal string BuildControlsReferenceText(VisitSettings opts)
+        {
+            bool alt = opts != null && opts.alternateBindings;
+            string move = alt ? "Phím Mũi tên" : "W A S D";
+            string interact = alt ? "K hoặc Chuột trái" : "E hoặc Chuột trái";
+            string torch = alt ? "L" : "F";
+            string bag = alt ? "J" : "Tab";
+            return
+                "DI CHUYỂN & QUAN SÁT\n" +
+                $"• Di chuyển: {move}   ·   Chạy nhanh: giữ Shift   ·   Cúi / Ẩn nấp: giữ Ctrl hoặc C\n" +
+                $"• Tương tác / Mở cửa / Kéo ngăn kéo: {interact} (giữ Chuột trái để đẩy/kéo vật lý)\n" +
+                $"• Đèn pin: {torch} (tắt đèn ở hành lang sáng giúp tiết kiệm pin và ẩn trong bóng tối)\n" +
+                "• Lắng nghe & Quan sát tập trung: giữ Chuột phải hoặc phím [V] (tăng độ rõ tiếng động xa và thu hẹp góc nhìn)\n\n" +
+                "VẬT DỤNG, ĐIỆN THOẠI & HỒ SƠ\n" +
+                $"• Mở Ba lô & Sổ trực: {bag}   ·   Mở Điện thoại: P   ·   Đổi nhanh vật dụng: 1–4 hoặc Q   ·   Cất tay: H\n" +
+                "• Khi cầm giấy tờ / vật chứng 3D: Kéo chuột để xoay · Cuộn phóng to · Chuột phải / Space lật mặt · [L] đọc Chữ lớn · [Esc] đặt xuống\n\n" +
+                "SINH TỒN TÂM LÝ & AN TOÀN\n" +
+                "• Ẩn trong bóng tối & Nín thở: Tắt đèn pin và cúi thấp sát tường/kệ để giảm đáng kể tầm phát hiện của Kẻ Giữ Cửa; giữ Shift khi đang cúi hoặc bấm [B] để nín thở ngắn (tối đa 5,5 giây) tránh lộ tiếng thở khi Kẻ Giữ Cửa áp sát.\n" +
+                "• Vùng an toàn: Quầy lễ tân (LOC02), bàn đọc kho hồ sơ tầng 3 (LOC07) và tủ bản vẽ B1 (LOC09) là điểm dừng chân an toàn — Kẻ Giữ Cửa chỉ dừng quan sát ngoài ngưỡng rồi rút lui.\n" +
+                "• Trợ năng: Có thể bật Chế độ Cốt truyện, Giảm chuyển động, Phụ đề SFX định hướng, Độ sáng/Gamma và Cỡ chữ 130% bất cứ lúc nào trong Cài đặt.";
+        }
+
+        private void ControlsReference(Action back)
+        {
+            VisitSettings current = live ? Options : startOptions;
+            ui.Show("HƯỚNG DẪN CA TRỰC  ·  " + (current.alternateBindings ? "PHÍM PHỤ (MŨI TÊN / K / J / L)" : "PHÍM CHUẨN (WASD / E / TAB / F)"),
+                "Điều khiển & Cơ chế",
+                BuildControlsReferenceText(current),
+                new[]
+                {
+                    new ActionChoice("Mở Cài đặt & Đổi bộ phím", () => Settings(() => ControlsReference(back))),
+                    new ActionChoice("Quay lại", back)
+                }, back);
+        }
+
         private void Letter() => Letter(null, false);
 
         private void Letter(Transform source, bool returnToBackpack = false)
@@ -253,12 +294,8 @@ namespace CTCC
             // Phase 2.5 Physical Envelope 3D (Requirement E): direct 3D envelope manipulation (0 sidebar, 0 tabs, 0 phone coupling!)
             OpenPhysicalEnvelope3D(onClose: () =>
             {
-                bool speakIntro = pendingCh01D01AfterLetter;
-                pendingCh01D01AfterLetter = false;
                 if (returnToBackpack) OpenBackpack(BackpackCompartment.Papers);
                 else CloseModal();
-                if (speakIntro)
-                    TryPresentCh01D01();
             }, returnToBackpack: returnToBackpack);
         }
 
@@ -958,6 +995,12 @@ namespace CTCC
                             ui.Toast("ĐÃ MỞ LỐI VÀO KHO 101", "Tủ sắt đang lăn khỏi cửa kho giường. Bên trong còn khung giường tháo rời và tủ khô.", 5.5f);
                         });
                     }, missing == null),
+                    new ActionChoice("Bản kê 3 giường đã đủ — vết bánh chỉ là đồ cũ đẩy ra kho", () =>
+                    {
+                        scene.atmosphere?.From("paperFlip", player.Feet + Vector3.up, 0.45f);
+                        ui.Caption("Cả bốn ổ cắm đầu giường trên tường đều được đánh số liên tiếp 1–4, và vết bánh kéo thẳng từ đúng hốc số 4 về cửa kho. Hãy xem lại đối chiếu.", 5.2f, true, aboveModal: true);
+                        PhysicalContradiction();
+                    }, missing == null),
                     new ActionChoice("Quay lại kiểm tra", CloseModal)
                 }, CloseModal, Image("BedList"));
         }
@@ -980,6 +1023,7 @@ namespace CTCC
                     CloseModal();
                     SaveCheckpoint(() => casework.VerifyAnAsync(player.Feet), () =>
                     {
+                        horrorDirector?.TriggerEmotionalStillness("EMPATHY_CH02_AN_VERIFIED", 9.5f, playSorrowResonance: true);
                         scene.atmosphere?.From("doorCreak", new Vector3(4f, 1.5f, 16f));
                         anDirector?.PlayPostVerifyVignette(Line("CH02-D03"), Options.reduceMotion);
                         ui.Toast("CỬA CẤP CỨU ĐÃ MỞ", "Minh · " + Line("CH02-D04") + " (Có thể đi hành lang chính hoặc hành lang nhân viên.)", 6.5f);
@@ -1086,6 +1130,18 @@ namespace CTCC
                     })));
             }
             choices.Add(new ActionChoice(saved ? "Đóng sổ (đã lưu E03)" : "Đặt sổ xuống", CloseModal));
+
+            var tmpl = scene != null ? scene.InspectTemplate("E03_LEDGER") : null;
+            if (tmpl != null && inspector != null)
+            {
+                scene.atmosphere?.From("paperFlip", player.Feet + Vector3.up, 0.48f);
+                inspector.Open(tmpl, null, 1.32f, ActiveVolume(), observationId: "E03_LEDGER",
+                    standaloneCenter: false, initialModelEuler: new Vector3(-64f, 12f, 0f));
+                ui.ShowInspectSidebar("SỔ ĐĂNG KÝ E03 · SỔ RIÊNG CỦA LAN", "Mười hai mã bệnh nhân và đồ cá nhân",
+                    RegisterNotes, choices.ToArray(), CloseModal, onClose: () => inspector?.Close(),
+                    inspectHint: "Kéo chuột hoặc WASD xoay sổ E03 · Cuộn chuột thu phóng");
+                return;
+            }
             ui.Show("SỔ ĐĂNG KÝ E03 · SỔ RIÊNG CỦA LAN", "Mười hai mã bệnh nhân và đồ cá nhân", RegisterNotes,
                 choices.ToArray(), CloseModal);
         }
@@ -1131,7 +1187,7 @@ namespace CTCC
             if (solved && State.chapter == "CH03")
                 choices.Add(new ActionChoice("Xem ký ức trên chiếc ghế", StartKnittingMemory));
             choices.Add(new ActionChoice("Đặt sổ xuống", CloseModal));
-            ui.Show("KHO HỒ SƠ · TẦNG 3 (PZ03)", solved ? "Vị trí người bệnh C02 đã được ghi nhận" : "Đối chiếu dòng bị xóa và thẻ giữ đồ",
+            ui.Show("KHO HỒ SƠ · TẦNG 3", solved ? "Vị trí người bệnh C02 đã được ghi nhận" : "Đối chiếu dòng bị xóa và thẻ giữ đồ",
                 copy.ToString(), choices.ToArray(), CloseModal);
         }
 
@@ -1169,9 +1225,19 @@ namespace CTCC
                 choices.Add(new ActionChoice("Ghi lại thẻ và vật trong túi", () =>
                     SaveCheckpoint(() => casework.TakeCh03EvidenceAsync(EvidenceRegistry.C02YarnBag, "LOC07"), CloseModal)));
             choices.Add(new ActionChoice(saved ? "Đóng (đã ghi túi K-02)" : "Đặt lại", CloseModal));
-            ui.Show("KỆ 2", "Túi vải đan dở",
-                "Trên quai túi có thẻ K-02. Trong túi còn đôi kim tre và một đoạn khăn len đỏ chưa đan xong — tay áo len được đan nới rộng thêm một mũi.",
-                choices.ToArray(), CloseModal);
+            string bagBody = "Trên quai túi có thẻ K-02. Trong túi còn đôi kim tre và một đoạn khăn len đỏ chưa đan xong — tay áo len được đan nới rộng thêm một mũi.";
+            var tmpl = scene != null ? scene.InspectTemplate("C02_BAG") : null;
+            if (tmpl != null && inspector != null)
+            {
+                scene.atmosphere?.From("clothRustle", player.Feet + Vector3.up, 0.42f);
+                inspector.Open(tmpl, null, 1f, ActiveVolume(), observationId: "C02_BAG",
+                    standaloneCenter: false, initialModelEuler: new Vector3(-16f, -24f, 0f));
+                ui.ShowInspectSidebar("KỆ 2 · TÚI GIỮ ĐỒ K-02", "Túi vải đan dở",
+                    bagBody, choices.ToArray(), CloseModal, onClose: () => inspector?.Close(),
+                    inspectHint: "Kéo chuột hoặc WASD xoay túi vải K-02 · Cuộn chuột thu phóng");
+                return;
+            }
+            ui.Show("KỆ 2", "Túi vải đan dở", bagBody, choices.ToArray(), CloseModal);
         }
 
         private void Ch03InspectOptionalIdentityLetter()
@@ -1181,7 +1247,7 @@ namespace CTCC
             bool c02Named = State.PatientIdentityVerified("C02");
             var copy = new StringBuilder();
             copy.AppendLine("Phong thư thăm bệnh kẹp ở ngăn trên, đề gửi bệnh nhân giường B/2 (người đan khăn len đỏ): “Bà Lành”.");
-            copy.AppendLine("\nXác thực danh tính là nhánh tùy chọn (CH03-PU02), tách biệt với điều kiện mở cửa G03 và có thể quay lại đối chiếu ở CH04.");
+            copy.AppendLine("\nXác thực danh tính là nhánh đối chiếu bổ sung, tách biệt với điều kiện mở cửa khu lưu trữ và có thể quay lại kiểm tra ở chặng sau.");
             if (!c02Confirmed)
                 copy.AppendLine("\nCần đối chiếu dòng bị xóa trên sổ E03 tại bàn đọc (AN03) trước khi gắn tên vào mã bệnh nhân.");
             else if (c02Named)
@@ -1226,7 +1292,7 @@ namespace CTCC
                 choices.Add(new ActionChoice("Gắn thư vào mã C12", () => MatchOptional("C12")));
             }
             choices.Add(new ActionChoice("Đóng", CloseModal));
-            ui.Show("HỒ SƠ BỔ SUNG  /  CH03-PU02 (TÙY CHỌN)", "Phong thư thăm bệnh ở ngăn trên",
+            ui.Show("HỒ SƠ BỔ SUNG  /  THƯ THĂM BỆNH", "Phong thư thăm bệnh ở ngăn trên",
                 copy.ToString(), choices.ToArray(), CloseModal);
         }
 
@@ -1239,6 +1305,7 @@ namespace CTCC
                 {
                     SaveCheckpoint(() => casework.TakeCh03EvidenceAsync(EvidenceRegistry.C12UnnamedBox, "LOC07"), () =>
                     {
+                        horrorDirector?.TriggerEmotionalStillness("EMPATHY_CH03_C12_BOX", 8.5f, playSorrowResonance: true);
                         PresentLine("CH03-D04");
                         CloseModal();
                         Ch03CheckG03Unlocked();
@@ -1248,15 +1315,28 @@ namespace CTCC
             if (State.chapter is ("CH03" or "CH04" or "CH05") && GateService.G03(State))
                 choices.Add(new ActionChoice("Đọc ghi chú của Lan trong E03", Ch03ReadC12Note));
             choices.Add(new ActionChoice("Đóng", CloseModal));
+
+            string boxBody = "Hộp trống. Dưới đáy còn một vết gỉ hình chiếc chìa khóa có răng sứt. Không có thẻ tên hay giấy tờ tùy thân.\n\n" +
+                "Sổ E03, dòng C/12: thiếu niên gầy khoảng 15–16 tuổi, hồ sơ thiếu góc ghi tên, chỉ còn dấu chìa và bốn chữ ‘tôi giữ chìa’.";
+            var tmpl = scene != null ? scene.InspectTemplate("C12_BOX") : null;
+            if (tmpl != null && inspector != null)
+            {
+                scene.atmosphere?.From("drawerSlide", player.Feet + Vector3.up, 0.36f);
+                inspector.Open(tmpl, null, 1f, ActiveVolume(), observationId: "C12_BOX",
+                    standaloneCenter: false, initialModelEuler: new Vector3(-48f, -22f, 0f));
+                ui.ShowInspectSidebar("NGĂN KỆ C12  /  HỒ SƠ VÔ DANH", "Hộp đồ cá nhân không tên",
+                    boxBody, choices.ToArray(), CloseModal, onClose: () => inspector?.Close(),
+                    inspectHint: "Kéo chuột hoặc WASD soi đáy hộp thiếc C12 · Cuộn chuột thu phóng");
+                return;
+            }
             ui.Show("NGĂN KỆ C12  /  HỒ SƠ VÔ DANH", "Hộp đồ cá nhân không tên",
-                "Hộp trống. Dưới đáy còn một vết gỉ hình chiếc chìa khóa có răng sứt. Không có thẻ tên hay giấy tờ tùy thân.\n\n" +
-                "Sổ E03, dòng C/12: thiếu niên gầy khoảng 15–16 tuổi, hồ sơ thiếu góc ghi tên, chỉ còn dấu chìa và bốn chữ ‘tôi giữ chìa’.",
-                choices.ToArray(), CloseModal);
+                boxBody, choices.ToArray(), CloseModal);
         }
 
         private void Ch03ReadC12Note()
         {
             if (State.chapter is not ("CH03" or "CH04" or "CH05") || State.layer != Reality.R || !GateService.G03(State)) return;
+            inspector?.Close();
             string line = LineAtBeat("CH03-D07", 1, "B05");
             voice?.RecordTranscriptOnly("CH03-D07", "Minh", line, "B05");
             ui.Show("SỔ RIÊNG CỦA LAN · E03", "Ghi chú cạnh mã C12",
@@ -1266,14 +1346,23 @@ namespace CTCC
                 new[] { new ActionChoice("Quay lại hộp C12", Ch03InspectAnonymousBoxC12) }, CloseModal);
         }
 
+        private float lastRadioDistractionAt = -30f;
+
         private void TriggerLoc07RadioDistraction()
         {
+            if (qaFolder == null && Time.unscaledTime - lastRadioDistractionAt < 12f)
+            {
+                int rem = Mathf.CeilToInt(12f - (Time.unscaledTime - lastRadioDistractionAt));
+                ui.Caption($"[Đài cassette đang phát nhiễu — có thể kích hoạt lại sau {rem} giây.]", 2.8f, false);
+                return;
+            }
+            lastRadioDistractionAt = Time.unscaledTime;
             Vector3 radioPos = scene.Ch03RadioPoint != null ? scene.Ch03RadioPoint.position : new Vector3(-1.85f, 0.85f, 35.85f);
-            scene.atmosphere?.From("paStatic", radioPos);
+            scene.atmosphere?.From("paStatic", radioPos, 0.92f);
             orderlyAi?.TriggerDistraction(radioPos, HunterOrderlyAI.NoiseDistractionRadius);
             if (Options.captions)
                 ui.Caption("[Tiếng băng cassette rè vang từ góc phòng họp tầng 3 — kéo sự chú ý dọc dãy kệ]", 4.5f);
-            ui.Toast("ĐÃ BẬT ĐÀI CASSETTE · ĐÁNH LẠC HƯỚNG", "Tiếng băng rè trong phòng họp nhỏ vang sang dãy kệ tầng 3.", 5f);
+            ui.Toast("ĐÃ BẬT ĐÀI CASSETTE · ĐÁNH LẠC HƯỚNG", "Tiếng băng rè trong phòng họp nhỏ vang sang dãy kệ tầng 3 (hồi 12 giây).", 5f);
         }
 
         private void Ch03CheckG03Unlocked()
@@ -1306,6 +1395,9 @@ namespace CTCC
             voice?.SetPaused(false);
             firstEscape = true;
             inspector?.Close();
+            breakerPanel3D?.Close();
+            blueprintTable3D?.Close();
+            mirrorConfront3D?.Close();
             backpackStage?.Close();
             ui.Close();
         }

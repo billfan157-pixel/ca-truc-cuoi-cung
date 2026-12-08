@@ -87,7 +87,15 @@ namespace CTCC
         private GatekeeperCameo gatekeeperCameo;
         private HunterOrderlyAI orderlyAi;
         private AmbientDreadDirector dreadDirector;
+        private HorrorExperienceDirector horrorDirector;
+        private GazeSubversionDirector gazeDirector;
+        private DiegeticBreakerPanel3D breakerPanel3D;
+        private DiegeticBlueprintTable3D blueprintTable3D;
+        private DiegeticMirrorConfrontation3D mirrorConfront3D;
         private RegionStreamer streamer;
+        private bool IsDiegeticBreakerActive => breakerPanel3D != null && breakerPanel3D.IsOpen;
+        private bool IsDiegeticBlueprintActive => blueprintTable3D != null && blueprintTable3D.IsOpen;
+        private bool IsDiegeticMirrorActive => mirrorConfront3D != null && mirrorConfront3D.IsOpen;
         private bool streaming;
         private float reconcileRegionsAt;
         private float retryEmergencySaveAt;
@@ -119,7 +127,6 @@ namespace CTCC
         private bool heardLobbySilhouette;
         private bool playedHe04CorridorCut;
         private bool playedCh01Ex01Monologue;
-        private bool pendingCh01D01AfterLetter;
         private bool draggingSeamGate;
         private float b01SignKnockAt;
         private float ch01StartUnscaledTime;
@@ -181,10 +188,15 @@ namespace CTCC
                 int preset = Array.IndexOf(QualitySettings.names, requestedQuality);
                 if (preset >= 0) QualitySettings.SetQualityLevel(preset, true);
             }
-            else if (Argument("-ctcc-qa") == null && Argument("-ctcc-input-qa") == null)
+            else
             {
-                int preset = Array.IndexOf(QualitySettings.names, PlayerPrefs.GetString("CTCC.GraphicsQuality"));
-                if (preset >= 0) QualitySettings.SetQualityLevel(preset, true);
+#if !CTCC_SHIPPING_BUILD
+                if (Argument("-ctcc-qa") == null && Argument("-ctcc-input-qa") == null)
+#endif
+                {
+                    int preset = Array.IndexOf(QualitySettings.names, PlayerPrefs.GetString("CTCC.GraphicsQuality"));
+                    if (preset >= 0) QualitySettings.SetQualityLevel(preset, true);
+                }
             }
 
             scene = GetComponent<HospitalScene>();
@@ -222,8 +234,10 @@ namespace CTCC
                 revealConditions.Add(condition.id, condition);
             ValidateDialogueRuntimeContract(throwOnError: false);
 
+#if !CTCC_SHIPPING_BUILD
             qaFolder = Argument("-ctcc-qa") ?? Argument("-ctcc-loc02-shots");
             if (Argument("-ctcc-benchmark") != null) benchmarkAwakeQpc = PerformanceCounter();
+#endif
         }
 
         private void Start() => StartCoroutine(BootAndRun());
@@ -238,6 +252,19 @@ namespace CTCC
             player = rig.GetComponent<FirstPerson>();
             player.Initialize(Camera.main, scene.atmosphere);
             player.OnTorchToggleRequested = OnTorchToggleRequested;
+            player.OnLowBatteryWarning = secs =>
+            {
+                scene.atmosphere?.From("flashlightClick", player.Eye != null ? player.Eye.transform.position : player.Feet + Vector3.up, 0.55f);
+                if (Options != null && Options.captions)
+                    ui?.Caption(secs <= 25
+                        ? "[Bóng đèn pin mờ hắt — pin gần cạn, cần tìm pin dự phòng hoặc tắt đèn khi đi qua hành lang sáng.]"
+                        : "[Ánh đèn pin bắt đầu sụt nhẹ — tiết kiệm pin khi đứng ở vùng có ánh đèn.]", 4.0f, false);
+            };
+            player.OnStaminaExhausted = () =>
+            {
+                if (player != null)
+                    scene.atmosphere?.From("shadowWhisperRoom", player.Feet + Vector3.up * 1.55f, 0.44f);
+            };
             ApplyGraphicsTierCameraSettings();
             player.Teleport(scene.Pad("AP00"));
 
@@ -259,6 +286,7 @@ namespace CTCC
             handPresenter = gameObject.AddComponent<HandItemPresenter>();
             handPresenter.Initialize(player.Eye, Image);
             handPresenter.SetBlenderKeyTemplates(scene.InspectTemplate("GATE_KEY"), scene.InspectTemplate("WINGC_KEY"));
+            handPresenter.SetMinhHandTemplate(scene.InspectTemplate("MINH_HAND"));
 
             backpackStage = gameObject.AddComponent<BackpackStage3D>();
             backpackStage.Initialize(player.Eye, Image, scene.InspectTemplate);
@@ -270,11 +298,24 @@ namespace CTCC
             phone3D.Initialize(player.Eye, scene.atmosphere);
 
             an02Surface = gameObject.AddComponent<DiegeticAn02Surface>();
-            an02Surface.Initialize(player.Eye, scene.atmosphere);
+            an02Surface.Initialize(player.Eye, scene.atmosphere, scene.closeUpHeroShader,
+                scene.InspectTemplate("MINH_HAND"),
+                scene.InspectTemplate("BALLPOINT_PEN"),
+                scene.InspectTemplate("RUBBER_STAMP"));
+
+            breakerPanel3D = gameObject.AddComponent<DiegeticBreakerPanel3D>();
+            breakerPanel3D.Initialize(player.Eye, scene.atmosphere);
+
+            blueprintTable3D = gameObject.AddComponent<DiegeticBlueprintTable3D>();
+            blueprintTable3D.Initialize(player.Eye, scene.atmosphere);
+
+            mirrorConfront3D = gameObject.AddComponent<DiegeticMirrorConfrontation3D>();
+            mirrorConfront3D.Initialize(player.Eye, scene.atmosphere);
 
             ui = gameObject.AddComponent<HospitalUI>();
             ui.Initialize();
             ui.OpenChanged += RefreshControls;
+            ui.OnUiClick = () => scene?.atmosphere?.PlayUiClick(0.20f);
 
             cursorSystem = gameObject.AddComponent<HospitalCursorSystem>();
 
@@ -292,7 +333,8 @@ namespace CTCC
                       (anchorDirector != null && anchorDirector.IsCinematicActive),
                 () => SaveCheckpoint(() => casework.RecordDreadEventAsync(DreadCatalog.B02GlassStudied)),
                 () => SaveCheckpoint(() => casework.RecordLanNoticedAsync()),
-                LanEncounterLine);
+                LanEncounterLine,
+                () => SaveCheckpoint(() => casework.RecordDreadEventAsync(DreadCatalog.B02SilhouetteVanished)));
 
             anchorDirector = gameObject.AddComponent<AnchorCinematicDirector>();
             anchorDirector.Initialize(scene, player, ui, lanDirector, voice, LanEncounterLine);
@@ -307,8 +349,14 @@ namespace CTCC
             orderlyAi.Initialize(scene, voice, player, ui, inspector);
 
             dreadDirector = gameObject.AddComponent<AmbientDreadDirector>();
+            horrorDirector = gameObject.AddComponent<HorrorExperienceDirector>();
+            gazeDirector = gameObject.AddComponent<GazeSubversionDirector>();
 
-            string captureFolder = Argument("-ctcc-an01-capture");
+#if !CTCC_SHIPPING_BUILD
+            string captureFolder = Argument("-ctcc-an01-capture") ?? Argument("-ctcc-pov-capture");
+#else
+            string captureFolder = null;
+#endif
             var saveDirectory = qaFolder != null
                 ? Path.Combine(Path.GetFullPath(qaFolder), "isolated-save")
                 : captureFolder != null
@@ -340,8 +388,41 @@ namespace CTCC
                       (lanDirector != null && (lanDirector.IsEncounterRunning || lanDirector.IsCinematicActive)) ||
                       (anchorDirector != null && anchorDirector.IsCinematicActive),
                 id => SaveCheckpoint(() => casework.RecordDreadEventAsync(id)),
-                cap => ui.Caption(cap, 4.4f),
+                cap => { if (Options.sfxCaptions) ui.Caption(cap, 4.4f); },
                 dreadSeed);
+
+            // DEC-V41-HORROR-EXP-01: Wire unified 5-pillar HorrorExperienceDirector into every subsystem
+            horrorDirector.Initialize(
+                scene,
+                scene.atmosphere,
+                player,
+                () => State,
+                () => !live || busy || ui.IsModal || (inspector != null && inspector.IsInspecting) ||
+                      (lanDirector != null && (lanDirector.IsEncounterRunning || lanDirector.IsCinematicActive)) ||
+                      (anchorDirector != null && anchorDirector.IsCinematicActive),
+                LookupAmbientBark,
+                (cap, sec, essential) => ui.Caption(cap, sec, essential));
+            gazeDirector.Initialize(
+                scene,
+                player,
+                () => State,
+                () => !live || busy || ui.IsModal || qaFolder != null ||
+                      (inspector != null && inspector.IsInspecting) ||
+                      (lanDirector != null && (lanDirector.IsEncounterRunning || lanDirector.IsCinematicActive)) ||
+                      (anchorDirector != null && anchorDirector.IsCinematicActive));
+#if !CTCC_SHIPPING_BUILD
+            horrorDirector.SuppressVisualShaderGlobals =
+                Argument("-ctcc-benchmark") != null || Argument("-ctcc-loc02-shots") != null ||
+                Argument("-ctcc-pov-capture") != null || Argument("-ctcc-an01-capture") != null || qaFolder != null;
+#else
+            horrorDirector.SuppressVisualShaderGlobals = false;
+#endif
+            player.HorrorDirector = horrorDirector;
+            dreadDirector.SetHorrorDirector(horrorDirector);
+            lanDirector.SetHorrorDirector(horrorDirector);
+            gatekeeperCameo.SetHorrorDirector(horrorDirector);
+            orderlyAi.SetHorrorDirector(horrorDirector, LookupAmbientBark);
+            scene.Fixtures?.SetDreadDirector(dreadDirector);
             scene.ZoneUnregistering += zone =>
             {
                 if (zone.lanActor != null)
@@ -394,6 +475,7 @@ namespace CTCC
             ApplyCommitted(State);
             bootReady = true;
 
+#if !CTCC_SHIPPING_BUILD
             string benchmark = Argument("-ctcc-benchmark");
             if (benchmark != null)
             {
@@ -413,14 +495,23 @@ namespace CTCC
                 StartCoroutine(An01CutsceneCaptureRun(Path.GetFullPath(an01Capture)));
                 yield break;
             }
+            string povCapture = Argument("-ctcc-pov-capture");
+            if (povCapture != null)
+            {
+                StartCoroutine(PovFidelityCaptureRun(Path.GetFullPath(povCapture)));
+                yield break;
+            }
             if (qaFolder != null)
             {
                 StartCoroutine(AutomatedVisit());
                 yield break;
             }
+#endif
             MainMenu();
+#if !CTCC_SHIPPING_BUILD
             string inputQa = Argument("-ctcc-input-qa");
             if (inputQa != null) StartCoroutine(FinishVerification(VerifyPlayerInput(), Path.GetFullPath(inputQa)));
+#endif
         }
 
         private static string Argument(string label)
@@ -446,17 +537,18 @@ namespace CTCC
             if (scene.motion != null)
             {
                 scene.motion.reducedMotion = current.settings.reduceMotion;
-                scene.motion.suppressStormLightning = qaFolder != null || Argument("-ctcc-loc02-shots") != null || Argument("-ctcc-benchmark") != null;
+#if !CTCC_SHIPPING_BUILD
+                scene.motion.suppressStormLightning = qaFolder != null || Argument("-ctcc-loc02-shots") != null || Argument("-ctcc-pov-capture") != null || Argument("-ctcc-benchmark") != null;
+#else
+                scene.motion.suppressStormLightning = false;
+#endif
                 if (current.layer != Reality.B)
                 {
                     scene.motion.ClearFanSlowdown();
                     scene.motion.ClearTubeBlackout();
                 }
             }
-            if (scene.realGrade != null && scene.realGrade.profile.TryGet<ColorAdjustments>(out var real))
-                real.postExposure.value = 0.22f + current.settings.visibility * 0.44f;
-            if (scene.reportGrade != null && scene.reportGrade.profile.TryGet<ColorAdjustments>(out var report))
-                report.postExposure.value = -0.07f + current.settings.visibility * 0.38f;
+            ApplyVisibilityPostExposure(current.settings.visibility);
 
             lanDirector?.SyncState(current);
             if (current.chapter is ("CH01" or "CH02") || gatekeeperCameo.IsActive)
@@ -467,6 +559,7 @@ namespace CTCC
 
             bool hideHeld = ui.IsModal || (inspector != null && inspector.IsInspecting) ||
                             IsDiegeticPhoneActive || IsDiegeticEnvelopeActive || IsAn02Clipboard3DActive ||
+                            IsDiegeticBreakerActive || IsDiegeticBlueprintActive || IsDiegeticMirrorActive ||
                             (lanDirector != null && lanDirector.IsCinematicActive) ||
                             (anchorDirector != null && anchorDirector.IsCinematicActive);
             handPresenter?.SetReducedMotion(current.settings.reduceMotion);
@@ -474,6 +567,9 @@ namespace CTCC
             backpackStage?.SetReducedMotion(current.settings.reduceMotion);
             envelope3D?.SetReducedMotion(current.settings.reduceMotion);
             phone3D?.SetReducedMotion(current.settings.reduceMotion);
+            breakerPanel3D?.SetReducedMotion(current.settings.reduceMotion);
+            blueprintTable3D?.SetReducedMotion(current.settings.reduceMotion);
+            mirrorConfront3D?.SetReducedMotion(current.settings.reduceMotion);
             var equippedItem = InventoryService.GetEquipped(current);
             ui.SetHeldItemBadge(equippedItem != null ? BackpackCatalog.Get(equippedItem.itemDefId)?.ShortLabel : null);
             RefreshQuickSlotHud(current);
@@ -490,6 +586,37 @@ namespace CTCC
             InspectionSharpnessGuard.ResetAll();
         }
 
+        private Vector4? baseRealShadows;
+        private Vector4? baseReportShadows;
+
+        internal void ApplyVisibilityPostExposure(float visibility)
+        {
+            float vis = Mathf.Clamp01(visibility);
+            if (scene == null) return;
+            if (scene.realGrade != null && scene.realGrade.profile != null)
+            {
+                if (scene.realGrade.profile.TryGet<ColorAdjustments>(out var real))
+                    real.postExposure.value = 0.22f + vis * 0.44f;
+                if (scene.realGrade.profile.TryGet<ShadowsMidtonesHighlights>(out var realSmh))
+                {
+                    if (!baseRealShadows.HasValue) baseRealShadows = realSmh.shadows.value;
+                    var b = baseRealShadows.Value;
+                    realSmh.shadows.Override(new Vector4(b.x, b.y, b.z, b.w + vis * 0.16f));
+                }
+            }
+            if (scene.reportGrade != null && scene.reportGrade.profile != null)
+            {
+                if (scene.reportGrade.profile.TryGet<ColorAdjustments>(out var report))
+                    report.postExposure.value = -0.07f + vis * 0.38f;
+                if (scene.reportGrade.profile.TryGet<ShadowsMidtonesHighlights>(out var reportSmh))
+                {
+                    if (!baseReportShadows.HasValue) baseReportShadows = reportSmh.shadows.value;
+                    var b = baseReportShadows.Value;
+                    reportSmh.shadows.Override(new Vector4(b.x, b.y, b.z, b.w + vis * 0.10f));
+                }
+            }
+        }
+
         private void RefreshControls()
         {
             bool cinematic = (lanDirector != null && lanDirector.IsCinematicActive) ||
@@ -497,11 +624,15 @@ namespace CTCC
             bool play = live && !ui.IsModal && !busy && !cinematic && qaFolder == null;
             bool inspectOrDevice = (inspector != null && inspector.IsInspecting) ||
                                    IsDiegeticPhoneActive || IsDiegeticEnvelopeActive ||
-                                   IsAn02Clipboard3DActive || (backpackStage != null && backpackStage.IsOpen);
+                                   IsAn02Clipboard3DActive || IsDiegeticBreakerActive || IsDiegeticBlueprintActive || IsDiegeticMirrorActive ||
+                                   (backpackStage != null && backpackStage.IsOpen);
             if (inspector != null) inspector.InputBlocked = busy || ui.ModalInputBlocked;
             if (phone3D != null) phone3D.InputBlocked = busy || ui.ModalInputBlocked;
             if (envelope3D != null) envelope3D.InputBlocked = busy || ui.ModalInputBlocked;
             if (an02Surface != null) an02Surface.InputBlocked = busy || ui.ModalInputBlocked;
+            if (breakerPanel3D != null) breakerPanel3D.InputBlocked = busy || ui.ModalInputBlocked;
+            if (blueprintTable3D != null) blueprintTable3D.InputBlocked = busy || ui.ModalInputBlocked;
+            if (mirrorConfront3D != null) mirrorConfront3D.InputBlocked = busy || ui.ModalInputBlocked;
             if (!play)
             {
                 lmbPendingDragTarget = null;
@@ -510,6 +641,7 @@ namespace CTCC
                     CancelWorldDrag();
                 player.ClearFocus();
                 ui.UpdateWorldMarker(player.Eye, null, null, WorldMarkerKind.None, null);
+                ui.UpdateStatusMicroCue(null);
             }
             player.LookSuppressed = false;
             player.TorchTemporarilyLowered = scene?.interactables != null && scene.interactables.IsDragging;
@@ -750,8 +882,11 @@ namespace CTCC
             bool use = keys[Options.alternateBindings ? Key.K : Key.E].wasPressedThisFrame;
             bool anchorPressed = keys.qKey.wasPressedThisFrame;
 
-            // Core 04 [P78] / 4.4: Track whether Minh has visually observed the lit An Sinh reception lobby (for CH01-D01 two-way guard).
-            TickCh01LitLobbySight();
+            if (Application.isFocused)
+            {
+                TickCh01GateSmsReminder();
+                TickCh01LitLobbySight();
+            }
 
             // CH01 B02: Spotting Lan's warm backlit silhouette behind reception glass pulls Minh voluntarily inside!
             if (!heardLobbySilhouette && State.chapter == "CH01" && State.Happened("CH01-T02") && !State.Happened("CH01-T03") &&
@@ -907,12 +1042,36 @@ namespace CTCC
             else if (TryRecordWardChange()) return;
             else if (qaFolder == null && !TryPlayStaffReaction() && !busy && !savingDialogue && !ui.IsModal &&
                 (gatekeeperCameo == null || !gatekeeperCameo.IsActive) &&
-                transaction.HasPendingDialogue && Time.unscaledTime >= dialogueSaveAt)
+                transaction.HasPendingProgress && Time.unscaledTime >= dialogueSaveAt)
                 StartCoroutine(SaveDialogue());
         }
 
+        private const string StatusMicroListening = "◎ Lắng nghe tập trung";
+        private const string StatusMicroConcealed = "☾ Ẩn trong bóng tối";
+        private const string StatusMicroSanctuary = "✦ Vùng an toàn";
+        private const string StatusMicroLowBattery = "⚡ Pin đèn yếu";
+        private const string StatusMicroBreathHold = "◌ Đang nín thở";
+        private const string StatusMicroCatchingBreath = "◌ Hồi hơi thở";
+
         private void UpdateMinimalWorldHud(SceneTarget target, SceneTarget beyondReach)
         {
+            // DEC-V43-AUDIO-UX-ID-01 + P2-3: Zero-allocation tactical/sensory micro-indicator (strictly hidden during normal walk!)
+            if (player != null && player.IsHoldingBreath)
+                ui.UpdateStatusMicroCue(StatusMicroBreathHold, tone: 2);
+            else if (player != null && player.IsCatchingBreath)
+                ui.UpdateStatusMicroCue(StatusMicroCatchingBreath, tone: 1);
+            else if (player != null && player.IsFocusedObserving)
+                ui.UpdateStatusMicroCue(StatusMicroListening, tone: 0);
+            else if (player != null && player.IsShadowConcealed)
+                ui.UpdateStatusMicroCue(StatusMicroConcealed, tone: 2);
+            else if (player != null && player.IsTorchOn && player.BatterySeconds <= 45f)
+                ui.UpdateStatusMicroCue(StatusMicroLowBattery, tone: 1);
+            else if (horrorDirector != null && horrorDirector.IsInSafeSanctuary && State != null &&
+                     State.chapter is ("CH03" or "CH04" or "CH05"))
+                ui.UpdateStatusMicroCue(StatusMicroSanctuary, tone: 1);
+            else
+                ui.UpdateStatusMicroCue(null);
+
             if (target == null)
             {
                 // Subtle distant dot ONLY — never reveal clue titles or answers from afar!
@@ -953,6 +1112,13 @@ namespace CTCC
                 return target.inspectModel != null || target.fieldObject.Observation.IsDocument
                     ? WorldMarkerKind.ReadInspect
                     : WorldMarkerKind.OpenClose;
+
+            if (WorldStorytellingSystem.IsTrace(target.id))
+                return WorldMarkerKind.ReadInspect;
+            if (WorldStorytellingSystem.IsRiskRewardBattery(target.id))
+                return WorldMarkerKind.Pickup;
+            if (WorldStorytellingSystem.IsTacticalPipeLure(target.id))
+                return WorldMarkerKind.OpenClose;
 
             switch (target.id)
             {
@@ -1133,7 +1299,7 @@ namespace CTCC
         private IEnumerator SaveDialogue()
         {
             savingDialogue = true;
-            var task = transaction.SaveDialogueAsync();
+            var task = transaction.SavePendingProgressAsync();
             while (!task.IsCompleted) yield return null;
             savingDialogue = false;
             if (task.GetAwaiter().GetResult() != CommitResult.Applied) dialogueSaveAt = Time.unscaledTime + 10f;
@@ -1141,7 +1307,7 @@ namespace CTCC
 
         private void UpdateProgressiveHints()
         {
-            if (!Options.hintsEnabled || State.Happened("M1-complete")) return;
+            if (!Options.hintsEnabled || State.Happened(ChapterFive.EvHandoff)) return;
             objectiveStagnantSeconds += Time.unscaledDeltaTime;
             int tier = objectiveStagnantSeconds >= 180f ? 3 : objectiveStagnantSeconds >= 120f ? 2 : objectiveStagnantSeconds >= 60f ? 1 : 0;
             if (tier <= hintTierShown) return;
@@ -1150,6 +1316,8 @@ namespace CTCC
             if (!string.IsNullOrEmpty(hint))
                 ui.Toast("GỢI Ý NHẸ · SỔ TRỰC", hint, 6.5f);
         }
+
+        internal string BuildProgressiveHintForQA(int tier) => BuildProgressiveHint(tier);
 
         private string BuildProgressiveHint(int tier)
         {
@@ -1166,6 +1334,80 @@ namespace CTCC
                 if (!State.Happened("CH01-T08")) return "Quay lại sổ trực ở quầy tiếp nhận để bàn giao.";
                 if (!State.Happened("CH01-T09")) return "Quay ra cánh cổng sắt ngoài sân và kéo thử để rời khỏi bệnh viện.";
                 return "Trở lại sổ trực ở bàn lễ tân để ghi nhận bất thường và mở bước điều tra hiện trường.";
+            }
+            if (State.chapter == "CH03")
+            {
+                if (!State.Has(EvidenceRegistry.PatientRegister))
+                    return tier == 1 ? "Theo cầu thang lên kho hồ sơ tầng 3 (LOC07) và tìm quyển sổ riêng E03 trên bàn đọc."
+                        : "Có thể giữ chuột phải (hoặc nhấn [V]) để lắng nghe bước chân trước khi bước dọc dãy kệ tầng 3.";
+                if (!GateService.G03(State))
+                    return tier == 1 ? "Tìm mảnh ghi chú B/2 trên bàn đọc và túi len đỏ thẻ K-02 ở kệ 2, rồi đối chiếu tại bàn đọc AN03."
+                        : "Khi Kẻ Giữ Cửa tuần tra tầng 3, có thể bật đài cassette ở phòng họp để kéo chú ý, hoặc tắt đèn cúi sát kệ.";
+                if (!State.Happened("FS19"))
+                    return "Kiểm tra hộp đồ cá nhân vô danh C12 trên kệ tầng 3 và đọc lại ghi chú cạnh mã C/12.";
+                return "Cửa G03 đã mở — xuống tầng 2 theo hành lang Khu B tới Phòng trực (LOC06).";
+            }
+            if (State.chapter == "CH04")
+            {
+                if (!State.Happened("PT01.presented"))
+                    return "Tại Phòng trực tầng 2 (LOC06), kiểm tra sổ chìa E02, sổ ca đêm E09 và cuộn băng họp E06a trên bàn trực.";
+                if (!ChapterFour.MorguePower(State.servicePower) && !GateService.H05(State))
+                    return tier == 1 ? "Chờ xe đẩy thuốc rời hành lang (hoặc đối chiếu phiếu tình trạng buồng Khu B), sau đó qua Cấp cứu xuống tầng hầm B1 tìm bảng tải điện."
+                        : "Tại bảng điện kỹ thuật B1 (PZ05), tắt nhánh Thang (3) rồi bật đồng thời Kho (2) + Kỹ thuật (1) để mở nhà xác LOC10 (có thể gõ ống hơi đánh lạc hướng).";
+                if (!GateService.H05(State))
+                    return "Vào nhà xác B1 (LOC10) mở tủ khô lấy đồng thời biên bản E04 và thẻ tên/phiếu thu hồi L-13 (E07) để xác thực H05.";
+                if (!State.Happened("CH04-T06"))
+                    return "Gặp và nghe lời Lan ngay cạnh tủ hồ sơ nhà xác trước khi quay lên tầng 2.";
+                return "Quay lên tầng 2 sảnh Khu B tới chiếc xe bệnh nhân cũ (điểm neo AN05).";
+            }
+            if (State.chapter == "CH05")
+            {
+                if (State.layer == Reality.M)
+                    return "Trong ký ức sơ tán (Lớp M), lần lượt dẫn 3 nhóm (6/6 bệnh nhân) qua cửa Khu B → gọi đồng nghiệp ở điểm hẹn A → xuống cầu thang S1 ra sân tập kết.";
+                if (!State.Happened(ChapterFive.EvReturnR))
+                    return "Chạm vào chiếc xe bệnh nhân AN05 ở sảnh Khu B để bước vào ký ức sơ tán.";
+                if (!State.Happened(ChapterFive.FlagOverlayAligned))
+                    return "Xuống khu kỹ thuật B1 (LOC09) mở tủ bản vẽ, chồng Sơ đồ 2005 lên Bản hoàn công 06/2004 theo 2 mốc S2 và trục cột Đông.";
+                if (!State.Has(EvidenceRegistry.SealedWallPhoto))
+                    return "Theo lối Đông tầng hầm B1 → tiền sảnh LOC11 → hành lang ngoài kiểm chứng trực tiếp bức tường gạch xây bít năm 2004 (E05b).";
+                if (!GateService.G05(State))
+                    return "Mở tủ bản vẽ LOC09 hoặc tại bức tường LOC11 xác minh mâu thuẫn H03 để mở khóa Phòng Hành chính LOC08 (G05).";
+                return "Quay lên tầng 3 tiến tới ngưỡng cửa Phòng Hành chính (LOC08 · G05).";
+            }
+            if (State.chapter == "CH06")
+            {
+                if (!State.Has(EvidenceRegistry.EvacFormE01) || !State.Happened(ChapterSix.EvE01BFlipped) ||
+                    !State.Has(EvidenceRegistry.LockOrderPaperE06) || !State.Has(EvidenceRegistry.BayInventoryE10b))
+                    return "Tại Phòng Hành chính (LOC08), mở hộp kiểm kê niêm phong của ông Bảy (AN06), thu thập E06, E10b và lật mặt sau tờ E01 (AS-05B).";
+                if (!State.Happened(ChapterSix.EvPt03Presented))
+                    return "Hoàn tất đối chiếu PZ08 (H01, H02 và tách mốc 03:17 với 07:40) ngay tại bàn AN06.";
+                if (!State.Happened(ChapterSix.EvPt05Presented))
+                    return "Đọc đủ 4 phần E10a tại Bàn kiểm lại LOC08 và xác minh nguồn gốc H08 với E10b.";
+                if (!GateService.G06(State))
+                    return "Kiểm tra lại danh mục vật chứng còn thiếu tại cửa tiền sảnh Khu C (LOC11 · G06) và bổ sung trước khi bước vào Chương 07.";
+                return "Chạy xuống tiền sảnh Khu C tầng hầm B1 (LOC11 · AP12) chạm cửa kính AN07 để mở cổng G06.";
+            }
+            if (State.chapter == "CH07")
+            {
+                if (!State.Happened(ChapterSeven.EvPz09Solved))
+                    return "Tại cửa kính Khu C (AN07 · LOC11), sắp xếp đúng 6 mốc thời gian PZ09 (từ 02:58 đến 07:40).";
+                if (!State.Happened(ChapterSeven.EvMemoryMComplete))
+                    return "Mở lại hồi tưởng lớp M qua ô kính cửa Khu C để khôi phục ký ức ~03:25 (E08 nội tâm).";
+                if (!State.Happened(ChapterSeven.EvPz10Solved))
+                    return "Quay sang chiếc gương ố tường Nam LOC11 để phá vỡ 5 chốt tường lửa đối chất (PZ10).";
+                if (!GateService.G07(State))
+                    return "Nhặt chiếc chìa khóa biểu tượng dưới gương ố để mở chốt cánh cửa Khu C (G07).";
+                return "Cánh cửa Khu C (LOC12) đã mở — bước vào bên trong cho Chương 08.";
+            }
+            if (State.chapter == "CH08")
+            {
+                if (!State.Happened(ChapterEight.EvBayBagOpened))
+                    return "Đi dọc 12 giường Khu C (LOC12) tới túi niêm phong của ông Bảy cạnh Giường 12 để đối chiếu liên 02:50 (PT06 / PROP-XK12).";
+                if (!State.Happened(ChapterEight.EvLanDialogueDone))
+                    return "Nói chuyện lần cuối với Lan bên cạnh Bàn Bàn Giao Cuối AN08.";
+                if (!GateService.G08(State))
+                    return "Tiến tới Bàn Bàn Giao Cuối AN08 để xác nhận con số hồ sơ và quyết định cách xử lý tập chứng cứ.";
+                return "Hồ sơ ca trực đã chốt (G08). Bạn có thể bước qua cổng sắt An Sinh hoặc chơi lại từ mốc AN08 (CH08-CP02).";
             }
             if (!State.Has("E12"))
                 return tier == 1 ? "Trong Phòng 101 (hiện trường 2012), kiểm tra bản kê 3 giường, 4 ổ cắm trên tường và dấu bánh xe trên sàn."
@@ -1217,17 +1459,26 @@ namespace CTCC
             "CURTAIN-101" => scene.interactables != null && scene.interactables.curtainCloth != null && scene.interactables.curtainCloth.gameObject.activeInHierarchy,
             "AN03" => State.chapter is ("CH03" or "CH04" or "CH05") && !(State.chapter == "CH05" && State.layer == Reality.M),
             "E03" or "C02_NOTE" or "C02_BAG" or "C02_LETTER" or "C12_BOX" or "FS10_LOCK" or "RADIO_LOC07" or "G03" =>
-                State.chapter is ("CH03" or "CH04" or "CH05") && State.layer == Reality.R,
+                State.chapter is ("CH03" or "CH04" or "CH05" or "CH06") && State.layer == Reality.R,
             "CH03_EXIT" => State.chapter == "CH03" && GateService.G03(State),
-            "AN04" or "CH04_POWER" or "E04_E07" => State.chapter is ("CH04" or "CH05") && State.layer == Reality.R,
+            "AN04" or "CH04_POWER" or "E04_E07" => State.chapter is ("CH04" or "CH05" or "CH06") && State.layer == Reality.R,
             "PZ04_SCHEDULE" or "PZ04_ROOM_SLIP" or "PZ04_STATUS_BOARD" => State.chapter == "CH04" && State.layer == Reality.R,
             "AN05" or "AN05_HANDOFF_NOTE" => State.chapter is ("CH04" or "CH05") && State.layer == Reality.R && GateService.G04(State) && State.Happened("CH04-T06"),
             "CH05_M_PAIR1" or "CH05_M_PAIR2" or "CH05_M_PAIR3_ASSEMBLY" or "CH05_M_EXIT" => State.chapter == "CH05" && State.layer == Reality.M,
-            "CH05_BLUEPRINTS" or "LOC09_VALVE" or "E05B_SEALED_DOOR" => State.chapter == "CH05" && State.layer == Reality.R,
+            "CH05_BLUEPRINTS" or "LOC09_VALVE" or "E05B_SEALED_DOOR" => State.chapter is ("CH05" or "CH06") && State.layer == Reality.R,
             "LOC08_GATE" => State.chapter is ("CH03" or "CH04" or "CH05") && State.layer == Reality.R && !GateService.G05(State),
             "CH05_HANDOFF" => State.chapter == "CH05" && State.layer == Reality.R && GateService.G05(State),
-            "LOC08_RECOVERY_DESK" => State.chapter is ("CH05" or "CH06") && State.layer == Reality.R && GateService.G05(State),
+            "LOC08_RECOVERY_DESK" => State.chapter is ("CH05" or "CH06" or "CH07" or "CH08") && State.layer == Reality.R && GateService.G05(State),
+            "AN06_BAY_BOX" => State.chapter is ("CH05" or "CH06" or "CH07" or "CH08") && State.layer == Reality.R && GateService.G05(State) && State.Happened(ChapterFive.EvHandoff),
+            "AN07_DOOR" => State.chapter is ("CH06" or "CH07" or "CH08") && State.layer != Reality.B,
+            "CH07_MIRROR" => State.chapter is ("CH06" or "CH07" or "CH08") && State.layer == Reality.R,
+            "CH07_SYMBOLIC_KEY" => State.chapter == "CH07" && State.layer == Reality.R && State.Happened(ChapterSeven.EvPz10Solved) && !GateService.G07(State),
+            "CH08_WARD_WALK" or "CH08_BAY_BAG" or "AN08_DESK" => (State.chapter == "CH08" || (State.chapter == "CH07" && GateService.G07(State))) && State.layer == Reality.R,
+            "CH08_LAN_FINAL" => State.chapter == "CH08" && State.layer == Reality.R && State.Happened(ChapterEight.EvBayBagOpened) && !GateService.G08(State),
             Ch01FieldObjects.BinInterior => State.chapter == "CH01" && scene.PedalBin?.CanSeeInside == true,
+            _ when WorldStorytellingSystem.IsTrace(target.id) => WorldStorytellingSystem.IsTraceAvailable(target.id, State),
+            _ when WorldStorytellingSystem.IsRiskRewardBattery(target.id) => WorldStorytellingSystem.IsBatteryAvailable(target.id, State),
+            _ when WorldStorytellingSystem.IsTacticalPipeLure(target.id) => WorldStorytellingSystem.IsPipeLureAvailable(State),
             _ when Ch01InteractiveFixtures.IsFixture(target.id) => scene.Fixtures != null && scene.Fixtures.IsAvailable(target.id, State),
             _ when target.fieldObject != null => target.fieldObject.Observation.AllowsChapter(State.chapter) &&
                 target.fieldObject.Observation.AllowsLayer(State.layer) &&
@@ -1466,6 +1717,30 @@ namespace CTCC
                 case "LOC08_RECOVERY_DESK":
                     InteractLoc08RecoveryDesk();
                     break;
+                case "AN06_BAY_BOX":
+                    Ch06BayBoxAn06();
+                    break;
+                case "AN07_DOOR":
+                    Ch06GateG06AtLoc11();
+                    break;
+                case "CH07_MIRROR":
+                    Ch07MirrorInteract();
+                    break;
+                case "CH07_SYMBOLIC_KEY":
+                    Ch07PickupSymbolicKey();
+                    break;
+                case "CH08_WARD_WALK":
+                    Ch08WardWalkB01();
+                    break;
+                case "CH08_BAY_BAG":
+                    Ch08BayBagPt06();
+                    break;
+                case "CH08_LAN_FINAL":
+                    Ch08LanFinalDialogue();
+                    break;
+                case "AN08_DESK":
+                    Ch08An08FinalDesk();
+                    break;
                 case "CH04_POWER":
                     Ch04PowerBoard();
                     break;
@@ -1473,7 +1748,29 @@ namespace CTCC
                     Ch04Morgue();
                     break;
                 default:
-                    if (Ch01InteractiveFixtures.IsFixture(id) && scene.Fixtures != null)
+                    if (WorldStorytellingSystem.IsTrace(id))
+                    {
+                        ExamineStorytellingTrace(id, source != null ? source.position : player.Feet + Vector3.up * 1.1f);
+                    }
+                    else if (WorldStorytellingSystem.IsRiskRewardBattery(id))
+                    {
+                        string evFlag = id == WorldStorytellingSystem.BatteryCh03Target
+                            ? WorldStorytellingSystem.BatteryCh03Event
+                            : WorldStorytellingSystem.BatteryCh04Event;
+                        SaveCheckpoint(() => casework.RecordAsync(evFlag, player.Feet), () =>
+                        {
+                            player.RestoreBattery(360);
+                            scene.atmosphere?.From("doorLatch", player.Feet + Vector3.up, 0.72f);
+                            ui.Toast("PIN ĐÈN PIN DỰ PHÒNG", "Đã lấy đôi pin khô dự phòng. Đèn pin hồi đầy 100%.", 4.5f);
+                        });
+                    }
+                    else if (WorldStorytellingSystem.IsTacticalPipeLure(id))
+                    {
+                        Vector3 at = source != null ? source.position : new Vector3(6.25f, -2.18f, 33.95f);
+                        scene.Storytelling?.TryTriggerPipeLure(at, scene.atmosphere, orderlyAi,
+                            (text, sec, important) => ui.Caption(text, sec, important));
+                    }
+                    else if (Ch01InteractiveFixtures.IsFixture(id) && scene.Fixtures != null)
                     {
                         Vector3 at = source != null ? source.position : player.Feet + Vector3.up * 1.2f;
                         scene.Fixtures.Trigger(id, at, State, Options, scene.atmosphere, scene.motion,
@@ -1506,7 +1803,10 @@ namespace CTCC
                 yield break;
             }
             if (firstEscape)
+            {
+                horrorDirector?.NotifyPeakEvent("CH02_GATEKEEPER_ESCAPE", 0.84f, aftermathSeconds: 30f, triggerDeadAir: false, emiSag: true);
                 ui.Caption("[Tiếng chùm chìa khóa xa dần sau cánh cửa kính mờ Cấp cứu]", 4.5f, true);
+            }
             if (finish) EndOfVisit();
         }
 
@@ -1572,6 +1872,26 @@ namespace CTCC
             });
         }
 
+        private void ExamineStorytellingTrace(string traceId, Vector3 at)
+        {
+            var spec = WorldStorytellingSystem.GetTrace(traceId);
+            if (spec == null) return;
+            bool firstTime = !State.Happened(spec.Id);
+            SaveCheckpoint(() => casework.RecordAsync(spec.Id, player.Feet), () =>
+            {
+                if (!string.IsNullOrEmpty(spec.AudioCue))
+                    scene.atmosphere?.From(spec.AudioCue, at, 0.62f);
+                if (firstTime)
+                {
+                    if (spec.TriggersEmotionalStillness)
+                        horrorDirector?.TriggerEmotionalStillness("TRACE_" + spec.Id, 7.5f, playSorrowResonance: true);
+                    else if (spec.TriggersCognitiveResonance)
+                        horrorDirector?.TriggerCognitiveResonance(spec.Id, 0.44f);
+                }
+                ui.Toast("DẤU VẾT HIỆN TRƯỜNG  ·  " + spec.Title.ToUpperInvariant(), spec.RoomDeductionCopy, 7.5f);
+            });
+        }
+
         internal Coroutine StartAn01Transition(
             AnchorTransitionKind kind,
             Func<Task<CommitResult>> applyAsync,
@@ -1595,7 +1915,11 @@ namespace CTCC
             RefreshControls();
             while (savingDialogue) yield return null;
 
+#if !CTCC_SHIPPING_BUILD
             bool useFastPath = overrideFastPath ?? (qaFolder != null || Argument("-ctcc-input-qa") != null);
+#else
+            bool useFastPath = overrideFastPath ?? false;
+#endif
             CommitResult outcome = CommitResult.SaveUnavailable;
 
             if (anchorDirector != null)
@@ -1854,6 +2178,17 @@ namespace CTCC
             return (speaker, text);
         }
 
+        private string LookupAmbientBark(string barkId)
+        {
+            if (string.IsNullOrEmpty(barkId) || ambientBarks == null) return "";
+            for (int i = 0; i < ambientBarks.Length; i++)
+            {
+                if (ambientBarks[i] != null && string.Equals(ambientBarks[i].id, barkId, StringComparison.OrdinalIgnoreCase))
+                    return ambientBarks[i].copy ?? "";
+            }
+            return "";
+        }
+
         private string Line(string id, int ordinal = 1) => LineAtBeat(id, ordinal, null);
 
         private static DialoguePresentationMode ParsePresentationMode(string mode) => mode switch
@@ -2075,6 +2410,8 @@ namespace CTCC
             if (id == "Calendar2005_Previous") return Resources.Load<Texture2D>("CTCC/Calendar2005_Previous");
             foreach (var entry in scene.inspectImages)
                 if (entry.id == id) return entry.image;
+            var resTex = Resources.Load<Texture2D>("CTCC/" + id);
+            if (resTex != null) return resTex;
             return null;
         }
 
@@ -2114,7 +2451,24 @@ namespace CTCC
                 : !State.Has(EvidenceRegistry.SealedWallPhoto) ? "Theo lối Đông tầng hầm B1 kiểm chứng mảng tường gạch xây bít năm 2004."
                 : !GateService.G05(State) ? "Đối chiếu bản vẽ và ảnh chụp tường bít để mở khóa Phòng Hành chính."
                 : !State.Happened(ChapterFive.EvHandoff) ? "Lên tầng 3 vào Phòng Hành chính."
-                : "Đã tới ngưỡng Phòng Hành chính tầng 3."
+                : "Mở hộp kiểm kê của ông Bảy trên bàn Giám đốc để vào Chương 06."
+                : State.chapter == "CH06"
+                ? !State.Happened(ChapterSix.EvE01BFlipped) ? "Mở hộp ông Bảy (AN06) lấy E06, E10b và lật mặt sau E01 (AS-05B)."
+                : !State.Happened(ChapterSix.EvPt03Presented) ? "Đối chiếu PZ08 (H01, H02 và tách mốc 03:17 / 07:40) tại AN06."
+                : !State.Happened(ChapterSix.EvPt05Presented) ? "Xác minh nguồn H08 (E10a 4/4 + E10b) tại Phòng Hành chính."
+                : !GateService.G06(State) ? "Bổ sung vật chứng còn thiếu trước khi mở cổng G06 tại LOC11."
+                : "Chạy xuống tiền sảnh Khu C (LOC11 · AP12) chạm cửa kính AN07 mở cổng G06."
+                : State.chapter == "CH07"
+                ? !State.Happened(ChapterSeven.EvPz09Solved) ? "Sắp xếp 6 mốc thời gian PZ09 tại cửa kính Khu C (AN07)."
+                : !State.Happened(ChapterSeven.EvMemoryMComplete) ? "Xem lại ký ức lớp M sau ô kính Khu C (khôi phục E08 nội tâm)."
+                : !State.Happened(ChapterSeven.EvPz10Solved) ? "Đối chất 5 vòng trước chiếc gương ố tường Nam LOC11 (PZ10)."
+                : !GateService.G07(State) ? "Nhặt chiếc chìa khóa biểu tượng dưới gương ố mở cửa Khu C (G07)."
+                : "Bước qua cánh cửa Khu C đã mở vào phòng 12 giường (LOC12)."
+                : State.chapter == "CH08"
+                ? !State.Happened(ChapterEight.EvBayBagOpened) ? "Đi dọc 12 giường Khu C tới túi niêm phong của ông Bảy cạnh Giường 12."
+                : !State.Happened(ChapterEight.EvLanDialogueDone) ? "Nói chuyện lần cuối với Lan bên cạnh Bàn Bàn Giao AN08."
+                : !GateService.G08(State) ? "Chốt hồ sơ và lựa chọn kết cục tại Bàn Bàn Giao AN08."
+                : "Ca trực đã khép (G08). Bạn có thể ra cổng An Sinh hoặc chơi lại từ AN08."
                 : State.Happened("M1-complete") ? "Hồ sơ Phòng 101 đã lưu."
                 : GateService.G02(State) ? "Đến sổ giao ca ở Cấp cứu."
                 : State.layer == Reality.B ? "Trở về hiện trường qua bảng kẹp Phòng 101."

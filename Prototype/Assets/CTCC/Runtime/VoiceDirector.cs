@@ -121,6 +121,9 @@ namespace CTCC
 
         public bool HasClip(string lineId, string beat = null) => mayDeliver(lineId, beat) && clipMap.ContainsKey(lineId);
 
+        public float GetClipLength(string lineId) =>
+            !string.IsNullOrEmpty(lineId) && clipMap.TryGetValue(lineId, out var clip) && clip != null ? clip.length : 0f;
+
         internal bool TrackMatchesAudio(string lineId, LipSyncTrack track) =>
             track != null && clipMap.TryGetValue(lineId, out var clip) &&
             Mathf.Abs(clip.length - track.duration) <= 1f / track.fps;
@@ -205,10 +208,10 @@ namespace CTCC
 
         public void Speak(string lineId, string speakerLabel, string text, AudioSource spatialAnchor = null,
             CharacterActor speakerActor = null, string directionalPrefix = null, Action<bool> onComplete = null,
-            bool essential = true, string beat = null)
+            bool essential = true, string beat = null, bool suppressHudCaption = false)
         {
             SpeakInternal(lineId, speakerLabel, text, DialoguePresentationMode.VO_DIALOGUE,
-                spatialAnchor, speakerActor, directionalPrefix, onComplete, essential, beat, true);
+                spatialAnchor, speakerActor, directionalPrefix, onComplete, essential, beat, true, false, suppressHudCaption);
         }
 
         /// <summary>
@@ -268,7 +271,7 @@ namespace CTCC
 
         private void SpeakInternal(string lineId, string speakerLabel, string text, DialoguePresentationMode mode,
             AudioSource spatialAnchor, CharacterActor speakerActor, string directionalPrefix, Action<bool> onComplete,
-            bool essential, string beat, bool showSpeakerPrefix, bool italic = false)
+            bool essential, string beat, bool showSpeakerPrefix, bool italic = false, bool suppressHudCaption = false)
         {
             if (!mayDeliver(lineId, beat) || string.IsNullOrWhiteSpace(text))
             {
@@ -295,9 +298,10 @@ namespace CTCC
                 NonVoAudioPlayCount++;
                 clip = null;
             }
-            float duration = clip != null ? Mathf.Max(clip.length + 0.45f, 2.6f) : Mathf.Clamp(2.2f + text.Length * 0.045f, 3.2f, 7.5f);
-            ui?.CaptionStyled(caption, duration, essential, false,
-                mode == DialoguePresentationMode.VO_REACTION_SFX ? SubtitleStyle.Reaction : SubtitleStyle.Standard);
+            float duration = clip != null ? Mathf.Max(clip.length + 0.35f, 1.4f) : Mathf.Clamp(2.2f + text.Length * 0.045f, 3.2f, 7.5f);
+            if (!suppressHudCaption)
+                ui?.CaptionStyled(caption, duration, essential, false,
+                    mode == DialoguePresentationMode.VO_REACTION_SFX ? SubtitleStyle.Reaction : SubtitleStyle.Standard);
 
             if (clip != null)
             {

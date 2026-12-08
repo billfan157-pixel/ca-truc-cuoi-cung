@@ -1,7 +1,9 @@
 {
   "revision": "Campus-v2",
   "status": "Project An Sinh Campus V2.0 — Complete functional architecture & interiors across all 6 blocks (K-A..K-F), B1 (LOC09-12 + E05b pit), site utilities, MEP & 48kHz audio; nominal bed count remains non-canon planning seed",
-  "source": "Core 03 v3.6.2, DEC-WORLD-01, TCVN 4470:1995/2012, 52 TCN-CTYT 0041:2005, and docs/campus/an-sinh-campus-v2-architecture-spec.md",
+  "source": "Core 03 v3.6.2, DEC-WORLD-01..04 and docs/campus/an-sinh-campus-v2-acceptance-report.md",
+  "scope": "Planning program. DEC-WORLD-03 uses authored Unity geometry for measurements, including 4 built wards per K-C floor.",
+  "builtKCWardsByFloor": {"TRET": 4, "TANG_2": 4, "TANG_3": 4},
   "coordinates": {
     "units": "m",
     "axis": {"x": "east", "y": "up", "z": "north"},
@@ -15,7 +17,7 @@
     "nominalRegularBeds": 88,
     "bedsPerStandardRoom": 4,
     "distribution": {"K-A_2F": 32, "K-C_1F": 8, "K-C_2F": 24, "K-C_3F": 24},
-    "excluded": ["LOC03 temporary bay 4", "K-D 4 emergency observation beds", "LOC12 irregular 12 positions"]
+    "excluded": ["KA-105E ground-floor ward 102", "LOC03 temporary bay 4", "K-D 4 emergency observation beds", "LOC12 irregular 12 positions"]
   },
   "blocks": [
     {
@@ -35,7 +37,7 @@
           {"id": "KA-101W", "name": "Sảnh nối K-B", "rect": [-14.8, 2.5, -8.0, 7.5]},
           {"id": "KA-102W", "name": "Phòng Tiêm – Thay băng", "rect": [-14.8, -7.8, -8.0, 2.4]},
           {"id": "KA-103W", "name": "WC Bệnh nhân & Đồ bẩn 1F", "rect": [-7.8, -2.4, -3.1, 10.0]},
-          {"id": "KA-105E", "name": "Phòng Bệnh Nội 102 (4G)", "rect": [9.2, -7.8, 17.8, 1.8]},
+          {"id": "KA-105E", "name": "Phòng Nội 102", "rect": [9.2, -7.72, 17.77, 1.47], "bedPositions": 6, "overflowPositions": 2, "entrance": {"from": "LOC02", "x": 9.1, "z": -1.86, "clearWidth": 1.28}},
           {"id": "KA-106E", "name": "Kho Đồ sạch 1F", "rect": [14.3, 5.8, 17.8, 13.9]},
           {"id": "KA-KD-LINK", "name": "Hành lang chuyển Cấp cứu", "rect": [9.2, 14.2, 17.9, 22.0]},
           {"id": "KA-107N", "name": "Phòng Trực Bác sĩ", "rect": [-7.8, 22.2, 2.4, 31.8]},

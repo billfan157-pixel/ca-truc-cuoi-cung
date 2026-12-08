@@ -1,0 +1,845 @@
+{
+  "category": {
+    "code": "LIB-WARD",
+    "folder": "01_Ward_Furniture",
+    "viName": "Nội trú & Buồng bệnh",
+    "enName": "Inpatient Ward Furniture & Patient Life",
+    "itemCount": 20,
+    "subFamilyCount": 4,
+    "totalTriangles": 128395,
+    "unityPrefabDir": "Assets/CTCC/Art/Library/01_Ward_Furniture",
+    "subFamilies": [
+      {
+        "code": "01A",
+        "folder": "01A_Beds_And_Frames",
+        "viName": "Giường bệnh & Khung giường",
+        "enName": "Hospital Beds & Frames",
+        "itemCount": 4,
+        "totalTriangles": 89700,
+        "unityPrefabDir": "Assets/CTCC/Art/Library/01_Ward_Furniture/01A_Beds_And_Frames"
+      },
+      {
+        "code": "01B",
+        "folder": "01B_Bedside_And_Tables",
+        "viName": "Tủ đầu giường & Bàn ăn",
+        "enName": "Bedside Cabinets & Overbed Tables",
+        "itemCount": 2,
+        "totalTriangles": 9302,
+        "unityPrefabDir": "Assets/CTCC/Art/Library/01_Ward_Furniture/01B_Bedside_And_Tables"
+      },
+      {
+        "code": "01C",
+        "folder": "01C_IV_Curtains_And_Charts",
+        "viName": "Truyền dịch, Rèm & Giá bệnh án",
+        "enName": "IV Stands, Curtains & Chart Racks",
+        "itemCount": 4,
+        "totalTriangles": 13586,
+        "unityPrefabDir": "Assets/CTCC/Art/Library/01_Ward_Furniture/01C_IV_Curtains_And_Charts"
+      },
+      {
+        "code": "01D",
+        "folder": "01D_Patient_Life_And_Care",
+        "viName": "Đời sống bệnh nhân & Thăm nuôi",
+        "enName": "Patient Life, Care & Seating",
+        "itemCount": 10,
+        "totalTriangles": 15807,
+        "unityPrefabDir": "Assets/CTCC/Art/Library/01_Ward_Furniture/01D_Patient_Life_And_Care"
+      }
+    ]
+  },
+  "items": [
+    {
+      "libId": "LIB-WARD-001",
+      "categoryCode": "LIB-WARD",
+      "categoryFolder": "01_Ward_Furniture",
+      "subFamilyCode": "01A",
+      "subFamilyFolder": "01A_Beds_And_Frames",
+      "subFamilyViName": "Giường bệnh & Khung giường",
+      "subFamilyEnName": "Hospital Beds & Frames",
+      "viName": "Giường bệnh nhân inox tiêu chuẩn",
+      "enName": "Standard Stainless Hospital Ward Bed",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_PROP_WardBed",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_PROP_WardBed.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/01_Ward_Furniture/01A_Beds_And_Frames/LIB-WARD-001_PROP_WardBed.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-WARD-001.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "SolidBox",
+      "recommendedClearanceM": 0.9,
+      "roomTypes": [
+        "Ward",
+        "ER_Obs"
+      ],
+      "researchRefs": [
+        "R74",
+        "R78",
+        "R80"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Chuẩn 1900x900x540mm theo TCVN 6913:2001.",
+      "measuredSizeMeters": [
+        0.952,
+        1.141,
+        2.088
+      ],
+      "triangleCount": 30666,
+      "sourceBlend": "ArtSource/Blender/LOC03/CTCC_PROP_WardBed.blend",
+      "generatorScript": "tools/blender_assets/build_furniture.py"
+    },
+    {
+      "libId": "LIB-WARD-002",
+      "categoryCode": "LIB-WARD",
+      "categoryFolder": "01_Ward_Furniture",
+      "subFamilyCode": "01A",
+      "subFamilyFolder": "01A_Beds_And_Frames",
+      "subFamilyViName": "Giường bệnh & Khung giường",
+      "subFamilyEnName": "Hospital Beds & Frames",
+      "viName": "Giường nội trú Phòng 102 (khung có bánh xe & thành chắn)",
+      "enName": "Ward 102 Wheeled Hospital Bed",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_PROP_Ward102Bed",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_PROP_Ward102Bed.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/01_Ward_Furniture/01A_Beds_And_Frames/LIB-WARD-002_PROP_Ward102Bed.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-WARD-002.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "SolidBox",
+      "recommendedClearanceM": 0.9,
+      "roomTypes": [
+        "Ward"
+      ],
+      "researchRefs": [
+        "R69",
+        "R78",
+        "R80"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Biến thể 6 vị trí Phòng 102 có thẻ giường & thanh chắn.",
+      "measuredSizeMeters": [
+        0.976,
+        1.141,
+        2.087
+      ],
+      "triangleCount": 19584,
+      "sourceBlend": "ArtSource/Blender/CTCC_PROP_Ward102Bed.blend",
+      "generatorScript": "tools/blender_assets/build_ward102_bed.py"
+    },
+    {
+      "libId": "LIB-WARD-003",
+      "categoryCode": "LIB-WARD",
+      "categoryFolder": "01_Ward_Furniture",
+      "subFamilyCode": "01A",
+      "subFamilyFolder": "01A_Beds_And_Frames",
+      "subFamilyViName": "Giường bệnh & Khung giường",
+      "subFamilyEnName": "Hospital Beds & Frames",
+      "viName": "Giường bệnh có chăn gối sinh hoạt (biến thể sống)",
+      "enName": "Lived-In Hospital Ward Bed",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_LOC03_WardBedLived",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_LOC03_WardBedLived.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/01_Ward_Furniture/01A_Beds_And_Frames/LIB-WARD-003_LOC03_WardBedLived.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-WARD-003.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "SolidBox",
+      "recommendedClearanceM": 0.9,
+      "roomTypes": [
+        "Ward"
+      ],
+      "researchRefs": [
+        "R74",
+        "R80"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Nệm có nếp nhăn, chăn gấp & dấu vết sinh hoạt thực tế.",
+      "measuredSizeMeters": [
+        0.959,
+        1.141,
+        2.088
+      ],
+      "triangleCount": 30483,
+      "sourceBlend": "ArtSource/Blender/LOC03/CTCC_LOC03_WardBedLived.blend",
+      "generatorScript": "tools/blender_assets/loc03/build_all.py"
+    },
+    {
+      "libId": "LIB-WARD-004",
+      "categoryCode": "LIB-WARD",
+      "categoryFolder": "01_Ward_Furniture",
+      "subFamilyCode": "01A",
+      "subFamilyFolder": "01A_Beds_And_Frames",
+      "subFamilyViName": "Giường bệnh & Khung giường",
+      "subFamilyEnName": "Hospital Beds & Frames",
+      "viName": "Khung giường bệnh đã tháo rời (kho/bỏ hoang R)",
+      "enName": "Dismantled Hospital Bed Frame",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_PROP_DismantledBedFrame",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_PROP_DismantledBedFrame.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/01_Ward_Furniture/01A_Beds_And_Frames/LIB-WARD-004_PROP_DismantledBedFrame.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-WARD-004.png",
+      "mountType": "Floor",
+      "defaultLayer": "RealROnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Storage",
+        "Ward"
+      ],
+      "researchRefs": [
+        "R67",
+        "R72"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Dùng cho kho dự trữ hoặc buồng bệnh tháo dỡ thực tại R 2012.",
+      "measuredSizeMeters": [
+        2.797,
+        1.053,
+        0.652
+      ],
+      "triangleCount": 8967,
+      "sourceBlend": "ArtSource/Blender/LOC03/CTCC_PROP_DismantledBedFrame.blend",
+      "generatorScript": "tools/blender_assets/build_m2_props.py"
+    },
+    {
+      "libId": "LIB-WARD-005",
+      "categoryCode": "LIB-WARD",
+      "categoryFolder": "01_Ward_Furniture",
+      "subFamilyCode": "01B",
+      "subFamilyFolder": "01B_Bedside_And_Tables",
+      "subFamilyViName": "Tủ đầu giường & Bàn ăn",
+      "subFamilyEnName": "Bedside Cabinets & Overbed Tables",
+      "viName": "Tủ đầu giường bệnh nhân inox/sơn tĩnh điện",
+      "enName": "Hospital Bedside Cabinet",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_PROP_BedsideCabinet",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_PROP_BedsideCabinet.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/01_Ward_Furniture/01B_Bedside_And_Tables/LIB-WARD-005_PROP_BedsideCabinet.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-WARD-005.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "SolidBox",
+      "recommendedClearanceM": 0.45,
+      "roomTypes": [
+        "Ward",
+        "ER_Obs"
+      ],
+      "researchRefs": [
+        "R74",
+        "R80"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Chuẩn 400x350x800mm có lan can chống rơi & ngăn kéo.",
+      "measuredSizeMeters": [
+        0.607,
+        0.803,
+        0.493
+      ],
+      "triangleCount": 7070,
+      "sourceBlend": "ArtSource/Blender/LOC03/CTCC_PROP_BedsideCabinet.blend",
+      "generatorScript": "tools/blender_assets/build_furniture.py"
+    },
+    {
+      "libId": "LIB-WARD-006",
+      "categoryCode": "LIB-WARD",
+      "categoryFolder": "01_Ward_Furniture",
+      "subFamilyCode": "01B",
+      "subFamilyFolder": "01B_Bedside_And_Tables",
+      "subFamilyViName": "Tủ đầu giường & Bàn ăn",
+      "subFamilyEnName": "Bedside Cabinets & Overbed Tables",
+      "viName": "Bàn ăn bệnh nhân có bánh xe (Overbed Table)",
+      "enName": "Rolling Overbed Dining Table",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_INTERIOR_OverbedTable",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_INTERIOR_OverbedTable.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/01_Ward_Furniture/01B_Bedside_And_Tables/LIB-WARD-006_INTERIOR_OverbedTable.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-WARD-006.png",
+      "mountType": "Floor",
+      "defaultLayer": "ReportBOnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward"
+      ],
+      "researchRefs": [
+        "R74",
+        "R80"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Nâng cấp Cycles PBR mặt vân gỗ melamine, đặt ngang mép giường Lớp B.",
+      "measuredSizeMeters": [
+        0.75,
+        0.42,
+        0.866
+      ],
+      "triangleCount": 2232,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_INTERIOR_OverbedTable.blend",
+      "generatorScript": "tools/blender_assets/build_hospital_interior_details.py"
+    },
+    {
+      "libId": "LIB-WARD-007",
+      "categoryCode": "LIB-WARD",
+      "categoryFolder": "01_Ward_Furniture",
+      "subFamilyCode": "01C",
+      "subFamilyFolder": "01C_IV_Curtains_And_Charts",
+      "subFamilyViName": "Truyền dịch, Rèm & Giá bệnh án",
+      "subFamilyEnName": "IV Stands, Curtains & Chart Racks",
+      "viName": "Cọc truyền dịch inox có bánh xe",
+      "enName": "Mobile Stainless IV Drip Stand",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_PROP_IVStand",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_PROP_IVStand.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/01_Ward_Furniture/01C_IV_Curtains_And_Charts/LIB-WARD-007_PROP_IVStand.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-WARD-007.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward",
+        "ER_Trauma",
+        "ER_Obs",
+        "Surgery"
+      ],
+      "researchRefs": [
+        "R74",
+        "R80"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Cao 1,50–1,80 m, đế chân sao 4 bánh, 2 móc treo dịch.",
+      "measuredSizeMeters": [
+        0.529,
+        1.919,
+        0.553
+      ],
+      "triangleCount": 4424,
+      "sourceBlend": "ArtSource/Blender/LOC03/CTCC_PROP_IVStand.blend",
+      "generatorScript": "tools/blender_assets/build_furniture.py"
+    },
+    {
+      "libId": "LIB-WARD-008",
+      "categoryCode": "LIB-WARD",
+      "categoryFolder": "01_Ward_Furniture",
+      "subFamilyCode": "01C",
+      "subFamilyFolder": "01C_IV_Curtains_And_Charts",
+      "subFamilyViName": "Truyền dịch, Rèm & Giá bệnh án",
+      "subFamilyEnName": "IV Stands, Curtains & Chart Racks",
+      "viName": "Chai dịch truyền treo cọc (dây nhỏ giọt)",
+      "enName": "Hanging IV Saline Drip Bottle",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_ClinicalProps",
+      "subPart": "IVSalineDrip",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_ClinicalProps.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/01_Ward_Furniture/01C_IV_Curtains_And_Charts/LIB-WARD-008_IVSalineDrip.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-WARD-008.png",
+      "mountType": "Ceiling",
+      "defaultLayer": "ReportBOnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward",
+        "ER_Trauma",
+        "ER_Obs"
+      ],
+      "researchRefs": [
+        "R74",
+        "R81"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Treo lên móc cọc truyền dịch hoặc giá cao độ ~1,95–2,00 m ở Lớp B.",
+      "measuredSizeMeters": [
+        0.09,
+        1.081,
+        0.079
+      ],
+      "triangleCount": 466,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_ClinicalProps.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
+    },
+    {
+      "libId": "LIB-WARD-009",
+      "categoryCode": "LIB-WARD",
+      "categoryFolder": "01_Ward_Furniture",
+      "subFamilyCode": "01C",
+      "subFamilyFolder": "01C_IV_Curtains_And_Charts",
+      "subFamilyViName": "Truyền dịch, Rèm & Giá bệnh án",
+      "subFamilyEnName": "IV Stands, Curtains & Chart Racks",
+      "viName": "Hệ rèm che giường bệnh ray treo trần",
+      "enName": "Ward Privacy Curtain Assembly",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_ENV_CurtainAssembly",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_ENV_CurtainAssembly.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/01_Ward_Furniture/01C_IV_Curtains_And_Charts/LIB-WARD-009_ENV_CurtainAssembly.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-WARD-009.png",
+      "mountType": "Ceiling",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward",
+        "ER_Obs"
+      ],
+      "researchRefs": [
+        "R74",
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Vải xanh bạc hà bệnh viện công lập, hỗ trợ shader HospitalCurtain.",
+      "measuredSizeMeters": [
+        2.496,
+        2.786,
+        0.133
+      ],
+      "triangleCount": 4824,
+      "sourceBlend": "ArtSource/Blender/LOC03/CTCC_ENV_CurtainAssembly.blend",
+      "generatorScript": "tools/blender_assets/build_architecture.py"
+    },
+    {
+      "libId": "LIB-WARD-010",
+      "categoryCode": "LIB-WARD",
+      "categoryFolder": "01_Ward_Furniture",
+      "subFamilyCode": "01D",
+      "subFamilyFolder": "01D_Patient_Life_And_Care",
+      "subFamilyViName": "Đời sống bệnh nhân & Thăm nuôi",
+      "subFamilyEnName": "Patient Life, Care & Seating",
+      "viName": "Cụm phích nước đỏ, cà mèn inox & cốc uống nước",
+      "enName": "Thermos, Tiffin & Mug Bedside Set",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_INTERIOR_BedsideThings",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_INTERIOR_BedsideThings.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/01_Ward_Furniture/01D_Patient_Life_And_Care/LIB-WARD-010_INTERIOR_BedsideThings.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-WARD-010.png",
+      "mountType": "Tabletop",
+      "defaultLayer": "ReportBOnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward"
+      ],
+      "researchRefs": [
+        "R74",
+        "R80"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Đặt trên mặt OverbedTable hoặc tủ đầu giường bệnh nhân ở ca hoạt động B.",
+      "measuredSizeMeters": [
+        0.468,
+        0.221,
+        0.296
+      ],
+      "triangleCount": 2074,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_INTERIOR_BedsideThings.blend",
+      "generatorScript": "tools/blender_assets/build_hospital_interior_details.py"
+    },
+    {
+      "libId": "LIB-WARD-011",
+      "categoryCode": "LIB-WARD",
+      "categoryFolder": "01_Ward_Furniture",
+      "subFamilyCode": "01D",
+      "subFamilyFolder": "01D_Patient_Life_And_Care",
+      "subFamilyViName": "Đời sống bệnh nhân & Thăm nuôi",
+      "subFamilyEnName": "Patient Life, Care & Seating",
+      "viName": "Bộ vật dụng cá nhân bệnh nhân (hộp thuốc, khăn, phích)",
+      "enName": "Patient Personal Bedside Clutter",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_WardLife",
+      "subPart": "PatientBedsideClutter",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_WardLife.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/01_Ward_Furniture/01D_Patient_Life_And_Care/LIB-WARD-011_PatientBedsideClutter.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-WARD-011.png",
+      "mountType": "Tabletop",
+      "defaultLayer": "ReportBOnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward"
+      ],
+      "researchRefs": [
+        "R74",
+        "R80"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Tạo mật độ sinh hoạt tự nhiên trên mặt tủ đầu giường nội trú.",
+      "measuredSizeMeters": [
+        0.335,
+        0.178,
+        0.3
+      ],
+      "triangleCount": 672,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_WardLife.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
+    },
+    {
+      "libId": "LIB-WARD-012",
+      "categoryCode": "LIB-WARD",
+      "categoryFolder": "01_Ward_Furniture",
+      "subFamilyCode": "01D",
+      "subFamilyFolder": "01D_Patient_Life_And_Care",
+      "subFamilyViName": "Đời sống bệnh nhân & Thăm nuôi",
+      "subFamilyEnName": "Patient Life, Care & Seating",
+      "viName": "Cụm đồ thăm nuôi người nhà (giỏ nhựa, chậu, chiếu gấp)",
+      "enName": "Family Caretaker Tote & Basin Cluster",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_WardLife",
+      "subPart": "FamilyCareCluster",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_WardLife.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/01_Ward_Furniture/01D_Patient_Life_And_Care/LIB-WARD-012_FamilyCareCluster.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-WARD-012.png",
+      "mountType": "Floor",
+      "defaultLayer": "ReportBOnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward"
+      ],
+      "researchRefs": [
+        "R74",
+        "R78"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Chi tiết đặc trưng văn hóa chăm sóc nội trú bệnh viện Việt Nam.",
+      "measuredSizeMeters": [
+        0.76,
+        0.397,
+        0.8
+      ],
+      "triangleCount": 1200,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_WardLife.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
+    },
+    {
+      "libId": "LIB-WARD-013",
+      "categoryCode": "LIB-WARD",
+      "categoryFolder": "01_Ward_Furniture",
+      "subFamilyCode": "01D",
+      "subFamilyFolder": "01D_Patient_Life_And_Care",
+      "subFamilyViName": "Đời sống bệnh nhân & Thăm nuôi",
+      "subFamilyEnName": "Patient Life, Care & Seating",
+      "viName": "Cặp nạng nhôm & chồng ghế đẩu nhựa xanh",
+      "enName": "Aluminum Crutches & Stacked Plastic Stools",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_WardLife",
+      "subPart": "CrutchesAndStools",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_WardLife.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/01_Ward_Furniture/01D_Patient_Life_And_Care/LIB-WARD-013_CrutchesAndStools.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-WARD-013.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward",
+        "XRay",
+        "Corridor"
+      ],
+      "researchRefs": [
+        "R74",
+        "R78"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Đặt gọn góc buồng bệnh hoặc khu chờ chụp X-quang.",
+      "measuredSizeMeters": [
+        0.76,
+        1.222,
+        0.302
+      ],
+      "triangleCount": 1000,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_WardLife.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
+    },
+    {
+      "libId": "LIB-WARD-014",
+      "categoryCode": "LIB-WARD",
+      "categoryFolder": "01_Ward_Furniture",
+      "subFamilyCode": "01D",
+      "subFamilyFolder": "01D_Patient_Life_And_Care",
+      "subFamilyViName": "Đời sống bệnh nhân & Thăm nuôi",
+      "subFamilyEnName": "Patient Life, Care & Seating",
+      "viName": "Ghế đẩu gỗ/inox đầu giường buồng bệnh",
+      "enName": "Ward Bedside Stool",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_LOC03_WardStool",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_LOC03_WardStool.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/01_Ward_Furniture/01D_Patient_Life_And_Care/LIB-WARD-014_LOC03_WardStool.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-WARD-014.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward"
+      ],
+      "researchRefs": [
+        "R74"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Ghế đẩu ngồi chăm bệnh nhân cạnh giường.",
+      "measuredSizeMeters": [
+        0.31,
+        0.484,
+        0.31
+      ],
+      "triangleCount": 2148,
+      "sourceBlend": "ArtSource/Blender/LOC03/CTCC_LOC03_WardStool.blend",
+      "generatorScript": "tools/blender_assets/loc03/build_ward_furniture_arch.py"
+    },
+    {
+      "libId": "LIB-WARD-015",
+      "categoryCode": "LIB-WARD",
+      "categoryFolder": "01_Ward_Furniture",
+      "subFamilyCode": "01C",
+      "subFamilyFolder": "01C_IV_Curtains_And_Charts",
+      "subFamilyViName": "Truyền dịch, Rèm & Giá bệnh án",
+      "subFamilyEnName": "IV Stands, Curtains & Chart Racks",
+      "viName": "Giá treo hồ sơ bệnh án inox 12 ngăn có bánh xe",
+      "enName": "Mobile 12-Slot Patient Chart Binder Rack",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_MedicalStandardKit",
+      "subPart": "ChartBinderRack",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_MedicalStandardKit.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/01_Ward_Furniture/01C_IV_Curtains_And_Charts/LIB-WARD-015_ChartBinderRack.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-WARD-015.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "NurseStation",
+        "Ward",
+        "Reception"
+      ],
+      "researchRefs": [
+        "R78",
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Chuẩn QĐ 1895/1997/QĐ-BYT, chứa 12 bìa bệnh án nội trú có kẹp nhôm.",
+      "measuredSizeMeters": [
+        0.658,
+        1.194,
+        0.365
+      ],
+      "triangleCount": 3872,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MedicalStandardKit.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_medical_standard_kit.py"
+    },
+    {
+      "libId": "LIB-WARD-016",
+      "categoryCode": "LIB-WARD",
+      "categoryFolder": "01_Ward_Furniture",
+      "subFamilyCode": "01D",
+      "subFamilyFolder": "01D_Patient_Life_And_Care",
+      "subFamilyViName": "Đời sống bệnh nhân & Thăm nuôi",
+      "subFamilyEnName": "Patient Life, Care & Seating",
+      "viName": "Phích nước nóng & cốc sứ bàn trực/đầu giường",
+      "enName": "Vintage Thermos & Porcelain Mug",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_PROP_ThermosAndMug",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_PROP_ThermosAndMug.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/01_Ward_Furniture/01D_Patient_Life_And_Care/LIB-WARD-016_PROP_ThermosAndMug.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-WARD-016.png",
+      "mountType": "Tabletop",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward",
+        "NurseStation",
+        "AdminOffice"
+      ],
+      "researchRefs": [
+        "R74"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        0.37,
+        0.404,
+        0.224
+      ],
+      "triangleCount": 2783,
+      "sourceBlend": "ArtSource/Blender/LOC03/CTCC_PROP_ThermosAndMug.blend",
+      "generatorScript": "tools/blender_assets/build_props.py"
+    },
+    {
+      "libId": "LIB-WARD-017",
+      "categoryCode": "LIB-WARD",
+      "categoryFolder": "01_Ward_Furniture",
+      "subFamilyCode": "01D",
+      "subFamilyFolder": "01D_Patient_Life_And_Care",
+      "subFamilyViName": "Đời sống bệnh nhân & Thăm nuôi",
+      "subFamilyEnName": "Patient Life, Care & Seating",
+      "viName": "Chậu rửa mặt nhựa & chiếu cói cuộn gầm giường",
+      "enName": "Plastic Washbasin & Rolled Sedge Mat",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_PROP_WashbasinAndMat",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_PROP_WashbasinAndMat.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/01_Ward_Furniture/01D_Patient_Life_And_Care/LIB-WARD-017_PROP_WashbasinAndMat.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-WARD-017.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward"
+      ],
+      "researchRefs": [
+        "R74"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        0.95,
+        0.128,
+        0.615
+      ],
+      "triangleCount": 2210,
+      "sourceBlend": "ArtSource/Blender/LOC03/CTCC_PROP_WashbasinAndMat.blend",
+      "generatorScript": "tools/blender_assets/build_props.py"
+    },
+    {
+      "libId": "LIB-WARD-018",
+      "categoryCode": "LIB-WARD",
+      "categoryFolder": "01_Ward_Furniture",
+      "subFamilyCode": "01D",
+      "subFamilyFolder": "01D_Patient_Life_And_Care",
+      "subFamilyViName": "Đời sống bệnh nhân & Thăm nuôi",
+      "subFamilyEnName": "Patient Life, Care & Seating",
+      "viName": "Đôi dép tổ ong bệnh nhân",
+      "enName": "Vietnamese Honeycomb Rubber Slippers",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_PROP_HoneycombSlippers",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_PROP_HoneycombSlippers.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/01_Ward_Furniture/01D_Patient_Life_And_Care/LIB-WARD-018_PROP_HoneycombSlippers.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-WARD-018.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward",
+        "WC"
+      ],
+      "researchRefs": [
+        "R74"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        0.276,
+        0.306,
+        0.059
+      ],
+      "triangleCount": 1400,
+      "sourceBlend": "ArtSource/Blender/LOC03/CTCC_PROP_HoneycombSlippers.blend",
+      "generatorScript": "tools/blender_assets/build_props.py"
+    },
+    {
+      "libId": "LIB-WARD-019",
+      "categoryCode": "LIB-WARD",
+      "categoryFolder": "01_Ward_Furniture",
+      "subFamilyCode": "01D",
+      "subFamilyFolder": "01D_Patient_Life_And_Care",
+      "subFamilyViName": "Đời sống bệnh nhân & Thăm nuôi",
+      "subFamilyEnName": "Patient Life, Care & Seating",
+      "viName": "Ca uống nước men trắng",
+      "enName": "White Enamel Hospital Drinking Cup",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_PROP_WardEnamelCup",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_PROP_WardEnamelCup.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/01_Ward_Furniture/01D_Patient_Life_And_Care/LIB-WARD-019_PROP_WardEnamelCup.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-WARD-019.png",
+      "mountType": "Tabletop",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward",
+        "Reception"
+      ],
+      "researchRefs": [
+        "R74"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        0.134,
+        0.101,
+        0.095
+      ],
+      "triangleCount": 1244,
+      "sourceBlend": "ArtSource/Blender/CTCC_PROP_WardEnamelCup.blend",
+      "generatorScript": "tools/blender_assets/build_hospital_infrastructure.py"
+    },
+    {
+      "libId": "LIB-WARD-020",
+      "categoryCode": "LIB-WARD",
+      "categoryFolder": "01_Ward_Furniture",
+      "subFamilyCode": "01D",
+      "subFamilyFolder": "01D_Patient_Life_And_Care",
+      "subFamilyViName": "Đời sống bệnh nhân & Thăm nuôi",
+      "subFamilyEnName": "Patient Life, Care & Seating",
+      "viName": "Cụm vật tư chăm sóc giường bệnh CH01",
+      "enName": "Ward Bedside Care Supplies",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_PROP_CH01CareSupplies",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_PROP_CH01CareSupplies.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/01_Ward_Furniture/01D_Patient_Life_And_Care/LIB-WARD-020_PROP_CH01CareSupplies.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-WARD-020.png",
+      "mountType": "Tabletop",
+      "defaultLayer": "ReportBOnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward"
+      ],
+      "researchRefs": [
+        "R74"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        0.342,
+        0.222,
+        0.134
+      ],
+      "triangleCount": 1076,
+      "sourceBlend": "ArtSource/Blender/LOC03/CTCC_PROP_CH01CareSupplies.blend",
+      "generatorScript": "tools/blender_assets/build_ch01_art.py"
+    }
+  ]
+}

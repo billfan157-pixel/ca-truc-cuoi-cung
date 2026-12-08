@@ -1,6 +1,8 @@
+using System;
 using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 namespace CTCC.Editor
 {
@@ -43,12 +45,13 @@ namespace CTCC.Editor
             staticArchitecture.Add(gatehouse);
             // Warm tungsten security gatehouse porch spill anchored outside the gate-facing WEST (-X) caged bulkhead lamp
             // + warm banker-lamp interior desk spill illuminating open ledger, notice board, calendar & key cabinet through the windows!
-            Lamp("Gatehouse warm porch light", LightType.Point, new Vector3(6.72f, 2.22f, -19.35f), 1.85f, 6.8f,
-                new Color(0.98f, 0.72f, 0.40f), perm);
-            Lamp("Gatehouse interior desk glow", LightType.Point, new Vector3(8.85f, 1.52f, -18.72f), 1.65f, 4.2f,
+            // Balanced per DEC-V39-POV-FIDELITY-01 so guardhouse frames the right side warmly without competing against MAILBOX (T01).
+            Lamp("Gatehouse warm porch light", LightType.Point, new Vector3(6.72f, 2.22f, -19.35f), 1.22f, 6.2f,
+                new Color(0.98f, 0.70f, 0.38f), perm);
+            Lamp("Gatehouse interior desk glow", LightType.Point, new Vector3(8.85f, 1.52f, -18.72f), 1.48f, 4.0f,
                 new Color(1.0f, 0.78f, 0.44f), perm);
             // Warm paired glow from the twin sculpted cast-iron gate pillar lanterns illuminating lintel banner & wet ironwork!
-            Lamp("Gate arch twin lantern warm wash", LightType.Point, new Vector3(4.00f, 3.82f, -20.38f), 1.55f, 6.8f,
+            Lamp("Gate arch twin lantern warm wash", LightType.Point, new Vector3(4.00f, 3.82f, -20.38f), 1.48f, 6.6f,
                 new Color(1.0f, 0.78f, 0.46f), perm);
             // Balanced cool monsoon moonlight rim + controlled warm street rebound sculpting Minh's Super-Dream plum lacquer & weathered ivory leg-shield!
             Lamp("Exterior motorbike cool rim R", LightType.Point, new Vector3(2.45f, 1.38f, -23.35f), 2.05f, 5.8f,
@@ -103,9 +106,12 @@ namespace CTCC.Editor
             mailboxTarget.handhold = mailboxMarker.transform;
             mailboxTarget.visibilitySurface = mailboxColGo.GetComponent<Collider>();
             mailboxTarget.frontOnly = true;
-            // Subtle warm grazing catch-light on the mailbox & east gate pillar so B01 pickup reads naturally in monsoon night!
-            Lamp("Mailbox warm rim R", LightType.Point, new Vector3(5.36f, 1.44f, -20.78f), 0.92f, 2.5f,
-                new Color(0.98f, 0.80f, 0.52f), perm);
+            // Focused warm-amber grazing spot from above East pillar lantern onto the green MAILBOX (T01 focal hero in AP00 POV!)
+            var mailboxSpot = Lamp("Mailbox warm rim R", LightType.Spot, new Vector3(5.32f, 2.08f, -20.92f), 2.55f, 3.4f,
+                new Color(1.0f, 0.80f, 0.46f), perm);
+            mailboxSpot.transform.LookAt(new Vector3(5.36f, 1.16f, -20.28f));
+            mailboxSpot.spotAngle = 54f;
+            mailboxSpot.innerSpotAngle = 22f;
 
             // Hero Cycles-Baked Glass-Front Roofed Campus Wayfinding Directory Kiosk (facing inward Southeast toward GATE-CONG & courtyard!)
             var mapBoard = Group("Campus wayfinding directory board", perm, new Vector3(-3.65f, 0f, -14.8f));
@@ -115,9 +121,9 @@ namespace CTCC.Editor
                 .GetComponent<Renderer>().enabled = false;
             Flat("Campus directory graphic", "Sign_CampusMap", new Vector3(0f, 1.38f, -0.036f), Vector3.back, new Vector2(1.56f, 1.16f), mapBoard);
             staticArchitecture.Add(dirKiosk);
-            // Warm localized hooded vitrine cabinet glow positioned cleanly in front of map face illuminating directory & terrazzo benches!
-            Lamp("Directory kiosk cabinet glow", LightType.Point, new Vector3(-3.20f, 1.92f, -15.11f), 1.55f, 4.8f,
-                new Color(0.98f, 0.84f, 0.58f), perm);
+            // Calibrated restrained vitrine glow (DEC-V39-POV-FIDELITY-01): readable up close inside courtyard without blowing out white behind fence from AP00!
+            Lamp("Directory kiosk cabinet glow", LightType.Point, new Vector3(-3.20f, 1.92f, -15.11f), 0.56f, 3.2f,
+                new Color(0.96f, 0.80f, 0.52f), perm);
 
             // Hero Cycles-Baked Perimeter Brick & Forged-Iron Fence Bays seated cleanly on ground y=0 (zero overlap!)
             foreach (float z in new[] { -18.0f, -14.0f, -10.0f })
@@ -280,7 +286,7 @@ namespace CTCC.Editor
             Sign("Waiting hall rules frame", "WardRules", new Vector3(8.982f, 1.66f, -3.76f), Vector3.left,
                 new Vector2(0.58f, 0.76f), perm, metalBacking: true);
             staticArchitecture.Add(PlaceBlenderModel("CTCC_STAFF_WallOscFan", perm, new Vector3(8.96f, 2.46f, -2.86f), 180f, pairRB: true, castShadows: false));
-            staticArchitecture.Add(PlaceBlenderModel("CTCC_PROP_FireExtinguisher", perm, new Vector3(8.94f, 0.98f, -1.32f), 90f, pairRB: true, castShadows: false));
+            staticArchitecture.Add(PlaceBlenderModel("CTCC_PROP_FireExtinguisher", perm, new Vector3(8.94f, 0.98f, -.35f), 90f, pairRB: true, castShadows: false));
             // Subtle aged tropical plaster-peel & entrance wet-boot scuff decals grounding LOC02!
             Decal("Loc02EastPlasterPeelR", "PlasterPeel", new Vector3(8.99f, 2.35f, -4.65f), Vector3.left, 1.45f, 1.20f, 0.16f, realRoot, 0.76f);
             Decal("Loc02NorthPlasterPeelR", "PlasterPeel", new Vector3(7.45f, 2.28f, -0.02f), Vector3.back, 1.65f, 1.15f, 0.16f, realRoot, 0.72f);
@@ -306,10 +312,11 @@ namespace CTCC.Editor
                 new Vector2(0.84f, 0.42f), perm, metalBacking: true);
             CapsuleTarget("STAIRWELL", "Lối lên Khu B (Đã rào chắn)", new Vector3(7.55f, 1.15f, -1.35f), new Vector3(1.8f, 1.4f, 0.45f), perm);
 
-            var glassSil = Lamp("Reception glass silhouette backlight", LightType.Point, new Vector3(-0.28f, 1.83f, -2.38f), 1.25f, 3.3f,
-                new Color(0.96f, 0.80f, 0.54f), perm);
+            var glassSil = Lamp("Reception glass silhouette backlight", LightType.Point, new Vector3(-0.32f, 2.02f, -0.58f), 1.85f, 4.2f,
+                new Color(0.68f, 0.78f, 0.72f), perm);
 
-            var lanSilPt = Group("LanSilhouettePoint", perm, new Vector3(0.34f, 0f, -2.69f));
+            var lanSilPt = Group("LanSilhouettePoint", perm, new Vector3(0.56f, 0.06f, -1.54f));
+            lanSilPt.localRotation = Quaternion.Euler(0f, 122f, 0f);
             var lanDeskPt = Group("LanDeskPoint", perm, new Vector3(.41f, 0f, -3.23f));
             lanDeskPt.localRotation = Quaternion.Euler(0f, 92f, 0f);
             DressLanWorkstation(perm, lanDeskPt);
@@ -346,6 +353,7 @@ namespace CTCC.Editor
                 loc02.region.spareBatteryProp = battRoot.gameObject;
                 loc02.region.receptionGlassSilhouette = glassSil.gameObject;
                 loc02.region.b08Echo = BuildB08PerceptualEcho(perm);
+                MountB02ReceptionSilhouette(loc02.region);
                 loc02.probes.Add(recProbe);
             }
         }
@@ -373,7 +381,7 @@ namespace CTCC.Editor
             var echoShader = Shader.Find("CTCC/PerceptualEcho") ?? Shader.Find("Universal Render Pipeline/Lit");
             if (!AssetDatabase.IsValidFolder($"{Root}/Art/Materials"))
                 AssetDatabase.CreateFolder($"{Root}/Art", "Materials");
-            Material MakeEchoMat(string matName, string texName, Color tint, float wetGloss)
+            Material MakeEchoMat(string matName, string texName, string orderTexName, Color tint, float wetGloss)
             {
                 string path = $"{Root}/Art/Materials/{matName}.mat";
                 var existing = AssetDatabase.LoadAssetAtPath<Material>(path);
@@ -385,6 +393,17 @@ namespace CTCC.Editor
                     var tex = AssetDatabase.LoadAssetAtPath<Texture2D>($"{Root}/Art/Textures/{texName}.png");
                     if (tex != null) mat.SetTexture("_BaseMap", tex);
                 }
+                if (!string.IsNullOrEmpty(orderTexName))
+                {
+                    string orderPath = $"{Root}/Art/Textures/{orderTexName}.png";
+                    if (AssetImporter.GetAtPath(orderPath) is TextureImporter oImp && oImp.sRGBTexture)
+                    {
+                        oImp.sRGBTexture = false;
+                        oImp.SaveAndReimport();
+                    }
+                    var orderTex = AssetDatabase.LoadAssetAtPath<Texture2D>(orderPath);
+                    if (orderTex != null) mat.SetTexture("_OrderMap", orderTex);
+                }
                 mat.SetColor("_BaseColor", tint);
                 mat.SetFloat("_Alpha", 0.0f);
                 mat.SetFloat("_InkBleed", 1.0f);
@@ -395,9 +414,9 @@ namespace CTCC.Editor
                 return mat;
             }
 
-            var trayA = MakeEchoMat("CTCC_B08Echo_Tray_A", "EchoB08_Affirmed", new Color(0.95f, 0.96f, 0.98f, 0.96f), 0.34f);
-            var trayB = MakeEchoMat("CTCC_B08Echo_Tray_B", "EchoB08_Unverified", new Color(0.96f, 0.93f, 0.88f, 0.96f), 0.36f);
-            var trayC = MakeEchoMat("CTCC_B08Echo_Tray_C", "EchoB08_Refuted", new Color(0.98f, 0.94f, 0.92f, 0.98f), 0.42f);
+            var trayA = MakeEchoMat("CTCC_B08Echo_Tray_A", "EchoB08_Affirmed", "EchoB08_Order_Affirmed", new Color(0.95f, 0.96f, 0.98f, 0.96f), 0.34f);
+            var trayB = MakeEchoMat("CTCC_B08Echo_Tray_B", "EchoB08_Unverified", "EchoB08_Order_Unverified", new Color(0.96f, 0.93f, 0.88f, 0.96f), 0.36f);
+            var trayC = MakeEchoMat("CTCC_B08Echo_Tray_C", "EchoB08_Refuted", "EchoB08_Order_Refuted", new Color(0.98f, 0.94f, 0.92f, 0.98f), 0.42f);
 
             if (trayRend != null) trayRend.sharedMaterial = trayC;
 
@@ -670,27 +689,40 @@ namespace CTCC.Editor
             memoryMotion.needleA = needleA.transform;
             memoryMotion.needleB = needleB.transform;
 
-            // Phase C (TASK013-A): CH05 AN05 Evacuation Memory Stage in LOC05 Khu B + S1 West Gallery (active strictly during CH05 M!)
+            // Phase C (TASK013-A) + P2-2B (DEC-V45-P2-DIEGETIC-REFACTOR-01):
+            // CH05 AN05 Evacuation Memory Stage in LOC05 Khu B + S1 West Gallery (active strictly during CH05 M!)
             Transform ch05Mem = Group("CH05 · AN05 Evacuation Memory Stage", loc05?.memory ?? memory);
-            Lamp("CH05 Khu B warm fire glow M", LightType.Point, new Vector3(-0.4f, WardLevel + 2.65f, 35.4f),
+            var ch05Beacon1 = Lamp("CH05 Khu B warm fire glow M", LightType.Point, new Vector3(-0.4f, WardLevel + 2.65f, 35.4f),
                 4.4f, 12.5f, new Color(1.0f, 0.68f, 0.34f), ch05Mem);
-            Lamp("CH05 S1 west gallery warm glow M", LightType.Point, new Vector3(-12.2f, WardLevel + 2.65f, 21.5f),
+            var ch05Beacon2 = Lamp("CH05 S1 west gallery warm glow M", LightType.Point, new Vector3(-12.2f, WardLevel + 2.65f, 21.5f),
                 4.0f, 14.0f, new Color(1.0f, 0.66f, 0.32f), ch05Mem);
-            Lamp("CH05 S1 descent warm glow M", LightType.Point, new Vector3(-9.5f, WardLevel + 1.85f, -4.0f),
+            var ch05Beacon3 = Lamp("CH05 S1 descent warm glow M", LightType.Point, new Vector3(-9.5f, WardLevel + 1.85f, -4.0f),
                 3.6f, 12.5f, new Color(1.0f, 0.72f, 0.38f), ch05Mem);
 
-            // Soft non-strobe directional smoke ribbons (disabled cleanly when reduceMotion == true per CH05-Q04!)
+            // Layered drifting non-strobe directional smoke ribbons (disabled cleanly when reduceMotion == true per CH05-Q04!)
             Transform smokeRoot = Group("CH05 · Guidance Smoke Volumes", ch05Mem);
             var smokeMat = art && materials.TryGetValue("BeamWarm", out var bw) ? bw : Mat("Glass");
-            Box("CH05 smoke ribbon Khu B", new Vector3(-2.6f, WardLevel + 2.45f, 36.8f), new Vector3(3.4f, .65f, 1.25f), smokeMat, smokeRoot, solid: false);
-            Box("CH05 smoke ribbon Gallery N", new Vector3(-12.2f, WardLevel + 2.35f, 23.0f), new Vector3(2.2f, .72f, 5.2f), smokeMat, smokeRoot, solid: false);
-            Box("CH05 smoke ribbon Gallery S", new Vector3(-12.2f, WardLevel + 2.45f, 7.5f), new Vector3(2.2f, .62f, 4.8f), smokeMat, smokeRoot, solid: false);
+            var smokeTransforms = new List<Transform>(9);
+            void AddSmokeLayer(string label, Vector3 pos, Vector3 size)
+            {
+                var s = Box(label, pos, size, smokeMat, smokeRoot, solid: false);
+                smokeTransforms.Add(s.transform);
+            }
+            AddSmokeLayer("CH05 smoke ribbon Khu B upper", new Vector3(-2.6f, WardLevel + 2.48f, 36.8f), new Vector3(3.6f, .52f, 1.35f));
+            AddSmokeLayer("CH05 smoke ribbon Khu B low", new Vector3(-1.4f, WardLevel + 0.62f, 36.4f), new Vector3(2.8f, .36f, 1.15f));
+            AddSmokeLayer("CH05 smoke ribbon Khu B bend", new Vector3(-7.4f, WardLevel + 2.38f, 35.2f), new Vector3(4.2f, .58f, 1.45f));
+            AddSmokeLayer("CH05 smoke ribbon Gallery N upper", new Vector3(-12.2f, WardLevel + 2.42f, 23.0f), new Vector3(2.3f, .62f, 5.4f));
+            AddSmokeLayer("CH05 smoke ribbon Gallery N low", new Vector3(-12.1f, WardLevel + 0.56f, 21.6f), new Vector3(1.85f, .34f, 4.2f));
+            AddSmokeLayer("CH05 smoke ribbon Gallery Mid", new Vector3(-12.2f, WardLevel + 2.34f, 14.8f), new Vector3(2.2f, .58f, 5.0f));
+            AddSmokeLayer("CH05 smoke ribbon Gallery S upper", new Vector3(-12.2f, WardLevel + 2.46f, 7.5f), new Vector3(2.2f, .56f, 4.8f));
+            AddSmokeLayer("CH05 smoke ribbon Gallery S low", new Vector3(-12.2f, WardLevel + 0.54f, 4.6f), new Vector3(1.9f, .32f, 4.0f));
+            AddSmokeLayer("CH05 smoke ribbon S1 Head", new Vector3(-12.0f, WardLevel + 2.18f, -2.2f), new Vector3(2.6f, .54f, 3.2f));
 
             // Pair 2 non-blocking corridor obstacle visual along S1 west gallery (clear lane on west side so player never clips!)
             var evacObstacle = Group("CH05 · Pair 2 Corridor Obstacle", ch05Mem, new Vector3(-11.45f, WardLevel, 21.5f));
             Box("Obstacle linen cart", new Vector3(0f, .44f, 0f), new Vector3(.62f, .88f, 1.24f), Mat("MetalOld"), evacObstacle, solid: false);
 
-            // Dynamic evacuation wheelchair prop repositioned per active pair (Pair 1 -> Pair 2 -> Pair 3) — true Cycles wheelchair!
+            // Dynamic evacuation wheelchair prop repositioned smoothly per active pair (Pair 1 -> Pair 2 -> Pair 3)
             Transform evacChair = Group("CH05 · Evac Wheelchair M", ch05Mem, new Vector3(-1.35f, WardLevel, 36.65f));
             if (art)
             {
@@ -708,7 +740,67 @@ namespace CTCC.Editor
                 loc05.probes.Add(upperProbe);
             }
 
-            // Reused modular rigged NPCs for CH05 Evacuation Memory (colliders stripped so movement is 100% snag-free!)
+            // P2-2B: Warm-amber backlit Memory Silhouette styling for CH05 Evacuation figures (eliminates exposed Lan/Gatekeeper clone faces!)
+            Material ch05MemorySilMat = null;
+            if (art)
+            {
+                var silShader = Shader.Find("CTCC/ReceptionSilhouette");
+                if (silShader != null)
+                {
+                    if (!AssetDatabase.IsValidFolder($"{Root}/Art/Materials"))
+                        AssetDatabase.CreateFolder($"{Root}/Art", "Materials");
+                    string silPath = $"{Root}/Art/Materials/CTCC_CH05_MemorySilhouette.mat";
+                    ch05MemorySilMat = AssetDatabase.LoadAssetAtPath<Material>(silPath);
+                    bool created = ch05MemorySilMat == null;
+                    if (created) ch05MemorySilMat = new Material(silShader);
+                    ch05MemorySilMat.shader = silShader;
+                    ch05MemorySilMat.name = "CTCC_CH05_MemorySilhouette";
+                    ch05MemorySilMat.SetTexture("_BaseMap", null);
+                    ch05MemorySilMat.SetFloat("_Cutoff", 0f);
+                    ch05MemorySilMat.SetFloat("_CullMode", (float)CullMode.Back);
+                    ch05MemorySilMat.SetColor("_CoreColor", new Color(0.042f, 0.026f, 0.016f, 1f));
+                    ch05MemorySilMat.SetColor("_WarmRimColor", new Color(1.0f, 0.72f, 0.36f, 1f));
+                    ch05MemorySilMat.SetColor("_CoolRimColor", new Color(0.94f, 0.54f, 0.24f, 1f));
+                    ch05MemorySilMat.SetVector("_BacklightPosWS", new Vector4(-12.2f, WardLevel + 2.65f, 21.5f, 0f));
+                    ch05MemorySilMat.SetVector("_LampPosWS", new Vector4(-0.4f, WardLevel + 2.65f, 35.4f, 0f));
+                    ch05MemorySilMat.SetFloat("_RimPower", 2.45f);
+                    ch05MemorySilMat.SetFloat("_WarmRimStrength", 0.85f);
+                    ch05MemorySilMat.SetFloat("_CoolRimStrength", 0.45f);
+                    ch05MemorySilMat.SetFloat("_EdgeFeather", 0.14f);
+                    ch05MemorySilMat.SetFloat("_Presence", 0.90f);
+                    ch05MemorySilMat.SetFloat("_Dissolve", 0.05f);
+                    ch05MemorySilMat.SetFloat("_CounterCutY", 0.0f);
+                    ch05MemorySilMat.SetFloat("_ReducedMotion", 0.0f);
+                    ch05MemorySilMat.renderQueue = (int)RenderQueue.Transparent - 10;
+                    if (created) AssetDatabase.CreateAsset(ch05MemorySilMat, silPath);
+                    else EditorUtility.SetDirty(ch05MemorySilMat);
+                }
+            }
+
+            void StyleAsMemorySilhouette(CharacterActor actor)
+            {
+                if (actor == null || ch05MemorySilMat == null) return;
+                foreach (var rend in actor.GetComponentsInChildren<Renderer>(true))
+                {
+                    string rn = rend.name ?? "";
+                    if (rn.IndexOf("Eye", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                        rn.IndexOf("Teeth", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                        rn.IndexOf("Tongue", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                        rn.IndexOf("Brow", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                        rn.IndexOf("Lash", StringComparison.OrdinalIgnoreCase) >= 0)
+                    {
+                        rend.gameObject.SetActive(false);
+                        continue;
+                    }
+                    int count = Mathf.Max(1, rend.sharedMaterials.Length);
+                    var mats = new Material[count];
+                    for (int m = 0; m < count; m++) mats[m] = ch05MemorySilMat;
+                    rend.sharedMaterials = mats;
+                    rend.shadowCastingMode = ShadowCastingMode.Off;
+                }
+            }
+
+            // Reused modular rigged NPCs restyled as warm-amber backlit memory silhouettes (colliders stripped!)
             CharacterActor colleagueActor = null;
             CharacterActor vinhActor = null;
             var patientActors = new List<CharacterActor>(6);
@@ -717,10 +809,12 @@ namespace CTCC.Editor
                 colleagueActor = PlaceCharacterActor("CTCC_CHR_Lan", ch05Mem, new Vector3(-2.35f, WardLevel, 36.85f), 90f,
                     "CH05_Colleague_Nurse", isApparition: false, enableBlink: false, enableLipSync: false);
                 StripActorColliders(colleagueActor);
+                StyleAsMemorySilhouette(colleagueActor);
 
                 vinhActor = PlaceCharacterActor("CTCC_CHR_Gatekeeper", ch05Mem, new Vector3(-12.2f, WardLevel, -3.2f), 0f,
                     "CH05_Director_Vinh", isApparition: false, enableBlink: false, enableLipSync: false);
                 StripActorColliders(vinhActor);
+                StyleAsMemorySilhouette(vinhActor);
                 vinhActor.gameObject.SetActive(false);
 
                 Vector3[] patientSpots =
@@ -740,10 +834,17 @@ namespace CTCC.Editor
                     var pa = PlaceCharacterActor(patientModels[p], ch05Mem, patientSpots[p], p < 2 ? -90f : 180f,
                         $"CH05_Patient_{p + 1}", isApparition: false, enableBlink: false, enableLipSync: false);
                     StripActorColliders(pa);
+                    StyleAsMemorySilhouette(pa);
                     pa.gameObject.SetActive(p < 2);
                     patientActors.Add(pa);
                 }
             }
+
+            var ch05Motion = ch05Mem.gameObject.AddComponent<Ch05EvacuationStageMotion>();
+            ch05Motion.smokeRibbons = smokeTransforms.ToArray();
+            ch05Motion.guideBeacons = new[] { ch05Beacon1, ch05Beacon2, ch05Beacon3 };
+            ch05Motion.evacWheelchair = evacChair;
+            ch05Motion.colleagueActor = colleagueActor;
 
             // CH05 Layer M Interactive Targets (single-press E/K accessible, zero hold-drag!)
             CapsuleTarget("CH05_M_PAIR1", "Nhóm 1 (2 bệnh nhân) · Mở lối Khu B & phối hợp đẩy xe",
@@ -781,6 +882,7 @@ namespace CTCC.Editor
                 loc05.region.ch03MemoryStage = ch03Mem.gameObject;
                 loc05.region.ch05MemoryStage = ch05Mem.gameObject;
                 loc05.region.ch05SmokeVisuals = smokeRoot.gameObject;
+                loc05.region.ch05Motion = ch05Motion;
                 loc05.region.ch05EvacWheelchair = evacChair;
                 loc05.region.ch05ColleagueActor = colleagueActor;
                 loc05.region.ch05VinhActor = vinhActor;

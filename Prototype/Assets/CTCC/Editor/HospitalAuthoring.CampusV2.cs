@@ -34,7 +34,7 @@ namespace CTCC.Editor
         }
 
         private void AddInteriorPartition(Transform parent, string name, float y, float h, bool alongX,
-            float axis, float a, float b, float doorCenter = float.NaN, float doorWidth = 1.20f)
+            float axis, float a, float b, float doorCenter = float.NaN, float doorWidth = 1.20f, bool solid = false)
         {
             void Span(float from, float to, float low, float tall)
             {
@@ -49,9 +49,10 @@ namespace CTCC.Editor
                 float cy = y + low + tall * 0.5f;
                 string rMat = low == 0f && tall < 1.25f ? "DadoR" : "PlasterR";
                 string bMat = rMat == "DadoR" ? "DadoB" : "PlasterB";
-                Surface(name, alongX ? new Vector3(mid, cy, axis) : new Vector3(axis, cy, mid),
-                    alongX ? new Vector3(to - from, tall, 0.16f) : new Vector3(0.16f, tall, to - from),
-                    rMat, bMat, solid: false, tile: 2.0f, isStatic: true, parent: parent);
+                var segment = Surface(name, alongX ? new Vector3(mid, cy, axis) : new Vector3(axis, cy, mid),
+                    alongX ? new Vector3(to - from, tall, WardPartition) : new Vector3(WardPartition, tall, to - from),
+                    rMat, bMat, solid: solid, tile: 2.0f, isStatic: true, parent: parent);
+                if (art && multiScene && solid) hospitalWalls.Add(segment.GetComponent<BoxCollider>());
             }
             if (float.IsNaN(doorCenter))
             {
@@ -98,12 +99,6 @@ namespace CTCC.Editor
             AddInteriorPartition(g, "KA-1F-W1 split", 0f, 3.6f, true, 0.4f, -14.7f, -8.3f, doorCenter: -12.6f);
             AddInteriorPartition(g, "KA-1F-W2 east", 0f, 3.6f, false, -8.3f, 0.4f, 9.6f);
 
-            // 1F East Consultation & Phlebotomy Annex (x=[9.4..17.7], z=[-7.7..1.5], clear of Room 101 at z>=1.8!)
-            Surface("KA-1F-E1 floor", new Vector3(13.55f, -0.04f, -3.1f), new Vector3(8.3f, 0.14f, 9.2f), "FloorR", "FloorB", tile: 2.0f, isStatic: true, parent: g);
-            Surface("KA-1F-E1 ceil", new Vector3(13.55f, 3.68f, -3.1f), new Vector3(8.3f, 0.16f, 9.2f), "PlasterR", "PlasterB", tile: 2.2f, isStatic: true, parent: g);
-            AddInteriorPartition(g, "KA-1F-E1 north", 0f, 3.6f, true, 1.55f, 9.3f, 17.7f);
-            AddInteriorPartition(g, "KA-1F-E1 mid", 0f, 3.6f, false, 13.5f, -7.7f, 1.55f, doorCenter: -2.8f);
-
             // 2F Structural Floor Slabs (Y=4.0, cleanly split around S1 Stairwell [-11..-0.9, -7.9..-2.45], Inner Light Court [5.6..14.2, 8.1..14.1] & S3!)
             Surface("KA-2F South-East Slab", new Vector3(8.4f, 3.92f, 0.0f), new Vector3(18.6f, 0.22f, 15.8f), "FloorR", "FloorB", tile: 2.8f, isStatic: true, parent: g);
             Surface("KA-2F North-West Front Slab", new Vector3(-5.9f, 3.92f, 2.75f), new Vector3(10.0f, 0.22f, 10.3f), "FloorR", "FloorB", tile: 2.4f, isStatic: true, parent: g);
@@ -111,10 +106,20 @@ namespace CTCC.Editor
             Surface("KA-2F East-North Slab", new Vector3(13.9f, 3.92f, 23.0f), new Vector3(7.6f, 0.22f, 17.4f), "FloorR", "FloorB", tile: 2.6f, isStatic: true, parent: g);
             Surface("KA-2F West-North Slab", new Vector3(-4.2f, 3.92f, 23.0f), new Vector3(13.0f, 0.22f, 17.4f), "FloorR", "FloorB", tile: 2.6f, isStatic: true, parent: g);
             // 2F Corridor spine walls & Ward dividers (P.201..P.203 South-East clear of S1 stairwell void!)
-            AddInteriorPartition(g, "KA-2F Corr S", 4.0f, 3.6f, true, -2.6f, -0.9f, 17.6f, doorCenter: 8.5f, doorWidth: 2.2f);
-            AddInteriorPartition(g, "KA-2F Corr N", 4.0f, 3.6f, true, 0.4f, -10.8f, 17.6f, doorCenter: 4.0f, doorWidth: 2.2f);
-            foreach (float wx in new[] { -0.9f, 5.4f, 11.6f })
-                AddInteriorPartition(g, $"KA-2F WardDiv {wx}", 4.0f, 3.6f, false, wx, -7.7f, -2.6f);
+            AddInteriorPartition(g, "KA-2F Corr N", 4.0f, 3.6f, true, 0.4f, -10.8f, 10.8f, 4.0f, 2.2f, solid: true);
+            AddInteriorPartition(g, "KA-2F Corr N · WC", 4.0f, 3.6f, true, 0.4f, 10.8f, 17.6f, 13.12f, WcDoorClear, solid: true);
+            var kaWardEdges = new[] { -.90f, 5.40f, 11.60f, 17.60f };
+            foreach (float x in kaWardEdges)
+                AddInteriorPartition(g, $"KA-2F WardDiv {x}", 4.0f, 3.6f, false, x, -7.78f, -2.6f, solid: true);
+            AddInteriorPartition(g, "KA-2F Bậu cửa sổ buồng bệnh", 4f, .54f, true, -7.76f, -.90f, 17.60f, solid: true);
+            for (int ward = 0; ward < kaWardEdges.Length - 1; ward++)
+            {
+                float x0 = kaWardEdges[ward], x1 = kaWardEdges[ward + 1];
+                string id = "P20" + (ward + 1);
+                AddWardEntrance(g, id, 4f, -2.6f, x0, x1);
+                if (art)
+                    FurnishMeasuredWard(g, gB, id, 4.03f, Rect.MinMaxRect(x0 + .08f, -7.68f, x1 - .08f, -2.68f));
+            }
 
             // 3F Structural Floor Slabs (Y=8.0, split around Inner Light Court & LOC07/08!)
             Surface("KA-3F South Slab", new Vector3(1.5f, 7.92f, 0.0f), new Vector3(32.6f, 0.22f, 15.8f), "FloorR", "FloorB", tile: 2.8f, isStatic: true, parent: g);
@@ -133,19 +138,13 @@ namespace CTCC.Editor
                 staticArchitecture.Add(PlaceBlenderModel("CTCC_PROP_WardBed", g, new Vector3(-10.2f, 0f, 5.2f), 90f, pairRB: true, castShadows: false));
                 staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_FluorescentFixture", g, new Vector3(-11.4f, 3.56f, 4.8f), 0f, pairRB: true, castShadows: false));
 
-                // Furnish 1F East Annex (Consultation & Blood Draw visible from East front lawn!)
-                staticArchitecture.Add(PlaceBlenderPart("CTCC_PROP_OutpatientExamSet", "ExamCouch", g, new Vector3(11.4f, 0f, -5.4f), 0f, pairRB: true));
-                staticArchitecture.Add(PlaceBlenderPart("CTCC_PROP_OutpatientExamSet", "StepStool", g, new Vector3(11.4f, 0f, -4.5f), 0f, pairRB: true));
-                staticArchitecture.Add(PlaceBlenderPart("CTCC_PROP_OutpatientExamSet", "PrivacyScreen", g, new Vector3(11.6f, 0f, -3.4f), 15f, pairRB: true));
-                staticArchitecture.Add(PlaceBlenderModel("CTCC_LOC08_AdminDesk", g, new Vector3(15.6f, 0f, -5.2f), -90f, pairRB: true, castShadows: false));
-                staticArchitecture.Add(PlaceBlenderModel("CTCC_STAFF_NurseChair", g, new Vector3(16.4f, 0f, -5.2f), 90f, pairRB: true, castShadows: false));
-                staticArchitecture.Add(PlaceBlenderModel("CTCC_STAFF_WallMedCabinet", g, new Vector3(17.5f, 1.45f, -2.2f), 90f, pairRB: true, castShadows: false));
-                staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_FluorescentFixture", g, new Vector3(13.5f, 3.56f, -4.2f), 0f, pairRB: true, castShadows: false));
+                AddWardWC(g, "KA · WC chung tầng 2", new Vector3(13.12f, 4.03f, .40f), 0f, 2.32f, 2.38f, existingFront: true);
+                AddLiftLanding(g, wingReal, gB, .03f);
+                AddInteriorPartition(g, "Thang cáng · Vách phía Tây", .03f, 7.55f, false, LiftWestX + .10f, LiftZ - 1.11f, LiftZ + 1.11f, solid: true);
+                foreach (float endZ in new[] { LiftZ - 1.11f, LiftZ + 1.11f })
+                    AddInteriorPartition(g, "Thang cáng · Vách bên", .03f, 7.55f, true, endZ, LiftWestX, -8.32f, solid: true);
 
-                // Furnish 2F South Wards (P.201-P.203, 100% clear of S1 stairwell!) & North/Light-Court Wards (P.204-P.206)
-                FurnishFourBedWard(g, gB, "P201", new Vector3(2.25f, 4.0f, -5.2f), 4.0f, true);
-                FurnishFourBedWard(g, gB, "P202", new Vector3(8.50f, 4.0f, -5.2f), 4.0f, true);
-                FurnishFourBedWard(g, gB, "P203", new Vector3(14.65f, 4.0f, -5.2f), 4.0f, true);
+                // Background beds in the north/light-court annex.
                 FurnishFourBedWard(g, gB, "P204", new Vector3(-6.0f, 4.0f, 4.2f), 4.0f, false);
                 FurnishFourBedWard(g, gB, "P205", new Vector3(13.9f, 4.0f, 19.2f), 4.0f, false);
                 FurnishFourBedWard(g, gB, "P206", new Vector3(-4.0f, 4.0f, 19.2f), 4.0f, false);
@@ -183,8 +182,8 @@ namespace CTCC.Editor
             // 1F Partitions: Waiting Hall (z=-7.7..4.0), Central Clinic Corridor (x=-31.6..-28.4, z=4..20), Lab (z=20..27.7)
             AddInteriorPartition(g, "KB-1F Hall North", y1, 3.55f, true, 4.0f, -37.7f, -22.3f, doorCenter: -30.0f, doorWidth: 2.4f);
             AddInteriorPartition(g, "KB-1F Lab South", y1, 3.55f, true, 20.0f, -37.7f, -22.3f, doorCenter: -30.0f, doorWidth: 1.8f);
-            AddInteriorPartition(g, "KB-1F Corr W", y1, 3.55f, false, -31.6f, 4.0f, 20.0f, doorCenter: 12.0f, doorWidth: 1.4f);
-            AddInteriorPartition(g, "KB-1F Corr E", y1, 3.55f, false, -28.4f, 4.0f, 20.0f, doorCenter: 12.0f, doorWidth: 1.4f);
+            AddInteriorPartition(g, "KB-1F Corr W", y1, 3.55f, false, -31.6f, 4.0f, 20.0f, doorCenter: 12.0f, doorWidth: 1.4f, solid: true);
+            AddInteriorPartition(g, "KB-1F Corr E", y1, 3.55f, false, -28.4f, 4.0f, 20.0f, doorCenter: 12.0f, doorWidth: 1.4f, solid: true);
             foreach (float cz in new[] { 9.2f, 14.6f })
             {
                 AddInteriorPartition(g, $"KB-1F ClinicDivW {cz}", y1, 3.55f, true, cz, -37.7f, -31.6f);
@@ -205,6 +204,7 @@ namespace CTCC.Editor
                 // 1F Waiting Hall: Registration/Pharmacy Counter + Waiting Benches + Signs!
                 staticArchitecture.Add(PlaceBlenderModel("CTCC_PROP_PharmacyCounter", g, new Vector3(-33.4f, y1, 2.2f), 0f, pairRB: true, castShadows: false));
                 staticArchitecture.Add(PlaceBlenderModel("CTCC_PROP_PharmacyCounter", g, new Vector3(-25.2f, y1, -3.5f), 90f, pairRB: true, castShadows: false));
+                AddClosedPharmacy(wingReal, new Vector3(-25.2f, y1, -3.5f));
                 foreach (float bx in new[] { -34.2f, -30.0f })
                     foreach (float bz in new[] { -5.2f, -2.6f, -0.2f })
                         staticArchitecture.Add(PlaceBlenderModel("CTCC_LOC02_WaitingBench", g, new Vector3(bx, y1, bz), 180f, pairRB: true, castShadows: false));
@@ -224,7 +224,7 @@ namespace CTCC.Editor
                     float yaw = c.x < -30f ? 90f : -90f;
                     staticArchitecture.Add(PlaceBlenderPart("CTCC_PROP_OutpatientExamSet", "ExamCouch", g, c + new Vector3(c.x < -30f ? -1.4f : 1.4f, 0f, -1.1f), yaw, pairRB: true));
                     staticArchitecture.Add(PlaceBlenderPart("CTCC_PROP_OutpatientExamSet", "StepStool", g, c + new Vector3(c.x < -30f ? -0.6f : 0.6f, 0f, -1.1f), yaw, pairRB: true));
-                    staticArchitecture.Add(PlaceBlenderPart("CTCC_PROP_OutpatientExamSet", "PrivacyScreen", g, c + new Vector3(0f, 0f, 0.35f), yaw + 15f, pairRB: true));
+                    staticArchitecture.Add(PlaceBlenderPart("CTCC_PROP_OutpatientExamSet", "PrivacyScreen", g, c + new Vector3(c.x < -30f ? -0.38f : 0.38f, 0f, -0.35f), yaw, pairRB: true));
                     staticArchitecture.Add(PlaceBlenderModel("CTCC_LOC08_AdminDesk", g, c + new Vector3(0f, 0f, 1.45f), 0f, pairRB: true, castShadows: false));
                     staticArchitecture.Add(PlaceBlenderModel("CTCC_STAFF_NurseChair", g, c + new Vector3(0f, 0f, 2.05f), 180f, pairRB: true, castShadows: false));
                     staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_FluorescentFixture", g, c + new Vector3(0f, 3.45f, 0f), 90f, pairRB: true, castShadows: false));
@@ -234,7 +234,7 @@ namespace CTCC.Editor
                 staticArchitecture.Add(PlaceBlenderModel("CTCC_PROP_LabBenchSet", g, new Vector3(-35.0f, y1, 23.8f), -90f, pairRB: true, castShadows: false));
                 staticArchitecture.Add(PlaceBlenderModel("CTCC_PROP_LabBenchSet", g, new Vector3(-25.0f, y1, 23.8f), 90f, pairRB: true, castShadows: false));
                 staticArchitecture.Add(PlaceBlenderModel("CTCC_PROP_LabBenchSet", g, new Vector3(-30.0f, y1, 26.8f), 0f, pairRB: true, castShadows: false));
-                staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_FluorescentFixture", g, new Vector3(-30.0f, y1 + 3.45f, 23.8f), 0f, pairRB: true, castShadows: false));
+                MountFluorescentUnderBeam(g, new Vector3(-30.0f, ClinicalLabBeamY, ClinicalLabBeamZ), alongX: true);
 
                 // 2F Specialist Clinics & Corridor Lights
                 foreach (float cz in new[] { -4.4f, 2.1f, 8.7f, 15.3f, 21.4f })
@@ -264,23 +264,36 @@ namespace CTCC.Editor
             {
                 float fy = floors[f];
                 Surface($"KC-F{f + 1} Floor", new Vector3(35.0f, fy - 0.04f, 57.0f), new Vector3(25.6f, 0.10f, 21.6f), "FloorR", "FloorB", tile: 2.8f, isStatic: true, parent: g);
-                // North circulation corridor wall (z=63.2) separating 4 South Balcony Wards from spine corridor!
-                AddInteriorPartition(g, $"KC-F{f + 1} Corr S", fy, 3.62f, true, 63.0f, 22.3f, 44.2f, doorCenter: 35.0f, doorWidth: 2.4f);
-                foreach (float wx in new[] { 28.2f, 34.6f, 41.0f })
-                    AddInteriorPartition(g, $"KC-F{f + 1} WardDiv {wx}", fy, 3.62f, false, wx, 46.3f, 63.0f);
+                const float south = 46.38f, bedRoomEnd = 51.65f, corridor = 63f;
+                var edges = new[] { 22.30f, 27.92f, 33.54f, 39.16f, 44.78f };
+                foreach (float x in edges)
+                    AddInteriorPartition(g, $"KC-F{f + 1} WardDiv {x}", fy, 3.62f, false, x, south, corridor, solid: true);
+                AddInteriorPartition(g, "KC · Bậu cửa sổ Nam", fy, .56f, true, south, edges[0], edges[4], solid: true);
+                AddInteriorPartition(g, "KC · Bậu cửa sổ Bắc", fy, .57f, true, 67.86f, edges[0], edges[4], solid: true);
+                for (int ward = 0; ward < edges.Length - 1; ward++)
+                {
+                    float x0 = edges[ward], x1 = edges[ward + 1];
+                    string id = $"KC-F{f + 1}-W{ward + 1}";
+                    AddWardEntrance(g, id, fy, corridor, x0, x1);
+                    AddInteriorPartition(g, id + " · Vách đệm", fy, 3.62f, true, bedRoomEnd, x0, x1,
+                        (x0 + x1) * .5f, 1.46f, solid: true);
+                    if (art)
+                    {
+                        FurnishMeasuredWard(g, gB, id, fy, Rect.MinMaxRect(x0 + .08f, south + .08f, x1 - .08f, bedRoomEnd - .08f));
+                        AddWardWC(g, id + " · WC", new Vector3(x1 - 1.27f, fy, 52.75f), 0f, 2.30f, 2.30f);
+                        staticArchitecture.Add(PlaceBlenderModel("CTCC_LOC02_WaitingBench", g,
+                            new Vector3(x0 + .67f, fy, 57.71f), -90f, pairRB: true, castShadows: false));
+                    }
+                }
 
                 if (art)
                 {
-                    // 4 South-balcony 4-bed wards per floor visible cleanly through glazed balcony doors & windows!
-                    FurnishFourBedWard(g, gB, $"KC_F{f + 1}_W1", new Vector3(25.2f, fy, 52.8f), fy, true);
-                    FurnishFourBedWard(g, gB, $"KC_F{f + 1}_W2", new Vector3(31.4f, fy, 52.8f), fy, true);
-                    FurnishFourBedWard(g, gB, $"KC_F{f + 1}_W3", new Vector3(37.8f, fy, 52.8f), fy, true);
-                    FurnishFourBedWard(g, gB, $"KC_F{f + 1}_W4", new Vector3(44.2f, fy, 52.8f), fy, true);
-
-                    // Floor Nursing Station in North spine corridor
-                    staticArchitecture.Add(PlaceBlenderModel("CTCC_LOC08_AdminDesk", g, new Vector3(35.0f, fy, 65.4f), 180f, pairRB: true, castShadows: false));
-                    staticArchitecture.Add(PlaceBlenderModel("CTCC_STAFF_NurseChair", g, new Vector3(35.0f, fy, 66.2f), 0f, pairRB: true, castShadows: false));
-                    staticArchitecture.Add(PlaceBlenderModel("CTCC_STAFF_WallMedCabinet", g, new Vector3(37.6f, fy + 1.55f, 67.6f), 180f, pairRB: true, castShadows: false));
+                    // Keep the nursing bay on the north side of the stretcher route.
+                    staticArchitecture.Add(PlaceBlenderModel("CTCC_LOC08_AdminDesk", g, new Vector3(35.0f, fy, 66.85f), 180f, pairRB: true, castShadows: false));
+                    Box("KC · Va chạm bàn điều dưỡng", new Vector3(35f, fy + .43f, 66.85f), new Vector3(1.32f, .86f, .65f),
+                        Mat("Wood"), g, solid: true).GetComponent<Renderer>().enabled = false;
+                    staticArchitecture.Add(PlaceBlenderModel("CTCC_STAFF_NurseChair", g, new Vector3(35.0f, fy, 67.53f), 0f, pairRB: true, castShadows: false));
+                    staticArchitecture.Add(PlaceBlenderModel("CTCC_STAFF_WallMedCabinet", g, new Vector3(36.12f, fy + 1.55f, 67.68f), 0f, pairRB: true, castShadows: false));
                     staticArchitecture.Add(PlaceBlenderModel("CTCC_STAFF_BedStatusBoard", g, new Vector3(32.5f, fy + 1.65f, 67.6f), 0f, pairRB: true, castShadows: false));
                 }
                 Lamp($"KC-F{f + 1} Ward Hall B", LightType.Point, new Vector3(35.0f, fy + 3.1f, 54.0f), 4.6f, 20f, new Color(0.86f, 0.96f, 0.87f), gB);
@@ -314,9 +327,12 @@ namespace CTCC.Editor
             // Functional Room Partitions inside K-D:
             //   Observation Ward (West: x=18.3..24.4) | Trauma Bay (Center: x=24.4..35.4, z=14.3..27.4)
             //   Minor Surgery (North-Center: x=24.4..35.4, z=27.4..31.7) | X-Ray & Darkroom (SE/NE: x=35.4..42.7)
-            AddInteriorPartition(g, "KD Obs Wall E", y, 3.95f, false, 24.4f, 14.3f, 31.7f, doorCenter: 22.5f, doorWidth: 2.4f);
-            AddInteriorPartition(g, "KD MinorSurg S", y, 3.95f, true, 27.4f, 24.4f, 35.4f, doorCenter: 30.0f, doorWidth: 1.6f);
-            AddInteriorPartition(g, "KD XRay W", y, 3.95f, false, 35.4f, 14.3f, 19.2f, doorCenter: 16.8f, doorWidth: 1.4f);
+            AddInteriorPartition(g, "KD Obs Wall E", y, 3.95f, false, 24.4f, 14.3f, 31.7f, doorCenter: 22.5f, doorWidth: 2.4f, solid: true);
+            AddInteriorPartition(g, "KD Obs Wall W", y, 3.95f, false, 18.28f, 14.3f, 31.7f, doorCenter: 18.02f, doorWidth: 1.64f, solid: true);
+            AddInteriorPartition(g, "KD Obs South sill", y, .56f, true, 14.30f, 18.28f, 24.4f, solid: true);
+            AddInteriorPartition(g, "KD Obs · Phần vệ sinh", y, 3.95f, true, 27.4f, 18.28f, 24.4f, 21.4f, 1.38f, solid: true);
+            AddInteriorPartition(g, "KD MinorSurg S", y, 3.95f, true, 27.4f, 24.4f, 35.4f, doorCenter: 30.0f, doorWidth: 1.6f, solid: true);
+            AddInteriorPartition(g, "KD XRay W", y, 3.95f, false, 35.4f, 14.3f, 19.2f, doorCenter: 16.8f, doorWidth: 1.4f, solid: true);
             AddInteriorPartition(g, "KD XRay N", y, 3.95f, true, 19.2f, 35.4f, 42.7f);
             AddInteriorPartition(g, "KD Darkroom W", y, 3.95f, false, 35.4f, 26.8f, 31.7f, doorCenter: 29.2f, doorWidth: 1.2f);
             AddInteriorPartition(g, "KD Darkroom S", y, 3.95f, true, 26.8f, 35.4f, 42.7f);
@@ -350,13 +366,14 @@ namespace CTCC.Editor
                 staticArchitecture.Add(PlaceBlenderPart("CTCC_PROP_OutpatientExamSet", "PrivacyScreen", g, new Vector3(28.0f, y, 19.6f), 90f, pairRB: true));
 
                 // KD-03 4-Bed Emergency Observation Ward (x=18.3..24.4)
-                FurnishFourBedWard(g, gB, "KD_Obs", new Vector3(21.2f, y, 22.8f), y, true);
+                FurnishMeasuredWard(g, gB, "KD-103 · Lưu cấp cứu", y, Rect.MinMaxRect(18.36f, 14.38f, 24.32f, 27.32f), minPerBed: 15f);
+                AddWardWC(g, "KD · WC lưu cấp cứu", new Vector3(21.4f, y, 28.09f), 0f, 2.28f, 2.29f);
 
                 // KD-04 Minor Surgery & Cast Room (x=24.5..35.3, z=27.5..31.7)
                 staticArchitecture.Add(PlaceBlenderPart("CTCC_PROP_OutpatientExamSet", "ExamCouch", g, new Vector3(28.5f, y, 29.8f), 0f, pairRB: true));
                 staticArchitecture.Add(PlaceBlenderModel("CTCC_LOC04_ExamLamp", g, new Vector3(28.5f, y + 3.92f, 29.8f), 0f, pairRB: true, castShadows: false));
                 staticArchitecture.Add(PlaceBlenderModel("CTCC_PROP_InstrumentTrolley", g, new Vector3(30.4f, y, 29.8f), 15f, pairRB: true, castShadows: false));
-                staticArchitecture.Add(PlaceBlenderModel("CTCC_STAFF_WallMedCabinet", g, new Vector3(33.2f, y + 1.48f, 31.65f), 180f, pairRB: true, castShadows: false));
+                staticArchitecture.Add(PlaceBlenderModel("CTCC_STAFF_WallMedCabinet", g, new Vector3(35.28f, y + 1.54f, 30.88f), 90f, pairRB: true, castShadows: false));
 
                 // KD-05 Diagnostic X-Ray Machine & Lead Control Screen (x=35.5..42.7, z=14.3..19.1) + Darkroom
                 staticArchitecture.Add(PlaceBlenderModel("CTCC_PROP_XRayMachine", g, new Vector3(38.8f, y, 16.6f), 0f, pairRB: true, castShadows: false));
@@ -423,8 +440,8 @@ namespace CTCC.Editor
 
                 // 2F Hospital Morning Briefing Hall (Hội trường Giao ban: Podium + Curtain Banner + 5 Rows x 3 Benches!)
                 staticArchitecture.Add(PlaceBlenderPart("CTCC_PROP_BriefingPodium", "Podium", g, new Vector3(-30.6f, y2 + 0.36f, 54.4f), 0f, pairRB: true));
-                staticArchitecture.Add(PlaceBlenderPart("CTCC_PROP_BriefingPodium", "BannerFrame", g, new Vector3(-33.0f, y2 + 0.36f, 57.1f), 0f, pairRB: true));
-                Sign("KE Briefing Hall Sign", "Sign_KE_BriefingHall", new Vector3(-33.0f, y2 + 2.95f, 57.32f), Vector3.back, new Vector2(3.6f, 0.72f), g, metalBacking: true);
+                staticArchitecture.Add(PlaceBlenderPart("CTCC_PROP_BriefingPodium", "BannerFrame", g, new Vector3(-33.0f, y2 + 0.36f, 57.24f), 0f, pairRB: true));
+                Sign("KE Briefing Hall Sign", "Sign_KE_BriefingHall", new Vector3(-33.0f, y2 + 3.24f, 57.05f), Vector3.back, new Vector2(3.6f, 0.68f), g, metalBacking: true);
                 for (int row = 0; row < 5; row++)
                 {
                     float rz = 43.4f + row * 1.95f;

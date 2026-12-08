@@ -29,6 +29,17 @@ namespace CTCC
         WingBDoor = 2
     }
 
+    public enum DetectionAlertReason
+    {
+        None = 0,
+        DirectSight = 1,
+        FlashlightBeam = 2,
+        RunningFootsteps = 3,
+        DoorNoise = 4,
+        OrderlyPath = 5,
+        HeavyBreathing = 6
+    }
+
     /// <summary>
     /// Regional AI controller for Ca Trực Cuối Cùng (TASK011-A..E, Core 02 §4.2, Core 06 §03).
     /// Cleanly separates three canonical roles without cross-floor/in-sight actor teleporting:
@@ -131,6 +142,43 @@ namespace CTCC
             new(3.3f, -3.4f, 41.15f)
         };
 
+        private static readonly string[] ServiceRoundAnchors =
+        {
+            SceneAnchorIds.AiB1Serv0, SceneAnchorIds.AiB1Serv1,
+            SceneAnchorIds.AiB1Serv2, SceneAnchorIds.AiB1Serv3
+        };
+
+        private static readonly string[] Ch05ServiceRoundAnchors =
+        {
+            SceneAnchorIds.AiB1Ch05_0, SceneAnchorIds.AiB1Ch05_1,
+            SceneAnchorIds.AiB1Ch05_2, SceneAnchorIds.AiB1Ch05_3,
+            SceneAnchorIds.AiB1Ch05_4, SceneAnchorIds.AiB1Ch05_5,
+            SceneAnchorIds.AiB1Ch05_6, SceneAnchorIds.AiB1Ch05_7
+        };
+
+        private static readonly string[] MorgueTraceAnchors =
+        {
+            SceneAnchorIds.AiMorgueTrace0, SceneAnchorIds.AiMorgueTrace1
+        };
+
+        private Vector3 ResolveAnchorOr(string anchorId, Vector3 fallback) =>
+            scene != null && scene.TryGetAnchor(anchorId, out var pos, out _) ? pos : fallback;
+
+        private Vector3 ResolveOrderlyStopPos(OrderlyWaypoint stop) => stop.Stop switch
+        {
+            OrderlyStop.Corridor => ResolveAnchorOr(SceneAnchorIds.AiOrdCorridor, stop.Position),
+            OrderlyStop.Pharmacy => ResolveAnchorOr(SceneAnchorIds.AiOrdPharmacy, stop.Position),
+            OrderlyStop.WingBDoor => ResolveAnchorOr(SceneAnchorIds.AiOrdWingBDoor, stop.Position),
+            _ => stop.Position
+        };
+
+        private Vector3 ResolveMorgueTracePoint(int index)
+        {
+            int i = Mathf.Abs(index) % MorgueTrace.Length;
+            return ResolveAnchorOr(MorgueTraceAnchors[i], MorgueTrace[i]);
+        }
+
+        // AP02..AP11 are universal Safe Pads; AP12 (LOC11) becomes safe strictly in CH06-B1 (x > 10.6f) & CH07, while AP13 (LOC12) is Hunter-free in CH08.
         private static readonly string[] SafePads = { "AP02", "AP04", "AP05", "AP06", "AN03", "AP07", "AP08", "AP09", "AP10", "AP11" };
 
         private HospitalScene scene;
@@ -138,6 +186,43 @@ namespace CTCC
         private FirstPerson player;
         private HospitalUI ui;
         private PhysicalInspector inspector;
+        private HorrorExperienceDirector horrorDirector;
+        private Func<string, string> barkLookup;
+        private float nextPatrolBarkAt;
+        public string LastBarkId { get; private set; } = "";
+        public int BarksDeliveredCount { get; private set; }
+        public bool LastTickTorchExposed { get; private set; }
+        public bool LastTickShadowConcealed { get; private set; }
+        public DetectionAlertReason LastAlertReason { get; private set; } = DetectionAlertReason.None;
+        public int SafeZoneThresholdStareCount { get; private set; }
+        public int SafeZoneHandleRattleCount { get; private set; }
+        public int HunterDoorInspectCount { get; private set; }
+        public int BreathHoldEvadeCount { get; private set; }
+        public bool IsPerformingThresholdStare => currentState == OrderlyState.Return && safeZoneStareTimer > 0f;
+        public bool IsInspectingDoor => doorInspectTimer > 0f;
+
+        public void SetHorrorDirector(HorrorExperienceDirector director, Func<string, string> lookupBark)
+        {
+            horrorDirector = director;
+            barkLookup = lookupBark;
+        }
+
+        private string ResolveBark(string barkId, string fallback)
+        {
+            string copy = barkLookup?.Invoke(barkId);
+            return !string.IsNullOrWhiteSpace(copy) ? copy : fallback;
+        }
+
+        private void EmitSpatialBark(string barkId, string speaker, string fallback, Vector3 at, bool essential)
+        {
+            string copy = ResolveBark(barkId, fallback);
+            if (string.IsNullOrWhiteSpace(copy)) return;
+            LastBarkId = barkId;
+            BarksDeliveredCount++;
+            string dir = scene?.atmosphere?.DirectionTo(at) ?? "hành lang";
+            string cuePrefix = activeRole == AIRole.Orderly ? "Tiếng xe thuốc" : "Tiếng chùm chìa khóa";
+            ui?.Caption($"[{cuePrefix} · {dir}] {speaker}: “{copy}”", essential ? 3.8f : 3.4f, essential);
+        }
 
         private AIRole activeRole = AIRole.None;
         private CharacterActor activeActor;
@@ -156,9 +241,18 @@ namespace CTCC
         private bool suspiciousFromHearing;
         private Vector3 stimulusPosition;
         private Vector3 lastSeenPosition;
+        private Vector3 lastSeenVelocityDir;
         private Vector3 searchSweepTarget;
         private bool hasSearchSweepTarget;
         private int searchSweepSteps;
+        private float patrolDwellTimer;
+        private float safeZoneStareTimer;
+        private bool safeZoneRattlePlayed;
+        private Vector3 safeZoneStarePos;
+        private float doorInspectTimer;
+        private float nextDoorInspectAt;
+        private Vector3 doorInspectTarget;
+        private float nextBreathEvadeAt;
 
         private NavMeshPath navPath;
         private Vector3[] corners = Array.Empty<Vector3>();
@@ -220,6 +314,27 @@ namespace CTCC
             returnCooldownUntil = 0f;
             spokeCh03Warning = false;
             unrecordedCaptioned = false;
+            nextPatrolBarkAt = Time.unscaledTime + 18f;
+            LastTickTorchExposed = false;
+            LastTickShadowConcealed = false;
+            LastAlertReason = DetectionAlertReason.None;
+            patrolDwellTimer = 0f;
+            safeZoneStareTimer = 0f;
+            safeZoneRattlePlayed = false;
+            doorInspectTimer = 0f;
+            nextDoorInspectAt = 0f;
+            nextBreathEvadeAt = 0f;
+            lastSeenVelocityDir = Vector3.zero;
+        }
+
+        internal bool TryTriggerDoorInspectForQA(string doorId)
+        {
+            if (scene?.interactables == null) return false;
+            if (!scene.interactables.OpenDoorFromAi(doorId, 0.72f, scene.atmosphere)) return false;
+            HunterDoorInspectCount++;
+            doorInspectTimer = 2.4f;
+            nextDoorInspectAt = Time.unscaledTime + 9.0f;
+            return true;
         }
 
         public void OnZoneUnregistering(ZoneRegion zone)
@@ -227,9 +342,9 @@ namespace CTCC
             if (zone == null) return;
             if (activeActor != null && (zone.gatekeeperActor == activeActor || zone.orderlyActor == activeActor))
                 DeactivatePrimary();
-            else if (zone.zoneId == "LOC05" && (activeFloorKey is ("CH03-L3" or "CH05-L3") || activeRole == AIRole.Orderly))
+            else if (zone.zoneId == "LOC05" && (activeFloorKey is ("CH03-L3" or "CH05-L3" or "CH06-L3") || activeRole == AIRole.Orderly))
                 DeactivatePrimary();
-            else if (zone.zoneId == "LOC09" && activeFloorKey is ("CH04-B1" or "CH05-B1"))
+            else if (zone.zoneId == "LOC09" && activeFloorKey is ("CH04-B1" or "CH05-B1" or "CH06-B1"))
                 DeactivatePrimary();
 
             if (zone.zoneId == "LOC09" || (zone.unrecordedActor != null && scene?.UnrecordedActor == zone.unrecordedActor))
@@ -280,6 +395,22 @@ namespace CTCC
                     nextFloorKey = "CH05-L3";
                 }
             }
+            else if (state.layer == Reality.R && state.chapter == "CH06" &&
+                state.Happened(ChapterSix.EvAlertB06) && !state.Happened(ChapterSix.EvG06Opened) && player != null)
+            {
+                // Core 04 CH06 B06: PA AS-05-00 chase from Floor 3 down through B1 — breaks off cleanly at AP12 (LOC11)!
+                if (player.Feet.y > 6.2f && scene.HasZone("LOC05"))
+                {
+                    nextRole = AIRole.Hunter;
+                    nextFloorKey = "CH06-L3";
+                }
+                else if (player.Feet.y < -2.4f && scene.HasZone("LOC09"))
+                {
+                    nextRole = AIRole.Hunter;
+                    nextFloorKey = "CH06-B1";
+                }
+            }
+            // Core 04 CH07 (PZ10) & CH08 (LOC12): Strictly ZERO Hunter/Orderly pursuit!
 
             if (nextRole == AIRole.None)
             {
@@ -328,6 +459,9 @@ namespace CTCC
             suspiciousFromHearing = false;
             hasSearchSweepTarget = false;
             searchSweepSteps = 0;
+            patrolDwellTimer = 0f;
+            safeZoneStareTimer = 0f;
+            lastSeenVelocityDir = Vector3.zero;
             InvalidatePath();
 
             int chosenIndex = PickSafeSpawnWaypointIndex(nextRole, nextFloorKey);
@@ -445,13 +579,13 @@ namespace CTCC
                 unrecordedAlpha = 0.05f;
                 ghost.gameObject.SetActive(true);
                 ghost.ReducedMotion = state.settings.reduceMotion;
-                ghost.transform.SetPositionAndRotation(MorgueTrace[0], Quaternion.Euler(0f, 90f, 0f));
+                ghost.transform.SetPositionAndRotation(ResolveMorgueTracePoint(0), Quaternion.Euler(0f, 90f, 0f));
                 ghost.PlayAction("GK_StalkWalk", 0.20f, restart: true);
                 ghost.SetApparitionAlpha(unrecordedAlpha);
                 if (!unrecordedCaptioned)
                 {
                     unrecordedCaptioned = true;
-                    ui?.Caption("[Dư ảnh mờ của bệnh nhân Khu C lướt qua phía bắc nhà xác — vô hại, không truy đuổi.]", 4.5f, false);
+                    ui?.Caption("[Một bóng dáng mờ nhạt lướt chậm dọc cuối nhà xác rồi lặng lẽ tan vào hơi lạnh.]", 4.5f, false);
                 }
             }
         }
@@ -517,6 +651,7 @@ namespace CTCC
             if (Vector3.Distance(agentPos, worldPos) <= radius)
             {
                 DoorNoiseHeardCount++;
+                LastAlertReason = DetectionAlertReason.DoorNoise;
                 stimulusPosition = worldPos;
                 suspiciousFromHearing = true;
                 TransitionTo(OrderlyState.Suspicious, 0.65f);
@@ -591,7 +726,7 @@ namespace CTCC
             }
 
             Vector3 pos = ghost.transform.position;
-            Vector3 dest = MorgueTrace[unrecordedTargetIdx % MorgueTrace.Length];
+            Vector3 dest = ResolveMorgueTracePoint(unrecordedTargetIdx);
             if ((dest - pos).sqrMagnitude <= 0.16f * 0.16f)
             {
                 unrecordedHalfLaps++;
@@ -631,6 +766,9 @@ namespace CTCC
             bool seesPlayer = !playerSafe && CheckLineOfSight(agentPos, agentFwd, playerFeet, OrderlySightRange) &&
                 Vector3.Distance(agentPos, playerFeet) <= OrderlyInterceptRange;
 
+            float ordDist = Vector3.Distance(agentPos, playerFeet);
+            horrorDirector?.NotifyAiThreat(1f - Mathf.InverseLerp(2.0f, 12.0f, ordDist), currentState, AIRole.Orderly, false);
+
             if (seesPlayer && currentState == OrderlyState.Patrol)
             {
                 sightTimer += dt;
@@ -638,10 +776,11 @@ namespace CTCC
                 if (sightTimer >= 0.35f)
                 {
                     WarningCount++;
+                    LastAlertReason = DetectionAlertReason.OrderlyPath;
                     TransitionTo(OrderlyState.Suspicious, PreChaseWarningSeconds);
                     scene.atmosphere?.From("trolleyRoll", agentPos + Vector3.up * 0.9f);
-                    string dir = scene.atmosphere?.DirectionTo(agentPos) ?? "phía hành lang";
-                    ui?.Caption($"[Xe thuốc dừng lại · {dir} — Cảnh báo 2 giây. Lùi lại hoặc chờ xe rẽ về quầy thuốc.]", 3.2f, true);
+                    EmitSpatialBark("BARK-ORD-01", "Người Điều Dưỡng",
+                        "Khu vực đang cấp phát theo lịch. Đề nghị anh lùi khỏi hành lang.", agentPos, essential: true);
                 }
             }
             else if (!seesPlayer)
@@ -673,11 +812,17 @@ namespace CTCC
                             InvalidatePath();
                         }
                     }
-                    else if (MoveAlongNavMesh(actor, stop.Position, OrderlySpeed, dt))
+                    else if (MoveAlongNavMesh(actor, ResolveOrderlyStopPos(stop), OrderlySpeed, dt))
                     {
                         waitingAtStop = true;
                         stateTimer = stop.DwellSeconds;
                         StandStill(actor);
+                        if (Time.unscaledTime >= nextPatrolBarkAt && ordDist < 13.5f)
+                        {
+                            nextPatrolBarkAt = Time.unscaledTime + 28f;
+                            EmitSpatialBark("BARK-ORD-02", "Người Điều Dưỡng",
+                                "Kiểm tra đủ ba điểm trực. Không tự ý đổi lịch buồng.", agentPos, essential: false);
+                        }
                     }
                     break;
 
@@ -711,7 +856,7 @@ namespace CTCC
                 case OrderlyState.Return:
                 default:
                     // Orderly NEVER chases or searches; Return smoothly rejoins the next scheduled stop.
-                    if (MoveAlongNavMesh(actor, stop.Position, OrderlySpeed, dt) || stateTimer <= 0f)
+                    if (MoveAlongNavMesh(actor, ResolveOrderlyStopPos(stop), OrderlySpeed, dt) || stateTimer <= 0f)
                         TransitionTo(OrderlyState.Patrol, 0f);
                     break;
             }
@@ -750,17 +895,32 @@ namespace CTCC
             Vector3 agentPos = actor.transform.position;
             Vector3 agentFwd = actor.transform.forward;
             Vector3 playerFeet = player.Feet;
-            bool inMorgueRefuge = activeFloorKey is ("CH04-B1" or "CH05-B1") &&
-                (playerFeet.x < 4.45f || (activeFloorKey == "CH05-B1" && playerFeet.z > 44.75f));
+            bool inMorgueRefuge = activeFloorKey is ("CH04-B1" or "CH05-B1" or "CH06-B1") &&
+                (playerFeet.x < 4.45f || (activeFloorKey is ("CH05-B1" or "CH06-B1") && playerFeet.z > 44.75f) ||
+                 (activeFloorKey == "CH06-B1" && playerFeet.x > 10.6f));
             bool playerSafe = IsInSafeZone(playerFeet, scene) || inMorgueRefuge || Time.unscaledTime < graceUntil;
 
-            // Safe-zone non-intrusion rule & Story Mode immediate breakoff (TASK011-E).
+            // Safe-zone non-intrusion rule & Story Mode immediate breakoff (TASK011-E),
+            // upgraded with DEC-V42-DESIGN-NARR-01 Safe-Zone Threshold Stare (psychologically haunts the safe pad while remaining 100% fair/immune!).
             if ((playerSafe || state.settings.storyMode) && currentState == OrderlyState.Chase)
             {
                 sightTimer = 0f;
                 loseSightTimer = 0f;
                 returnCooldownUntil = Time.unscaledTime + ReturnCooldownSeconds;
-                TransitionTo(OrderlyState.Return, 5.0f);
+                if ((GetPatrolPoint(patrolIndex) - agentPos).sqrMagnitude <= 0.64f)
+                    patrolIndex = (patrolIndex + 1) % GetPatrolPointCount();
+                TransitionTo(OrderlyState.Return, playerSafe && !state.settings.storyMode ? 6.5f : 5.0f);
+                if (playerSafe && !state.settings.storyMode)
+                {
+                    safeZoneStareTimer = 3.20f;
+                    safeZoneRattlePlayed = false;
+                    safeZoneStarePos = playerFeet;
+                    SafeZoneThresholdStareCount++;
+                    scene.atmosphere?.From("keyJingle", agentPos + Vector3.up * 1.0f, 0.70f);
+                    horrorDirector?.TriggerFlashlightEmiSag(0.56f, 1.05f);
+                    EmitSpatialBark("BARK-GK-05", "Kẻ Giữ Cửa",
+                        "Mọi thứ vẫn khớp biên bản. Không có gì ở đây cả.", agentPos, essential: false);
+                }
             }
             else if (playerSafe && currentState == OrderlyState.Suspicious &&
                 (!suspiciousFromHearing || IsInSafeZone(stimulusPosition, scene)))
@@ -769,21 +929,37 @@ namespace CTCC
                 TransitionTo(OrderlyState.Return, 4.0f);
             }
 
-            // 1. Vision perception (<= 12m, 100deg FOV, SolidMask occlusion, 0.70s accumulation)
-            bool seesPlayer = !playerSafe && CheckLineOfSight(agentPos, agentFwd, playerFeet, SightRange);
+            // 1. Vision perception (<= 12m base / 15.5m flashlight exposed / 6.5m shadow-concealed beside cover in darkness)
+            bool torchExposed = !playerSafe && player.IsShiningTorchAt(agentPos + Vector3.up * 1.45f, 15.8f);
+            bool shadowConcealed = !playerSafe && !torchExposed && player.IsShadowConcealed;
+            LastTickTorchExposed = torchExposed;
+            LastTickShadowConcealed = shadowConcealed;
+            float effectiveSightRange = torchExposed ? 15.5f : (shadowConcealed ? 6.5f : SightRange);
+            bool seesPlayer = !playerSafe && CheckLineOfSight(agentPos, agentFwd, playerFeet, effectiveSightRange);
+
+            float hunterDist = Vector3.Distance(agentPos, playerFeet);
+            horrorDirector?.NotifyAiThreat(1f - Mathf.InverseLerp(2.2f, 16.5f, hunterDist), currentState, AIRole.Hunter, false);
+
             if (seesPlayer)
             {
-                sightTimer += dt;
+                // Flashlight beam accelerates detection (1.35x); shadow concealment against cover slows it to 0.55x!
+                float sightRate = torchExposed ? 1.35f : (shadowConcealed ? 0.55f : (!player.IsTorchOn && playerCrouching ? 0.72f : 1.0f));
+                sightTimer += dt * sightRate;
                 stimulusPosition = playerFeet;
                 lastSeenPosition = playerFeet;
+                Vector3 vel = player.Velocity;
+                vel.y = 0f;
+                if (vel.sqrMagnitude > 0.25f) lastSeenVelocityDir = vel.normalized;
                 loseSightTimer = 0f;
                 if (currentState is OrderlyState.Patrol or OrderlyState.Investigate or OrderlyState.Search or OrderlyState.Return)
                 {
                     if (sightTimer >= SightAccumulationSeconds && !InReturnCooldown)
                     {
                         suspiciousFromHearing = false;
+                        LastAlertReason = torchExposed ? DetectionAlertReason.FlashlightBeam : DetectionAlertReason.DirectSight;
                         WarningCount++;
                         TransitionTo(OrderlyState.Suspicious, PreChaseWarningSeconds);
+                        horrorDirector?.TriggerFlashlightEmiSag(0.48f, 0.75f);
                         EmitHunterWarningCue(agentPos, hearingAlert: false, state, lineLookup);
                     }
                 }
@@ -794,11 +970,37 @@ namespace CTCC
                 if (currentState == OrderlyState.Chase) loseSightTimer += dt;
             }
 
-            // 2. Hearing perception (same floor only, occluded 0.5x, walk 3m / crouch 1.5m / run 9m)
-            if (!playerSafe && playerMoving && currentState is OrderlyState.Patrol or OrderlyState.Return &&
+            // 2. Hearing perception (same floor only, occluded 0.5x, walk 3m / crouch 1.5m / run 9m; exhausted breathing +1.5m)
+            // P2-3: Close-range audible heavy breathing in darkness (<= 2.85m) alerts Hunter unless holding breath!
+            if (!playerSafe && !state.settings.storyMode && playerCrouching && !player.IsTorchOn &&
+                hunterDist <= 2.85f && Mathf.Abs(agentPos.y - playerFeet.y) <= FloorIsolationMaxDeltaY &&
+                currentState is (OrderlyState.Patrol or OrderlyState.Investigate or OrderlyState.Search or OrderlyState.Return))
+            {
+                if (player.IsHoldingBreath)
+                {
+                    if (Time.unscaledTime >= nextBreathEvadeAt)
+                    {
+                        BreathHoldEvadeCount++;
+                        nextBreathEvadeAt = Time.unscaledTime + 4.0f;
+                    }
+                }
+                else if (player.IsBreathingAudibly && !InReturnCooldown)
+                {
+                    stimulusPosition = playerFeet;
+                    suspiciousFromHearing = true;
+                    LastAlertReason = DetectionAlertReason.HeavyBreathing;
+                    TransitionTo(OrderlyState.Suspicious, 0.75f);
+                    EmitHunterWarningCue(agentPos, hearingAlert: true);
+                }
+            }
+
+            if (!playerSafe && (playerMoving || (player.StaminaRatio < 0.20f && !player.IsHoldingBreath)) && currentState is OrderlyState.Patrol or OrderlyState.Return &&
                 Mathf.Abs(agentPos.y - playerFeet.y) <= FloorIsolationMaxDeltaY)
             {
-                float radius = playerRunning ? NoiseRunRadius : playerCrouching ? NoiseCrouchRadius : NoiseWalkRadius;
+                float radius = playerMoving
+                    ? (playerRunning ? NoiseRunRadius : playerCrouching ? NoiseCrouchRadius : NoiseWalkRadius)
+                    : 0f;
+                if (player.StaminaRatio < 0.20f && !player.IsHoldingBreath) radius = Mathf.Max(radius, 3.0f) + 1.5f;
                 bool occluded = Physics.Linecast(agentPos + Vector3.up * 1.4f, playerFeet + Vector3.up * 1.0f,
                     HospitalScene.SolidMask, QueryTriggerInteraction.Ignore);
                 if (occluded) radius *= 0.5f;
@@ -806,8 +1008,36 @@ namespace CTCC
                 {
                     stimulusPosition = playerFeet;
                     suspiciousFromHearing = true;
+                    LastAlertReason = player.StaminaRatio < 0.20f && !playerMoving
+                        ? DetectionAlertReason.HeavyBreathing
+                        : DetectionAlertReason.RunningFootsteps;
                     TransitionTo(OrderlyState.Suspicious, 0.65f);
                     EmitHunterWarningCue(agentPos, hearingAlert: true);
+                }
+            }
+
+            // P2-3: Active Hunter physical door-inspection pause (creaks open closed door & scans doorway 2.4s)
+            if (doorInspectTimer > 0f && currentState is (OrderlyState.Investigate or OrderlyState.Search))
+            {
+                doorInspectTimer = Mathf.Max(0f, doorInspectTimer - dt);
+                FaceTarget(actor, doorInspectTarget, dt * 220f);
+                if (actor.ActiveActionName != "GK_InspectReach")
+                    actor.PlayAction("GK_InspectReach", 0.20f);
+                return;
+            }
+            if (currentState is (OrderlyState.Investigate or OrderlyState.Search) &&
+                Time.unscaledTime >= nextDoorInspectAt && scene?.interactables != null &&
+                scene.interactables.TryFindNearestClosedDoor(agentPos, 2.15f, out var closedDoorId, out var closedDoorPos))
+            {
+                if (scene.interactables.OpenDoorFromAi(closedDoorId, 0.72f, scene.atmosphere))
+                {
+                    HunterDoorInspectCount++;
+                    doorInspectTimer = 2.4f;
+                    doorInspectTarget = closedDoorPos;
+                    nextDoorInspectAt = Time.unscaledTime + 9.0f;
+                    if (state.settings.sfxCaptions)
+                        ui?.Caption("[Cánh cửa hành lang khẽ kẽo kẹt mở ra — có bóng người dừng lại rọi nhìn vào trong.]", 4.0f, false);
+                    return;
                 }
             }
 
@@ -816,9 +1046,28 @@ namespace CTCC
             switch (currentState)
             {
                 case OrderlyState.Patrol:
-                    Vector3 wp = GetPatrolPoint(patrolIndex);
-                    if (MoveAlongNavMesh(actor, wp, PatrolSpeed, dt))
-                        patrolIndex = (patrolIndex + 1) % GetPatrolPointCount();
+                    if (patrolDwellTimer > 0f)
+                    {
+                        // Natural listening/scanning pause at patrol corner (keys stop jingling while Hunter scans!)
+                        patrolDwellTimer = Mathf.Max(0f, patrolDwellTimer - dt);
+                        StandStill(actor);
+                        actor.transform.Rotate(0f, Mathf.Sin(Time.unscaledTime * 1.95f) * 32f * dt, 0f);
+                    }
+                    else
+                    {
+                        Vector3 wp = GetPatrolPoint(patrolIndex);
+                        if (MoveAlongNavMesh(actor, wp, PatrolSpeed, dt))
+                        {
+                            patrolIndex = (patrolIndex + 1) % GetPatrolPointCount();
+                            patrolDwellTimer = 1.45f;
+                        }
+                    }
+                    if (Time.unscaledTime >= nextPatrolBarkAt && hunterDist < 14.5f && hunterDist > 2.5f)
+                    {
+                        nextPatrolBarkAt = Time.unscaledTime + 26f;
+                        EmitSpatialBark("BARK-GK-01", "Kẻ Giữ Cửa",
+                            "Hết giờ trực rồi. Hành lang này không còn ai.", agentPos, essential: false);
+                    }
                     break;
 
                 case OrderlyState.Suspicious:
@@ -831,10 +1080,15 @@ namespace CTCC
                         {
                             loseSightTimer = 0f;
                             TransitionTo(OrderlyState.Chase, 12.0f);
+                            horrorDirector?.NotifyPeakEvent("AI_HUNTER_CHASE", 0.92f, aftermathSeconds: 34f, triggerDeadAir: false, emiSag: true);
+                            EmitSpatialBark("BARK-GK-04", "Kẻ Giữ Cửa",
+                                "Anh đang đi quá giới hạn bàn giao rồi!", agentPos, essential: true);
                         }
                         else
                         {
                             TransitionTo(OrderlyState.Investigate, 6.0f);
+                            EmitSpatialBark("BARK-GK-03", "Kẻ Giữ Cửa",
+                                "Cửa kho đã niêm phong. Đừng lục lại giấy tờ cũ.", agentPos, essential: false);
                         }
                     }
                     break;
@@ -886,11 +1140,30 @@ namespace CTCC
                     if (stateTimer <= 0f)
                     {
                         returnCooldownUntil = Time.unscaledTime + ReturnCooldownSeconds;
+                        EmitSpatialBark("BARK-GK-05", "Kẻ Giữ Cửa",
+                            "Mọi thứ vẫn khớp biên bản. Không có gì ở đây cả.", agentPos, essential: false);
                         TransitionTo(OrderlyState.Return, 7.0f);
                     }
                     break;
 
                 case OrderlyState.Return:
+                    if (safeZoneStareTimer > 0f)
+                    {
+                        // P2-3 Safe-Zone Threshold Stare + Chilling Door Handle Rattle (100% TASK011-E safe/non-intrusion!)
+                        safeZoneStareTimer = Mathf.Max(0f, safeZoneStareTimer - dt);
+                        FaceTarget(actor, safeZoneStarePos, dt * 220f);
+                        if (!safeZoneRattlePlayed && safeZoneStareTimer <= 2.35f)
+                        {
+                            safeZoneRattlePlayed = true;
+                            SafeZoneHandleRattleCount++;
+                            scene.atmosphere?.From("lockedRattle", agentPos + Vector3.up * 1.05f, 0.86f);
+                            if (state.settings.sfxCaptions)
+                                ui?.Caption("[Tay nắm cửa vùng an toàn khẽ rung lên hai nhịp rồi lặng im — Kẻ Giữ Cửa lùi khỏi ngưỡng.]", 4.2f, false);
+                        }
+                        if (actor.ActiveActionName != "GK_InspectReach")
+                            actor.PlayAction("GK_InspectReach", 0.20f);
+                        break;
+                    }
                     Vector3 home = GetPatrolPoint(patrolIndex);
                     if (MoveAlongNavMesh(actor, home, InvestigateSpeed, dt) || stateTimer <= 0f)
                         TransitionTo(OrderlyState.Patrol, 0f);
@@ -905,7 +1178,8 @@ namespace CTCC
             string dir = scene.atmosphere?.DirectionTo(agentPos) ?? "gần đây";
             if (hearingAlert)
             {
-                ui?.Caption($"[Tiếng chùm chìa khóa · {dir} — Kẻ Giữ Cửa quay về phía tiếng động.]", 3.0f, false);
+                EmitSpatialBark("BARK-GK-02", "Kẻ Giữ Cửa",
+                    "Ai ngoài hành lang đó? Đứng lại kiểm tra sổ trực.", agentPos, essential: false);
                 return;
             }
             if (state != null && state.chapter == "CH03" && !spokeCh03Warning && lineLookup != null)
@@ -917,7 +1191,8 @@ namespace CTCC
             }
             else
             {
-                ui?.Caption($"[Tiếng chùm chìa khóa · {dir} — Kẻ Giữ Cửa đã phát hiện Minh (cảnh báo 2 giây)!]", 3.2f, true);
+                EmitSpatialBark("BARK-GK-02", "Kẻ Giữ Cửa",
+                    "Ai ngoài hành lang đó? Đứng lại kiểm tra sổ trực.", agentPos, essential: true);
             }
         }
 
@@ -932,6 +1207,19 @@ namespace CTCC
 
         private void PickNextSearchSweepPoint(Vector3 anchor)
         {
+            // Adaptive heading-aware search: first check forward along Minh's last escape vector before sweeping alcoves!
+            if (searchSweepSteps == 0 && lastSeenVelocityDir.sqrMagnitude > 0.1f)
+            {
+                Vector3 leadCandidate = anchor + lastSeenVelocityDir * 2.35f;
+                if (NavMesh.SamplePosition(leadCandidate, out var leadHit, 1.1f, NavMesh.AllAreas) &&
+                    Mathf.Abs(leadHit.position.y - anchor.y) < 0.6f &&
+                    !IsInSafeZone(leadHit.position, scene))
+                {
+                    searchSweepTarget = leadHit.position;
+                    hasSearchSweepTarget = true;
+                    return;
+                }
+            }
             // Grounded local sweep around lastSeenPosition; strictly avoids safe pads and walls (no camp).
             Vector3[] offsets =
             {
@@ -957,7 +1245,7 @@ namespace CTCC
         {
             if (activeRole == AIRole.Orderly)
                 return player != null && player.Feet.z >= 38.2f ? "AP07" : "AP06";
-            if (activeFloorKey is ("CH04-B1" or "CH05-B1") || (player != null && player.Feet.y < -1.0f))
+            if (activeFloorKey is ("CH04-B1" or "CH05-B1" or "CH06-B1") || (player != null && player.Feet.y < -1.0f))
                 return "AP08";
             if (state != null && state.chapter == "CH03" && player != null && player.Feet.y < 6.0f)
                 return "AP06";
@@ -971,9 +1259,32 @@ namespace CTCC
             if (scene.TryPad(padId, out var safePad) && safePad != null && !HospitalScene.Occupied(safePad.position))
                 player.Teleport(safePad);
             graceUntil = Time.unscaledTime + (activeRole == AIRole.Orderly ? 12.0f : PostRecoveryGraceSeconds);
-            ui?.Caption(activeRole == AIRole.Orderly
-                ? "[Người điều dưỡng đẩy xe qua hành lang. Minh lùi về trạm an toàn — hồ sơ được giữ nguyên.]"
-                : "[Lối đi bị chặn. Minh lùi về điểm an toàn — không mất vật chứng hay sổ trực.]", 4.4f, true);
+            horrorDirector?.TriggerReliefSanctuary(16f);
+            if (activeRole == AIRole.Orderly)
+            {
+                string bark = ResolveBark("BARK-ORD-03", "Quay về trạm chờ cho tới khi xong lượt đẩy xe.");
+                LastBarkId = "BARK-ORD-03";
+                BarksDeliveredCount++;
+                ui?.Caption($"Người Điều Dưỡng: “{bark}” (Hồ sơ vẫn được giữ nguyên tại trạm an toàn.)", 4.4f, true);
+            }
+            else
+            {
+                string learningCue = LastAlertReason switch
+                {
+                    DetectionAlertReason.FlashlightBeam =>
+                        "[Ánh đèn pin đã để lộ vị trí ngoài hành lang — Minh lùi về điểm an toàn; thử tắt đèn, cúi sát kệ khi Kẻ Giữ Cửa đi qua.]",
+                    DetectionAlertReason.RunningFootsteps =>
+                        "[Tiếng bước chạy và hơi thở gấp vang dọc dãy kệ — Minh lùi về điểm an toàn; mọi vật chứng vẫn còn nguyên.]",
+                    DetectionAlertReason.DoorNoise =>
+                        "[Tiếng cánh cửa bật mở đã thu hút Kẻ Giữ Cửa — Minh lùi về điểm an toàn; mọi vật chứng và sổ trực vẫn còn nguyên.]",
+                    DetectionAlertReason.HeavyBreathing =>
+                        "[Tiếng thở dốc trong bóng tối đã lộ vị trí gần Kẻ Giữ Cửa — giữ Shift khi cúi hoặc bấm [B] để nín thở ngắn khi nó đi ngang.]",
+                    _ =>
+                        "[Lối đi bị chặn. Minh lùi về điểm an toàn — mọi vật chứng và sổ trực vẫn còn nguyên.]"
+                };
+                horrorDirector?.TriggerFlashlightEmiSag(0.62f, 0.9f);
+                ui?.Caption(learningCue, 4.8f, true);
+            }
         }
 
         private int PickFarthestPatrolIndex(Vector3 fromPos)
@@ -997,6 +1308,8 @@ namespace CTCC
             currentState = next;
             stateTimer = duration;
             waitingAtStop = false;
+            patrolDwellTimer = 0f;
+            if (next != OrderlyState.Return) safeZoneStareTimer = 0f;
             InvalidatePath();
             var actor = activeActor;
             if (actor == null || !actor.gameObject.activeInHierarchy) return;
@@ -1043,8 +1356,9 @@ namespace CTCC
             const float radius = 0.30f;
             bool blockedBySafeZone = IsInSafeZone(step, scene);
             bool blockedByMorgueBoundary = activeRole == AIRole.Hunter &&
-                activeFloorKey is ("CH04-B1" or "CH05-B1") &&
-                (step.x < 4.55f || (activeFloorKey == "CH05-B1" && step.z > 44.65f));
+                activeFloorKey is ("CH04-B1" or "CH05-B1" or "CH06-B1") &&
+                (step.x < 4.55f || (activeFloorKey is ("CH05-B1" or "CH06-B1") && step.z > 44.65f) ||
+                 (activeFloorKey == "CH06-B1" && step.x > 10.55f));
             if (blockedBySafeZone || blockedByMorgueBoundary ||
                 NavMesh.Raycast(pos, step, out _, NavMesh.AllAreas) ||
                 (delta.sqrMagnitude > 0.00001f && Physics.CapsuleCast(pos + Vector3.up * 0.48f, pos + Vector3.up * 1.39f,
@@ -1103,7 +1417,7 @@ namespace CTCC
         {
             if (role == AIRole.Orderly) return ActiveOrderlyRoute.Length;
             if (floorKey == "CH04-B1") return ServiceRound.Length;
-            if (floorKey == "CH05-B1") return Ch05ServiceRound.Length;
+            if (floorKey is ("CH05-B1" or "CH06-B1")) return Ch05ServiceRound.Length;
             if (scene?.Ch03PatrolWaypoints != null && scene.Ch03PatrolWaypoints.Length > 0)
                 return scene.Ch03PatrolWaypoints.Length;
             return Ch03FallbackRound.Length;
@@ -1117,12 +1431,18 @@ namespace CTCC
             if (role == AIRole.Orderly)
             {
                 var route = ActiveOrderlyRoute;
-                return route[safeIdx % route.Length].Position;
+                return ResolveOrderlyStopPos(route[safeIdx % route.Length]);
             }
             if (floorKey == "CH04-B1")
-                return ServiceRound[safeIdx % ServiceRound.Length];
-            if (floorKey == "CH05-B1")
-                return Ch05ServiceRound[safeIdx % Ch05ServiceRound.Length];
+            {
+                int i = safeIdx % ServiceRound.Length;
+                return ResolveAnchorOr(ServiceRoundAnchors[i], ServiceRound[i]);
+            }
+            if (floorKey is ("CH05-B1" or "CH06-B1"))
+            {
+                int i = safeIdx % Ch05ServiceRound.Length;
+                return ResolveAnchorOr(Ch05ServiceRoundAnchors[i], Ch05ServiceRound[i]);
+            }
             if (scene?.Ch03PatrolWaypoints != null && scene.Ch03PatrolWaypoints.Length > 0)
             {
                 var t = scene.Ch03PatrolWaypoints[safeIdx % scene.Ch03PatrolWaypoints.Length];

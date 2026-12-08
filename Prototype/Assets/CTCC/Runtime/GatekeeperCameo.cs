@@ -19,6 +19,9 @@ namespace CTCC
         private VoiceDirector voice;
         private FirstPerson player;
         private HospitalUI ui;
+        private HorrorExperienceDirector horrorDirector;
+
+        public void SetHorrorDirector(HorrorExperienceDirector director) => horrorDirector = director;
 
         private bool active;
         private bool resolved;
@@ -96,9 +99,11 @@ namespace CTCC
             bool reduced = state.settings.reduceMotion;
             bool story = state.settings.storyMode;
 
-            // Phase 1: 2.0 s spatial audio & crimson corridor telegraph (ZERO abrupt jumpscare!)
+            // Phase 1: 2.0 s spatial audio & crimson corridor telegraph with Dead-Air contrast (ZERO abrupt jumpscare!)
             Vector3 spawnPos = waypoints != null && waypoints.Length > 0 ? waypoints[0].position : new Vector3(4.0f, 0f, -1.4f);
             var keysPosition = spawnPos + Vector3.up * 1.1f;
+            horrorDirector?.TriggerPreScareDeadAir(1.65f);
+            horrorDirector?.TriggerFlashlightEmiSag(0.55f, 0.90f);
             scene.atmosphere?.From("keyJingle", keysPosition);
             string direction = scene.atmosphere?.DirectionTo(keysPosition) ?? "hành lang";
             ui?.Caption($"[Tiếng chùm chìa khóa kim loại lạch cạch · {direction}]", 4.0f, true);
@@ -106,6 +111,7 @@ namespace CTCC
             for (float t = 0f; t < 2.0f; t += Time.unscaledDeltaTime)
             {
                 PulseEmergencyLights(t, reduced, 1.35f);
+                horrorDirector?.NotifyAiThreat(0.68f, OrderlyState.Suspicious, AIRole.Hunter, cameoActive: true);
                 yield return null;
             }
 
@@ -156,6 +162,8 @@ namespace CTCC
                 toWp.y = 0f;
 
                 float distToPlayer = player != null ? Vector3.Distance(gk.transform.position, player.Feet) : 10f;
+                float prox01 = 1f - Mathf.InverseLerp(2.2f, 15.0f, distToPlayer);
+                horrorDirector?.NotifyAiThreat(prox01, OrderlyState.Chase, AIRole.Hunter, cameoActive: true);
                 // Strictly non-lethal safety buffer: pauses respectfully at 1.75 m so player can ALWAYS walk past or into side staff corridor!
                 if (distToPlayer < 1.75f)
                 {

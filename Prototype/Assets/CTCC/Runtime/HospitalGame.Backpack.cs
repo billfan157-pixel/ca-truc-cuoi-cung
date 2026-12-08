@@ -276,6 +276,36 @@ namespace CTCC
             body = sb.ToString().TrimEnd();
         }
 
+        private readonly Dictionary<string, Texture> inventoryIconCache = new(StringComparer.Ordinal);
+
+        private Texture ResolveInventoryTileIcon(BackpackItemDef def)
+        {
+            if (def == null) return null;
+            if (!string.IsNullOrEmpty(def.FrontTexture))
+            {
+                var tex = Image(def.FrontTexture);
+                if (tex != null) return tex;
+            }
+            string resKey = def.Id switch
+            {
+                BackpackCatalog.Flashlight => "CTCC/Icon_Flashlight",
+                BackpackCatalog.GateKey => "CTCC/Icon_GateKey",
+                BackpackCatalog.WingCKey => "CTCC/Icon_WingCKey",
+                BackpackCatalog.MinhPhone => "CTCC/Icon_Phone",
+                BackpackCatalog.Ch04Tape => "CTCC/Icon_Cassette",
+                BackpackCatalog.Ch02Wristband => "CTCC/Icon_Wristband",
+                BackpackCatalog.E10aEnvelope => "CTCC/Icon_Envelope",
+                _ => null
+            };
+            if (string.IsNullOrEmpty(resKey)) return null;
+            if (!inventoryIconCache.TryGetValue(resKey, out var cached))
+            {
+                cached = Resources.Load<Texture2D>(resKey);
+                inventoryIconCache[resKey] = cached;
+            }
+            return cached;
+        }
+
         private void DrawBackpack(bool animate = false)
         {
             InventoryService.EnsureDefaultTools(State);
@@ -336,7 +366,7 @@ namespace CTCC
                 int qs = QuickSlotNumber(def.Id);
                 if (qs > 0) badge = string.IsNullOrEmpty(badge) ? $"#{qs}" : $"{badge} · #{qs}";
 
-                Texture thumb = !string.IsNullOrEmpty(def.FrontTexture) ? Image(def.FrontTexture) : null;
+                Texture thumb = ResolveInventoryTileIcon(def);
                 string id = def.Id;
                 tiles.Add(new InventoryTileData(id, def.ShortLabel, badge, thumb, id == backpackSelection, () =>
                 {

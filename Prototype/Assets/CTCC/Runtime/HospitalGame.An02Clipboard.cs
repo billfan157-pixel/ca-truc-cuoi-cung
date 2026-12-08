@@ -8,29 +8,69 @@ using UnityEngine.InputSystem;
 namespace CTCC
 {
     /// <summary>
-    /// Core v3.6.2 + Phase 2.5 Diegetic Direct-Surface 3D AN02 Clipboard Controller (Requirement G):
-    /// - Default mode uses DiegeticAn02Surface directly on Room 101's physical wall clipboard CTCC_PROP_ClipboardF101
-    ///   with ZERO 2D sidebar: player clicks straight on the 3D F101 paper (circle "0", neutral equal-step A/B/C boxes,
-    ///   2-step cursive "N. H. Minh" ink signature + red stamp box, top-right corner lift for 2-sided 3D inspect) and the
-    ///   pinned 3D margin slip beside it (free manual 4-digit HH:MM EX01 entry + Branch C sources & claim).
-    /// - Preserves 100% of backend invariants: neutral equal-step A/B/C, read-only SpatialFieldVerified Bed-4 link provenance,
-    ///   zero preset distractors on EX01, Esc draft preservation, Task02HardGateEnabled => false, and opt-in Large Print 130%.
+    /// DEC-V47-F101-REBIRTH-01 ("Nghi lễ Bàn giao / The Complicity Clipboard"):
+    /// - 100% eliminates the A/B/C multiple-choice form, web tabs, 9-checkbox source picker, and 5-option claim quiz.
+    /// - Frames Minh's handheld wooden F101 clipboard + real clipped 2005 comparison paper + physical wooden tool tray
+    ///   in the left 66% of the viewport while keeping Room 101 (Beds 1–3 & Bed 4's curtain) LIVE in the right 34%!
+    /// - Supports [RMB]/[V] Shoulder Peek, manual drag/hold cursive signing ("N. H. Minh"), 0.55s hold-to-stamp wooden
+    ///   compression, branch-specific AS-05 psychological horror (0.4s phantom "07:40 / AS-05-00" watermark bleed on A,
+    ///   liminal fan slowdown on B, somatic hand tremor + fluorescent tube sag + rain bleed on C), handwritten graphite
+    ///   EX01 margin digits, CH02 ink-scar revision, and CH06 side-by-side E01-B Director's Desk confrontation!
+    /// - Preserves 100% Save Schema v7, Core v3.6.2 canon, DEC-VO-01 (0 new Minh VO), neutral A/B equal-step parity,
+    ///   Esc draft preservation, and full Keyboard / Large-Print 130% / ReducedMotion / Mute accessibility.
     /// </summary>
     public sealed partial class HospitalGame
     {
         private enum An02View { Clipboard, RefuteBuilder, Ex01Timecode, Preview, Confirm }
 
+        private static readonly Vector3 Ward101Bed4LookTarget = new(11.65f, 1.18f, 3.92f);
+
+        private static readonly string[] NoteScopeOptions =
+        {
+            "",
+            "Giường 4 có dấu sử dụng, thẻ trống chữ ký nhận",
+            "Giường 4 vẫn còn người lúc chốt ca",
+            "Giường 4 đã chuyển, chỉ sót chữ ký thủ tục"
+        };
+
+        private static readonly string[] NoteVerdictOptions =
+        {
+            "",
+            "chưa đủ căn cứ xác nhận số 0.",
+            "người lập phiếu cố ý bỏ sót.",
+            "ghi nhận riêng, không ảnh hưởng số 0."
+        };
+
         private DiegeticAn02Surface an02Surface;
+        private Renderer[] wallClipboardPropRenderers;
         private bool an02Active;
         private bool an02LargePrint;
+        private An02PresentationMode an02Mode = An02PresentationMode.Ward101Handheld;
         private An02View an02View;
         private FirstPerson.CameraPoseSnapshot an02SavedPose;
         private Vector3 an02CamTargetPos;
         private Quaternion an02CamTargetRot;
-        private readonly int[] ex01Digits = { -1, -1, -1, -1 }; // H1, H2, M1, M2 (-1 = neutral '-')
+        private Quaternion an02PeekCamRot;
+        private bool an02PeekToggled;
+        private bool an02PeekHeld;
+        private SigningTool an02ActiveTool = SigningTool.BluePen;
+        private string an02ClippedObsId = "";
+        private bool an02ContradictionBridged;
+        private bool an02Ch06ShowingE01Front;
+        private int an02NoteScopeIndex;
+        private int an02NoteVerdictIndex;
+        private bool an02Ex01Editing;
+        private readonly int[] ex01Digits = { -1, -1, -1, -1 }; // H1, H2, M1, M2 (-1 = empty)
         private int ex01DigitCursor;
         private string ex01Feedback;
-        private bool an02SlipShowsBranchC;
+        private float an02SignProgress;
+        private bool an02SignComplete;
+        private float an02StampHoldProgress;
+        private float an02Phantom0740Timer;
+        private bool an02Phantom0740Triggered;
+        private float an02NextNibSoundAt;
+        private float an02ResistanceBurstTimer;
+        private float an02OriginalFov = 62f;
 
         /// <summary>
         /// Core v3.6.2 D1: Task 02 (Bed 2 transfer comparison OBS101C) stays non-blocking by default
@@ -39,32 +79,84 @@ namespace CTCC
         internal bool Task02HardGateEnabled => false;
         internal bool IsAn02Clipboard3DActive => an02Active;
         internal bool IsAn02DirectSurfaceActive => an02Active && an02Surface != null && an02Surface.IsActive;
+        internal bool IsAn02ShoulderPeekActive => an02Active && (an02PeekHeld || an02PeekToggled);
+        internal float An02ManualSignProgress => an02SignProgress;
+        internal float An02ManualStampHold => an02StampHoldProgress;
+        internal string An02ClippedDocumentId => an02ClippedObsId;
+        internal bool An02ContradictionBridged => an02ContradictionBridged;
+        internal bool An02Phantom0740Triggered => an02Phantom0740Triggered;
+        internal An02PresentationMode An02CurrentMode => an02Mode;
 
         private void SetWallF101Visible(bool visible)
         {
+            // When Minh lifts the clipboard into his hands at AP04, hide the static wall clipboard prop so there is no duplicate sheet!
+            handPresenter?.SetAn02CompareClipSuppressed(!visible);
             if (scene?.f101WallRenderer != null)
+            {
                 scene.f101WallRenderer.enabled = visible;
+                if (wallClipboardPropRenderers == null || (wallClipboardPropRenderers.Length > 0 && wallClipboardPropRenderers[0] == null))
+                {
+                    var wardScene = scene.f101WallRenderer.gameObject.scene;
+                    if (wardScene.IsValid())
+                    {
+                        var found = new List<Renderer>();
+                        foreach (var root in wardScene.GetRootGameObjects())
+                        {
+                            foreach (var tf in root.GetComponentsInChildren<Transform>(true))
+                            {
+                                if (tf.name.Contains("CTCC_PROP_ClipboardF101", StringComparison.Ordinal))
+                                    found.AddRange(tf.GetComponentsInChildren<Renderer>(true));
+                            }
+                        }
+                        wallClipboardPropRenderers = found.ToArray();
+                    }
+                }
+                if (wallClipboardPropRenderers != null)
+                {
+                    for (int i = 0; i < wallClipboardPropRenderers.Length; i++)
+                        if (wallClipboardPropRenderers[i] != null)
+                            wallClipboardPropRenderers[i].enabled = visible;
+                }
+            }
         }
 
         private void ResetAn02ClipboardState()
         {
+            horrorDirector?.SetDecisionTension(null, false);
+            dreadDirector?.SetF101RitualActive(false);
             an02Surface?.Close();
             SetWallF101Visible(true);
             if (an02Active && player != null)
                 player.RestoreCameraPose(an02SavedPose);
             an02Active = false;
             an02LargePrint = false;
-            an02SlipShowsBranchC = false;
+            an02Mode = An02PresentationMode.Ward101Handheld;
             an02View = An02View.Clipboard;
+            an02PeekToggled = false;
+            an02PeekHeld = false;
+            an02ActiveTool = SigningTool.BluePen;
+            an02ClippedObsId = "";
+            an02ContradictionBridged = false;
+            an02Ch06ShowingE01Front = false;
+            an02NoteScopeIndex = 0;
+            an02NoteVerdictIndex = 0;
+            an02Ex01Editing = false;
             ex01Digits[0] = ex01Digits[1] = ex01Digits[2] = ex01Digits[3] = -1;
             ex01DigitCursor = 0;
             ex01Feedback = null;
+            an02SignProgress = 0f;
+            an02SignComplete = false;
+            an02StampHoldProgress = 0f;
+            an02Phantom0740Timer = 0f;
+            an02Phantom0740Triggered = false;
+            an02ResistanceBurstTimer = 0f;
         }
 
         private void OpenAn02Clipboard3D()
         {
             if (State == null || !casework.CanRevise) { CloseModal(); return; }
             inspector?.Close();
+            an02Mode = An02PresentationMode.Ward101Handheld;
 
             // Record F101 sheet as Examined cleanly before marking/drafting (so zero-line hotspot is immediately markable).
             if (!HypothesisService.HasExaminedInLayerB(State, ObservationRegistry.F101Sheet))
@@ -76,55 +168,129 @@ namespace CTCC
             EnterAn02Clipboard3DImmediate();
         }
 
+        /// <summary>
+        /// DEC-V47-F101-REBIRTH-01 Pillar 6: Opens the 3D Side-by-Side Director's Desk Mirror in CH06 (LOC08 AN06),
+        /// placing the original 2005 E01-B (07:40 signature) beside Minh's actual CH01 F101 sheet (with firstDecision scar!).
+        /// </summary>
+        private void OpenCh06F101Mirror3D()
+        {
+            if (State == null || State.chapter != "CH06") { Ch06ReviewF101Modal(); return; }
+            inspector?.Close();
+            an02Mode = An02PresentationMode.Ch06DirectorDesk;
+            an02Ch06ShowingE01Front = false;
+            reportDraft = new F101Draft();
+            an02SignProgress = 0f;
+            an02SignComplete = false;
+            an02StampHoldProgress = 0f;
+            an02ActiveTool = SigningTool.BluePen;
+            EnterAn02Clipboard3DImmediate();
+        }
+
         private void EnterAn02Clipboard3DImmediate()
         {
-            if (State == null || !casework.CanRevise) return;
+            if (State == null) return;
+            if (an02Mode == An02PresentationMode.Ward101Handheld && !casework.CanRevise) return;
+
             if (!an02Active && player != null && player.Eye != null)
             {
                 an02SavedPose = player.CaptureCameraPose();
+                an02OriginalFov = Mathf.Clamp(Options.fov, 55f, 82f);
                 an02Active = true;
                 player.ExternalCameraControl = true;
                 player.CanPlay = false;
 
-                Vector3 clipCenter = scene.f101WallRenderer != null
-                    ? scene.f101WallRenderer.bounds.center
-                    : new Vector3(5.736f, 1.365f, 5.50f);
-                // Crisp straight-on framing centered cleanly over the unobstructed F101 + pinned 3D margin slip pair!
-                an02CamTargetPos = clipCenter + new Vector3(0.49f, 0.006f, 0.28f);
-                Vector3 lookTarget = clipCenter + new Vector3(0.0f, -0.004f, 0.28f);
-                an02CamTargetRot = Quaternion.LookRotation((lookTarget - an02CamTargetPos).normalized, Vector3.up);
+                if (an02Mode == An02PresentationMode.Ward101Handheld)
+                {
+                    // Pillar 1: Live 3/4 Ward 101 framing! Stand at AP04 facing EAST into Room 101 toward Bed 4's curtain!
+                    Vector3 ap04 = scene.Pad("AP04") != null ? scene.Pad("AP04").position : new Vector3(6.60f, 0f, 4.95f);
+                    an02CamTargetPos = new Vector3(ap04.x - 0.08f, ap04.y + 1.54f, ap04.z + 0.20f);
+                    Vector3 mainLook = new(11.45f, ap04.y + 1.20f, 4.45f);
+                    an02CamTargetRot = Quaternion.LookRotation((mainLook - an02CamTargetPos).normalized, Vector3.up);
+                    an02PeekCamRot = Quaternion.LookRotation((Ward101Bed4LookTarget - an02CamTargetPos).normalized, Vector3.up);
+                }
+                else
+                {
+                    // CH06 Director's Desk LOC08 framing (keeps room atmosphere alive in background)
+                    an02CamTargetPos = player.Eye.transform.position;
+                    an02CamTargetRot = player.Eye.transform.rotation;
+                    an02PeekCamRot = an02CamTargetRot * Quaternion.Euler(-4f, 12f, 0f);
+                }
 
                 if (Options.reduceMotion || qaFolder != null)
                     player.Eye.transform.SetPositionAndRotation(an02CamTargetPos, an02CamTargetRot);
             }
 
+            // Auto-sync any paper Minh physically clipped onto COMPARE_CLIP_AN02 before opening F101!
+            if (an02Mode == An02PresentationMode.Ward101Handheld && string.IsNullOrEmpty(an02ClippedObsId))
+            {
+                var placed = InventoryService.GetPlacedAt(State, WorldAnchors.An02CompareClip);
+                if (placed != null)
+                {
+                    string mapped = MapBackpackPaperToObservationId(placed.itemDefId);
+                    if (!string.IsNullOrEmpty(mapped) && HypothesisService.HasExaminedInLayerB(State, mapped))
+                        an02ClippedObsId = mapped;
+                }
+            }
+
             if (an02View is (An02View.Preview or An02View.Confirm))
                 an02View = An02View.Clipboard;
-            an02SlipShowsBranchC = reportDraft.Decision == FormStatus.Refuted;
+            an02PeekHeld = false;
+            an02PeekToggled = false;
+            an02StampHoldProgress = 0f;
             formFeedback = null;
             ex01Feedback = null;
+            dreadDirector?.SetF101RitualActive(an02Mode == An02PresentationMode.Ward101Handheld);
             RenderAn02Clipboard3D();
         }
 
-        private void ExitAn02Clipboard3D(bool clearDraft)
+        private static string MapBackpackPaperToObservationId(string itemDefId) => itemDefId switch
         {
+            BackpackCatalog.PaperObs101B => ObservationRegistry.Bed4Card,
+            BackpackCatalog.PaperObs101C => ObservationRegistry.Bed2Transfer,
+            BackpackCatalog.PaperObs101D => ObservationRegistry.Bed3Meds,
+            BackpackCatalog.PaperShiftLog => ObservationRegistry.ShiftGuide,
+            _ => ""
+        };
+
+        private void ExitAn02Clipboard3D(bool clearDraft, bool keepWardLook = false)
+        {
+            bool wasCh06 = an02Mode == An02PresentationMode.Ch06DirectorDesk;
+            horrorDirector?.SetDecisionTension(null, false);
+            dreadDirector?.SetF101RitualActive(false);
             an02Surface?.Close();
-            SetWallF101Visible(true);
+            if (!wasCh06) SetWallF101Visible(true);
             an02View = An02View.Clipboard;
-            an02SlipShowsBranchC = false;
+            an02PeekHeld = false;
+            an02PeekToggled = false;
+            an02Ex01Editing = false;
+            an02StampHoldProgress = 0f;
+            an02Phantom0740Timer = 0f;
+            an02ResistanceBurstTimer = 0f;
             formFeedback = null;
             ex01Feedback = null;
             if (clearDraft)
             {
                 reportDraft = new F101Draft();
                 an02LargePrint = false;
+                an02ActiveTool = SigningTool.BluePen;
+                an02ContradictionBridged = false;
+                an02NoteScopeIndex = 0;
+                an02NoteVerdictIndex = 0;
+                an02SignProgress = 0f;
+                an02SignComplete = false;
             }
             if (an02Active && player != null)
             {
-                player.RestoreCameraPose(an02SavedPose);
+                if (keepWardLook && !wasCh06)
+                    player.ApplyHandoffLook(Ward101Bed4LookTarget, an02OriginalFov);
+                else
+                    player.RestoreCameraPose(an02SavedPose);
                 an02Active = false;
             }
+            an02Mode = An02PresentationMode.Ward101Handheld;
             CloseModal();
+            if (wasCh06 && State != null && State.chapter == "CH06")
+                Ch06BayBoxAn06();
         }
 
         internal void TickAn02Clipboard3D()
@@ -132,37 +298,288 @@ namespace CTCC
             if (!an02Active || player?.Eye == null) return;
             if (!ui.IsModal)
             {
+                dreadDirector?.SetF101RitualActive(false);
                 an02Surface?.Close();
+                if (an02Mode == An02PresentationMode.Ward101Handheld) SetWallF101Visible(true);
                 player.RestoreCameraPose(an02SavedPose);
                 an02Active = false;
                 return;
             }
 
-            // Smoothly ease camera onto the 3D wall clipboard unless reduceMotion is enabled
-            float t = Options.reduceMotion ? 1f : 1f - Mathf.Exp(-10f * Time.unscaledDeltaTime);
-            player.Eye.transform.position = Vector3.Lerp(player.Eye.transform.position, an02CamTargetPos, t);
-            player.Eye.transform.rotation = Quaternion.Slerp(player.Eye.transform.rotation, an02CamTargetRot, t);
+            float dt = Time.unscaledDeltaTime;
+            var k = Keyboard.current;
+            var mouse = Mouse.current;
 
-            if (an02Surface != null)
+            // Pillar 1: Live Shoulder Peek ([RMB] hold or [V] keyboard toggle) lowers clipboard to inspect Room 101 & Bed 4!
+            if (!busy && !ui.ModalInputBlocked && !an02LargePrint)
             {
+                an02PeekHeld = mouse != null && mouse.rightButton.isPressed;
+                if (k != null && k.vKey.wasPressedThisFrame)
+                    an02PeekToggled = !an02PeekToggled;
+            }
+            else
+            {
+                an02PeekHeld = false;
+            }
+
+            bool peeking = !an02LargePrint && (an02PeekHeld || an02PeekToggled);
+            an02Surface?.SetPeekTarget(peeking ? 1f : 0f);
+
+            // Smoothly ease camera between 3/4 live Ward framing and Bed-4 peek look
+            Quaternion wantRot = peeking ? an02PeekCamRot : an02CamTargetRot;
+            float camEase = Options.reduceMotion ? 1f : 1f - Mathf.Exp(-10f * dt);
+            player.Eye.transform.position = Vector3.Lerp(player.Eye.transform.position, an02CamTargetPos, camEase);
+            player.Eye.transform.rotation = Quaternion.Slerp(player.Eye.transform.rotation, wantRot, camEase);
+            float wantFov = (peeking && !Options.reduceMotion) ? Mathf.Max(52f, an02OriginalFov - 6f) : an02OriginalFov;
+            player.Eye.fieldOfView = Mathf.Lerp(player.Eye.fieldOfView, wantFov, camEase);
+
+            // Sync handheld clipboard anchor to camera ease & live Ward 101 tube lighting / AS-05 firewall resistance
+            if (an02Surface != null && an02Surface.IsActive)
+            {
+                an02Surface.UpdateAnchorForCamera(player.Eye.transform.position, an02CamTargetRot);
                 an02Surface.InputBlocked = busy || ui.ModalInputBlocked;
-                if (an02Surface.IsActive && ui.IsStandaloneOverlay)
+                TickAn02AtmosphericEffects(dt);
+
+                if (ui.IsStandaloneOverlay)
                 {
-                    an02Surface.ProjectHotspots(projectedHotspotsBuf);
-                    ui.Update3DHotspotMarkers(projectedHotspotsBuf);
+                    bool handBusy = F101SignaturePlaying || peeking ||
+                                    (an02Surface.SigningHand != null &&
+                                     an02Surface.SigningHand.CurrentMode != MinhSigningHandController.ActionMode.HoverPen &&
+                                     an02Surface.SigningHand.CurrentMode != MinhSigningHandController.ActionMode.HoverStamp);
+                    if (handBusy)
+                    {
+                        ui.Hide3DHotspotMarkers();
+                    }
+                    else
+                    {
+                        an02Surface.ProjectHotspots(projectedHotspotsBuf);
+                        ui.Update3DHotspotMarkers(projectedHotspotsBuf, showIdleMarkers: false);
+                    }
                 }
             }
 
-            // Direct keyboard input: 0-9 / arrows / Backspace for EX01 free HH:MM (both on 3D slip & Large Print) + [F] to lift 2-sided F101
-            if (!busy && !ui.ModalInputBlocked && Keyboard.current is Keyboard k)
+            // Keyboard tool shortcuts (1..5), EX01 graphite digits, [Space]/[Enter] hold-sign & hold-stamp, [F] lift 2-sided!
+            if (!busy && !ui.ModalInputBlocked && !peeking && k != null)
             {
-                bool allowDigits = (!an02LargePrint && !an02SlipShowsBranchC) || an02View == An02View.Ex01Timecode;
-                if (allowDigits) HandleEx01KeyboardDigits(k);
+                if (!an02LargePrint)
+                {
+                    if (an02Ex01Editing && !CorroborationService.IsCorroborated(State))
+                    {
+                        HandleEx01KeyboardDigits(k);
+                        if (k.enterKey.wasPressedThisFrame || k.numpadEnterKey.wasPressedThisFrame)
+                            SubmitAn02Ex01Timecode();
+                    }
+                    else
+                    {
+                        // Tool tray quick keys 1..5
+                        if (k.digit1Key.wasPressedThisFrame) HandleAn02SurfaceZoneClick("TOOL_PEN");
+                        else if (k.digit2Key.wasPressedThisFrame) HandleAn02SurfaceZoneClick("TOOL_RED_PENCIL");
+                        else if (k.digit3Key.wasPressedThisFrame) HandleAn02SurfaceZoneClick("TOOL_STAMP_A");
+                        else if (k.digit4Key.wasPressedThisFrame) HandleAn02SurfaceZoneClick("TOOL_STAMP_B");
+                        else if (k.digit5Key.wasPressedThisFrame) HandleAn02SurfaceZoneClick("TOOL_STAMP_C");
+                    }
 
-                if (!an02LargePrint && k.fKey.wasPressedThisFrame)
-                    LiftF101SheetToInspector();
+                    if (an02Mode == An02PresentationMode.Ward101Handheld && k.fKey.wasPressedThisFrame)
+                        LiftF101SheetToInspector();
+
+                    // Accessible keyboard signing & stamping ([Space] or [Enter] when not editing EX01)
+                    if (!an02Ex01Editing && reportDraft.Decision != FormStatus.Pending)
+                    {
+                        bool holdKey = k.spaceKey.isPressed || k.enterKey.isPressed;
+                        bool tapKey = k.spaceKey.wasPressedThisFrame || k.enterKey.wasPressedThisFrame;
+                        bool easyTap = Options.alternateBindings || Options.reduceMotion;
+
+                        if (!an02SignComplete)
+                        {
+                            if (easyTap && tapKey)
+                                AdvanceManualSignature(1.0f, true);
+                            else if (holdKey)
+                                AdvanceManualSignature(dt * 0.85f, true);
+                            else if (!an02Surface.IsHoldingSignPointer && an02Surface.SigningHand?.CurrentMode == MinhSigningHandController.ActionMode.ManualSign)
+                                AdvanceManualSignature(0f, false);
+                        }
+                        else
+                        {
+                            if (easyTap && tapKey)
+                                CompleteManualStampNow();
+                            else if (holdKey)
+                                AdvanceManualStampHold(true, dt);
+                            else if (!an02Surface.IsHoldingStampPointer && an02StampHoldProgress > 0f)
+                                AdvanceManualStampHold(false, dt);
+                        }
+                    }
+                }
+                else if (an02View == An02View.Ex01Timecode)
+                {
+                    HandleEx01KeyboardDigits(k);
+                }
             }
         }
+
+        private void TickAn02AtmosphericEffects(float dt)
+        {
+            if (an02Surface == null || !an02Surface.IsActive) return;
+
+            bool dirty = false;
+
+            // Fleeting 0.40s Phantom "07:40 · AS-05-00" watermark decay on Branch A
+            if (an02Phantom0740Timer > 0f)
+            {
+                an02Phantom0740Timer = Mathf.Max(0f, an02Phantom0740Timer - dt);
+                dirty = true;
+            }
+
+            // Branch C AS-05 firewall resistance burst (18% fluorescent sag + cool 2012 rain-blue micro-bleed)
+            if (an02ResistanceBurstTimer > 0f)
+                an02ResistanceBurstTimer = Mathf.Max(0f, an02ResistanceBurstTimer - dt);
+
+            float tremor = 0f;
+            if (!Options.reduceMotion && reportDraft.Decision == FormStatus.Refuted && !an02SignComplete && an02SignProgress > 0.01f)
+                tremor = Mathf.Lerp(0.45f, 0.85f, an02SignProgress);
+            else if (!Options.reduceMotion && horrorDirector != null)
+                tremor = horrorDirector.HandTremor01 * 0.45f;
+            an02Surface.SetSomaticTremor(tremor);
+
+            // Live tube-synced lighting on the clipboard paper!
+            float tubeMul = 1f;
+            Color tubeTint = an02Mode == An02PresentationMode.Ch06DirectorDesk
+                ? new Color(0.95f, 0.90f, 0.80f)
+                : new Color(0.90f, 0.96f, 0.92f);
+            if (!Options.reduceMotion && an02ResistanceBurstTimer > 0f)
+            {
+                float u = Mathf.Clamp01(an02ResistanceBurstTimer / 0.45f);
+                tubeMul = Mathf.Lerp(1f, 0.76f, u);
+                tubeTint = Color.Lerp(tubeTint, new Color(0.68f, 0.80f, 0.96f), u * 0.65f);
+            }
+            else if (scene?.bed4TubeLight != null && an02Mode == An02PresentationMode.Ward101Handheld)
+            {
+                tubeMul = scene.bed4TubeLight.enabled ? Mathf.Clamp(scene.bed4TubeLight.intensity / 1.15f, 0.45f, 1.15f) : 0.30f;
+            }
+            an02Surface.SetAmbientTubeLighting(tubeMul, tubeTint);
+
+            if (dirty)
+                an02Surface.Redraw(BuildCurrentAn02SurfaceState());
+        }
+
+        private void HandleSignDragSample(float deltaProgress, bool pressing) =>
+            AdvanceManualSignature(deltaProgress, pressing);
+
+        private void HandleStampHoldSample(bool holding) =>
+            AdvanceManualStampHold(holding, Time.unscaledDeltaTime);
+
+        internal void AdvanceManualSignature(float deltaProgress, bool pressing)
+        {
+            if (busy || reportDraft.Decision == FormStatus.Pending || an02SignComplete) return;
+
+            if (!pressing)
+            {
+                an02Surface?.SigningHand?.SetManualSignState(an02Surface.SignZoneUv, an02SignProgress, pressing: false);
+                return;
+            }
+
+            float prev = an02SignProgress;
+            an02SignProgress = Mathf.Clamp01(an02SignProgress + Mathf.Max(0f, deltaProgress));
+
+            // Throttled tactile nib-on-paper sound while dragging/holding
+            if (an02SignProgress > prev + 0.005f && Time.unscaledTime >= an02NextNibSoundAt)
+            {
+                an02NextNibSoundAt = Time.unscaledTime + 0.26f;
+                Vector3 pos = player != null ? player.Feet + Vector3.up * 1.4f : Vector3.zero;
+                string nibCue = reportDraft.Decision == FormStatus.Refuted ? "an01PhantomNib" : "signaturePen";
+                scene.atmosphere?.From(nibCue, pos, reportDraft.Decision == FormStatus.Refuted ? 0.48f : 0.60f);
+            }
+
+            // Branch-specific psychological horror beats mid-signature!
+            if (an02Mode == An02PresentationMode.Ward101Handheld)
+            {
+                if (reportDraft.Decision == FormStatus.Affirmed && !an02Phantom0740Triggered && an02SignProgress >= 0.46f)
+                {
+                    // Pillar 4 (Branch A): 0.40s fleeting "07:40 · AS-05-00" watermark bleed beneath Minh's ink + faint curtain rustle behind Bed 4!
+                    an02Phantom0740Triggered = true;
+                    an02Phantom0740Timer = Options.reduceMotion ? 0f : 0.42f;
+                    scene.atmosphere?.From("curtainSlide", new Vector3(11.65f, 1.38f, 3.85f), 0.22f);
+                    horrorDirector?.SetDecisionTension(FormStatus.Affirmed, atConfirmStep: true);
+                }
+                else if (reportDraft.Decision == FormStatus.Unverified && prev < 0.25f && an02SignProgress >= 0.25f)
+                {
+                    // Pillar 4 (Branch B): Liminal stasis — ceiling fan slows overhead
+                    scene.motion?.SlowFans(5.0f);
+                }
+                else if (reportDraft.Decision == FormStatus.Refuted && prev < 0.35f && an02SignProgress >= 0.35f)
+                {
+                    // Pillar 4 (Branch C): AS-05 firewall resistance — tube ballast sag + 0.35s cool 2012 rain bleed!
+                    an02ResistanceBurstTimer = Options.reduceMotion ? 0f : 0.45f;
+                    scene.atmosphere?.From("switchDeadBuzz", player.Feet + Vector3.up * 2.2f, 0.22f);
+                    if (!Options.reduceMotion) scene.atmosphere?.From("distantThunder", new Vector3(11.5f, 2.8f, 6.2f), 0.20f);
+                    horrorDirector?.SetDecisionTension(FormStatus.Refuted, atConfirmStep: true);
+                }
+            }
+
+            an02Surface?.SigningHand?.SetManualSignState(an02Surface.SignZoneUv, an02SignProgress, pressing: true);
+
+            if (an02SignProgress >= 0.98f)
+            {
+                an02SignProgress = 1f;
+                an02SignComplete = true;
+                an02View = An02View.Confirm;
+                an02ActiveTool = StampToolForDecision(reportDraft.Decision);
+                an02Surface?.SigningHand?.SetTool(an02ActiveTool);
+                an02Surface?.SigningHand?.EndManualSign(completed: true);
+                horrorDirector?.SetDecisionTension(reportDraft.Decision, atConfirmStep: true);
+            }
+
+            RenderAn02Clipboard3D();
+        }
+
+        private void AdvanceManualStampHold(bool holding, float dt)
+        {
+            if (busy || !an02SignComplete || reportDraft.Decision == FormStatus.Pending) return;
+
+            if (!holding)
+            {
+                if (an02StampHoldProgress > 0f)
+                {
+                    an02StampHoldProgress = 0f;
+                    an02Surface?.SigningHand?.EndManualStamp();
+                    RenderAn02Clipboard3D();
+                }
+                return;
+            }
+
+            // 0.55s heavy wooden compression before rubber seal slams down!
+            float holdDuration = Options.reduceMotion ? 0.08f : 0.55f;
+            an02StampHoldProgress = Mathf.Clamp01(an02StampHoldProgress + dt / holdDuration);
+            an02Surface?.SigningHand?.SetManualStampState(an02Surface.StampZoneUv, an02StampHoldProgress);
+            RenderAn02Clipboard3D();
+
+            if (an02StampHoldProgress >= 1f)
+                CompleteManualStampNow();
+        }
+
+        private void CompleteManualStampNow()
+        {
+            if (busy || !an02SignComplete || reportDraft.Decision == FormStatus.Pending) return;
+            an02StampHoldProgress = 1f;
+            an02View = An02View.Confirm;
+            if (an02Mode == An02PresentationMode.Ch06DirectorDesk)
+            {
+                StartCoroutine(CommitCh06MirrorRevision(reportDraft.Decision));
+            }
+            else
+            {
+                SyncBranchCDraftSourcesAndClaim();
+                var submission = reportDraft.Submission(State.f101Annotations);
+                StartCoroutine(SignAn02F101(reportDraft.Decision, submission));
+            }
+        }
+
+        private static SigningTool StampToolForDecision(FormStatus decision) => decision switch
+        {
+            FormStatus.Affirmed => SigningTool.StampAffirmed,
+            FormStatus.Unverified => SigningTool.StampUnverified,
+            FormStatus.Refuted => SigningTool.StampRefuted,
+            _ => SigningTool.BluePen
+        };
 
         private void HandleEx01KeyboardDigits(Keyboard k)
         {
@@ -176,7 +593,12 @@ namespace CTCC
                     ex01Digits[1] = 3;
                 ex01DigitCursor = (ex01DigitCursor + 1) % 4;
                 ex01Feedback = null;
-                RenderAn02Clipboard3D();
+                scene.atmosphere?.From("pencilTap", player.Feet + Vector3.up * 1.4f, 0.45f);
+                // Auto-check submission naturally once all 4 handwritten graphite digits are entered on the margin!
+                if (!an02LargePrint && ex01Digits[0] >= 0 && ex01Digits[1] >= 0 && ex01Digits[2] >= 0 && ex01Digits[3] >= 0)
+                    SubmitAn02Ex01Timecode();
+                else
+                    RenderAn02Clipboard3D();
                 return;
             }
             if (k.backspaceKey.wasPressedThisFrame)
@@ -253,9 +675,15 @@ namespace CTCC
 
         private void RenderAn02Clipboard3D()
         {
-            if (State == null || !casework.CanRevise) { ExitAn02Clipboard3D(false); return; }
+            if (State == null) { ExitAn02Clipboard3D(false); return; }
+            if (an02Mode == An02PresentationMode.Ward101Handheld && !casework.CanRevise) { ExitAn02Clipboard3D(false); return; }
 
-            // Phase 2.5 Default Mode: 100% Diegetic Direct-Surface 3D F101 + Pinned Slip (ZERO sidebar!)
+            bool atConfirm = an02SignComplete || an02View is (An02View.Preview or An02View.Confirm);
+            horrorDirector?.SetDecisionTension(
+                reportDraft.Decision != FormStatus.Pending ? reportDraft.Decision : null,
+                atConfirm);
+
+            // Default Mode: 100% Diegetic 3/4 Handheld F101 + Real Clipped Document + Wooden Tool Tray!
             bool useDirectSurface = !an02LargePrint && an02Surface != null &&
                                     SystemInfo.graphicsDeviceType != UnityEngine.Rendering.GraphicsDeviceType.Null;
             if (useDirectSurface)
@@ -264,9 +692,10 @@ namespace CTCC
                 return;
             }
 
-            // Opt-in Accessible Large Print 130% (and headless/QA safe fallback) sharing exact same state!
+            // Opt-in Accessible Large Print 130% (and headless fallback) sharing 100% identical state!
             an02Surface?.Close();
-            SetWallF101Visible(true);
+            if (an02Mode == An02PresentationMode.Ward101Handheld) SetWallF101Visible(true);
+            if (an02Mode == An02PresentationMode.Ch06DirectorDesk) { Ch06ReviewF101Modal(); return; }
             if (an02View == An02View.Ex01Timecode) { RenderAn02Ex01MarginLarge(); return; }
             if (an02View == An02View.RefuteBuilder) { RenderAn02RefuteBuilderLarge(); return; }
             if (an02View is (An02View.Preview or An02View.Confirm)) { RenderAn02PreviewAndConfirmLarge(); return; }
@@ -275,40 +704,76 @@ namespace CTCC
 
         private void RenderAn02DirectSurface3D()
         {
-            Vector3 clipCenter = scene.f101WallRenderer != null
-                ? scene.f101WallRenderer.bounds.center
-                : new Vector3(5.736f, 1.365f, 5.50f);
-
             bool openedNow = !an02Surface.IsActive;
             if (openedNow)
-                an02Surface.Open(clipCenter, Image("F101"), ActiveVolume(), Options.reduceMotion, HandleAn02SurfaceZoneClick);
-            SetWallF101Visible(false);
+            {
+                Vector3 camP = player?.Eye != null ? player.Eye.transform.position : an02CamTargetPos;
+                an02Surface.Open(camP, an02CamTargetRot, Image("F101"), ActiveVolume(), Options.reduceMotion, HandleAn02SurfaceZoneClick);
+                an02Surface.OnSignDragSample = HandleSignDragSample;
+                an02Surface.OnStampHoldSample = HandleStampHoldSample;
+            }
+            if (an02Mode == An02PresentationMode.Ward101Handheld)
+                SetWallF101Visible(false);
 
             var surfaceState = BuildCurrentAn02SurfaceState();
             an02Surface.InputBlocked = busy || ui.ModalInputBlocked;
             an02Surface.Redraw(surfaceState);
 
-            var chips = new[]
+            ActionChoice[] chips = an02Mode == An02PresentationMode.Ch06DirectorDesk
+                ? new[]
+                {
+                    new ActionChoice("Lật E01-A/B", () => HandleAn02SurfaceZoneClick("CH06_FLIP_E01")),
+                    new ActionChoice("Chữ lớn [L]", ToggleAn02LargePrint),
+                    new ActionChoice("Đóng đối chiếu [Esc]", () => ExitAn02Clipboard3D(clearDraft: true))
+                }
+                : new[]
+                {
+                    new ActionChoice("Liếc phòng [RMB / V]", () => { an02PeekToggled = !an02PeekToggled; }),
+                    new ActionChoice("Soi mặt sau [F]", LiftF101SheetToInspector),
+                    new ActionChoice("Chữ lớn [L]", ToggleAn02LargePrint),
+                    new ActionChoice("Đặt xuống [Esc]", () => ExitAn02Clipboard3D(clearDraft: false))
+                };
+
+            string whisper;
+            if (an02Mode == An02PresentationMode.Ch06DirectorDesk)
             {
-                new ActionChoice("Soi 2 mặt [F]", LiftF101SheetToInspector),
-                new ActionChoice("Chữ lớn [L]", ToggleAn02LargePrint),
-                new ActionChoice("Rời bảng [Esc]", () => ExitAn02Clipboard3D(clearDraft: false))
-            };
-            string whisper = an02View == An02View.Confirm
-                ? "Bước 2/2: Bấm ô đỏ trên phiếu để đóng dấu ca trực · Esc rời bảng kẹp"
-                : an02View == An02View.Preview
-                    ? "Bước 1/2: Bấm dòng chữ ký trên phiếu để ký N. H. Minh · Esc rời bảng kẹp"
-                    : "Bấm trực tiếp lên phiếu F101 và giấy ghi chú · Gõ 0–9 cho mốc giờ · F soi 2 mặt · L chữ lớn · Esc rời bảng";
+                whisper = an02SignComplete
+                    ? "Giữ chuột hoặc [Space] trên ô dấu (0,55s) để đóng dấu sửa F101 · Esc đóng"
+                    : reportDraft.Decision != FormStatus.Pending
+                        ? "Kéo bút qua dòng chữ ký (hoặc giữ Space) để ký sửa N. H. Minh · Esc hủy"
+                        : "Soi bản gốc E01-B (07:40) cạnh tờ F101 CH01 · Chọn dấu dưới khay nếu muốn gạch sửa · Esc đóng";
+            }
+            else if (an02Ex01Editing)
+            {
+                whisper = "Đang cầm bút chì gỗ · Gõ 4 chữ số giờ đối chiếu (0–9) rồi nhấn Enter · Esc đặt bảng xuống";
+            }
+            else if (an02SignComplete)
+            {
+                whisper = "Giữ chuột trái (hoặc Space) 0,55s lên ô dấu để ấn con dấu gỗ · Giữ RMB liếc Phòng 101";
+            }
+            else if (reportDraft.Decision != FormStatus.Pending)
+            {
+                whisper = "Kéo bút qua dòng chữ ký (hoặc giữ Space) để viết N. H. Minh · Buông giữa chừng bút sẽ dừng";
+            }
+            else
+            {
+                whisper = "Chọn dụng cụ trên khay gỗ [1–5] · Kẹp giấy thật ở mép dưới phải · Giữ RMB / [V] liếc Phòng 101 · [F] soi mặt sau";
+            }
 
             if (openedNow || !ui.IsStandaloneOverlay)
             {
                 ui.ShowStandaloneOverlay(
                     whisper,
-                    () => ExitAn02Clipboard3D(clearDraft: false),
-                    onClose: () => { an02Surface?.Close(); SetWallF101Visible(true); },
+                    () => ExitAn02Clipboard3D(clearDraft: an02Mode == An02PresentationMode.Ch06DirectorDesk),
+                    onClose: () =>
+                    {
+                        dreadDirector?.SetF101RitualActive(false);
+                        an02Surface?.Close();
+                        if (an02Mode == An02PresentationMode.Ward101Handheld) SetWallF101Visible(true);
+                    },
                     microChips: chips,
                     onLargePrintKey: ToggleAn02LargePrint,
-                    backdropAlpha: 0.04f);
+                    backdropAlpha: 0.02f);
             }
             else
             {
@@ -328,30 +793,62 @@ namespace CTCC
             bool hasObsA = HypothesisService.HasExaminedInLayerB(State, ObservationRegistry.Bed4Traces);
             bool hasObsB = HypothesisService.HasExaminedInLayerB(State, ObservationRegistry.Bed4Card);
             bool cardMarked = State.f101Annotations.MarkedHotspot(ObservationRegistry.Bed4Card) == F101Annotations.Receiver;
+            var linkProv = F101Annotations.ResolveLinkProvenance(State);
             bool spatialLinked = State.f101Annotations.HasLink &&
-                                 F101Annotations.ResolveLinkProvenance(State) == F101LinkProvenance.SpatialFieldVerified;
-            bool hasClock = CorroborationService.HasClock(State);
-            bool hasCardTime = CorroborationService.HasCardTimestamp(State);
-            bool hasShift = CorroborationService.TryResolveShiftContext(State, out _);
+                                 (linkProv == F101LinkProvenance.SpatialFieldVerified ||
+                                  (State.chapter == "CH02" && linkProv != F101LinkProvenance.Unverified));
             bool ex01Solved = CorroborationService.IsCorroborated(State);
 
-            var sources = new List<(string id, string label, bool selected)>();
-            foreach (var rec in State.observationRecords)
-            {
-                if (rec.stage < ObservationStage.Examined) continue;
-                var spec = ObservationRegistry.Get(rec.id);
-                if (spec == null || !spec.SelectableForF101) continue;
-                sources.Add((spec.Id, ShortSourceName(spec), reportDraft.Includes(spec.Id)));
-            }
-            var claims = new List<(string id, string label, bool selected)>();
-            foreach (var c in HypothesisService.F101Claims)
-                claims.Add((c.Id, c.Label, reportDraft.ClaimId == c.Id));
+            var clipDocs = new List<An02ClipDocItem>(6);
+            Texture clippedTex = null;
+            string clippedLabel = "";
 
-            int signStep = an02View == An02View.Confirm ? 2 : an02View == An02View.Preview ? 1 : 0;
-            string fb = an02SlipShowsBranchC ? formFeedback : (!string.IsNullOrEmpty(ex01Feedback) ? ex01Feedback : formFeedback);
+            if (an02Mode == An02PresentationMode.Ch06DirectorDesk)
+            {
+                clippedTex = Image(an02Ch06ShowingE01Front ? "Doc_Ch06_E01A_Front" : "Doc_Ch06_E01B_Back");
+                clippedLabel = an02Ch06ShowingE01Front ? "E01-A (2005)" : "E01-B · AS-05B (07:40)";
+            }
+            else
+            {
+                string[] orderedClipIds =
+                {
+                    ObservationRegistry.Bed4Card,
+                    ObservationRegistry.Bed2Transfer,
+                    ObservationRegistry.Bed3Meds,
+                    ObservationRegistry.ShiftGuide,
+                    ObservationRegistry.WardOverflowNotice,
+                    ObservationRegistry.ReceptionDrawerLog
+                };
+                for (int i = 0; i < orderedClipIds.Length; i++)
+                {
+                    string oid = orderedClipIds[i];
+                    if (!HypothesisService.HasExaminedInLayerB(State, oid)) continue;
+                    var spec = ObservationRegistry.Get(oid);
+                    if (spec == null || string.IsNullOrEmpty(spec.FrontTexture)) continue;
+                    var tex = Image(spec.FrontTexture);
+                    if (tex == null) continue;
+                    string tab = ShortClipTabName(oid);
+                    clipDocs.Add(new An02ClipDocItem(oid, tab, tex));
+                    if (string.Equals(oid, an02ClippedObsId, StringComparison.Ordinal))
+                    {
+                        clippedTex = tex;
+                        clippedLabel = spec.Title;
+                    }
+                }
+            }
+
+            float phantomAlpha = an02Phantom0740Timer > 0f
+                ? Mathf.Sin(Mathf.Clamp01(an02Phantom0740Timer / 0.42f) * Mathf.PI)
+                : 0f;
+
+            string scopeTxt = an02NoteScopeIndex >= 0 && an02NoteScopeIndex < NoteScopeOptions.Length ? NoteScopeOptions[an02NoteScopeIndex] : "";
+            string verdictTxt = an02NoteVerdictIndex >= 0 && an02NoteVerdictIndex < NoteVerdictOptions.Length ? NoteVerdictOptions[an02NoteVerdictIndex] : "";
 
             return new An02SurfaceState(
+                an02Mode,
+                an02ActiveTool,
                 reportDraft.Decision,
+                State.f101.firstDecision,
                 State.f101.current,
                 State.f101.revision,
                 zeroMarked,
@@ -359,90 +856,217 @@ namespace CTCC
                 hasObsB,
                 cardMarked,
                 spatialLinked,
-                hasClock,
-                hasCardTime,
-                hasShift,
+                an02ContradictionBridged,
+                an02ClippedObsId,
+                clippedTex,
+                clippedLabel,
+                an02Ch06ShowingE01Front,
+                an02NoteScopeIndex,
+                an02NoteVerdictIndex,
+                scopeTxt,
+                verdictTxt,
+                an02Ex01Editing,
                 ex01Solved,
                 ex01Digits,
                 ex01DigitCursor,
-                an02SlipShowsBranchC,
-                signStep,
-                fb,
-                sources,
-                claims);
+                an02SignProgress,
+                an02SignComplete,
+                an02StampHoldProgress,
+                phantomAlpha,
+                FormService.RefutationAvailable(State),
+                clipDocs);
+        }
+
+        private static string ShortClipTabName(string obsId) => obsId switch
+        {
+            ObservationRegistry.Bed4Card => "AS-05B",
+            ObservationRegistry.Bed2Transfer => "Giường 02",
+            ObservationRegistry.Bed3Meds => "Giường 03",
+            ObservationRegistry.ShiftGuide => "Quy chế",
+            ObservationRegistry.WardOverflowNotice => "TB-101",
+            ObservationRegistry.ReceptionDrawerLog => "Sổ ca",
+            _ => obsId
+        };
+
+        /// <summary>
+        /// Deterministic 1-to-1 mapping from the 2-slot handwritten clinical margin note (Scope x Verdict)
+        /// onto the exact 5 canonical HypothesisService.F101Claims IDs (100% Save v7 backward compatible!).
+        /// </summary>
+        internal static string ResolveClaimFromClinicalNote(int scopeIdx, int verdictIdx)
+        {
+            if (scopeIdx == 0 && verdictIdx == 0) return "";
+            if (scopeIdx == 2) return HypothesisService.ClaimPatientPresent;
+            if (scopeIdx == 3) return HypothesisService.ClaimClericalOk;
+            if (scopeIdx == 1)
+            {
+                return verdictIdx switch
+                {
+                    1 => HypothesisService.ClaimUnreliableZero,
+                    2 => HypothesisService.ClaimFalsification,
+                    3 => HypothesisService.ClaimBlankSignature,
+                    _ => ""
+                };
+            }
+            return verdictIdx switch
+            {
+                2 => HypothesisService.ClaimFalsification,
+                3 => HypothesisService.ClaimBlankSignature,
+                _ => ""
+            };
+        }
+
+        private void SyncBranchCDraftSourcesAndClaim()
+        {
+            reportDraft.ClaimId = ResolveClaimFromClinicalNote(an02NoteScopeIndex, an02NoteVerdictIndex);
+            if (State == null) return;
+            if (HypothesisService.HasExaminedInLayerB(State, ObservationRegistry.F101Sheet))
+                reportDraft.Attach(ObservationRegistry.F101Sheet);
+            if (an02ContradictionBridged || string.Equals(an02ClippedObsId, ObservationRegistry.Bed4Card, StringComparison.Ordinal))
+            {
+                if (HypothesisService.HasExaminedInLayerB(State, ObservationRegistry.Bed4Card))
+                    reportDraft.Attach(ObservationRegistry.Bed4Card);
+            }
+            var prov = F101Annotations.ResolveLinkProvenance(State);
+            bool hasField = prov == F101LinkProvenance.SpatialFieldVerified ||
+                            (State.chapter == "CH02" && prov != F101LinkProvenance.Unverified);
+            if (hasField && HypothesisService.HasExaminedInLayerB(State, ObservationRegistry.Bed4Traces))
+                reportDraft.Attach(ObservationRegistry.Bed4Traces);
         }
 
         private void HandleAn02SurfaceZoneClick(string zoneId)
         {
             if (State == null || busy || string.IsNullOrEmpty(zoneId)) return;
 
+            if (zoneId == "CH06_CLOSE") { ExitAn02Clipboard3D(clearDraft: true); return; }
+            if (zoneId == "CH06_FLIP_E01")
+            {
+                an02Ch06ShowingE01Front = !an02Ch06ShowingE01Front;
+                RenderAn02Clipboard3D();
+                return;
+            }
             if (zoneId == "LIFT_F101") { LiftF101SheetToInspector(); return; }
-            if (zoneId == "SLIP_TAB_NOTES") { an02SlipShowsBranchC = false; RenderAn02Clipboard3D(); return; }
-            if (zoneId == "SLIP_TAB_C") { an02SlipShowsBranchC = true; RenderAn02Clipboard3D(); return; }
 
+            // --- PHYSICAL WOODEN TOOL TRAY (ZERO A/B/C CHECKBOXES!) ---
+            if (zoneId == "TOOL_PEN")
+            {
+                an02Ex01Editing = false;
+                an02ActiveTool = SigningTool.BluePen;
+                RenderAn02Clipboard3D();
+                return;
+            }
+            if (zoneId == "TOOL_RED_PENCIL")
+            {
+                an02Ex01Editing = false;
+                an02ActiveTool = SigningTool.RedAuditPencil;
+                if (string.IsNullOrEmpty(an02ClippedObsId) && HypothesisService.HasExaminedInLayerB(State, ObservationRegistry.Bed4Card))
+                    an02ClippedObsId = ObservationRegistry.Bed4Card;
+                RenderAn02Clipboard3D();
+                return;
+            }
+            if (zoneId is ("TOOL_STAMP_A" or "OPT_A"))
+            {
+                ArmStampDecision(FormStatus.Affirmed, SigningTool.StampAffirmed);
+                return;
+            }
+            if (zoneId is ("TOOL_STAMP_B" or "OPT_B"))
+            {
+                ArmStampDecision(FormStatus.Unverified, SigningTool.StampUnverified);
+                return;
+            }
+            if (zoneId is ("TOOL_STAMP_C" or "OPT_C"))
+            {
+                if (an02Mode == An02PresentationMode.Ch06DirectorDesk)
+                {
+                    ArmStampDecision(FormStatus.Refuted, SigningTool.StampRefuted);
+                    return;
+                }
+                TryArmBranchCRefutation();
+                return;
+            }
+
+            // --- REAL PAPER-TO-PAPER CLIPPING & CONTRADICTION STRIKE ---
+            if (zoneId.StartsWith("CLIP_", StringComparison.Ordinal))
+            {
+                an02Ex01Editing = false;
+                an02ClippedObsId = zoneId.Substring(5);
+                if (!string.Equals(an02ClippedObsId, ObservationRegistry.Bed4Card, StringComparison.Ordinal))
+                    an02ContradictionBridged = false;
+                RenderAn02Clipboard3D();
+                return;
+            }
+            if (zoneId == "TEST_CLIP_CONTRADICTION")
+            {
+                DeliverIrrelevantClipSilentThought(an02ClippedObsId);
+                return;
+            }
             if (zoneId == "MARK_ZERO")
             {
-                SaveCheckpoint(() => casework.ToggleF101MarkAsync(ObservationRegistry.F101Sheet, F101Annotations.Zero), RenderAn02Clipboard3D);
+                an02Ex01Editing = false;
+                SaveCheckpoint(() => casework.ToggleF101MarkAsync(ObservationRegistry.F101Sheet, F101Annotations.Zero), () =>
+                {
+                    if (State.f101Annotations.MarkedHotspot(ObservationRegistry.F101Sheet) != F101Annotations.Zero)
+                        an02ContradictionBridged = false;
+                    RenderAn02Clipboard3D();
+                });
                 return;
             }
             if (zoneId == "MARK_CARD")
             {
-                SaveCheckpoint(() => casework.ToggleF101MarkAsync(ObservationRegistry.Bed4Card, F101Annotations.Receiver), RenderAn02Clipboard3D);
+                an02Ex01Editing = false;
+                SaveCheckpoint(() => casework.ToggleF101MarkAsync(ObservationRegistry.Bed4Card, F101Annotations.Receiver), () =>
+                {
+                    if (State.f101Annotations.MarkedHotspot(ObservationRegistry.Bed4Card) != F101Annotations.Receiver)
+                        an02ContradictionBridged = false;
+                    RenderAn02Clipboard3D();
+                });
                 return;
             }
-            if (zoneId == "OPT_A")
+            if (zoneId == "LINK_CONTRADICTION")
             {
-                reportDraft.Decision = FormStatus.Affirmed;
-                an02View = An02View.Clipboard;
-                formFeedback = null;
+                HandleContradictionBridgeClick();
+                return;
+            }
+
+            // --- 2-SLOT HANDWRITTEN CLINICAL MARGIN NOTE (REPLACES 5-CHOICE QUIZ!) ---
+            if (zoneId == "NOTE_SCOPE")
+            {
+                an02Ex01Editing = false;
+                an02NoteScopeIndex = (an02NoteScopeIndex % 3) + 1;
+                ResetPartialSignatureForEdit();
+                SyncBranchCDraftSourcesAndClaim();
+                CheckAndWhisperClinicalNotePushback();
                 RenderAn02Clipboard3D();
                 return;
             }
-            if (zoneId == "OPT_B")
+            if (zoneId == "NOTE_VERDICT")
             {
-                reportDraft.Decision = FormStatus.Unverified;
-                an02View = An02View.Clipboard;
-                formFeedback = null;
+                an02Ex01Editing = false;
+                an02NoteVerdictIndex = (an02NoteVerdictIndex % 3) + 1;
+                ResetPartialSignatureForEdit();
+                SyncBranchCDraftSourcesAndClaim();
+                CheckAndWhisperClinicalNotePushback();
                 RenderAn02Clipboard3D();
                 return;
             }
-            if (zoneId == "OPT_C")
+
+            // --- EX01 AUTHENTIC MARGIN GRAPHITE PENCIL ---
+            if (zoneId == "EX01_MARGIN")
             {
-                reportDraft.Decision = FormStatus.Refuted;
-                an02View = An02View.Clipboard;
-                an02SlipShowsBranchC = true;
-                formFeedback = null;
-                RenderAn02Clipboard3D();
-                return;
-            }
-            if (zoneId == "SIGN_PREVIEW")
-            {
-                ValidateAndPreviewAn02();
-                return;
-            }
-            if (zoneId == "SIGN_NAME")
-            {
-                an02View = An02View.Confirm;
-                formFeedback = null;
-                RenderAn02Clipboard3D();
-                return;
-            }
-            if (zoneId == "SIGN_STAMP")
-            {
-                var submission = reportDraft.Submission(State.f101Annotations);
-                StartCoroutine(SignAn02F101(reportDraft.Decision, submission));
-                return;
-            }
-            if (zoneId == "SIGN_CANCEL")
-            {
-                an02View = An02View.Clipboard;
-                formFeedback = null;
+                if (CorroborationService.IsCorroborated(State))
+                {
+                    ui.SilentThought("03:17 — trùng kim đồng hồ ngoài quầy và vết hằn mặt sau thẻ giường 4.", 4.2f);
+                    return;
+                }
+                an02Ex01Editing = !an02Ex01Editing;
+                an02ActiveTool = an02Ex01Editing ? SigningTool.GraphitePencil : SigningTool.BluePen;
                 RenderAn02Clipboard3D();
                 return;
             }
             if (zoneId.StartsWith("EX01_D", StringComparison.Ordinal) && zoneId.Length == 7 &&
                 int.TryParse(zoneId.Substring(6, 1), out int slot) && slot >= 0 && slot < 4)
             {
+                an02Ex01Editing = true;
+                an02ActiveTool = SigningTool.GraphitePencil;
                 StepEx01Digit(slot, +1);
                 return;
             }
@@ -459,22 +1083,150 @@ namespace CTCC
                 SubmitAn02Ex01Timecode();
                 return;
             }
-            if (zoneId.StartsWith("SRC_", StringComparison.Ordinal))
+
+            // --- DETERMINISTIC QA / ACCESSIBILITY DIRECT SIGN & STAMP HOOKS ---
+            if (zoneId == "SIGN_NAME")
             {
-                string obsId = zoneId.Substring(4);
-                reportDraft.Toggle(obsId);
-                if (an02View is (An02View.Preview or An02View.Confirm)) an02View = An02View.Clipboard;
-                formFeedback = null;
+                AdvanceManualSignature(1.0f, true);
+                return;
+            }
+            if (zoneId == "SIGN_STAMP")
+            {
+                CompleteManualStampNow();
+                return;
+            }
+            if (zoneId == "SIGN_CANCEL")
+            {
+                ResetPartialSignatureForEdit();
+                an02View = An02View.Clipboard;
+                RenderAn02Clipboard3D();
+            }
+        }
+
+        private void ArmStampDecision(FormStatus decision, SigningTool stampTool)
+        {
+            an02Ex01Editing = false;
+            if (reportDraft.Decision != decision)
+            {
+                reportDraft.Decision = decision;
+                ResetPartialSignatureForEdit();
+                an02Phantom0740Triggered = false;
+            }
+            an02ActiveTool = an02SignComplete ? stampTool : SigningTool.BluePen;
+            an02View = an02SignComplete ? An02View.Confirm : An02View.Preview;
+            formFeedback = null;
+            RenderAn02Clipboard3D();
+        }
+
+        private void TryArmBranchCRefutation()
+        {
+            an02Ex01Editing = false;
+            if (string.IsNullOrEmpty(an02ClippedObsId) && HypothesisService.HasExaminedInLayerB(State, ObservationRegistry.Bed4Card))
+                an02ClippedObsId = ObservationRegistry.Bed4Card;
+
+            // Rebuild clean authoritative source list strictly from physical clipped document + field verification
+            reportDraft = new F101Draft { Decision = FormStatus.Refuted };
+            SyncBranchCDraftSourcesAndClaim();
+            var submission = reportDraft.Submission(State.f101Annotations);
+            var eval = HypothesisService.EvaluateF101LiveCommit(State, FormStatus.Refuted, submission);
+            if (!eval.Accepted)
+            {
+                reportDraft.Decision = FormStatus.Pending;
+                an02ActiveTool = SigningTool.RedAuditPencil;
+                an02View = An02View.Clipboard;
+                formFeedback = eval.Message;
+                string thought = !string.IsNullOrEmpty(eval.ProgressiveHint)
+                    ? $"{eval.Message} — {eval.ProgressiveHint}"
+                    : eval.Message;
+                ui.SilentThought(thought, 5.4f);
                 RenderAn02Clipboard3D();
                 return;
             }
-            if (zoneId.StartsWith("CLM_", StringComparison.Ordinal))
+
+            if (!an02ContradictionBridged)
             {
-                reportDraft.ClaimId = zoneId.Substring(4);
-                if (an02View is (An02View.Preview or An02View.Confirm)) an02View = An02View.Clipboard;
-                formFeedback = null;
-                RenderAn02Clipboard3D();
+                an02ContradictionBridged = true;
+                scene.atmosphere?.From("clipTouch", player.Feet + Vector3.up * 1.4f, 0.52f);
             }
+            ResetPartialSignatureForEdit();
+            an02ActiveTool = SigningTool.BluePen;
+            an02View = An02View.Preview;
+            formFeedback = null;
+            RenderAn02Clipboard3D();
+        }
+
+        private void HandleContradictionBridgeClick()
+        {
+            bool zeroMarked = State.f101Annotations.MarkedHotspot(ObservationRegistry.F101Sheet) == F101Annotations.Zero;
+            bool cardMarked = State.f101Annotations.MarkedHotspot(ObservationRegistry.Bed4Card) == F101Annotations.Receiver;
+            if (!zeroMarked || !cardMarked)
+            {
+                ui.SilentThought("Cần khoanh tròn số 0 trên F101 và ô người nhận trống trên thẻ AS-05B trước khi nối.", 4.6f);
+                return;
+            }
+
+            var prov = F101Annotations.ResolveLinkProvenance(State);
+            if (State.chapter == "CH01" && prov != F101LinkProvenance.SpatialFieldVerified)
+            {
+                ui.SilentThought("Chỉ mỗi tờ thẻ rời chưa nói được giường đó có thật sự được dùng đêm qua hay không — phải mang thẻ AS-05B ra sau rèm giường 4 đối chiếu tận mắt.", 5.8f);
+                return;
+            }
+
+            if (State.chapter == "CH02" && !State.f101Annotations.HasLink)
+            {
+                var from = new EvidenceAnnotation(ObservationRegistry.Bed4Card, F101Annotations.Receiver);
+                var to = new EvidenceAnnotation(ObservationRegistry.Bed4Traces, F101Annotations.TraceGroup);
+                SaveCheckpoint(() => casework.SetF101LinkFromUiAsync(from, to), () =>
+                {
+                    an02ContradictionBridged = State.f101Annotations.HasLink;
+                    if (an02ContradictionBridged)
+                    {
+                        an02ActiveTool = SigningTool.RedAuditPencil;
+                        scene.atmosphere?.From("clipTouch", player.Feet + Vector3.up * 1.4f, 0.62f);
+                        SyncBranchCDraftSourcesAndClaim();
+                    }
+                    RenderAn02Clipboard3D();
+                });
+                return;
+            }
+
+            an02ContradictionBridged = true;
+            an02ActiveTool = SigningTool.RedAuditPencil;
+            scene.atmosphere?.From("clipTouch", player.Feet + Vector3.up * 1.4f, 0.62f);
+            SyncBranchCDraftSourcesAndClaim();
+            RenderAn02Clipboard3D();
+        }
+
+        private void DeliverIrrelevantClipSilentThought(string obsId)
+        {
+            string msg = obsId switch
+            {
+                ObservationRegistry.Bed3Meds => "Phiếu thuốc giường 03 đã khóa xuất viện khớp với bản kê. Không phải chỗ vênh với con số 0.",
+                ObservationRegistry.ReceptionDrawerLog => "Sổ phân ca chỉ ghi đêm đó thiếu người chạy buồng, không ghi giường nào còn dở bàn giao.",
+                ObservationRegistry.Bed2Transfer => "Phiếu giường 02 có đủ hai chữ ký giao–nhận. Đây là mẫu chuẩn để so xem giường 4 đang thiếu gì.",
+                ObservationRegistry.ShiftGuide => "Quy chế nhắc không được xác nhận số 0 khi giường tạm còn thiếu chữ ký nhận — mình cần kẹp chính tờ thẻ thiếu chữ ký lên.",
+                ObservationRegistry.WardOverflowNotice => "Thông báo giải thích vì sao giường 4 không in sẵn trên F101 — mình vẫn cần kẹp thẻ rời AS-05B của giường 4.",
+                _ => "Chi tiết trên tờ này chưa đụng tới chỗ vênh thật sự của con số 0 trên F101."
+            };
+            scene.atmosphere?.From("pencilTap", player.Feet + Vector3.up * 1.4f, 0.42f);
+            ui.SilentThought(msg, 5.0f);
+        }
+
+        private void CheckAndWhisperClinicalNotePushback()
+        {
+            string claimId = ResolveClaimFromClinicalNote(an02NoteScopeIndex, an02NoteVerdictIndex);
+            var spec = HypothesisService.GetClaim(claimId);
+            if (spec != null && spec.FailureOutcome != HypothesisOutcome.Valid && !string.IsNullOrEmpty(spec.FailureDiagnostic))
+                ui.SilentThought(spec.FailureDiagnostic, 5.2f);
+        }
+
+        private void ResetPartialSignatureForEdit()
+        {
+            an02SignProgress = 0f;
+            an02SignComplete = false;
+            an02StampHoldProgress = 0f;
+            an02Surface?.SigningHand?.EndManualSign(completed: false);
+            an02Surface?.SigningHand?.EndManualStamp();
         }
 
         // ==================== OPT-IN ACCESSIBLE LARGE PRINT 130% VIEWS ====================
@@ -486,63 +1238,66 @@ namespace CTCC
             bool hasObsB = HypothesisService.HasExaminedInLayerB(State, ObservationRegistry.Bed4Card);
             bool hasObsC = HypothesisService.HasExaminedInLayerB(State, ObservationRegistry.Bed2Transfer);
             bool cardMarked = State.f101Annotations.MarkedHotspot(ObservationRegistry.Bed4Card) == F101Annotations.Receiver;
+            var prov = F101Annotations.ResolveLinkProvenance(State);
             bool spatialLinked = State.f101Annotations.HasLink &&
-                                 F101Annotations.ResolveLinkProvenance(State) == F101LinkProvenance.SpatialFieldVerified;
+                                 (prov == F101LinkProvenance.SpatialFieldVerified || (State.chapter == "CH02" && prov != F101LinkProvenance.Unverified));
             bool ex01Solved = CorroborationService.IsCorroborated(State);
 
             string revLine = State.f101.revision == 0
-                ? "Trạng thái: Phiếu chưa ký"
-                : $"Bản hiện hành: Lần {State.f101.revision} · {Status(State.f101.current)} (Lần đầu: {Status(State.f101.firstDecision)})";
+                ? "Trạng thái: Phiếu chưa đóng dấu"
+                : $"Bản hiện hành: Lần {State.f101.revision} · {Status(State.f101.current)} (Vết dấu đầu tiên: {Status(State.f101.firstDecision)})";
 
             var sb = new StringBuilder();
             sb.AppendLine("Bệnh viện An Sinh · Phòng 101 · Ca đêm 18/11/2005");
             sb.AppendLine(revLine);
             sb.AppendLine();
-            sb.AppendLine("THEO BẢNG BÀN GIAO: Bệnh nhân chưa bàn giao: 0" + (zeroMarked ? "   [✓ ĐÃ ĐÁNH DẤU SỐ 0]" : ""));
+            sb.AppendLine("TỔNG HỢP BẢN KÊ: Bệnh nhân chưa bàn giao: 0" + (zeroMarked ? "   [✓ ĐÃ KHOANH SỐ 0]" : ""));
             sb.AppendLine("• Giường 01–03 đã ghi chốt trên bảng in; không có dòng giường 04.");
             if (hasObsC)
                 sb.AppendLine("• Phiếu chuyển Giường 02: chuyển Nội B có đủ 2 chữ ký giao–nhận.");
             sb.AppendLine();
-            sb.AppendLine("GHI NHẬN TẠI CHỖ:");
+            sb.AppendLine("GHI NHẬN THỰC ĐỊA & ĐỐI CHIẾU:");
             if (!hasObsA && !hasObsB)
-                sb.AppendLine("• Chưa có quan sát tại hốc giường 4 (A và B không yêu cầu quan sát).");
+                sb.AppendLine("• Chưa ghi nhận dấu vết sau rèm giường 4 (Dấu ĐÃ BÀN GIAO và CHỜ KIỂM TRA không yêu cầu quan sát thêm).");
             else
             {
-                if (hasObsA) sb.AppendLine("• Dấu chăn gấp vội & đôi dép nhỏ sau rèm giường 4.");
-                if (hasObsB) sb.AppendLine("• Thẻ AS-05B giường 4 còn trống ô ký nhận" + (cardMarked ? " [✓ ĐÃ ĐÁNH DẤU Ô NHẬN]." : "."));
+                if (hasObsA) sb.AppendLine("• Sau rèm giường 4: chăn bông gấp vội & đôi dép nhỏ.");
+                if (hasObsB) sb.AppendLine("• Thẻ AS-05B giường 4 còn trống ô ký nhận" + (cardMarked ? " [✓ ĐÃ KHOANH Ô NHẬN]." : "."));
                 sb.AppendLine(spatialLinked
-                    ? "• Đối chứng hiện trường: ✓ Đã liên hệ trực tiếp thẻ AS-05B với dấu tại hốc giường 4."
-                    : "• Đối chứng hiện trường: Chưa đối chứng trực tiếp tại hốc giường 4.");
+                    ? "• Đối chứng thực địa sau rèm: ✓ Đã xác thực trực tiếp thẻ AS-05B với dấu vết giường 4."
+                    : "• Đối chứng thực địa sau rèm: Chưa đối chứng trực tiếp tại hốc giường 4.");
             }
             if (ex01Solved)
-                sb.AppendLine("• Ghi chú mốc giờ ngoại lệ: ✓ Đã ghi nhận mốc trùng 03:17.");
+                sb.AppendLine("• Ghi bút chì lề giờ đối chiếu: ✓ 03:17.");
             if (!string.IsNullOrEmpty(formFeedback))
                 sb.AppendLine().AppendLine("⚠ " + formFeedback);
 
             var choices = new List<ActionChoice>
             {
-                new(Check(zeroMarked) + "Đánh dấu dòng số 0 trên phiếu F101", () =>
+                new(Check(zeroMarked) + "Bút bi · Khoanh tròn dòng số 0 trên phiếu F101", () =>
                     SaveCheckpoint(() => casework.ToggleF101MarkAsync(ObservationRegistry.F101Sheet, F101Annotations.Zero), RenderAn02Clipboard3D)),
             };
             if (hasObsB)
             {
-                choices.Add(new ActionChoice(Check(cardMarked) + "Đánh dấu ô ký nhận trống trên thẻ AS-05B", () =>
+                choices.Add(new ActionChoice(Check(cardMarked) + "Chì đỏ · Khoanh ô người nhận trống trên thẻ AS-05B", () =>
                     SaveCheckpoint(() => casework.ToggleF101MarkAsync(ObservationRegistry.Bed4Card, F101Annotations.Receiver), RenderAn02Clipboard3D)));
             }
 
-            choices.Add(new ActionChoice(Check(reportDraft.Decision == FormStatus.Affirmed) + "A · Xác nhận theo bản kê: 0 bệnh nhân chưa bàn giao", () =>
+            choices.Add(new ActionChoice(Check(reportDraft.Decision == FormStatus.Affirmed) + "Dấu ĐÃ BÀN GIAO · 0 (Xác nhận 0 theo bảng kê)", () =>
             {
                 reportDraft.Decision = FormStatus.Affirmed;
                 formFeedback = null;
+                an02View = An02View.Preview;
                 RenderAn02Clipboard3D();
             }));
-            choices.Add(new ActionChoice(Check(reportDraft.Decision == FormStatus.Unverified) + "B · Chưa đủ thông tin để xác nhận. Giữ phiếu ở trạng thái chờ", () =>
+            choices.Add(new ActionChoice(Check(reportDraft.Decision == FormStatus.Unverified) + "Dấu CHỜ KIỂM TRA (Chưa đủ căn cứ · giữ phiếu chờ)", () =>
             {
                 reportDraft.Decision = FormStatus.Unverified;
                 formFeedback = null;
+                an02View = An02View.Preview;
                 RenderAn02Clipboard3D();
             }));
-            choices.Add(new ActionChoice(Check(reportDraft.Decision == FormStatus.Refuted) + "C · Ghi nhận số 0 chưa đủ căn cứ xác nhận (chọn nguồn & kết luận)", () =>
+            choices.Add(new ActionChoice(Check(reportDraft.Decision == FormStatus.Refuted) + "Bút chì đỏ & Dấu SAI LỆCH (Kẹp giấy & viết Lời phê 2 ô)", () =>
             {
                 reportDraft.Decision = FormStatus.Refuted;
                 formFeedback = null;
@@ -550,11 +1305,9 @@ namespace CTCC
                 RenderAn02Clipboard3D();
             }));
 
-            choices.Add(new ActionChoice("Đọc lại trên phiếu (xác nhận trước khi ký)", ValidateAndPreviewAn02,
-                reportDraft.Decision != FormStatus.Pending));
             choices.Add(new ActionChoice(ex01Solved
-                ? "Ghi chú mốc giờ ngoại lệ (Đã ghi 03:17)"
-                : "Ghi chú mốc giờ ngoại lệ · Tự nhập HH:MM", () =>
+                ? "Bút chì lề giờ đối chiếu (Đã ghi 03:17)"
+                : "Bút chì lề giờ đối chiếu · Tự ghi HH:MM", () =>
             {
                 an02View = An02View.Ex01Timecode;
                 ex01Feedback = null;
@@ -562,8 +1315,8 @@ namespace CTCC
             }));
             choices.Add(new ActionChoice("Nhấc tờ F101 soi 3D hai mặt", LiftF101SheetToInspector));
             if (qaFolder == null && an02Surface != null)
-                choices.Add(new ActionChoice("Quay lại mặt giấy 3D trực tiếp", ToggleAn02LargePrint));
-            choices.Add(new ActionChoice("Rời bảng kẹp (giữ bản nháp)", () => ExitAn02Clipboard3D(clearDraft: false)));
+                choices.Add(new ActionChoice("Quay lại bảng kẹp 3D trực tiếp", ToggleAn02LargePrint));
+            choices.Add(new ActionChoice("Đặt bảng xuống (giữ bản nháp)", () => ExitAn02Clipboard3D(clearDraft: false)));
 
             ui.Show("BẢNG KẸP PHÒNG 101  ·  CHỮ LỚN", "Phiếu bàn giao ca đêm F101", sb.ToString().TrimEnd(),
                 choices.ToArray(), () => ExitAn02Clipboard3D(clearDraft: false), Image("F101"), largePrint: true);
@@ -571,46 +1324,52 @@ namespace CTCC
 
         private void RenderAn02RefuteBuilderLarge()
         {
-            var sb = new StringBuilder();
             bool zeroMarked = State.f101Annotations.MarkedHotspot(ObservationRegistry.F101Sheet) == F101Annotations.Zero;
             bool cardMarked = State.f101Annotations.MarkedHotspot(ObservationRegistry.Bed4Card) == F101Annotations.Receiver;
+            var prov = F101Annotations.ResolveLinkProvenance(State);
             bool spatialLinked = State.f101Annotations.HasLink &&
-                                 F101Annotations.ResolveLinkProvenance(State) == F101LinkProvenance.SpatialFieldVerified;
+                                 (prov == F101LinkProvenance.SpatialFieldVerified || (State.chapter == "CH02" && prov != F101LinkProvenance.Unverified));
 
-            sb.AppendLine("LẬP LUẬN NHÁNH C · SỐ 0 CHƯA ĐỦ CĂN CỨ XÁC NHẬN");
-            sb.AppendLine($"• Đánh dấu dòng số 0 trên F101: {(zeroMarked ? "✓ Đã đánh dấu" : "Chưa đánh dấu")}");
-            sb.AppendLine($"• Đánh dấu ô ký nhận trên AS-05B: {(cardMarked ? "✓ Đã đánh dấu" : "Chưa đánh dấu")}");
-            sb.AppendLine($"• Đối chứng trực tiếp tại hốc giường 4: {(spatialLinked ? "✓ Đã xác thực tại hiện trường" : "Chưa đối chứng tại hốc giường 4 (cầm thẻ AS-05B đã đánh dấu ra sau rèm)")}");
-            sb.AppendLine($"• Số nguồn đang kẹp vào phiếu: {reportDraft.SourceCount}");
+            var sb = new StringBuilder();
+            sb.AppendLine("BIÊN BẢN ĐỐI CHIẾU SAI LỆCH · LỜI PHÊ 2 Ô");
+            sb.AppendLine($"• Khoanh dòng số 0 trên F101: {(zeroMarked ? "✓ Đã khoanh" : "Chưa khoanh")}");
+            sb.AppendLine($"• Khoanh ô ký nhận trống trên AS-05B: {(cardMarked ? "✓ Đã khoanh" : "Chưa khoanh")}");
+            sb.AppendLine($"• Đối chứng thực địa sau rèm giường 4: {(spatialLinked ? "✓ Đã xác thực" : "Chưa đối chứng tại hốc giường 4")}");
+            sb.AppendLine($"• Giấy đang kẹp đối chiếu: {(string.IsNullOrEmpty(an02ClippedObsId) ? "Chưa kẹp" : ShortClipTabName(an02ClippedObsId))}");
+            sb.AppendLine();
+            sb.AppendLine("LỜI PHÊ CỦA NGƯỜI TRỰC:");
+            sb.AppendLine("  Ô 1 (Thực tế): " + (an02NoteScopeIndex > 0 ? NoteScopeOptions[an02NoteScopeIndex] : "[Chưa ghi]"));
+            sb.AppendLine("  Ô 2 (Kết luận số 0): " + (an02NoteVerdictIndex > 0 ? NoteVerdictOptions[an02NoteVerdictIndex] : "[Chưa chốt]"));
             if (!string.IsNullOrEmpty(formFeedback))
                 sb.AppendLine().AppendLine("⚠ " + formFeedback);
 
             var choices = new List<ActionChoice>();
-            foreach (var rec in State.observationRecords)
+            if (HypothesisService.HasExaminedInLayerB(State, ObservationRegistry.Bed4Card))
             {
-                if (rec.stage < ObservationStage.Examined) continue;
-                var spec = ObservationRegistry.Get(rec.id);
-                if (spec == null || !spec.SelectableForF101) continue;
-                string obsId = spec.Id;
-                bool attached = reportDraft.Includes(obsId);
-                choices.Add(new ActionChoice(Check(attached) + "Kẹp nguồn: " + ShortSourceName(spec), () =>
-                {
-                    reportDraft.Toggle(obsId);
-                    formFeedback = null;
-                    RenderAn02Clipboard3D();
-                }));
+                choices.Add(new ActionChoice(
+                    (an02ClippedObsId == ObservationRegistry.Bed4Card ? "✓ " : "") + "Kẹp thẻ AS-05B (Giường 4) lên cạnh F101", () =>
+                    {
+                        an02ClippedObsId = ObservationRegistry.Bed4Card;
+                        an02ContradictionBridged = zeroMarked && cardMarked && spatialLinked;
+                        SyncBranchCDraftSourcesAndClaim();
+                        RenderAn02Clipboard3D();
+                    }));
             }
-            foreach (var claim in HypothesisService.F101Claims)
+            choices.Add(new ActionChoice("Đổi Ô 1 (Thực tế ghi nhận)", () =>
             {
-                string cid = claim.Id;
-                choices.Add(new ActionChoice((reportDraft.ClaimId == cid ? "●  " : "○  ") + claim.Label, () =>
-                {
-                    reportDraft.ClaimId = cid;
-                    formFeedback = null;
-                    RenderAn02Clipboard3D();
-                }));
-            }
-            choices.Add(new ActionChoice("Đọc lại trên phiếu (kiểm tra căn cứ)", ValidateAndPreviewAn02));
+                an02NoteScopeIndex = (an02NoteScopeIndex % 3) + 1;
+                SyncBranchCDraftSourcesAndClaim();
+                formFeedback = null;
+                RenderAn02Clipboard3D();
+            }));
+            choices.Add(new ActionChoice("Đổi Ô 2 (Kết luận về con số 0)", () =>
+            {
+                an02NoteVerdictIndex = (an02NoteVerdictIndex % 3) + 1;
+                SyncBranchCDraftSourcesAndClaim();
+                formFeedback = null;
+                RenderAn02Clipboard3D();
+            }));
+            choices.Add(new ActionChoice("Chốt lời phê & chuyển sang ký N. H. Minh", ValidateAndPreviewAn02));
             choices.Add(new ActionChoice("Quay lại mặt phiếu", () =>
             {
                 an02View = An02View.Clipboard;
@@ -618,7 +1377,7 @@ namespace CTCC
                 RenderAn02Clipboard3D();
             }));
 
-            ui.Show("BẢNG KẸP PHÒNG 101  ·  NHÁNH C", "Chọn nguồn đối chiếu & kết luận", sb.ToString().TrimEnd(),
+            ui.Show("BẢNG KẸP PHÒNG 101  ·  ĐỐI CHIẾU SAI LỆCH", "Kẹp AS-05B & Lời phê 2 ô", sb.ToString().TrimEnd(),
                 choices.ToArray(), () => { an02View = An02View.Clipboard; RenderAn02Clipboard3D(); }, Image("F101"), largePrint: true);
         }
 
@@ -631,24 +1390,23 @@ namespace CTCC
             string formatted = FormatEx01Digits();
 
             var sb = new StringBuilder();
-            sb.AppendLine("GHI CHÚ MỐC GIỜ NGOẠI LỆ (TÙY CHỌN)");
-            sb.AppendLine("Ghi mốc giờ lặp lại giữa hiện trường và giấy tờ ca trực — không sửa nguyên văn thẻ và không suy đoán thời điểm tử vong.");
+            sb.AppendLine("BÚT CHÌ LỀ GIỜ ĐỐI CHIẾU (TÙY CHỌN)");
+            sb.AppendLine("Ghi mốc giờ lặp lại giữa hiện trường và giấy tờ ca trực — không suy đoán thời điểm tử vong.");
             sb.AppendLine();
             sb.AppendLine($"• Đồng hồ quầy tiếp nhận: {(hasClock ? "✓ Đã quan sát" : "Chưa kiểm")}");
-            sb.AppendLine($"• Vết hằn mặt sau thẻ AS-05B (soi nghiêng / chữ lớn): {(hasCardTime ? "✓ Đã đọc vết hằn" : "Chưa soi mặt sau")}");
+            sb.AppendLine($"• Vết hằn mặt sau thẻ AS-05B (soi nghiêng): {(hasCardTime ? "✓ Đã đọc vết hằn" : "Chưa soi mặt sau")}");
             sb.AppendLine($"• Tài liệu bối cảnh ca trực: {(hasShift ? "✓ " + (ObservationRegistry.Get(ctxId)?.Title ?? ctxId) : "Chưa kiểm")}");
             sb.AppendLine();
 
             var choices = new List<ActionChoice>();
             if (solved)
             {
-                sb.AppendLine("✓ ĐÃ GHI NHẬN MỐC TRÙNG: 03:17");
-                sb.AppendLine("Đồng hồ quầy và vết hằn mặt sau thẻ AS-05B trùng cùng một mốc giờ — chưa xác định sự kiện, thời điểm tử vong hay số phận người bệnh.");
+                sb.AppendLine("✓ ĐÃ GHI BÚT CHÌ MỐC TRÙNG: 03:17");
+                sb.AppendLine("Đồng hồ quầy và vết hằn mặt sau thẻ AS-05B trùng cùng một mốc giờ — chưa xác định sự kiện hay số phận người bệnh.");
             }
             else
             {
-                sb.AppendLine($"MỐC GIỜ ĐANG NHẬP (HH:MM):   [ {formatted} ]   (ô đang chọn: #{ex01DigitCursor + 1})");
-                sb.AppendLine("Tự điều chỉnh từng chữ số bên dưới hoặc gõ trực tiếp phím số 0–9 trên bàn phím.");
+                sb.AppendLine($"MỐC GIỜ ĐANG VIẾT (HH:MM):   [ {formatted} ]   (ô đang chọn: #{ex01DigitCursor + 1})");
                 if (!string.IsNullOrEmpty(ex01Feedback))
                     sb.AppendLine().AppendLine("⚠ " + ex01Feedback);
 
@@ -660,14 +1418,14 @@ namespace CTCC
                     string curMark = ex01DigitCursor == slot ? "▸ " : "  ";
                     choices.Add(new ActionChoice($"{curMark}{slotLabels[slot]}: [{val}]  (+1)", () => StepEx01Digit(slot, +1)));
                 }
-                choices.Add(new ActionChoice("Đặt lại (--:--)", () =>
+                choices.Add(new ActionChoice("Xóa (--:--)", () =>
                 {
                     ex01Digits[0] = ex01Digits[1] = ex01Digits[2] = ex01Digits[3] = -1;
                     ex01DigitCursor = 0;
                     ex01Feedback = null;
                     RenderAn02Clipboard3D();
                 }));
-                choices.Add(new ActionChoice($"Ghi nhận mốc giờ [{formatted}]", SubmitAn02Ex01Timecode));
+                choices.Add(new ActionChoice($"Ghi bút chì mốc [{formatted}]", SubmitAn02Ex01Timecode));
             }
             choices.Add(new ActionChoice("Quay lại mặt phiếu F101", () =>
             {
@@ -676,7 +1434,7 @@ namespace CTCC
                 RenderAn02Clipboard3D();
             }));
 
-            ui.Show("BẢNG KẸP PHÒNG 101  ·  MỐC GIỜ", "Ghi chú mốc giờ (Tự nhập HH:MM)", sb.ToString().TrimEnd(),
+            ui.Show("BẢNG KẸP PHÒNG 101  ·  MỐC GIỜ", "Ghi bút chì lề (HH:MM)", sb.ToString().TrimEnd(),
                 choices.ToArray(), () => { an02View = An02View.Clipboard; RenderAn02Clipboard3D(); }, Image("F101"), largePrint: true);
         }
 
@@ -690,13 +1448,15 @@ namespace CTCC
                     : !CorroborationService.HasCardTimestamp(State)
                         ? "Cần soi nghiêng (hoặc mở bản chữ lớn) mặt sau thẻ AS-05B để đọc vết hằn giờ trước."
                         : "Cần xem thêm một tài liệu bối cảnh ca trực (sổ ngăn kéo quầy hoặc quy chế/thông báo phòng nhân viên) trước khi ghi mốc ngoại lệ.";
+                if (!an02LargePrint) ui.SilentThought(ex01Feedback, 5.2f);
                 RenderAn02Clipboard3D();
                 return;
             }
             string raw = FormatEx01Digits();
             if (string.IsNullOrEmpty(CorroborationService.NormalizeTimecode(raw)))
             {
-                ex01Feedback = "Cần nhập đủ 4 chữ số giờ và phút hợp lệ (00:00–23:59) trước khi ghi nhận.";
+                ex01Feedback = "Cần ghi đủ 4 chữ số giờ và phút hợp lệ (00:00–23:59).";
+                if (!an02LargePrint) ui.SilentThought(ex01Feedback, 4.2f);
                 RenderAn02Clipboard3D();
                 return;
             }
@@ -704,14 +1464,19 @@ namespace CTCC
             {
                 if (CorroborationService.IsCorroborated(State))
                 {
-                    scene.atmosphere?.From("signaturePen", scene.f101WallRenderer != null ? scene.f101WallRenderer.bounds.center : player.Feet + Vector3.up, 0.72f);
+                    Vector3 pos = player != null ? player.Feet + Vector3.up * 1.4f : Vector3.zero;
+                    scene.atmosphere?.From("signaturePen", pos, 0.70f);
+                    scene.atmosphere?.From("clockEegHum", pos, 0.42f);
+                    an02Ex01Editing = false;
+                    an02ActiveTool = SigningTool.BluePen;
                     ex01Feedback = null;
-                    ui.Toast("ĐÃ GHI CHÚ MỐC GIỜ · 03:17",
+                    ui.Toast("ĐÃ GHI BÚT CHÌ LỀ · 03:17",
                         "Mốc 03:17 trùng giữa đồng hồ quầy và vết hằn mặt sau thẻ AS-05B (chưa xác định sự kiện hay giờ tử vong).", 5.5f);
                 }
                 else
                 {
                     ex01Feedback = $"Mốc [{raw}] chưa khớp với giờ trên đồng hồ quầy và vết hằn mặt sau thẻ AS-05B.";
+                    if (!an02LargePrint) ui.SilentThought(ex01Feedback, 4.8f);
                 }
                 RenderAn02Clipboard3D();
             });
@@ -719,6 +1484,8 @@ namespace CTCC
 
         private void ValidateAndPreviewAn02()
         {
+            if (reportDraft.Decision == FormStatus.Refuted)
+                SyncBranchCDraftSourcesAndClaim();
             var submission = reportDraft.Submission(State.f101Annotations);
             var eval = HypothesisService.EvaluateF101LiveCommit(State, reportDraft.Decision, submission);
             if (!eval.Accepted)
@@ -726,8 +1493,6 @@ namespace CTCC
                 formFeedback = eval.Message;
                 if (!string.IsNullOrEmpty(eval.ProgressiveHint))
                     formFeedback += "\nGợi ý: " + eval.ProgressiveHint;
-                if (reportDraft.Decision == FormStatus.Refuted)
-                    an02SlipShowsBranchC = true;
                 RenderAn02Clipboard3D();
                 return;
             }
@@ -739,24 +1504,26 @@ namespace CTCC
         private void RenderAn02PreviewAndConfirmLarge()
         {
             bool confirmStep = an02View == An02View.Confirm;
+            if (reportDraft.Decision == FormStatus.Refuted)
+                SyncBranchCDraftSourcesAndClaim();
             var submission = reportDraft.Submission(State.f101Annotations);
             var sb = new StringBuilder();
-            sb.AppendLine(confirmStep ? "XÁC NHẬN LẦN HAI · ĐÓNG DẤU BÀN GIAO" : "XEM TRƯỚC NỘI DUNG SẼ KÝ TRÊN F101");
+            sb.AppendLine(confirmStep ? "BƯỚC 2/2 · ĐÓNG DẤU GỖ CA TRỰC" : "BƯỚC 1/2 · KÝ TÊN N. H. MINH");
             sb.AppendLine();
             sb.AppendLine(FormNotation(reportDraft.Decision));
             if (reportDraft.Decision == FormStatus.Refuted && submission != null)
             {
                 sb.AppendLine();
-                sb.AppendLine("Kết luận: " + (HypothesisService.GetClaim(submission.claimId)?.Label ?? ""));
-                sb.AppendLine("Nguồn kèm theo:");
+                sb.AppendLine("Lời phê: " + (HypothesisService.GetClaim(submission.claimId)?.Label ?? ""));
+                sb.AppendLine("Hồ sơ kẹp kèm:");
                 foreach (string id in submission.selectedEvidenceIds)
                     if (ObservationRegistry.Get(id) is ObservationSpec spec)
                         sb.Append("• ").AppendLine(ShortSourceName(spec));
             }
             sb.AppendLine();
             sb.AppendLine(confirmStep
-                ? "Chữ ký đã đặt nét: N. H. Minh\nBạn sẽ ký nội dung trên. Có thể kiểm tra và sửa phiếu sau."
-                : "Bạn sẽ ký nội dung trên. Có thể kiểm tra và sửa phiếu sau.");
+                ? "Chữ ký đã đặt nét: N. H. Minh\nCó thể kiểm tra và gạch sửa phiếu sau (vết dấu lần đầu sẽ luôn được lưu lại)."
+                : "Đặt bút ký tên N. H. Minh dưới nội dung trên.");
             if (!string.IsNullOrEmpty(formFeedback))
                 sb.AppendLine().AppendLine("⚠ " + formFeedback);
 
@@ -765,8 +1532,9 @@ namespace CTCC
             {
                 choices.Add(new ActionChoice("Ký tên: N. H. Minh", () =>
                 {
-                    var paperPos = scene.f101WallRenderer != null ? scene.f101WallRenderer.bounds.center : player.Feet + Vector3.up;
-                    scene.atmosphere?.From("signaturePen", paperPos, 0.78f);
+                    scene.atmosphere?.From("signaturePen", player.Feet + Vector3.up * 1.4f, 0.78f);
+                    an02SignProgress = 1f;
+                    an02SignComplete = true;
                     an02View = An02View.Confirm;
                     formFeedback = null;
                     RenderAn02Clipboard3D();
@@ -780,17 +1548,18 @@ namespace CTCC
             }
             else
             {
-                choices.Add(new ActionChoice("Xác nhận & đóng dấu ca trực", () =>
+                choices.Add(new ActionChoice("Đóng dấu gỗ xác nhận ca trực", () =>
                     StartCoroutine(SignAn02F101(reportDraft.Decision, submission))));
                 choices.Add(new ActionChoice("Quay lại chỉnh sửa (chưa đóng dấu)", () =>
                 {
                     an02View = An02View.Clipboard;
+                    ResetPartialSignatureForEdit();
                     formFeedback = null;
                     RenderAn02Clipboard3D();
                 }));
             }
 
-            ui.Show(confirmStep ? "BẢNG KẸP PHÒNG 101  ·  ĐÓNG DẤU" : "BẢNG KẸP PHÒNG 101  ·  XEM TRƯỚC",
+            ui.Show(confirmStep ? "BẢNG KẸP PHÒNG 101  ·  ĐÓNG DẤU" : "BẢNG KẸP PHÒNG 101  ·  KÝ TÊN",
                 confirmStep ? "Xác nhận chữ ký N. H. Minh" : "Đọc lại trước khi ký", sb.ToString().TrimEnd(),
                 choices.ToArray(), () => { an02View = An02View.Clipboard; RenderAn02Clipboard3D(); }, Image("F101"), largePrint: true);
         }
@@ -800,14 +1569,16 @@ namespace CTCC
             if (busy || an02View != An02View.Confirm) yield break;
             if (!casework.CanRevise || !transaction.AtRequiredPlace(player.Feet, RealityTransaction.WardClipboard))
             {
-                formFeedback = "Mình cần đứng ở vùng an toàn cạnh bảng kẹp trong phòng để ký.";
+                formFeedback = "Mình cần đứng ở vùng an toàn cạnh cửa Phòng 101 để ký.";
+                ui.SilentThought(formFeedback, 4.4f);
                 RenderAn02Clipboard3D();
                 yield break;
             }
 
             int previousRevision = State.f101.revision;
-            Vector3 paperPos = scene.f101WallRenderer != null ? scene.f101WallRenderer.bounds.center : player.Feet + Vector3.up;
+            Vector3 paperPos = player != null ? player.Feet + Vector3.up * 1.35f : Vector3.zero;
             bool committed = false;
+            bool revisionChanged = false;
             busy = true;
             ui.ModalInputBlocked = true;
             RefreshControls();
@@ -826,18 +1597,32 @@ namespace CTCC
                         CommitResult.Obstructed => "Đang đứng trong vùng biến đổi hốc giường 4. Hãy bước về gần cửa rồi ký lại.",
                         _ => "Chưa ghi được bản lưu. Bản nháp và chữ ký vẫn được giữ nguyên."
                     };
+                    ui.SilentThought(formFeedback, 5.0f);
                 }
                 else
                 {
                     committed = true;
-                    if (State.f101.revision != previousRevision)
+                    revisionChanged = State.f101.revision != previousRevision;
+                    if (revisionChanged)
                     {
                         dreadDirector?.NotifyF101Signing();
                         voice?.StopCurrent();
+                        an02Surface?.PlayStampPressNow(instant: Options.reduceMotion || qaFolder != null);
                         scene.atmosphere?.From("stamp", paperPos);
                         scene.atmosphere?.LeaveSilenceAfterStamp(1.25f);
                         ui.Caption("[Dấu cao su chạm giấy · N. H. Minh]", 1.3f, aboveModal: true);
-                        yield return new WaitForSecondsRealtime(Options.reduceMotion ? 0.10f : 0.45f);
+
+                        // Pillar 4: Smoothly lower the clipboard RIGHT AFTER stamping so the player witnesses Room 101 transform live!
+                        if (!Options.reduceMotion && qaFolder == null && an02Surface != null && an02Surface.IsActive)
+                        {
+                            yield return new WaitForSecondsRealtime(0.28f);
+                            an02Surface.SetPeekTarget(1f);
+                            yield return new WaitForSecondsRealtime(0.55f);
+                        }
+                        else
+                        {
+                            yield return new WaitForSecondsRealtime(0.08f);
+                        }
                         StartCoroutine(PlayF101Signature(State.f101.current, State.f101.revision));
                     }
                 }
@@ -850,9 +1635,41 @@ namespace CTCC
             }
 
             if (committed)
-                ExitAn02Clipboard3D(clearDraft: true);
+                ExitAn02Clipboard3D(clearDraft: true, keepWardLook: revisionChanged && qaFolder == null);
             else
                 RenderAn02Clipboard3D();
+        }
+
+        private IEnumerator CommitCh06MirrorRevision(FormStatus targetDecision)
+        {
+            if (busy || State == null || State.chapter != "CH06") yield break;
+            Vector3 paperPos = player != null ? player.Feet + Vector3.up * 1.35f : Vector3.zero;
+            busy = true;
+            ui.ModalInputBlocked = true;
+            RefreshControls();
+            try
+            {
+                while (savingDialogue || streaming) yield return null;
+                var task = ChapterSix.ReviseF101AtAn06Async(transaction, targetDecision);
+                while (!task.IsCompleted) yield return null;
+                if (!task.IsFaulted && task.Result == CommitResult.Applied)
+                {
+                    an02Surface?.PlayStampPressNow(instant: Options.reduceMotion || qaFolder != null);
+                    scene.atmosphere?.From("stamp", paperPos);
+                    scene.atmosphere?.LeaveSilenceAfterStamp(1.05f);
+                    ui.Caption("[Dấu gỗ sửa F101 chạm giấy — vết dấu lần đầu vẫn còn nguyên cạnh E01-B]", 2.8f, aboveModal: true);
+                    yield return new WaitForSecondsRealtime(Options.reduceMotion || qaFolder != null ? 0.08f : 0.65f);
+                    ui.Toast("ĐÃ GẠCH SỬA PHIẾU F101",
+                        $"Phiếu F101 đã chuyển sang {Status(State.f101.current)} (lịch sử lần ký đầu tại CH01 vẫn được giữ nguyên).", 5.2f);
+                }
+            }
+            finally
+            {
+                ui.ModalInputBlocked = false;
+                busy = false;
+                RefreshControls();
+            }
+            ExitAn02Clipboard3D(clearDraft: true);
         }
     }
 }

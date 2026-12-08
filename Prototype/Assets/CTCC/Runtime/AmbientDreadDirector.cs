@@ -9,6 +9,7 @@ namespace CTCC
         public const string B01SignKnock = "DREAD_B01_SIGN_KNOCK";
         public const string B02GlassShadow = "DREAD_B02_GLASS_SHADOW";
         public const string B02GlassStudied = "DREAD_B02_GLASS_STUDIED";
+        public const string B02SilhouetteVanished = "DREAD_B02_SILHOUETTE_VANISHED";
         public const string B03LanDrawerLook = "DREAD_B03_LAN_DRAWER_LOOK";
         public const string B04TrolleyStop = "DREAD_B04_TROLLEY_STOP";
         public const string B04TrolleyNear = "DREAD_B04_TROLLEY_NEAR";
@@ -32,11 +33,25 @@ namespace CTCC
         public const string F101UnverifiedStillness = "DREAD_F101_UNVERIFIED_STILLNESS";
         public const string F101RefutedCrack = "DREAD_F101_REFUTED_CRACK";
 
+        // DEC-V41-HORROR-EXP-01: Paranoia, Uncanny Firewall & Cross-Chapter (CH02-CH05) Atmospheric Dread
+        public const string ParanoiaGlassReply = "DREAD_PARANOIA_GLASS_REPLY";
+        public const string ParanoiaLampReclick = "DREAD_PARANOIA_LAMP_RECLICK";
+        public const string PeripheralRearStep = "DREAD_PERIPHERAL_REAR_STEP";
+        public const string DeniedWallReminder = "DREAD_DENIED_WALL_REMINDER";
+        public const string Ch02CorridorLatch = "DREAD_CH02_CORRIDOR_LATCH";
+        public const string Ch02AfterCameoEcho = "DREAD_CH02_AFTER_CAMEO_ECHO";
+        public const string Ch03ArchiveWhisper = "DREAD_CH03_ARCHIVE_WHISPER";
+        public const string Ch03StairwellSteps = "DREAD_CH03_STAIRWELL_STEPS";
+        public const string Ch04MorgueDrip = "DREAD_CH04_MORGUE_DRIP";
+        public const string Ch04B1PipeGroan = "DREAD_CH04_B1_PIPE_GROAN";
+        public const string Ch05SealedWallKnock = "DREAD_CH05_SEALED_WALL_KNOCK";
+
         private static readonly HashSet<string> AllIds = new(StringComparer.Ordinal)
         {
             B01SignKnock,
             B02GlassShadow,
             B02GlassStudied,
+            B02SilhouetteVanished,
             B03LanDrawerLook,
             B04TrolleyStop,
             B04TrolleyNear,
@@ -56,7 +71,18 @@ namespace CTCC
             ShiftHallChair,
             F101AffirmedSuffocation,
             F101UnverifiedStillness,
-            F101RefutedCrack
+            F101RefutedCrack,
+            ParanoiaGlassReply,
+            ParanoiaLampReclick,
+            PeripheralRearStep,
+            DeniedWallReminder,
+            Ch02CorridorLatch,
+            Ch02AfterCameoEcho,
+            Ch03ArchiveWhisper,
+            Ch03StairwellSteps,
+            Ch04MorgueDrip,
+            Ch04B1PipeGroan,
+            Ch05SealedWallKnock
         };
 
         public static bool IsRegistered(string id) =>
@@ -95,10 +121,31 @@ namespace CTCC
         private HospitalScene scene;
         private EnvironmentalAudio audioBus;
         private FirstPerson player;
+        private HorrorExperienceDirector horrorDirector;
         private Func<Investigation> stateGetter;
         private Func<bool> suppressionCheck;
         private Action<string> onOneTimeTriggered;
         private Action<string> onCaption;
+
+        // DEC-V41-HORROR-EXP-01: Delayed Paranoia world-watches-back timers (0 GC)
+        private float pendingGlassReplyAt = -1f;
+        private Vector3 pendingGlassReplyPos;
+        private float pendingLampReclickAt = -1f;
+        private Vector3 pendingLampPos;
+        private Action pendingLampRelight;
+        // DEC-V47-F101-REBIRTH-01: Subtle peripheral Room 101 dread while Minh holds F101 clipboard
+        private bool f101RitualDreadActive;
+        private float f101RitualElapsed;
+        private bool f101PeripheralCurtainFired;
+
+        public void SetF101RitualActive(bool active)
+        {
+            if (f101RitualDreadActive == active) return;
+            f101RitualDreadActive = active;
+            if (active) f101RitualElapsed = 0f;
+        }
+
+        public void SetHorrorDirector(HorrorExperienceDirector director) => horrorDirector = director;
 
         private System.Random rng;
         private float globalCooldown;
@@ -180,6 +227,12 @@ namespace CTCC
             bed4SilhouetteTimer = 0f;
             gateShadowTimer = 0f;
             LastPeakScareUnscaledTime = -999f;
+            pendingGlassReplyAt = -1f;
+            pendingLampReclickAt = -1f;
+            pendingLampRelight = null;
+            f101RitualDreadActive = false;
+            f101RitualElapsed = 0f;
+            f101PeripheralCurtainFired = false;
             if (bed4SilhouetteRoot != null) bed4SilhouetteRoot.SetActive(false);
             if (gateBarShadow != null) gateBarShadow.SetActive(false);
             hasLastPos = false;
@@ -227,7 +280,8 @@ namespace CTCC
             LastPeakScareUnscaledTime = Time.unscaledTime;
             Fire(state, DreadCatalog.B07GateSlam, persistent: true, () =>
             {
-                audioBus?.PulseAmbienceDip(1.4f, dip);
+                horrorDirector?.NotifyPeakEvent(DreadCatalog.B07GateSlam, recentlyPeaked ? 0.72f : 0.94f, aftermathSeconds: 38f, triggerDeadAir: false, emiSag: true);
+                audioBus?.PulseAmbienceDip(1.8f, dip);
                 audioBus?.From("gateSlam", new Vector3(4.0f, 1.35f, -20.65f), vol);
                 onCaption?.Invoke("[Một cú đập kim loại nặng nề vang dội từ phía ngoài cánh cổng sắt!]");
                 if (!reducedMotion)
@@ -242,6 +296,40 @@ namespace CTCC
                 }
             });
             return true;
+        }
+
+        /// <summary>
+        /// Pillar 2 (Paranoia): When the player knocks on the empty reception glass a second time alone,
+        /// schedule a single eerie, hesitant tap back from inside the dark booth 1.7s later.
+        /// </summary>
+        public bool ScheduleGlassKnockReply(Vector3 glassWorldPos)
+        {
+            var state = stateGetter?.Invoke();
+            if (state == null || !CanFire(state, DreadCatalog.ParanoiaGlassReply)) return false;
+            if (pendingGlassReplyAt > 0f) return false;
+            pendingGlassReplyPos = glassWorldPos + new Vector3(-0.42f, -0.04f, -0.10f);
+            pendingGlassReplyAt = Time.unscaledTime + 1.65f;
+            audioBus?.PulseAmbienceDip(2.0f, 0.42f);
+            return true;
+        }
+
+        /// <summary>
+        /// Pillar 2 (Uncanny / Paranoia): If the player switches off a desk lamp and walks away with their
+        /// back turned (> 4.2m), schedule a one-time ghost switch click snapping it back ON behind them.
+        /// </summary>
+        public void ScheduleGhostLampReclick(Vector3 lampPos, Action relightAction)
+        {
+            var state = stateGetter?.Invoke();
+            if (state == null || relightAction == null || !CanFire(state, DreadCatalog.ParanoiaLampReclick)) return;
+            pendingLampPos = lampPos;
+            pendingLampRelight = relightAction;
+            pendingLampReclickAt = Time.unscaledTime + 4.8f;
+        }
+
+        public void CancelGhostLampReclick()
+        {
+            pendingLampReclickAt = -1f;
+            pendingLampRelight = null;
         }
 
         public void NotifyInteraction(float weight = 0.35f)
@@ -322,7 +410,7 @@ namespace CTCC
             UpdateActiveEffects(dt);
 
             var state = stateGetter();
-            if (state == null || state.chapter != "CH01") return;
+            if (state == null) return;
 
             Vector3 feet = player.Feet;
             if (!hasLastPos)
@@ -338,14 +426,32 @@ namespace CTCC
             else stillnessSeconds = Mathf.Max(0f, stillnessSeconds - dt * 2.4f);
 
             interactionIntensity = Mathf.Max(0f, interactionIntensity - dt * 0.06f);
-            UpdateZoneExplorationHistory(feet);
+            if (state.chapter == "CH01")
+                UpdateZoneExplorationHistory(feet);
 
-            // Never interrupt active dialogue, UI modals, PhysicalInspector, or F101 reasoning.
+            // Never interrupt active dialogue, UI modals, or PhysicalInspector — EXCEPT live subtle peripheral dread during F101 clipboard ritual!
             if (suppressionCheck != null && suppressionCheck())
             {
+                if (f101RitualDreadActive && state.chapter == "CH01" && state.layer == Reality.B && !state.Happened("CH01-T08"))
+                {
+                    f101RitualElapsed += Time.unscaledDeltaTime;
+                    if (!f101PeripheralCurtainFired && f101RitualElapsed >= 6.5f &&
+                        (scene.deniedBay == null || !scene.deniedBay.activeInHierarchy))
+                    {
+                        f101PeripheralCurtainFired = true;
+                        if (!state.settings.reduceMotion) scene.interactables?.PulseCurtainDraft();
+                        audioBus?.From("curtainSlide", new Vector3(11.65f, 1.42f, 3.85f), 0.28f);
+                        horrorDirector?.NotifyParanoiaPulse(0.32f);
+                        onCaption?.Invoke("[Ở góc phải căn phòng, tấm rèm Giường 4 khẽ cựa nhẹ giữa khoảng lặng.]");
+                    }
+                }
                 quietTimer = Mathf.Max(quietTimer, 2.2f);
                 return;
             }
+
+            // Evaluate delayed Paranoia world-watches-back responses (glass reply knock / ghost lamp reclick)
+            if (TickDelayedParanoiaResponses(state, feet))
+                return;
 
             // Fire any armed "shift behind the paper" micro-shift right as the player returns to live 3D view!
             if (armedShift.HasValue)
@@ -365,10 +471,68 @@ namespace CTCC
 
             if (globalCooldown > 0f) globalCooldown -= dt;
             if (quietTimer > 0f) quietTimer -= dt;
-            if (globalCooldown > 0f || quietTimer > 0f || AmbientBudgetExhausted)
+            if (globalCooldown > 0f || quietTimer > 0f)
                 return;
 
-            TryEvaluateBeat(state, feet, state.settings.reduceMotion);
+            // Pacing anti-fatigue guard: never pile scares on top of Peak/heavy Aftermath/Emotional Stillness
+            if (horrorDirector != null && !horrorDirector.CanTriggerMajorScare)
+                return;
+
+            if (state.chapter == "CH01")
+            {
+                if (AmbientBudgetExhausted) return;
+                TryEvaluateBeat(state, feet, state.settings.reduceMotion);
+            }
+            else
+            {
+                TryEvaluatePostCh01Beat(state, feet, state.settings.reduceMotion);
+            }
+        }
+
+        private bool TickDelayedParanoiaResponses(Investigation state, Vector3 feet)
+        {
+            if (pendingGlassReplyAt > 0f && Time.unscaledTime >= pendingGlassReplyAt)
+            {
+                pendingGlassReplyAt = -1f;
+                if (CanFire(state, DreadCatalog.ParanoiaGlassReply) && Vector3.Distance(feet, pendingGlassReplyPos) < 6.5f)
+                {
+                    Fire(state, DreadCatalog.ParanoiaGlassReply, persistent: true, () =>
+                    {
+                        audioBus?.From("glassReplyKnock", pendingGlassReplyPos, 0.86f);
+                        horrorDirector?.NotifyParanoiaPulse(0.68f);
+                        horrorDirector?.TriggerFlashlightEmiSag(0.32f, 0.55f);
+                        onCaption?.Invoke("[Sau một nhịp lặng… từ phía bên trong tấm kính tối khẽ vang lại đúng một tiếng gõ đơn.]");
+                    });
+                    return true;
+                }
+            }
+
+            if (pendingLampReclickAt > 0f && Time.unscaledTime >= pendingLampReclickAt)
+            {
+                if (pendingLampRelight == null || !CanFire(state, DreadCatalog.ParanoiaLampReclick))
+                {
+                    CancelGhostLampReclick();
+                    return false;
+                }
+                // Only snap the lamp back ON once the player has walked away (> 4.2m) with their back turned!
+                float dist = Vector3.Distance(feet, pendingLampPos);
+                if (dist >= 4.2f && GazeAlignment(pendingLampPos) < 0.15f)
+                {
+                    var relight = pendingLampRelight;
+                    Vector3 at = pendingLampPos;
+                    CancelGhostLampReclick();
+                    Fire(state, DreadCatalog.ParanoiaLampReclick, persistent: true, () =>
+                    {
+                        relight?.Invoke();
+                        audioBus?.From("switchClickGhost", at, 0.78f);
+                        horrorDirector?.NotifyParanoiaPulse(0.62f);
+                        string dir = audioBus?.DirectionTo(at) ?? "phía sau";
+                        onCaption?.Invoke($"[Từ {dir} vang lên tiếng tách công tắc khô gọn — chiếc đèn bàn vừa tắt bỗng sáng trở lại.]");
+                    });
+                    return true;
+                }
+            }
+            return false;
         }
 
         private void UpdateZoneExplorationHistory(Vector3 feet)
@@ -414,8 +578,9 @@ namespace CTCC
             bool collapsedToR = state.Happened("CH01-T08");
             string zone = ClassifyZone(feet);
 
-            // 1. B02: A quiet exterior cue as Minh notices the reception glass.
+            // 1. B02: A quiet exterior cue as Minh notices the reception glass (only while silhouette hasn't vanished).
             if (!layerB && enteredGate && !state.Happened("CH01-T03") &&
+                !state.HasDreadEvent(DreadCatalog.B02SilhouetteVanished) &&
                 feet.z > -15.5f && feet.z < -7.5f &&
                 GazeAlignment(new Vector3(1.5f, 1.55f, -3.5f)) > 0.50f &&
                 CanFire(state, DreadCatalog.B02GlassShadow))
@@ -484,10 +649,12 @@ namespace CTCC
                 bed4LureWindow <= 0f && bed4SilhouetteTimer <= 0f &&
                 CanFire(state, DreadCatalog.B05CurtainSilhouette))
             {
-                // Subtle acoustic lure first; silhouette only manifests if Minh turns toward Bed 4 naturally.
-                audioBus?.PulseAmbienceDip(2.2f, 0.24f);
-                audioBus?.From("curtainSlide", new Vector3(11.75f, 1.38f, 3.85f), 0.32f);
-                onCaption?.Invoke("[Từ góc Giường 4 khẽ vang lên tiếng móc rèm rung rất nhẹ.]");
+                // Subtle Dead-Air acoustic lure first; silhouette only manifests if Minh turns toward Bed 4 naturally.
+                horrorDirector?.TriggerPreScareDeadAir(1.35f);
+                scene.motion?.SlowFans(4.2f);
+                audioBus?.PulseAmbienceDip(2.4f, 0.20f);
+                audioBus?.From("curtainSlide", new Vector3(11.75f, 1.38f, 3.85f), 0.34f);
+                onCaption?.Invoke("[Từ góc Giường 4 khẽ vang lên tiếng móc rèm rung rất nhẹ giữa khoảng lặng.]");
                 bed4LureWindow = 6.5f;
                 globalCooldown = Mathf.Max(globalCooldown, 12f);
                 return;
@@ -573,8 +740,156 @@ namespace CTCC
                     audioBus?.From("distantThunder", new Vector3(2.0f, 7.0f, -26.0f), 0.52f);
                     onCaption?.Invoke("[Tiếng sấm rền rất xa ngoài cổng sắt, mưa lạnh quất rào rạt lên sân vắng.]");
                 });
+                return;
+            }
+
+            // 9. Pillar 2 & 5 (Guilt/Paranoia): If player signed F101 Affirmed (D_zone >= 1) and walks near the sealed Bed-4 wall
+            if (layerB && g01Done && !collapsedToR && FormService.Distortion(state) >= 1 &&
+                zone == "LOC03" && feet.x > 8.6f && stillnessSeconds > 0.9f &&
+                CanFire(state, DreadCatalog.DeniedWallReminder))
+            {
+                Fire(state, DreadCatalog.DeniedWallReminder, persistent: true, () =>
+                {
+                    audioBus?.PulseAmbienceDip(2.0f, 0.34f);
+                    audioBus?.From("partitionKnock", new Vector3(12.14f, 1.18f, 4.30f), 0.72f);
+                    horrorDirector?.NotifyParanoiaPulse(0.65f);
+                    onCaption?.Invoke("[Sau bức vách phẳng vừa che kín Giường 4 lại khẽ dội ra một nhịp gõ trầm nghẹt.]");
+                });
+                return;
+            }
+
+            // 10. Pillar 2 & 4 (Peripheral Rear Presence): Unseen step halting right behind player in empty hallway
+            if ((zone == "HALL" || zone == "STAFF") && tookBoard && !collapsedToR && BacktrackCount >= 1 &&
+                stillnessSeconds > 1.4f && CanFire(state, DreadCatalog.PeripheralRearStep))
+            {
+                Fire(state, DreadCatalog.PeripheralRearStep, persistent: true, () =>
+                {
+                    Vector3 backDir = player.Eye != null ? -player.Eye.transform.forward : -player.transform.forward;
+                    backDir.y = 0f;
+                    if (backDir.sqrMagnitude < 0.01f) backDir = Vector3.back;
+                    Vector3 origin = feet + backDir.normalized * 3.4f + Vector3.up * 1.1f;
+                    audioBus?.PulseAmbienceDip(1.6f, 0.36f);
+                    audioBus?.From("shadowWhisperRoom", origin, 0.76f);
+                    horrorDirector?.NotifyParanoiaPulse(0.72f);
+                    horrorDirector?.TriggerFlashlightEmiSag(0.45f, 0.75f);
+                    onCaption?.Invoke("[Ngay sau lưng vang lên hai nhịp bước rất khẽ rồi đột ngột dừng bặt.]");
+                });
             }
         }
+
+        /// <summary>
+        /// DEC-V41-HORROR-EXP-01: Extends atmospheric &amp; psychological dread seamlessly across CH02–CH05
+        /// so horror consistency never drops off after Chapter 1.
+        /// </summary>
+        private void TryEvaluatePostCh01Beat(Investigation state, Vector3 feet, bool reducedMotion)
+        {
+            if (state.layer == Reality.M) return;
+
+            // CH02 (LOC02–LOC04): unseen corridor door latch in dark R while hunting E11/E12, plus post-cameo echo
+            if (state.chapter == "CH02" && state.layer == Reality.R)
+            {
+                if (feet.z > 2.0f && feet.z < 13.5f && feet.x < 5.8f && !GateService.G02(state) &&
+                    CanFire(state, DreadCatalog.Ch02CorridorLatch))
+                {
+                    Fire(state, DreadCatalog.Ch02CorridorLatch, persistent: true, () =>
+                    {
+                        Vector3 at = new(0.2f, 1.3f, feet.z > 7f ? 2.8f : 12.6f);
+                        audioBus?.PulseAmbienceDip(1.5f, 0.42f);
+                        audioBus?.From("distantDoorLatch", at, 0.72f);
+                        horrorDirector?.NotifyParanoiaPulse(0.52f);
+                        string dir = audioBus?.DirectionTo(at) ?? "hành lang";
+                        onCaption?.Invoke($"[Từ {dir} vọng lại tiếng chốt cửa phòng bệnh khẽ khép lại giữa hành lang trống.]");
+                    });
+                    return;
+                }
+                if (state.Happened("CH02-T06") && feet.z > 16.2f && CanFire(state, DreadCatalog.Ch02AfterCameoEcho))
+                {
+                    Fire(state, DreadCatalog.Ch02AfterCameoEcho, persistent: true, () =>
+                    {
+                        Vector3 at = new(4.0f, 1.15f, 13.8f);
+                        audioBus?.From("keyJingle", at, 0.42f);
+                        horrorDirector?.NotifyParanoiaPulse(0.45f);
+                        onCaption?.Invoke("[Phía sau cánh cửa kính mờ Cấp cứu, tiếng chùm chìa khóa dừng lại một nhịp rồi lặng hẳn.]");
+                    });
+                    return;
+                }
+            }
+
+            // CH03 (LOC05/LOC07 Floor 3): anticipatory stairwell steps before Hunter activates + archive shelf presence
+            if (state.chapter == "CH03" && state.layer == Reality.R)
+            {
+                if (feet.y > 5.5f && !state.Happened("CH03-T06") && StateHasAny(state, "E03") &&
+                    CanFire(state, DreadCatalog.Ch03ArchiveWhisper))
+                {
+                    Fire(state, DreadCatalog.Ch03ArchiveWhisper, persistent: true, () =>
+                    {
+                        Vector3 at = feet + new Vector3(-3.2f, 1.1f, 3.8f);
+                        audioBus?.PulseAmbienceDip(1.8f, 0.36f);
+                        audioBus?.From("shadowWhisperRoom", at, 0.68f);
+                        horrorDirector?.NotifyParanoiaPulse(0.58f);
+                        onCaption?.Invoke("[Giữa dãy kệ hồ sơ khuất tầm nhìn có tiếng bước chậm dừng lại ngay sau gáy kệ sắt.]");
+                    });
+                    return;
+                }
+                if (feet.y > 2.5f && feet.y < 7.8f && !state.Happened("CH03-T06") &&
+                    CanFire(state, DreadCatalog.Ch03StairwellSteps))
+                {
+                    Fire(state, DreadCatalog.Ch03StairwellSteps, persistent: true, () =>
+                    {
+                        Vector3 at = feet + new Vector3(0f, 2.6f, 2.2f);
+                        audioBus?.From("distantSteps", at, 0.60f);
+                        horrorDirector?.NotifyParanoiaPulse(0.48f);
+                        onCaption?.Invoke("[Từ chiếu nghỉ tầng trên vang xuống vài bước chân chậm rãi rồi ngưng bặt.]");
+                    });
+                    return;
+                }
+            }
+
+            // CH04 (B1 LOC09/LOC10): suffocating basement pipe groan + morgue cold drop
+            if (state.chapter == "CH04" && state.layer == Reality.R && feet.y < -1.8f)
+            {
+                if (feet.x < 4.8f && ChapterFour.MorguePower(state.servicePower) &&
+                    CanFire(state, DreadCatalog.Ch04MorgueDrip))
+                {
+                    Fire(state, DreadCatalog.Ch04MorgueDrip, persistent: true, () =>
+                    {
+                        Vector3 at = new(0.8f, -1.6f, 41.2f);
+                        audioBus?.PulseAmbienceDip(1.7f, 0.38f);
+                        audioBus?.From("ceilingPipeDrop", at, 0.72f);
+                        horrorDirector?.NotifyParanoiaPulse(0.52f);
+                        onCaption?.Invoke("[Đường ống lạnh trần nhà xác rên trầm; hai giọt nước rơi nặng xuống khay inox vang rỗng.]");
+                    });
+                    return;
+                }
+                if (feet.x >= 5.5f && CanFire(state, DreadCatalog.Ch04B1PipeGroan))
+                {
+                    Fire(state, DreadCatalog.Ch04B1PipeGroan, persistent: true, () =>
+                    {
+                        Vector3 at = feet + new Vector3(2.8f, 2.1f, 3.6f);
+                        audioBus?.From("ceilingPipeDrop", at, 0.66f);
+                        horrorDirector?.NotifyParanoiaPulse(0.44f);
+                        onCaption?.Invoke("[Ống kỹ thuật dọc trần hầm B1 rung khẽ theo một đợt gió lạnh từ phía Khu C.]");
+                    });
+                    return;
+                }
+            }
+
+            // CH05 (LOC11 exterior gallery near 2004 sealed exit wall E05b): chilling spatial realization
+            if (state.chapter == "CH05" && state.layer == Reality.R && feet.y < -1.2f && feet.z > 43.2f &&
+                CanFire(state, DreadCatalog.Ch05SealedWallKnock))
+            {
+                Fire(state, DreadCatalog.Ch05SealedWallKnock, persistent: true, () =>
+                {
+                    Vector3 at = new(13.2f, -2.0f, 45.8f);
+                    horrorDirector?.TriggerPreScareDeadAir(1.4f);
+                    audioBus?.From("partitionKnock", at, 0.74f);
+                    horrorDirector?.NotifyPeakEvent(DreadCatalog.Ch05SealedWallKnock, 0.76f, aftermathSeconds: 30f, triggerDeadAir: false, emiSag: true);
+                    onCaption?.Invoke("[Phía bên kia bức tường gạch xây bít năm 2004 chỉ còn khoảng tối đặc và một nhịp dội trầm như tiếng tay áp lên vữa lạnh.]");
+                });
+            }
+        }
+
+        private static bool StateHasAny(Investigation state, string id) => state != null && state.Has(id);
 
         internal static string F101ReactionId(FormStatus status) => status switch
         {
@@ -598,16 +913,19 @@ namespace CTCC
             {
                 case FormStatus.Affirmed:
                     audioBus?.From("partitionKnock", new Vector3(12.14f, 1.25f, 4.32f), 0.90f);
+                    horrorDirector?.NotifyPeakEvent(DreadCatalog.F101AffirmedSuffocation, 0.86f, aftermathSeconds: 34f, triggerDeadAir: false, emiSag: false);
                     onCaption?.Invoke("[Phía sau vách ngăn vừa dựng kín Giường 4 vang lên hai tiếng gõ trầm, nghẹt hẳn lại.]");
                     break;
                 case FormStatus.Unverified:
                     scene.motion?.SlowFans(4.5f);
                     audioBus?.From("clockTick", new Vector3(9.6f, 2.1f, 5.4f), 0.62f);
+                    horrorDirector?.NotifyParanoiaPulse(0.52f);
                     onCaption?.Invoke("[Trong phòng chợt lặng, cánh quạt trên trần quay chậm lại.]");
                     break;
                 case FormStatus.Refuted:
                     scene.motion?.BlackoutTubes(0.35f);
                     audioBus?.From("distantThunder", new Vector3(9.8f, 3.2f, 10.5f), 0.34f);
+                    horrorDirector?.NotifyPeakEvent(DreadCatalog.F101RefutedCrack, 0.68f, aftermathSeconds: 22f, triggerDeadAir: false, emiSag: true);
                     onCaption?.Invoke("[Đèn đầu Giường 4 chớp một nhịp; thoảng nghe tiếng mưa lạnh từ hành lang.]");
                     break;
             }
@@ -640,12 +958,15 @@ namespace CTCC
                 if (dreadId == DreadCatalog.ShiftCurtainCreep)
                 {
                     scene.interactables?.NudgeCurtainClosed(0.32f, audioBus);
+                    horrorDirector?.NotifyParanoiaPulse(0.55f);
                     onCaption?.Invoke("[Tấm rèm Giường 4 vừa tự khép lại một đoạn ngay sau khi hạ tờ giấy xuống.]");
                 }
                 else if (dreadId == DreadCatalog.ShiftTubeBlackout)
                 {
                     scene.motion?.BlackoutTubes(0.60f);
                     audioBus?.From("paStatic", new Vector3(9.2f, 3.4f, 5.0f), 0.42f);
+                    horrorDirector?.NotifyParanoiaPulse(0.60f);
+                    horrorDirector?.TriggerFlashlightEmiSag(0.42f, 0.70f);
                     onCaption?.Invoke(reducedMotion
                         ? "[Ánh đèn tuýp trên trần dịu sẫm xuống một nhịp kèm tiếng chấn lưu rè nhẹ.]"
                         : "[Đèn tuýp trên trần phụt tắt 0,6 giây rồi bật lại kèm tiếng chấn lưu rè nhẹ.]");
@@ -653,6 +974,7 @@ namespace CTCC
                 else if (dreadId == DreadCatalog.ShiftHallChair)
                 {
                     audioBus?.From("chairScrape", new Vector3(4.0f, 0.45f, 5.6f), 0.78f);
+                    horrorDirector?.NotifyParanoiaPulse(0.56f);
                     onCaption?.Invoke("[Ngoài hành lang vang lên tiếng chân ghế kéo khẽ trên nền gạch bông… rồi im bặt.]");
                 }
             });
@@ -767,6 +1089,7 @@ namespace CTCC
             LastPeakScareUnscaledTime = Time.unscaledTime;
             Fire(state, DreadCatalog.B05CurtainSilhouette, persistent: true, () =>
             {
+                horrorDirector?.NotifyPeakEvent(DreadCatalog.B05CurtainSilhouette, 0.90f, aftermathSeconds: 36f, triggerDeadAir: false, emiSag: true);
                 if (bed4SilhouetteRoot != null)
                 {
                     bed4SilhouetteRoot.SetActive(true);

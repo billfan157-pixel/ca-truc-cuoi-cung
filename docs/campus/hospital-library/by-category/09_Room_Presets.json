@@ -1,0 +1,696 @@
+{
+  "subGroups": [
+    {
+      "code": "09A",
+      "folder": "09A_Inpatient_And_Outpatient",
+      "viName": "Cụm Nội trú, Phòng khám & Điều dưỡng",
+      "enName": "Inpatient, Exam & Nursing Presets",
+      "presetCount": 3,
+      "unityPrefabDir": "Assets/CTCC/Art/Library/09_Room_Presets/09A_Inpatient_And_Outpatient"
+    },
+    {
+      "code": "09B",
+      "folder": "09B_Emergency_Surgery_And_Lab",
+      "viName": "Cụm Cấp cứu, Tiểu phẫu & Xét nghiệm",
+      "enName": "ER, Surgery & Lab Presets",
+      "presetCount": 3,
+      "unityPrefabDir": "Assets/CTCC/Art/Library/09_Room_Presets/09B_Emergency_Surgery_And_Lab"
+    },
+    {
+      "code": "09C",
+      "folder": "09C_Hygiene_Admin_And_Morgue",
+      "viName": "Cụm Vệ sinh, Rác, Hành chính & Nhà xác",
+      "enName": "Hygiene, Waste, Admin & Morgue Presets",
+      "presetCount": 4,
+      "unityPrefabDir": "Assets/CTCC/Art/Library/09_Room_Presets/09C_Hygiene_Admin_And_Morgue"
+    }
+  ],
+  "roomPresets": [
+    {
+      "presetId": "PRESET-WARD-BAY",
+      "viName": "Khoang Giường Nội trú Chuẩn (1 Giường)",
+      "enName": "Standard Inpatient Ward Bed Bay",
+      "roomType": "Ward",
+      "footprintMeters": [
+        2.2,
+        2.5
+      ],
+      "items": [
+        {
+          "libId": "LIB-WARD-001",
+          "localPos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "yaw": 0.0
+        },
+        {
+          "libId": "LIB-WARD-005",
+          "localPos": [
+            0.76,
+            0.0,
+            -0.58
+          ],
+          "yaw": 0.0
+        },
+        {
+          "libId": "LIB-WARD-006",
+          "localPos": [
+            -0.74,
+            0.0,
+            0.15
+          ],
+          "yaw": 90.0
+        },
+        {
+          "libId": "LIB-WARD-010",
+          "localPos": [
+            -0.74,
+            0.78,
+            0.15
+          ],
+          "yaw": 90.0
+        },
+        {
+          "libId": "LIB-WARD-007",
+          "localPos": [
+            -0.72,
+            0.0,
+            -0.64
+          ],
+          "yaw": 20.0
+        },
+        {
+          "libId": "LIB-MEP-001",
+          "localPos": [
+            0.0,
+            1.48,
+            -1.04
+          ],
+          "yaw": 0.0
+        }
+      ],
+      "subFamilyCode": "09A",
+      "subFamilyFolder": "09A_Inpatient_And_Outpatient",
+      "subFamilyViName": "Cụm Nội trú, Phòng khám & Điều dưỡng",
+      "subFamilyEnName": "Inpatient, Exam & Nursing Presets",
+      "prefabPath": "Assets/CTCC/Art/Library/09_Room_Presets/09A_Inpatient_And_Outpatient/PRESET-WARD-BAY.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/PRESET-WARD-BAY.png"
+    },
+    {
+      "presetId": "PRESET-WASH-STATION",
+      "viName": "Trạm Rửa tay Vô khuẩn Chuẩn WHO/BYT",
+      "enName": "WHO/MOH Clinical Handwash Station",
+      "roomType": "Hygiene",
+      "footprintMeters": [
+        1.5,
+        0.7
+      ],
+      "items": [
+        {
+          "libId": "LIB-HYGN-001",
+          "localPos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "yaw": 0.0
+        },
+        {
+          "libId": "LIB-HYGN-002",
+          "localPos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "yaw": 0.0
+        },
+        {
+          "libId": "LIB-HYGN-003",
+          "localPos": [
+            0.44,
+            0.0,
+            0.24
+          ],
+          "yaw": 0.0
+        },
+        {
+          "libId": "LIB-MEP-022",
+          "localPos": [
+            -0.68,
+            1.5,
+            0.02
+          ],
+          "yaw": 0.0
+        }
+      ],
+      "subFamilyCode": "09C",
+      "subFamilyFolder": "09C_Hygiene_Admin_And_Morgue",
+      "subFamilyViName": "Cụm Vệ sinh, Rác, Hành chính & Nhà xác",
+      "subFamilyEnName": "Hygiene, Waste, Admin & Morgue Presets",
+      "prefabPath": "Assets/CTCC/Art/Library/09_Room_Presets/09C_Hygiene_Admin_And_Morgue/PRESET-WASH-STATION.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/PRESET-WASH-STATION.png"
+    },
+    {
+      "presetId": "PRESET-CLINIC-EXAM",
+      "viName": "Cụm Phòng Khám Ngoại trú Chuẩn QĐ 437",
+      "enName": "Outpatient Clinic Examination Set",
+      "roomType": "Clinic",
+      "footprintMeters": [
+        3.2,
+        3.6
+      ],
+      "items": [
+        {
+          "libId": "LIB-CLIN-010",
+          "localPos": [
+            -0.95,
+            0.0,
+            -0.95
+          ],
+          "yaw": 90.0
+        },
+        {
+          "libId": "LIB-CLIN-011",
+          "localPos": [
+            -0.2,
+            0.0,
+            -0.95
+          ],
+          "yaw": 90.0
+        },
+        {
+          "libId": "LIB-CLIN-012",
+          "localPos": [
+            -0.15,
+            0.0,
+            -0.1
+          ],
+          "yaw": 90.0
+        },
+        {
+          "libId": "LIB-CLIN-015",
+          "localPos": [
+            -1.25,
+            0.0,
+            -0.2
+          ],
+          "yaw": 135.0
+        },
+        {
+          "libId": "LIB-ADMN-006",
+          "localPos": [
+            0.2,
+            0.0,
+            1.15
+          ],
+          "yaw": 0.0
+        },
+        {
+          "libId": "LIB-CLIN-026",
+          "localPos": [
+            0.2,
+            0.882,
+            1.15
+          ],
+          "yaw": 0.0
+        },
+        {
+          "libId": "LIB-ADMN-008",
+          "localPos": [
+            0.2,
+            0.0,
+            1.75
+          ],
+          "yaw": 180.0
+        }
+      ],
+      "subFamilyCode": "09A",
+      "subFamilyFolder": "09A_Inpatient_And_Outpatient",
+      "subFamilyViName": "Cụm Nội trú, Phòng khám & Điều dưỡng",
+      "subFamilyEnName": "Inpatient, Exam & Nursing Presets",
+      "prefabPath": "Assets/CTCC/Art/Library/09_Room_Presets/09A_Inpatient_And_Outpatient/PRESET-CLINIC-EXAM.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/PRESET-CLINIC-EXAM.png"
+    },
+    {
+      "presetId": "PRESET-TRAUMA-BAY",
+      "viName": "Khoang Hồi sức Cấp cứu (1 Cáng)",
+      "enName": "ER Trauma Resuscitation Bay",
+      "roomType": "ER_Trauma",
+      "footprintMeters": [
+        3.0,
+        3.0
+      ],
+      "items": [
+        {
+          "libId": "LIB-CLIN-005",
+          "localPos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "yaw": 0.0
+        },
+        {
+          "libId": "LIB-CLIN-009",
+          "localPos": [
+            0.0,
+            3.8,
+            0.0
+          ],
+          "yaw": 0.0
+        },
+        {
+          "libId": "LIB-CLIN-006",
+          "localPos": [
+            1.15,
+            0.0,
+            -0.25
+          ],
+          "yaw": -20.0
+        },
+        {
+          "libId": "LIB-CLIN-016",
+          "localPos": [
+            -1.1,
+            0.0,
+            -0.15
+          ],
+          "yaw": 25.0
+        },
+        {
+          "libId": "LIB-CLIN-020",
+          "localPos": [
+            -0.95,
+            0.0,
+            0.8
+          ],
+          "yaw": 35.0
+        },
+        {
+          "libId": "LIB-CLIN-021",
+          "localPos": [
+            1.1,
+            0.0,
+            0.7
+          ],
+          "yaw": -30.0
+        }
+      ],
+      "subFamilyCode": "09B",
+      "subFamilyFolder": "09B_Emergency_Surgery_And_Lab",
+      "subFamilyViName": "Cụm Cấp cứu, Tiểu phẫu & Xét nghiệm",
+      "subFamilyEnName": "ER, Surgery & Lab Presets",
+      "prefabPath": "Assets/CTCC/Art/Library/09_Room_Presets/09B_Emergency_Surgery_And_Lab/PRESET-TRAUMA-BAY.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/PRESET-TRAUMA-BAY.png"
+    },
+    {
+      "presetId": "PRESET-MINOR-SURGERY",
+      "viName": "Cụm Phòng Tiểu phẫu & Tiệt khuẩn",
+      "enName": "Minor Surgery & Sterilization Bay",
+      "roomType": "Surgery",
+      "footprintMeters": [
+        4.2,
+        3.6
+      ],
+      "items": [
+        {
+          "libId": "LIB-CLIN-010",
+          "localPos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "yaw": 0.0
+        },
+        {
+          "libId": "LIB-CLIN-009",
+          "localPos": [
+            0.0,
+            3.8,
+            0.0
+          ],
+          "yaw": 0.0
+        },
+        {
+          "libId": "LIB-CLIN-013",
+          "localPos": [
+            1.35,
+            0.0,
+            0.2
+          ],
+          "yaw": -25.0
+        },
+        {
+          "libId": "LIB-CLIN-014",
+          "localPos": [
+            -1.65,
+            0.0,
+            -1.1
+          ],
+          "yaw": 0.0
+        },
+        {
+          "libId": "LIB-CLIN-018",
+          "localPos": [
+            1.55,
+            0.0,
+            -1.35
+          ],
+          "yaw": 0.0
+        },
+        {
+          "libId": "LIB-CLIN-017",
+          "localPos": [
+            1.55,
+            0.88,
+            -1.35
+          ],
+          "yaw": 0.0
+        }
+      ],
+      "subFamilyCode": "09B",
+      "subFamilyFolder": "09B_Emergency_Surgery_And_Lab",
+      "subFamilyViName": "Cụm Cấp cứu, Tiểu phẫu & Xét nghiệm",
+      "subFamilyEnName": "ER, Surgery & Lab Presets",
+      "prefabPath": "Assets/CTCC/Art/Library/09_Room_Presets/09B_Emergency_Surgery_And_Lab/PRESET-MINOR-SURGERY.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/PRESET-MINOR-SURGERY.png"
+    },
+    {
+      "presetId": "PRESET-NURSE-STATION",
+      "viName": "Trạm Điều dưỡng Nội trú Hoàn chỉnh",
+      "enName": "Complete Inpatient Nurse Station",
+      "roomType": "NurseStation",
+      "footprintMeters": [
+        3.8,
+        2.4
+      ],
+      "items": [
+        {
+          "libId": "LIB-ADMN-006",
+          "localPos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "yaw": 0.0
+        },
+        {
+          "libId": "LIB-CLIN-026",
+          "localPos": [
+            0.0,
+            0.882,
+            0.0
+          ],
+          "yaw": 0.0
+        },
+        {
+          "libId": "LIB-ADMN-008",
+          "localPos": [
+            0.0,
+            0.0,
+            -0.68
+          ],
+          "yaw": 0.0
+        },
+        {
+          "libId": "LIB-WARD-015",
+          "localPos": [
+            -1.25,
+            0.0,
+            -0.15
+          ],
+          "yaw": 12.0
+        },
+        {
+          "libId": "LIB-CLIN-013",
+          "localPos": [
+            1.45,
+            0.0,
+            0.15
+          ],
+          "yaw": -18.0
+        },
+        {
+          "libId": "LIB-ADMN-015",
+          "localPos": [
+            -0.95,
+            1.62,
+            -0.95
+          ],
+          "yaw": 0.0
+        }
+      ],
+      "subFamilyCode": "09A",
+      "subFamilyFolder": "09A_Inpatient_And_Outpatient",
+      "subFamilyViName": "Cụm Nội trú, Phòng khám & Điều dưỡng",
+      "subFamilyEnName": "Inpatient, Exam & Nursing Presets",
+      "prefabPath": "Assets/CTCC/Art/Library/09_Room_Presets/09A_Inpatient_And_Outpatient/PRESET-NURSE-STATION.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/PRESET-NURSE-STATION.png"
+    },
+    {
+      "presetId": "PRESET-WASTE-POINT",
+      "viName": "Điểm Phân loại Rác thải Y tế 4 Màu Chuẩn BYT",
+      "enName": "4-Color MOH Medical Waste Sorting Point",
+      "roomType": "Hygiene",
+      "footprintMeters": [
+        2.0,
+        0.8
+      ],
+      "items": [
+        {
+          "libId": "LIB-HYGN-004",
+          "localPos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "yaw": 0.0
+        },
+        {
+          "libId": "LIB-HYGN-015",
+          "localPos": [
+            0.95,
+            0.0,
+            0.1
+          ],
+          "yaw": -15.0
+        },
+        {
+          "libId": "LIB-HYGN-006",
+          "localPos": [
+            0.0,
+            1.32,
+            -0.22
+          ],
+          "yaw": 0.0
+        }
+      ],
+      "subFamilyCode": "09C",
+      "subFamilyFolder": "09C_Hygiene_Admin_And_Morgue",
+      "subFamilyViName": "Cụm Vệ sinh, Rác, Hành chính & Nhà xác",
+      "subFamilyEnName": "Hygiene, Waste, Admin & Morgue Presets",
+      "prefabPath": "Assets/CTCC/Art/Library/09_Room_Presets/09C_Hygiene_Admin_And_Morgue/PRESET-WASTE-POINT.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/PRESET-WASTE-POINT.png"
+    },
+    {
+      "presetId": "PRESET-LAB-BAY",
+      "viName": "Khoang Xét nghiệm Hóa sinh & Tiệt khuẩn",
+      "enName": "Clinical Lab Bench & Sterilizer Bay",
+      "roomType": "Lab",
+      "footprintMeters": [
+        3.6,
+        2.4
+      ],
+      "items": [
+        {
+          "libId": "LIB-CLIN-023",
+          "localPos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "yaw": 0.0
+        },
+        {
+          "libId": "LIB-CLIN-024",
+          "localPos": [
+            -1.65,
+            0.0,
+            0.1
+          ],
+          "yaw": 0.0
+        },
+        {
+          "libId": "LIB-CLIN-020",
+          "localPos": [
+            1.45,
+            0.0,
+            0.4
+          ],
+          "yaw": -20.0
+        },
+        {
+          "libId": "LIB-HYGN-004",
+          "localPos": [
+            1.35,
+            0.0,
+            -0.85
+          ],
+          "yaw": 0.0
+        }
+      ],
+      "subFamilyCode": "09B",
+      "subFamilyFolder": "09B_Emergency_Surgery_And_Lab",
+      "subFamilyViName": "Cụm Cấp cứu, Tiểu phẫu & Xét nghiệm",
+      "subFamilyEnName": "ER, Surgery & Lab Presets",
+      "prefabPath": "Assets/CTCC/Art/Library/09_Room_Presets/09B_Emergency_Surgery_And_Lab/PRESET-LAB-BAY.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/PRESET-LAB-BAY.png"
+    },
+    {
+      "presetId": "PRESET-ADMIN-OFFICE",
+      "viName": "Phòng Hành chính / Lãnh đạo Bệnh viện",
+      "enName": "Hospital Executive / Admin Office Set",
+      "roomType": "DirectorOffice",
+      "footprintMeters": [
+        4.2,
+        3.6
+      ],
+      "items": [
+        {
+          "libId": "LIB-ADMN-006",
+          "localPos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "yaw": 0.0
+        },
+        {
+          "libId": "LIB-ADMN-007",
+          "localPos": [
+            0.0,
+            0.882,
+            0.0
+          ],
+          "yaw": 0.0
+        },
+        {
+          "libId": "LIB-ADMN-008",
+          "localPos": [
+            0.0,
+            0.0,
+            -0.72
+          ],
+          "yaw": 0.0
+        },
+        {
+          "libId": "LIB-ADMN-011",
+          "localPos": [
+            -1.75,
+            0.0,
+            -1.25
+          ],
+          "yaw": 0.0
+        },
+        {
+          "libId": "LIB-ADMN-013",
+          "localPos": [
+            1.75,
+            0.0,
+            -1.25
+          ],
+          "yaw": 0.0
+        },
+        {
+          "libId": "LIB-MEP-027",
+          "localPos": [
+            0.0,
+            1.85,
+            -1.55
+          ],
+          "yaw": 0.0
+        },
+        {
+          "libId": "LIB-ADMN-029",
+          "localPos": [
+            1.85,
+            0.0,
+            0.9
+          ],
+          "yaw": -35.0
+        }
+      ],
+      "subFamilyCode": "09C",
+      "subFamilyFolder": "09C_Hygiene_Admin_And_Morgue",
+      "subFamilyViName": "Cụm Vệ sinh, Rác, Hành chính & Nhà xác",
+      "subFamilyEnName": "Hygiene, Waste, Admin & Morgue Presets",
+      "prefabPath": "Assets/CTCC/Art/Library/09_Room_Presets/09C_Hygiene_Admin_And_Morgue/PRESET-ADMIN-OFFICE.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/PRESET-ADMIN-OFFICE.png"
+    },
+    {
+      "presetId": "PRESET-MORGUE-BAY",
+      "viName": "Khoang Nhà Đại thể Tầng hầm B1",
+      "enName": "Basement B1 Morgue Station",
+      "roomType": "B1_Morgue",
+      "footprintMeters": [
+        4.6,
+        4.2
+      ],
+      "items": [
+        {
+          "libId": "LIB-SERV-012",
+          "localPos": [
+            -1.65,
+            0.0,
+            0.0
+          ],
+          "yaw": 90.0
+        },
+        {
+          "libId": "LIB-SERV-013",
+          "localPos": [
+            0.95,
+            0.0,
+            0.35
+          ],
+          "yaw": 0.0
+        },
+        {
+          "libId": "LIB-SERV-014",
+          "localPos": [
+            0.95,
+            0.0,
+            -1.35
+          ],
+          "yaw": 12.0
+        },
+        {
+          "libId": "LIB-SERV-015",
+          "localPos": [
+            1.95,
+            0.0,
+            0.25
+          ],
+          "yaw": -90.0
+        },
+        {
+          "libId": "LIB-SERV-016",
+          "localPos": [
+            0.0,
+            0.0,
+            -1.95
+          ],
+          "yaw": 0.0
+        }
+      ],
+      "subFamilyCode": "09C",
+      "subFamilyFolder": "09C_Hygiene_Admin_And_Morgue",
+      "subFamilyViName": "Cụm Vệ sinh, Rác, Hành chính & Nhà xác",
+      "subFamilyEnName": "Hygiene, Waste, Admin & Morgue Presets",
+      "prefabPath": "Assets/CTCC/Art/Library/09_Room_Presets/09C_Hygiene_Admin_And_Morgue/PRESET-MORGUE-BAY.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/PRESET-MORGUE-BAY.png"
+    }
+  ]
+}

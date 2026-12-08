@@ -1,0 +1,1203 @@
+{
+  "category": {
+    "code": "LIB-ADMN",
+    "folder": "05_Admin_Archive_Office",
+    "viName": "Hành chính, Tiếp đón, Lưu trữ & Hội trường",
+    "enName": "Administration, Reception, Archive & Hall",
+    "itemCount": 29,
+    "subFamilyCount": 4,
+    "totalTriangles": 140416,
+    "unityPrefabDir": "Assets/CTCC/Art/Library/05_Admin_Archive_Office",
+    "subFamilies": [
+      {
+        "code": "05A",
+        "folder": "05A_Reception_And_Information",
+        "viName": "Quầy tiếp đón, Ghế chờ & Thông tin",
+        "enName": "Reception Counters, Waiting & Info",
+        "itemCount": 7,
+        "totalTriangles": 69640,
+        "unityPrefabDir": "Assets/CTCC/Art/Library/05_Admin_Archive_Office/05A_Reception_And_Information"
+      },
+      {
+        "code": "05B",
+        "folder": "05B_Desks_Seating_And_Offices",
+        "viName": "Bàn ghế làm việc & Văn phòng",
+        "enName": "Office Desks, Seating & Cabinets",
+        "itemCount": 12,
+        "totalTriangles": 39720,
+        "unityPrefabDir": "Assets/CTCC/Art/Library/05_Admin_Archive_Office/05B_Desks_Seating_And_Offices"
+      },
+      {
+        "code": "05C",
+        "folder": "05C_Archives_And_Records",
+        "viName": "Kho lưu trữ & Hồ sơ bệnh án",
+        "enName": "Medical Records & Archive Racks",
+        "itemCount": 6,
+        "totalTriangles": 25940,
+        "unityPrefabDir": "Assets/CTCC/Art/Library/05_Admin_Archive_Office/05C_Archives_And_Records"
+      },
+      {
+        "code": "05D",
+        "folder": "05D_Briefing_Hall_And_Stage",
+        "viName": "Hội trường giao ban & Sân khấu",
+        "enName": "Briefing Hall & Conference Stage",
+        "itemCount": 4,
+        "totalTriangles": 5116,
+        "unityPrefabDir": "Assets/CTCC/Art/Library/05_Admin_Archive_Office/05D_Briefing_Hall_And_Stage"
+      }
+    ]
+  },
+  "items": [
+    {
+      "libId": "LIB-ADMN-001",
+      "categoryCode": "LIB-ADMN",
+      "categoryFolder": "05_Admin_Archive_Office",
+      "subFamilyCode": "05A",
+      "subFamilyFolder": "05A_Reception_And_Information",
+      "subFamilyViName": "Quầy tiếp đón, Ghế chờ & Thông tin",
+      "subFamilyEnName": "Reception Counters, Waiting & Info",
+      "viName": "Quầy tiếp nhận bệnh nhân 2 cao độ (Lễ tân)",
+      "enName": "Two-Tier Hospital Reception Counter",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_LOC02_ReceptionCounter",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_LOC02_ReceptionCounter.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/05_Admin_Archive_Office/05A_Reception_And_Information/LIB-ADMN-001_LOC02_ReceptionCounter.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ADMN-001.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "SolidBox",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Reception"
+      ],
+      "researchRefs": [
+        "R78",
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        1.49,
+        1.13,
+        4.686
+      ],
+      "triangleCount": 22010,
+      "sourceBlend": "ArtSource/Blender/LOC02/CTCC_LOC02_ReceptionCounter.blend",
+      "generatorScript": "tools/blender_assets/loc02/build_counter.py"
+    },
+    {
+      "libId": "LIB-ADMN-002",
+      "categoryCode": "LIB-ADMN",
+      "categoryFolder": "05_Admin_Archive_Office",
+      "subFamilyCode": "05A",
+      "subFamilyFolder": "05A_Reception_And_Information",
+      "subFamilyViName": "Quầy tiếp đón, Ghế chờ & Thông tin",
+      "subFamilyEnName": "Reception Counters, Waiting & Info",
+      "viName": "Vách kính chia quầy đón tiếp & ô giao nhận hồ sơ",
+      "enName": "Glazed Reception Counter Partition",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_ENV_ReceptionPartition",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_ENV_ReceptionPartition.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/05_Admin_Archive_Office/05A_Reception_And_Information/LIB-ADMN-002_ENV_ReceptionPartition.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ADMN-002.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "SolidBox",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Reception"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        0.221,
+        2.476,
+        2.64
+      ],
+      "triangleCount": 21492,
+      "sourceBlend": "ArtSource/Blender/LOC02/CTCC_ENV_ReceptionPartition.blend",
+      "generatorScript": "tools/blender_assets/build_m2_architecture.py"
+    },
+    {
+      "libId": "LIB-ADMN-003",
+      "categoryCode": "LIB-ADMN",
+      "categoryFolder": "05_Admin_Archive_Office",
+      "subFamilyCode": "05A",
+      "subFamilyFolder": "05A_Reception_And_Information",
+      "subFamilyViName": "Quầy tiếp đón, Ghế chờ & Thông tin",
+      "subFamilyEnName": "Reception Counters, Waiting & Info",
+      "viName": "Tủ bảng thông báo kính tại sảnh đón tiếp",
+      "enName": "Lobby Glazed Information Cabinet",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_LOC02_InfoCabinet",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_LOC02_InfoCabinet.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/05_Admin_Archive_Office/05A_Reception_And_Information/LIB-ADMN-003_LOC02_InfoCabinet.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ADMN-003.png",
+      "mountType": "Wall",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Reception"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        0.084,
+        1.28,
+        1.18
+      ],
+      "triangleCount": 678,
+      "sourceBlend": "ArtSource/Blender/WorldRealism/CTCC_LOC02_InfoCabinet.blend",
+      "generatorScript": "tools/blender_assets/world_realism/build_interior_realism_kit.py"
+    },
+    {
+      "libId": "LIB-ADMN-004",
+      "categoryCode": "LIB-ADMN",
+      "categoryFolder": "05_Admin_Archive_Office",
+      "subFamilyCode": "05A",
+      "subFamilyFolder": "05A_Reception_And_Information",
+      "subFamilyViName": "Quầy tiếp đón, Ghế chờ & Thông tin",
+      "subFamilyEnName": "Reception Counters, Waiting & Info",
+      "viName": "Bộ phụ kiện mặt quầy trực (điện thoại, khay bút, sổ)",
+      "enName": "Reception Counter Desk Props",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_PROP_ReceptionProps",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_PROP_ReceptionProps.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/05_Admin_Archive_Office/05A_Reception_And_Information/LIB-ADMN-004_PROP_ReceptionProps.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ADMN-004.png",
+      "mountType": "Tabletop",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Reception",
+        "NurseStation"
+      ],
+      "researchRefs": [
+        "R78"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        0.839,
+        0.451,
+        1.774
+      ],
+      "triangleCount": 15992,
+      "sourceBlend": "ArtSource/Blender/LOC02/CTCC_PROP_ReceptionProps.blend",
+      "generatorScript": "tools/blender_assets/build_furniture.py"
+    },
+    {
+      "libId": "LIB-ADMN-005",
+      "categoryCode": "LIB-ADMN",
+      "categoryFolder": "05_Admin_Archive_Office",
+      "subFamilyCode": "05B",
+      "subFamilyFolder": "05B_Desks_Seating_And_Offices",
+      "subFamilyViName": "Bàn ghế làm việc & Văn phòng",
+      "subFamilyEnName": "Office Desks, Seating & Cabinets",
+      "viName": "Bàn làm việc & hồ sơ điều dưỡng hành lang",
+      "enName": "Nursing Filing Workstation Desk",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_PROP_NursingFilingDesk",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_PROP_NursingFilingDesk.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/05_Admin_Archive_Office/05B_Desks_Seating_And_Offices/LIB-ADMN-005_PROP_NursingFilingDesk.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ADMN-005.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "SolidBox",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "NurseStation"
+      ],
+      "researchRefs": [
+        "R78"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        1.242,
+        2.245,
+        0.425
+      ],
+      "triangleCount": 8952,
+      "sourceBlend": "ArtSource/Blender/HALL_STAFF/CTCC_PROP_NursingFilingDesk.blend",
+      "generatorScript": "tools/blender_assets/build_ch01r_props.py"
+    },
+    {
+      "libId": "LIB-ADMN-006",
+      "categoryCode": "LIB-ADMN",
+      "categoryFolder": "05_Admin_Archive_Office",
+      "subFamilyCode": "05B",
+      "subFamilyFolder": "05B_Desks_Seating_And_Offices",
+      "subFamilyViName": "Bàn ghế làm việc & Văn phòng",
+      "subFamilyEnName": "Office Desks, Seating & Cabinets",
+      "viName": "Bàn làm việc gỗ hành chính / bác sĩ / Giám đốc",
+      "enName": "Hospital Administrative & Doctor Wooden Desk",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_LOC08_AdminDesk",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_LOC08_AdminDesk.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/05_Admin_Archive_Office/05B_Desks_Seating_And_Offices/LIB-ADMN-006_LOC08_AdminDesk.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ADMN-006.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "SolidBox",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "DirectorOffice",
+        "AdminOffice",
+        "Clinic",
+        "NurseStation",
+        "ER_Trauma"
+      ],
+      "researchRefs": [
+        "R78"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Mặt bàn cao chuẩn 0,882 m khớp bộ đặt bàn DoctorDeskCluster & DirectorDeskDressing.",
+      "measuredSizeMeters": [
+        0.9,
+        0.885,
+        1.74
+      ],
+      "triangleCount": 3418,
+      "sourceBlend": "ArtSource/Blender/WorldRealism/CTCC_LOC08_AdminDesk.blend",
+      "generatorScript": "tools/blender_assets/world_realism/build_interior_realism_kit.py"
+    },
+    {
+      "libId": "LIB-ADMN-007",
+      "categoryCode": "LIB-ADMN",
+      "categoryFolder": "05_Admin_Archive_Office",
+      "subFamilyCode": "05B",
+      "subFamilyFolder": "05B_Desks_Seating_And_Offices",
+      "subFamilyViName": "Bàn ghế làm việc & Văn phòng",
+      "subFamilyEnName": "Office Desks, Seating & Cabinets",
+      "viName": "Bộ bài trí mặt bàn Giám đốc (đèn bàn xanh, biển tên đồng, điện thoại, dấu)",
+      "enName": "Executive Director Desk Dressing Set",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_AdminArchive",
+      "subPart": "DirectorDeskDressing",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_AdminArchive.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/05_Admin_Archive_Office/05B_Desks_Seating_And_Offices/LIB-ADMN-007_DirectorDeskDressing.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ADMN-007.png",
+      "mountType": "Tabletop",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "DirectorOffice",
+        "AdminOffice"
+      ],
+      "researchRefs": [
+        "R78"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        1.15,
+        0.407,
+        0.538
+      ],
+      "triangleCount": 1178,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_AdminArchive.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
+    },
+    {
+      "libId": "LIB-ADMN-008",
+      "categoryCode": "LIB-ADMN",
+      "categoryFolder": "05_Admin_Archive_Office",
+      "subFamilyCode": "05B",
+      "subFamilyFolder": "05B_Desks_Seating_And_Offices",
+      "subFamilyViName": "Bàn ghế làm việc & Văn phòng",
+      "subFamilyEnName": "Office Desks, Seating & Cabinets",
+      "viName": "Ghế trực điều dưỡng & bác sĩ đệm simili",
+      "enName": "Staff Duty Swivel/Frame Chair",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_STAFF_NurseChair",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_STAFF_NurseChair.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/05_Admin_Archive_Office/05B_Desks_Seating_And_Offices/LIB-ADMN-008_STAFF_NurseChair.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ADMN-008.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "NurseStation",
+        "Clinic",
+        "AdminOffice",
+        "ER_Trauma"
+      ],
+      "researchRefs": [
+        "R78"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        0.418,
+        0.857,
+        0.487
+      ],
+      "triangleCount": 3976,
+      "sourceBlend": "ArtSource/Blender/HALL_STAFF/CTCC_STAFF_NurseChair.blend",
+      "generatorScript": "tools/blender_assets/hall_staff/build_staff_kit.py"
+    },
+    {
+      "libId": "LIB-ADMN-009",
+      "categoryCode": "LIB-ADMN",
+      "categoryFolder": "05_Admin_Archive_Office",
+      "subFamilyCode": "05B",
+      "subFamilyFolder": "05B_Desks_Seating_And_Offices",
+      "subFamilyViName": "Bàn ghế làm việc & Văn phòng",
+      "subFamilyEnName": "Office Desks, Seating & Cabinets",
+      "viName": "Ghế trực quầy tiếp đón cổ điển",
+      "enName": "Classic Reception Duty Chair",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_PROP_CH01DutyChair",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_PROP_CH01DutyChair.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/05_Admin_Archive_Office/05B_Desks_Seating_And_Offices/LIB-ADMN-009_PROP_CH01DutyChair.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ADMN-009.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Reception",
+        "AdminOffice"
+      ],
+      "researchRefs": [
+        "R78"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        0.438,
+        1.079,
+        0.527
+      ],
+      "triangleCount": 5520,
+      "sourceBlend": "ArtSource/Blender/LOC02/CTCC_PROP_CH01DutyChair.blend",
+      "generatorScript": "tools/blender_assets/build_ch01_art.py"
+    },
+    {
+      "libId": "LIB-ADMN-010",
+      "categoryCode": "LIB-ADMN",
+      "categoryFolder": "05_Admin_Archive_Office",
+      "subFamilyCode": "05A",
+      "subFamilyFolder": "05A_Reception_And_Information",
+      "subFamilyViName": "Quầy tiếp đón, Ghế chờ & Thông tin",
+      "subFamilyEnName": "Reception Counters, Waiting & Info",
+      "viName": "Ghế băng chờ inox đục lỗ 4 chỗ (chuẩn tái sử dụng)",
+      "enName": "4-Seat Perforated Stainless Waiting Bench",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_LOC02_WaitingBench",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_LOC02_WaitingBench.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/05_Admin_Archive_Office/05A_Reception_And_Information/LIB-ADMN-010_LOC02_WaitingBench.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ADMN-010.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "SolidBox",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Reception",
+        "Corridor",
+        "ER_Trauma",
+        "Clinic"
+      ],
+      "researchRefs": [
+        "R78",
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Bản hero Cycles thay thế cho bản cũ CTCC_PROP_WaitingBench.",
+      "measuredSizeMeters": [
+        0.619,
+        0.83,
+        2.062
+      ],
+      "triangleCount": 8708,
+      "sourceBlend": "ArtSource/Blender/LOC02/CTCC_LOC02_WaitingBench.blend",
+      "generatorScript": "tools/blender_assets/loc02/build_hall_arch.py"
+    },
+    {
+      "libId": "LIB-ADMN-011",
+      "categoryCode": "LIB-ADMN",
+      "categoryFolder": "05_Admin_Archive_Office",
+      "subFamilyCode": "05B",
+      "subFamilyFolder": "05B_Desks_Seating_And_Offices",
+      "subFamilyViName": "Bàn ghế làm việc & Văn phòng",
+      "subFamilyEnName": "Office Desks, Seating & Cabinets",
+      "viName": "Tủ hồ sơ sắt 4 ngăn kéo sơn xanh ô-liu",
+      "enName": "4-Drawer Olive Steel Filing Cabinet",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_PROP_AdminOfficeSet",
+      "subPart": "FilingCabinet",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_PROP_AdminOfficeSet.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/05_Admin_Archive_Office/05B_Desks_Seating_And_Offices/LIB-ADMN-011_FilingCabinet.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ADMN-011.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "SolidBox",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "AdminOffice",
+        "DirectorOffice",
+        "Archive",
+        "NurseStation"
+      ],
+      "researchRefs": [
+        "R78"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        0.48,
+        1.34,
+        0.679
+      ],
+      "triangleCount": 1404,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_PROP_AdminOfficeSet.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_campus_v2_equipment.py"
+    },
+    {
+      "libId": "LIB-ADMN-012",
+      "categoryCode": "LIB-ADMN",
+      "categoryFolder": "05_Admin_Archive_Office",
+      "subFamilyCode": "05B",
+      "subFamilyFolder": "05B_Desks_Seating_And_Offices",
+      "subFamilyViName": "Bàn ghế làm việc & Văn phòng",
+      "subFamilyEnName": "Office Desks, Seating & Cabinets",
+      "viName": "Tủ sách & tài liệu gỗ 2 cánh kính",
+      "enName": "Wooden Glazed Bookcase",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_PROP_AdminOfficeSet",
+      "subPart": "GlassBookcase",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_PROP_AdminOfficeSet.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/05_Admin_Archive_Office/05B_Desks_Seating_And_Offices/LIB-ADMN-012_GlassBookcase.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ADMN-012.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "SolidBox",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "DirectorOffice",
+        "AdminOffice"
+      ],
+      "researchRefs": [
+        "R78"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        1.44,
+        2.06,
+        0.46
+      ],
+      "triangleCount": 4992,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_PROP_AdminOfficeSet.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_campus_v2_equipment.py"
+    },
+    {
+      "libId": "LIB-ADMN-013",
+      "categoryCode": "LIB-ADMN",
+      "categoryFolder": "05_Admin_Archive_Office",
+      "subFamilyCode": "05B",
+      "subFamilyFolder": "05B_Desks_Seating_And_Offices",
+      "subFamilyViName": "Bàn ghế làm việc & Văn phòng",
+      "subFamilyEnName": "Office Desks, Seating & Cabinets",
+      "viName": "Két sắt lưu trữ tài chính & hồ sơ mật",
+      "enName": "Heavy Steel Office Safe",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_PROP_AdminOfficeSet",
+      "subPart": "SteelSafe",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_PROP_AdminOfficeSet.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/05_Admin_Archive_Office/05B_Desks_Seating_And_Offices/LIB-ADMN-013_SteelSafe.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ADMN-013.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "SolidBox",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "DirectorOffice",
+        "AdminOffice"
+      ],
+      "researchRefs": [
+        "R78"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        0.66,
+        0.96,
+        0.662
+      ],
+      "triangleCount": 448,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_PROP_AdminOfficeSet.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_campus_v2_equipment.py"
+    },
+    {
+      "libId": "LIB-ADMN-014",
+      "categoryCode": "LIB-ADMN",
+      "categoryFolder": "05_Admin_Archive_Office",
+      "subFamilyCode": "05B",
+      "subFamilyFolder": "05B_Desks_Seating_And_Offices",
+      "subFamilyViName": "Bàn ghế làm việc & Văn phòng",
+      "subFamilyEnName": "Office Desks, Seating & Cabinets",
+      "viName": "Bộ bàn ghế sofa gỗ tiếp khách hành chính",
+      "enName": "Executive Guest Sofa & Coffee Table Set",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_PROP_AdminOfficeSet",
+      "subPart": "GuestSofaSet",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_PROP_AdminOfficeSet.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/05_Admin_Archive_Office/05B_Desks_Seating_And_Offices/LIB-ADMN-014_GuestSofaSet.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ADMN-014.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "DirectorOffice",
+        "AdminOffice"
+      ],
+      "researchRefs": [
+        "R78"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        1.33,
+        0.99,
+        1.27
+      ],
+      "triangleCount": 1636,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_PROP_AdminOfficeSet.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_campus_v2_equipment.py"
+    },
+    {
+      "libId": "LIB-ADMN-015",
+      "categoryCode": "LIB-ADMN",
+      "categoryFolder": "05_Admin_Archive_Office",
+      "subFamilyCode": "05A",
+      "subFamilyFolder": "05A_Reception_And_Information",
+      "subFamilyViName": "Quầy tiếp đón, Ghế chờ & Thông tin",
+      "subFamilyEnName": "Reception Counters, Waiting & Info",
+      "viName": "Bảng tin gỗ bần ghim 6 tờ thông báo & lịch trực",
+      "enName": "6-Sheet Pinned Cork Noticeboard",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_WardLife",
+      "subPart": "CorkNoticeBoard",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_WardLife.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/05_Admin_Archive_Office/05A_Reception_And_Information/LIB-ADMN-015_CorkNoticeBoard.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ADMN-015.png",
+      "mountType": "Wall",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Reception",
+        "NurseStation",
+        "Archive",
+        "ER_Trauma",
+        "Corridor"
+      ],
+      "researchRefs": [
+        "R78",
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Nội dung lịch trực & bảo trì 100% không spoiler.",
+      "measuredSizeMeters": [
+        1.32,
+        0.971,
+        0.103
+      ],
+      "triangleCount": 218,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_WardLife.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
+    },
+    {
+      "libId": "LIB-ADMN-016",
+      "categoryCode": "LIB-ADMN",
+      "categoryFolder": "05_Admin_Archive_Office",
+      "subFamilyCode": "05B",
+      "subFamilyFolder": "05B_Desks_Seating_And_Offices",
+      "subFamilyViName": "Bàn ghế làm việc & Văn phòng",
+      "subFamilyEnName": "Office Desks, Seating & Cabinets",
+      "viName": "Giá treo áo blouse trắng & nón bảo hộ",
+      "enName": "Wall/Standing Doctor Coat Rack",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_WardLife",
+      "subPart": "LabCoatRack",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_WardLife.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/05_Admin_Archive_Office/05B_Desks_Seating_And_Offices/LIB-ADMN-016_LabCoatRack.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ADMN-016.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Clinic",
+        "Lab",
+        "Surgery",
+        "NurseStation"
+      ],
+      "researchRefs": [
+        "R78"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        0.74,
+        0.983,
+        0.161
+      ],
+      "triangleCount": 1128,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_WardLife.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
+    },
+    {
+      "libId": "LIB-ADMN-017",
+      "categoryCode": "LIB-ADMN",
+      "categoryFolder": "05_Admin_Archive_Office",
+      "subFamilyCode": "05A",
+      "subFamilyFolder": "05A_Reception_And_Information",
+      "subFamilyViName": "Quầy tiếp đón, Ghế chờ & Thông tin",
+      "subFamilyEnName": "Reception Counters, Waiting & Info",
+      "viName": "Hòm thư góp ý & Đường dây nóng treo tường",
+      "enName": "Wall-Mounted Hospital Suggestion & Hotline Box",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_MedicalStandardKit",
+      "subPart": "SuggestionBoxWall",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_MedicalStandardKit.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/05_Admin_Archive_Office/05A_Reception_And_Information/LIB-ADMN-017_SuggestionBoxWall.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ADMN-017.png",
+      "mountType": "Wall",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Reception",
+        "Corridor",
+        "Clinic",
+        "NurseStation"
+      ],
+      "researchRefs": [
+        "R78",
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Theo QĐ 1895/1997/QĐ-BYT, gắn cao 1,45 m ở sảnh chờ và khu khám.",
+      "measuredSizeMeters": [
+        0.36,
+        0.46,
+        0.169
+      ],
+      "triangleCount": 542,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MedicalStandardKit.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_medical_standard_kit.py"
+    },
+    {
+      "libId": "LIB-ADMN-018",
+      "categoryCode": "LIB-ADMN",
+      "categoryFolder": "05_Admin_Archive_Office",
+      "subFamilyCode": "05C",
+      "subFamilyFolder": "05C_Archives_And_Records",
+      "subFamilyViName": "Kho lưu trữ & Hồ sơ bệnh án",
+      "subFamilyEnName": "Medical Records & Archive Racks",
+      "viName": "Giá kệ sắt lưu trữ hồ sơ bệnh án 2 mặt",
+      "enName": "Double-Sided Metal Archive Shelf Rack",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_ENV_ArchiveShelfRack",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_ENV_ArchiveShelfRack.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/05_Admin_Archive_Office/05C_Archives_And_Records/LIB-ADMN-018_ENV_ArchiveShelfRack.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ADMN-018.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "SolidBox",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Archive",
+        "AdminOffice"
+      ],
+      "researchRefs": [
+        "R78"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        1.242,
+        2.12,
+        0.457
+      ],
+      "triangleCount": 18086,
+      "sourceBlend": "ArtSource/Blender/CTCC_ENV_ArchiveShelfRack.blend",
+      "generatorScript": "tools/blender_assets/build_m3_ch03.py"
+    },
+    {
+      "libId": "LIB-ADMN-019",
+      "categoryCode": "LIB-ADMN",
+      "categoryFolder": "05_Admin_Archive_Office",
+      "subFamilyCode": "05C",
+      "subFamilyFolder": "05C_Archives_And_Records",
+      "subFamilyViName": "Kho lưu trữ & Hồ sơ bệnh án",
+      "subFamilyEnName": "Medical Records & Archive Racks",
+      "viName": "Bục đọc & cụm thiết bị tra cứu kho lưu trữ",
+      "enName": "Archive Reading Lectern & Equipment",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_PROP_ArchiveEquipment",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_PROP_ArchiveEquipment.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/05_Admin_Archive_Office/05C_Archives_And_Records/LIB-ADMN-019_PROP_ArchiveEquipment.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ADMN-019.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Archive"
+      ],
+      "researchRefs": [
+        "R78"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        1.56,
+        1.45,
+        0.951
+      ],
+      "triangleCount": 2072,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_PROP_ArchiveEquipment.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_campus_v2_equipment.py"
+    },
+    {
+      "libId": "LIB-ADMN-020",
+      "categoryCode": "LIB-ADMN",
+      "categoryFolder": "05_Admin_Archive_Office",
+      "subFamilyCode": "05C",
+      "subFamilyFolder": "05C_Archives_And_Records",
+      "subFamilyViName": "Kho lưu trữ & Hồ sơ bệnh án",
+      "subFamilyEnName": "Medical Records & Archive Racks",
+      "viName": "Ghế gỗ tựa kho hồ sơ",
+      "enName": "Wooden Archive Chair",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_PROP_ArchiveChair",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_PROP_ArchiveChair.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/05_Admin_Archive_Office/05C_Archives_And_Records/LIB-ADMN-020_PROP_ArchiveChair.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ADMN-020.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Archive",
+        "AdminOffice"
+      ],
+      "researchRefs": [
+        "R78"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        0.446,
+        0.928,
+        0.414
+      ],
+      "triangleCount": 2426,
+      "sourceBlend": "ArtSource/Blender/CTCC_PROP_ArchiveChair.blend",
+      "generatorScript": "tools/blender_assets/render_m31_interiors.py"
+    },
+    {
+      "libId": "LIB-ADMN-021",
+      "categoryCode": "LIB-ADMN",
+      "categoryFolder": "05_Admin_Archive_Office",
+      "subFamilyCode": "05C",
+      "subFamilyFolder": "05C_Archives_And_Records",
+      "subFamilyViName": "Kho lưu trữ & Hồ sơ bệnh án",
+      "subFamilyEnName": "Medical Records & Archive Racks",
+      "viName": "Chồng thùng carton hồ sơ bệnh án 1998–2005",
+      "enName": "Stacked 1998-2005 Archive Banker Boxes",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_AdminArchive",
+      "subPart": "ArchiveBoxStack",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_AdminArchive.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/05_Admin_Archive_Office/05C_Archives_And_Records/LIB-ADMN-021_ArchiveBoxStack.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ADMN-021.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Archive",
+        "AdminOffice",
+        "Storage",
+        "Lab"
+      ],
+      "researchRefs": [
+        "R78"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        0.932,
+        0.838,
+        0.413
+      ],
+      "triangleCount": 1412,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_AdminArchive.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
+    },
+    {
+      "libId": "LIB-ADMN-022",
+      "categoryCode": "LIB-ADMN",
+      "categoryFolder": "05_Admin_Archive_Office",
+      "subFamilyCode": "05C",
+      "subFamilyFolder": "05C_Archives_And_Records",
+      "subFamilyViName": "Kho lưu trữ & Hồ sơ bệnh án",
+      "subFamilyEnName": "Medical Records & Archive Racks",
+      "viName": "Thang nhôm chữ A lấy hồ sơ tầng cao",
+      "enName": "Folding Archive Step-Ladder",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_AdminArchive",
+      "subPart": "ArchiveStepLadder",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_AdminArchive.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/05_Admin_Archive_Office/05C_Archives_And_Records/LIB-ADMN-022_ArchiveStepLadder.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ADMN-022.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Archive",
+        "Storage"
+      ],
+      "researchRefs": [
+        "R78"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        0.476,
+        1.161,
+        0.703
+      ],
+      "triangleCount": 972,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_AdminArchive.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
+    },
+    {
+      "libId": "LIB-ADMN-023",
+      "categoryCode": "LIB-ADMN",
+      "categoryFolder": "05_Admin_Archive_Office",
+      "subFamilyCode": "05C",
+      "subFamilyFolder": "05C_Archives_And_Records",
+      "subFamilyViName": "Kho lưu trữ & Hồ sơ bệnh án",
+      "subFamilyEnName": "Medical Records & Archive Racks",
+      "viName": "Tập bìa hồ sơ & giấy tờ rơi vãi trên sàn (bỏ hoang R)",
+      "enName": "Spilled Archive Folders Floor Clutter",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_AdminArchive",
+      "subPart": "SpilledFoldersFloor",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_AdminArchive.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/05_Admin_Archive_Office/05C_Archives_And_Records/LIB-ADMN-023_SpilledFoldersFloor.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ADMN-023.png",
+      "mountType": "Floor",
+      "defaultLayer": "RealROnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Archive",
+        "Ward",
+        "Corridor",
+        "B1_Tech"
+      ],
+      "researchRefs": [
+        "R67",
+        "R72"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        0.985,
+        0.426,
+        0.834
+      ],
+      "triangleCount": 972,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_AdminArchive.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
+    },
+    {
+      "libId": "LIB-ADMN-024",
+      "categoryCode": "LIB-ADMN",
+      "categoryFolder": "05_Admin_Archive_Office",
+      "subFamilyCode": "05D",
+      "subFamilyFolder": "05D_Briefing_Hall_And_Stage",
+      "subFamilyViName": "Hội trường giao ban & Sân khấu",
+      "subFamilyEnName": "Briefing Hall & Conference Stage",
+      "viName": "Bục phát biểu gỗ hội trường có micro cổ ngỗng",
+      "enName": "Briefing Hall Wooden Lectern Podium",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_PROP_BriefingPodium",
+      "subPart": "Podium",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_PROP_BriefingPodium.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/05_Admin_Archive_Office/05D_Briefing_Hall_And_Stage/LIB-ADMN-024_Podium.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ADMN-024.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "BriefingHall"
+      ],
+      "researchRefs": [
+        "R78"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        0.78,
+        1.388,
+        0.569
+      ],
+      "triangleCount": 860,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_PROP_BriefingPodium.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_campus_v2_equipment.py"
+    },
+    {
+      "libId": "LIB-ADMN-025",
+      "categoryCode": "LIB-ADMN",
+      "categoryFolder": "05_Admin_Archive_Office",
+      "subFamilyCode": "05D",
+      "subFamilyFolder": "05D_Briefing_Hall_And_Stage",
+      "subFamilyViName": "Hội trường giao ban & Sân khấu",
+      "subFamilyEnName": "Briefing Hall & Conference Stage",
+      "viName": "Khung phông nhung sân khấu & quốc huy/biểu trưng hội trường",
+      "enName": "Briefing Hall Pleated Velvet Backdrop Frame",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_PROP_BriefingPodium",
+      "subPart": "BannerFrame",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_PROP_BriefingPodium.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/05_Admin_Archive_Office/05D_Briefing_Hall_And_Stage/LIB-ADMN-025_BannerFrame.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ADMN-025.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "BriefingHall"
+      ],
+      "researchRefs": [
+        "R78"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        4.6,
+        2.43,
+        0.184
+      ],
+      "triangleCount": 1548,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_PROP_BriefingPodium.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_campus_v2_equipment.py"
+    },
+    {
+      "libId": "LIB-ADMN-026",
+      "categoryCode": "LIB-ADMN",
+      "categoryFolder": "05_Admin_Archive_Office",
+      "subFamilyCode": "05D",
+      "subFamilyFolder": "05D_Briefing_Hall_And_Stage",
+      "subFamilyViName": "Hội trường giao ban & Sân khấu",
+      "subFamilyEnName": "Briefing Hall & Conference Stage",
+      "viName": "Dãy ghế đệm hội trường giao ban 3 chỗ",
+      "enName": "3-Seat Cushioned Briefing Hall Bench",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_PROP_BriefingPodium",
+      "subPart": "MeetingRowBench",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_PROP_BriefingPodium.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/05_Admin_Archive_Office/05D_Briefing_Hall_And_Stage/LIB-ADMN-026_MeetingRowBench.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ADMN-026.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "SolidBox",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "BriefingHall"
+      ],
+      "researchRefs": [
+        "R78"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        1.56,
+        0.85,
+        0.5
+      ],
+      "triangleCount": 1512,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_PROP_BriefingPodium.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_campus_v2_equipment.py"
+    },
+    {
+      "libId": "LIB-ADMN-027",
+      "categoryCode": "LIB-ADMN",
+      "categoryFolder": "05_Admin_Archive_Office",
+      "subFamilyCode": "05D",
+      "subFamilyFolder": "05D_Briefing_Hall_And_Stage",
+      "subFamilyViName": "Hội trường giao ban & Sân khấu",
+      "subFamilyEnName": "Briefing Hall & Conference Stage",
+      "viName": "Bàn chủ tọa phủ nỉ xanh, ấm chén & biển chức danh",
+      "enName": "Green-Baize Presidium Conference Table",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_AdminArchive",
+      "subPart": "ConferenceTableSet",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_AdminArchive.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/05_Admin_Archive_Office/05D_Briefing_Hall_And_Stage/LIB-ADMN-027_ConferenceTableSet.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ADMN-027.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "BriefingHall"
+      ],
+      "researchRefs": [
+        "R78"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        2.44,
+        1.004,
+        0.92
+      ],
+      "triangleCount": 1196,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_AdminArchive.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
+    },
+    {
+      "libId": "LIB-ADMN-028",
+      "categoryCode": "LIB-ADMN",
+      "categoryFolder": "05_Admin_Archive_Office",
+      "subFamilyCode": "05B",
+      "subFamilyFolder": "05B_Desks_Seating_And_Offices",
+      "subFamilyViName": "Bàn ghế làm việc & Văn phòng",
+      "subFamilyEnName": "Office Desks, Seating & Cabinets",
+      "viName": "Kệ kẹp hồ sơ bàn trực",
+      "enName": "Desktop File Organizer Rack",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_PROP_CH01FileRack",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_PROP_CH01FileRack.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/05_Admin_Archive_Office/05B_Desks_Seating_And_Offices/LIB-ADMN-028_PROP_CH01FileRack.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ADMN-028.png",
+      "mountType": "Tabletop",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Reception",
+        "NurseStation",
+        "AdminOffice"
+      ],
+      "researchRefs": [
+        "R78"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        1.288,
+        0.302,
+        0.696
+      ],
+      "triangleCount": 5016,
+      "sourceBlend": "ArtSource/Blender/LOC02/CTCC_PROP_CH01FileRack.blend",
+      "generatorScript": "tools/blender_assets/build_ch01_art.py"
+    },
+    {
+      "libId": "LIB-ADMN-029",
+      "categoryCode": "LIB-ADMN",
+      "categoryFolder": "05_Admin_Archive_Office",
+      "subFamilyCode": "05B",
+      "subFamilyFolder": "05B_Desks_Seating_And_Offices",
+      "subFamilyViName": "Bàn ghế làm việc & Văn phòng",
+      "subFamilyEnName": "Office Desks, Seating & Cabinets",
+      "viName": "Chậu cây lưỡi hổ/cau cảnh trong nhà",
+      "enName": "Potted Indoor Hospital Palm/Snake-Plant",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_WardLife",
+      "subPart": "PottedIndoorPalm",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_WardLife.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/05_Admin_Archive_Office/05B_Desks_Seating_And_Offices/LIB-ADMN-029_PottedIndoorPalm.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ADMN-029.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Reception",
+        "DirectorOffice",
+        "BriefingHall",
+        "Corridor",
+        "ER_Trauma"
+      ],
+      "researchRefs": [
+        "R79"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        0.809,
+        1.142,
+        0.809
+      ],
+      "triangleCount": 2052,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_WardLife.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
+    }
+  ]
+}

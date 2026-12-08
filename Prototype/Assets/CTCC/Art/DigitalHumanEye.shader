@@ -207,16 +207,26 @@ Shader "CTCC/DigitalHumanEye"
                 // Indirect GI + crisp wet corneal environment reflection catchlight!
                 half3 gi = SampleSHPixel(input.vertexSH, N_cornea);
                 #if USE_CLUSTER_LIGHT_LOOP
-                    half3 envRefl = GlossyEnvironmentReflection(reflect(-V, N_cornea), input.positionWS, _CorneaRoughness * 1.4h, 1.0h, inputData.normalizedScreenSpaceUV);
+                    half3 envRefl = GlossyEnvironmentReflection(reflect(-V, N_cornea), input.positionWS, _CorneaRoughness * 1.3h, 1.0h, inputData.normalizedScreenSpaceUV);
                 #else
-                    half3 envRefl = GlossyEnvironmentReflection(reflect(-V, N_cornea), _CorneaRoughness * 1.4h, 1.0h);
+                    half3 envRefl = GlossyEnvironmentReflection(reflect(-V, N_cornea), _CorneaRoughness * 1.3h, 1.0h);
                 #endif
-                half envF = 0.038h + 0.62h * pow(1.0h - saturate(dot(N_cornea, V)), 3.6h);
-                // Subtle tear-meniscus & warm tungsten catchlight glint so irises never go pitch-black in moody chiaroscuro!
-                half3 L_catch = normalize(half3(0.42h, 0.56h, -0.71h));
-                half3 H_catch = normalize(L_catch + V);
-                half eyeGlint = pow(saturate(dot(N_cornea, H_catch)), 220.0h) * (0.45h + 0.55h * irisMask);
-                color += albedo * gi * 0.96h + envRefl * envF * 1.05h + half3(1.0h, 0.88h, 0.68h) * eyeGlint * 0.58h;
+                half envF = 0.042h + 0.66h * pow(1.0h - saturate(dot(N_cornea, V)), 3.5h);
+                // Dual wet corneal catchlight + delicate lower-lid tear-meniscus glint so gaze direction reads unmistakably in chiaroscuro!
+                half3 L_catchMain = normalize(half3(0.38h, 0.54h, -0.75h));
+                half3 H_catchMain = normalize(L_catchMain + V);
+                half eyeGlintMain = pow(saturate(dot(N_cornea, H_catchMain)), 260.0h) * (0.42h + 0.58h * irisMask);
+                // Subtle cool fill catchlight from upper reception booth glass
+                half3 L_catchFill = normalize(half3(-0.46h, 0.42h, 0.78h));
+                half3 H_catchFill = normalize(L_catchFill + V);
+                half eyeGlintFill = pow(saturate(dot(N_cornea, H_catchFill)), 180.0h) * irisMask * 0.24h;
+                // Delicate lower-eyelid tear meniscus shimmer band along bottom of sclera/iris junction
+                half tearBand = smoothstep(-0.085h, -0.048h, (half)rel.y) * (1.0h - smoothstep(-0.042h, -0.018h, (half)rel.y));
+                half tearGlint = tearBand * pow(saturate(dot(N_cornea, V)), 1.6h) * 0.20h;
+                color += albedo * gi * 0.98h
+                       + envRefl * envF * 1.08h
+                       + half3(1.0h, 0.90h, 0.72h) * (eyeGlintMain * 0.72h + tearGlint)
+                       + half3(0.76h, 0.88h, 0.96h) * eyeGlintFill;
 
                 color = MixFog(color, input.fogFactor);
                 return half4(color, 1.0h);

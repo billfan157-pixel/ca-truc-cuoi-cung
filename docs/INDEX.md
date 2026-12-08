@@ -1,8 +1,8 @@
 # Trung tâm Điều hướng & Kiến trúc Tài liệu · Ca trực cuối cùng
 
-**Chuẩn tham chiếu duy nhất (Single Source of Truth):** **Core v3.6.2 · Campus V2.0 + AN01 v3.0 + CH01 AAA Horror Overhaul (`DEC-WORLD-02` / `DEC-V37-AN01-03` / `DEC-V38-CH01-AAA-01`)** (`11/11` SHA-256 khóa tại [SHA256SUMS.txt](SHA256SUMS.txt)).
+**Chuẩn tham chiếu duy nhất (Single Source of Truth):** **Core v3.6.2 · Campus V2.0 + AN01 v3.1 + CH01 AAA Horror + POV Fidelity + B02 Silhouette + 5-Pillar Horror + Design/Narrative + Audio/UX/Identity + P2/P3/F101 + Hospital Realism & Scientific Prop Library (`DEC-WORLD-02..08` / `DEC-V37-AN01-03` / `DEC-V38-CH01-AAA-01` / `DEC-CH01-PROP-01` / `DEC-V39-POV-FIDELITY-01` / `DEC-V40-B02-SIL-01` / `DEC-V41-HORROR-EXP-01` / `DEC-V42-DESIGN-NARR-01` / `DEC-V43-AUDIO-UX-ID-01` / `DEC-V45..V47`)** (`11/11` SHA-256 khóa tại [SHA256SUMS.txt](SHA256SUMS.txt)).
 
-Workspace được tổ chức tinh gọn theo **kiến trúc Dual-Audience 5 tầng**: chỉ còn **16 tài liệu Markdown cho người đọc** (cộng 7 bản chiếu 1:1 `core-mirrors/01…07.md`), phục vụ đồng thời **Người chủ dự án** và **AI Agent** trên một nguồn chân lý duy nhất — tuyệt đối **không viết đặc tả song song**.
+Workspace được tổ chức tinh gọn theo **kiến trúc Dual-Audience 5 tầng**: chỉ còn **17 tài liệu Markdown cho người đọc** (cộng 7 bản chiếu 1:1 `core-mirrors/01…07.md`), phục vụ đồng thời **Người chủ dự án** và **AI Agent** trên một nguồn chân lý duy nhất — tuyệt đối **không viết đặc tả song song**.
 
 ---
 
@@ -17,6 +17,10 @@ Workspace được tổ chức tinh gọn theo **kiến trúc Dual-Audience 5 t�
 | **AI Agent (mọi phiên)** | [AGENTS.md](../AGENTS.md) → `python docs/agent/project_docs.py brief <ID>` / `search` / `dashboard` → `docs/reference/core-mirrors/*.md` | Đóng gói ngữ cảnh 360° trong 1 lệnh, grep tức thì, chống bỏ sót DEC kế thừa, kiểm cổng `audit-docs` cuối phiên. |
 
 ---
+
+## Nhịp báo tin tại cổng phụ
+
+Tra [Core 04](04_Level_Chapter_Design.docx) mục CH01 B01 và `DEC-CH01-B01-01` trong [Core 07](07_Production_Database.xlsx). Ca kiểm liên quan gồm `V36-CH01-Q01` và `CH01-B01-Q01–Q03`.
 
 ## Tương tác cơ học Chương 1
 
@@ -44,11 +48,11 @@ Tra `DEC-CH01-PROP-01` trong [Core 07](07_Production_Database.xlsx). [Core 06](0
 | --- | --- | --- |
 | [01_Game_Design_Document.docx](01_Game_Design_Document.docx) | Vòng chơi, UX, phạm vi sản phẩm, hợp đồng trải nghiệm & khám phá im lặng v3.6.2 | [01_Game_Design_Document.md](reference/core-mirrors/01_Game_Design_Document.md) |
 | [02_Narrative_Bible.docx](02_Narrative_Bible.docx) | Canon `CAN01–09`, `WR01–08`, timeline 1987–2013, 8 chương, 4 kết thúc | [02_Narrative_Bible.md](reference/core-mirrors/02_Narrative_Bible.md) |
-| [03_World_Architecture_Bible.docx](03_World_Architecture_Bible.docx) | Kiến trúc quần thể An Sinh (**`Campus-v2`, `DEC-WORLD-02`**), 6 khối `K-A`–`K-F` + `B1` + `UT-01..05`, cao độ & bản vẽ 1:1 Unity | [03_World_Architecture_Bible.md](reference/core-mirrors/03_World_Architecture_Bible.md) |
+| [03_World_Architecture_Bible.docx](03_World_Architecture_Bible.docx) | Kiến trúc An Sinh, 6 khối `K-A`–`K-F`, `B1`, `UT-01..05`, cao độ, quy mô quy hoạch và phạm vi dựng theo `DEC-WORLD-02/03` | [03_World_Architecture_Bible.md](reference/core-mirrors/03_World_Architecture_Bible.md) |
 | [04_Level_Chapter_Design.docx](04_Level_Chapter_Design.docx) | Tuyến chơi `CH01–08`, **nguồn walkthrough CH01 B01–B08 duy nhất**, trigger, checkpoint & bảng thoại | [04_Level_Chapter_Design.md](reference/core-mirrors/04_Level_Chapter_Design.md) |
 | [05_Art_Audio_Bible.docx](05_Art_Audio_Bible.docx) | Ngôn ngữ hình ảnh R/B/M & Ánh sáng trung tính `N`, kit 34 Cycles + 191 PBR/biển, âm thanh/VO (82 VO + 14 barks), `INNER_SUB_SILENT` & giấy phép | [05_Art_Audio_Bible.md](reference/core-mirrors/05_Art_Audio_Bible.md) |
 | [06_Technical_Design_Document.docx](06_Technical_Design_Document.docx) | Kiến trúc module, phân vùng 3D XYZ `zoneBounds` (8 scene additive), `Umbra Occlusion`, Save v7, `SilentThoughtSubtitle`, validator `VAL-V3-01` | [06_Technical_Design_Document.md](reference/core-mirrors/06_Technical_Design_Document.md) |
-| [07_Production_Database.xlsx](07_Production_Database.xlsx) | **28 sheet** dữ liệu chuẩn: `Dialogue` (143), `Voice Bible & Barks`, `Decisions` (80), `Backlog` (100), `QA` (159), `Assets`, `Locations` | [07_Production_Database_Summary.md](reference/core-mirrors/07_Production_Database_Summary.md) |
+| [07_Production_Database.xlsx](07_Production_Database.xlsx) | **28 sheet** dữ liệu chuẩn: `Dialogue` (143), `Voice Bible & Barks` (14 barks), `Decisions` (89), `Backlog` (101), `QA` (200), `Assets` (53), `Locations` | [07_Production_Database_Summary.md](reference/core-mirrors/07_Production_Database_Summary.md) |
 | [dialogue_silent_exploration_runtime.json](dialogue_silent_exploration_runtime.json) | Projection JSON chuẩn runtime Unity (`DEC-VO-01`, `ch01WorldFirst`, 143 dòng, 14 `ambientBarks`) | *(JSON trực tiếp)* |
 | [RELEASE-NOTES.md](RELEASE-NOTES.md) | Ghi chú phát hành `Core v3.6.2 · Campus V2.0 Sync (DEC-WORLD-02)` và lịch sử `v3.5 → v3.6.2` | — |
 | [CHANGELOG.md](CHANGELOG.md) | Nhật ký thay đổi hợp nhất từ Core v3.0 → v3.6.2 · Campus V2.0 Sync | — |
@@ -88,11 +92,19 @@ Tra `DEC-CH01-PROP-01` trong [Core 07](07_Production_Database.xlsx). [Core 06](0
 ## Tầng 3 — Hồ sơ Phân hệ, Bằng chứng Kỹ thuật & Tọa độ Runtime
 
 ### 3.1. Quần thể Bệnh viện An Sinh (`docs/campus/`)
+
+- `DEC-WORLD-03` ghi quy mô 88 giường quy hoạch và 48 giường đã dựng ở K-C. Xem mục cơ sở vật chất trong [báo cáo Campus](campus/an-sinh-campus-v2-acceptance-report.md) và Core 07/QA `WORLD-INFRA-Q01–Q04`.
+- `DEC-WORLD-04` khôi phục Phòng Nội 102 với sáu vị trí và bổ sung dấu thời gian trong R/B. Xem [ảnh và số đo trong báo cáo Campus](campus/an-sinh-campus-v2-acceptance-report.md), Core 03–06 và Core 07/Research `R63–R73`.
+- `DEC-WORLD-05` bổ sung nội thất theo công năng và kiểm hiển thị K-F. Tra Core 03, 05, 06, 07 và [ảnh cùng log nội thất](campus/an-sinh-campus-v2-acceptance-report.md).
+- `DEC-WORLD-06` nâng cấp toàn diện độ chân thực nội thất, 15 cụm `CTCC_INTERIOR_*` Cycles PBR, 5 bộ kit `CTCC_REAL_*` (31 sub-asset + 9 bản in gốc), 6 bộ thiết bị nâng cấp, dầm/phào/chỉ ốp toàn viện và kiểm định 92 ảnh 1080p (`WORLD-REALISM-Q01–Q03`). Tra Core 03, 05, 06, 07 và [bảng ảnh & log nghiệm thu](campus/an-sinh-campus-v2-acceptance-report.md).
+- `WORLD-REALISM-Q04` ghi lượt kiểm bàn xét nghiệm cận cảnh và máng T8 tại K-B/K-C/K-D. [Ảnh Blender R/B và trạng thái build](campus/an-sinh-campus-v2-acceptance-report.md#tinh-chỉnh-bàn-xét-nghiệm-và-máng-đèn)
+- `DEC-WORLD-07` & `DEC-WORLD-08` nghiên cứu chuyên sâu quy chuẩn bệnh viện tuyến huyện VN (`R78–R83`), bổ sung 8 đạo cụ chuẩn Bộ Y tế (`CTCC_REAL_MedicalStandardKit`, 14.172 tris) và tổ chức lại 212/212 FBX thành **Hệ thống Thư mục Quản lý Khoa học 3 tầng** (`35` tiểu mục `01A..09C` + `00_Catalog_Index`, `228` Prefab `+Z` + `10` Room Presets + `238` thumbnail 3D URP + cửa sổ Unity `HospitalPropLibraryWindow.cs` + kho quản trị `docs/campus/hospital-library/` + CLI `tools/hospital_library_tool.py`, `WORLD-LIBRARY-Q01–Q05`, build `6f5ff9906fa2`).
+- [campus/hospital-library/catalog.html](campus/hospital-library/catalog.html) · [campus/hospital-library/inventory.csv](campus/hospital-library/inventory.csv) · [campus/hospital-prop-library-guide.md](campus/hospital-prop-library-guide.md) & [campus/hospital-prop-library.json](campus/hospital-prop-library.json) — **Kho Quản lý Khoa học & Cẩm nang Thư viện Vật dụng – Nội thất Bệnh viện (`DEC-WORLD-07/08`)** *(Cổng Visual Asset Manager offline 238 thumbnail 3D, bảng tính Excel BOM, tách sẵn `by-category/` 10 tệp & `by-room/` 25 loại phòng, truy vết 100% 212/212 FBX↔`.blend`↔`.py`, chuẩn `R78–R83` và hướng dẫn dùng `HospitalPropLibraryWindow` / `PlaceLib` / CLI)*.
 - [campus/an-sinh-campus-v2-acceptance-report.md](campus/an-sinh-campus-v2-acceptance-report.md) — **Hồ sơ Tổng hợp Kiến trúc & Nghiệm thu Campus V2.0** *(được Core 03 dẫn chiếu; hợp nhất Báo cáo Nghiệm thu build `5067c303b457`, Module QA `38/38`, benchmark 1080p, đối chiếu Trước/Sau + Đặc tả Kiến trúc & Chương trình Công năng 6 khối `K-A`–`K-F`, `B1`, `UT-01..05`)* cùng 3 bản vẽ 2D ([campus-master-plan.png](campus/campus-master-plan.png), [campus-floors-B1-3F.png](campus/campus-floors-B1-3F.png), [campus-sections.png](campus/campus-sections.png)).
 
 ### 3.2. Chương 01 & Đồ họa / Môi trường (`docs/ch01r/`, `docs/graphics/`)
 - [ch01r/acceptance.md](ch01r/acceptance.md) — Hồ sơ nghiệm thu kỹ thuật gameplay CH01-R *(giữ tách riêng vì được `07/QA` & `07/Decisions` dẫn chiếu; hợp đồng walkthrough hiện hành dùng **Core 04 — CH01 / Walkthrough B01–B08**)*.
-- [graphics/ch01-visual-overhaul-dossier.md](graphics/ch01-visual-overhaul-dossier.md) — **Hồ sơ Tổng hợp Nâng cấp Đồ họa, Ngoại thất, Mỹ thuật, Cutscene AN01 & Đại tu Kinh dị AAA Chương 1** *(hợp nhất 8 phần: đại tu ngoại cảnh `LOC01`, hành lang/quầy `HALL`/`STAFF`, nâng cấp AAA CH01, chi tiết đạo cụ CH01, mỹ thuật CH01 nền, Cutscene `AN01` v2.0/v3.0 `DEC-V37-AN01-02/03` và Đại tu 5 trụ cột Kinh dị AAA CH01 `DEC-V38-CH01-AAA-01`)*.
+- [graphics/ch01-visual-overhaul-dossier.md](graphics/ch01-visual-overhaul-dossier.md) — **Hồ sơ Tổng hợp Nâng cấp Đồ họa, Mỹ thuật, Cutscene AN01, Kinh dị 5 Trụ cột, Gameplay/Cốt truyện & Âm thanh/UX/Bản sắc** *(hợp nhất 13 phần: đại tu ngoại cảnh `LOC01`, hành lang/quầy `HALL`/`STAFF`, nâng cấp AAA CH01, chi tiết đạo cụ CH01, mỹ thuật CH01 nền, Cutscene `AN01` v2.0/v3.0/v3.1 `DEC-V37-AN01-02/03`, Đại tu 5 trụ cột Kinh dị AAA CH01 `DEC-V38-CH01-AAA-01`, Chất lượng Góc nhìn Người chơi `DEC-V39-POV-FIDELITY-01`, Trải nghiệm Kinh dị 5 Trụ cột `DEC-V41-HORROR-EXP-01`, Nâng cấp Nhóm B & Nhóm C `DEC-V42-DESIGN-NARR-01` và Nâng cấp Nhóm D–E–F `DEC-V43-AUDIO-UX-ID-01`)*.
 
 ### 3.3. Mốc Nền M0 / M1 & Tọa độ Runtime (`docs/prototype/`)
 - [prototype/layout.json](prototype/layout.json) & [prototype/campus-layout-concept.json](prototype/campus-layout-concept.json) — Dữ liệu tọa độ sống (`HospitalAuthoring.cs` & `Campus-v2`).

@@ -37,14 +37,94 @@ namespace CTCC
         private float torchCloseAtten = 1f;
         private float torchEquipBlend;
         private float stamina = 7f;
+        private float staminaExhaustedUntil;
+        private bool warnedBattery60, warnedBattery25;
+        private bool focusToggleActive;
+        private float focusBlend;
         private bool torchOn;
         private bool leftFoot;
         public bool ReportLayer { get; set; }
+        public HorrorExperienceDirector HorrorDirector { get; set; }
         public int BatterySeconds => Mathf.CeilToInt(battery);
+        public float StaminaRatio => Mathf.Clamp01(stamina / 7f);
+        public bool IsStaminaExhausted => Time.unscaledTime < staminaExhaustedUntil;
+        public bool IsFocusedObserving => focusBlend > 0.25f;
+        public float FocusBlend01 => focusBlend;
+        public Vector3 Velocity => currentVelocity;
+        public System.Action<int> OnLowBatteryWarning { get; set; }
+        public System.Action OnStaminaExhausted { get; set; }
         private float battery = 360f;
         public Vector3 Feet => transform.position;
         public Camera Eye => eye;
         public bool IsTorchOn => torchOn && battery > 0f;
+        public const float MaxBreathHoldSeconds = 5.5f;
+        private bool breathHoldToggle;
+        private float breathHoldTimer;
+        private float breathHoldCooldown;
+        private bool qaBreathHoldOverride;
+        private bool qaBreathHoldValue;
+
+        public bool IsHoldingBreath { get; private set; }
+        public bool IsCatchingBreath => breathHoldCooldown > 0f;
+        public float BreathHoldRatio => Mathf.Clamp01(breathHoldTimer / MaxBreathHoldSeconds);
+        public bool IsBreathingAudibly => !IsHoldingBreath && (StaminaRatio < 0.55f || IsCatchingBreath);
+
+        internal void SetBreathHoldForQA(bool active, bool enableOverride = true)
+        {
+            qaBreathHoldOverride = enableOverride;
+            qaBreathHoldValue = active;
+            IsHoldingBreath = enableOverride && active;
+            if (!enableOverride)
+            {
+                breathHoldToggle = false;
+                breathHoldTimer = 0f;
+                breathHoldCooldown = 0f;
+            }
+        }
+
+        internal void SetStaminaForQA(float value)
+        {
+            stamina = Mathf.Clamp(value, 0f, 7f);
+            breathAfter = Time.unscaledTime + 1.5f;
+        }
+
+        /// <summary>
+        /// DEC-V42-DESIGN-NARR-01: Tactical Shadow Concealment — crouching motionless in darkness
+        /// beside solid cover (shelf, desk, pillar, wall &lt;= 0.95 m) lowers visual silhouette cleanly.
+        /// </summary>
+        public bool IsShadowConcealed => !ReportLayer && IsCrouching && !IsTorchOn && !IsMoving && HasNearbySolidCover();
+
+        public bool HasNearbySolidCover()
+        {
+            Vector3 origin = Feet + Vector3.up * 0.65f;
+            const float coverDist = 0.95f;
+            return Physics.Raycast(origin, Vector3.forward, coverDist, HospitalScene.SolidMask, QueryTriggerInteraction.Ignore)
+                || Physics.Raycast(origin, Vector3.back, coverDist, HospitalScene.SolidMask, QueryTriggerInteraction.Ignore)
+                || Physics.Raycast(origin, Vector3.left, coverDist, HospitalScene.SolidMask, QueryTriggerInteraction.Ignore)
+                || Physics.Raycast(origin, Vector3.right, coverDist, HospitalScene.SolidMask, QueryTriggerInteraction.Ignore);
+        }
+
+        internal void SetFocusToggleForQA(bool active)
+        {
+            focusToggleActive = active;
+            focusBlend = active ? 1f : 0f;
+            if (audioBus != null) audioBus.ListeningFocus01 = focusBlend;
+            if (eye != null && settings != null)
+            {
+                float baseFov = Mathf.Clamp(settings.fov, 55f, 82f);
+                eye.fieldOfView = active ? Mathf.Max(48f, baseFov - 9f) : baseFov;
+            }
+        }
+        public bool IsShiningTorchAt(Vector3 worldPos, float maxDist = 16.5f)
+        {
+            if (!IsTorchOn || torchSuppressed || torchTemporarilyLowered || torchPivot == null) return false;
+            Vector3 origin = torchPivot.position;
+            Vector3 delta = worldPos - origin;
+            float dist = delta.magnitude;
+            if (dist < 0.25f || dist > maxDist) return false;
+            if (Vector3.Angle(torchPivot.forward, delta / dist) > 28f) return false;
+            return !Physics.Linecast(origin, worldPos, HospitalScene.SolidMask, QueryTriggerInteraction.Ignore);
+        }
         public float TorchIntensity => torch != null && torch.enabled ? torch.intensity : 0f;
         public float TorchBaseIntensity => Mathf.Min(16.4f, 15.2f + (settings != null ? settings.visibility : 0f) * 1.2f);
         public float TorchCloseAttenuation => torchCloseAtten;
@@ -205,8 +285,18 @@ namespace CTCC
                 eye.fieldOfView = Mathf.Clamp(options.fov, 55f, 82f);
         }
 
-        public void RestoreBattery(int charge) => battery = Mathf.Max(120, charge);
-        internal void SetBatteryForQa(float seconds) => battery = Mathf.Max(0f, seconds);
+        public void RestoreBattery(int charge)
+        {
+            battery = Mathf.Max(120, charge);
+            if (battery > 60f) warnedBattery60 = false;
+            if (battery > 25f) warnedBattery25 = false;
+        }
+        internal void SetBatteryForQa(float seconds)
+        {
+            battery = Mathf.Max(0f, seconds);
+            warnedBattery60 = battery <= 60f;
+            warnedBattery25 = battery <= 25f;
+        }
 
         /// <summary>
         /// Adapts flashlight ranges & shadow atlas tier cleanly for enclosed indoor rooms (Ward 101 / Corridor / Store)
@@ -279,8 +369,8 @@ namespace CTCC
                 if (torch.enabled)
                 {
                     torch.intensity = baseInt * atten * flicker;
-                    torch.spotAngle = Mathf.Lerp(62f, 50f, torchCloseAtten);
-                    torch.innerSpotAngle = Mathf.Lerp(24f, 18f, torchCloseAtten);
+                    torch.spotAngle = Mathf.Lerp(66f, 54f, torchCloseAtten);
+                    torch.innerSpotAngle = Mathf.Lerp(30f, 22f, torchCloseAtten);
                 }
             }
             if (torchFlood != null)
@@ -288,16 +378,16 @@ namespace CTCC
                 torchFlood.enabled = active && torchEquipBlend > 0.02f;
                 if (torchFlood.enabled)
                 {
-                    torchFlood.intensity = (11.5f + vis * 1.4f) * atten * flicker;
-                    torchFlood.spotAngle = Mathf.Lerp(88f, 78f, torchCloseAtten);
-                    torchFlood.innerSpotAngle = Mathf.Lerp(38f, 30f, torchCloseAtten);
+                    torchFlood.intensity = (12.8f + vis * 1.5f) * atten * flicker;
+                    torchFlood.spotAngle = Mathf.Lerp(92f, 82f, torchCloseAtten);
+                    torchFlood.innerSpotAngle = Mathf.Lerp(44f, 36f, torchCloseAtten);
                 }
             }
             if (torchSpill != null)
             {
                 torchSpill.enabled = active && torchEquipBlend > 0.02f;
                 if (torchSpill.enabled)
-                    torchSpill.intensity = (0.54f + vis * 0.08f) * atten * flicker;
+                    torchSpill.intensity = (0.64f + vis * 0.10f) * atten * flicker;
             }
             if (torchBeamRenderer != null && torchBeamMat != null)
             {
@@ -424,17 +514,18 @@ namespace CTCC
                     float dx = (x - half) / half;
                     float dy = (y - half) / half;
                     float r = Mathf.Sqrt(dx * dx + dy * dy);
-                    // Physically calibrated 1990s parabolic halogen reflector profile (RE2R / Alan Wake 2 clarity):
-                    // punchy warm central hotspot + subtle optical reflector lens rings + wide soft corona fading cleanly to 0!
-                    float hotspot = Mathf.Exp(-r * r * 7.8f) * 0.72f;
-                    float midSpill = Mathf.Pow(Mathf.Clamp01(1f - r * 1.04f), 1.45f) * 0.56f;
-                    float innerRing = Mathf.Exp(-Mathf.Pow((r - 0.34f) * 14f, 2f)) * 0.085f;
-                    float outerRing = Mathf.Exp(-Mathf.Pow((r - 0.66f) * 11f, 2f)) * 0.065f;
-                    float edgeMask = Mathf.SmoothStep(1f, 0f, Mathf.InverseLerp(0.80f, 0.96f, r));
+                    // Physically calibrated 1990s parabolic halogen reflector profile (DEC-V39-POV-FIDELITY-01):
+                    // smoother readable mid-core so dark Room 101 evidence (slippers, plaques, wall rules, floor traces)
+                    // stays crisp across the beam without blowing out a narrow central bullseye!
+                    float hotspot = Mathf.Exp(-r * r * 5.2f) * 0.58f;
+                    float midSpill = Mathf.Pow(Mathf.Clamp01(1f - r * 1.02f), 1.28f) * 0.64f;
+                    float innerRing = Mathf.Exp(-Mathf.Pow((r - 0.38f) * 12f, 2f)) * 0.068f;
+                    float outerRing = Mathf.Exp(-Mathf.Pow((r - 0.68f) * 10f, 2f)) * 0.055f;
+                    float edgeMask = Mathf.SmoothStep(1f, 0f, Mathf.InverseLerp(0.82f, 0.97f, r));
                     float v = Mathf.Clamp01((hotspot + midSpill + innerRing + outerRing) * edgeMask);
                     // Subtle warm-amber edge chromaticity tint (parabolic reflector edge dispersion!)
                     float warmShift = Mathf.Clamp01(r * 0.14f);
-                    px[y * sz + x] = new Color(v, v * (1f - warmShift * 0.16f), v * (1f - warmShift * 0.34f), v);
+                    px[y * sz + x] = new Color(v, v * (1f - warmShift * 0.14f), v * (1f - warmShift * 0.30f), v);
                 }
             }
             tex.SetPixels(px);
@@ -463,6 +554,16 @@ namespace CTCC
             capsule.enabled = true;
             verticalSpeed = 0f;
             stamina = Mathf.Max(stamina, 3f);
+            staminaExhaustedUntil = 0f;
+            breathHoldToggle = false;
+            breathHoldTimer = 0f;
+            breathHoldCooldown = 0f;
+            IsHoldingBreath = qaBreathHoldOverride && qaBreathHoldValue;
+            focusToggleActive = false;
+            focusBlend = 0f;
+            if (audioBus != null) audioBus.ListeningFocus01 = 0f;
+            if (eye != null && settings != null)
+                eye.fieldOfView = Mathf.Clamp(settings.fov, 55f, 82f);
             Physics.SyncTransforms();
             SetIndoorBudget(HospitalScene.IsEnclosedIndoorBudget(point));
         }
@@ -474,6 +575,14 @@ namespace CTCC
             if (!CanPlay || ExternalCameraControl || eye == null || !focusedOrIgnored)
             {
                 Wr05EngagedThisFrame = false;
+                if (focusBlend > 0f)
+                {
+                    focusBlend = 0f;
+                    focusToggleActive = false;
+                    if (audioBus != null) audioBus.ListeningFocus01 = 0f;
+                    if (!ExternalCameraControl && eye != null && settings != null)
+                        eye.fieldOfView = Mathf.Clamp(settings.fov, 55f, 82f);
+                }
                 return;
             }
             var k = Keyboard.current;
@@ -515,14 +624,60 @@ namespace CTCC
             float x = Axis(k, alternate ? Key.LeftArrow : Key.A, alternate ? Key.RightArrow : Key.D);
             float z = Axis(k, alternate ? Key.DownArrow : Key.S, alternate ? Key.UpArrow : Key.W);
             bool crouch = k.leftCtrlKey.isPressed || k.cKey.isPressed;
-            bool running = (k.leftShiftKey.isPressed || k.rightShiftKey.isPressed) && z > 0f && !crouch && stamina > 0.01f;
+            if (k.vKey.wasPressedThisFrame) focusToggleActive = !focusToggleActive;
+            if (k.bKey.wasPressedThisFrame) breathHoldToggle = !breathHoldToggle;
+            bool rmbFocus = m != null && Cursor.lockState == CursorLockMode.Locked && m.rightButton.isPressed;
+            bool wantFocus = (rmbFocus || focusToggleActive) && !PropMovementLocked;
+            bool shiftHeld = k.leftShiftKey.isPressed || k.rightShiftKey.isPressed;
+            bool running = shiftHeld && z > 0f && !crouch && !wantFocus &&
+                stamina > 0.01f && Time.unscaledTime >= staminaExhaustedUntil;
+
+            // DEC-V45-P2-DIEGETIC-REFACTOR-01 (P2-3): Breath-Hold in Darkness (Shift while crouched OR [B] toggle)
+            if (breathHoldCooldown > 0f)
+                breathHoldCooldown = Mathf.Max(0f, breathHoldCooldown - dt);
+            bool wantHoldBreath = qaBreathHoldOverride
+                ? qaBreathHoldValue
+                : (!running && breathHoldCooldown <= 0f && ((crouch && shiftHeld) || breathHoldToggle));
+            if (wantHoldBreath)
+            {
+                IsHoldingBreath = true;
+                breathHoldTimer = Mathf.Min(MaxBreathHoldSeconds, breathHoldTimer + dt);
+                if (!qaBreathHoldOverride && breathHoldTimer >= MaxBreathHoldSeconds)
+                {
+                    IsHoldingBreath = false;
+                    breathHoldToggle = false;
+                    breathHoldTimer = 0f;
+                    breathHoldCooldown = 2.2f;
+                }
+            }
+            else
+            {
+                IsHoldingBreath = false;
+                if (running) breathHoldToggle = false;
+                breathHoldTimer = Mathf.Max(0f, breathHoldTimer - dt * 2.2f);
+            }
             if (running)
             {
                 stamina = Mathf.Max(0f, stamina - dt);
                 breathAfter = Time.unscaledTime + 2f;
+                if (stamina <= 0.01f)
+                {
+                    staminaExhaustedUntil = Time.unscaledTime + 0.85f;
+                    OnStaminaExhausted?.Invoke();
+                }
             }
             else if (Time.unscaledTime > breathAfter)
                 stamina = Mathf.Min(7f, stamina + dt * (7f / 6f));
+
+            float targetFocus = wantFocus && !running ? 1f : 0f;
+            focusBlend = settings.reduceMotion
+                ? targetFocus
+                : Mathf.MoveTowards(focusBlend, targetFocus, dt * (targetFocus > focusBlend ? 5.5f : 7.0f));
+            if (audioBus != null) audioBus.ListeningFocus01 = focusBlend;
+            float baseFov = Mathf.Clamp(settings.fov, 55f, 82f);
+            float desiredFov = Mathf.Lerp(baseFov, Mathf.Max(48f, baseFov - 9f), focusBlend);
+            if (Mathf.Abs(eye.fieldOfView - desiredFov) > 0.02f)
+                eye.fieldOfView = desiredFov;
 
             float height = crouch ? 1.10f : HospitalScene.Height;
             if (!crouch && capsule.height < height && HospitalScene.Occupied(Feet))
@@ -531,6 +686,7 @@ namespace CTCC
             capsule.center = Vector3.up * (capsule.height * 0.5f);
 
             float speed = crouch ? 1.2f : running ? 4.2f : WalkSpeed;
+            if (focusBlend > 0.2f && !running) speed *= Mathf.Lerp(1f, 0.62f, focusBlend);
             Vector3 desired = transform.TransformDirection(Vector3.ClampMagnitude(new Vector3(x, 0f, z), 1f) * speed);
             // Weighty grounded acceleration & deceleration for realistic first-person horror feel
             float accel = desired.sqrMagnitude > 0.01f ? 14f : 11f;
@@ -560,8 +716,10 @@ namespace CTCC
                 }
                 else
                 {
-                    // Gentle idle breathing sway
-                    y += Mathf.Sin(Time.unscaledTime * 1.45f) * 0.004f;
+                    // Gentle somatic idle breathing sway scaling organically with horror tension
+                    float breathScale = HorrorDirector != null ? HorrorDirector.BreathRateScale : 1f;
+                    float breathAmp = HorrorDirector != null ? Mathf.Lerp(0.004f, 0.0068f, HorrorDirector.Tension01) : 0.004f;
+                    y += Mathf.Sin(Time.unscaledTime * 1.45f * breathScale) * breathAmp;
                 }
             }
             Vector3 targetEyePos = new Vector3(bobX, y, 0f);
@@ -579,7 +737,20 @@ namespace CTCC
                     audioBus?.From("flashlightClick", eye.transform.position, 0.72f);
                 }
             }
-            if (torchOn && !torchSuppressed && !torchTemporarilyLowered && battery > 0f) battery = Mathf.Max(0f, battery - dt);
+            if (torchOn && !torchSuppressed && !torchTemporarilyLowered && battery > 0f)
+            {
+                battery = Mathf.Max(0f, battery - dt);
+                if (!warnedBattery60 && battery <= 60f)
+                {
+                    warnedBattery60 = true;
+                    OnLowBatteryWarning?.Invoke(60);
+                }
+                else if (!warnedBattery25 && battery <= 25f)
+                {
+                    warnedBattery25 = true;
+                    OnLowBatteryWarning?.Invoke(25);
+                }
+            }
             bool activeTorch = !torchSuppressed && !torchTemporarilyLowered && torchOn && battery > 0f;
             float targetEquip = activeTorch ? 1f : 0f;
             torchEquipBlend = settings.reduceMotion
@@ -594,6 +765,11 @@ namespace CTCC
             float flicker = (!settings.reduceMotion && battery < 45f)
                 ? 0.72f + 0.28f * Mathf.PerlinNoise(Time.unscaledTime * 14f, 2.3f)
                 : 1.0f;
+            if (!settings.reduceMotion && HorrorDirector != null && HorrorDirector.FlashlightEmiSag01 > 0.005f)
+            {
+                // Smooth non-strobe electromagnetic filament sag during major horror/AI presence (floor >= 0.58x)
+                flicker *= Mathf.Clamp(1f - HorrorDirector.FlashlightEmiSag01 * 0.42f, 0.58f, 1f);
+            }
             ApplyTorchOutput(activeTorch || torchEquipBlend > 0.02f, flicker);
 
             float loweredPitch = (1f - torchEquipBlend) * 26f;
@@ -603,10 +779,13 @@ namespace CTCC
                 torchLagY = Mathf.Lerp(torchLagY, Mathf.Clamp(lookDelta.y * 1.4f, -4.5f, 4.5f), dt * 8f);
                 float targetPullback = (1f - torchCloseAtten) * 0.065f;
                 torchWallPullback = Mathf.Lerp(torchWallPullback, targetPullback, 1f - Mathf.Exp(-12f * dt));
+                float tremor = (HorrorDirector != null ? HorrorDirector.HandTremor01 : 0f) * Mathf.Lerp(1f, 0.32f, focusBlend);
+                float tremorX = tremor > 0.01f ? (Mathf.PerlinNoise(Time.unscaledTime * 4.4f, 1.7f) - 0.5f) * 0.92f * tremor : 0f;
+                float tremorY = tremor > 0.01f ? (Mathf.PerlinNoise(Time.unscaledTime * 3.9f, 8.3f) - 0.5f) * 0.78f * tremor : 0f;
                 float stepHandBobY = moved > 0.002f ? Mathf.Sin(bobPhase - 0.35f) * (running ? 0.011f : 0.0055f) : Mathf.Sin(Time.unscaledTime * 1.45f) * 0.0025f;
                 float stepHandBobX = moved > 0.002f ? Mathf.Cos(bobPhase * 0.5f - 0.25f) * (running ? 0.008f : 0.004f) : 0f;
                 torchPivot.localPosition = new Vector3(-0.15f + stepHandBobX, -0.14f - (1f - torchEquipBlend) * 0.07f + stepHandBobY, 0.14f - torchWallPullback);
-                torchPivot.localRotation = Quaternion.Euler(torchLagY + loweredPitch, torchLagX, 0f);
+                torchPivot.localRotation = Quaternion.Euler(torchLagY + loweredPitch + tremorY, torchLagX + tremorX, 0f);
             }
             else
             {

@@ -1,3 +1,4 @@
+#if !CTCC_SHIPPING_BUILD
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -33,6 +34,14 @@ namespace CTCC
             {
                 yield return null;
                 yield return null;
+                if (Argument("-ctcc-input-b01-only") == "true")
+                {
+                    yield return InputCh01MutedReminder();
+                    yield return InputVisit(FormStatus.Unverified, b01Only: true, approachBeforePhone: true);
+                    yield return InputVisit(FormStatus.Unverified, b01Only: true);
+                    yield return InputVisit(FormStatus.Affirmed, b01Only: true);
+                    yield break;
+                }
                 if (Argument("-ctcc-input-props-only") == "true")
                 {
                     yield return InputMechanicalProps();
@@ -56,6 +65,7 @@ namespace CTCC
             }
             finally
             {
+                captureExpansion = false;
                 InputSystem.RemoveDevice(qaKeys);
                 foreach (var kb in physicalKeyboards)
                 {
@@ -161,12 +171,79 @@ namespace CTCC
             }
         }
 
-        private IEnumerator InputVisit(FormStatus branch, bool s1Only = false)
+        private IEnumerator StartCh01InputVisit()
         {
             bool restart = transaction.Inspect(SaveSlot.Auto) is SaveRead.Valid or SaveRead.Backup;
             yield return Choose("Ca trực mới");
             if (restart) yield return Choose("Bắt đầu");
             yield return Until(() => !ui.IsModal && !busy, "free view at the gate");
+        }
+
+        private IEnumerator InputCh01MutedReminder()
+        {
+            var previousOptions = startOptions;
+            startOptions = new VisitSettings { volume = 0f, captions = false, sfxCaptions = false, textScale = 1.3f };
+            int buzzes = 0;
+            void CountBuzz(string cue, string clip, Vector3 position, float gain)
+            {
+                if (cue == "phonePocketBuzz") buzzes++;
+            }
+            var audio = scene.atmosphere;
+            audio.OnCuePlayedForCapture += CountBuzz;
+            try
+            {
+                yield return StartCh01InputVisit();
+                yield return new WaitForSecondsRealtime(.45f);
+                Require(buzzes == 0 && !transaction.HasVisitEvent(Ch01SmsReminderEvent) &&
+                        !ui.IsShowingCaption(Ch01SmsReminderHint),
+                    "CH01-B01-Q01 AP00 spawn stays quiet and leaves the phone in Minh's pocket");
+
+                yield return Tap(Key.P);
+                yield return Until(() => IsDiegeticPhoneActive, "optional phone inbox at AP00");
+                Vector3 atPhone = player.Feet;
+                yield return Hold(Key.W, .25f);
+                Require(player.Feet == atPhone && buzzes == 0 && E10aParts.ReadCount(State) == 0,
+                    "CH01-B01-Q01 open inbox leaves the SMS unread and prevents a reminder over the phone");
+                yield return Tap(Key.Escape);
+
+                yield return WalkWithInput(new Vector3(4f, 0f, -21.02f));
+                Require(buzzes == 1 && ui.IsShowingCaption(Ch01SmsReminderHint) &&
+                        AudioListener.volume == 0f && !Options.captions && !Options.sfxCaptions &&
+                        ui.GetComponentsInChildren<Text>(false).Any(t => t.text == Ch01SmsReminderHint && t.fontSize >= 27) &&
+                        player.CanPlay && !ui.IsModal && !IsDiegeticPhoneActive &&
+                        E10aParts.ReadCount(State) == 0 && !State.Happened("E10a.SMSRead"),
+                    "CH01-B01-Q01 one pocket pulse with a scaled hint at mute, and free FPS with no SMS knowledge");
+                ScreenCapture.CaptureScreenshot(Path.Combine(Argument("-ctcc-input-qa"), "muted-large-text-reminder.png"));
+                yield return Until(() => !savingDialogue && State.Happened(Ch01SmsReminderEvent), "persist the reminder event");
+
+                yield return WalkWithInput(scene.Pad("AP00").position);
+                yield return WalkWithInput(new Vector3(4f, 0f, -21.02f));
+                yield return Tap(Key.P);
+                yield return Until(() => IsDiegeticPhoneActive, "reopen the phone");
+                Require(buzzes == 1 && E10aParts.ReadCount(State) == 0 && !ui.IsShowingCaption(Ch01SmsReminderHint),
+                    "CH01-B01-Q01 re-entry and reopening the phone neither repeat the reminder nor read the SMS");
+                yield return Tap(Key.Escape);
+                yield return null;
+                yield return Tap(Key.Escape);
+                yield return Choose("Tải điểm lưu tự động");
+                yield return Until(() => !ui.IsModal && !busy, "load the B01 save with a played reminder");
+                yield return WalkWithInput(new Vector3(4f, 0f, -21.02f));
+                Require(State.Happened(Ch01SmsReminderEvent) && buzzes == 1 &&
+                        !ui.IsShowingCaption(Ch01SmsReminderHint) && E10aParts.ReadCount(State) == 0,
+                    "CH01-B01-Q01 save/load before T02 preserves the reminder flag and never replays the cue");
+                yield return Tap(Key.Escape);
+                yield return Choose("Về màn hình đầu");
+            }
+            finally
+            {
+                audio.OnCuePlayedForCapture -= CountBuzz;
+                startOptions = previousOptions;
+            }
+        }
+
+        private IEnumerator InputVisit(FormStatus branch, bool s1Only = false, bool b01Only = false, bool approachBeforePhone = false)
+        {
+            yield return StartCh01InputVisit();
             Require(State.evidence.Count == 0 && !State.Has("E10a") && !State.Happened(E10aParts.PostponementSms) && E10aParts.ReadCount(State) == 0,
                 "B01 S0 starts with 0 evidence, unread SMS, and 0/4 E10a parts read");
 
@@ -237,7 +314,18 @@ namespace CTCC
             else
             {
                 // NARRATIVE ROUTE (Phase 2.5 Real Diegetic Phone 3D + Physical Envelope 3D — 0 Large-Print fallbacks!):
-                yield return null; // allow TickCh01LitLobbySight() to observe lit lobby from AP00
+                if (approachBeforePhone)
+                {
+                    string record = Argument("-ctcc-record");
+                    captureExpansion = !string.IsNullOrEmpty(record);
+                    if (captureExpansion) StartCoroutine(CaptureExpansionFrames(Path.Combine(record, "ap00-to-t02")));
+                    yield return new WaitForSecondsRealtime(.65f);
+                    yield return WalkWithInput(new Vector3(4f, 0f, -21.02f));
+                    Require(ui.IsShowingCaption(Ch01SmsReminderHint) && !IsDiegeticPhoneActive &&
+                            E10aParts.ReadCount(State) == 0, "CH01-B01-Q01 gate approach offers optional phone use");
+                    yield return new WaitForSecondsRealtime(1.15f);
+                }
+                yield return Until(() => transaction.HasVisitEvent(Ch01LitLobbyEvent), "the lit counter is visible before checking the phone");
                 int nonVoBeforePhone = voice.NonVoAudioPlayCount;
                 yield return Tap(Key.P);
                 yield return Until(() => !busy && IsDiegeticPhoneActive && ui.IsStandaloneOverlay,
@@ -247,6 +335,8 @@ namespace CTCC
                 yield return Tap(Key.Enter);
                 yield return Until(() => !busy && State.Happened(E10aParts.PostponementSms),
                     branch + " physical OK/Enter reads 22:48 SMS on live 3D LCD");
+                Require(!Ch01GateThoughtDelivered, "CH01-B01-Q03 D01 waits while the SMS is open");
+                if (approachBeforePhone) yield return new WaitForSecondsRealtime(2.2f);
                 if (branch == FormStatus.Refuted)
                 {
                     yield return new WaitForSecondsRealtime(0.22f);
@@ -259,8 +349,12 @@ namespace CTCC
                 yield return Until(() => !busy && !ui.IsModal && !IsDiegeticPhoneActive, "DiegeticPhone3D closed cleanly");
                 Require(voice.Transcript.Any(t => t.LineId == "CH01-D01") && !voice.IsSpeaking && voice.NonVoAudioPlayCount == nonVoBeforePhone,
                     "DEC-VO-01 CH01-D01 renders as silent thought after phone + lit lobby sight with zero VO playback");
+                if (approachBeforePhone) yield return new WaitForSecondsRealtime(2.2f);
 
                 yield return WalkWithInput(new Vector3(4.78f, 0f, -21.15f));
+                if (b01Only && !approachBeforePhone)
+                    Require(!transaction.HasVisitEvent(Ch01SmsReminderEvent) && !ui.IsShowingCaption(Ch01SmsReminderHint),
+                        "CH01-B01-Q01 reading the 22:48 SMS at AP00 suppresses the approach reminder");
                 if (branch == FormStatus.Refuted)
                 {
                     CaptureInvestigation("walkthrough-b01-mailbox-closed");
@@ -315,6 +409,17 @@ namespace CTCC
             }
             yield return Until(() => Quaternion.Angle(scene.outerGate.pivot.localRotation, Quaternion.Euler(0, scene.outerGate.openAngle, 0)) < 3f,
                 "outer gate swings smoothly open");
+            if (b01Only)
+            {
+                yield return WalkWithInput(scene.Pad("AP01").position);
+                Require(Application.isFocused && State.Happened("CH01-T02") && !State.Happened("CH01-T03"),
+                    "B01 focused input walks from AP00 through the unlocked gate to AP01, without teleporting");
+                if (approachBeforePhone) yield return new WaitForSecondsRealtime(.8f);
+                captureExpansion = false;
+                yield return Tap(Key.Escape);
+                yield return Choose("Về màn hình đầu");
+                yield break;
+            }
             if (branch == FormStatus.Affirmed)
             {
                 yield return Until(() => Application.isFocused, "movement check requires a focused window");
@@ -571,27 +676,25 @@ namespace CTCC
                     CaptureInvestigation("an02-3d-clipboard-100");
                     yield return null;
 
-                    // Solve EX01 directly on the pinned 3D margin slip via keyboard 0-9 (03:16 rejected -> 03:17 committed!)
+                    // Solve EX01 directly on F101's authentic graphite margin line via keyboard 0-9 (03:16 rejected -> 03:17 committed!)
                     Require(CorroborationService.CanCorroborate0317(State) && !CorroborationService.IsCorroborated(State),
-                        "EX01 stays unsolved until player explicitly enters 03:17 on 3D margin slip");
+                        "EX01 stays unsolved until player explicitly enters 03:17 on F101 graphite margin");
+                    Require(an02Surface.TriggerZoneById("EX01_MARGIN"), "Activate graphite pencil on F101 EX01 margin");
                     yield return Tap(Key.Digit0);
                     yield return Tap(Key.Digit3);
                     yield return Tap(Key.Digit1);
                     yield return Tap(Key.Digit6);
-                    Require(an02Surface.TriggerZoneById("EX01_SUBMIT"), "Submit wrong EX01 time 03:16 on 3D slip");
                     yield return Until(() => !busy, "EX01 03:16 settle");
                     Require(!CorroborationService.IsCorroborated(State), "EX01 rejects wrong player-entered time 03:16");
-                    Require(an02Surface.TriggerZoneById("EX01_RESET"), "Reset EX01 digits on 3D slip");
+                    HandleAn02SurfaceZoneClick("EX01_RESET");
                     yield return Tap(Key.Digit0);
                     yield return Tap(Key.Digit3);
                     yield return Tap(Key.Digit1);
                     yield return Tap(Key.Digit7);
                     yield return null;
                     CaptureInvestigation("an02-3d-ex01-hhmm");
-                    yield return null;
-                    Require(an02Surface.TriggerZoneById("EX01_SUBMIT"), "Submit 03:17 on 3D slip");
                     yield return Until(() => !busy && CorroborationService.IsCorroborated(State),
-                        "EX01 commits CH01-EX01 cleanly on player-entered 03:17 via 3D slip");
+                        "EX01 commits CH01-EX01 cleanly on player-entered 03:17 via authentic graphite margin");
                     Require(State.exception0317Link.context == ObservationRegistry.ShiftGuide, "EX01 records shift context");
 
                     // Lift F101 sheet in 3D via [F] -> flip -> return seamlessly to AN02!
@@ -608,27 +711,27 @@ namespace CTCC
                     Require(an02Surface.TriggerZoneById("MARK_ZERO"), "Click F101_ZERO on 3D paper");
                     yield return Until(() => !busy && State.f101Annotations.MarkedHotspot(ObservationRegistry.F101Sheet) == F101Annotations.Zero,
                         "AN02 3D surface marks F101 zero line");
-                    Require(an02Surface.TriggerZoneById("OPT_B"), "Click Option B on 3D paper");
+                    Require(an02Surface.TriggerZoneById("TOOL_STAMP_B"), "Pick Stamp B on wooden tool tray");
                     yield return Tap(Key.Escape);
                     yield return Until(() => !IsAn02Clipboard3DActive && !ui.IsModal && reportDraft.Decision == FormStatus.Unverified,
                         "Esc exits 3D AN02 surface while preserving F101Draft");
                     yield return AimAndUseHere("F101");
                     yield return Until(() => !busy && IsAn02DirectSurfaceActive && ui.IsStandaloneOverlay, "3D AN02 surface reopens with draft preserved");
 
-                    // Select Branch C directly on 3D paper -> test irrelevant source & overclaim rejected -> commit valid C!
-                    Require(an02Surface.TriggerZoneById("OPT_C"), "Select Branch C on 3D paper");
-                    Require(an02Surface.TriggerZoneById("SRC_" + ObservationRegistry.F101Sheet), "Attach F101 on 3D slip");
-                    Require(an02Surface.TriggerZoneById("SRC_" + ObservationRegistry.Bed4Card), "Attach AS-05B on 3D slip");
-                    Require(an02Surface.TriggerZoneById("SRC_" + ObservationRegistry.Bed4Traces), "Attach Bed4 traces on 3D slip");
-                    Require(an02Surface.TriggerZoneById("SRC_" + ObservationRegistry.Bed3Meds), "Attach irrelevant Bed3 meds on 3D slip");
-                    Require(an02Surface.TriggerZoneById("CLM_" + HypothesisService.ClaimUnreliableZero), "Select ClaimUnreliableZero on 3D slip");
-                    Require(an02Surface.TriggerZoneById("SIGN_PREVIEW"), "Attempt preview with irrelevant Bed3 meds");
-                    Require(an02View == An02View.Clipboard, "unrelated Bed-3 meds rejected on 3D AN02 surface");
-                    Require(an02Surface.TriggerZoneById("SRC_" + ObservationRegistry.Bed3Meds), "Detach Bed3 meds on 3D slip");
-                    Require(an02Surface.TriggerZoneById("CLM_" + HypothesisService.ClaimPatientPresent), "Select overclaim on 3D slip");
-                    Require(an02Surface.TriggerZoneById("SIGN_PREVIEW"), "Attempt preview with overclaim");
+                    // Paper-to-paper Branch C audit (DEC-V47-F101-REBIRTH-01): real AS-05B clipped + red contradiction bridge + 2-slot clinical note!
+                    Require(an02Surface.TriggerZoneById("TOOL_RED_PENCIL"), "Pick Red Audit Pencil on tool tray");
+                    Require(an02Surface.TriggerZoneById("CLIP_" + ObservationRegistry.Bed3Meds), "Clip irrelevant Bed3 meds");
+                    Require(an02Surface.TriggerZoneById("TEST_CLIP_CONTRADICTION"), "Test contradiction on irrelevant Bed3 meds");
+                    Require(an02Surface.TriggerZoneById("CLIP_" + ObservationRegistry.Bed4Card), "Clip real AS-05B beside F101");
+                    Require(an02Surface.TriggerZoneById("LINK_CONTRADICTION") && An02ContradictionBridged,
+                        "Draw red discrepancy bridge F101 <-> AS-05B with SpatialFieldVerified");
+                    // Test overclaim (Scope=2 PatientPresent) rejected when attempting Stamp C -> switch to disciplined (Scope=1, Verdict=1)!
+                    Require(an02Surface.TriggerZoneById("NOTE_SCOPE") && an02Surface.TriggerZoneById("NOTE_SCOPE"), "Cycle Scope to PatientPresent overclaim");
+                    Require(an02Surface.TriggerZoneById("NOTE_VERDICT"), "Set Verdict=1");
+                    Require(an02Surface.TriggerZoneById("TOOL_STAMP_C"), "Attempt Stamp C with overclaim");
                     Require(an02View == An02View.Clipboard, "unsupported overclaim rejected on 3D AN02 surface");
-                    Require(an02Surface.TriggerZoneById("CLM_" + HypothesisService.ClaimUnreliableZero), "Restore valid claim on 3D slip");
+                    // Cycle Scope back to 1 (factual) -> Stamp C arms Preview!
+                    Require(an02Surface.TriggerZoneById("NOTE_SCOPE") && an02Surface.TriggerZoneById("NOTE_SCOPE"), "Cycle Scope back to factual (1)");
 
                     var annotationSaves = new AtomicSaves(Argument("-ctcc-save"));
                     Require(annotationSaves.Read(SaveSlot.Auto, out var annotated) == SaveRead.Valid &&
@@ -637,22 +740,25 @@ namespace CTCC
                         annotated.f101History.Count == 0,
                         "draft marks and SpatialFieldVerified link round-trip before the first signature");
 
-                    // 2-step Preview -> Sign N. H. Minh -> Red Stamp directly on the 3D F101 paper!
-                    Require(an02Surface.TriggerZoneById("SIGN_PREVIEW") && an02View == An02View.Preview, "AN02 3D Preview armed");
-                    Require(an02Surface.TriggerZoneById("SIGN_NAME") && an02View == An02View.Confirm, "AN02 3D Sign N. H. Minh armed");
-                    Require(an02Surface.TriggerZoneById("SIGN_CANCEL") && an02View == An02View.Clipboard && State.f101.revision == 0 && !GateService.G01(State),
+                    // Tactile Sign N. H. Minh -> cancel -> re-sign -> hold-to-stamp directly on the 3D F101 paper!
+                    Require(an02Surface.TriggerZoneById("TOOL_STAMP_C") && an02View == An02View.Preview, "AN02 3D Stamp C Preview armed");
+                    AdvanceManualSignature(1.0f, true);
+                    Require(an02SignComplete && an02View == An02View.Confirm, "AN02 3D manual cursive Sign N. H. Minh completed");
+                    HandleAn02SurfaceZoneClick("SIGN_CANCEL");
+                    Require(an02View == An02View.Clipboard && State.f101.revision == 0 && !GateService.G01(State),
                         "cancel after signing leaves history and G01 untouched");
-                    Require(an02Surface.TriggerZoneById("SIGN_PREVIEW") && an02Surface.TriggerZoneById("SIGN_NAME") && an02Surface.TriggerZoneById("SIGN_STAMP"),
-                        "AN02 3D 2-step sign and stamp triggered");
+                    Require(an02Surface.TriggerZoneById("TOOL_STAMP_C") && an02View == An02View.Preview, "Re-arm Stamp C");
+                    AdvanceManualSignature(1.0f, true);
+                    CompleteManualStampNow();
                     yield return Until(() => !busy && !ui.IsModal && !IsAn02Clipboard3DActive && State.f101.revision == 1,
-                        "F101 Refuted committed via Diegetic Direct-Surface AN02 3D with SpatialFieldVerified provenance");
+                        "F101 Refuted committed via DEC-V47-F101-REBIRTH-01 3D Clipboard with SpatialFieldVerified provenance");
                     Require(State.f101.firstDecision == FormStatus.Refuted && State.f101.revision == 1 &&
                         State.f101Argument.annotationVersion == F101Annotations.Version &&
                         State.f101Argument.selectedEvidenceIds.Count == 3 &&
                         State.f101History[0].annotations.SupportsRefutation(State) &&
                         F101Annotations.ResolveLinkProvenance(State) == F101LinkProvenance.SpatialFieldVerified &&
                         scene.refutedBay != null && scene.refutedBay.activeInHierarchy, "Refuted visual, 3D AN02 & spatial provenance verified");
-                    verification.Add("CH01 REBIRTH III PHASE 2.5 INPUT PASS: 0 Journal in CH01, Diegetic Phone 3D, Physical Envelope 3D, Inventory 2.0 + decoupled Sổ tay nhỏ, Standalone Physical Inspector 2.0, Diegetic Direct-Surface AN02 3D with EX01 & 2-step N. H. Minh confirmation.");
+                    verification.Add("CH01 REBIRTH III PHASE 2.5 + F101 V2 INPUT PASS: 0 Journal in CH01, 3/4 Live Ward F101 Clipboard, Wooden Tool Tray, Paper-to-Paper AS-05B Bridge, 2-Slot Clinical Note, EX01 Graphite Margin & Manual Sign+Stamp.");
                     yield return LookForWardConsequence(branch);
                     if (captureExpansion) yield return new WaitForSecondsRealtime(0.75f);
 
@@ -813,9 +919,10 @@ namespace CTCC
                 yield return WalkWithInput(new Vector3(7.24f, 0f, 4.93f));
                 yield return OpenFormInput();
                 Require(IsAn02DirectSurfaceActive && ui.IsStandaloneOverlay, $"Diegetic Direct-Surface AN02 opens for {branch}");
-                Require(an02Surface.TriggerZoneById(branch == FormStatus.Affirmed ? "OPT_A" : "OPT_B"), $"Select {branch} on 3D paper");
-                Require(an02Surface.TriggerZoneById("SIGN_PREVIEW") && an02View == An02View.Preview, $"Preview {branch} on 3D paper");
-                Require(an02Surface.TriggerZoneById("SIGN_NAME") && an02View == An02View.Confirm, $"Sign N. H. Minh {branch} on 3D paper");
+                Require(an02Surface.TriggerZoneById(branch == FormStatus.Affirmed ? "TOOL_STAMP_A" : "TOOL_STAMP_B") && an02View == An02View.Preview,
+                    $"Pick wooden stamp {branch} from tool tray");
+                AdvanceManualSignature(1.0f, true);
+                Require(an02SignComplete && an02View == An02View.Confirm, $"Manual cursive Sign N. H. Minh {branch} completed");
                 if (branch == FormStatus.Affirmed)
                 {
                     long sequence = State.sequence;
@@ -824,7 +931,7 @@ namespace CTCC
                     using (var slotLock = new FileStream(autosave + ".lock", FileMode.Open,
                         FileAccess.ReadWrite, FileShare.None))
                     {
-                        Require(an02Surface.TriggerZoneById("SIGN_STAMP"), "Attempt stamp with locked autosave");
+                        CompleteManualStampNow();
                         yield return Until(() => !busy && !string.IsNullOrEmpty(formFeedback) && formFeedback.Contains("Chưa ghi được bản lưu"), "UI retries a blocked atomic save");
                         Require(State.sequence == sequence && State.f101.revision == 0 && !GateService.G01(State) &&
                             an02View == An02View.Confirm,
@@ -836,7 +943,7 @@ namespace CTCC
                     }
                     verification.Add("REBIRTH II SAVE FAILURE PASS: locked autosave leaves the same draft and revision, with the gate closed.");
                 }
-                Require(an02Surface.TriggerZoneById("SIGN_STAMP"), $"Stamp {branch} on 3D paper");
+                CompleteManualStampNow();
                 yield return Until(() => !busy && !IsAn02Clipboard3DActive && GateService.G01(State), $"F101 {branch} confirmation");
                 Require(State.f101.firstDecision == branch && State.f101.revision == 1 &&
                     FormService.Distortion(State) == (branch == FormStatus.Affirmed ? 1 : 0), $"F101 {branch} state");
@@ -991,8 +1098,8 @@ namespace CTCC
 
             Vector3[] route = {
                 new(-11.9f, 4f, -4f), new(-12.3f, 4f, 9.5f), new(-12.3f, 4f, 23f),
-                new(-12.3f, 4f, 37.05f), new(-2.5f, 4f, 37.05f),
-                new(-2.65f, 4f, 34.35f), new(-14.7f, 8f, 34.35f), new(-14.7f, 8f, 36.8f),
+                new(-12.3f, 4f, 37.05f), new(-2.05f, 4f, 37.05f),
+                new(-2.15f, 4f, 34.35f), new(-14.7f, 8f, 34.35f), new(-14.7f, 8f, 36.8f),
                 new(-2.4f, 8f, 36.8f)
             };
             foreach (var point in route)
@@ -1105,7 +1212,7 @@ namespace CTCC
             yield return UseFrom("PZ04_ROOM_SLIP", new Vector3(4.35f, 4.015f, 46.05f));
             yield return Until(() => !busy && State.Happened("PZ04.SlipRead") && ui.IsModal, "PZ04 room-status slip read");
             yield return Choose("Mở bảng đối chiếu tuyến xe");
-            yield return Choose("Sửa sai hồ sơ");
+            yield return Choose("Ghi khống toàn bộ Khu B");
             yield return Until(() => !busy && !State.Happened("PZ04.ScheduleUpdated"), "PZ04 falsification rejected");
             yield return Choose("Đối chiếu đúng phiếu");
             yield return Until(() => !busy && State.Happened("PZ04.ScheduleUpdated") && orderlyAi.OrderlyRouteAdjusted,
@@ -1208,7 +1315,7 @@ namespace CTCC
             yield return Choose("Đưa Nhóm 3 ra điểm tập kết");
             yield return Until(() => !busy && ui.IsModal && ChapterFive.RescuedCount(State) == 6 && State.Happened(ChapterFive.EvPair3),
                 "CH05 Pair 3 completed (6/6) & Vĩnh B05 praise shown");
-            yield return Choose("Trở về xe bệnh nhân AN05");
+            yield return Choose("Trở về xe bệnh nhân");
             yield return Until(() => !busy && !ui.IsModal && State.layer == Reality.R &&
                 State.Happened(ChapterFive.EvReturnR) && transaction.OnPad(player.Feet, "AP10"),
                 "CH05 T05 returned to R at AP10 (CH05-CP02)");
@@ -1274,7 +1381,7 @@ namespace CTCC
             yield return WalkWithInput(new Vector3(35.8f, -3.4f, 42.0f));
             yield return AimAndUseHere("E05B_SEALED_DOOR");
             yield return Until(() => !busy && ui.IsModal && State.Has(EvidenceRegistry.SealedWallPhoto), "CH05 physical E05b observed");
-            yield return Choose("★ Xác minh H03");
+            yield return Choose("★ Xác nhận tường xây bít");
             yield return Until(() => !busy && !ui.IsModal && GateService.H03(State) && GateService.G05(State),
                 "CH05 H03 verified (E05 + E05b) and G05 opened");
 
@@ -1887,3 +1994,4 @@ namespace CTCC
         }
     }
 }
+#endif

@@ -35,6 +35,15 @@ namespace CTCC
             if (Ch01InteractiveFixtures.IsFixture(target.id) && scene.Fixtures != null)
                 return scene.Fixtures.PromptFor(target.id, UseKey, State);
 
+            if (WorldStorytellingSystem.GetTrace(target.id) is StorytellingTraceSpec traceSpec)
+                return "[" + UseKey + "]  " + traceSpec.PromptLabel;
+            if (WorldStorytellingSystem.IsRiskRewardBattery(target.id))
+                return "★ [" + UseKey + "]  Lấy đôi pin khô dự phòng";
+            if (WorldStorytellingSystem.IsTacticalPipeLure(target.id))
+                return scene.Storytelling != null && !scene.Storytelling.IsPipeLureReady
+                    ? $"[{UseKey}]  Ống hơi đang vang âm ({Mathf.CeilToInt(scene.Storytelling.PipeLureCooldownRemaining)}s)"
+                    : "[" + UseKey + "]  Gõ ống hơi sắt đánh lạc hướng B1";
+
             if (target.id == "MAILBOX")
             {
                 bool picked = State.Happened(E10aParts.MailboxPickedUp) &&
@@ -138,6 +147,14 @@ namespace CTCC
                 "LOC08_GATE" => "Cửa Phòng Hành chính",
                 "CH05_HANDOFF" => "Ngưỡng cửa Phòng Hành chính",
                 "LOC08_RECOVERY_DESK" => "Bàn kiểm lại phong bì & điện thoại",
+                "AN06_BAY_BOX" => "Hộp kiểm kê niêm phong của ông Bảy (AN06)",
+                "AN07_DOOR" => State.chapter == "CH06" ? "Cửa kính Khu C · Kiểm tra cổng G06" : "Ô kính Khu C · Điểm neo AN07",
+                "CH07_MIRROR" => "Gương ố hành lang Khu C · Đối chất",
+                "CH07_SYMBOLIC_KEY" => "Nhặt chiếc chìa khóa biểu tượng (mở Khu C)",
+                "CH08_WARD_WALK" => "Nhìn dọc 12 giường cách ly Khu C",
+                "CH08_BAY_BAG" => "Mở túi niêm phong của ông Bảy cạnh Giường 12",
+                "CH08_LAN_FINAL" => "Nói chuyện lần cuối với Lan",
+                "AN08_DESK" => "Bàn Bàn Giao Cuối AN08",
                 "RADIO_LOC07" => "Bật đài cassette đánh lạc hướng",
                 Ch01FieldObjects.BinPedal when scene.PedalBin?.HeldOpen == true => "Nhả bàn đạp",
                 _ => target.title
@@ -567,6 +584,7 @@ namespace CTCC
                 }
 
                 // The B07 pull is a temporary exception to the T08 latch, not an unlock.
+                horrorDirector?.TriggerPreScareDeadAir(1.1f);
                 dreadDirector?.PlayPeakGateSlam(Options.reduceMotion);
                 scene.atmosphere?.PulseAmbienceDip(1.8f, 0.24f);
                 rig.MoveDoor("GATE-CONG", scene.outerGate.pivot, 0f, Options.reduceMotion, null);
@@ -611,7 +629,7 @@ namespace CTCC
                 ui.Caption("Lại gần mặt bảng kẹp trong phòng.", 2.7f, true);
                 return;
             }
-            if (State.chapter == "CH01")
+            if (State.chapter is ("CH01" or "CH02"))
             {
                 OpenAn02Clipboard3D();
                 return;
@@ -737,9 +755,16 @@ namespace CTCC
             _ => "Dấu chăn gấp vội và đôi dép nhỏ sau rèm cho thấy vị trí giường thứ tư từng được dùng."
         };
 
-        private void ObserveBed4Trace(string detail, string label) =>
-            SaveCheckpoint(() => casework.ObserveAsync(ObservationRegistry.Bed4Traces, "LOC03", detail: detail),
-                () => ui.Toast(label, TraceDescription(detail), 4.8f));
+        private void ObserveBed4Trace(string detail, string label)
+        {
+            bool firstTime = !HypothesisService.HasExaminedInLayerB(State, ObservationRegistry.Bed4Traces);
+            SaveCheckpoint(() => casework.ObserveAsync(ObservationRegistry.Bed4Traces, "LOC03", detail: detail), () =>
+            {
+                if (firstTime)
+                    horrorDirector?.TriggerEmotionalStillness("EMPATHY_BED4_AN_TRACES", 7.5f, playSorrowResonance: true);
+                ui.Toast(label, TraceDescription(detail), 4.8f);
+            });
+        }
 
         private bool TryRecordWardChange()
         {
