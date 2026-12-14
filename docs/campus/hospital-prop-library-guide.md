@@ -1,12 +1,12 @@
-# Nghiên cứu Chuyên sâu & Hệ thống Thư mục Quản lý Khoa học Vật dụng – Nội thất Bệnh viện An Sinh (`DEC-WORLD-07` · `DEC-WORLD-08`)
+# Nghiên cứu Chuyên sâu & Hệ thống Thư mục Quản lý Khoa học Vật dụng, Nội thất, Kiến trúc & Cảnh quan Bệnh viện An Sinh (`DEC-WORLD-07` · `DEC-WORLD-08` · `DEC-WORLD-09` · `DEC-WORLD-11` · `DEC-WORLD-12` · `DEC-WORLD-13`)
 
-> **Phạm vi & Chống trùng lặp (`AGENTS.md`):** Tài liệu này thuộc Tầng 3 (`docs/campus/`) — là hồ sơ nghiên cứu quy chuẩn trang thiết bị bệnh viện đa khoa tuyến huyện Việt Nam (1987–2012) và cẩm nang vận hành **Hệ thống Thư mục Quản lý Khoa học Vật dụng – Nội thất Tái sử dụng** (`228` Prefab chuẩn hóa trong **8 danh mục → 32 tiểu mục** + `10` cụm bài trí phòng `PRESET-*` trong **3 tiểu mục** = **35 thư mục con khoa học**, `238` ảnh thumbnail 3D URP, `100%` truy vết `212/212` FBX ↔ `.blend` ↔ script dựng). Không sao chép canon cốt truyện, kịch bản thoại hay walkthrough; mọi nguồn chân lý kiến trúc/art/kỹ thuật/dữ liệu trỏ về [Core 03](../03_World_Architecture_Bible.docx), [Core 05](../05_Art_Audio_Bible.docx), [Core 06](../06_Technical_Design_Document.docx) và [Core 07](../07_Production_Database.xlsx).
+> **Phạm vi & Chống trùng lặp (`AGENTS.md`):** Tài liệu này thuộc Tầng 3 (`docs/campus/`) — là hồ sơ nghiên cứu quy chuẩn trang thiết bị bệnh viện đa khoa tuyến huyện, lâm sàng Khối chính K-A, kiến trúc xây dựng toàn vẹn, bản sắc bệnh viện Việt Nam năm 2005 & không gian phố phường Việt Nam (1987–2012, `R78–R90`, `R95–R110`) và cẩm nang vận hành **Hệ thống Thư mục Quản lý Khoa học Vật dụng – Nội thất – Kiến trúc – Cảnh quan Tái sử dụng** (`300` Prefab chuẩn hóa trong **8 danh mục → 33 tiểu mục** + `14` cụm bài trí phòng `PRESET-*` trong **3 tiểu mục** = **36 thư mục con khoa học**, `314` ảnh thumbnail 3D URP, `100%` truy vết `227/227` FBX ↔ `.blend` ↔ script dựng). Không sao chép canon cốt truyện, kịch bản thoại hay walkthrough; mọi nguồn chân lý kiến trúc/art/kỹ thuật/dữ liệu trỏ về [Core 03](../Core/03_World_Architecture_Bible.docx), [Core 05](../Core/05_Art_Audio_Bible.docx), [Core 06](../Core/06_Technical_Design_Document.docx) và [Core 07](../Core/07_Production_Database.xlsx).
 >
 > **Thư mục Quản lý Khoa học & Cổng Tra cứu Trực quan (`docs/campus/hospital-library/`):**
-> - **Cổng Quản lý Trực quan Offline (Visual Asset Manager HTML, 238 thumbnail 3D, lọc 3 tầng & chép `PlaceLib` 1-click):** [hospital-library/catalog.html](hospital-library/catalog.html)
-> - **Bảng kê Excel Bill of Materials (`228` đạo cụ + `10` cụm phòng, UTF-8 BOM):** [hospital-library/inventory.csv](hospital-library/inventory.csv) · **Sổ quản trị 42 FBX phi thư viện:** [hospital-library/governed-non-library.csv](hospital-library/governed-non-library.csv)
-> - **Danh mục phân cấp JSON Schema v2.0:** [hospital-library/manifest.json](hospital-library/manifest.json) *(đồng bộ 1:1 với [hospital-prop-library.json](hospital-prop-library.json), kèm tách sẵn `by-category/` 10 tệp & `by-room/` 25 loại phòng)*
-> - **Bảng đối chiếu trực quan 3D & 1080p:** [Tổng quan 3D 35 tiểu mục](evidence/hospital-library-thumbnails-overview.jpg) · [8 đạo cụ chuẩn Bộ Y tế trong game](evidence/hospital-prop-library-catalog.jpg) · [Nhật ký QA & build](evidence/hospital-library-qa.txt)
+> - **Cổng Quản lý Trực quan Offline (Visual Asset Manager HTML, 314 thumbnail 3D, lọc 3 tầng & chép `PlaceLib` 1-click):** [hospital-library/catalog.html](hospital-library/catalog.html)
+> - **Bảng kê Excel Bill of Materials (`300` đạo cụ/cấu kiện/công trình + `14` cụm phòng, UTF-8 BOM):** [hospital-library/inventory.csv](hospital-library/inventory.csv) · **Sổ quản trị 42 FBX phi thư viện:** [hospital-library/governed-non-library.csv](hospital-library/governed-non-library.csv)
+> - **Danh mục phân cấp JSON Schema v2.4:** [hospital-library/manifest.json](hospital-library/manifest.json) *(đồng bộ 1:1 với [hospital-prop-library.json](hospital-prop-library.json), kèm tách sẵn `by-category/` 10 tệp & `by-room/` 29 loại phòng/không gian)*
+> - **Bảng đối chiếu trực quan 3D & 1080p:** [Ngoại thất, Mái chống nóng & Sân viện 2005 (`DEC-WORLD-13`)](evidence/vn2005-exterior-courtyard-campus.jpg) · [Buồng bệnh Nội trú & Đời sống Chăm nuôi 2005 (`DEC-WORLD-13`)](evidence/vn2005-wards-patient-life.jpg) · [Phòng khám, Khẩu hiệu, CRT & Văn hóa Hành chính 2005 (`DEC-WORLD-13`)](evidence/vn2005-clinics-signage-culture.jpg) · [Tổng quan 3D tiểu mục](evidence/hospital-library-thumbnails-overview.jpg) · [8 đạo cụ chuẩn Bộ Y tế](evidence/hospital-prop-library-catalog.jpg) · [Khối chính K-A Tầng 1](evidence/mainblock-ka-1f-clinical-rbn.jpg) · [Khối chính K-A Tầng 2](evidence/mainblock-ka-2f-wards-ns-rbn.jpg) · [Khối chính K-A Tầng 3 & B1](evidence/mainblock-ka-3f-b1-infra-rbn.jpg) · [Kiến trúc Trước/Sau (`DEC-WORLD-12`)](evidence/arch-integrity-before-after.jpg) · [Mái, Cửa & Thang Nâng cấp (`DEC-WORLD-12`)](evidence/arch-integrity-roof-portals-stairs.jpg) · [Khu phố 4 Mặt & Đời sống Vỉa hè](evidence/neighborhood-streetlife-4sides.jpg)
 
 ---
 
@@ -46,62 +46,62 @@ So sánh trực tiếp giữa quy chuẩn thực tế Việt Nam (`R79–R82`) v
 - **Lớp R (Bỏ hoang 2012 — Hiện thực xuống cấp):** Phủ bụi phấn tường, vệt ẩm loang chân tủ, ố vàng nhãn giấy, rỉ sét chân bánh xe inox và phai màu nhựa thùng rác — đồng bộ tự động qua cặp bản đồ PBR Cycles (`*_B_{Color,Mask}` ↔ `*_R_{Color,Mask}` + `*_Normal`).
 - **Quy tắc nguyên bản `AR03`:** Mọi chữ in trên `labels_moh_standard_atlas.png` (2048×2048) và toàn bộ đạo cụ đều dùng văn phong hành chính bệnh viện An Sinh trung tính (`BỆNH VIỆN ĐA KHOA AN SINH`, `ĐƯỜNG DÂY NÓNG: 100`, `XE TIÊM · PHÁT THUỐC`, `HỘP CHỐNG SỐC PHẢN VỆ`, `NỒI HẤP TIỆT TRÙNG HƠI NƯỚC`, `TỦ SẤY DỤNG CỤ Y TẾ AS-180`, `CHẤT THẢI LÂY NHIỄM / THÔNG THƯỜNG / NGUY HẠI / TÁI CHẾ`), **0 spoiler** và **0 logo thương hiệu thật**.
 
+### 1.3. Mở rộng Lâm sàng & Cơ sở Hạ tầng Khối chính K-A (`DEC-WORLD-11` · `R95–R100`, +22 Prefab & +2 Room Presets)
+
+Nhằm hoàn thiện toàn bộ 4 tầng Khối chính K-A (`B1`, `1F`, `2F`, `3F`) theo `TCVN 4470/9213`, `QĐ 1895/2032`, `TT 08/1999`, `TCVN 8022-1 / ISO 7396-1`, `TT 18/2009 / QĐ 3671` và `TCVN 2622:1995`, thư viện bổ sung **2 bộ kit Cycles PBR mới** (`CTCC_REAL_MainBlockClinical.fbx` 16.618 tris + `CTCC_REAL_MainBlockInfra.fbx` 7.098 tris, 10 bản đồ 2048² cặp B↔R), **22 Prefab chuẩn hóa** và **2 Cụm Bài trí Phòng lắp ghép sẵn** (`PRESET-INJECTION-ROOM`, `PRESET-SLUICE-UTILITY`):
+
+| Nhóm bổ sung (`DEC-WORLD-11`) | Mã Thư viện mới | Số lượng | Căn cứ chuẩn |
+| --- | --- | ---: | --- |
+| **Nội trú & Theo dõi bệnh nhân** | `LIB-WARD-021` (Bảng kẹp phiếu mạch–nhiệt–huyết áp chân giường) | `1` | `R96` (`QĐ 1895`) |
+| **Lâm sàng Trạm Điều dưỡng, Tiêm & Hội chẩn** | `LIB-CLIN-031` (Bảng trung tâm gọi y tá 16 buồng), `LIB-CLIN-032` (Tủ thuốc trực khóa đôi Độc A–B), `LIB-CLIN-033` (Ghế tiêm 2 tay tỳ), `LIB-CLIN-034` (Hộp đèn đọc phim X-Quang 4 khoang) | `4` | `R95–R97` |
+| **Kiểm soát Nhiễm khuẩn & Sluice Room** | `LIB-HYGN-016` (Chậu đổ bô vịt Sluice Hopper), `LIB-HYGN-017` (Giá úp bô 6 tầng & thùng Cloramin B 0,5%), `LIB-HYGN-018` (Trạm sát khuẩn cần khuỷu tay + găng), `LIB-HYGN-019` (Giá lau phân vùng 3 màu) | `4` | `R99` (`TT 18/2009`, `QĐ 3671`) |
+| **Khí Y tế, PCCC, Sự cố & Biển quy trình K-A** | `LIB-MEP-033` (Đèn gọi y tá vòm hành lang), `LIB-MEP-034` (Hộp van khóa khí y tế tầng ZVB), `LIB-MEP-035` (Đèn sự cố 2 mắt ếch), `LIB-MEP-036` (Gương cầu lồi nút cáng), `LIB-MEP-037` (Tủ điện phân phối tầng), `LIB-MEP-038` (Tuyến ống đồng khí y tế trần O2/VAC/AIR), `LIB-MEP-039` (Quạt hút áp lực âm), `LIB-MEP-040` (Áp phích Sốc Phản vệ 1999), `LIB-MEP-041` (Sơ đồ Thoát hiểm K-A), `LIB-MEP-042` (Nội quy Thang máy Cáng) | `10` | `R97`, `R98`, `R100` |
+| **Trực Chuyên môn & Kho Đồ vải Sạch** | `LIB-ADMN-030` (Giường trực đơn nhân viên khung sắt đầu gỗ), `LIB-ADMN-031` (Bảng phân công trực khoa Nội), `LIB-SERV-019` (Kệ inox 4 tầng chăn ga gối sạch) | `3` | `R95`, `R96`, `R99` |
+
+### 1.4. Mở rộng Cấu kiện Xây dựng Hoàn chỉnh Bệnh viện (`DEC-WORLD-12` · `R101–R104`, +10 Prefab Kiến trúc)
+
+Bổ sung **3 FBX Cycles PBR mới** (`CTCC_ENV_MainEntrancePortal_1987.fbx`, `CTCC_ENV_ClinicEntrancePortal_2002.fbx`, `CTCC_REAL_HospitalArchKit.fbx` 12.376 tris / 8 sub-asset + 5 bản đồ 2048² cặp B↔R `CAMPUS2_RealArchKit_*`) và **10 Prefab chuẩn hóa (`LIB-ARCH-051..060`)** nâng tổng thư viện lên **`276` Prefab + `12` Room Presets / `288` thumbnail 3D / `224/224` FBX (`0` orphan)**:
+
+| Tiểu mục (`08_Modular_Architecture`) | Mã Thư viện mới (`DEC-WORLD-12`) | Số lượng | Căn cứ chuẩn |
+| --- | --- | ---: | --- |
+| **`08A` Mặt đứng & Sảnh** | `LIB-ARCH-051` (Cửa kính đôi sảnh/cầu K-A 1987), `LIB-ARCH-052` (Cửa kính đôi sảnh/cầu K-B/K-C/K-E 2002), `LIB-ARCH-053` (Bậc tam cấp terrazzo & Ram dốc xe lăn 1:12 tay vịn inox kép) | `3` | `R102` (`QCVN 10`, `TCVN 4470`) |
+| **`08B` Mái & Tum kỹ thuật** | `LIB-ARCH-055` (Tum phòng máy thang máy / Tum cầu thang mái kèm kim thu sét), `LIB-ARCH-056` (Ống đứng thoát mưa kẽm thông tầng 4 m + phễu thu), `LIB-ARCH-060` (Cửa xả nước lan can mái) | `3` | `R101`, `R103`, `R104` |
+| **`08C` Giao thông đứng & Kết cấu** | `LIB-ARCH-057` (Tay vịn gỗ lim áp tường cầu thang), `LIB-ARCH-059` (Công-xôn BTCT đỡ console mặt đứng 3F) | `2` | `R101` (`TCVN 4319`) |
+| **`08D` Cửa nội thất & Thoát nước mặt** | `LIB-ARCH-054` (Bộ cửa nội thất lâm sàng có ô gió kính mờ, cánh mở & ngưỡng inox), `LIB-ARCH-058` (Rãnh thoát nước sân song chắn gang) | `2` | `R102`, `R103` |
+
+### 1.5. Mở rộng Bản sắc Bệnh viện Đa khoa Việt Nam năm 2005 (`DEC-WORLD-13` · `R105–R110`, +24 Prefab & +2 Room Presets)
+
+Bổ sung **3 bộ kit Blender 4.5 Cycles PBR mới** (`CTCC_REAL_VN2005WardLife.fbx`, `CTCC_REAL_VN2005ClinicalOffice.fbx`, `CTCC_REAL_VN2005ArchSignage.fbx` — 24 sub-asset tách rời + 15 bản đồ PBR 2048² cặp B↔R `CAMPUS2_RealVN2005*` + 9 bảng in 2005 & 36 biển men xanh nâng cấp, 100% sạch `AR03`), **24 Prefab chuẩn hóa** và **2 Cụm Bài trí Phòng lắp ghép sẵn** (`PRESET-VN2005-WARD-BED`, `PRESET-VN2005-CLINIC-DESK`), nâng tổng thư viện lên **`300` Prefab (`1.162.731` tam giác đo thực tế Unity) + `14` Room Presets / `314` thumbnail 3D / `227/227` FBX (`0` orphan)**:
+
+| Nhóm bổ sung (`DEC-WORLD-13`) | Mã Thư viện mới | Số lượng | Căn cứ chuẩn |
+| --- | --- | ---: | --- |
+| **Đời sống Buồng bệnh Nội trú VN 2005** | `LIB-WARD-022` (Khung màn tuyn 4 cọc inox & màn tuyn trắng), `LIB-WARD-023` (Chiếu cói viền đỏ & gối kẻ sọc), `LIB-WARD-024` (Phích nước vỏ sắt hoa văn 2L & cà mèn inox 3 tầng), `LIB-WARD-025` (Chồng ghế đẩu nhựa xanh-đỏ), `LIB-WARD-026` (Giường xếp vải bạt người nhà chăm nuôi), `LIB-WARD-027` (Dây phơi quần áo & khăn mặt ban công K-C) | `6` | `R108` |
+| **Phòng khám & Nước uống Y tế 2005** | `LIB-CLIN-035` (Ghế đẩu inox tròn không tựa bác sĩ), `LIB-CLIN-036` (Tủ thuốc gỗ kính sơn xanh y tế), `LIB-HYGN-020` (Bình lọc nước sứ 20L trên kệ inox) | `3` | `R109` |
+| **Thông gió Quạt, Khẩu hiệu, Biểu giá & Lịch 2005** | `LIB-MEP-043` (Quạt treo tường 2 dây giật), `LIB-MEP-044` (Hộp số quạt trần 5 nấc), `LIB-MEP-045` (Khẩu hiệu đỏ-vàng "Lương y như từ mẫu"), `LIB-MEP-046` (Khẩu hiệu đỏ-vàng "Sức khỏe là vốn quý nhất..."), `LIB-MEP-047` (Bảng 12 Điều Y Đức QĐ 2088/BYT), `LIB-MEP-048` (Biểu giá viện phí & BHYT 2005 NĐ 95/CP), `LIB-MEP-049` (Cặp áp phích Sốt xuất huyết & TCMR), `LIB-MEP-050` (Lịch bloc đỏ 18/11/2005 = 17/10 Ất Dậu) | `8` | `R105–R107`, `R110` |
+| **Công nghệ CRT & Văn hóa Hành chính 2005** | `LIB-ADMN-032` (Máy tính bàn CRT 15" kem Win98/2000 BHYT), `LIB-ADMN-033` (TV CRT 21" treo giá góc cao), `LIB-ADMN-034` (Mặt bàn bác sĩ lót kính + danh bạ + ấm chè + sổ BHYT hồng), `LIB-ADMN-035` (Bộ ấm chén tiếp khách men sứ) | `4` | `R109` |
+| **Cảnh quan Sân viện & Mái chống nóng 2005** | `LIB-EXT-051` (Cổ gốc cây quét vôi trắng chống sâu), `LIB-EXT-052` (Chốt vé gửi xe 500đ/1.000đ & dãy xe đạp sân viện), `LIB-ARCH-061` (Hệ mái tôn chống nóng khung kèo thép mạ kẽm) | `3` | `R105`, `R107` |
+
 ---
 
-## 2. Kiến trúc Thư mục Quản lý Khoa học 3 Tầng (`DEC-WORLD-08` · Zero-Breakage, 0 Orphan)
+## 2. Kiến trúc Thư mục Quản lý Khoa học 3 Tầng (`DEC-WORLD-08..13` · Zero-Breakage, 0 Orphan)
 
-Thay vì di chuyển trực tiếp tệp `.fbx`/`.blend` nguồn (gây gãy GUID hoặc đường dẫn xuất script Blender), hệ thống tổ chức song song **2 thư mục quản lý khoa học đồng bộ 1:1** trên nền kho nguồn bất biến (`Prototype/Assets/CTCC/Art/Meshes/` `212/212` FBX & `ArtSource/Blender/` `212/212` `.blend` truy vết 100%):
+Thay vì di chuyển trực tiếp tệp `.fbx`/`.blend` nguồn (gây gãy GUID hoặc đường dẫn xuất script Blender), hệ thống tổ chức song song **2 thư mục quản lý khoa học đồng bộ 1:1** trên nền kho nguồn bất biến (`Prototype/Assets/CTCC/Art/Meshes/` `227/227` FBX & `ArtSource/Blender/` `227/227` `.blend` truy vết 100%):
 
-### 2.1. Thư mục Sản xuất Unity (`Prototype/Assets/CTCC/Art/Library/` — 35 Thư mục Con Khoa học)
+### 2.1. Thư mục Sản xuất Unity (`Prototype/Assets/CTCC/Art/Library/` — 36 Thư mục Con Khoa học)
 
 ```text
 Prototype/Assets/CTCC/Art/Library/
 ├── 00_Catalog_Index/
-│   └── HospitalPropLibrary.asset                # ScriptableObject tổng mục lục (228 Prefabs + 10 Room Presets)
-├── 01_Ward_Furniture/                           # [20 mục · 128.395 tris] Nội trú & Buồng bệnh
-│   ├── 01A_Beds_And_Frames/                     #   4 mục: Giường bệnh inox, P.102, biến thể sống, khung thanh lý
-│   ├── 01B_Bedside_And_Tables/                  #   2 mục: Tủ đầu giường, bàn ăn có bánh xe
-│   ├── 01C_IV_Curtains_And_Charts/              #   4 mục: Cọc truyền, dịch truyền, rèm che giường, giá bệnh án 12 ngăn
-│   └── 01D_Patient_Life_And_Care/               #  10 mục: Phích nước, cà mèn, giỏ người nhà, nạng, ghế đẩu, dép, ca men
-├── 02_Clinical_Equipment/                       # [30 mục · 121.824 tris] Lâm sàng, Cấp cứu, X-Quang & Xét nghiệm
-│   ├── 02A_Radiology_And_Darkroom/              #   4 mục: Máy X-Quang ray sàn, giá áo chì, 3 bể tráng phim, hộp đọc phim
-│   ├── 02B_Emergency_And_Resuscitation/         #   6 mục: Cáng cấp cứu, xe thuốc đỏ, monitor, bình oxy, đèn mổ, hút dịch
-│   ├── 02C_Outpatient_And_Diagnostics/          #   7 mục: Giường khám, bậc chân, bình phong, đèn cổ ngỗng, ECG, cân, bộ bàn BS
-│   ├── 02D_Treatment_And_Sterilization/         #   8 mục: Xe tiêm + hộp sốc, nồi hấp hơi nước, tủ sấy AS-180, tủ/xe dụng cụ
-│   └── 02E_Laboratory_And_Pharmacy/             #   5 mục: Bàn xét nghiệm & ly tâm, tủ lạnh mẫu, quầy thuốc, tủ thuốc kính
-├── 03_Hygiene_Sanitation/                       # [15 mục · 51.051 tris] Vệ sinh, Khử khuẩn & Kiểm soát Nhiễm khuẩn
-│   ├── 03A_Handwash_And_Scrub/                  #   4 mục: Bồn rửa tay 3D, xà phòng & khăn, bồn P.101, sát khuẩn tay nhanh
-│   ├── 03B_Medical_Waste_And_Linen/             #   5 mục: Cụm 4 thùng rác 4 màu BYT, thùng đạp chân vàng, xe/túi đồ vải bẩn
-│   └── 03C_Ward_WC_Water_And_Cleaning/          #   6 mục: Bồn cầu, phụ kiện WC, giấy VS, tay vịn WC, bình nước sôi, xô lau sàn
-├── 04_MEP_Signage_Safety/                       # [32 mục · 52.666 tris] Cơ điện (MEP), Khí y tế, PCCC & Biển báo
-│   ├── 04A_Medical_Gas_And_Power/               #   8 mục: Hộp khí đầu giường, dàn khí, tủ điện 380V, CB1–CB6, máng ống B1
-│   ├── 04B_HVAC_Lighting_And_Plumbing/          #   9 mục: Điều hòa trong/ngoài, đèn T8, quạt trần/tường/cây, đèn B1, cụm bơm
-│   ├── 04C_Fire_Safety_And_PA/                  #   4 mục: Tủ chữa cháy PCCC, bình MFZ4, đèn EXIT, loa phát thanh PA
-│   └── 04D_Signage_Posters_And_Clocks/          #  11 mục: 6 áp phích BYT, sơ đồ tầng, biển treo trần, biển phòng, đồng hồ, bảng giường
-├── 05_Admin_Archive_Office/                     # [29 mục · 140.416 tris] Hành chính, Tiếp đón, Lưu trữ & Hội trường
-│   ├── 05A_Reception_And_Information/           #   7 mục: Quầy lễ tân, vách kính, tủ tin, ghế băng chờ, bảng bần, hòm thư góp ý
-│   ├── 05B_Desks_Seating_And_Offices/           #  12 mục: Bàn điều dưỡng/hành chính/GĐ, ghế trực, tủ hồ sơ, két sắt, sofa, cây cảnh
-│   ├── 05C_Archives_And_Records/                #   6 mục: Kệ hồ sơ 2 mặt, bục tra cứu, chồng thùng hồ sơ, thang kho, giấy tờ rơi
-│   └── 05D_Briefing_Hall_And_Stage/             #   4 mục: Bục phát biểu, phông sân khấu, ghế hội trường 3 chỗ, bàn chủ tọa
-├── 06_Logistics_Morgue_B1/                      # [18 mục · 71.929 tris] Hậu cần, Bếp, Giặt là, Kho & Nhà đại thể
-│   ├── 06A_Power_Boiler_And_Workshop/           #   4 mục: Lò hơi công nghiệp, máy phát 150kVA, bàn nguội B1, phuy dầu & ống
-│   ├── 06B_Kitchen_Laundry_And_Stores/          #   7 mục: Máy giặt, nồi súp hơi, chụp hút mùi bếp, giá blouse, kệ kho & carton
-│   ├── 06C_Morgue_And_Autopsy/                  #   5 mục: Tủ lạnh thi thể 6 ngăn, bàn khám nghiệm, băng ca liệm, giá Formalin, tủ khô
-│   └── 06D_Internal_Transport/                  #   2 mục: Xe lăn bệnh viện, xe đẩy vận chuyển nội bộ
-├── 07_Courtyard_Exterior/                       # [34 mục · 180.933 tris] Ngoại thất, Sân vườn & Hạ tầng Quần thể
-│   ├── 07A_Gates_Guardhouse_And_Fences/         #   7 mục: 3 cổng vòm chính/cấp cứu/hậu cần, trụ cổng 1987, nhà bảo vệ, rào niêm phong
-│   ├── 07B_Site_Utilities_And_Kiosks/           #  10 mục: Trạm Oxy, TBA, căng-tin, nhà xe, bảng sơ đồ, trụ cứu hỏa, thùng rác sân
-│   ├── 07C_Landscape_And_Street_Furniture/      #  15 mục: Ghế đá mài, cột cờ, tủ Công đoàn, bồn cây/cây xanh nhiệt đới, đèn đường, mương
-│   └── 07D_Campus_Vehicles/                     #   2 mục: Xe cứu thương cổ 1990s–2005, xe máy số thập niên 2000
-├── 08_Modular_Architecture/                     # [50 mục · 263.391 tris] Cấu kiện Kiến trúc Mô-đun Bệnh viện
-│   ├── 08A_Exterior_Facades_And_Canopies/       #  15 mục: Mặt đứng K-A/B/C/D/F, mái đón, gạch bông gió cầu thang, hành lang cầu nối
-│   ├── 08B_Roofs_Chimney_And_Site_Walls/        #   5 mục: Ống khói gạch, hàng rào gạch sắt, mái tôn, đài nước, bồn inox sân thượng
-│   ├── 08C_Structural_Beams_Arches_And_Rails/   #  14 mục: Dầm BTCT, vòm hành lang, cột pilaster, tay vịn 0,78 m, lan can, bậc vỡ B1
-│   └── 08D_Doors_Windows_And_Thresholds/        #  16 mục: Cửa buồng/nhân viên/cấp cứu/B1/GĐ, cửa sổ khung thép 3 khổ, ngưỡng cửa
-└── 09_Room_Presets/                             # [10 Nested Prefab] Cụm Bài trí Phòng Kéo-Thả
-    ├── 09A_Inpatient_And_Outpatient/            #   3 cụm: PRESET-WARD-BAY, PRESET-CLINIC-EXAM, PRESET-NURSE-STATION
-    ├── 09B_Emergency_Surgery_And_Lab/           #   3 cụm: PRESET-TRAUMA-BAY, PRESET-MINOR-SURGERY, PRESET-LAB-BAY
-    └── 09C_Hygiene_Admin_And_Morgue/            #   4 cụm: PRESET-WASH-STATION, PRESET-WASTE-POINT, PRESET-ADMIN-OFFICE, PRESET-MORGUE-BAY
+│   └── HospitalPropLibrary.asset                # ScriptableObject tổng mục lục (300 Prefabs + 14 Room Presets)
+├── 01_Ward_Furniture/                           # [27 mục · 138.641 tris] Nội trú & Buồng bệnh (+Màn tuyn, Chiếu cói, Phích/Cà mèn, Ghế nhựa, Giường gấp, Dây phơi)
+├── 02_Clinical_Equipment/                       # [36 mục · 132.542 tris] Lâm sàng, Cấp cứu, X-Quang & Xét nghiệm (+Ghế đẩu inox BS, Tủ thuốc gỗ kính xanh)
+├── 03_Hygiene_Sanitation/                       # [20 mục ·  56.555 tris] Vệ sinh, Khử khuẩn & KSNK (+Bình lọc nước 20L kệ inox)
+├── 04_MEP_Signage_Safety/                       # [50 mục ·  66.526 tris] Cơ điện, Khí y tế, PCCC & Biển (+Quạt tường 2 dây, Hộp số quạt, Khẩu hiệu, 12 Điều Y Đức, Biểu giá 2005, Áp phích, Lịch bloc 18/11/2005)
+├── 05_Admin_Archive_Office/                     # [35 mục · 146.274 tris] Hành chính, Tiếp đón, Lưu trữ & Trực (+Máy tính CRT 15", TV CRT 21", Mặt bàn kính+trà+BHYT, Bộ ấm chén)
+├── 06_Logistics_Morgue_B1/                      # [19 mục ·  75.425 tris] Hậu cần, Bếp, Giặt là, Kho & Nhà đại thể
+├── 07_Courtyard_Exterior/                       # [52 mục · 258.569 tris] Ngoại thất, Sân vườn, Khu phố & Đời sống sân viện (+Gốc cây quét vôi, Chốt gửi xe đạp/xe máy)
+├── 08_Modular_Architecture/                     # [61 mục · 288.199 tris] Cấu kiện Kiến trúc Mô-đun, Cửa, Tum mái, Ram dốc & Mái tôn chống nóng (`DEC-WORLD-12..13`)
+└── 09_Room_Presets/                             # [14 Nested Prefab] Cụm Bài trí Phòng Kéo-Thả (+PRESET-VN2005-WARD-BED, +PRESET-VN2005-CLINIC-DESK)
 ```
 
 ### 2.2. Thư mục Quản trị Dữ liệu & Trình duyệt Trực quan (`docs/campus/hospital-library/`)

@@ -18,7 +18,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-from ref_builder import CORE_DOCX, DOCS, classify_decision, read_sheet_dicts
+from ref_builder import CORE, CORE_DOCX, DOCS, classify_decision, read_sheet_dicts
 
 
 def _safe_json_embed(obj: Any) -> str:
@@ -59,9 +59,9 @@ def _collect_rendered_reports() -> list[dict[str, str]]:
     entries: list[tuple[str, str, Path, str]] = []
     # Top-level Tier 1 Markdown governance/release logs
     for fname in ("RELEASE-NOTES.md", "CHANGELOG.md", "CANON-AUDIT.md"):
-        p = DOCS / fname
+        p = CORE / fname
         if p.exists():
-            entries.append(("Phát hành & Kiểm toán", f"docs/{fname}", p, ".."))
+            entries.append(("Phát hành & Kiểm toán", f"docs/Core/{fname}", p, "../Core"))
 
     groups = [
         ("operations", "Cổng Mở & Vận hành"),
@@ -1582,7 +1582,7 @@ function renderReader() {{
     <div class="filter-bar" style="justify-content:space-between">
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
         <strong>${{esc(doc.label)}}</strong>
-        <span class="pill"><code>docs/${{esc(doc.filename)}}</code></span>
+        <span class="pill"><code>docs/Core/${{esc(doc.filename)}}</code></span>
         <span class="pill ok">SHA ${{esc(doc.sha256.slice(0, 12))}}</span>
         <span class="pill">${{doc.sections.length}} mục · ${{doc.mediaCount}} ảnh Word</span>
       </div>

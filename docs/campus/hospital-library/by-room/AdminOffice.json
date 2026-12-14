@@ -1,6 +1,6 @@
 {
   "roomType": "AdminOffice",
-  "itemCount": 15,
+  "itemCount": 21,
   "presetCount": 0,
   "recommendedPresets": [],
   "items": [
@@ -124,6 +124,132 @@
       "triangleCount": 218,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_ArchMEP.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
+    },
+    {
+      "libId": "LIB-MEP-045",
+      "categoryCode": "LIB-MEP",
+      "categoryFolder": "04_MEP_Signage_Safety",
+      "subFamilyCode": "04D",
+      "subFamilyFolder": "04D_Signage_Posters_And_Clocks",
+      "subFamilyViName": "Áp phích BYT, Biển hiệu & Đồng hồ",
+      "subFamilyEnName": "MOH Posters, Wayfinding & Clocks",
+      "viName": "Lịch bloc treo tường bìa đỏ ngày 18/11/2005 (17/10 Ất Dậu)",
+      "enName": "Vietnamese Red-Lacquer Wall Bloc Calendar (18/11/2005)",
+      "era": "2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_VN2005ClinicalOffice",
+      "subPart": "WallRedBlocCalendar2005",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_VN2005ClinicalOffice.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04D_Signage_Posters_And_Clocks/LIB-MEP-045_WallRedBlocCalendar2005.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-MEP-045.png",
+      "mountType": "Wall",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Reception",
+        "NurseStation",
+        "Clinic",
+        "DoctorOffice",
+        "DirectorOffice",
+        "AdminOffice"
+      ],
+      "researchRefs": [
+        "R108",
+        "R110"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Chuẩn lịch dương–âm xác thực: Thứ Sáu 18/11/2005 = 17/10 năm Ất Dậu (khớp canon ca trực B).",
+      "measuredSizeMeters": [
+        0.31,
+        0.5,
+        0.044
+      ],
+      "triangleCount": 218,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005ClinicalOffice.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
+    },
+    {
+      "libId": "LIB-MEP-046",
+      "categoryCode": "LIB-MEP",
+      "categoryFolder": "04_MEP_Signage_Safety",
+      "subFamilyCode": "04D",
+      "subFamilyFolder": "04D_Signage_Posters_And_Clocks",
+      "subFamilyViName": "Áp phích BYT, Biển hiệu & Đồng hồ",
+      "subFamilyEnName": "MOH Posters, Wayfinding & Clocks",
+      "viName": "Bảng khẩu hiệu đỏ chữ vàng \"LƯƠNG Y NHƯ TỪ MẪU\"",
+      "enName": "Red-and-Gold Hospital Slogan Banner: Luong Y Nhu Tu Mau",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_VN2005ArchSignage",
+      "subPart": "RedSloganBannerLuongY",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_VN2005ArchSignage.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04D_Signage_Posters_And_Clocks/LIB-MEP-046_RedSloganBannerLuongY.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-MEP-046.png",
+      "mountType": "Wall",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Reception",
+        "NurseStation",
+        "BriefingHall",
+        "AdminOffice"
+      ],
+      "researchRefs": [
+        "R106"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Khẩu hiệu trung tâm truyền thống ngành Y tế Việt Nam, khung viền vàng đặt tại sảnh khám, trạm trực và hội trường.",
+      "measuredSizeMeters": [
+        2.75,
+        0.66,
+        0.059
+      ],
+      "triangleCount": 542,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005ArchSignage.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
+    },
+    {
+      "libId": "LIB-MEP-048",
+      "categoryCode": "LIB-MEP",
+      "categoryFolder": "04_MEP_Signage_Safety",
+      "subFamilyCode": "04D",
+      "subFamilyFolder": "04D_Signage_Posters_And_Clocks",
+      "subFamilyViName": "Áp phích BYT, Biển hiệu & Đồng hồ",
+      "subFamilyEnName": "MOH Posters, Wayfinding & Clocks",
+      "viName": "Bảng khung gỗ \"12 ĐIỀU Y ĐỨC\" (QĐ 2088/BYT-QĐ)",
+      "enName": "Framed 12 Principles of Vietnamese Medical Ethics Board (1996)",
+      "era": "1996-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_VN2005ArchSignage",
+      "subPart": "TwelveMedicalEthicsBoard",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_VN2005ArchSignage.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04D_Signage_Posters_And_Clocks/LIB-MEP-048_TwelveMedicalEthicsBoard.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-MEP-048.png",
+      "mountType": "Wall",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Reception",
+        "NurseStation",
+        "BriefingHall",
+        "AdminOffice"
+      ],
+      "researchRefs": [
+        "R106"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Đầy đủ 12 Điều Y Đức ban hành kèm QĐ 2088/BYT-QĐ (06/11/1996), in sắc nét 2048px.",
+      "measuredSizeMeters": [
+        1.02,
+        1.34,
+        0.056
+      ],
+      "triangleCount": 542,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005ArchSignage.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
     },
     {
       "libId": "LIB-ADMN-006",
@@ -602,6 +728,127 @@
       "triangleCount": 5016,
       "sourceBlend": "ArtSource/Blender/LOC02/CTCC_PROP_CH01FileRack.blend",
       "generatorScript": "tools/blender_assets/build_ch01_art.py"
+    },
+    {
+      "libId": "LIB-ADMN-032",
+      "categoryCode": "LIB-ADMN",
+      "categoryFolder": "05_Admin_Archive_Office",
+      "subFamilyCode": "05B",
+      "subFamilyFolder": "05B_Desks_Seating_And_Offices",
+      "subFamilyViName": "Bàn ghế làm việc & Văn phòng",
+      "subFamilyEnName": "Office Desks, Seating & Cabinets",
+      "viName": "Bộ máy tính để bàn màn hình CRT 15\" màu be (Win98/2000 BHYT 2005)",
+      "enName": "2005 Beige 15-Inch CRT Desktop Computer & ATX Tower Set",
+      "era": "2000-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_VN2005ClinicalOffice",
+      "subPart": "DesktopCRTComputer2005",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_VN2005ClinicalOffice.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/05_Admin_Archive_Office/05B_Desks_Seating_And_Offices/LIB-ADMN-032_DesktopCRTComputer2005.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ADMN-032.png",
+      "mountType": "Tabletop",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Reception",
+        "AdminOffice",
+        "DirectorOffice"
+      ],
+      "researchRefs": [
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Màn hình CRT lồi màu be hiển thị phần mềm thu viện phí/BHYT 2005, case đứng ổ đĩa mềm 3.5\", bàn phím cơ & chuột bi.",
+      "measuredSizeMeters": [
+        0.695,
+        0.433,
+        0.57
+      ],
+      "triangleCount": 1462,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005ClinicalOffice.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
+    },
+    {
+      "libId": "LIB-ADMN-034",
+      "categoryCode": "LIB-ADMN",
+      "categoryFolder": "05_Admin_Archive_Office",
+      "subFamilyCode": "05B",
+      "subFamilyFolder": "05B_Desks_Seating_And_Offices",
+      "subFamilyViName": "Bàn ghế làm việc & Văn phòng",
+      "subFamilyEnName": "Office Desks, Seating & Cabinets",
+      "viName": "Tấm kính mặt bàn danh bạ nội bộ, ấm tích ủ giỏ mây, sổ khám BHYT hồng & khay dấu",
+      "enName": "Glass Desk Mat w/ Phone List, Rattan-Basket Teapot & Pink BHYT Booklets",
+      "era": "1995-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_VN2005ClinicalOffice",
+      "subPart": "DoctorDeskGlassMatAndTea",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_VN2005ClinicalOffice.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/05_Admin_Archive_Office/05B_Desks_Seating_And_Offices/LIB-ADMN-034_DoctorDeskGlassMatAndTea.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ADMN-034.png",
+      "mountType": "Tabletop",
+      "defaultLayer": "ReportBOnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Clinic",
+        "NurseStation",
+        "DoctorOffice",
+        "AdminOffice"
+      ],
+      "researchRefs": [
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Chi tiết mặt bàn bác sĩ/trạm trực không thể thiếu của bệnh viện Việt Nam 2005 (đặt trên mặt bàn +0,882 m).",
+      "measuredSizeMeters": [
+        0.9,
+        0.238,
+        0.465
+      ],
+      "triangleCount": 800,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005ClinicalOffice.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
+    },
+    {
+      "libId": "LIB-ADMN-035",
+      "categoryCode": "LIB-ADMN",
+      "categoryFolder": "05_Admin_Archive_Office",
+      "subFamilyCode": "05B",
+      "subFamilyFolder": "05B_Desks_Seating_And_Offices",
+      "subFamilyViName": "Bàn ghế làm việc & Văn phòng",
+      "subFamilyEnName": "Office Desks, Seating & Cabinets",
+      "viName": "Bộ ấm chén sứ hoa xanh tiếp khách, hộp chè & lọ hoa bàn Giám đốc/Hội trường",
+      "enName": "Vietnamese Floral Porcelain Guest Tea Set & Table Vase",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_VN2005ClinicalOffice",
+      "subPart": "CeramicTeaSetGuestTable",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_VN2005ClinicalOffice.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/05_Admin_Archive_Office/05B_Desks_Seating_And_Offices/LIB-ADMN-035_CeramicTeaSetGuestTable.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ADMN-035.png",
+      "mountType": "Tabletop",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "DirectorOffice",
+        "BriefingHall",
+        "AdminOffice"
+      ],
+      "researchRefs": [
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Khay gỗ, ấm tích 6 chén sứ hoa văn xanh cổ điển, hộp chè và lọ hoa bàn tiếp khách lãnh đạo.",
+      "measuredSizeMeters": [
+        0.5,
+        0.255,
+        0.322
+      ],
+      "triangleCount": 1444,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005ClinicalOffice.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
     }
   ]
 }

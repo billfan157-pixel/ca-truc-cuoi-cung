@@ -54,6 +54,10 @@ namespace CTCC
         private AudioSource fallbackVoice;
         private AudioSource musicSource;
         private AudioSource activeVoice;
+        private AudioLowPassFilter activeVoiceFilter;
+        private float voiceCutoffTarget = 22000f;
+        private float voiceOcclusionGain = 1f;
+        private float nextVoiceOccCheck;
         private bool voiceInWorld;
         private CharacterActor activeSpeaker;
         private EnvironmentalAudio ambience;
@@ -192,12 +196,17 @@ namespace CTCC
         {
             if (activeVoice != null)
                 activeVoice.Stop();
+            if (activeVoiceFilter != null)
+                activeVoiceFilter.cutoffFrequency = 22000f;
             if (activeSpeaker != null)
             {
                 activeSpeaker.EndSpeech();
                 activeSpeaker = null;
             }
             activeVoice = null;
+            activeVoiceFilter = null;
+            voiceCutoffTarget = 22000f;
+            voiceOcclusionGain = 1f;
             voiceInWorld = false;
             ambience?.SetVoiceDucking(false);
             activeRoutine = null;
@@ -308,6 +317,21 @@ namespace CTCC
                 activeVoice = spatialAnchor != null ? spatialAnchor : fallbackVoice;
                 voiceInWorld = spatialAnchor != null;
                 activeVoice.clip = clip;
+                if (voiceInWorld)
+                {
+                    EnvironmentalAudio.ApplyNaturalRolloff(activeVoice);
+                    activeVoiceFilter = activeVoice.gameObject.GetComponent<AudioLowPassFilter>();
+                    if (activeVoiceFilter == null)
+                        activeVoiceFilter = activeVoice.gameObject.AddComponent<AudioLowPassFilter>();
+                    activeVoiceFilter.cutoffFrequency = 22000f;
+                    nextVoiceOccCheck = 0f;
+                }
+                else
+                {
+                    activeVoiceFilter = null;
+                }
+                voiceCutoffTarget = 22000f;
+                voiceOcclusionGain = 1f;
                 ApplyVoiceMix();
                 activeVoice.Play();
                 OnVoicePlayedForCapture?.Invoke(lineId, clip.name, clip.length);
@@ -331,6 +355,8 @@ namespace CTCC
                 yield return null;
                 if (paused) continue;
                 remaining -= Time.captureFramerate > 0 ? Time.deltaTime : Time.unscaledDeltaTime;
+                if (Time.captureFramerate > 0 && activeSpeaker != null && activeSpeaker.ActiveLineId != null)
+                    activeSpeaker.ForceSpeechTime(activeSpeaker.ActiveLineId, duration - remaining);
                 if (Time.captureFramerate == 0 && activeVoice != null && !activeVoice.isPlaying && remaining < 0.5f)
                     break;
             }
@@ -341,10 +367,50 @@ namespace CTCC
         {
             if (activeVoice == null) return false;
             activeVoice.spatialBlend = voiceInWorld && !monoAudio ? 1f : 0f;
-            activeVoice.reverbZoneMix = voiceInWorld && !monoAudio ? 0.32f : 0f;
-            float distance = voiceInWorld ? EnvironmentalAudio.DistanceGain(activeVoice, ambience != null ? ambience.Listener : null) : 1f;
-            activeVoice.volume = voiceVolume * (monoAudio ? distance : 1f);
-            bool audible = !paused && activeVoice.isPlaying && voiceVolume * distance > 0.025f;
+            Transform ear = ambience != null ? ambience.Listener : null;
+            float distMeters = voiceInWorld && ear != null
+                ? Vector3.Distance(ear.position, activeVoice.transform.position)
+                : 0f;
+            if (voiceInWorld && !monoAudio)
+                activeVoice.reverbZoneMix = Mathf.Lerp(0.12f, 0.44f, Mathf.InverseLerp(1.0f, 10.5f, distMeters));
+            else
+                activeVoice.reverbZoneMix = 0f;
+
+            // DEC-AUDIO-AAA-02: 10 Hz physical acoustic occlusion on spatial NPC VO (glass booth vs solid wall)
+            if (voiceInWorld && activeVoiceFilter != null && ambience != null && ear != null)
+            {
+                if (Time.unscaledTime >= nextVoiceOccCheck)
+                {
+                    nextVoiceOccCheck = Time.unscaledTime + 0.10f;
+                    float occ = ambience.ComputeWorldOcclusion(activeVoice.transform.position, out bool throughGlass);
+                    if (occ <= 0.01f)
+                    {
+                        voiceCutoffTarget = Mathf.Lerp(22000f, 12500f, Mathf.InverseLerp(6f, 22f, distMeters));
+                        voiceOcclusionGain = 1.0f;
+                    }
+                    else if (throughGlass)
+                    {
+                        // Reception counter glass keeps Vietnamese speech crisp & intelligible while feeling genuinely glazed
+                        voiceCutoffTarget = Mathf.Lerp(4200f, 2950f, occ);
+                        voiceOcclusionGain = Mathf.Lerp(0.90f, 0.78f, occ);
+                    }
+                    else
+                    {
+                        // Solid corridor wall/doorway muffles cleanly without losing comprehension
+                        voiceCutoffTarget = Mathf.Lerp(3800f, 1900f, occ);
+                        voiceOcclusionGain = Mathf.Lerp(0.84f, 0.58f, occ);
+                    }
+                }
+                activeVoiceFilter.cutoffFrequency = Mathf.MoveTowards(
+                    activeVoiceFilter.cutoffFrequency, voiceCutoffTarget, Time.unscaledDeltaTime * 9000f);
+            }
+
+            float distance = voiceInWorld ? EnvironmentalAudio.DistanceGain(activeVoice, ear) : 1f;
+            float voBusGain = ambience != null
+                ? ambience.Mixer.GetBusGain(AudioBusKind.DialogueVo)
+                : HospitalAudioMixer.SliderToPerceptualGain(voiceVolume);
+            activeVoice.volume = Mathf.Clamp01(voBusGain * (monoAudio ? distance : 1f) * voiceOcclusionGain);
+            bool audible = !paused && activeVoice.isPlaying && voBusGain * distance > 0.025f;
             ambience?.SetVoiceDucking(audible);
             return audible;
         }
@@ -353,7 +419,10 @@ namespace CTCC
         {
             bool audible = ApplyVoiceMix();
             if (musicSource == null || paused) return;
-            float goal = musicTarget * musicVolume * (audible ? 0.71f : 1f);
+            float musicBusGain = ambience != null
+                ? ambience.Mixer.GetBusGain(AudioBusKind.Music)
+                : HospitalAudioMixer.SliderToPerceptualGain(musicVolume) * (audible ? 0.58f : 1f);
+            float goal = Mathf.Clamp01(musicTarget * musicBusGain);
             musicSource.volume = Mathf.MoveTowards(musicSource.volume, goal, Time.unscaledDeltaTime * 0.25f);
             if (goal <= 0.001f && musicSource.volume <= 0.001f && musicSource.isPlaying)
                 musicSource.Stop();

@@ -506,6 +506,12 @@ namespace CTCC
             TickDirector(dt, forceTick: false);
         }
 
+        private static float SmoothThreshold(float edge0, float edge1, float x)
+        {
+            float t = Mathf.Clamp01((x - edge0) / Mathf.Max(0.0001f, edge1 - edge0));
+            return t * t * (3f - 2f * t);
+        }
+
         private void TickDirector(float dt, bool forceTick)
         {
             var state = stateGetter?.Invoke();
@@ -601,8 +607,8 @@ namespace CTCC
             }
             else if (layerR && state.Happened("CH01-T08") && !state.Happened("CH01-T10"))
             {
-                // Post-collapse courtyard isolation (B07/B08)
-                targetDarkness = 0.34f;
+                // Post-collapse courtyard isolation (B07/B08) — heightened entrapment weight after the gate slams shut
+                targetDarkness = state.Happened("CH01-T09") ? 0.42f : 0.34f;
             }
             DarknessExposure01 = Mathf.MoveTowards(DarknessExposure01, targetDarkness, dt * 0.42f);
 
@@ -625,15 +631,24 @@ namespace CTCC
                     targetUnreality = Mathf.Max(targetUnreality, 0.36f);
                 if (distortion >= 1 && feet.x > 6.2f && feet.z > 1.5f && feet.z < 8.5f)
                     targetUnreality = Mathf.Max(targetUnreality, 0.58f);
+                else if (state.chapter == "CH01" && state.f101.current == FormStatus.Pending &&
+                         feet.x > 6.2f && feet.z > 1.5f && feet.z < 8.5f)
+                {
+                    // Subtle escalating clinical unease inside Room 101 as Minh uncovers Bed 4's contradiction before signing F101
+                    bool hasObsA = state.Observed(ObservationRegistry.Bed4Traces);
+                    bool hasObsB = state.Observed(ObservationRegistry.Bed4Card);
+                    if (hasObsA && hasObsB) targetUnreality = Mathf.Max(targetUnreality, 0.36f);
+                    else if (hasObsA || hasObsB) targetUnreality = Mathf.Max(targetUnreality, 0.26f);
+                }
             }
             else if (state.layer == Reality.M)
             {
                 targetUnreality = Mathf.Max(targetUnreality, 0.42f);
             }
-            else if (Wr05ExitBoundaryFilter.IsActive(state) && feet.z < -14f)
+            else if (Wr05ExitBoundaryFilter.IsActive(state) && feet.z < -13.5f)
             {
                 // Existential entrapment near outer gate post-T09
-                targetUnreality = Mathf.Max(targetUnreality, 0.46f);
+                targetUnreality = Mathf.Max(targetUnreality, 0.54f);
             }
             Unreality01 = Mathf.MoveTowards(Unreality01, Mathf.Clamp01(targetUnreality), dt * 0.35f);
 
@@ -705,34 +720,44 @@ namespace CTCC
             // 7. Somatic hand tremor & cardiac phase (zero motion in ReducedMotion!)
             float staminaExertion = 1f - player.StaminaRatio;
             float somaticDrive = Mathf.Clamp01(Mathf.Max(Tension01 * 0.85f, Aftermath01 * 0.72f, aiThreatLevel) * (1f - EmotionalStillness01 * 0.8f));
-            HandTremor01 = reduced ? 0f : Mathf.SmoothStep(0.32f, 0.92f, somaticDrive);
+            HandTremor01 = reduced ? 0f : SmoothThreshold(0.32f, 0.92f, somaticDrive);
 
             float heartHz = Mathf.Lerp(0.95f, 1.52f, somaticDrive);
             heartBeatPhase = (heartBeatPhase + dt * heartHz * Mathf.PI * 2f) % (Mathf.PI * 2f);
             float pulseWave = reduced ? 0f : Mathf.Pow(Mathf.Max(0f, Mathf.Sin(heartBeatPhase)), 4f) * somaticDrive;
 
-            // 8. Drive 48 kHz layered horror audio beds (100% muted cleanly during modals except decision anxiety!)
-            float audioPresence = (suppressed && !inDecisionModal) ? 0.18f : 1f;
-            float infrasound = Mathf.SmoothStep(0.16f, 0.88f, Mathf.Max(Tension01, DarknessExposure01 * 0.65f)) * (1f - EmotionalStillness01 * 0.75f) * audioPresence;
-            float fluorStrain = layerB ? Mathf.SmoothStep(0.18f, 0.85f, Unreality01 + (distortion >= 1 ? 0.15f : 0f)) * audioPresence : 0f;
-            float heartGain = Mathf.SmoothStep(0.42f, 0.94f, somaticDrive) * (1f - EmotionalStillness01) * audioPresence;
+            // 8. Drive 48 kHz layered horror audio beds with DEC-AUDIO-AAA-02 A.L.I.V.E. anti-fatigue threshold gating:
+            //    Uses true SmoothThreshold(edge0, edge1, x) (fixing legacy Unity Mathf.SmoothStep output-range bug that kept
+            //    HeartPulse/BreathTense/BreathSlow/Infrasound permanently droning at 16%-52% even during calm exploration!).
+            float audioPresence = (suppressed && !inDecisionModal) ? 0.14f : 1f;
+            // Infrasound stays 0 during calm torch-lit/exterior exploration; gently enters in pitch darkness (torch OFF) or real tension/aftermath.
+            float infraDrive = Mathf.Max(Tension01, DarknessExposure01 * 0.65f, Aftermath01 * 0.72f);
+            float infrasound = SmoothThreshold(0.20f, 0.82f, infraDrive) * (1f - EmotionalStillness01 * 0.82f) * audioPresence;
+            // Fluorescent strain in Layer B only manifests near uncanny anomalies or AS-05 distortion (D_zone >= 1), never in clean B rooms.
+            float fluorStrain = (layerB && (distortion >= 1 || Unreality01 >= 0.34f))
+                ? SmoothThreshold(0.32f, 0.90f, Unreality01 + (distortion >= 1 ? 0.14f : 0f)) * audioPresence
+                : 0f;
+            // Heart pulse only enters under genuine somatic arousal (> 0.45) or breath-holding stealth.
+            float heartGain = SmoothThreshold(0.45f, 0.92f, somaticDrive) * (1f - EmotionalStillness01) * audioPresence;
             float heartPitch = Mathf.Lerp(0.88f, 1.38f, somaticDrive);
             bool holdingBreath = player != null && player.IsHoldingBreath;
             bool catchingBreath = player != null && player.IsCatchingBreath;
+            // Slow breath NEVER fires merely from walking in a dark room; strictly gated on real tension, decision anxiety, or post-scare aftermath!
+            float calmBreathDrive = Mathf.Max(Tension01, DecisionAnxiety01, Aftermath01 * 0.85f);
             float breathSlow = holdingBreath
                 ? 0f
-                : Mathf.SmoothStep(0.24f, 0.72f, Mathf.Max(DarknessExposure01 * 0.75f, DecisionAnxiety01, Tension01 * 0.75f))
-                  * (1f - Mathf.SmoothStep(0.55f, 0.85f, Mathf.Max(somaticDrive, staminaExertion))) * audioPresence;
+                : SmoothThreshold(0.42f, 0.84f, calmBreathDrive)
+                  * (1f - SmoothThreshold(0.58f, 0.88f, Mathf.Max(somaticDrive, staminaExertion))) * audioPresence;
             float breathTense = holdingBreath
                 ? 0f
                 : Mathf.Max(
-                    Mathf.SmoothStep(0.52f, 0.95f, Mathf.Max(somaticDrive, staminaExertion * 0.92f)) * (1f - EmotionalStillness01 * 0.85f),
-                    catchingBreath ? 0.74f : 0f) * audioPresence;
+                    SmoothThreshold(0.54f, 0.94f, Mathf.Max(somaticDrive, staminaExertion * 0.94f)) * (1f - EmotionalStillness01 * 0.88f),
+                    catchingBreath ? 0.68f : 0f) * audioPresence;
             if (holdingBreath)
-                heartGain = Mathf.Clamp01(heartGain + 0.14f * audioPresence);
+                heartGain = Mathf.Clamp01(heartGain + 0.16f * audioPresence);
             float eegHum = Mathf.Clamp01(
                 (pendingDecisionBranch == FormStatus.Affirmed ? DecisionAnxiety01 * 0.82f : 0f) +
-                (layerB && distortion >= 1 ? Mathf.Clamp01(0.18f + distortion * 0.14f) * Unreality01 : 0f)) * audioPresence;
+                (layerB && distortion >= 1 ? Mathf.Clamp01(0.14f + distortion * 0.12f) * SmoothThreshold(0.35f, 0.90f, Unreality01) : 0f)) * audioPresence;
             float roomCompression = Mathf.Clamp01(
                 (deadAirTimer > 0f ? 0.78f : 0f) +
                 (holdingBreath ? 0.22f : 0f) +
@@ -750,6 +775,17 @@ namespace CTCC
                 eegHum,
                 roomCompression);
             audioBus?.SetHorrorMix(CurrentAudioMix);
+
+            // DEC-AUDIO-AAA-02: Continuous context-driven studio Mix Snapshot selection
+            AudioMixSnapshot targetSnapshot;
+            if (deadAirTimer > 0f) targetSnapshot = AudioMixSnapshot.PreScareDeadAir;
+            else if (PacingPhase == HorrorPacingPhase.Peak || aiThreatLevel >= 0.70f) targetSnapshot = AudioMixSnapshot.PeakThreat;
+            else if (state.layer == Reality.M) targetSnapshot = AudioMixSnapshot.MemoryVignetteM;
+            else if (suppressed && !inDecisionModal) targetSnapshot = AudioMixSnapshot.CloseInspectionUi;
+            else if (player != null && player.FocusBlend01 > 0.35f) targetSnapshot = AudioMixSnapshot.FocusedListening;
+            else if (layerB) targetSnapshot = AudioMixSnapshot.InstitutionalOrderB;
+            else targetSnapshot = AudioMixSnapshot.ExploreAbandonedR;
+            audioBus?.SetMixSnapshot(targetSnapshot);
 
             // DEC-V43-AUDIO-UX-ID-01: Adaptive Vietnamese Minimal OST Conductor (Silence-first!)
             // Solitude breathes gently in lonely R valleys; Firewall weaves subtly under Layer B / archive tension;
@@ -778,11 +814,11 @@ namespace CTCC
                 return;
             }
             float vig = Mathf.Clamp01(
-                Mathf.SmoothStep(0.22f, 0.95f, Tension01) * 0.62f +
+                SmoothThreshold(0.22f, 0.95f, Tension01) * 0.62f +
                 Aftermath01 * 0.24f +
                 DecisionAnxiety01 * 0.22f);
             float desat = Mathf.Clamp01(
-                Mathf.SmoothStep(0.30f, 0.95f, Mathf.Max(Tension01, Unreality01 * 0.85f)) * 0.72f);
+                SmoothThreshold(0.30f, 0.95f, Mathf.Max(Tension01, Unreality01 * 0.85f)) * 0.72f);
             float creep = Mathf.Clamp01(
                 DarknessExposure01 * 0.58f +
                 Aftermath01 * 0.38f) * (1f - EmotionalStillness01 * 0.7f);

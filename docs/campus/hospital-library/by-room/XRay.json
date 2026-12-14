@@ -1,6 +1,6 @@
 {
   "roomType": "XRay",
-  "itemCount": 7,
+  "itemCount": 8,
   "presetCount": 0,
   "recommendedPresets": [],
   "items": [
@@ -205,6 +205,46 @@
       "triangleCount": 328,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_PROP_OutpatientExamSet.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_campus_v2_equipment.py"
+    },
+    {
+      "libId": "LIB-CLIN-034",
+      "categoryCode": "LIB-CLIN",
+      "categoryFolder": "02_Clinical_Equipment",
+      "subFamilyCode": "02A",
+      "subFamilyFolder": "02A_Radiology_And_Darkroom",
+      "subFamilyViName": "Chẩn đoán hình ảnh & Buồng tối",
+      "subFamilyEnName": "Radiology, X-Ray & Darkroom",
+      "viName": "Hộp đèn đọc phim X-Quang 4 khoang gắn tường phòng giao ban",
+      "enName": "4-Bay Wall-Mounted Clinical Briefing X-Ray Viewbox",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_MainBlockClinical",
+      "subPart": "FourBayXRayViewbox",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_MainBlockClinical.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/02_Clinical_Equipment/02A_Radiology_And_Darkroom/LIB-CLIN-034_FourBayXRayViewbox.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-CLIN-034.png",
+      "mountType": "Wall",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "BriefingHall",
+        "DoctorOffice",
+        "XRay"
+      ],
+      "researchRefs": [
+        "R96"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Kẹp 4 phim X-Quang phổi & chấn thương chiếu sáng nền phục vụ giao ban chuyên môn sáng.",
+      "measuredSizeMeters": [
+        1.54,
+        0.56,
+        0.138
+      ],
+      "triangleCount": 1300,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockClinical.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
     },
     {
       "libId": "LIB-MEP-008",

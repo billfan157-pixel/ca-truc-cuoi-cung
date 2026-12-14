@@ -1,6 +1,6 @@
 {
   "roomType": "Surgery",
-  "itemCount": 26,
+  "itemCount": 27,
   "presetCount": 1,
   "recommendedPresets": [
     {
@@ -822,6 +822,48 @@
       "triangleCount": 4615,
       "sourceBlend": "ArtSource/Blender/WorldRealism/CTCC_PROP_InstrumentTrolley.blend",
       "generatorScript": "tools/blender_assets/build_m2_props.py"
+    },
+    {
+      "libId": "LIB-CLIN-032",
+      "categoryCode": "LIB-CLIN",
+      "categoryFolder": "02_Clinical_Equipment",
+      "subFamilyCode": "02E",
+      "subFamilyFolder": "02E_Laboratory_And_Pharmacy",
+      "subFamilyViName": "Xét nghiệm & Dược phẩm",
+      "subFamilyEnName": "Clinical Laboratory & Pharmacy",
+      "viName": "Tủ thuốc trực khoa 2 tầng kính kèm hộc khóa đôi Độc A–B / Hướng thần",
+      "enName": "Standing Ward Duty Medicine Cupboard w/ Double-Locked Poison A-B Box",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_MainBlockClinical",
+      "subPart": "WardMedicineCupboard",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_MainBlockClinical.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/02_Clinical_Equipment/02E_Laboratory_And_Pharmacy/LIB-CLIN-032_WardMedicineCupboard.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-CLIN-032.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "SolidBox",
+      "recommendedClearanceM": 0.8,
+      "roomTypes": [
+        "NurseStation",
+        "InjectionRoom",
+        "Surgery",
+        "Clinic"
+      ],
+      "researchRefs": [
+        "R96",
+        "R97"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Tuân thủ QĐ 1895/1997/QĐ-BYT: tầng trên kính xếp khay ống tiêm/dịch truyền, tầng dưới khoá đôi thuốc Độc A–B & hộp chống sốc.",
+      "measuredSizeMeters": [
+        1.0,
+        1.82,
+        0.465
+      ],
+      "triangleCount": 3788,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockClinical.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
     },
     {
       "libId": "LIB-HYGN-001",

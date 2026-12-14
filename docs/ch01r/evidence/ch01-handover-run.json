@@ -1,0 +1,90 @@
+{
+  "identifier": "CH01-HANDOVER",
+  "date": "2026-12-13",
+  "head": "ae9ae4ec673565688a5e06df9ccc8ab275704ad9",
+  "dirtyTree": true,
+  "decision": "DEC-CH01-HANDOVER-01",
+  "tasks": [
+    "TASK007-A",
+    "TASK007-B",
+    "TASK007-C",
+    "TASK009-C",
+    "TASK010"
+  ],
+  "platform": "Windows x64, D3D11 High, 1920x1080, Intel Arc",
+  "editor": "6000.3.28f1",
+  "packaging": "Unity Roslyn Player assembly built against the existing project Player response file. Reused Windows player, serialized scenes and light probes from CH01-UX. No new Editor scene or lighting bake.",
+  "baseAssembly": "6ca09dc273e2b247ac997a08fc163f8f8aba514d4750703d7644641ffa008d32",
+  "assembly": "afef1065f8ca47de98ce9d7b7ad10df99e5b9cc8dae636d0317d7c6c6077b55a",
+  "reusedExe": "fbd073ca59c4918edbc6704f5393cf59021173af11714c00db4212c50117492b",
+  "modifiedRuntimeSHA256": {
+    "Casework.cs": "67333062584853480f782af19f3f10e0a69902f264da20f5d5f239c162b9deb2",
+    "HandoverReview.cs": "8c0da7f94acd5bdd9358548b160223a8ff502d16672644960451bebe31055747",
+    "HandoverReview.cs.meta": "6cafde6ca8728afb47ca4ebe1d63d7837bd47cf130400d4ae882d506f8d63296",
+    "HospitalGame.cs": "f49e1e9113e52cc122a87f8a6780034820d89ff4b84aa09ac4159d8dd83bd23d",
+    "HospitalGame.Handover.cs": "2083763225d8fbc7227683f2d24f2e37f35842906104d33237c4fd670b1ce568",
+    "HospitalGame.Handover.cs.meta": "9348c46f76ff15333963b28f5c09af68986d4c711706b9c2a1ef738430012a68",
+    "HospitalGame.HandoverPaper.cs": "44e686374a7bcda6ff9e66ad4cdca8b580c6ebbe3467c11d49391f87e6b44f8d",
+    "HospitalGame.HandoverPaper.cs.meta": "93968c2a94484e8111b3370b31ce6b7b0ec35b77c969aa5c84dcbd6b8becb2f9",
+    "HospitalGame.InputQA.cs": "ac7c755192e880a961209228422cea66054e40cbd2d43172480ced7167ecc6d6",
+    "HospitalGame.Pages.cs": "60316ba555f0a6684742b8a817b49749bb29d01a5b2b6a40715cacb2bc0d096b",
+    "HospitalGame.QA.cs": "0fff22944e25c80da2b7efb0cf2e8c88c0dd655f4b184966d0dd387f206deba1",
+    "HospitalGame.World.cs": "7664ba23821db53cec6279ab927375a3e1f07c4f20b2315db9efda24c3ad939d",
+    "HospitalScene.cs": "29ffc20e256f0e799e7ee7640a685629b6ef698d3dd8cd15046f38c633752403",
+    "HospitalUI.cs": "ffd3483cf8468ecd252ef1d70c7b3b194ff5c058846ebf748ee59389259e69e2",
+    "HospitalUI.Handover.cs": "9b088a90b78e431dac8ca52f5d33aaf374561c7f65cd0c4943ef307133d872e0",
+    "HospitalUI.Handover.cs.meta": "d6650c675d0145cd482eebab4f8b3ad988df9075e2877413eeef231e9c25b385",
+    "HospitalUI.MinimalHud.cs": "e55a96140b07662d2b0f5f1d93aa3022d5a12da6bdbb68600bd85fda5a462785"
+  },
+  "qa": {
+    "module": {
+      "status": "PASS",
+      "sha256": "c7ae8d592aea1f43d1611f15f6aa435230a84fddc5eb74cf51cd1febc64e4a0f",
+      "lines": 53
+    },
+    "input": {
+      "status": "PASS",
+      "sha256": "72dabee2f2255242870aeb22623d161249cdfbd9f0727707f63a15d7a024422a",
+      "lines": 20
+    },
+    "old-slot": {
+      "status": "PASS",
+      "sha256": "257f6d95f947e9bbf5444200ba725d56a29881b5641c88dffa3168286f919fea",
+      "lines": 2
+    },
+    "signed": {
+      "status": "PASS",
+      "sha256": "01cf88ea6258b14f51b5dbbb3eb5deaeaa10c59e16bae10f990b6de730b2ff43",
+      "lines": 3
+    },
+    "years": {
+      "status": "PASS",
+      "sha256": "38e3ddf894e352f6b689f85c3f7000ce450f582c1b2b90e9cc44c7876f1fd5d6",
+      "lines": 3
+    }
+  },
+  "scope": [
+    "Scripted input, synthetic key events and controlled aim, real Windows Player. CH01 route C traverses the route without teleporting.",
+    "Restored v7 at T09 A to B r2 and CP02 C from isolated copies. No real save writes.",
+    "CH02 fixture restores CP04 with a selected question. Uses test positioning to check permission to see documents before and after acquisition and then opens G02 via normal identification.",
+    "Module run 0f22f948eefe failed on a pre-existing dimming assertion. The final test measures the original regional tube intensity at a stable frame for all three decisions and reload. Scene multipliers unchanged.",
+    "No fresh Editor build, no performance claim, no new human playtest or specialist sign-off."
+  ],
+  "toolReferences": [
+    "Unity 6000.3 SceneManager.LoadScene",
+    "Unity 6000.3 Application.runInBackground",
+    "using-unity / craft-game-floors / playable-loop.md, visual-scorecard.md",
+    "using-unity / unity-cli / common-workflows.md, build-run-test.md"
+  ],
+  "saveSchema": 7,
+  "legacySlotUnchanged": true,
+  "dialogueJsonSHA256": "724ad865c30e0f92045778f7d6194b154b3d608e8e68b0949b27ba0c74520a24",
+  "capturesSHA256": {
+    "ward": "ea4141b38d2ca6257ee18a277fee4b24935dc24d55607fa8996db6126a1be793",
+    "desk": "0ffef9da534cb9a679596cbf6071debe86ff53f43a4efc74feb8d43ba53d1cbf",
+    "direction": "6aba180788bb18a0ef26cbb54a0e0c6cfe6d6ec3db4b0354781c5b9f14660c52",
+    "ledger": "88f41595ab3658372d47db566613d0ae3d8a4cb1de719c2be32966e4bfb9a0ed",
+    "years": "ec4c1fd21792fe345dbd4457db837d83380dd6db1c0e9dcf5349fc7954840ef1"
+  },
+  "artifactPrefix": "ch01-handover-"
+}

@@ -1,6 +1,6 @@
 {
   "roomType": "Architecture",
-  "itemCount": 50,
+  "itemCount": 61,
   "presetCount": 0,
   "recommendedPresets": [],
   "items": [
@@ -29,7 +29,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -67,7 +68,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -105,7 +107,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -143,7 +146,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -181,7 +185,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -219,7 +224,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -257,7 +263,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -295,7 +302,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -333,7 +341,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -371,7 +380,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -409,7 +419,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -447,7 +458,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -485,7 +497,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -523,7 +536,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -561,7 +575,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -599,7 +614,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -637,7 +653,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -675,7 +692,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -713,7 +731,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -751,7 +770,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -789,7 +809,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -827,7 +848,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -865,7 +887,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -903,7 +926,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -941,7 +965,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -979,7 +1004,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -1017,7 +1043,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -1055,7 +1082,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -1093,7 +1121,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -1131,7 +1160,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -1169,7 +1199,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -1207,7 +1238,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -1245,7 +1277,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -1283,7 +1316,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -1321,7 +1355,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -1359,7 +1394,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -1397,7 +1433,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -1435,7 +1472,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -1473,7 +1511,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -1511,7 +1550,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -1549,7 +1589,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -1587,7 +1628,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -1625,7 +1667,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -1663,7 +1706,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -1701,7 +1745,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -1739,7 +1784,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -1777,7 +1823,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -1815,7 +1862,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -1853,7 +1901,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -1891,7 +1940,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -1903,6 +1953,434 @@
       "triangleCount": 9634,
       "sourceBlend": "ArtSource/Blender/WorldRealism/CTCC_ENV_StreetShophouse.blend",
       "generatorScript": "tools/blender_assets/world_realism/build_exterior_realism_kit.py"
+    },
+    {
+      "libId": "LIB-ARCH-051",
+      "categoryCode": "LIB-ARCH",
+      "categoryFolder": "08_Modular_Architecture",
+      "subFamilyCode": "08A",
+      "subFamilyFolder": "08A_Exterior_Facades_And_Canopies",
+      "subFamilyViName": "Mặt đứng 6 khối, Mái đón & Cầu nối",
+      "subFamilyEnName": "Block Facades, Canopies & Walkways",
+      "viName": "Nhịp cửa sảnh đôi nhôm kính K-A 1987",
+      "enName": "K-A 1987 Double-Leaf Glazed Entrance Portal Bay",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_ENV_MainEntrancePortal_1987",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_ENV_MainEntrancePortal_1987.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/08_Modular_Architecture/08A_Exterior_Facades_And_Canopies/LIB-ARCH-051_ENV_MainEntrancePortal_1987.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ARCH-051.png",
+      "mountType": "Structural",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Architecture"
+      ],
+      "researchRefs": [
+        "R79",
+        "R102"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        4.12,
+        4.0,
+        0.912
+      ],
+      "triangleCount": 4636,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_ENV_MainEntrancePortal_1987.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_hospital_arch_upgrade_kit.py"
+    },
+    {
+      "libId": "LIB-ARCH-052",
+      "categoryCode": "LIB-ARCH",
+      "categoryFolder": "08_Modular_Architecture",
+      "subFamilyCode": "08A",
+      "subFamilyFolder": "08A_Exterior_Facades_And_Canopies",
+      "subFamilyViName": "Mặt đứng 6 khối, Mái đón & Cầu nối",
+      "subFamilyEnName": "Block Facades, Canopies & Walkways",
+      "viName": "Nhịp cửa sảnh đôi nhôm kính K-B/K-C/K-E 2002",
+      "enName": "2002 Clinical Double-Leaf Glazed Entrance Portal Bay",
+      "era": "1998-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_ENV_ClinicEntrancePortal_2002",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_ENV_ClinicEntrancePortal_2002.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/08_Modular_Architecture/08A_Exterior_Facades_And_Canopies/LIB-ARCH-052_ENV_ClinicEntrancePortal_2002.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ARCH-052.png",
+      "mountType": "Structural",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Architecture"
+      ],
+      "researchRefs": [
+        "R79",
+        "R102"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        4.1,
+        4.0,
+        0.91
+      ],
+      "triangleCount": 4676,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_ENV_ClinicEntrancePortal_2002.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_hospital_arch_upgrade_kit.py"
+    },
+    {
+      "libId": "LIB-ARCH-053",
+      "categoryCode": "LIB-ARCH",
+      "categoryFolder": "08_Modular_Architecture",
+      "subFamilyCode": "08A",
+      "subFamilyFolder": "08A_Exterior_Facades_And_Canopies",
+      "subFamilyViName": "Mặt đứng 6 khối, Mái đón & Cầu nối",
+      "subFamilyEnName": "Block Facades, Canopies & Walkways",
+      "viName": "Bậc tam cấp terrazzo & đường dốc xe lăn QCVN 10 (1:12)",
+      "enName": "Hospital Entrance Steps & 1:12 Wheelchair Ramp",
+      "era": "1987-2012",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_HospitalArchKit",
+      "subPart": "WheelchairRampAndSteps",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_HospitalArchKit.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/08_Modular_Architecture/08A_Exterior_Facades_And_Canopies/LIB-ARCH-053_WheelchairRampAndSteps.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ARCH-053.png",
+      "mountType": "ExteriorGround",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Architecture",
+        "Reception"
+      ],
+      "researchRefs": [
+        "R102"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        4.28,
+        1.338,
+        2.39
+      ],
+      "triangleCount": 1656,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_HospitalArchKit.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_hospital_arch_upgrade_kit.py"
+    },
+    {
+      "libId": "LIB-ARCH-054",
+      "categoryCode": "LIB-ARCH",
+      "categoryFolder": "08_Modular_Architecture",
+      "subFamilyCode": "08D",
+      "subFamilyFolder": "08D_Doors_Windows_And_Thresholds",
+      "subFamilyViName": "Cửa bệnh viện, Cửa sổ & Ngưỡng cửa",
+      "subFamilyEnName": "Hospital Doors, Windows & Sills",
+      "viName": "Bộ khung cửa gỗ, ô gió trên & cánh mở phòng lâm sàng",
+      "enName": "Hospital Interior Clinical Door Frame, Transom & Open Leaf",
+      "era": "1987-2012",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_HospitalArchKit",
+      "subPart": "HospitalInteriorDoorSet",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_HospitalArchKit.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/08_Modular_Architecture/08D_Doors_Windows_And_Thresholds/LIB-ARCH-054_HospitalInteriorDoorSet.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ARCH-054.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Architecture",
+        "Ward",
+        "Corridor"
+      ],
+      "researchRefs": [
+        "R95",
+        "R102"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        1.54,
+        2.685,
+        1.095
+      ],
+      "triangleCount": 2636,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_HospitalArchKit.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_hospital_arch_upgrade_kit.py"
+    },
+    {
+      "libId": "LIB-ARCH-055",
+      "categoryCode": "LIB-ARCH",
+      "categoryFolder": "08_Modular_Architecture",
+      "subFamilyCode": "08B",
+      "subFamilyFolder": "08B_Roofs_Chimney_And_Site_Walls",
+      "subFamilyViName": "Mái tôn, Đài nước, Ống khói & Tường",
+      "subFamilyEnName": "Roofs, Water Tower & Site Fences",
+      "viName": "Tum phòng máy thang máy / tum thang bộ trên mái BTCT",
+      "enName": "Rooftop Elevator Machine Room / Stair Headhouse",
+      "era": "1987-2012",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_HospitalArchKit",
+      "subPart": "RoofPenthouseMachineRoom",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_HospitalArchKit.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/08_Modular_Architecture/08B_Roofs_Chimney_And_Site_Walls/LIB-ARCH-055_RoofPenthouseMachineRoom.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ARCH-055.png",
+      "mountType": "ExteriorGround",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Architecture"
+      ],
+      "researchRefs": [
+        "R101",
+        "R104"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        3.44,
+        5.85,
+        3.86
+      ],
+      "triangleCount": 2872,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_HospitalArchKit.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_hospital_arch_upgrade_kit.py"
+    },
+    {
+      "libId": "LIB-ARCH-056",
+      "categoryCode": "LIB-ARCH",
+      "categoryFolder": "08_Modular_Architecture",
+      "subFamilyCode": "08B",
+      "subFamilyFolder": "08B_Roofs_Chimney_And_Site_Walls",
+      "subFamilyViName": "Mái tôn, Đài nước, Ống khói & Tường",
+      "subFamilyEnName": "Roofs, Water Tower & Site Fences",
+      "viName": "Cụm ống đứng thoát nước mưa toàn chiều cao & phễu thu mái",
+      "enName": "Full-Height Galvanized Rainwater Downspout & Collector Hopper",
+      "era": "1987-2012",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_HospitalArchKit",
+      "subPart": "FullHeightDownspoutRun",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_HospitalArchKit.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/08_Modular_Architecture/08B_Roofs_Chimney_And_Site_Walls/LIB-ARCH-056_FullHeightDownspoutRun.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ARCH-056.png",
+      "mountType": "Wall",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Architecture"
+      ],
+      "researchRefs": [
+        "R103"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        0.3,
+        3.987,
+        0.26
+      ],
+      "triangleCount": 704,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_HospitalArchKit.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_hospital_arch_upgrade_kit.py"
+    },
+    {
+      "libId": "LIB-ARCH-057",
+      "categoryCode": "LIB-ARCH",
+      "categoryFolder": "08_Modular_Architecture",
+      "subFamilyCode": "08C",
+      "subFamilyFolder": "08C_Structural_Beams_Arches_And_Rails",
+      "subFamilyViName": "Dầm trần, Vòm, Tay vịn & Lan can",
+      "subFamilyEnName": "Beams, Arches, Handrails & Stairs",
+      "viName": "Tay vịn gỗ lim gắn tường cầu thang bộ (TCVN 4319)",
+      "enName": "Stairwell Wall-Mounted Ironwood Handrail Bay",
+      "era": "1987-2012",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_HospitalArchKit",
+      "subPart": "StairWallHandrailBay",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_HospitalArchKit.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/08_Modular_Architecture/08C_Structural_Beams_Arches_And_Rails/LIB-ARCH-057_StairWallHandrailBay.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ARCH-057.png",
+      "mountType": "Wall",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Architecture",
+        "Corridor"
+      ],
+      "researchRefs": [
+        "R101"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        3.206,
+        0.163,
+        0.123
+      ],
+      "triangleCount": 608,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_HospitalArchKit.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_hospital_arch_upgrade_kit.py"
+    },
+    {
+      "libId": "LIB-ARCH-058",
+      "categoryCode": "LIB-ARCH",
+      "categoryFolder": "08_Modular_Architecture",
+      "subFamilyCode": "08C",
+      "subFamilyFolder": "08C_Structural_Beams_Arches_And_Rails",
+      "subFamilyViName": "Dầm trần, Vòm, Tay vịn & Lan can",
+      "subFamilyEnName": "Beams, Arches, Handrails & Stairs",
+      "viName": "Rãnh thoát nước mưa song gang đúc sân sáng & chân nhà",
+      "enName": "Cast-Iron Slotted Perimeter Stormwater Trench Grate",
+      "era": "1987-2012",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_HospitalArchKit",
+      "subPart": "DrainTrenchGrateBay",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_HospitalArchKit.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/08_Modular_Architecture/08C_Structural_Beams_Arches_And_Rails/LIB-ARCH-058_DrainTrenchGrateBay.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ARCH-058.png",
+      "mountType": "ExteriorGround",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Architecture"
+      ],
+      "researchRefs": [
+        "R103"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        2.0,
+        0.056,
+        0.34
+      ],
+      "triangleCount": 3144,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_HospitalArchKit.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_hospital_arch_upgrade_kit.py"
+    },
+    {
+      "libId": "LIB-ARCH-059",
+      "categoryCode": "LIB-ARCH",
+      "categoryFolder": "08_Modular_Architecture",
+      "subFamilyCode": "08C",
+      "subFamilyFolder": "08C_Structural_Beams_Arches_And_Rails",
+      "subFamilyViName": "Dầm trần, Vòm, Tay vịn & Lan can",
+      "subFamilyEnName": "Beams, Arches, Handrails & Stairs",
+      "viName": "Công-xôn dầm đỡ bê tông cốt thép vát cạnh đỡ sàn vươn",
+      "enName": "Reinforced Concrete Cantilever Corbel Support Bracket",
+      "era": "1987-2012",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_HospitalArchKit",
+      "subPart": "ExteriorCorbelBracket",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_HospitalArchKit.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/08_Modular_Architecture/08C_Structural_Beams_Arches_And_Rails/LIB-ARCH-059_ExteriorCorbelBracket.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ARCH-059.png",
+      "mountType": "Wall",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Architecture"
+      ],
+      "researchRefs": [
+        "R101"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        0.4,
+        0.954,
+        1.85
+      ],
+      "triangleCount": 324,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_HospitalArchKit.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_hospital_arch_upgrade_kit.py"
+    },
+    {
+      "libId": "LIB-ARCH-060",
+      "categoryCode": "LIB-ARCH",
+      "categoryFolder": "08_Modular_Architecture",
+      "subFamilyCode": "08B",
+      "subFamilyFolder": "08B_Roofs_Chimney_And_Site_Walls",
+      "subFamilyViName": "Mái tôn, Đài nước, Ống khói & Tường",
+      "subFamilyEnName": "Roofs, Water Tower & Site Fences",
+      "viName": "Phễu xả tràn tường chắn mái parapet & chụp kẽm thoát mưa",
+      "enName": "Rooftop Parapet Stormwater Scupper & Zinc Hood",
+      "era": "1987-2012",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_HospitalArchKit",
+      "subPart": "RoofParapetScupper",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_HospitalArchKit.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/08_Modular_Architecture/08B_Roofs_Chimney_And_Site_Walls/LIB-ARCH-060_RoofParapetScupper.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ARCH-060.png",
+      "mountType": "Wall",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Architecture"
+      ],
+      "researchRefs": [
+        "R101",
+        "R103"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        0.58,
+        0.44,
+        0.353
+      ],
+      "triangleCount": 432,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_HospitalArchKit.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_hospital_arch_upgrade_kit.py"
+    },
+    {
+      "libId": "LIB-ARCH-061",
+      "categoryCode": "LIB-ARCH",
+      "categoryFolder": "08_Modular_Architecture",
+      "subFamilyCode": "08B",
+      "subFamilyFolder": "08B_Roofs_Chimney_And_Site_Walls",
+      "subFamilyViName": "Mái tôn, Đài nước, Ống khói & Tường",
+      "subFamilyEnName": "Roofs, Water Tower & Site Fences",
+      "viName": "Hệ mái tôn chống nóng khung thép chữ A trên mái bằng BTCT & ăng-ten TV xương cá",
+      "enName": "Vietnamese Tropical Anti-Heat Steel Truss Roof Canopy & Fishbone TV Antenna",
+      "era": "1995-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_VN2005ArchSignage",
+      "subPart": "AntiHeatRoofCanopyTruss",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_VN2005ArchSignage.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/08_Modular_Architecture/08B_Roofs_Chimney_And_Site_Walls/LIB-ARCH-061_AntiHeatRoofCanopyTruss.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ARCH-061.png",
+      "mountType": "ExteriorGround",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Architecture",
+        "Courtyard"
+      ],
+      "researchRefs": [
+        "R105"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Khung kèo thép chữ A lợp tôn xanh chống nắng nóng tầng áp mái đặc trưng bệnh viện Việt Nam 2005, kèm ăng-ten UHF/VHF.",
+      "measuredSizeMeters": [
+        8.333,
+        4.33,
+        6.104
+      ],
+      "triangleCount": 3120,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005ArchSignage.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
-  "schemaVersion": "2.0.0",
-  "decisionRef": "DEC-WORLD-08",
+  "schemaVersion": "2.4.0",
+  "decisionRef": "DEC-WORLD-08 / DEC-WORLD-09 / DEC-WORLD-11 / DEC-WORLD-12 / DEC-WORLD-13",
   "project": "Ca trực cuối cùng — Bệnh viện Đa khoa An Sinh (1987–2012)",
   "managementDirectories": {
     "unityPrefabLibrary": "Prototype/Assets/CTCC/Art/Library/",
@@ -21,17 +21,17 @@
     "layerContract": "PermanentRB swaps paired B (2005) <-> R (2012) Cycles PBR; ReportBOnly active in B; RealROnly active in R."
   },
   "summary": {
-    "reusableLibraryItems": 228,
-    "measuredItems": 228,
-    "roomDressingPresets": 10,
+    "reusableLibraryItems": 300,
+    "measuredItems": 300,
+    "roomDressingPresets": 14,
     "categories": 8,
-    "itemSubFamilies": 32,
+    "itemSubFamilies": 33,
     "presetSubGroups": 3,
-    "totalSubFolders": 35,
-    "roomArchetypes": 25,
+    "totalSubFolders": 36,
+    "roomArchetypes": 29,
     "governedNonLibraryFbx": 42,
-    "totalCatalogTriangles": 1010605,
-    "averageTrianglesPerItem": 4432.5
+    "totalCatalogTriangles": 1162731,
+    "averageTrianglesPerItem": 3875.8
   },
   "categories": [
     {
@@ -39,9 +39,9 @@
       "folder": "01_Ward_Furniture",
       "viName": "Nội trú & Buồng bệnh",
       "enName": "Inpatient Ward Furniture & Patient Life",
-      "itemCount": 20,
+      "itemCount": 27,
       "subFamilyCount": 4,
-      "totalTriangles": 128395,
+      "totalTriangles": 138641,
       "unityPrefabDir": "Assets/CTCC/Art/Library/01_Ward_Furniture",
       "subFamilies": [
         {
@@ -67,8 +67,8 @@
           "folder": "01C_IV_Curtains_And_Charts",
           "viName": "Truyền dịch, Rèm & Giá bệnh án",
           "enName": "IV Stands, Curtains & Chart Racks",
-          "itemCount": 4,
-          "totalTriangles": 13586,
+          "itemCount": 6,
+          "totalTriangles": 16016,
           "unityPrefabDir": "Assets/CTCC/Art/Library/01_Ward_Furniture/01C_IV_Curtains_And_Charts"
         },
         {
@@ -76,8 +76,8 @@
           "folder": "01D_Patient_Life_And_Care",
           "viName": "Đời sống bệnh nhân & Thăm nuôi",
           "enName": "Patient Life, Care & Seating",
-          "itemCount": 10,
-          "totalTriangles": 15807,
+          "itemCount": 15,
+          "totalTriangles": 23623,
           "unityPrefabDir": "Assets/CTCC/Art/Library/01_Ward_Furniture/01D_Patient_Life_And_Care"
         }
       ]
@@ -87,9 +87,9 @@
       "folder": "02_Clinical_Equipment",
       "viName": "Lâm sàng, Cấp cứu, X-Quang & Xét nghiệm",
       "enName": "Clinical, ER, Imaging & Lab Equipment",
-      "itemCount": 30,
+      "itemCount": 36,
       "subFamilyCount": 5,
-      "totalTriangles": 121824,
+      "totalTriangles": 132542,
       "unityPrefabDir": "Assets/CTCC/Art/Library/02_Clinical_Equipment",
       "subFamilies": [
         {
@@ -97,8 +97,8 @@
           "folder": "02A_Radiology_And_Darkroom",
           "viName": "Chẩn đoán hình ảnh & Buồng tối",
           "enName": "Radiology, X-Ray & Darkroom",
-          "itemCount": 4,
-          "totalTriangles": 10029,
+          "itemCount": 5,
+          "totalTriangles": 11329,
           "unityPrefabDir": "Assets/CTCC/Art/Library/02_Clinical_Equipment/02A_Radiology_And_Darkroom"
         },
         {
@@ -115,8 +115,8 @@
           "folder": "02C_Outpatient_And_Diagnostics",
           "viName": "Phòng khám ngoại trú & Chẩn đoán",
           "enName": "Outpatient Exam & Diagnostics",
-          "itemCount": 7,
-          "totalTriangles": 7664,
+          "itemCount": 8,
+          "totalTriangles": 8452,
           "unityPrefabDir": "Assets/CTCC/Art/Library/02_Clinical_Equipment/02C_Outpatient_And_Diagnostics"
         },
         {
@@ -124,8 +124,8 @@
           "folder": "02D_Treatment_And_Sterilization",
           "viName": "Tiêm truyền, Thủ thuật & Tiệt khuẩn",
           "enName": "Injection, Procedures & Sterilization",
-          "itemCount": 8,
-          "totalTriangles": 19405,
+          "itemCount": 10,
+          "totalTriangles": 21051,
           "unityPrefabDir": "Assets/CTCC/Art/Library/02_Clinical_Equipment/02D_Treatment_And_Sterilization"
         },
         {
@@ -133,8 +133,8 @@
           "folder": "02E_Laboratory_And_Pharmacy",
           "viName": "Xét nghiệm & Dược phẩm",
           "enName": "Clinical Laboratory & Pharmacy",
-          "itemCount": 5,
-          "totalTriangles": 63022,
+          "itemCount": 7,
+          "totalTriangles": 70006,
           "unityPrefabDir": "Assets/CTCC/Art/Library/02_Clinical_Equipment/02E_Laboratory_And_Pharmacy"
         }
       ]
@@ -144,9 +144,9 @@
       "folder": "03_Hygiene_Sanitation",
       "viName": "Vệ sinh, Khử khuẩn & Kiểm soát Nhiễm khuẩn",
       "enName": "Hygiene, Sanitation & Infection Control",
-      "itemCount": 15,
+      "itemCount": 20,
       "subFamilyCount": 3,
-      "totalTriangles": 51051,
+      "totalTriangles": 56555,
       "unityPrefabDir": "Assets/CTCC/Art/Library/03_Hygiene_Sanitation",
       "subFamilies": [
         {
@@ -154,8 +154,8 @@
           "folder": "03A_Handwash_And_Scrub",
           "viName": "Bồn rửa tay & Sát khuẩn tay",
           "enName": "Clinical Sinks & Hand Hygiene",
-          "itemCount": 4,
-          "totalTriangles": 31231,
+          "itemCount": 5,
+          "totalTriangles": 31885,
           "unityPrefabDir": "Assets/CTCC/Art/Library/03_Hygiene_Sanitation/03A_Handwash_And_Scrub"
         },
         {
@@ -163,8 +163,8 @@
           "folder": "03B_Medical_Waste_And_Linen",
           "viName": "Phân loại rác y tế & Đồ vải bẩn",
           "enName": "Medical Waste Sorting & Soiled Linen",
-          "itemCount": 5,
-          "totalTriangles": 8452,
+          "itemCount": 7,
+          "totalTriangles": 10792,
           "unityPrefabDir": "Assets/CTCC/Art/Library/03_Hygiene_Sanitation/03B_Medical_Waste_And_Linen"
         },
         {
@@ -172,8 +172,8 @@
           "folder": "03C_Ward_WC_Water_And_Cleaning",
           "viName": "WC bệnh nhân, Nước uống & Vệ sinh",
           "enName": "Ward WC, Drinking Water & Cleaning",
-          "itemCount": 6,
-          "totalTriangles": 11368,
+          "itemCount": 8,
+          "totalTriangles": 13878,
           "unityPrefabDir": "Assets/CTCC/Art/Library/03_Hygiene_Sanitation/03C_Ward_WC_Water_And_Cleaning"
         }
       ]
@@ -183,9 +183,9 @@
       "folder": "04_MEP_Signage_Safety",
       "viName": "Cơ điện (MEP), Khí y tế, PCCC & Biển báo",
       "enName": "MEP, Medical Gas, Fire Safety & Signage",
-      "itemCount": 32,
+      "itemCount": 50,
       "subFamilyCount": 4,
-      "totalTriangles": 52666,
+      "totalTriangles": 66526,
       "unityPrefabDir": "Assets/CTCC/Art/Library/04_MEP_Signage_Safety",
       "subFamilies": [
         {
@@ -193,8 +193,8 @@
           "folder": "04A_Medical_Gas_And_Power",
           "viName": "Khí y tế, Điện nguồn & Máng cáp",
           "enName": "Medical Gas Headwalls & Electrical",
-          "itemCount": 8,
-          "totalTriangles": 14738,
+          "itemCount": 12,
+          "totalTriangles": 19594,
           "unityPrefabDir": "Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04A_Medical_Gas_And_Power"
         },
         {
@@ -202,8 +202,8 @@
           "folder": "04B_HVAC_Lighting_And_Plumbing",
           "viName": "Điều hòa, Chiếu sáng, Quạt & Bơm",
           "enName": "HVAC, Lighting, Fans & Pumps",
-          "itemCount": 9,
-          "totalTriangles": 17692,
+          "itemCount": 12,
+          "totalTriangles": 21954,
           "unityPrefabDir": "Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04B_HVAC_Lighting_And_Plumbing"
         },
         {
@@ -211,8 +211,8 @@
           "folder": "04C_Fire_Safety_And_PA",
           "viName": "PCCC, Thoát hiểm & Loa phát thanh",
           "enName": "Fire Safety, Exit & PA Audio",
-          "itemCount": 4,
-          "totalTriangles": 12840,
+          "itemCount": 6,
+          "totalTriangles": 14212,
           "unityPrefabDir": "Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04C_Fire_Safety_And_PA"
         },
         {
@@ -220,8 +220,8 @@
           "folder": "04D_Signage_Posters_And_Clocks",
           "viName": "Áp phích BYT, Biển hiệu & Đồng hồ",
           "enName": "MOH Posters, Wayfinding & Clocks",
-          "itemCount": 11,
-          "totalTriangles": 7396,
+          "itemCount": 20,
+          "totalTriangles": 10766,
           "unityPrefabDir": "Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04D_Signage_Posters_And_Clocks"
         }
       ]
@@ -231,9 +231,9 @@
       "folder": "05_Admin_Archive_Office",
       "viName": "Hành chính, Tiếp đón, Lưu trữ & Hội trường",
       "enName": "Administration, Reception, Archive & Hall",
-      "itemCount": 29,
+      "itemCount": 35,
       "subFamilyCount": 4,
-      "totalTriangles": 140416,
+      "totalTriangles": 146274,
       "unityPrefabDir": "Assets/CTCC/Art/Library/05_Admin_Archive_Office",
       "subFamilies": [
         {
@@ -241,8 +241,8 @@
           "folder": "05A_Reception_And_Information",
           "viName": "Quầy tiếp đón, Ghế chờ & Thông tin",
           "enName": "Reception Counters, Waiting & Info",
-          "itemCount": 7,
-          "totalTriangles": 69640,
+          "itemCount": 9,
+          "totalTriangles": 71000,
           "unityPrefabDir": "Assets/CTCC/Art/Library/05_Admin_Archive_Office/05A_Reception_And_Information"
         },
         {
@@ -250,8 +250,8 @@
           "folder": "05B_Desks_Seating_And_Offices",
           "viName": "Bàn ghế làm việc & Văn phòng",
           "enName": "Office Desks, Seating & Cabinets",
-          "itemCount": 12,
-          "totalTriangles": 39720,
+          "itemCount": 16,
+          "totalTriangles": 44218,
           "unityPrefabDir": "Assets/CTCC/Art/Library/05_Admin_Archive_Office/05B_Desks_Seating_And_Offices"
         },
         {
@@ -279,9 +279,9 @@
       "folder": "06_Logistics_Morgue_B1",
       "viName": "Hậu cần, Bếp, Giặt là, Kho & Nhà đại thể",
       "enName": "Logistics Plant, Kitchen, Laundry & Morgue",
-      "itemCount": 18,
+      "itemCount": 19,
       "subFamilyCount": 4,
-      "totalTriangles": 71929,
+      "totalTriangles": 75425,
       "unityPrefabDir": "Assets/CTCC/Art/Library/06_Logistics_Morgue_B1",
       "subFamilies": [
         {
@@ -298,8 +298,8 @@
           "folder": "06B_Kitchen_Laundry_And_Stores",
           "viName": "Bếp ăn, Nhà giặt & Kho vật tư",
           "enName": "Central Kitchen, Laundry & Stores",
-          "itemCount": 7,
-          "totalTriangles": 22208,
+          "itemCount": 8,
+          "totalTriangles": 25704,
           "unityPrefabDir": "Assets/CTCC/Art/Library/06_Logistics_Morgue_B1/06B_Kitchen_Laundry_And_Stores"
         },
         {
@@ -327,9 +327,9 @@
       "folder": "07_Courtyard_Exterior",
       "viName": "Ngoại thất, Sân vườn & Hạ tầng Quần thể",
       "enName": "Courtyard, Landscaping & Site Utilities",
-      "itemCount": 34,
-      "subFamilyCount": 4,
-      "totalTriangles": 180933,
+      "itemCount": 52,
+      "subFamilyCount": 5,
+      "totalTriangles": 258569,
       "unityPrefabDir": "Assets/CTCC/Art/Library/07_Courtyard_Exterior",
       "subFamilies": [
         {
@@ -346,8 +346,8 @@
           "folder": "07B_Site_Utilities_And_Kiosks",
           "viName": "Trạm Oxy, TBA, Căng-tin & Hạ tầng",
           "enName": "O2 Shed, Transformer & Site Utilities",
-          "itemCount": 10,
-          "totalTriangles": 27624,
+          "itemCount": 11,
+          "totalTriangles": 31238,
           "unityPrefabDir": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07B_Site_Utilities_And_Kiosks"
         },
         {
@@ -355,8 +355,8 @@
           "folder": "07C_Landscape_And_Street_Furniture",
           "viName": "Cảnh quan, Ghế đá, Cây & Đèn sân",
           "enName": "Landscaping, Benches & Site Lighting",
-          "itemCount": 15,
-          "totalTriangles": 40593,
+          "itemCount": 16,
+          "totalTriangles": 41093,
           "unityPrefabDir": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07C_Landscape_And_Street_Furniture"
         },
         {
@@ -364,9 +364,18 @@
           "folder": "07D_Campus_Vehicles",
           "viName": "Xe cứu thương & Phương tiện sân viện",
           "enName": "Ambulance & Commuter Vehicles",
-          "itemCount": 2,
-          "totalTriangles": 56104,
+          "itemCount": 5,
+          "totalTriangles": 61000,
           "unityPrefabDir": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07D_Campus_Vehicles"
+        },
+        {
+          "code": "07E",
+          "folder": "07E_Surrounding_Neighborhood",
+          "viName": "Khu phố, Nhà dân & Hạ tầng Ngoài viện",
+          "enName": "Surrounding District, Housing & Street Life",
+          "itemCount": 13,
+          "totalTriangles": 68626,
+          "unityPrefabDir": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07E_Surrounding_Neighborhood"
         }
       ]
     },
@@ -375,9 +384,9 @@
       "folder": "08_Modular_Architecture",
       "viName": "Cấu kiện Kiến trúc Mô-đun Bệnh viện",
       "enName": "Modular Hospital Architectural Kits",
-      "itemCount": 50,
+      "itemCount": 61,
       "subFamilyCount": 4,
-      "totalTriangles": 263391,
+      "totalTriangles": 288199,
       "unityPrefabDir": "Assets/CTCC/Art/Library/08_Modular_Architecture",
       "subFamilies": [
         {
@@ -385,8 +394,8 @@
           "folder": "08A_Exterior_Facades_And_Canopies",
           "viName": "Mặt đứng 6 khối, Mái đón & Cầu nối",
           "enName": "Block Facades, Canopies & Walkways",
-          "itemCount": 15,
-          "totalTriangles": 74913,
+          "itemCount": 18,
+          "totalTriangles": 85881,
           "unityPrefabDir": "Assets/CTCC/Art/Library/08_Modular_Architecture/08A_Exterior_Facades_And_Canopies"
         },
         {
@@ -394,8 +403,8 @@
           "folder": "08B_Roofs_Chimney_And_Site_Walls",
           "viName": "Mái tôn, Đài nước, Ống khói & Tường",
           "enName": "Roofs, Water Tower & Site Fences",
-          "itemCount": 5,
-          "totalTriangles": 21062,
+          "itemCount": 9,
+          "totalTriangles": 28190,
           "unityPrefabDir": "Assets/CTCC/Art/Library/08_Modular_Architecture/08B_Roofs_Chimney_And_Site_Walls"
         },
         {
@@ -403,8 +412,8 @@
           "folder": "08C_Structural_Beams_Arches_And_Rails",
           "viName": "Dầm trần, Vòm, Tay vịn & Lan can",
           "enName": "Beams, Arches, Handrails & Stairs",
-          "itemCount": 14,
-          "totalTriangles": 58114,
+          "itemCount": 17,
+          "totalTriangles": 62190,
           "unityPrefabDir": "Assets/CTCC/Art/Library/08_Modular_Architecture/08C_Structural_Beams_Arches_And_Rails"
         },
         {
@@ -412,8 +421,8 @@
           "folder": "08D_Doors_Windows_And_Thresholds",
           "viName": "Cửa bệnh viện, Cửa sổ & Ngưỡng cửa",
           "enName": "Hospital Doors, Windows & Sills",
-          "itemCount": 16,
-          "totalTriangles": 109302,
+          "itemCount": 17,
+          "totalTriangles": 111938,
           "unityPrefabDir": "Assets/CTCC/Art/Library/08_Modular_Architecture/08D_Doors_Windows_And_Thresholds"
         }
       ]
@@ -425,7 +434,7 @@
       "folder": "09A_Inpatient_And_Outpatient",
       "viName": "Cụm Nội trú, Phòng khám & Điều dưỡng",
       "enName": "Inpatient, Exam & Nursing Presets",
-      "presetCount": 3,
+      "presetCount": 5,
       "unityPrefabDir": "Assets/CTCC/Art/Library/09_Room_Presets/09A_Inpatient_And_Outpatient"
     },
     {
@@ -433,7 +442,7 @@
       "folder": "09B_Emergency_Surgery_And_Lab",
       "viName": "Cụm Cấp cứu, Tiểu phẫu & Xét nghiệm",
       "enName": "ER, Surgery & Lab Presets",
-      "presetCount": 3,
+      "presetCount": 4,
       "unityPrefabDir": "Assets/CTCC/Art/Library/09_Room_Presets/09B_Emergency_Surgery_And_Lab"
     },
     {
@@ -441,7 +450,7 @@
       "folder": "09C_Hygiene_Admin_And_Morgue",
       "viName": "Cụm Vệ sinh, Rác, Hành chính & Nhà xác",
       "enName": "Hygiene, Waste, Admin & Morgue Presets",
-      "presetCount": 4,
+      "presetCount": 5,
       "unityPrefabDir": "Assets/CTCC/Art/Library/09_Room_Presets/09C_Hygiene_Admin_And_Morgue"
     }
   ],
@@ -1238,6 +1247,280 @@
       "triangleCount": 1076,
       "sourceBlend": "ArtSource/Blender/LOC03/CTCC_PROP_CH01CareSupplies.blend",
       "generatorScript": "tools/blender_assets/build_ch01_art.py"
+    },
+    {
+      "libId": "LIB-WARD-021",
+      "categoryCode": "LIB-WARD",
+      "categoryFolder": "01_Ward_Furniture",
+      "subFamilyCode": "01C",
+      "subFamilyFolder": "01C_IV_Curtains_And_Charts",
+      "subFamilyViName": "Truyền dịch, Rèm & Giá bệnh án",
+      "subFamilyEnName": "IV Stands, Curtains & Chart Racks",
+      "viName": "Bảng kẹp phiếu theo dõi mạch – nhiệt – huyết áp chân giường",
+      "enName": "Foot-of-Bed Patient Vitals & Fever Chart Clipboard",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_MainBlockInfra",
+      "subPart": "BedheadVitalsChartBoard",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_MainBlockInfra.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/01_Ward_Furniture/01C_IV_Curtains_And_Charts/LIB-WARD-021_BedheadVitalsChartBoard.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-WARD-021.png",
+      "mountType": "Wall",
+      "defaultLayer": "ReportBOnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward",
+        "ER_Obs"
+      ],
+      "researchRefs": [
+        "R96"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Phiếu mạch–nhiệt–huyết áp mẫu BYT QĐ 1895/1997 (ẩn danh, 0 spoiler), treo ở đầu/chân giường lớp B.",
+      "measuredSizeMeters": [
+        0.28,
+        0.385,
+        0.088
+      ],
+      "triangleCount": 402,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockInfra.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
+    },
+    {
+      "libId": "LIB-WARD-022",
+      "categoryCode": "LIB-WARD",
+      "categoryFolder": "01_Ward_Furniture",
+      "subFamilyCode": "01C",
+      "subFamilyFolder": "01C_IV_Curtains_And_Charts",
+      "subFamilyViName": "Truyền dịch, Rèm & Giá bệnh án",
+      "subFamilyEnName": "IV Stands, Curtains & Chart Racks",
+      "viName": "Khung cọc màn inox 4 góc & màn tuyn trắng bệnh viện VN 2005",
+      "enName": "4-Post Stainless Mosquito-Net Frame & Tucked White Tulle Canopy",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_VN2005WardLife",
+      "subPart": "MosquitoNetBedCanopy",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_VN2005WardLife.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/01_Ward_Furniture/01C_IV_Curtains_And_Charts/LIB-WARD-022_MosquitoNetBedCanopy.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-WARD-022.png",
+      "mountType": "Floor",
+      "defaultLayer": "ReportBOnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward"
+      ],
+      "researchRefs": [
+        "R107"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Đặc trưng bắt buộc của giường bệnh nội trú công lập Việt Nam 2005 phòng chống sốt xuất huyết/sốt rét.",
+      "measuredSizeMeters": [
+        1.004,
+        1.564,
+        2.066
+      ],
+      "triangleCount": 2028,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005WardLife.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
+    },
+    {
+      "libId": "LIB-WARD-023",
+      "categoryCode": "LIB-WARD",
+      "categoryFolder": "01_Ward_Furniture",
+      "subFamilyCode": "01D",
+      "subFamilyFolder": "01D_Patient_Life_And_Care",
+      "subFamilyViName": "Đời sống bệnh nhân & Thăm nuôi",
+      "subFamilyEnName": "Patient Life, Care & Seating",
+      "viName": "Chiếu cói viền đỏ, gối kẻ sọc xanh trắng & chăn nội trú VN 2005",
+      "enName": "Red-Bordered Woven Sedge Mat, Striped Pillow & Hospital Blanket",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_VN2005WardLife",
+      "subPart": "SedgeMatAndBlanketSet",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_VN2005WardLife.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/01_Ward_Furniture/01D_Patient_Life_And_Care/LIB-WARD-023_SedgeMatAndBlanketSet.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-WARD-023.png",
+      "mountType": "Tabletop",
+      "defaultLayer": "ReportBOnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward"
+      ],
+      "researchRefs": [
+        "R107"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Trải trên mặt đệm cao độ +0,65 m của giường bệnh nội trú Lớp B.",
+      "measuredSizeMeters": [
+        0.83,
+        0.134,
+        1.84
+      ],
+      "triangleCount": 514,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005WardLife.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
+    },
+    {
+      "libId": "LIB-WARD-024",
+      "categoryCode": "LIB-WARD",
+      "categoryFolder": "01_Ward_Furniture",
+      "subFamilyCode": "01D",
+      "subFamilyFolder": "01D_Patient_Life_And_Care",
+      "subFamilyViName": "Đời sống bệnh nhân & Thăm nuôi",
+      "subFamilyEnName": "Patient Life, Care & Seating",
+      "viName": "Phích nước vỏ sắt hoa văn 2L, cặp lồng inox 3 tầng & rổ cam sữa đặc",
+      "enName": "Floral 2L Vacuum Thermos, 3-Tier Stainless Tiffin & Care Basket",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_VN2005WardLife",
+      "subPart": "VietnameseThermosAndTiffin",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_VN2005WardLife.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/01_Ward_Furniture/01D_Patient_Life_And_Care/LIB-WARD-024_VietnameseThermosAndTiffin.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-WARD-024.png",
+      "mountType": "Tabletop",
+      "defaultLayer": "ReportBOnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward",
+        "NurseStation",
+        "DoctorOffice"
+      ],
+      "researchRefs": [
+        "R107"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Bộ vật dụng thăm nuôi đặc trưng bệnh viện Việt Nam 2005 (AR03 100% phi thương hiệu thật).",
+      "measuredSizeMeters": [
+        0.49,
+        0.374,
+        0.297
+      ],
+      "triangleCount": 2122,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005WardLife.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
+    },
+    {
+      "libId": "LIB-WARD-025",
+      "categoryCode": "LIB-WARD",
+      "categoryFolder": "01_Ward_Furniture",
+      "subFamilyCode": "01D",
+      "subFamilyFolder": "01D_Patient_Life_And_Care",
+      "subFamilyViName": "Đời sống bệnh nhân & Thăm nuôi",
+      "subFamilyEnName": "Patient Life, Care & Seating",
+      "viName": "Ghế nhựa đúc 4 chân xanh – đỏ Việt Nam xếp chồng",
+      "enName": "Stacked Vietnamese Blue & Red Molded Plastic Caregiver Stools",
+      "era": "1995-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_VN2005WardLife",
+      "subPart": "PlasticStoolStackVN",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_VN2005WardLife.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/01_Ward_Furniture/01D_Patient_Life_And_Care/LIB-WARD-025_PlasticStoolStackVN.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-WARD-025.png",
+      "mountType": "Floor",
+      "defaultLayer": "ReportBOnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward",
+        "Reception",
+        "Courtyard"
+      ],
+      "researchRefs": [
+        "R107",
+        "R109"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Dùng cho người nhà ngồi chăm bệnh tại buồng bệnh và quầy nước sôi căng-tin sân viện.",
+      "measuredSizeMeters": [
+        0.702,
+        0.573,
+        0.372
+      ],
+      "triangleCount": 2280,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005WardLife.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
+    },
+    {
+      "libId": "LIB-WARD-026",
+      "categoryCode": "LIB-WARD",
+      "categoryFolder": "01_Ward_Furniture",
+      "subFamilyCode": "01D",
+      "subFamilyFolder": "01D_Patient_Life_And_Care",
+      "subFamilyViName": "Đời sống bệnh nhân & Thăm nuôi",
+      "subFamilyEnName": "Patient Life, Care & Seating",
+      "viName": "Giường xếp vải sọc xanh–trắng của người nhà chăm bệnh & chậu nhựa",
+      "enName": "Folded Striped Caregiver Cot & Plastic Washbasin",
+      "era": "1995-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_VN2005WardLife",
+      "subPart": "FoldingCaregiverCot",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_VN2005WardLife.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/01_Ward_Furniture/01D_Patient_Life_And_Care/LIB-WARD-026_FoldingCaregiverCot.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-WARD-026.png",
+      "mountType": "Floor",
+      "defaultLayer": "ReportBOnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward"
+      ],
+      "researchRefs": [
+        "R107"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Gấp dựng gọn sát gầm giường hoặc góc tường buồng bệnh ở Lớp B.",
+      "measuredSizeMeters": [
+        1.119,
+        1.042,
+        0.437
+      ],
+      "triangleCount": 816,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005WardLife.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
+    },
+    {
+      "libId": "LIB-WARD-027",
+      "categoryCode": "LIB-WARD",
+      "categoryFolder": "01_Ward_Furniture",
+      "subFamilyCode": "01D",
+      "subFamilyFolder": "01D_Patient_Life_And_Care",
+      "subFamilyViName": "Đời sống bệnh nhân & Thăm nuôi",
+      "subFamilyEnName": "Patient Life, Care & Seating",
+      "viName": "Dây phơi quần áo bệnh nhân kẻ sọc, khăn mặt & xô chậu ban công",
+      "enName": "Inpatient Balcony Clothesline w/ Striped Pajamas & Towels",
+      "era": "1990-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_VN2005WardLife",
+      "subPart": "BalconyClotheslineLaundry",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_VN2005WardLife.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/01_Ward_Furniture/01D_Patient_Life_And_Care/LIB-WARD-027_BalconyClotheslineLaundry.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-WARD-027.png",
+      "mountType": "Floor",
+      "defaultLayer": "ReportBOnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward",
+        "Courtyard"
+      ],
+      "researchRefs": [
+        "R107",
+        "R109"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Hình ảnh đặc trưng lô-gia ban công dãy nội trú Khối K-C 2005.",
+      "measuredSizeMeters": [
+        2.727,
+        1.56,
+        0.386
+      ],
+      "triangleCount": 2084,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005WardLife.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
     },
     {
       "libId": "LIB-CLIN-001",
@@ -2469,6 +2752,251 @@
       "generatorScript": "tools/blender_assets/build_m2_props.py"
     },
     {
+      "libId": "LIB-CLIN-031",
+      "categoryCode": "LIB-CLIN",
+      "categoryFolder": "02_Clinical_Equipment",
+      "subFamilyCode": "02D",
+      "subFamilyFolder": "02D_Treatment_And_Sterilization",
+      "subFamilyViName": "Tiêm truyền, Thủ thuật & Tiệt khuẩn",
+      "subFamilyEnName": "Injection, Procedures & Sterilization",
+      "viName": "Bảng trung tâm gọi điều dưỡng 16 buồng (Nurse Call Master)",
+      "enName": "16-Ward Central Nurse Call Master Station Panel",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_MainBlockClinical",
+      "subPart": "NurseCallMasterPanel",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_MainBlockClinical.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/02_Clinical_Equipment/02D_Treatment_And_Sterilization/LIB-CLIN-031_NurseCallMasterPanel.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-CLIN-031.png",
+      "mountType": "Wall",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "NurseStation"
+      ],
+      "researchRefs": [
+        "R95",
+        "R98"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Đủ 16 đèn báo P.101–P.207, nút tắt chuông, đèn cấp cứu đỏ và loa intercom chuẩn TCVN 9213.",
+      "measuredSizeMeters": [
+        0.542,
+        0.785,
+        0.085
+      ],
+      "triangleCount": 602,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockClinical.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
+    },
+    {
+      "libId": "LIB-CLIN-032",
+      "categoryCode": "LIB-CLIN",
+      "categoryFolder": "02_Clinical_Equipment",
+      "subFamilyCode": "02E",
+      "subFamilyFolder": "02E_Laboratory_And_Pharmacy",
+      "subFamilyViName": "Xét nghiệm & Dược phẩm",
+      "subFamilyEnName": "Clinical Laboratory & Pharmacy",
+      "viName": "Tủ thuốc trực khoa 2 tầng kính kèm hộc khóa đôi Độc A–B / Hướng thần",
+      "enName": "Standing Ward Duty Medicine Cupboard w/ Double-Locked Poison A-B Box",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_MainBlockClinical",
+      "subPart": "WardMedicineCupboard",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_MainBlockClinical.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/02_Clinical_Equipment/02E_Laboratory_And_Pharmacy/LIB-CLIN-032_WardMedicineCupboard.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-CLIN-032.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "SolidBox",
+      "recommendedClearanceM": 0.8,
+      "roomTypes": [
+        "NurseStation",
+        "InjectionRoom",
+        "Surgery",
+        "Clinic"
+      ],
+      "researchRefs": [
+        "R96",
+        "R97"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Tuân thủ QĐ 1895/1997/QĐ-BYT: tầng trên kính xếp khay ống tiêm/dịch truyền, tầng dưới khoá đôi thuốc Độc A–B & hộp chống sốc.",
+      "measuredSizeMeters": [
+        1.0,
+        1.82,
+        0.465
+      ],
+      "triangleCount": 3788,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockClinical.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
+    },
+    {
+      "libId": "LIB-CLIN-033",
+      "categoryCode": "LIB-CLIN",
+      "categoryFolder": "02_Clinical_Equipment",
+      "subFamilyCode": "02D",
+      "subFamilyFolder": "02D_Treatment_And_Sterilization",
+      "subFamilyViName": "Tiêm truyền, Thủ thuật & Tiệt khuẩn",
+      "subFamilyEnName": "Injection, Procedures & Sterilization",
+      "viName": "Ghế tiêm – lấy máu tĩnh mạch có hai tay tỳ inox bọc simili",
+      "enName": "Phlebotomy & IV Injection Chair w/ Dual Armrests",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_MainBlockClinical",
+      "subPart": "PhlebotomyInjectionChair",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_MainBlockClinical.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/02_Clinical_Equipment/02D_Treatment_And_Sterilization/LIB-CLIN-033_PhlebotomyInjectionChair.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-CLIN-033.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "InjectionRoom",
+        "Clinic",
+        "Lab"
+      ],
+      "researchRefs": [
+        "R95",
+        "R96"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Trang bị tiêu chuẩn phòng tiêm – truyền – thay băng nội trú (TCVN 4470:2012).",
+      "measuredSizeMeters": [
+        0.77,
+        0.931,
+        0.675
+      ],
+      "triangleCount": 1044,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockClinical.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
+    },
+    {
+      "libId": "LIB-CLIN-034",
+      "categoryCode": "LIB-CLIN",
+      "categoryFolder": "02_Clinical_Equipment",
+      "subFamilyCode": "02A",
+      "subFamilyFolder": "02A_Radiology_And_Darkroom",
+      "subFamilyViName": "Chẩn đoán hình ảnh & Buồng tối",
+      "subFamilyEnName": "Radiology, X-Ray & Darkroom",
+      "viName": "Hộp đèn đọc phim X-Quang 4 khoang gắn tường phòng giao ban",
+      "enName": "4-Bay Wall-Mounted Clinical Briefing X-Ray Viewbox",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_MainBlockClinical",
+      "subPart": "FourBayXRayViewbox",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_MainBlockClinical.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/02_Clinical_Equipment/02A_Radiology_And_Darkroom/LIB-CLIN-034_FourBayXRayViewbox.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-CLIN-034.png",
+      "mountType": "Wall",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "BriefingHall",
+        "DoctorOffice",
+        "XRay"
+      ],
+      "researchRefs": [
+        "R96"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Kẹp 4 phim X-Quang phổi & chấn thương chiếu sáng nền phục vụ giao ban chuyên môn sáng.",
+      "measuredSizeMeters": [
+        1.54,
+        0.56,
+        0.138
+      ],
+      "triangleCount": 1300,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockClinical.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
+    },
+    {
+      "libId": "LIB-CLIN-035",
+      "categoryCode": "LIB-CLIN",
+      "categoryFolder": "02_Clinical_Equipment",
+      "subFamilyCode": "02C",
+      "subFamilyFolder": "02C_Outpatient_And_Diagnostics",
+      "subFamilyViName": "Phòng khám ngoại trú & Chẩn đoán",
+      "subFamilyEnName": "Outpatient Exam & Diagnostics",
+      "viName": "Ghế đôn tròn inox xoay phòng khám bác sĩ (chuẩn VN 2005)",
+      "enName": "Round Stainless Steel Doctor Examination Stool",
+      "era": "1995-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_VN2005ClinicalOffice",
+      "subPart": "StainlessDoctorStool",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_VN2005ClinicalOffice.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/02_Clinical_Equipment/02C_Outpatient_And_Diagnostics/LIB-CLIN-035_StainlessDoctorStool.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-CLIN-035.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Clinic",
+        "InjectionRoom",
+        "ER_Trauma",
+        "Lab"
+      ],
+      "researchRefs": [
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Ghế đôn mặt inox tròn 4 chân có vòng kê chân đặc trưng phòng khám và phòng tiêm Việt Nam.",
+      "measuredSizeMeters": [
+        0.334,
+        0.512,
+        0.336
+      ],
+      "triangleCount": 788,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005ClinicalOffice.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
+    },
+    {
+      "libId": "LIB-CLIN-036",
+      "categoryCode": "LIB-CLIN",
+      "categoryFolder": "02_Clinical_Equipment",
+      "subFamilyCode": "02E",
+      "subFamilyFolder": "02E_Laboratory_And_Pharmacy",
+      "subFamilyViName": "Xét nghiệm & Dược phẩm",
+      "subFamilyEnName": "Clinical Laboratory & Pharmacy",
+      "viName": "Tủ thuốc kính gỗ sơn xanh bạc hà kiểu bệnh viện Việt Nam 2005",
+      "enName": "Vietnamese Mint-Painted Wood & Glass Medicine Cabinet",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_VN2005ClinicalOffice",
+      "subPart": "VietnameseWoodMedicineCabinet",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_VN2005ClinicalOffice.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/02_Clinical_Equipment/02E_Laboratory_And_Pharmacy/LIB-CLIN-036_VietnameseWoodMedicineCabinet.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-CLIN-036.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "SolidBox",
+      "recommendedClearanceM": 0.8,
+      "roomTypes": [
+        "Clinic",
+        "NurseStation",
+        "Pharmacy",
+        "InjectionRoom",
+        "ER_Trauma"
+      ],
+      "researchRefs": [
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Tủ 2 tầng cánh kính chia ô trên, ngăn gỗ sơn bạc hà dưới xếp đầy chai lọ thuốc màu hổ phách.",
+      "measuredSizeMeters": [
+        0.9,
+        1.683,
+        0.446
+      ],
+      "triangleCount": 3196,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005ClinicalOffice.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
+    },
+    {
       "libId": "LIB-HYGN-001",
       "categoryCode": "LIB-HYGN",
       "categoryFolder": "03_Hygiene_Sanitation",
@@ -3074,6 +3602,208 @@
       "triangleCount": 1246,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_WardLife.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
+    },
+    {
+      "libId": "LIB-HYGN-016",
+      "categoryCode": "LIB-HYGN",
+      "categoryFolder": "03_Hygiene_Sanitation",
+      "subFamilyCode": "03B",
+      "subFamilyFolder": "03B_Medical_Waste_And_Linen",
+      "subFamilyViName": "Phân loại rác y tế & Đồ vải bẩn",
+      "subFamilyEnName": "Medical Waste Sorting & Soiled Linen",
+      "viName": "Chậu đổ & rửa bô vịt inox (Sluice Hopper) kèm vòi xịt áp lực",
+      "enName": "Stainless Clinical Sluice Hopper & Bedpan Pressure Spray Unit",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_MainBlockClinical",
+      "subPart": "SluiceHopperUnit",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_MainBlockClinical.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/03_Hygiene_Sanitation/03B_Medical_Waste_And_Linen/LIB-HYGN-016_SluiceHopperUnit.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-HYGN-016.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "SolidBox",
+      "recommendedClearanceM": 0.9,
+      "roomTypes": [
+        "SluiceUtility"
+      ],
+      "researchRefs": [
+        "R95",
+        "R99"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Thiết bị cốt lõi Phòng Đồ bẩn (Sluice Room) chuẩn TCVN 4470:2012 & TT 18/2009/TT-BYT.",
+      "measuredSizeMeters": [
+        0.64,
+        1.72,
+        0.56
+      ],
+      "triangleCount": 1186,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockClinical.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
+    },
+    {
+      "libId": "LIB-HYGN-017",
+      "categoryCode": "LIB-HYGN",
+      "categoryFolder": "03_Hygiene_Sanitation",
+      "subFamilyCode": "03B",
+      "subFamilyFolder": "03B_Medical_Waste_And_Linen",
+      "subFamilyViName": "Phân loại rác y tế & Đồ vải bẩn",
+      "subFamilyEnName": "Medical Waste Sorting & Soiled Linen",
+      "viName": "Giá úp bô vịt inox 6 tầng & thùng ngâm khử khuẩn Cloramin B 0,5%",
+      "enName": "Stainless Bedpan Drying Rack & Cloramin B 0.5% Soaking Tub",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_MainBlockClinical",
+      "subPart": "BedpanRackAndCloramin",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_MainBlockClinical.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/03_Hygiene_Sanitation/03B_Medical_Waste_And_Linen/LIB-HYGN-017_BedpanRackAndCloramin.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-HYGN-017.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "SolidBox",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "SluiceUtility"
+      ],
+      "researchRefs": [
+        "R99"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Gồm 6 bô dẹt/vịt inox phơi ráo kèm thùng ngâm Cloramin B 0,5% có nắp đậy kín.",
+      "measuredSizeMeters": [
+        1.078,
+        1.24,
+        0.41
+      ],
+      "triangleCount": 1154,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockClinical.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
+    },
+    {
+      "libId": "LIB-HYGN-018",
+      "categoryCode": "LIB-HYGN",
+      "categoryFolder": "03_Hygiene_Sanitation",
+      "subFamilyCode": "03A",
+      "subFamilyFolder": "03A_Handwash_And_Scrub",
+      "subFamilyViName": "Bồn rửa tay & Sát khuẩn tay",
+      "subFamilyEnName": "Clinical Sinks & Hand Hygiene",
+      "viName": "Trạm sát khuẩn tay nhanh cần khuỷu tay & hộp găng/khẩu trang gắn tường",
+      "enName": "Elbow-Lever Alcohol Sanitizer, Glove & Mask Wall Station",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_MainBlockInfra",
+      "subPart": "WallSanitizerAndGloves",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_MainBlockInfra.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/03_Hygiene_Sanitation/03A_Handwash_And_Scrub/LIB-HYGN-018_WallSanitizerAndGloves.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-HYGN-018.png",
+      "mountType": "Wall",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Corridor",
+        "Ward",
+        "InjectionRoom",
+        "NurseStation",
+        "SluiceUtility",
+        "B1_Morgue"
+      ],
+      "researchRefs": [
+        "R99"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Gắn trước cửa buồng bệnh và trong phòng thủ thuật theo chuẩn kiểm soát nhiễm khuẩn BYT.",
+      "measuredSizeMeters": [
+        0.5,
+        0.38,
+        0.155
+      ],
+      "triangleCount": 654,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockInfra.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
+    },
+    {
+      "libId": "LIB-HYGN-019",
+      "categoryCode": "LIB-HYGN",
+      "categoryFolder": "03_Hygiene_Sanitation",
+      "subFamilyCode": "03C",
+      "subFamilyFolder": "03C_Ward_WC_Water_And_Cleaning",
+      "subFamilyViName": "WC bệnh nhân, Nước uống & Vệ sinh",
+      "subFamilyEnName": "Ward WC, Drinking Water & Cleaning",
+      "viName": "Giá treo dụng cụ vệ sinh phân vùng 3 màu (Đỏ WC – Xanh HL – Vàng Buồng)",
+      "enName": "Color-Coded 3-Zone Hospital Mop Rack & Double Wringer Bucket",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_MainBlockInfra",
+      "subPart": "MopColorCodeRack",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_MainBlockInfra.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/03_Hygiene_Sanitation/03C_Ward_WC_Water_And_Cleaning/LIB-HYGN-019_MopColorCodeRack.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-HYGN-019.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "SluiceUtility",
+        "WC"
+      ],
+      "researchRefs": [
+        "R99"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Phân màu chống lây nhiễm chéo theo QĐ 3671/2012/QĐ-BYT.",
+      "measuredSizeMeters": [
+        0.76,
+        2.0,
+        0.437
+      ],
+      "triangleCount": 1226,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockInfra.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
+    },
+    {
+      "libId": "LIB-HYGN-020",
+      "categoryCode": "LIB-HYGN",
+      "categoryFolder": "03_Hygiene_Sanitation",
+      "subFamilyCode": "03C",
+      "subFamilyFolder": "03C_Ward_WC_Water_And_Cleaning",
+      "subFamilyViName": "WC bệnh nhân, Nước uống & Vệ sinh",
+      "subFamilyEnName": "Ward WC, Drinking Water & Cleaning",
+      "viName": "Bình lọc nước uống 20L có vòi & chân kê inox hành lang/phòng trực",
+      "enName": "20L Vietnamese Gravity Water Filter Urn on Stainless Stand",
+      "era": "1998-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_VN2005ClinicalOffice",
+      "subPart": "WaterFilterStand20L",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_VN2005ClinicalOffice.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/03_Hygiene_Sanitation/03C_Ward_WC_Water_And_Cleaning/LIB-HYGN-020_WaterFilterStand20L.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-HYGN-020.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Reception",
+        "NurseStation",
+        "Clinic",
+        "Corridor",
+        "Courtyard"
+      ],
+      "researchRefs": [
+        "R107",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Bình lọc nước 2 tầng trắng–xanh kèm vòi bấm đặt trên chân sắt/inox bốn chân đặc trưng năm 2005.",
+      "measuredSizeMeters": [
+        0.374,
+        1.27,
+        0.383
+      ],
+      "triangleCount": 1284,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005ClinicalOffice.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
     },
     {
       "libId": "LIB-MEP-001",
@@ -4377,6 +5107,741 @@
       "generatorScript": "tools/blender_assets/hall_staff/build_all.py"
     },
     {
+      "libId": "LIB-MEP-033",
+      "categoryCode": "LIB-MEP",
+      "categoryFolder": "04_MEP_Signage_Safety",
+      "subFamilyCode": "04A",
+      "subFamilyFolder": "04A_Medical_Gas_And_Power",
+      "subFamilyViName": "Khí y tế, Điện nguồn & Máng cáp",
+      "subFamilyEnName": "Medical Gas Headwalls & Electrical",
+      "viName": "Đèn báo gọi y tá hình vòm gắn hành lang trên cửa buồng bệnh",
+      "enName": "Corridor Over-Door Nurse Call Dome Light",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_MainBlockClinical",
+      "subPart": "CorridorCallDomeLight",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_MainBlockClinical.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04A_Medical_Gas_And_Power/LIB-MEP-033_CorridorCallDomeLight.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-MEP-033.png",
+      "mountType": "Wall",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Corridor",
+        "Ward"
+      ],
+      "researchRefs": [
+        "R98"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Đèn 2 màu đỏ/vàng gắn phía trên khung cửa từng buồng nội trú, liên kết bảng NurseCallMasterPanel.",
+      "measuredSizeMeters": [
+        0.14,
+        0.14,
+        0.09
+      ],
+      "triangleCount": 792,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockClinical.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
+    },
+    {
+      "libId": "LIB-MEP-034",
+      "categoryCode": "LIB-MEP",
+      "categoryFolder": "04_MEP_Signage_Safety",
+      "subFamilyCode": "04A",
+      "subFamilyFolder": "04A_Medical_Gas_And_Power",
+      "subFamilyViName": "Khí y tế, Điện nguồn & Máng cáp",
+      "subFamilyEnName": "Medical Gas Headwalls & Electrical",
+      "viName": "Hộp van khóa khí y tế tầng (ZVB — O2/Hút/Khí nén) kèm đồng hồ áp suất",
+      "enName": "Floor Medical Gas Zone Valve Box (ZVB) w/ Break-Glass & Gauges",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_MainBlockClinical",
+      "subPart": "MedGasZoneValveBox",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_MainBlockClinical.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04A_Medical_Gas_And_Power/LIB-MEP-034_MedGasZoneValveBox.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-MEP-034.png",
+      "mountType": "Wall",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Corridor",
+        "NurseStation",
+        "ER_Trauma",
+        "B1_Tech"
+      ],
+      "researchRefs": [
+        "R98"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Chuẩn TCVN 8022-1:2009 / ISO 7396-1: 3 van cầu O2/VAC/AIR có kính đập khẩn cấp và cụm báo động áp suất.",
+      "measuredSizeMeters": [
+        0.56,
+        0.9,
+        0.17
+      ],
+      "triangleCount": 2464,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockClinical.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
+    },
+    {
+      "libId": "LIB-MEP-035",
+      "categoryCode": "LIB-MEP",
+      "categoryFolder": "04_MEP_Signage_Safety",
+      "subFamilyCode": "04C",
+      "subFamilyFolder": "04C_Fire_Safety_And_PA",
+      "subFamilyViName": "PCCC, Thoát hiểm & Loa phát thanh",
+      "subFamilyEnName": "Fire Safety, Exit & PA Audio",
+      "viName": "Đèn chiếu sáng sự cố hai mắt ếch gắn tường thoát hiểm (TCVN 2622)",
+      "enName": "Twin-Spot Emergency Exit Floodlight (Frog-Eye)",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_MainBlockInfra",
+      "subPart": "EmergencyTwinSpotLight",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_MainBlockInfra.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04C_Fire_Safety_And_PA/LIB-MEP-035_EmergencyTwinSpotLight.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-MEP-035.png",
+      "mountType": "Wall",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Corridor",
+        "Reception",
+        "B1_Tech",
+        "B1_Morgue",
+        "ER_Trauma"
+      ],
+      "researchRefs": [
+        "R100"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Đèn tích điện 2 bóng chiếu sáng cầu thang, nút giao hành lang và cửa thoát hiểm khi mất điện lưới.",
+      "measuredSizeMeters": [
+        0.313,
+        0.307,
+        0.119
+      ],
+      "triangleCount": 584,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockInfra.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
+    },
+    {
+      "libId": "LIB-MEP-036",
+      "categoryCode": "LIB-MEP",
+      "categoryFolder": "04_MEP_Signage_Safety",
+      "subFamilyCode": "04C",
+      "subFamilyFolder": "04C_Fire_Safety_And_PA",
+      "subFamilyViName": "PCCC, Thoát hiểm & Loa phát thanh",
+      "subFamilyEnName": "Fire Safety, Exit & PA Audio",
+      "viName": "Gương cầu lồi chống va chạm xe cáng tại nút giao hành lang",
+      "enName": "Corridor Stretcher-Intersection Convex Safety Mirror",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_MainBlockInfra",
+      "subPart": "CorridorConvexMirror",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_MainBlockInfra.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04C_Fire_Safety_And_PA/LIB-MEP-036_CorridorConvexMirror.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-MEP-036.png",
+      "mountType": "Wall",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Corridor"
+      ],
+      "researchRefs": [
+        "R100"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Gương lồi viền cam gắn cao 2,35 m tại góc cua hành lang đẩy cáng & sảnh thang máy.",
+      "measuredSizeMeters": [
+        0.47,
+        0.434,
+        0.378
+      ],
+      "triangleCount": 788,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockInfra.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
+    },
+    {
+      "libId": "LIB-MEP-037",
+      "categoryCode": "LIB-MEP",
+      "categoryFolder": "04_MEP_Signage_Safety",
+      "subFamilyCode": "04A",
+      "subFamilyFolder": "04A_Medical_Gas_And_Power",
+      "subFamilyViName": "Khí y tế, Điện nguồn & Máng cáp",
+      "subFamilyEnName": "Medical Gas Headwalls & Electrical",
+      "viName": "Tủ điện phân phối tầng (Lưới / Máy phát ưu tiên K-A)",
+      "enName": "Floor Electrical Distribution Panel Box (Mains/Generator)",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_MainBlockInfra",
+      "subPart": "FloorDistPanelBox",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_MainBlockInfra.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04A_Medical_Gas_And_Power/LIB-MEP-037_FloorDistPanelBox.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-MEP-037.png",
+      "mountType": "Wall",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Corridor",
+        "B1_Tech",
+        "Storage"
+      ],
+      "researchRefs": [
+        "R100"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Gồm đèn báo 3 pha, đồng hồ Volt/Ampe, khóa tay gạt và tem cảnh báo điện giật.",
+      "measuredSizeMeters": [
+        0.56,
+        1.41,
+        0.21
+      ],
+      "triangleCount": 578,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockInfra.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
+    },
+    {
+      "libId": "LIB-MEP-038",
+      "categoryCode": "LIB-MEP",
+      "categoryFolder": "04_MEP_Signage_Safety",
+      "subFamilyCode": "04A",
+      "subFamilyFolder": "04A_Medical_Gas_And_Power",
+      "subFamilyViName": "Khí y tế, Điện nguồn & Máng cáp",
+      "subFamilyEnName": "Medical Gas Headwalls & Electrical",
+      "viName": "Tuyến ống đồng khí y tế sơn màu chuẩn chạy nổi hành lang (O2/VAC/AIR)",
+      "enName": "Color-Coded Overhead Medical Gas Copper Pipe Run (O2/VAC/AIR)",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_MainBlockInfra",
+      "subPart": "OverheadMedGasPipeRun",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_MainBlockInfra.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04A_Medical_Gas_And_Power/LIB-MEP-038_OverheadMedGasPipeRun.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-MEP-038.png",
+      "mountType": "Ceiling",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Corridor",
+        "B1_Tech",
+        "ER_Trauma"
+      ],
+      "researchRefs": [
+        "R98"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Mô-đun dài 3,0 m sơn mã màu TCVN 8022-1: Trắng-O2, Vàng-Hút, Đen/Trắng-Khí nén.",
+      "measuredSizeMeters": [
+        3.6,
+        0.24,
+        0.28
+      ],
+      "triangleCount": 1022,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockInfra.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
+    },
+    {
+      "libId": "LIB-MEP-039",
+      "categoryCode": "LIB-MEP",
+      "categoryFolder": "04_MEP_Signage_Safety",
+      "subFamilyCode": "04B",
+      "subFamilyFolder": "04B_HVAC_Lighting_And_Plumbing",
+      "subFamilyViName": "Điều hòa, Chiếu sáng, Quạt & Bơm",
+      "subFamilyEnName": "HVAC, Lighting, Fans & Pumps",
+      "viName": "Quạt hút thông gió áp lực âm cho WC, Phòng Đồ bẩn & Nhà xác",
+      "enName": "Negative-Pressure Wall Exhaust Fan Box w/ Louvers",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_MainBlockInfra",
+      "subPart": "WallExhaustFanBox",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_MainBlockInfra.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04B_HVAC_Lighting_And_Plumbing/LIB-MEP-039_WallExhaustFanBox.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-MEP-039.png",
+      "mountType": "Wall",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "WC",
+        "SluiceUtility",
+        "InjectionRoom",
+        "B1_Morgue",
+        "B1_Tech"
+      ],
+      "researchRefs": [
+        "R95",
+        "R99"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Kiểm soát mùi & thông gió áp lực âm bắt buộc ở khu bẩn/WC theo TCVN 4470:2012.",
+      "measuredSizeMeters": [
+        0.36,
+        0.36,
+        0.105
+      ],
+      "triangleCount": 916,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockInfra.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
+    },
+    {
+      "libId": "LIB-MEP-040",
+      "categoryCode": "LIB-MEP",
+      "categoryFolder": "04_MEP_Signage_Safety",
+      "subFamilyCode": "04D",
+      "subFamilyFolder": "04D_Signage_Posters_And_Clocks",
+      "subFamilyViName": "Áp phích BYT, Biển hiệu & Đồng hồ",
+      "subFamilyEnName": "MOH Posters, Wayfinding & Clocks",
+      "viName": "Áp phích khung kính: Phác đồ Cấp cứu Sốc Phản vệ (TT 08/1999/TT-BYT)",
+      "enName": "Framed Poster: 1999 MOH Anaphylaxis Emergency Protocol",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_MainBlockInfra",
+      "subPart": "PosterAnaphylaxis",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_MainBlockInfra.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04D_Signage_Posters_And_Clocks/LIB-MEP-040_PosterAnaphylaxis.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-MEP-040.png",
+      "mountType": "Wall",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "InjectionRoom",
+        "NurseStation",
+        "ER_Trauma",
+        "Clinic"
+      ],
+      "researchRefs": [
+        "R97"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Đúng giai đoạn lịch sử 2005–2012 (TT 08/1999/TT-BYT), bắt buộc treo trong phòng tiêm/thủ thuật.",
+      "measuredSizeMeters": [
+        0.508,
+        0.668,
+        0.028
+      ],
+      "triangleCount": 218,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockInfra.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
+    },
+    {
+      "libId": "LIB-MEP-041",
+      "categoryCode": "LIB-MEP",
+      "categoryFolder": "04_MEP_Signage_Safety",
+      "subFamilyCode": "04D",
+      "subFamilyFolder": "04D_Signage_Posters_And_Clocks",
+      "subFamilyViName": "Áp phích BYT, Biển hiệu & Đồng hồ",
+      "subFamilyEnName": "MOH Posters, Wayfinding & Clocks",
+      "viName": "Bảng Sơ đồ Mặt bằng & Lối Thoát hiểm Khối chính K-A",
+      "enName": "Framed Main Block K-A Floor Evacuation & Gas-Valve Map",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_MainBlockInfra",
+      "subPart": "PosterFloorEscape",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_MainBlockInfra.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04D_Signage_Posters_And_Clocks/LIB-MEP-041_PosterFloorEscape.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-MEP-041.png",
+      "mountType": "Wall",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Corridor",
+        "Reception"
+      ],
+      "researchRefs": [
+        "R100"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Bản vẽ mặt bằng K-A chỉ rõ thang S1/S2/S3, thang cáng, vị trí van O2 và tủ chữa cháy.",
+      "measuredSizeMeters": [
+        0.688,
+        0.528,
+        0.028
+      ],
+      "triangleCount": 218,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockInfra.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
+    },
+    {
+      "libId": "LIB-MEP-042",
+      "categoryCode": "LIB-MEP",
+      "categoryFolder": "04_MEP_Signage_Safety",
+      "subFamilyCode": "04D",
+      "subFamilyFolder": "04D_Signage_Posters_And_Clocks",
+      "subFamilyViName": "Áp phích BYT, Biển hiệu & Đồng hồ",
+      "subFamilyEnName": "MOH Posters, Wayfinding & Clocks",
+      "viName": "Bảng Nội quy Sử dụng Thang máy Chở Cáng & Bệnh nhân",
+      "enName": "Framed Stretcher-Elevator Usage & Priority Rules Sign",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_MainBlockInfra",
+      "subPart": "PosterLiftRules",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_MainBlockInfra.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04D_Signage_Posters_And_Clocks/LIB-MEP-042_PosterLiftRules.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-MEP-042.png",
+      "mountType": "Wall",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Corridor",
+        "Reception"
+      ],
+      "researchRefs": [
+        "R100"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Gắn cạnh cửa thang máy cáng K-A (ưu tiên cáng cấp cứu, trọng tải 1600 kg).",
+      "measuredSizeMeters": [
+        0.508,
+        0.668,
+        0.028
+      ],
+      "triangleCount": 218,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockInfra.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
+    },
+    {
+      "libId": "LIB-MEP-043",
+      "categoryCode": "LIB-MEP",
+      "categoryFolder": "04_MEP_Signage_Safety",
+      "subFamilyCode": "04B",
+      "subFamilyFolder": "04B_HVAC_Lighting_And_Plumbing",
+      "subFamilyViName": "Điều hòa, Chiếu sáng, Quạt & Bơm",
+      "subFamilyEnName": "HVAC, Lighting, Fans & Pumps",
+      "viName": "Quạt treo tường 2 dây giật cánh xanh kiểu Việt Nam 2005",
+      "enName": "Vietnamese 2005 Dual-Pull-Cord Wall Oscillating Fan",
+      "era": "1995-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_VN2005WardLife",
+      "subPart": "WallOscillatingFanVN",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_VN2005WardLife.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04B_HVAC_Lighting_And_Plumbing/LIB-MEP-043_WallOscillatingFanVN.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-MEP-043.png",
+      "mountType": "Wall",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward",
+        "Clinic",
+        "Reception",
+        "Corridor",
+        "ER_Trauma",
+        "DoctorOffice"
+      ],
+      "researchRefs": [
+        "R105",
+        "R107"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Lồng nan bảo vệ, cánh xanh dương và 2 dây giật tốc độ/tuốc-năng thay thế điều hòa ở buồng bệnh & sảnh mở.",
+      "measuredSizeMeters": [
+        0.448,
+        0.861,
+        0.337
+      ],
+      "triangleCount": 2284,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005WardLife.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
+    },
+    {
+      "libId": "LIB-MEP-044",
+      "categoryCode": "LIB-MEP",
+      "categoryFolder": "04_MEP_Signage_Safety",
+      "subFamilyCode": "04B",
+      "subFamilyFolder": "04B_HVAC_Lighting_And_Plumbing",
+      "subFamilyViName": "Điều hòa, Chiếu sáng, Quạt & Bơm",
+      "subFamilyEnName": "HVAC, Lighting, Fans & Pumps",
+      "viName": "Hộp số quạt trần 5 nấc gắn tường & ống gen điện nổi",
+      "enName": "Wall-Mounted 5-Speed Ceiling Fan Regulator Box & Conduit",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_VN2005WardLife",
+      "subPart": "CeilingFanRegulatorBox",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_VN2005WardLife.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04B_HVAC_Lighting_And_Plumbing/LIB-MEP-044_CeilingFanRegulatorBox.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-MEP-044.png",
+      "mountType": "Wall",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward",
+        "Clinic",
+        "Reception",
+        "BriefingHall",
+        "Corridor"
+      ],
+      "researchRefs": [
+        "R105",
+        "R107"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Hộp số quạt trần cơ 5 số mặt chia vạch gắn ngang tầm công tắc tường (+1,38 m).",
+      "measuredSizeMeters": [
+        0.363,
+        1.133,
+        0.102
+      ],
+      "triangleCount": 1062,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005WardLife.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
+    },
+    {
+      "libId": "LIB-MEP-045",
+      "categoryCode": "LIB-MEP",
+      "categoryFolder": "04_MEP_Signage_Safety",
+      "subFamilyCode": "04D",
+      "subFamilyFolder": "04D_Signage_Posters_And_Clocks",
+      "subFamilyViName": "Áp phích BYT, Biển hiệu & Đồng hồ",
+      "subFamilyEnName": "MOH Posters, Wayfinding & Clocks",
+      "viName": "Lịch bloc treo tường bìa đỏ ngày 18/11/2005 (17/10 Ất Dậu)",
+      "enName": "Vietnamese Red-Lacquer Wall Bloc Calendar (18/11/2005)",
+      "era": "2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_VN2005ClinicalOffice",
+      "subPart": "WallRedBlocCalendar2005",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_VN2005ClinicalOffice.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04D_Signage_Posters_And_Clocks/LIB-MEP-045_WallRedBlocCalendar2005.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-MEP-045.png",
+      "mountType": "Wall",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Reception",
+        "NurseStation",
+        "Clinic",
+        "DoctorOffice",
+        "DirectorOffice",
+        "AdminOffice"
+      ],
+      "researchRefs": [
+        "R108",
+        "R110"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Chuẩn lịch dương–âm xác thực: Thứ Sáu 18/11/2005 = 17/10 năm Ất Dậu (khớp canon ca trực B).",
+      "measuredSizeMeters": [
+        0.31,
+        0.5,
+        0.044
+      ],
+      "triangleCount": 218,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005ClinicalOffice.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
+    },
+    {
+      "libId": "LIB-MEP-046",
+      "categoryCode": "LIB-MEP",
+      "categoryFolder": "04_MEP_Signage_Safety",
+      "subFamilyCode": "04D",
+      "subFamilyFolder": "04D_Signage_Posters_And_Clocks",
+      "subFamilyViName": "Áp phích BYT, Biển hiệu & Đồng hồ",
+      "subFamilyEnName": "MOH Posters, Wayfinding & Clocks",
+      "viName": "Bảng khẩu hiệu đỏ chữ vàng \"LƯƠNG Y NHƯ TỪ MẪU\"",
+      "enName": "Red-and-Gold Hospital Slogan Banner: Luong Y Nhu Tu Mau",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_VN2005ArchSignage",
+      "subPart": "RedSloganBannerLuongY",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_VN2005ArchSignage.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04D_Signage_Posters_And_Clocks/LIB-MEP-046_RedSloganBannerLuongY.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-MEP-046.png",
+      "mountType": "Wall",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Reception",
+        "NurseStation",
+        "BriefingHall",
+        "AdminOffice"
+      ],
+      "researchRefs": [
+        "R106"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Khẩu hiệu trung tâm truyền thống ngành Y tế Việt Nam, khung viền vàng đặt tại sảnh khám, trạm trực và hội trường.",
+      "measuredSizeMeters": [
+        2.75,
+        0.66,
+        0.059
+      ],
+      "triangleCount": 542,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005ArchSignage.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
+    },
+    {
+      "libId": "LIB-MEP-047",
+      "categoryCode": "LIB-MEP",
+      "categoryFolder": "04_MEP_Signage_Safety",
+      "subFamilyCode": "04D",
+      "subFamilyFolder": "04D_Signage_Posters_And_Clocks",
+      "subFamilyViName": "Áp phích BYT, Biển hiệu & Đồng hồ",
+      "subFamilyEnName": "MOH Posters, Wayfinding & Clocks",
+      "viName": "Bảng khẩu hiệu đỏ chữ vàng \"TẤT CẢ VÌ SỨC KHỎE NGƯỜI BỆNH\"",
+      "enName": "Red-and-Gold Slogan Banner: Tat Ca Vi Suc Khoe Nguoi Benh",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_VN2005ArchSignage",
+      "subPart": "RedSloganBannerSucKhoe",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_VN2005ArchSignage.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04D_Signage_Posters_And_Clocks/LIB-MEP-047_RedSloganBannerSucKhoe.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-MEP-047.png",
+      "mountType": "Wall",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Reception",
+        "NurseStation",
+        "Corridor"
+      ],
+      "researchRefs": [
+        "R106"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Khẩu hiệu thi đua ngành Y đặt tại sảnh chờ Khối K-B và trạm điều dưỡng nội trú Khối K-C.",
+      "measuredSizeMeters": [
+        2.6,
+        0.62,
+        0.059
+      ],
+      "triangleCount": 542,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005ArchSignage.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
+    },
+    {
+      "libId": "LIB-MEP-048",
+      "categoryCode": "LIB-MEP",
+      "categoryFolder": "04_MEP_Signage_Safety",
+      "subFamilyCode": "04D",
+      "subFamilyFolder": "04D_Signage_Posters_And_Clocks",
+      "subFamilyViName": "Áp phích BYT, Biển hiệu & Đồng hồ",
+      "subFamilyEnName": "MOH Posters, Wayfinding & Clocks",
+      "viName": "Bảng khung gỗ \"12 ĐIỀU Y ĐỨC\" (QĐ 2088/BYT-QĐ)",
+      "enName": "Framed 12 Principles of Vietnamese Medical Ethics Board (1996)",
+      "era": "1996-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_VN2005ArchSignage",
+      "subPart": "TwelveMedicalEthicsBoard",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_VN2005ArchSignage.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04D_Signage_Posters_And_Clocks/LIB-MEP-048_TwelveMedicalEthicsBoard.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-MEP-048.png",
+      "mountType": "Wall",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Reception",
+        "NurseStation",
+        "BriefingHall",
+        "AdminOffice"
+      ],
+      "researchRefs": [
+        "R106"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Đầy đủ 12 Điều Y Đức ban hành kèm QĐ 2088/BYT-QĐ (06/11/1996), in sắc nét 2048px.",
+      "measuredSizeMeters": [
+        1.02,
+        1.34,
+        0.056
+      ],
+      "triangleCount": 542,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005ArchSignage.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
+    },
+    {
+      "libId": "LIB-MEP-049",
+      "categoryCode": "LIB-MEP",
+      "categoryFolder": "04_MEP_Signage_Safety",
+      "subFamilyCode": "04D",
+      "subFamilyFolder": "04D_Signage_Posters_And_Clocks",
+      "subFamilyViName": "Áp phích BYT, Biển hiệu & Đồng hồ",
+      "subFamilyEnName": "MOH Posters, Wayfinding & Clocks",
+      "viName": "Bảng niêm yết Giá viện phí & Quy trình Khám BHYT năm 2005",
+      "enName": "2005 Vietnamese Hospital Fee Schedule & BHYT Registration Board",
+      "era": "2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_VN2005ArchSignage",
+      "subPart": "HospitalFeeTable2005Board",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_VN2005ArchSignage.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04D_Signage_Posters_And_Clocks/LIB-MEP-049_HospitalFeeTable2005Board.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-MEP-049.png",
+      "mountType": "Wall",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Reception",
+        "Clinic"
+      ],
+      "researchRefs": [
+        "R106"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Công khai mức phí 2005 (Khám 3.000đ, Giường nội trú 15.000đ/ngày, X-quang 25.000đ) và quy trình khám BHYT 5 bước.",
+      "measuredSizeMeters": [
+        1.68,
+        1.12,
+        0.056
+      ],
+      "triangleCount": 542,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005ArchSignage.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
+    },
+    {
+      "libId": "LIB-MEP-050",
+      "categoryCode": "LIB-MEP",
+      "categoryFolder": "04_MEP_Signage_Safety",
+      "subFamilyCode": "04D",
+      "subFamilyFolder": "04D_Signage_Posters_And_Clocks",
+      "subFamilyViName": "Áp phích BYT, Biển hiệu & Đồng hồ",
+      "subFamilyEnName": "MOH Posters, Wayfinding & Clocks",
+      "viName": "Bộ 3 áp phích truyền thông y tế 2005 (Sốt xuất huyết · Tiêm chủng · Cấm hút thuốc)",
+      "enName": "2005 Vietnamese Public Health Education Poster Trio",
+      "era": "2000-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_VN2005ArchSignage",
+      "subPart": "HealthEducationPosterPair",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_VN2005ArchSignage.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04D_Signage_Posters_And_Clocks/LIB-MEP-050_HealthEducationPosterPair.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-MEP-050.png",
+      "mountType": "Wall",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Reception",
+        "Clinic",
+        "Corridor",
+        "InjectionRoom"
+      ],
+      "researchRefs": [
+        "R106"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "3 khung áp phích xanh dương đặc trưng: Phòng Sốt xuất huyết, Tiêm chủng mở rộng 7 bệnh, Giờ thăm & Cấm hút thuốc.",
+      "measuredSizeMeters": [
+        1.9,
+        0.78,
+        0.034
+      ],
+      "triangleCount": 330,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005ArchSignage.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
+    },
+    {
       "libId": "LIB-ADMN-001",
       "categoryCode": "LIB-ADMN",
       "categoryFolder": "05_Admin_Archive_Office",
@@ -5528,6 +6993,247 @@
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
     },
     {
+      "libId": "LIB-ADMN-030",
+      "categoryCode": "LIB-ADMN",
+      "categoryFolder": "05_Admin_Archive_Office",
+      "subFamilyCode": "05B",
+      "subFamilyFolder": "05B_Desks_Seating_And_Offices",
+      "subFamilyViName": "Bàn ghế làm việc & Văn phòng",
+      "subFamilyEnName": "Office Desks, Seating & Cabinets",
+      "viName": "Giường trực đơn nhân viên khung sắt đầu gỗ",
+      "enName": "On-Call Staff Duty Iron-and-Wood Single Cot",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_MainBlockClinical",
+      "subPart": "OnCallDutyBunkBed",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_MainBlockClinical.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/05_Admin_Archive_Office/05B_Desks_Seating_And_Offices/LIB-ADMN-030_OnCallDutyBunkBed.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ADMN-030.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "SolidBox",
+      "recommendedClearanceM": 0.8,
+      "roomTypes": [
+        "DoctorOffice",
+        "NurseStation"
+      ],
+      "researchRefs": [
+        "R95",
+        "R96"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Trang bị tiêu chuẩn phòng trực 24/24 bác sĩ & điều dưỡng nội trú theo QĐ 1895/1997.",
+      "measuredSizeMeters": [
+        0.94,
+        0.88,
+        1.966
+      ],
+      "triangleCount": 792,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockClinical.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
+    },
+    {
+      "libId": "LIB-ADMN-031",
+      "categoryCode": "LIB-ADMN",
+      "categoryFolder": "05_Admin_Archive_Office",
+      "subFamilyCode": "05A",
+      "subFamilyFolder": "05A_Reception_And_Information",
+      "subFamilyViName": "Quầy tiếp đón, Ghế chờ & Thông tin",
+      "subFamilyEnName": "Reception Counters, Waiting & Info",
+      "viName": "Bảng phân công trực chuyên môn & theo dõi bệnh nhân nặng khoa Nội",
+      "enName": "Ward Shift Duty Roster & Critical Patient Status Board",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_MainBlockInfra",
+      "subPart": "WardDutyRosterBoard",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_MainBlockInfra.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/05_Admin_Archive_Office/05A_Reception_And_Information/LIB-ADMN-031_WardDutyRosterBoard.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ADMN-031.png",
+      "mountType": "Wall",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "NurseStation",
+        "DoctorOffice",
+        "BriefingHall"
+      ],
+      "researchRefs": [
+        "R96"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Phân công bác sĩ trực 1/2, điều dưỡng trực, danh mục giường nặng — 100% phi spoiler.",
+      "measuredSizeMeters": [
+        0.9,
+        0.719,
+        0.07
+      ],
+      "triangleCount": 274,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockInfra.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
+    },
+    {
+      "libId": "LIB-ADMN-032",
+      "categoryCode": "LIB-ADMN",
+      "categoryFolder": "05_Admin_Archive_Office",
+      "subFamilyCode": "05B",
+      "subFamilyFolder": "05B_Desks_Seating_And_Offices",
+      "subFamilyViName": "Bàn ghế làm việc & Văn phòng",
+      "subFamilyEnName": "Office Desks, Seating & Cabinets",
+      "viName": "Bộ máy tính để bàn màn hình CRT 15\" màu be (Win98/2000 BHYT 2005)",
+      "enName": "2005 Beige 15-Inch CRT Desktop Computer & ATX Tower Set",
+      "era": "2000-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_VN2005ClinicalOffice",
+      "subPart": "DesktopCRTComputer2005",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_VN2005ClinicalOffice.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/05_Admin_Archive_Office/05B_Desks_Seating_And_Offices/LIB-ADMN-032_DesktopCRTComputer2005.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ADMN-032.png",
+      "mountType": "Tabletop",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Reception",
+        "AdminOffice",
+        "DirectorOffice"
+      ],
+      "researchRefs": [
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Màn hình CRT lồi màu be hiển thị phần mềm thu viện phí/BHYT 2005, case đứng ổ đĩa mềm 3.5\", bàn phím cơ & chuột bi.",
+      "measuredSizeMeters": [
+        0.695,
+        0.433,
+        0.57
+      ],
+      "triangleCount": 1462,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005ClinicalOffice.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
+    },
+    {
+      "libId": "LIB-ADMN-033",
+      "categoryCode": "LIB-ADMN",
+      "categoryFolder": "05_Admin_Archive_Office",
+      "subFamilyCode": "05A",
+      "subFamilyFolder": "05A_Reception_And_Information",
+      "subFamilyViName": "Quầy tiếp đón, Ghế chờ & Thông tin",
+      "subFamilyEnName": "Reception Counters, Waiting & Info",
+      "viName": "Ti-vi CRT 21\" treo giá sắt góc tường sảnh chờ / phòng trực 2005",
+      "enName": "2005 Wall-Mounted 21-Inch CRT TV on Steel Angle Bracket",
+      "era": "2000-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_VN2005ClinicalOffice",
+      "subPart": "WallMountedCRTTV2005",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_VN2005ClinicalOffice.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/05_Admin_Archive_Office/05A_Reception_And_Information/LIB-ADMN-033_WallMountedCRTTV2005.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ADMN-033.png",
+      "mountType": "Wall",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Reception",
+        "NurseStation",
+        "DoctorOffice"
+      ],
+      "researchRefs": [
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Treo cao trên giá sắt chữ L, màn hình hiển thị số thứ tự khám bệnh & thời sự năm 2005.",
+      "measuredSizeMeters": [
+        0.58,
+        1.153,
+        0.473
+      ],
+      "triangleCount": 1086,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005ClinicalOffice.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
+    },
+    {
+      "libId": "LIB-ADMN-034",
+      "categoryCode": "LIB-ADMN",
+      "categoryFolder": "05_Admin_Archive_Office",
+      "subFamilyCode": "05B",
+      "subFamilyFolder": "05B_Desks_Seating_And_Offices",
+      "subFamilyViName": "Bàn ghế làm việc & Văn phòng",
+      "subFamilyEnName": "Office Desks, Seating & Cabinets",
+      "viName": "Tấm kính mặt bàn danh bạ nội bộ, ấm tích ủ giỏ mây, sổ khám BHYT hồng & khay dấu",
+      "enName": "Glass Desk Mat w/ Phone List, Rattan-Basket Teapot & Pink BHYT Booklets",
+      "era": "1995-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_VN2005ClinicalOffice",
+      "subPart": "DoctorDeskGlassMatAndTea",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_VN2005ClinicalOffice.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/05_Admin_Archive_Office/05B_Desks_Seating_And_Offices/LIB-ADMN-034_DoctorDeskGlassMatAndTea.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ADMN-034.png",
+      "mountType": "Tabletop",
+      "defaultLayer": "ReportBOnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Clinic",
+        "NurseStation",
+        "DoctorOffice",
+        "AdminOffice"
+      ],
+      "researchRefs": [
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Chi tiết mặt bàn bác sĩ/trạm trực không thể thiếu của bệnh viện Việt Nam 2005 (đặt trên mặt bàn +0,882 m).",
+      "measuredSizeMeters": [
+        0.9,
+        0.238,
+        0.465
+      ],
+      "triangleCount": 800,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005ClinicalOffice.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
+    },
+    {
+      "libId": "LIB-ADMN-035",
+      "categoryCode": "LIB-ADMN",
+      "categoryFolder": "05_Admin_Archive_Office",
+      "subFamilyCode": "05B",
+      "subFamilyFolder": "05B_Desks_Seating_And_Offices",
+      "subFamilyViName": "Bàn ghế làm việc & Văn phòng",
+      "subFamilyEnName": "Office Desks, Seating & Cabinets",
+      "viName": "Bộ ấm chén sứ hoa xanh tiếp khách, hộp chè & lọ hoa bàn Giám đốc/Hội trường",
+      "enName": "Vietnamese Floral Porcelain Guest Tea Set & Table Vase",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_VN2005ClinicalOffice",
+      "subPart": "CeramicTeaSetGuestTable",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_VN2005ClinicalOffice.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/05_Admin_Archive_Office/05B_Desks_Seating_And_Offices/LIB-ADMN-035_CeramicTeaSetGuestTable.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ADMN-035.png",
+      "mountType": "Tabletop",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "DirectorOffice",
+        "BriefingHall",
+        "AdminOffice"
+      ],
+      "researchRefs": [
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Khay gỗ, ấm tích 6 chén sứ hoa văn xanh cổ điển, hộp chè và lọ hoa bàn tiếp khách lãnh đạo.",
+      "measuredSizeMeters": [
+        0.5,
+        0.255,
+        0.322
+      ],
+      "triangleCount": 1444,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005ClinicalOffice.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
+    },
+    {
       "libId": "LIB-SERV-001",
       "categoryCode": "LIB-SERV",
       "categoryFolder": "06_Logistics_Morgue_B1",
@@ -6237,6 +7943,47 @@
       "triangleCount": 8159,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_PROP_HospitalWheelchair.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_campus_v2_equipment.py"
+    },
+    {
+      "libId": "LIB-SERV-019",
+      "categoryCode": "LIB-SERV",
+      "categoryFolder": "06_Logistics_Morgue_B1",
+      "subFamilyCode": "06B",
+      "subFamilyFolder": "06B_Kitchen_Laundry_And_Stores",
+      "subFamilyViName": "Bếp ăn, Nhà giặt & Kho vật tư",
+      "subFamilyEnName": "Central Kitchen, Laundry & Stores",
+      "viName": "Kệ inox 4 tầng xếp gọn chăn ga gối sạch (Kho Đồ sạch)",
+      "enName": "4-Tier Stainless Clean Hospital Linen Storage Rack",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_MainBlockClinical",
+      "subPart": "CleanLinenRackFolded",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_MainBlockClinical.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/06_Logistics_Morgue_B1/06B_Kitchen_Laundry_And_Stores/LIB-SERV-019_CleanLinenRackFolded.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-SERV-019.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "SolidBox",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Storage",
+        "Laundry",
+        "NurseStation"
+      ],
+      "researchRefs": [
+        "R95",
+        "R99"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Phân tách tuyệt đối khỏi Phòng Đồ bẩn Sluice theo TCVN 4470:2012.",
+      "measuredSizeMeters": [
+        1.14,
+        1.77,
+        0.44
+      ],
+      "triangleCount": 3496,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockClinical.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
     },
     {
       "libId": "LIB-EXT-001",
@@ -7533,6 +9280,696 @@
       "generatorScript": "tools/blender_assets/build_m2_props.py"
     },
     {
+      "libId": "LIB-EXT-035",
+      "categoryCode": "LIB-EXT",
+      "categoryFolder": "07_Courtyard_Exterior",
+      "subFamilyCode": "07E",
+      "subFamilyFolder": "07E_Surrounding_Neighborhood",
+      "subFamilyViName": "Khu phố, Nhà dân & Hạ tầng Ngoài viện",
+      "subFamilyEnName": "Surrounding District, Housing & Street Life",
+      "viName": "Cụm nhà ống 3 tầng mặt phố lô gia & chuồng cọp VN (1995–2005)",
+      "enName": "Twin 3-Story Vietnamese Narrow Tube Shophouse",
+      "era": "1995-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_URBAN_TubeHouse3F",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_URBAN_TubeHouse3F.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07E_Surrounding_Neighborhood/LIB-EXT-035_URBAN_TubeHouse3F.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-EXT-035.png",
+      "mountType": "ExteriorGround",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Neighborhood"
+      ],
+      "researchRefs": [
+        "R88",
+        "R89"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        10.04,
+        13.5,
+        8.337
+      ],
+      "triangleCount": 13686,
+      "sourceBlend": "ArtSource/Blender/Neighborhood/CTCC_URBAN_TubeHouse3F.blend",
+      "generatorScript": "tools/blender_assets/neighborhood/build_neighborhood_kits.py"
+    },
+    {
+      "libId": "LIB-EXT-036",
+      "categoryCode": "LIB-EXT",
+      "categoryFolder": "07_Courtyard_Exterior",
+      "subFamilyCode": "07E",
+      "subFamilyFolder": "07E_Surrounding_Neighborhood",
+      "subFamilyViName": "Khu phố, Nhà dân & Hạ tầng Ngoài viện",
+      "subFamilyEnName": "Surrounding District, Housing & Street Life",
+      "viName": "Nhà phố góc ngã tư 3 tầng vát góc & biển vẫy nhà thuốc",
+      "enName": "Chamfered 3-Story Street-Corner Shophouse",
+      "era": "1995-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_URBAN_CornerHouse",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_URBAN_CornerHouse.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07E_Surrounding_Neighborhood/LIB-EXT-036_URBAN_CornerHouse.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-EXT-036.png",
+      "mountType": "ExteriorGround",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Neighborhood"
+      ],
+      "researchRefs": [
+        "R88",
+        "R89"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        10.439,
+        12.09,
+        10.439
+      ],
+      "triangleCount": 9238,
+      "sourceBlend": "ArtSource/Blender/Neighborhood/CTCC_URBAN_CornerHouse.blend",
+      "generatorScript": "tools/blender_assets/neighborhood/build_neighborhood_kits.py"
+    },
+    {
+      "libId": "LIB-EXT-037",
+      "categoryCode": "LIB-EXT",
+      "categoryFolder": "07_Courtyard_Exterior",
+      "subFamilyCode": "07E",
+      "subFamilyFolder": "07E_Surrounding_Neighborhood",
+      "subFamilyViName": "Khu phố, Nhà dân & Hạ tầng Ngoài viện",
+      "subFamilyEnName": "Surrounding District, Housing & Street Life",
+      "viName": "Nhà cấp 4 & 1,5 tầng mái ngói đỏ đất nung cũ kèm tường rào",
+      "enName": "Traditional Terracotta Tile-Roof House & Yard Wall",
+      "era": "1985-2000",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_URBAN_TileRoofHouse",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_URBAN_TileRoofHouse.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07E_Surrounding_Neighborhood/LIB-EXT-037_URBAN_TileRoofHouse.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-EXT-037.png",
+      "mountType": "ExteriorGround",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Neighborhood"
+      ],
+      "researchRefs": [
+        "R88"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        9.61,
+        5.79,
+        7.91
+      ],
+      "triangleCount": 5846,
+      "sourceBlend": "ArtSource/Blender/Neighborhood/CTCC_URBAN_TileRoofHouse.blend",
+      "generatorScript": "tools/blender_assets/neighborhood/build_neighborhood_kits.py"
+    },
+    {
+      "libId": "LIB-EXT-038",
+      "categoryCode": "LIB-EXT",
+      "categoryFolder": "07_Courtyard_Exterior",
+      "subFamilyCode": "07E",
+      "subFamilyFolder": "07E_Surrounding_Neighborhood",
+      "subFamilyViName": "Khu phố, Nhà dân & Hạ tầng Ngoài viện",
+      "subFamilyEnName": "Surrounding District, Housing & Street Life",
+      "viName": "Khu tập thể cũ 4 tầng thập niên 1980s kèm chuồng cọp cơi nới",
+      "enName": "1980s 4-Story Vietnamese Collective Apartment Block",
+      "era": "1980-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_URBAN_CollectiveBlock",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_URBAN_CollectiveBlock.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07E_Surrounding_Neighborhood/LIB-EXT-038_URBAN_CollectiveBlock.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-EXT-038.png",
+      "mountType": "ExteriorGround",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Neighborhood"
+      ],
+      "researchRefs": [
+        "R88"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        22.2,
+        15.15,
+        10.25
+      ],
+      "triangleCount": 31592,
+      "sourceBlend": "ArtSource/Blender/Neighborhood/CTCC_URBAN_CollectiveBlock.blend",
+      "generatorScript": "tools/blender_assets/neighborhood/build_neighborhood_kits.py"
+    },
+    {
+      "libId": "LIB-EXT-039",
+      "categoryCode": "LIB-EXT",
+      "categoryFolder": "07_Courtyard_Exterior",
+      "subFamilyCode": "07E",
+      "subFamilyFolder": "07E_Surrounding_Neighborhood",
+      "subFamilyViName": "Khu phố, Nhà dân & Hạ tầng Ngoài viện",
+      "subFamilyEnName": "Surrounding District, Housing & Street Life",
+      "viName": "Nhà chờ xe buýt đô thị VN 2005–2012 (Tuyến 04/11 BV An Sinh)",
+      "enName": "2005-2012 Vietnamese Municipal Bus Shelter",
+      "era": "2005-2012",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_URBAN_BusShelter",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_URBAN_BusShelter.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07E_Surrounding_Neighborhood/LIB-EXT-039_URBAN_BusShelter.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-EXT-039.png",
+      "mountType": "ExteriorGround",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Neighborhood"
+      ],
+      "researchRefs": [
+        "R84",
+        "R89"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        4.9,
+        2.76,
+        1.805
+      ],
+      "triangleCount": 2072,
+      "sourceBlend": "ArtSource/Blender/Neighborhood/CTCC_URBAN_BusShelter.blend",
+      "generatorScript": "tools/blender_assets/neighborhood/build_neighborhood_kits.py"
+    },
+    {
+      "libId": "LIB-EXT-040",
+      "categoryCode": "LIB-EXT",
+      "categoryFolder": "07_Courtyard_Exterior",
+      "subFamilyCode": "07E",
+      "subFamilyFolder": "07E_Surrounding_Neighborhood",
+      "subFamilyViName": "Khu phố, Nhà dân & Hạ tầng Ngoài viện",
+      "subFamilyEnName": "Surrounding District, Housing & Street Life",
+      "viName": "Cột biển báo I.425 Bệnh viện, Cấm bóp còi & Biển Phố An Sinh",
+      "enName": "QCVN 41 Hospital Sign I.425 & Street Plate",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_URBAN_StreetPropsKit",
+      "subPart": "TrafficSignHospital",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_URBAN_StreetPropsKit.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07E_Surrounding_Neighborhood/LIB-EXT-040_TrafficSignHospital.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-EXT-040.png",
+      "mountType": "ExteriorGround",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Neighborhood"
+      ],
+      "researchRefs": [
+        "R85"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        0.98,
+        3.41,
+        0.24
+      ],
+      "triangleCount": 414,
+      "sourceBlend": "ArtSource/Blender/Neighborhood/CTCC_URBAN_StreetPropsKit.blend",
+      "generatorScript": "tools/blender_assets/neighborhood/build_neighborhood_kits.py"
+    },
+    {
+      "libId": "LIB-EXT-041",
+      "categoryCode": "LIB-EXT",
+      "categoryFolder": "07_Courtyard_Exterior",
+      "subFamilyCode": "07E",
+      "subFamilyFolder": "07E_Surrounding_Neighborhood",
+      "subFamilyViName": "Khu phố, Nhà dân & Hạ tầng Ngoài viện",
+      "subFamilyEnName": "Surrounding District, Housing & Street Life",
+      "viName": "Cột biển báo hạn chế tốc độ 30 km/h (QCVN 41:2012)",
+      "enName": "QCVN 41 Speed Limit 30 km/h Sign Post",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_URBAN_StreetPropsKit",
+      "subPart": "TrafficSignSpeed30",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_URBAN_StreetPropsKit.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07E_Surrounding_Neighborhood/LIB-EXT-041_TrafficSignSpeed30.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-EXT-041.png",
+      "mountType": "ExteriorGround",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Neighborhood"
+      ],
+      "researchRefs": [
+        "R85"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        0.64,
+        2.98,
+        0.22
+      ],
+      "triangleCount": 160,
+      "sourceBlend": "ArtSource/Blender/Neighborhood/CTCC_URBAN_StreetPropsKit.blend",
+      "generatorScript": "tools/blender_assets/neighborhood/build_neighborhood_kits.py"
+    },
+    {
+      "libId": "LIB-EXT-042",
+      "categoryCode": "LIB-EXT",
+      "categoryFolder": "07_Courtyard_Exterior",
+      "subFamilyCode": "07E",
+      "subFamilyFolder": "07E_Surrounding_Neighborhood",
+      "subFamilyViName": "Khu phố, Nhà dân & Hạ tầng Ngoài viện",
+      "subFamilyEnName": "Surrounding District, Housing & Street Life",
+      "viName": "Cổng khung thép đầu Ngõ 14 Phố An Sinh kèm đèn ngõ",
+      "enName": "Residential Alley Portal Arch Sign (Ngo 14)",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_URBAN_StreetPropsKit",
+      "subPart": "AlleyArchSign",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_URBAN_StreetPropsKit.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07E_Surrounding_Neighborhood/LIB-EXT-042_AlleyArchSign.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-EXT-042.png",
+      "mountType": "ExteriorGround",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Neighborhood"
+      ],
+      "researchRefs": [
+        "R88",
+        "R89"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        5.44,
+        4.64,
+        0.34
+      ],
+      "triangleCount": 1436,
+      "sourceBlend": "ArtSource/Blender/Neighborhood/CTCC_URBAN_StreetPropsKit.blend",
+      "generatorScript": "tools/blender_assets/neighborhood/build_neighborhood_kits.py"
+    },
+    {
+      "libId": "LIB-EXT-043",
+      "categoryCode": "LIB-EXT",
+      "categoryFolder": "07_Courtyard_Exterior",
+      "subFamilyCode": "07E",
+      "subFamilyFolder": "07E_Surrounding_Neighborhood",
+      "subFamilyViName": "Khu phố, Nhà dân & Hạ tầng Ngoài viện",
+      "subFamilyEnName": "Surrounding District, Housing & Street Life",
+      "viName": "Sạp trà đá vỉa hè (bàn gỗ, phích nước, ghế nhựa & dù gấp)",
+      "enName": "Vietnamese Sidewalk Iced-Tea Stall Set",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_URBAN_StreetPropsKit",
+      "subPart": "SidewalkTeaStall",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_URBAN_StreetPropsKit.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07E_Surrounding_Neighborhood/LIB-EXT-043_SidewalkTeaStall.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-EXT-043.png",
+      "mountType": "ExteriorGround",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Neighborhood"
+      ],
+      "researchRefs": [
+        "R89"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        1.455,
+        2.052,
+        1.23
+      ],
+      "triangleCount": 1696,
+      "sourceBlend": "ArtSource/Blender/Neighborhood/CTCC_URBAN_StreetPropsKit.blend",
+      "generatorScript": "tools/blender_assets/neighborhood/build_neighborhood_kits.py"
+    },
+    {
+      "libId": "LIB-EXT-044",
+      "categoryCode": "LIB-EXT",
+      "categoryFolder": "07_Courtyard_Exterior",
+      "subFamilyCode": "07E",
+      "subFamilyFolder": "07E_Surrounding_Neighborhood",
+      "subFamilyViName": "Khu phố, Nhà dân & Hạ tầng Ngoài viện",
+      "subFamilyEnName": "Surrounding District, Housing & Street Life",
+      "viName": "Xe đẩy bán cháo dinh dưỡng / phở đêm khung kính inox",
+      "enName": "Night Porridge & Pho Street Vendor Cart",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_URBAN_StreetPropsKit",
+      "subPart": "FoodVendorCart",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_URBAN_StreetPropsKit.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07E_Surrounding_Neighborhood/LIB-EXT-044_FoodVendorCart.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-EXT-044.png",
+      "mountType": "ExteriorGround",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Neighborhood"
+      ],
+      "researchRefs": [
+        "R89"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        1.72,
+        2.108,
+        1.119
+      ],
+      "triangleCount": 862,
+      "sourceBlend": "ArtSource/Blender/Neighborhood/CTCC_URBAN_StreetPropsKit.blend",
+      "generatorScript": "tools/blender_assets/neighborhood/build_neighborhood_kits.py"
+    },
+    {
+      "libId": "LIB-EXT-045",
+      "categoryCode": "LIB-EXT",
+      "categoryFolder": "07_Courtyard_Exterior",
+      "subFamilyCode": "07E",
+      "subFamilyFolder": "07E_Surrounding_Neighborhood",
+      "subFamilyViName": "Khu phố, Nhà dân & Hạ tầng Ngoài viện",
+      "subFamilyEnName": "Surrounding District, Housing & Street Life",
+      "viName": "Tủ điện phân phối hạ thế & tủ cáp viễn thông vỉa hè",
+      "enName": "Municipal LV Power & Telecom Street Cabinet",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_URBAN_StreetPropsKit",
+      "subPart": "StreetUtilityCabinet",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_URBAN_StreetPropsKit.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07E_Surrounding_Neighborhood/LIB-EXT-045_StreetUtilityCabinet.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-EXT-045.png",
+      "mountType": "ExteriorGround",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Neighborhood"
+      ],
+      "researchRefs": [
+        "R84",
+        "R86"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        1.28,
+        1.625,
+        0.68
+      ],
+      "triangleCount": 540,
+      "sourceBlend": "ArtSource/Blender/Neighborhood/CTCC_URBAN_StreetPropsKit.blend",
+      "generatorScript": "tools/blender_assets/neighborhood/build_neighborhood_kits.py"
+    },
+    {
+      "libId": "LIB-EXT-046",
+      "categoryCode": "LIB-EXT",
+      "categoryFolder": "07_Courtyard_Exterior",
+      "subFamilyCode": "07E",
+      "subFamilyFolder": "07E_Surrounding_Neighborhood",
+      "subFamilyViName": "Khu phố, Nhà dân & Hạ tầng Ngoài viện",
+      "subFamilyEnName": "Surrounding District, Housing & Street Life",
+      "viName": "Hố trồng cây xanh vỉa hè viền bê tông chuẩn TCXDVN 362:2005",
+      "enName": "TCXDVN 362 Sidewalk Tree Pit Concrete Curb",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_URBAN_StreetPropsKit",
+      "subPart": "TreeGrateCurb",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_URBAN_StreetPropsKit.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07E_Surrounding_Neighborhood/LIB-EXT-046_TreeGrateCurb.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-EXT-046.png",
+      "mountType": "ExteriorGround",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Neighborhood"
+      ],
+      "researchRefs": [
+        "R87"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        1.4,
+        0.12,
+        1.4
+      ],
+      "triangleCount": 540,
+      "sourceBlend": "ArtSource/Blender/Neighborhood/CTCC_URBAN_StreetPropsKit.blend",
+      "generatorScript": "tools/blender_assets/neighborhood/build_neighborhood_kits.py"
+    },
+    {
+      "libId": "LIB-EXT-047",
+      "categoryCode": "LIB-EXT",
+      "categoryFolder": "07_Courtyard_Exterior",
+      "subFamilyCode": "07E",
+      "subFamilyFolder": "07E_Surrounding_Neighborhood",
+      "subFamilyViName": "Khu phố, Nhà dân & Hạ tầng Ngoài viện",
+      "subFamilyEnName": "Surrounding District, Housing & Street Life",
+      "viName": "Thùng rác công cộng vỉa hè & cột biển vẫy quán đêm",
+      "enName": "Public Street Trash Bin & Vertical Shop Blade Sign",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_URBAN_StreetPropsKit",
+      "subPart": "PublicTrashAndBlade",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_URBAN_StreetPropsKit.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07E_Surrounding_Neighborhood/LIB-EXT-047_PublicTrashAndBlade.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-EXT-047.png",
+      "mountType": "ExteriorGround",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Neighborhood"
+      ],
+      "researchRefs": [
+        "R89"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        1.55,
+        1.62,
+        0.44
+      ],
+      "triangleCount": 544,
+      "sourceBlend": "ArtSource/Blender/Neighborhood/CTCC_URBAN_StreetPropsKit.blend",
+      "generatorScript": "tools/blender_assets/neighborhood/build_neighborhood_kits.py"
+    },
+    {
+      "libId": "LIB-EXT-048",
+      "categoryCode": "LIB-EXT",
+      "categoryFolder": "07_Courtyard_Exterior",
+      "subFamilyCode": "07D",
+      "subFamilyFolder": "07D_Campus_Vehicles",
+      "subFamilyViName": "Xe cứu thương & Phương tiện sân viện",
+      "subFamilyEnName": "Ambulance & Commuter Vehicles",
+      "viName": "Ô tô con sedan 4 chỗ 1998–2005 đỗ ven phố (29B-408.15)",
+      "enName": "1998-2005 Provincial 4-Door Sedan Car",
+      "era": "1998-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_URBAN_StreetVehicles",
+      "subPart": "VintageSedan",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_URBAN_StreetVehicles.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07D_Campus_Vehicles/LIB-EXT-048_VintageSedan.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-EXT-048.png",
+      "mountType": "ExteriorGround",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Neighborhood"
+      ],
+      "researchRefs": [
+        "R89"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        1.86,
+        1.37,
+        4.44
+      ],
+      "triangleCount": 2636,
+      "sourceBlend": "ArtSource/Blender/Neighborhood/CTCC_URBAN_StreetVehicles.blend",
+      "generatorScript": "tools/blender_assets/neighborhood/build_neighborhood_kits.py"
+    },
+    {
+      "libId": "LIB-EXT-049",
+      "categoryCode": "LIB-EXT",
+      "categoryFolder": "07_Courtyard_Exterior",
+      "subFamilyCode": "07D",
+      "subFamilyFolder": "07D_Campus_Vehicles",
+      "subFamilyViName": "Xe cứu thương & Phương tiện sân viện",
+      "subFamilyEnName": "Ambulance & Commuter Vehicles",
+      "viName": "Xe tải nhẹ thùng bạt 1,25 tấn chở hàng (29C-118.42)",
+      "enName": "1.25-Ton Vietnamese Blue-Cab Canvas Delivery Truck",
+      "era": "1998-2008",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_URBAN_StreetVehicles",
+      "subPart": "LightCargoTruck",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_URBAN_StreetVehicles.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07D_Campus_Vehicles/LIB-EXT-049_LightCargoTruck.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-EXT-049.png",
+      "mountType": "ExteriorGround",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Neighborhood"
+      ],
+      "researchRefs": [
+        "R89"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        1.869,
+        2.37,
+        4.875
+      ],
+      "triangleCount": 1544,
+      "sourceBlend": "ArtSource/Blender/Neighborhood/CTCC_URBAN_StreetVehicles.blend",
+      "generatorScript": "tools/blender_assets/neighborhood/build_neighborhood_kits.py"
+    },
+    {
+      "libId": "LIB-EXT-050",
+      "categoryCode": "LIB-EXT",
+      "categoryFolder": "07_Courtyard_Exterior",
+      "subFamilyCode": "07D",
+      "subFamilyFolder": "07D_Campus_Vehicles",
+      "subFamilyViName": "Xe cứu thương & Phương tiện sân viện",
+      "subFamilyEnName": "Ambulance & Commuter Vehicles",
+      "viName": "Xe đạp khung thép cổ điển có giỏ trước",
+      "enName": "Classic Vietnamese Steel Commuter Bicycle",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_URBAN_StreetVehicles",
+      "subPart": "OldBicycle",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_URBAN_StreetVehicles.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07D_Campus_Vehicles/LIB-EXT-050_OldBicycle.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-EXT-050.png",
+      "mountType": "ExteriorGround",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Neighborhood"
+      ],
+      "researchRefs": [
+        "R89"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        0.56,
+        0.954,
+        1.72
+      ],
+      "triangleCount": 716,
+      "sourceBlend": "ArtSource/Blender/Neighborhood/CTCC_URBAN_StreetVehicles.blend",
+      "generatorScript": "tools/blender_assets/neighborhood/build_neighborhood_kits.py"
+    },
+    {
+      "libId": "LIB-EXT-051",
+      "categoryCode": "LIB-EXT",
+      "categoryFolder": "07_Courtyard_Exterior",
+      "subFamilyCode": "07C",
+      "subFamilyFolder": "07C_Landscape_And_Street_Furniture",
+      "subFamilyViName": "Cảnh quan, Ghế đá, Cây & Đèn sân",
+      "subFamilyEnName": "Landscaping, Benches & Site Lighting",
+      "viName": "Gốc cây sân viện quét vôi trắng diệt sâu & bồn gạch bo tròn",
+      "enName": "Whitewashed Lower Tree Trunk Collar & Brick Tree Ring",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_VN2005ArchSignage",
+      "subPart": "WhitewashedTreeTrunkCollar",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_VN2005ArchSignage.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07C_Landscape_And_Street_Furniture/LIB-EXT-051_WhitewashedTreeTrunkCollar.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-EXT-051.png",
+      "mountType": "ExteriorGround",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Courtyard"
+      ],
+      "researchRefs": [
+        "R105",
+        "R109"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Đặc trưng nhận diện sân bệnh viện/công sở Việt Nam: thân cây quét vôi trắng cao 1,2 m chống sâu đục thân.",
+      "measuredSizeMeters": [
+        1.3,
+        1.2,
+        1.3
+      ],
+      "triangleCount": 500,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005ArchSignage.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
+    },
+    {
+      "libId": "LIB-EXT-052",
+      "categoryCode": "LIB-EXT",
+      "categoryFolder": "07_Courtyard_Exterior",
+      "subFamilyCode": "07B",
+      "subFamilyFolder": "07B_Site_Utilities_And_Kiosks",
+      "subFamilyViName": "Trạm Oxy, TBA, Căng-tin & Hạ tầng",
+      "subFamilyEnName": "O2 Shed, Transformer & Site Utilities",
+      "viName": "Chốt ghi vé gửi xe đạp/xe máy 500đ–1.000đ & 2 xe đạp khung thép 2005",
+      "enName": "2005 Hospital Bike Parking Ticket Desk (500d/1000d) & 2 Bicycles",
+      "era": "1995-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_VN2005ArchSignage",
+      "subPart": "ParkingTicketBoothAndBikes",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_VN2005ArchSignage.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07B_Site_Utilities_And_Kiosks/LIB-EXT-052_ParkingTicketBoothAndBikes.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-EXT-052.png",
+      "mountType": "ExteriorGround",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Courtyard"
+      ],
+      "researchRefs": [
+        "R109"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Bàn gỗ ghi phấn vé gửi xe, ghế nhựa bảo vệ, biển giá 2005 (500đ xe đạp / 1.000đ xe máy) và 2 xe đạp cổ điển.",
+      "measuredSizeMeters": [
+        2.846,
+        1.892,
+        1.761
+      ],
+      "triangleCount": 3614,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005ArchSignage.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
+    },
+    {
       "libId": "LIB-ARCH-001",
       "categoryCode": "LIB-ARCH",
       "categoryFolder": "08_Modular_Architecture",
@@ -7557,7 +9994,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -7595,7 +10033,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -7633,7 +10072,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -7671,7 +10111,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -7709,7 +10150,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -7747,7 +10189,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -7785,7 +10228,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -7823,7 +10267,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -7861,7 +10306,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -7899,7 +10345,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -7937,7 +10384,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -7975,7 +10423,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -8013,7 +10462,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -8051,7 +10501,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -8089,7 +10540,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -8127,7 +10579,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -8165,7 +10618,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -8203,7 +10657,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -8241,7 +10696,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -8279,7 +10735,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -8317,7 +10774,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -8355,7 +10813,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -8393,7 +10852,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -8431,7 +10891,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -8469,7 +10930,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -8507,7 +10969,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -8545,7 +11008,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -8583,7 +11047,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -8621,7 +11086,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -8659,7 +11125,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -8697,7 +11164,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -8735,7 +11203,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -8773,7 +11242,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -8811,7 +11281,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -8849,7 +11320,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -8887,7 +11359,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -8925,7 +11398,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -8963,7 +11437,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -9001,7 +11476,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -9039,7 +11515,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -9077,7 +11554,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -9115,7 +11593,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -9153,7 +11632,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -9191,7 +11671,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -9229,7 +11710,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -9267,7 +11749,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -9305,7 +11788,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -9343,7 +11827,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -9381,7 +11866,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -9419,7 +11905,8 @@
         "Architecture"
       ],
       "researchRefs": [
-        "R79"
+        "R79",
+        "R102"
       ],
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
@@ -9431,6 +11918,434 @@
       "triangleCount": 9634,
       "sourceBlend": "ArtSource/Blender/WorldRealism/CTCC_ENV_StreetShophouse.blend",
       "generatorScript": "tools/blender_assets/world_realism/build_exterior_realism_kit.py"
+    },
+    {
+      "libId": "LIB-ARCH-051",
+      "categoryCode": "LIB-ARCH",
+      "categoryFolder": "08_Modular_Architecture",
+      "subFamilyCode": "08A",
+      "subFamilyFolder": "08A_Exterior_Facades_And_Canopies",
+      "subFamilyViName": "Mặt đứng 6 khối, Mái đón & Cầu nối",
+      "subFamilyEnName": "Block Facades, Canopies & Walkways",
+      "viName": "Nhịp cửa sảnh đôi nhôm kính K-A 1987",
+      "enName": "K-A 1987 Double-Leaf Glazed Entrance Portal Bay",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_ENV_MainEntrancePortal_1987",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_ENV_MainEntrancePortal_1987.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/08_Modular_Architecture/08A_Exterior_Facades_And_Canopies/LIB-ARCH-051_ENV_MainEntrancePortal_1987.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ARCH-051.png",
+      "mountType": "Structural",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Architecture"
+      ],
+      "researchRefs": [
+        "R79",
+        "R102"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        4.12,
+        4.0,
+        0.912
+      ],
+      "triangleCount": 4636,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_ENV_MainEntrancePortal_1987.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_hospital_arch_upgrade_kit.py"
+    },
+    {
+      "libId": "LIB-ARCH-052",
+      "categoryCode": "LIB-ARCH",
+      "categoryFolder": "08_Modular_Architecture",
+      "subFamilyCode": "08A",
+      "subFamilyFolder": "08A_Exterior_Facades_And_Canopies",
+      "subFamilyViName": "Mặt đứng 6 khối, Mái đón & Cầu nối",
+      "subFamilyEnName": "Block Facades, Canopies & Walkways",
+      "viName": "Nhịp cửa sảnh đôi nhôm kính K-B/K-C/K-E 2002",
+      "enName": "2002 Clinical Double-Leaf Glazed Entrance Portal Bay",
+      "era": "1998-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_ENV_ClinicEntrancePortal_2002",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_ENV_ClinicEntrancePortal_2002.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/08_Modular_Architecture/08A_Exterior_Facades_And_Canopies/LIB-ARCH-052_ENV_ClinicEntrancePortal_2002.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ARCH-052.png",
+      "mountType": "Structural",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Architecture"
+      ],
+      "researchRefs": [
+        "R79",
+        "R102"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        4.1,
+        4.0,
+        0.91
+      ],
+      "triangleCount": 4676,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_ENV_ClinicEntrancePortal_2002.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_hospital_arch_upgrade_kit.py"
+    },
+    {
+      "libId": "LIB-ARCH-053",
+      "categoryCode": "LIB-ARCH",
+      "categoryFolder": "08_Modular_Architecture",
+      "subFamilyCode": "08A",
+      "subFamilyFolder": "08A_Exterior_Facades_And_Canopies",
+      "subFamilyViName": "Mặt đứng 6 khối, Mái đón & Cầu nối",
+      "subFamilyEnName": "Block Facades, Canopies & Walkways",
+      "viName": "Bậc tam cấp terrazzo & đường dốc xe lăn QCVN 10 (1:12)",
+      "enName": "Hospital Entrance Steps & 1:12 Wheelchair Ramp",
+      "era": "1987-2012",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_HospitalArchKit",
+      "subPart": "WheelchairRampAndSteps",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_HospitalArchKit.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/08_Modular_Architecture/08A_Exterior_Facades_And_Canopies/LIB-ARCH-053_WheelchairRampAndSteps.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ARCH-053.png",
+      "mountType": "ExteriorGround",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Architecture",
+        "Reception"
+      ],
+      "researchRefs": [
+        "R102"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        4.28,
+        1.338,
+        2.39
+      ],
+      "triangleCount": 1656,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_HospitalArchKit.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_hospital_arch_upgrade_kit.py"
+    },
+    {
+      "libId": "LIB-ARCH-054",
+      "categoryCode": "LIB-ARCH",
+      "categoryFolder": "08_Modular_Architecture",
+      "subFamilyCode": "08D",
+      "subFamilyFolder": "08D_Doors_Windows_And_Thresholds",
+      "subFamilyViName": "Cửa bệnh viện, Cửa sổ & Ngưỡng cửa",
+      "subFamilyEnName": "Hospital Doors, Windows & Sills",
+      "viName": "Bộ khung cửa gỗ, ô gió trên & cánh mở phòng lâm sàng",
+      "enName": "Hospital Interior Clinical Door Frame, Transom & Open Leaf",
+      "era": "1987-2012",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_HospitalArchKit",
+      "subPart": "HospitalInteriorDoorSet",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_HospitalArchKit.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/08_Modular_Architecture/08D_Doors_Windows_And_Thresholds/LIB-ARCH-054_HospitalInteriorDoorSet.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ARCH-054.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Architecture",
+        "Ward",
+        "Corridor"
+      ],
+      "researchRefs": [
+        "R95",
+        "R102"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        1.54,
+        2.685,
+        1.095
+      ],
+      "triangleCount": 2636,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_HospitalArchKit.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_hospital_arch_upgrade_kit.py"
+    },
+    {
+      "libId": "LIB-ARCH-055",
+      "categoryCode": "LIB-ARCH",
+      "categoryFolder": "08_Modular_Architecture",
+      "subFamilyCode": "08B",
+      "subFamilyFolder": "08B_Roofs_Chimney_And_Site_Walls",
+      "subFamilyViName": "Mái tôn, Đài nước, Ống khói & Tường",
+      "subFamilyEnName": "Roofs, Water Tower & Site Fences",
+      "viName": "Tum phòng máy thang máy / tum thang bộ trên mái BTCT",
+      "enName": "Rooftop Elevator Machine Room / Stair Headhouse",
+      "era": "1987-2012",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_HospitalArchKit",
+      "subPart": "RoofPenthouseMachineRoom",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_HospitalArchKit.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/08_Modular_Architecture/08B_Roofs_Chimney_And_Site_Walls/LIB-ARCH-055_RoofPenthouseMachineRoom.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ARCH-055.png",
+      "mountType": "ExteriorGround",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Architecture"
+      ],
+      "researchRefs": [
+        "R101",
+        "R104"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        3.44,
+        5.85,
+        3.86
+      ],
+      "triangleCount": 2872,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_HospitalArchKit.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_hospital_arch_upgrade_kit.py"
+    },
+    {
+      "libId": "LIB-ARCH-056",
+      "categoryCode": "LIB-ARCH",
+      "categoryFolder": "08_Modular_Architecture",
+      "subFamilyCode": "08B",
+      "subFamilyFolder": "08B_Roofs_Chimney_And_Site_Walls",
+      "subFamilyViName": "Mái tôn, Đài nước, Ống khói & Tường",
+      "subFamilyEnName": "Roofs, Water Tower & Site Fences",
+      "viName": "Cụm ống đứng thoát nước mưa toàn chiều cao & phễu thu mái",
+      "enName": "Full-Height Galvanized Rainwater Downspout & Collector Hopper",
+      "era": "1987-2012",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_HospitalArchKit",
+      "subPart": "FullHeightDownspoutRun",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_HospitalArchKit.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/08_Modular_Architecture/08B_Roofs_Chimney_And_Site_Walls/LIB-ARCH-056_FullHeightDownspoutRun.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ARCH-056.png",
+      "mountType": "Wall",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Architecture"
+      ],
+      "researchRefs": [
+        "R103"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        0.3,
+        3.987,
+        0.26
+      ],
+      "triangleCount": 704,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_HospitalArchKit.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_hospital_arch_upgrade_kit.py"
+    },
+    {
+      "libId": "LIB-ARCH-057",
+      "categoryCode": "LIB-ARCH",
+      "categoryFolder": "08_Modular_Architecture",
+      "subFamilyCode": "08C",
+      "subFamilyFolder": "08C_Structural_Beams_Arches_And_Rails",
+      "subFamilyViName": "Dầm trần, Vòm, Tay vịn & Lan can",
+      "subFamilyEnName": "Beams, Arches, Handrails & Stairs",
+      "viName": "Tay vịn gỗ lim gắn tường cầu thang bộ (TCVN 4319)",
+      "enName": "Stairwell Wall-Mounted Ironwood Handrail Bay",
+      "era": "1987-2012",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_HospitalArchKit",
+      "subPart": "StairWallHandrailBay",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_HospitalArchKit.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/08_Modular_Architecture/08C_Structural_Beams_Arches_And_Rails/LIB-ARCH-057_StairWallHandrailBay.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ARCH-057.png",
+      "mountType": "Wall",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Architecture",
+        "Corridor"
+      ],
+      "researchRefs": [
+        "R101"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        3.206,
+        0.163,
+        0.123
+      ],
+      "triangleCount": 608,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_HospitalArchKit.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_hospital_arch_upgrade_kit.py"
+    },
+    {
+      "libId": "LIB-ARCH-058",
+      "categoryCode": "LIB-ARCH",
+      "categoryFolder": "08_Modular_Architecture",
+      "subFamilyCode": "08C",
+      "subFamilyFolder": "08C_Structural_Beams_Arches_And_Rails",
+      "subFamilyViName": "Dầm trần, Vòm, Tay vịn & Lan can",
+      "subFamilyEnName": "Beams, Arches, Handrails & Stairs",
+      "viName": "Rãnh thoát nước mưa song gang đúc sân sáng & chân nhà",
+      "enName": "Cast-Iron Slotted Perimeter Stormwater Trench Grate",
+      "era": "1987-2012",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_HospitalArchKit",
+      "subPart": "DrainTrenchGrateBay",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_HospitalArchKit.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/08_Modular_Architecture/08C_Structural_Beams_Arches_And_Rails/LIB-ARCH-058_DrainTrenchGrateBay.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ARCH-058.png",
+      "mountType": "ExteriorGround",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Architecture"
+      ],
+      "researchRefs": [
+        "R103"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        2.0,
+        0.056,
+        0.34
+      ],
+      "triangleCount": 3144,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_HospitalArchKit.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_hospital_arch_upgrade_kit.py"
+    },
+    {
+      "libId": "LIB-ARCH-059",
+      "categoryCode": "LIB-ARCH",
+      "categoryFolder": "08_Modular_Architecture",
+      "subFamilyCode": "08C",
+      "subFamilyFolder": "08C_Structural_Beams_Arches_And_Rails",
+      "subFamilyViName": "Dầm trần, Vòm, Tay vịn & Lan can",
+      "subFamilyEnName": "Beams, Arches, Handrails & Stairs",
+      "viName": "Công-xôn dầm đỡ bê tông cốt thép vát cạnh đỡ sàn vươn",
+      "enName": "Reinforced Concrete Cantilever Corbel Support Bracket",
+      "era": "1987-2012",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_HospitalArchKit",
+      "subPart": "ExteriorCorbelBracket",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_HospitalArchKit.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/08_Modular_Architecture/08C_Structural_Beams_Arches_And_Rails/LIB-ARCH-059_ExteriorCorbelBracket.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ARCH-059.png",
+      "mountType": "Wall",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Architecture"
+      ],
+      "researchRefs": [
+        "R101"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        0.4,
+        0.954,
+        1.85
+      ],
+      "triangleCount": 324,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_HospitalArchKit.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_hospital_arch_upgrade_kit.py"
+    },
+    {
+      "libId": "LIB-ARCH-060",
+      "categoryCode": "LIB-ARCH",
+      "categoryFolder": "08_Modular_Architecture",
+      "subFamilyCode": "08B",
+      "subFamilyFolder": "08B_Roofs_Chimney_And_Site_Walls",
+      "subFamilyViName": "Mái tôn, Đài nước, Ống khói & Tường",
+      "subFamilyEnName": "Roofs, Water Tower & Site Fences",
+      "viName": "Phễu xả tràn tường chắn mái parapet & chụp kẽm thoát mưa",
+      "enName": "Rooftop Parapet Stormwater Scupper & Zinc Hood",
+      "era": "1987-2012",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_HospitalArchKit",
+      "subPart": "RoofParapetScupper",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_HospitalArchKit.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/08_Modular_Architecture/08B_Roofs_Chimney_And_Site_Walls/LIB-ARCH-060_RoofParapetScupper.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ARCH-060.png",
+      "mountType": "Wall",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Architecture"
+      ],
+      "researchRefs": [
+        "R101",
+        "R103"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        0.58,
+        0.44,
+        0.353
+      ],
+      "triangleCount": 432,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_HospitalArchKit.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_hospital_arch_upgrade_kit.py"
+    },
+    {
+      "libId": "LIB-ARCH-061",
+      "categoryCode": "LIB-ARCH",
+      "categoryFolder": "08_Modular_Architecture",
+      "subFamilyCode": "08B",
+      "subFamilyFolder": "08B_Roofs_Chimney_And_Site_Walls",
+      "subFamilyViName": "Mái tôn, Đài nước, Ống khói & Tường",
+      "subFamilyEnName": "Roofs, Water Tower & Site Fences",
+      "viName": "Hệ mái tôn chống nóng khung thép chữ A trên mái bằng BTCT & ăng-ten TV xương cá",
+      "enName": "Vietnamese Tropical Anti-Heat Steel Truss Roof Canopy & Fishbone TV Antenna",
+      "era": "1995-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_VN2005ArchSignage",
+      "subPart": "AntiHeatRoofCanopyTruss",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_VN2005ArchSignage.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/08_Modular_Architecture/08B_Roofs_Chimney_And_Site_Walls/LIB-ARCH-061_AntiHeatRoofCanopyTruss.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ARCH-061.png",
+      "mountType": "ExteriorGround",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Architecture",
+        "Courtyard"
+      ],
+      "researchRefs": [
+        "R105"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Khung kèo thép chữ A lợp tôn xanh chống nắng nóng tầng áp mái đặc trưng bệnh viện Việt Nam 2005, kèm ăng-ten UHF/VHF.",
+      "measuredSizeMeters": [
+        8.333,
+        4.33,
+        6.104
+      ],
+      "triangleCount": 3120,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005ArchSignage.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
     }
   ],
   "roomPresets": [
@@ -10099,6 +13014,321 @@
       "subFamilyEnName": "Hygiene, Waste, Admin & Morgue Presets",
       "prefabPath": "Assets/CTCC/Art/Library/09_Room_Presets/09C_Hygiene_Admin_And_Morgue/PRESET-MORGUE-BAY.prefab",
       "thumbnailPath": "docs/campus/hospital-library/thumbnails/PRESET-MORGUE-BAY.png"
+    },
+    {
+      "presetId": "PRESET-INJECTION-ROOM",
+      "viName": "Phòng Tiêm – Thay băng & Chống sốc Chuẩn BYT",
+      "enName": "MOH Inpatient Injection, Dressing & Anaphylaxis Room",
+      "roomType": "InjectionRoom",
+      "footprintMeters": [
+        4.8,
+        4.2
+      ],
+      "items": [
+        {
+          "libId": "LIB-CLIN-033",
+          "localPos": [
+            -1.45,
+            0.0,
+            -0.75
+          ],
+          "yaw": 180.0
+        },
+        {
+          "libId": "LIB-CLIN-033",
+          "localPos": [
+            -0.35,
+            0.0,
+            -0.75
+          ],
+          "yaw": 180.0
+        },
+        {
+          "libId": "LIB-CLIN-013",
+          "localPos": [
+            0.95,
+            0.0,
+            -0.55
+          ],
+          "yaw": -25.0
+        },
+        {
+          "libId": "LIB-CLIN-032",
+          "localPos": [
+            1.85,
+            0.0,
+            -1.55
+          ],
+          "yaw": 0.0
+        },
+        {
+          "libId": "LIB-CLIN-018",
+          "localPos": [
+            -1.25,
+            0.0,
+            1.45
+          ],
+          "yaw": 0.0
+        },
+        {
+          "libId": "LIB-CLIN-017",
+          "localPos": [
+            -1.25,
+            0.88,
+            1.45
+          ],
+          "yaw": 0.0
+        },
+        {
+          "libId": "LIB-HYGN-004",
+          "localPos": [
+            1.15,
+            0.0,
+            1.55
+          ],
+          "yaw": 0.0
+        },
+        {
+          "libId": "LIB-MEP-040",
+          "localPos": [
+            0.35,
+            1.58,
+            -1.85
+          ],
+          "yaw": 180.0
+        }
+      ],
+      "subFamilyCode": "09B",
+      "subFamilyFolder": "09B_Emergency_Surgery_And_Lab",
+      "subFamilyViName": "Cụm Cấp cứu, Tiểu phẫu & Xét nghiệm",
+      "subFamilyEnName": "ER, Surgery & Lab Presets",
+      "prefabPath": "Assets/CTCC/Art/Library/09_Room_Presets/09B_Emergency_Surgery_And_Lab/PRESET-INJECTION-ROOM.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/PRESET-INJECTION-ROOM.png"
+    },
+    {
+      "presetId": "PRESET-SLUICE-UTILITY",
+      "viName": "Phòng Đồ bẩn & Khử khuẩn (Sluice Room) Chuẩn TT 18/2009",
+      "enName": "MOH Infection-Control Sluice & Dirty Utility Room",
+      "roomType": "SluiceUtility",
+      "footprintMeters": [
+        3.8,
+        3.4
+      ],
+      "items": [
+        {
+          "libId": "LIB-HYGN-016",
+          "localPos": [
+            -1.25,
+            0.0,
+            1.25
+          ],
+          "yaw": 0.0
+        },
+        {
+          "libId": "LIB-HYGN-017",
+          "localPos": [
+            0.35,
+            0.0,
+            1.25
+          ],
+          "yaw": 0.0
+        },
+        {
+          "libId": "LIB-HYGN-012",
+          "localPos": [
+            1.35,
+            0.0,
+            -0.45
+          ],
+          "yaw": 90.0
+        },
+        {
+          "libId": "LIB-HYGN-013",
+          "localPos": [
+            1.35,
+            0.0,
+            -0.45
+          ],
+          "yaw": 90.0
+        },
+        {
+          "libId": "LIB-HYGN-004",
+          "localPos": [
+            -0.95,
+            0.0,
+            -1.2
+          ],
+          "yaw": 180.0
+        },
+        {
+          "libId": "LIB-HYGN-019",
+          "localPos": [
+            0.85,
+            0.0,
+            -1.25
+          ],
+          "yaw": 180.0
+        }
+      ],
+      "subFamilyCode": "09C",
+      "subFamilyFolder": "09C_Hygiene_Admin_And_Morgue",
+      "subFamilyViName": "Cụm Vệ sinh, Rác, Hành chính & Nhà xác",
+      "subFamilyEnName": "Hygiene, Waste, Admin & Morgue Presets",
+      "prefabPath": "Assets/CTCC/Art/Library/09_Room_Presets/09C_Hygiene_Admin_And_Morgue/PRESET-SLUICE-UTILITY.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/PRESET-SLUICE-UTILITY.png"
+    },
+    {
+      "presetId": "PRESET-VN2005-WARD-BED",
+      "viName": "Khoang Giường Nội trú Việt Nam 2005 (Màn tuyn, Chiếu cói, Phích nước, Ghế nhựa)",
+      "enName": "Authentic 2005 Vietnamese Inpatient Ward Bed Bay",
+      "roomType": "Ward",
+      "footprintMeters": [
+        2.4,
+        2.6
+      ],
+      "items": [
+        {
+          "libId": "LIB-WARD-001",
+          "localPos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "yaw": 0.0
+        },
+        {
+          "libId": "LIB-WARD-022",
+          "localPos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "yaw": 0.0
+        },
+        {
+          "libId": "LIB-WARD-023",
+          "localPos": [
+            0.0,
+            0.722,
+            0.0
+          ],
+          "yaw": 0.0
+        },
+        {
+          "libId": "LIB-WARD-005",
+          "localPos": [
+            0.76,
+            0.0,
+            -0.58
+          ],
+          "yaw": 0.0
+        },
+        {
+          "libId": "LIB-WARD-024",
+          "localPos": [
+            0.76,
+            0.785,
+            -0.58
+          ],
+          "yaw": 0.0
+        },
+        {
+          "libId": "LIB-WARD-025",
+          "localPos": [
+            -0.82,
+            0.0,
+            0.25
+          ],
+          "yaw": 20.0
+        },
+        {
+          "libId": "LIB-WARD-026",
+          "localPos": [
+            0.88,
+            0.0,
+            0.45
+          ],
+          "yaw": -12.0
+        }
+      ],
+      "subFamilyCode": "09A",
+      "subFamilyFolder": "09A_Inpatient_And_Outpatient",
+      "subFamilyViName": "Cụm Nội trú, Phòng khám & Điều dưỡng",
+      "subFamilyEnName": "Inpatient, Exam & Nursing Presets",
+      "prefabPath": "Assets/CTCC/Art/Library/09_Room_Presets/09A_Inpatient_And_Outpatient/PRESET-VN2005-WARD-BED.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/PRESET-VN2005-WARD-BED.png"
+    },
+    {
+      "presetId": "PRESET-VN2005-CLINIC-DESK",
+      "viName": "Cụm Bàn Khám Bác sĩ Việt Nam 2005 (Mặt kính, Ấm tích, Tủ thuốc xanh, Ghế đôn inox)",
+      "enName": "Authentic 2005 Vietnamese Outpatient Doctor Desk & Medicine Cabinet Set",
+      "roomType": "Clinic",
+      "footprintMeters": [
+        3.2,
+        2.8
+      ],
+      "items": [
+        {
+          "libId": "LIB-ADMN-006",
+          "localPos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "yaw": 0.0
+        },
+        {
+          "libId": "LIB-ADMN-034",
+          "localPos": [
+            0.0,
+            0.882,
+            0.0
+          ],
+          "yaw": 0.0
+        },
+        {
+          "libId": "LIB-CLIN-035",
+          "localPos": [
+            0.0,
+            0.0,
+            0.76
+          ],
+          "yaw": 0.0
+        },
+        {
+          "libId": "LIB-ADMN-008",
+          "localPos": [
+            0.0,
+            0.0,
+            -0.68
+          ],
+          "yaw": 0.0
+        },
+        {
+          "libId": "LIB-CLIN-036",
+          "localPos": [
+            -1.25,
+            0.0,
+            -0.85
+          ],
+          "yaw": 0.0
+        },
+        {
+          "libId": "LIB-MEP-045",
+          "localPos": [
+            0.85,
+            1.56,
+            -1.1
+          ],
+          "yaw": 0.0
+        }
+      ],
+      "subFamilyCode": "09A",
+      "subFamilyFolder": "09A_Inpatient_And_Outpatient",
+      "subFamilyViName": "Cụm Nội trú, Phòng khám & Điều dưỡng",
+      "subFamilyEnName": "Inpatient, Exam & Nursing Presets",
+      "prefabPath": "Assets/CTCC/Art/Library/09_Room_Presets/09A_Inpatient_And_Outpatient/PRESET-VN2005-CLINIC-DESK.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/PRESET-VN2005-CLINIC-DESK.png"
     }
   ],
   "governedNonLibraryFbx": [

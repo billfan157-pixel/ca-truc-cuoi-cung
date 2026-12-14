@@ -26,7 +26,15 @@ namespace CTCC
 
         public static bool IsActive => activeCount > 0;
 
-        public static void Acquire(Volume activeGrade, bool allowBackgroundSoften)
+        public static void Acquire(Volume activeGrade, bool allowBackgroundSoften) =>
+            Acquire(activeGrade, allowBackgroundSoften, 1.30f, 3.60f, 0.70f);
+
+        /// <summary>
+        /// DEC-V49-DIEGETIC-INTERACT-01 — hand-held devices live inside ~0.45 m, so the world behind them can fall
+        /// into a much earlier, deeper bokeh (Alien: Isolation tracker / Alan Wake 2 phone rack-focus) while the
+        /// device itself stays at 0.00 blur. The first caller of a nested Acquire wins the DoF parameters.
+        /// </summary>
+        public static void Acquire(Volume activeGrade, bool allowBackgroundSoften, float softenStart, float softenEnd, float maxRadius)
         {
             activeCount++;
             if (activeCount == 1)
@@ -57,9 +65,9 @@ namespace CTCC
                     if (allowBackgroundSoften)
                     {
                         dof.mode.Override(DepthOfFieldMode.Gaussian);
-                        dof.gaussianStart.Override(1.30f);
-                        dof.gaussianEnd.Override(3.60f);
-                        dof.gaussianMaxRadius.Override(0.70f);
+                        dof.gaussianStart.Override(softenStart);
+                        dof.gaussianEnd.Override(softenEnd);
+                        dof.gaussianMaxRadius.Override(maxRadius);
                         dof.active = true;
                     }
                     else

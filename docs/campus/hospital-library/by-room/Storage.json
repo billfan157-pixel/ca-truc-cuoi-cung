@@ -1,6 +1,6 @@
 {
   "roomType": "Storage",
-  "itemCount": 8,
+  "itemCount": 10,
   "presetCount": 0,
   "recommendedPresets": [],
   "items": [
@@ -43,6 +43,46 @@
       "triangleCount": 8967,
       "sourceBlend": "ArtSource/Blender/LOC03/CTCC_PROP_DismantledBedFrame.blend",
       "generatorScript": "tools/blender_assets/build_m2_props.py"
+    },
+    {
+      "libId": "LIB-MEP-037",
+      "categoryCode": "LIB-MEP",
+      "categoryFolder": "04_MEP_Signage_Safety",
+      "subFamilyCode": "04A",
+      "subFamilyFolder": "04A_Medical_Gas_And_Power",
+      "subFamilyViName": "Khí y tế, Điện nguồn & Máng cáp",
+      "subFamilyEnName": "Medical Gas Headwalls & Electrical",
+      "viName": "Tủ điện phân phối tầng (Lưới / Máy phát ưu tiên K-A)",
+      "enName": "Floor Electrical Distribution Panel Box (Mains/Generator)",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_MainBlockInfra",
+      "subPart": "FloorDistPanelBox",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_MainBlockInfra.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04A_Medical_Gas_And_Power/LIB-MEP-037_FloorDistPanelBox.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-MEP-037.png",
+      "mountType": "Wall",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Corridor",
+        "B1_Tech",
+        "Storage"
+      ],
+      "researchRefs": [
+        "R100"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Gồm đèn báo 3 pha, đồng hồ Volt/Ampe, khóa tay gạt và tem cảnh báo điện giật.",
+      "measuredSizeMeters": [
+        0.56,
+        1.41,
+        0.21
+      ],
+      "triangleCount": 578,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockInfra.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
     },
     {
       "libId": "LIB-ADMN-021",
@@ -325,6 +365,47 @@
       "triangleCount": 10512,
       "sourceBlend": "ArtSource/Blender/CTCC_PROP_TransportTrolley.blend",
       "generatorScript": "tools/blender_assets/build_furniture.py"
+    },
+    {
+      "libId": "LIB-SERV-019",
+      "categoryCode": "LIB-SERV",
+      "categoryFolder": "06_Logistics_Morgue_B1",
+      "subFamilyCode": "06B",
+      "subFamilyFolder": "06B_Kitchen_Laundry_And_Stores",
+      "subFamilyViName": "Bếp ăn, Nhà giặt & Kho vật tư",
+      "subFamilyEnName": "Central Kitchen, Laundry & Stores",
+      "viName": "Kệ inox 4 tầng xếp gọn chăn ga gối sạch (Kho Đồ sạch)",
+      "enName": "4-Tier Stainless Clean Hospital Linen Storage Rack",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_MainBlockClinical",
+      "subPart": "CleanLinenRackFolded",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_MainBlockClinical.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/06_Logistics_Morgue_B1/06B_Kitchen_Laundry_And_Stores/LIB-SERV-019_CleanLinenRackFolded.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-SERV-019.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "SolidBox",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Storage",
+        "Laundry",
+        "NurseStation"
+      ],
+      "researchRefs": [
+        "R95",
+        "R99"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Phân tách tuyệt đối khỏi Phòng Đồ bẩn Sluice theo TCVN 4470:2012.",
+      "measuredSizeMeters": [
+        1.14,
+        1.77,
+        0.44
+      ],
+      "triangleCount": 3496,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockClinical.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
     }
   ]
 }

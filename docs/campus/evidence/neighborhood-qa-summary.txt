@@ -1,0 +1,68 @@
+DEC-WORLD-09 / TASK030-M — SURROUNDING NEIGHBORHOOD & URBAN STREETSCAPE VERIFICATION SUMMARY
+=============================================================================================
+Date: 2026-12-08
+Decision: DEC-WORLD-09 (Locked / Hiệu lực) | Task: TASK030-M (M4) | Research: R84-R90
+Engine: Unity 6000.3.28f1 (URP 17.3 Forward+, D3D12) + Blender 4.5.10 LTS (Cycles PBR)
+
+1. LOCKED FINAL BUILD IDENTITY (output/neighborhood-final/windows/CaTrucCuoiCung.exe)
+   - assembly_sha256:               e8c96aed41bf1d1b7614e772825d7adc73891b4f281864389eb74703063fdb17
+   - scene_AnSinh_Bootstrap:        72e963d7754255c64871676f74629e028248fa0b68a92a56a6632fcb334e42ac
+   - scene_Campus_Grounds:          59da8192448d091adf8a52d1bf0c21ce7df7b86e6bf80dade84c31f1f0ff133c
+   - scene_Campus_Interiors:        5ee915fca1e8a8e1bf3b275c646fe66cdbc4bbc51bbc98f816c0529dbf2d65fa
+   - scene_LOC01_Exterior:          24bff716120df12f67e718e5ae112b89acd1bf69106fd65dca14b4cda1104bda
+   - scene_LOC02_Reception:         2f6d005056cc409d565516e9db7ed440733bff8f96db2cbaac95409e34d9c239
+   - scene_LOC03_Ward101:           cea4787c1df38d7cda0318e3ffbab49abecf4186fb21a5a6abc5f27d9f165d9d
+   - scene_LOC04_Emergency:         e1ee8f94aeec37e5f917cb015268aefe792042f56764857691732a17c3a25d70
+   - scene_LOC05_ArchiveWing:       b03013605cdb00eb04c334f2e6b7496c4badb6998989f3381640bca3751a4444
+   - scene_LOC09_ServiceWing:       9e9d843a22fb20816a5c8e798bff6c325421d07cd330e82c16b871a23609b78f
+
+2. SCENE GENERATION, ARCHITECTURE & REGRESSION QA (WORLD-NEIGHBORHOOD-Q02)
+   - VerifyHospitalDimensions:      PASS (passed=72, failed=0; 100% locked hospital coordinates & TCVN widths preserved)
+   - VerifyHospitalInteriorDetails: PASS (LOC02=6, LOC03=3, LOC04=2, LOC05=1, CAMPUS_WINGS=67)
+   - Dual GI LightProbes:           PASS (R=558, B=558)
+   - Multi-Scene Occlusion Bake:    PASS (success=True, loadedScenes=9)
+   - Greybox / WQ03 / Routes:       PASS (all AP00-13, S1/S2/S3, E05b seal, Save v7, 143/143 DEC-VO-01)
+   - verify_windows.ps1 (Medium D3D12): RESULT=PASS (48/48 QA regression groups, 0 regressions)
+
+3. SCIENTIFIC ASSET LIBRARY & 3D ASSET INTEGRITY (WORLD-NEIGHBORHOOD-Q01)
+   - 7 new Blender 4.5 Cycles PBR kits (CTCC_URBAN_TubeHouse3F, CornerHouse, TileRoofHouse, CollectiveBlock,
+     BusShelter, StreetPropsKit, StreetVehicles) + 7 .blend sources + 35 Cycles PBR maps (URBAN_* B/R/Normal)
+   - 2 paired terrazzo sidewalk PBR sets (SidewalkTileR/B), 4 QCVN 41 Alpha-Cutout road marking textures,
+     8 new unique shop signs (Sign_Shop_9..16), 2x 48 kHz urban night ambience loops (Urban_DistantTownNight_R/B)
+   - Unity HospitalPropLibraryBuilder.VerifyLibraryIntegrity():
+     PASS items=244/244 presets=10/10 subFolders=36 thumbs=254/254 missingMeshes=0 missingMaterials=0 invalidBounds=0
+   - python tools/hospital_library_tool.py validate:
+     LIBRARY VALIDATE PASS: 244 items (244/244 3-tier Prefabs, 244/244 measured) | 10/10 room presets |
+     254/254 3D thumbnails | 219/219 FBX+.blend+.py 100% traced (0 orphans).
+
+4. 1080p MULTI-ANGLE R/B/N VISUAL INSPECTION (WORLD-NEIGHBORHOOD-Q03)
+   - Captured 35 stills at 1920x1080 High D3D12 across 12 exterior angles (R 2012, B 2005, Neutral Light N).
+   - Round 1 -> Round 2 -> Final polish resolved:
+     * Exposed all emissive residential window panes proud of frames with mullions (warm amber/cool night B <-> dim R).
+     * Fixed CornerHouse double-sided vertical pharmacy blade sign & fascia height clear of 2F balcony.
+     * Replaced invisible DBuffer road decals with Alpha-Cutout URP/Lit thermoplastic road paint quads (zero reflection box).
+     * Corrected QCVN 41 hospital/30 km/h traffic signs to Vietnamese right-hand traffic orientation.
+     * Shifted South Avenue pole (x=+1.15m) & tree (x=+18.2m) for 100% unobstructed CH01 B07 Night Gate sightline.
+     * Separated Main Gate speed bump from SW stop bar & refined VintageSedan 3-box greenhouse silhouette.
+   - Evidence boards:
+     * docs/campus/evidence/neighborhood-aerial-and-gate-rbn.jpg
+     * docs/campus/evidence/neighborhood-streetlife-4sides.jpg
+
+5. 1080p MEDIUM D3D12 PERFORMANCE BENCHMARK (WORLD-NEIGHBORHOOD-Q04)
+   - Hardware: Intel Core Ultra 7 155H / Intel Arc integrated GPU / 15,868 MiB RAM / Direct3D 12
+   - Settings: 1920x1080, Medium, render_scale=1.0, vsync=0, gi_mode=dual-probes, 5 additive zones
+   - Route assertion: passed=True (frames=3,771)
+   - Overall telemetry:
+     * wall_ms:    p50 = 16.18 ms (61.8 FPS) | mean = 15.56 ms (64.3 FPS) | p95 = 19.46 ms
+     * gpu_ms:     p50 = 15.93 ms            | mean = 15.12 ms            | p95 = 19.19 ms
+     * main_ms:    p50 =  5.63 ms            | render_ms: p50 = 2.24 ms
+     * draws:      p50 = 782                 | setpass: p50 = 122         | tris: p50 = 531k
+     * system_mem: p50 = 3.05 GiB (3,195 MiB)| unity_mem: p50 = 441 MiB
+   - Enclosed-room 4-sided neighborhood culling (HospitalScene.Performance.cs):
+     * approach-R (exterior gate approach): 15.83 ms (63.2 FPS)
+     * enter-room / submit-F101-B (LOC03):  12.96 ms (77.2 FPS)
+     * emergency-R-torch (LOC04):           13.55 ms (73.8 FPS)
+     * store-R-torch / take-E11 (LOC03):     9.30-10.97 ms (91-108 FPS)
+
+6. OPEN HUMAN GATES (UNCHANGED)
+   - TASK010 (0/6 human playtests), TASK026-028 (0/3 expert/native reviews), TASK009-B (real VO recording).

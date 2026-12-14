@@ -14,6 +14,8 @@ namespace CTCC
         private const float GateAttemptLimit = .045f;
         private float observeWardAgainAt;
         private float wardVisibleSeconds;
+        private int wardSightRevision;
+        private int lastWardSightFrame;
         private bool b07GateAttemptRunning;
         private float departureCueUntil;
         private bool wasWr05Engaged;
@@ -176,8 +178,18 @@ namespace CTCC
             return "[" + UseKey + "]  " + label;
         }
 
-        private static float ToggleDestination(string id, float openness) =>
-            openness > (id is "DOOR-101" or "DOOR-STAFF" ? .35f : .5f) ? 0f : 1f;
+        // A door can hit the capsule after passing the usual toggle threshold.
+        // Preserve the intended motion only while the same leaf is still at that stop.
+        private string interruptedDoor;
+        private float doorStop, doorDestination;
+        private Reality doorLayer;
+
+        private float ToggleDestination(string id, float openness)
+        {
+            if (id == interruptedDoor && State.layer == doorLayer && Mathf.Abs(openness - doorStop) < .001f)
+                return doorDestination;
+            return openness > (id is "DOOR-101" or "DOOR-STAFF" ? .35f : .5f) ? 0f : 1f;
+        }
 
         private void ToggleWorldProp(string id, bool quietNurseDrawer = false)
         {
@@ -197,6 +209,13 @@ namespace CTCC
             try
             {
                 yield return DriveWorldProp(id, destination, quiet);
+                if (id is "DOOR-101" or "DOOR-STAFF")
+                {
+                    interruptedDoor = rig.MotionObstructed ? id : null;
+                    doorStop = rig.GetDragOpenness01(id);
+                    doorLayer = State.layer;
+                    doorDestination = destination;
+                }
                 if (rig.MotionObstructed) ui.Caption(PropObstruction(id), 2.6f, true);
             }
             finally
@@ -239,9 +258,9 @@ namespace CTCC
             }
         }
 
-        private static string PropObstruction(string id) => id switch
+        private string PropObstruction(string id) => id switch
         {
-            "DOOR-101" or "DOOR-STAFF" => "Cánh cửa đang vướng.",
+            "DOOR-101" or "DOOR-STAFF" => $"Cửa vướng. Lùi khỏi tầm xoay rồi nhấn [{UseKey}] để thử tiếp.",
             "GATE-CONG" => "Cánh cổng đang vướng.",
             "CHAIR-STAFF" => "Chân ghế đang vướng.",
             _ => "Ngăn kéo đang vướng."
@@ -249,6 +268,7 @@ namespace CTCC
 
         private void FinishWorldProp(string id, float before, bool quiet, bool fromDrag)
         {
+            if (fromDrag && interruptedDoor == id) interruptedDoor = null;
             float after = scene.interactables.GetDragOpenness01(id);
             SaveWorldPose(id, before, () =>
             {
@@ -481,6 +501,7 @@ namespace CTCC
                         scene.atmosphere?.From("keyTurn", new Vector3(4f, 1.24f, -20.0f), 0.85f);
                         scene.atmosphere?.From("doorCreak", new Vector3(4f, 1.2f, -20.0f), 0.78f);
                         scene.atmosphere?.From("distantThunder", new Vector3(4f, 6f, -15f), 0.65f);
+                        scene.TriggerMonsoonLightningPulse(0.62f, Options.reduceMotion);
                         ui.Caption("Ổ khóa bật chốt, cánh cổng sắt nặng nề mở ra. [Tiếng mưa nặng hạt trên sân xi măng]", 4.2f);
                         // Schedule restrained demolition-sign wind knock a few seconds after entering courtyard
                         b01SignKnockAt = Time.unscaledTime + 3.4f;
@@ -560,6 +581,7 @@ namespace CTCC
 
         private void RespondToDeparture()
         {
+            if (route == Route.Return) reminderPending = true;
             if (!IsDepartureDeferred() || Time.unscaledTime < departureCueUntil) return;
 
             departureCueUntil = Time.unscaledTime + 4.2f;
@@ -769,15 +791,21 @@ namespace CTCC
         private bool TryRecordWardChange()
         {
             int revision = State.f101.revision;
-            if (State.layer != Reality.B || revision == 0 || State.f101History[revision - 1].consequenceObserved ||
+            if (State.layer != Reality.B || revision <= 0 || revision > State.f101History.Count ||
+                State.f101History[revision - 1].consequenceObserved || player.ExternalCameraControl ||
+                IsAn02Clipboard3DActive || !Application.isFocused ||
                 Time.unscaledTime < observeWardAgainAt ||
                 !scene.CanSeeWardChange(State.f101.current, player.Eye.transform))
             {
                 wardVisibleSeconds = 0;
                 return false;
             }
+            if (revision != wardSightRevision || lastWardSightFrame != Time.frameCount - 1)
+                wardVisibleSeconds = 0f;
+            wardSightRevision = revision;
+            lastWardSightFrame = Time.frameCount;
             wardVisibleSeconds += Mathf.Min(Time.unscaledDeltaTime, .06f);
-            if (wardVisibleSeconds < .21f) return false;
+            if (wardVisibleSeconds < .42f) return false;
             wardVisibleSeconds = 0;
             observeWardAgainAt = Time.unscaledTime + 2f;
             SaveCheckpoint(() => casework.ObserveF101ConsequenceAsync(revision), () =>
@@ -785,7 +813,7 @@ namespace CTCC
                 {
                     FormStatus.Affirmed => "Vách che đã khép, hàng giường trước mặt thẳng tắp.",
                     FormStatus.Unverified => "Rèm vẫn còn đó. Phía sau còn một khoảng trống.",
-                    _ => "Rèm dạt hẳn sang bên — thấy rõ mảng tường ẩm và góc giấy vẽ bên hốc giường 4."
+                _ => "Rèm dạt hẳn sang bên. Hốc giường 4 lộ ra."
                 }, 4f));
             return true;
         }

@@ -19,6 +19,7 @@ from zipfile import BadZipFile, ZipFile
 
 DOCS = Path(__file__).resolve().parents[1]
 REPO = DOCS.parent
+CORE = DOCS / "Core"
 DESIGN_LOCK_REV = "3c0b955de95bcf39853c30e2669b2bac24ad969e"
 SOURCES = {
     "01": "01_Game_Design_Document.docx",
@@ -56,7 +57,7 @@ SHEET_KEYS = {
     "Ending Matrix": "END",
     "Mystery Matrix": "Câu hỏi",
 }
-ALLOWED_DOCS_DIRS = {"agent", "reference", "operations", "campus", "ch01r", "graphics", "prototype"}
+ALLOWED_DOCS_DIRS = {"Core", "agent", "reference", "operations", "campus", "ch01r", "graphics", "prototype"}
 WORD = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 SHEET = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
 OFFICE_REL = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}"
@@ -119,17 +120,16 @@ def resolve_git_revision(rev: str) -> str:
 
 def source_bytes(filename: str, rev: Optional[str] = None) -> bytes:
     if rev is None:
-        return (DOCS / filename).read_bytes()
+        return (CORE / filename).read_bytes()
     resolved = resolve_git_revision(rev)
-    try:
+    for directory in ("docs/Core", "docs"):
         completed = subprocess.run(
-            ["git", "-C", str(REPO), "cat-file", "-p", f"{resolved}:docs/{filename}"],
-            check=True,
+            ["git", "-C", str(REPO), "cat-file", "-p", f"{resolved}:{directory}/{filename}"],
             capture_output=True,
         )
-    except subprocess.CalledProcessError as error:
-        raise SourceError(f"Không đọc được docs/{filename} tại revision {resolved}.") from error
-    return completed.stdout
+        if completed.returncode == 0:
+            return completed.stdout
+    raise SourceError(f"Không đọc được {filename} tại revision {resolved}.")
 
 
 def workbook_provenance(rev: Optional[str] = None) -> tuple[str, str]:
@@ -193,7 +193,7 @@ def select_section(blocks: list[WordBlock], query: str) -> list[WordBlock]:
 
 
 def show_document(number: str, outline: bool, section: Optional[str], rev: Optional[str] = None) -> None:
-    path = DOCS / SOURCES[number]
+    path = CORE / SOURCES[number]
     blocks = word_blocks(path, rev=rev)
     if section is not None:
         blocks = select_section(blocks, section)
@@ -240,7 +240,7 @@ def sheet_rows(root: ET.Element, shared: list[str]) -> dict[int, dict[str, str]]
 
 def read_workbook(rev: Optional[str] = None) -> dict[str, dict[int, dict[str, str]]]:
     filename = SOURCES["07"]
-    stream = io.BytesIO(source_bytes(filename, rev)) if rev is not None else (DOCS / filename)
+    stream = io.BytesIO(source_bytes(filename, rev)) if rev is not None else (CORE / filename)
     with ZipFile(stream) as package:
         workbook = ET.fromstring(package.read("xl/workbook.xml"))
         relations = ET.fromstring(package.read("xl/_rels/workbook.xml.rels"))
@@ -409,7 +409,7 @@ def show_dashboard(data) -> None:
     """Print live Python-computed Executive Dashboard (no Excel [cache=trống])."""
     from ref_builder import _progress_bar, compute_live_metrics
 
-    runtime_json = json.loads((DOCS / "dialogue_silent_exploration_runtime.json").read_text(encoding="utf-8-sig"))
+    runtime_json = json.loads((CORE / "dialogue_silent_exploration_runtime.json").read_text(encoding="utf-8-sig"))
     m = compute_live_metrics(data, runtime_json)
     c = m["counts"]
     print("=== CA TRỰC CUỐI CÙNG · LIVE DASHBOARD (Core v3.6.2 · Campus V2.0 Sync) ===")
@@ -502,7 +502,7 @@ def show_search(data, query: str, scope: str, limit: int) -> None:
                         hits.append((2, f"07/{sname}!{rnum}", joined[:220]))
 
     if scope in ("all", "json"):
-        rj = json.loads((DOCS / "dialogue_silent_exploration_runtime.json").read_text(encoding="utf-8-sig"))
+        rj = json.loads((CORE / "dialogue_silent_exploration_runtime.json").read_text(encoding="utf-8-sig"))
         for l in rj.get("lines", []):
             blob = f"{l.get('id','')} {l.get('chapter','')} {l.get('speaker','')} {l.get('presentationMode','')} {l.get('runtimeCopy','')} {l.get('context','')} {l.get('pocketNoteText','')} {l.get('stageDirection','')}"
             if matches(blob):
@@ -515,7 +515,7 @@ def show_search(data, query: str, scope: str, limit: int) -> None:
 
     if scope in ("all", "core"):
         for num, (fname, _) in CORE_DOCX.items():
-            blocks = word_blocks(DOCS / fname)
+            blocks = word_blocks(CORE / fname)
             cur_h = "(Đầu tài liệu)"
             for blk in blocks:
                 if blk.heading is not None:
@@ -657,7 +657,7 @@ def show_brief(data, entity_raw: str, compact: bool) -> None:
             print(f"  ... (+{len(matches) - cap} dòng nữa; chạy `sheet \"{sname}\"` để xem đủ)")
 
     # Dialogue summary from runtime JSON
-    rj = json.loads((DOCS / "dialogue_silent_exploration_runtime.json").read_text(encoding="utf-8-sig"))
+    rj = json.loads((CORE / "dialogue_silent_exploration_runtime.json").read_text(encoding="utf-8-sig"))
     dl_hits = [
         l for l in rj.get("lines", [])
         if l.get("id", "").upper() == key_u
@@ -682,7 +682,7 @@ def show_brief(data, entity_raw: str, compact: bool) -> None:
     # Core 01–06 heading pointers
     core_hits = []
     for num, (fname, _) in CORE_DOCX.items():
-        for blk in word_blocks(DOCS / fname):
+        for blk in word_blocks(CORE / fname):
             if blk.heading is not None and (key_re.search(blk.text) or key_fold in strip_accents(blk.text)):
                 core_hits.append(f"Core {num} § {blk.text}")
     if core_hits:
@@ -707,7 +707,7 @@ def show_brief(data, entity_raw: str, compact: bool) -> None:
 def check_sources(data, tasks: dict[str, Task], rev: Optional[str] = None) -> None:
     for filename in SOURCES.values():
         if filename.endswith(".docx") and not any(
-            block.heading is not None for block in word_blocks(DOCS / filename, rev=rev)
+            block.heading is not None for block in word_blocks(CORE / filename, rev=rev)
         ):
             raise SourceError(f"{filename} thiếu heading để tra mục.")
     for name in ("Dashboard", "Changelog", *SHEET_KEYS):
@@ -739,22 +739,22 @@ def audit_docs() -> None:
     warnings: list[str] = []
 
     # 1. Verify 11/11 SHA256SUMS.txt
-    sums_path = DOCS / "SHA256SUMS.txt"
+    sums_path = CORE / "SHA256SUMS.txt"
     sums_map: dict[str, str] = {}
     sums_digest = ""
     if not sums_path.exists():
-        errors.append("Thiếu docs/SHA256SUMS.txt")
+        errors.append("Thiếu docs/Core/SHA256SUMS.txt")
     else:
         sums_map, sums_digest = read_sha256sums()
         for name, expected in sums_map.items():
-            target = DOCS / name
+            target = CORE / name
             if not target.exists():
-                errors.append(f"SHA256SUMS.txt trỏ tới tệp không tồn tại: docs/{name}")
+                errors.append(f"SHA256SUMS.txt trỏ tới tệp không tồn tại: docs/Core/{name}")
                 continue
             actual = hashlib.sha256(target.read_bytes()).hexdigest()
             if actual != expected:
                 errors.append(
-                    f"Lệch SHA-256 ở docs/{name}: kỳ vọng {expected[:12]}, thực tế {actual[:12]} "
+                    f"Lệch SHA-256 ở docs/Core/{name}: kỳ vọng {expected[:12]}, thực tế {actual[:12]} "
                     "(hãy cập nhật SHA256SUMS.txt sau khi sửa Core)."
                 )
         if len(sums_map) < 11:
@@ -783,6 +783,8 @@ def audit_docs() -> None:
             if len(parts) == 2:
                 if parts[1] not in allowed_docs_top_md:
                     errors.append(f"Tệp .md sai vị trí ở docs/: {rel.as_posix()} (chỉ cho phép {sorted(allowed_docs_top_md)}).")
+            elif parts[1] == "Core" and (len(parts) != 3 or parts[2] not in allowed_docs_top_md):
+                errors.append(f"Tệp .md ngoài danh mục Core: {rel.as_posix()}.")
             elif parts[1] not in ALLOWED_DOCS_DIRS:
                 errors.append(f"Thư mục không nằm trong whitelist docs/: {rel.as_posix()} (chỉ cho phép {sorted(ALLOWED_DOCS_DIRS)}).")
         else:
@@ -806,7 +808,7 @@ def audit_docs() -> None:
             resolved = (md.parent / clean).resolve()
             if not resolved.exists():
                 errors.append(f"Liên kết gãy trong {md.relative_to(REPO).as_posix()}: {target_raw}")
-            elif md == DOCS / "INDEX.md":
+            elif md == CORE / "INDEX.md":
                 index_resolved_targets.add(resolved)
 
     # 4. Verify every human-authored .md inside docs/ (except INDEX.md & auto-generated core-mirrors/*) is registered in INDEX.md
@@ -817,7 +819,7 @@ def audit_docs() -> None:
             continue
         human_docs_md.append(md)
         if md.resolve() not in index_resolved_targets:
-            errors.append(f"Tài liệu chưa đăng ký trong docs/INDEX.md: {md.relative_to(REPO).as_posix()}")
+            errors.append(f"Tài liệu chưa đăng ký trong docs/Core/INDEX.md: {md.relative_to(REPO).as_posix()}")
 
     # 5. Verify Reference Hub Freshness (docs/reference/manifest.json)
     manifest_path = DOCS / "reference" / "manifest.json"
@@ -827,7 +829,7 @@ def audit_docs() -> None:
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
         if manifest.get("coreSha256SumsDigest") != sums_digest:
             errors.append(
-                "Kho tham chiếu docs/reference/ đã cũ so với docs/SHA256SUMS.txt — "
+                "Kho tham chiếu docs/reference/ đã cũ so với docs/Core/SHA256SUMS.txt — "
                 "hãy chạy `python docs/agent/project_docs.py build-reference`."
             )
         for rel_gen, expected_sha in manifest.get("generatedFiles", {}).items():
@@ -845,7 +847,7 @@ def audit_docs() -> None:
     # 6. Verify Core 07 Dialogue <-> dialogue_silent_exploration_runtime.json 143-line parity
     wb = read_workbook()
     dl_sheet = {row["A"]: row for rnum, row in wb["Dialogue"].items() if rnum != 1 and row.get("A")}
-    rj = json.loads((DOCS / "dialogue_silent_exploration_runtime.json").read_text(encoding="utf-8-sig"))
+    rj = json.loads((CORE / "dialogue_silent_exploration_runtime.json").read_text(encoding="utf-8-sig"))
     rj_lines = {l["id"]: l for l in rj.get("lines", [])}
     if set(dl_sheet) != set(rj_lines) or len(rj_lines) != 143:
         errors.append(f"Lệch danh sách ID thoại giữa Core 07 ({len(dl_sheet)}) và Runtime JSON ({len(rj_lines)}).")
@@ -861,10 +863,19 @@ def audit_docs() -> None:
     if unity_dl.exists():
         ud = json.loads(unity_dl.read_text(encoding="utf-8"))
         xlsx_sha = sums_map.get(SOURCES["07"], "")
-        if ud.get("sourceSha256") != xlsx_sha:
+        unity_lines = {entry["id"]: entry for entry in ud.get("entries", [])}
+        differs = sum(
+            unity_lines.get(lid, {}).get("runtimeCopy") != line.get("runtimeCopy")
+            or unity_lines.get(lid, {}).get("stageDirection") != line.get("stageDirection")
+            for lid, line in rj_lines.items()
+        )
+        bark_differs = ud.get("ambientBarks", []) != rj.get("ambientBarks", [])
+        if ud.get("sourceSha256") != xlsx_sha or differs or bark_differs:
             warnings.append(
-                "Lưu ý đồng bộ Unity: Prototype/.../Dialogue.json có sourceSha256 từ bản Core 07 trước "
-                "(nội dung 143 dòng không đổi; chạy `python tools/sync_production_data.py` ở phiên build Unity kế tiếp)."
+                "Unity Dialogue.json cần đồng bộ ở phiên tích hợp Unity kế tiếp. "
+                f"Số ID core lệch chữ hoặc dàn cảnh: {differs}. "
+                f"Bark: {'lệch' if bark_differs else 'khớp'}. "
+                "Dùng python tools/sync_production_data.py."
             )
 
     if errors:

@@ -8,9 +8,9 @@ description: >-
 
 ## Nguồn cho task
 
-- Tra `CAN01–09`, `WR01–08`, nhân vật và `END01–04` từ nguồn canon Core v3.6.2 (`DEC-V31–V361`, `DEC-VO-01`). [Core 02](../../../docs/02_Narrative_Bible.docx)
-- Đối chiếu ngữ cảnh vật lý, thời kỳ và nguồn vật chứng, rồi tra beat, cách gặp manh mối, điều kiện và fallback của cảnh. [Core 03](../../../docs/03_World_Architecture_Bible.docx), [Core 04](../../../docs/04_Level_Chapter_Design.docx)
-- Đọc nhanh [DESIGN-REFERENCE.md](../../../docs/reference/DESIGN-REFERENCE.md) và [PROJECT-HANDBOOK.md](../../../docs/reference/PROJECT-HANDBOOK.md) *(Phần II · Sổ Quyết định)* hoặc chạy `python docs/agent/project_docs.py brief <ID>` / `search "<từ khóa>"` để kiểm không sót DEC kế thừa. Tra nguồn gốc tại `07/Timeline`, `Reveal order`, `Plot twists`, `Foreshadowing`, `Payoff`, `Patients`, `Voice Bible & Barks` và `Canon checks`. `07/Dialogue` (cùng `Runtime Display Copy (Silent Mode)` và [dialogue_silent_exploration_runtime.json](../../../docs/dialogue_silent_exploration_runtime.json)) là văn bản chính cho UI/VO/subtitle (82/143 dòng thu VO; 28 `INNER_SUB_SILENT`; 12 `CUT_TO_JOURNAL`). Kiểm DEC/LOCK bị tác động và `Narrative QA`, `QA` cùng ID.
+- Tra `CAN01–09`, `WR01–08`, nhân vật và `END01–04` từ nguồn canon Core v3.6.2 (`DEC-V31–V361`, `DEC-VO-01`). [Core 02](../../../docs/Core/02_Narrative_Bible.docx)
+- Đối chiếu ngữ cảnh vật lý, thời kỳ và nguồn vật chứng, rồi tra beat, cách gặp manh mối, điều kiện và fallback của cảnh. [Core 03](../../../docs/Core/03_World_Architecture_Bible.docx), [Core 04](../../../docs/Core/04_Level_Chapter_Design.docx)
+- Đọc nhanh [DESIGN-REFERENCE.md](../../../docs/reference/DESIGN-REFERENCE.md) và [PROJECT-HANDBOOK.md](../../../docs/reference/PROJECT-HANDBOOK.md) *(Phần II · Sổ Quyết định)* hoặc chạy `python docs/agent/project_docs.py brief <ID>` / `search "<từ khóa>"` để kiểm không sót DEC kế thừa. Tra nguồn gốc tại `07/Timeline`, `Reveal order`, `Plot twists`, `Foreshadowing`, `Payoff`, `Patients`, `Voice Bible & Barks` và `Canon checks`. `07/Dialogue` (cùng `Runtime Display Copy (Silent Mode)` và [dialogue_silent_exploration_runtime.json](../../../docs/Core/dialogue_silent_exploration_runtime.json)) là văn bản chính cho UI/VO/subtitle (82/143 dòng thu VO; 28 `INNER_SUB_SILENT`; 12 `CUT_TO_JOURNAL`). Kiểm DEC/LOCK bị tác động và `Narrative QA`, `QA` cùng ID.
 
 ## Soạn và tích hợp
 
@@ -20,7 +20,7 @@ description: >-
 
 ## Chuỗi tiết lộ trọng yếu
 
-Dùng `CH01 / Walkthrough B01–B08` trong [Core 04](../../../docs/04_Level_Chapter_Design.docx) cho dàn cảnh CH01 và `Core 07/Dialogue` + `Voice Bible & Barks` cho câu thoại/xưng hô. B01 nhận gói ở hộp thư ngoài cổng, E10a chống ẩm, SMS hẹn/hoãn; CH01 `Pocket Note` chỉ đọc lại tùy chọn. Ba nhánh F101 chỉ nhắc điều Minh đã ký và nguồn đã kiểm. EX01 ghi nhận mốc trùng bằng thao tác chọn đúng `03:17`, giữ cách hiểu 03:17 theo CAN05. Echo B08 thuộc lớp trình bày, không xác thực thêm người hoặc nguồn vật lý.
+Dùng `CH01 / Walkthrough B01–B08` trong [Core 04](../../../docs/Core/04_Level_Chapter_Design.docx) cho dàn cảnh CH01 và `Core 07/Dialogue` + `Voice Bible & Barks` cho câu thoại/xưng hô. B01 nhận gói ở hộp thư ngoài cổng, E10a chống ẩm, SMS hẹn/hoãn; CH01 `Pocket Note` chỉ đọc lại tùy chọn. Ba nhánh F101 chỉ nhắc điều Minh đã ký và nguồn đã kiểm. EX01 ghi nhận mốc trùng bằng thao tác chọn đúng `03:17`, giữ cách hiểu 03:17 theo CAN05. Echo B08 thuộc lớp trình bày, không xác thực thêm người hoặc nguồn vật lý.
 
 - CH01 gieo `E10a` và tri thức công khai: cháy khu lưu bệnh tạm thời ngày 18/11/2005, 13 tử vong (`DEC-V34-01`), Lan đã mất, Bảy gửi SMS/nhắn rồi hoãn, Minh tự vào và nhớ mình từng từ chối mở cửa. `D16` hỏi ký ức chung. `CH05-D08` là câu nghi vấn mở dựa trên `LOC09` + `E10a` (`DEC-V35-01`).
 - CH04 B05 dùng `E04/E07` xác thực `H05` và trình bày `PT02`. CH04 B06 mở `CH01-D16b` theo `Chapter=CH04, Beat=B06, H05, PT02_present` (tách ý khỏi `CH04-D06` theo `DEC-V34-02`). Giữ guard cho `CH04-D06`, `D16b` chỉ trình bày thoại và giữ `G04`, `E08` độc lập.

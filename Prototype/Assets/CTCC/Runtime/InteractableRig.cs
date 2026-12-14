@@ -363,15 +363,21 @@ namespace CTCC
             }
         }
 
-        private static void SoundDoorLatch(DoorChannel door)
+        private static void SoundDoorLatch(DoorChannel door, float closingSpeed = -1f)
         {
-            door.latchOnContact?.From("doorLatch", door.pivot.position + Vector3.up * 1.1f, .76f);
+            float velScale = closingSpeed >= 0f
+                ? Mathf.Lerp(0.46f, 0.92f, Mathf.InverseLerp(8f, 150f, closingSpeed))
+                : 0.74f;
+            door.latchOnContact?.From("doorLatch", door.pivot.position + Vector3.up * 1.1f, velScale);
             door.latchOnContact = null;
         }
 
-        private static void SoundDrawerStop(DrawerChannel drawer)
+        private static void SoundDrawerStop(DrawerChannel drawer, float impactSpeed = -1f)
         {
-            drawer.stopOnContact?.From("drawerStop", drawer.transform.position, drawer.stopGain);
+            float velScale = impactSpeed >= 0f
+                ? Mathf.Lerp(0.55f, 1.05f, Mathf.InverseLerp(0.15f, 2.4f, impactSpeed))
+                : 1.0f;
+            drawer.stopOnContact?.From("drawerStop", drawer.transform.position, drawer.stopGain * velScale);
             drawer.stopOnContact = null;
         }
 
@@ -733,6 +739,7 @@ namespace CTCC
                 if (!d.moving) continue;
                 // Critically-damped physical door hinge spring (heavy timber/iron weight + crisp latch deceleration!)
                 float smoothTime = reducedMotion ? 0.04f : 0.22f;
+                float prevAngVel = Mathf.Abs(d.angularVelocity);
                 d.currentAngle = Mathf.SmoothDampAngle(d.currentAngle, d.targetAngle, ref d.angularVelocity, smoothTime, 240f, dt);
                 d.pivot.localRotation = Quaternion.Euler(0f, d.currentAngle, 0f);
                 if (Mathf.Abs(Mathf.DeltaAngle(d.currentAngle, d.targetAngle)) < 0.25f && Mathf.Abs(d.angularVelocity) < 8f)
@@ -741,7 +748,7 @@ namespace CTCC
                     d.angularVelocity = 0f;
                     d.pivot.localRotation = Quaternion.Euler(0f, d.targetAngle, 0f);
                     d.moving = false;
-                    SoundDoorLatch(d);
+                    SoundDoorLatch(d, prevAngVel);
                 }
                 syncPhysics = true;
             }
@@ -751,6 +758,7 @@ namespace CTCC
                 var dr = kv.Value;
                 if (!dr.moving || dr.transform == null || draggingId == kv.Key) continue;
                 float smoothTime = reducedMotion ? 0.04f : 0.16f;
+                float prevVel = Mathf.Abs(dr.velocity);
                 dr.currentOpen = Mathf.SmoothDamp(dr.currentOpen, dr.targetOpen, ref dr.velocity, smoothTime, 4.5f, dt);
                 PlaceSlide(dr, dr.currentOpen);
                 if (Mathf.Abs(dr.currentOpen - dr.targetOpen) < 0.0025f && Mathf.Abs(dr.velocity) < 0.08f)
@@ -759,7 +767,7 @@ namespace CTCC
                     dr.velocity = 0f;
                     PlaceSlide(dr, dr.targetOpen);
                     dr.moving = false;
-                    SoundDrawerStop(dr);
+                    SoundDrawerStop(dr, prevVel);
                 }
                 syncPhysics = true;
             }

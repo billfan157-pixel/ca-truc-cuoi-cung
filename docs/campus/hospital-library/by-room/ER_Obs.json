@@ -1,6 +1,6 @@
 {
   "roomType": "ER_Obs",
-  "itemCount": 8,
+  "itemCount": 9,
   "presetCount": 0,
   "recommendedPresets": [],
   "items": [
@@ -207,6 +207,45 @@
       "triangleCount": 4824,
       "sourceBlend": "ArtSource/Blender/LOC03/CTCC_ENV_CurtainAssembly.blend",
       "generatorScript": "tools/blender_assets/build_architecture.py"
+    },
+    {
+      "libId": "LIB-WARD-021",
+      "categoryCode": "LIB-WARD",
+      "categoryFolder": "01_Ward_Furniture",
+      "subFamilyCode": "01C",
+      "subFamilyFolder": "01C_IV_Curtains_And_Charts",
+      "subFamilyViName": "Truyền dịch, Rèm & Giá bệnh án",
+      "subFamilyEnName": "IV Stands, Curtains & Chart Racks",
+      "viName": "Bảng kẹp phiếu theo dõi mạch – nhiệt – huyết áp chân giường",
+      "enName": "Foot-of-Bed Patient Vitals & Fever Chart Clipboard",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_MainBlockInfra",
+      "subPart": "BedheadVitalsChartBoard",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_MainBlockInfra.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/01_Ward_Furniture/01C_IV_Curtains_And_Charts/LIB-WARD-021_BedheadVitalsChartBoard.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-WARD-021.png",
+      "mountType": "Wall",
+      "defaultLayer": "ReportBOnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward",
+        "ER_Obs"
+      ],
+      "researchRefs": [
+        "R96"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Phiếu mạch–nhiệt–huyết áp mẫu BYT QĐ 1895/1997 (ẩn danh, 0 spoiler), treo ở đầu/chân giường lớp B.",
+      "measuredSizeMeters": [
+        0.28,
+        0.385,
+        0.088
+      ],
+      "triangleCount": 402,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockInfra.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
     },
     {
       "libId": "LIB-CLIN-005",

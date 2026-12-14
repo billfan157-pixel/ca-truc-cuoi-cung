@@ -5,7 +5,7 @@
       "folder": "09A_Inpatient_And_Outpatient",
       "viName": "Cụm Nội trú, Phòng khám & Điều dưỡng",
       "enName": "Inpatient, Exam & Nursing Presets",
-      "presetCount": 3,
+      "presetCount": 5,
       "unityPrefabDir": "Assets/CTCC/Art/Library/09_Room_Presets/09A_Inpatient_And_Outpatient"
     },
     {
@@ -13,7 +13,7 @@
       "folder": "09B_Emergency_Surgery_And_Lab",
       "viName": "Cụm Cấp cứu, Tiểu phẫu & Xét nghiệm",
       "enName": "ER, Surgery & Lab Presets",
-      "presetCount": 3,
+      "presetCount": 4,
       "unityPrefabDir": "Assets/CTCC/Art/Library/09_Room_Presets/09B_Emergency_Surgery_And_Lab"
     },
     {
@@ -21,7 +21,7 @@
       "folder": "09C_Hygiene_Admin_And_Morgue",
       "viName": "Cụm Vệ sinh, Rác, Hành chính & Nhà xác",
       "enName": "Hygiene, Waste, Admin & Morgue Presets",
-      "presetCount": 4,
+      "presetCount": 5,
       "unityPrefabDir": "Assets/CTCC/Art/Library/09_Room_Presets/09C_Hygiene_Admin_And_Morgue"
     }
   ],
@@ -691,6 +691,321 @@
       "subFamilyEnName": "Hygiene, Waste, Admin & Morgue Presets",
       "prefabPath": "Assets/CTCC/Art/Library/09_Room_Presets/09C_Hygiene_Admin_And_Morgue/PRESET-MORGUE-BAY.prefab",
       "thumbnailPath": "docs/campus/hospital-library/thumbnails/PRESET-MORGUE-BAY.png"
+    },
+    {
+      "presetId": "PRESET-INJECTION-ROOM",
+      "viName": "Phòng Tiêm – Thay băng & Chống sốc Chuẩn BYT",
+      "enName": "MOH Inpatient Injection, Dressing & Anaphylaxis Room",
+      "roomType": "InjectionRoom",
+      "footprintMeters": [
+        4.8,
+        4.2
+      ],
+      "items": [
+        {
+          "libId": "LIB-CLIN-033",
+          "localPos": [
+            -1.45,
+            0.0,
+            -0.75
+          ],
+          "yaw": 180.0
+        },
+        {
+          "libId": "LIB-CLIN-033",
+          "localPos": [
+            -0.35,
+            0.0,
+            -0.75
+          ],
+          "yaw": 180.0
+        },
+        {
+          "libId": "LIB-CLIN-013",
+          "localPos": [
+            0.95,
+            0.0,
+            -0.55
+          ],
+          "yaw": -25.0
+        },
+        {
+          "libId": "LIB-CLIN-032",
+          "localPos": [
+            1.85,
+            0.0,
+            -1.55
+          ],
+          "yaw": 0.0
+        },
+        {
+          "libId": "LIB-CLIN-018",
+          "localPos": [
+            -1.25,
+            0.0,
+            1.45
+          ],
+          "yaw": 0.0
+        },
+        {
+          "libId": "LIB-CLIN-017",
+          "localPos": [
+            -1.25,
+            0.88,
+            1.45
+          ],
+          "yaw": 0.0
+        },
+        {
+          "libId": "LIB-HYGN-004",
+          "localPos": [
+            1.15,
+            0.0,
+            1.55
+          ],
+          "yaw": 0.0
+        },
+        {
+          "libId": "LIB-MEP-040",
+          "localPos": [
+            0.35,
+            1.58,
+            -1.85
+          ],
+          "yaw": 180.0
+        }
+      ],
+      "subFamilyCode": "09B",
+      "subFamilyFolder": "09B_Emergency_Surgery_And_Lab",
+      "subFamilyViName": "Cụm Cấp cứu, Tiểu phẫu & Xét nghiệm",
+      "subFamilyEnName": "ER, Surgery & Lab Presets",
+      "prefabPath": "Assets/CTCC/Art/Library/09_Room_Presets/09B_Emergency_Surgery_And_Lab/PRESET-INJECTION-ROOM.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/PRESET-INJECTION-ROOM.png"
+    },
+    {
+      "presetId": "PRESET-SLUICE-UTILITY",
+      "viName": "Phòng Đồ bẩn & Khử khuẩn (Sluice Room) Chuẩn TT 18/2009",
+      "enName": "MOH Infection-Control Sluice & Dirty Utility Room",
+      "roomType": "SluiceUtility",
+      "footprintMeters": [
+        3.8,
+        3.4
+      ],
+      "items": [
+        {
+          "libId": "LIB-HYGN-016",
+          "localPos": [
+            -1.25,
+            0.0,
+            1.25
+          ],
+          "yaw": 0.0
+        },
+        {
+          "libId": "LIB-HYGN-017",
+          "localPos": [
+            0.35,
+            0.0,
+            1.25
+          ],
+          "yaw": 0.0
+        },
+        {
+          "libId": "LIB-HYGN-012",
+          "localPos": [
+            1.35,
+            0.0,
+            -0.45
+          ],
+          "yaw": 90.0
+        },
+        {
+          "libId": "LIB-HYGN-013",
+          "localPos": [
+            1.35,
+            0.0,
+            -0.45
+          ],
+          "yaw": 90.0
+        },
+        {
+          "libId": "LIB-HYGN-004",
+          "localPos": [
+            -0.95,
+            0.0,
+            -1.2
+          ],
+          "yaw": 180.0
+        },
+        {
+          "libId": "LIB-HYGN-019",
+          "localPos": [
+            0.85,
+            0.0,
+            -1.25
+          ],
+          "yaw": 180.0
+        }
+      ],
+      "subFamilyCode": "09C",
+      "subFamilyFolder": "09C_Hygiene_Admin_And_Morgue",
+      "subFamilyViName": "Cụm Vệ sinh, Rác, Hành chính & Nhà xác",
+      "subFamilyEnName": "Hygiene, Waste, Admin & Morgue Presets",
+      "prefabPath": "Assets/CTCC/Art/Library/09_Room_Presets/09C_Hygiene_Admin_And_Morgue/PRESET-SLUICE-UTILITY.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/PRESET-SLUICE-UTILITY.png"
+    },
+    {
+      "presetId": "PRESET-VN2005-WARD-BED",
+      "viName": "Khoang Giường Nội trú Việt Nam 2005 (Màn tuyn, Chiếu cói, Phích nước, Ghế nhựa)",
+      "enName": "Authentic 2005 Vietnamese Inpatient Ward Bed Bay",
+      "roomType": "Ward",
+      "footprintMeters": [
+        2.4,
+        2.6
+      ],
+      "items": [
+        {
+          "libId": "LIB-WARD-001",
+          "localPos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "yaw": 0.0
+        },
+        {
+          "libId": "LIB-WARD-022",
+          "localPos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "yaw": 0.0
+        },
+        {
+          "libId": "LIB-WARD-023",
+          "localPos": [
+            0.0,
+            0.722,
+            0.0
+          ],
+          "yaw": 0.0
+        },
+        {
+          "libId": "LIB-WARD-005",
+          "localPos": [
+            0.76,
+            0.0,
+            -0.58
+          ],
+          "yaw": 0.0
+        },
+        {
+          "libId": "LIB-WARD-024",
+          "localPos": [
+            0.76,
+            0.785,
+            -0.58
+          ],
+          "yaw": 0.0
+        },
+        {
+          "libId": "LIB-WARD-025",
+          "localPos": [
+            -0.82,
+            0.0,
+            0.25
+          ],
+          "yaw": 20.0
+        },
+        {
+          "libId": "LIB-WARD-026",
+          "localPos": [
+            0.88,
+            0.0,
+            0.45
+          ],
+          "yaw": -12.0
+        }
+      ],
+      "subFamilyCode": "09A",
+      "subFamilyFolder": "09A_Inpatient_And_Outpatient",
+      "subFamilyViName": "Cụm Nội trú, Phòng khám & Điều dưỡng",
+      "subFamilyEnName": "Inpatient, Exam & Nursing Presets",
+      "prefabPath": "Assets/CTCC/Art/Library/09_Room_Presets/09A_Inpatient_And_Outpatient/PRESET-VN2005-WARD-BED.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/PRESET-VN2005-WARD-BED.png"
+    },
+    {
+      "presetId": "PRESET-VN2005-CLINIC-DESK",
+      "viName": "Cụm Bàn Khám Bác sĩ Việt Nam 2005 (Mặt kính, Ấm tích, Tủ thuốc xanh, Ghế đôn inox)",
+      "enName": "Authentic 2005 Vietnamese Outpatient Doctor Desk & Medicine Cabinet Set",
+      "roomType": "Clinic",
+      "footprintMeters": [
+        3.2,
+        2.8
+      ],
+      "items": [
+        {
+          "libId": "LIB-ADMN-006",
+          "localPos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "yaw": 0.0
+        },
+        {
+          "libId": "LIB-ADMN-034",
+          "localPos": [
+            0.0,
+            0.882,
+            0.0
+          ],
+          "yaw": 0.0
+        },
+        {
+          "libId": "LIB-CLIN-035",
+          "localPos": [
+            0.0,
+            0.0,
+            0.76
+          ],
+          "yaw": 0.0
+        },
+        {
+          "libId": "LIB-ADMN-008",
+          "localPos": [
+            0.0,
+            0.0,
+            -0.68
+          ],
+          "yaw": 0.0
+        },
+        {
+          "libId": "LIB-CLIN-036",
+          "localPos": [
+            -1.25,
+            0.0,
+            -0.85
+          ],
+          "yaw": 0.0
+        },
+        {
+          "libId": "LIB-MEP-045",
+          "localPos": [
+            0.85,
+            1.56,
+            -1.1
+          ],
+          "yaw": 0.0
+        }
+      ],
+      "subFamilyCode": "09A",
+      "subFamilyFolder": "09A_Inpatient_And_Outpatient",
+      "subFamilyViName": "Cụm Nội trú, Phòng khám & Điều dưỡng",
+      "subFamilyEnName": "Inpatient, Exam & Nursing Presets",
+      "prefabPath": "Assets/CTCC/Art/Library/09_Room_Presets/09A_Inpatient_And_Outpatient/PRESET-VN2005-CLINIC-DESK.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/PRESET-VN2005-CLINIC-DESK.png"
     }
   ]
 }

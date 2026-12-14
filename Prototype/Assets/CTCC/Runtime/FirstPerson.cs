@@ -9,6 +9,9 @@ namespace CTCC
     public sealed class FirstPerson : MonoBehaviour
     {
         internal const float WalkSpeed = 2.2f;
+        internal const float WalkStrideMeters = 1.16f;   // ~1.90 steps/s natural investigative human walk (DEC-AUDIO-AAA-03)
+        internal const float RunStrideMeters = 1.52f;    // ~2.76 steps/s realistic urgent sprint
+        internal const float CrouchStrideMeters = 0.90f; // ~1.33 steps/s quiet deliberate stealth
         internal static float MovementDeltaTime => Mathf.Min(Time.deltaTime, 0.045f);
 
         private CharacterController capsule;
@@ -43,6 +46,7 @@ namespace CTCC
         private float focusBlend;
         private bool torchOn;
         private bool leftFoot;
+        private bool wasMovingFast;
         public bool ReportLayer { get; set; }
         public HorrorExperienceDirector HorrorDirector { get; set; }
         public int BatterySeconds => Mathf.CeilToInt(battery);
@@ -272,8 +276,15 @@ namespace CTCC
 
             BuildFlashlightVolumetricCone();
 
-            footfalls = gameObject.AddComponent<AudioSource>();
+            var footEmitter = new GameObject("FootstepEmitter");
+            footEmitter.transform.SetParent(transform, false);
+            footEmitter.transform.localPosition = Vector3.zero;
+            footfalls = footEmitter.AddComponent<AudioSource>();
             footfalls.playOnAwake = false;
+            footfalls.spatialBlend = 0f;
+            footfalls.priority = 118;
+            var footLow = footEmitter.AddComponent<AudioLowPassFilter>();
+            footLow.cutoffFrequency = 4800f;
             audioBus = bus;
             settings = new VisitSettings();
         }
@@ -695,14 +706,25 @@ namespace CTCC
             Vector3 start = Feet;
             Move(currentVelocity, dt);
             float moved = Vector2.Distance(new Vector2(start.x, start.z), new Vector2(Feet.x, Feet.z));
+            float stride = running ? RunStrideMeters : crouch ? CrouchStrideMeters : WalkStrideMeters;
             stepTravel += moved;
-            if (stepTravel > (running ? 1.08f : 0.72f))
+            if (stepTravel >= stride)
             {
                 leftFoot = !leftFoot;
                 Vector3 contact = Feet + transform.right * (leftFoot ? -.09f : .09f);
                 audioBus?.Step(footfalls, running, crouch, contact, ReportLayer);
+                stepTravel -= stride;
+                if (stepTravel > stride * 0.45f) stepTravel = 0f;
+            }
+            else if (wasMovingFast && moved < 0.0015f && stepTravel > 0.36f)
+            {
+                // DEC-AUDIO-AAA-03: Gentle weight-settle step when halting from brisk walk/sprint
+                leftFoot = !leftFoot;
+                Vector3 contact = Feet + transform.right * (leftFoot ? -.08f : .08f);
+                audioBus?.Step(footfalls, false, true, contact, ReportLayer);
                 stepTravel = 0f;
             }
+            wasMovingFast = currentVelocity.sqrMagnitude > 4.0f;
 
             float y = capsule.height - 0.13f;
             float bobX = 0f;
@@ -710,9 +732,12 @@ namespace CTCC
             {
                 if (moved > 0.002f)
                 {
-                    bobPhase += dt * (running ? 13.5f : crouch ? 6.5f : 9.2f);
-                    y += Mathf.Sin(bobPhase) * (running ? 0.022f : 0.013f);
-                    bobX = Mathf.Cos(bobPhase * 0.5f) * (running ? 0.012f : 0.007f);
+                    // Lock head-bob 1:1 to physical stride progress so each footstep lands at the exact nadir of Sin(bobPhase)!
+                    float stepRatio = Mathf.Clamp01(stepTravel / stride);
+                    bobPhase = stepRatio * Mathf.PI * 2f - Mathf.PI * 0.5f;
+                    y += Mathf.Sin(bobPhase) * (running ? 0.020f : crouch ? 0.008f : 0.012f);
+                    float sideSign = leftFoot ? -1f : 1f;
+                    bobX = Mathf.Sin(stepRatio * Mathf.PI) * sideSign * (running ? 0.011f : crouch ? 0.004f : 0.006f);
                 }
                 else
                 {

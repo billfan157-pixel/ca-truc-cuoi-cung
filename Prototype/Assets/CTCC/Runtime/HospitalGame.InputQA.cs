@@ -34,6 +34,15 @@ namespace CTCC
             {
                 yield return null;
                 yield return null;
+                if (Argument("-ctcc-input-resume") is string fixture)
+                {
+                    // Never run against an existing slot. Copy this fixture into the verified empty QA directory.
+                    string slot = saves.SlotPath(SaveSlot.Auto);
+                    Directory.CreateDirectory(Path.GetDirectoryName(slot));
+                    File.Copy(fixture, slot);
+                    yield return ResumeHandoverQA();
+                    yield break;
+                }
                 if (Argument("-ctcc-input-b01-only") == "true")
                 {
                     yield return InputCh01MutedReminder();
@@ -61,6 +70,7 @@ namespace CTCC
                 foreach (var choice in branches)
                     if (Selected(choice))
                         yield return InputVisit(choice);
+                if (Argument("-ctcc-input-ch01-only") == "true") yield break;
                 yield return InspectLifetimeStress();
             }
             finally
@@ -347,7 +357,8 @@ namespace CTCC
                 yield return Until(() => !busy && State.Happened(E10aParts.PhoneCalledBay), "Narrative route calls Bảy via 3D phone keypad");
                 yield return Tap(Key.Escape);
                 yield return Until(() => !busy && !ui.IsModal && !IsDiegeticPhoneActive, "DiegeticPhone3D closed cleanly");
-                Require(voice.Transcript.Any(t => t.LineId == "CH01-D01") && !voice.IsSpeaking && voice.NonVoAudioPlayCount == nonVoBeforePhone,
+                yield return Until(() => Ch01GateThoughtDelivered, "D01 on the first free exploration update after closing the phone", 2f);
+                Require(voice.Transcript.Count(t => t.LineId == "CH01-D01") == 1 && !voice.IsSpeaking && voice.NonVoAudioPlayCount == nonVoBeforePhone,
                     "DEC-VO-01 CH01-D01 renders as silent thought after phone + lit lobby sight with zero VO playback");
                 if (approachBeforePhone) yield return new WaitForSecondsRealtime(2.2f);
 
@@ -568,6 +579,17 @@ namespace CTCC
                     yield return WalkWithInput(new Vector3(0.15f, 0f, 7.50f));
                     yield return WalkWithInput(new Vector3(1.55f, 0f, 7.50f));
                     yield return AimAndUseHere("DOOR-STAFF");
+                    yield return Until(() => !busy && !savingDialogue, "STAFF initial swing settles");
+                    if (interruptedDoor == "DOOR-STAFF")
+                    {
+                        float stopped = scene.interactables.GetDragOpenness01("DOOR-STAFF");
+                        Require(stopped < 1f && ToggleDestination("DOOR-STAFF", stopped) == 1f &&
+                            Mathf.Abs((State.FindPropPose("DOOR-STAFF", Reality.B)?.openness ?? -1f) - stopped) < .001f,
+                            "STAFF obstruction saves the partial angle and preserves opening intent");
+                        yield return WalkWithInput(new Vector3(.92f, 0f, 7.50f));
+                        yield return AimAndUseHere("DOOR-STAFF");
+                        verification.Add($"STAFF partial swing {stopped:P0} · stepped clear and used the same handle again.");
+                    }
                     yield return Until(() => scene.staffCrossDoor.isOpen &&
                         Quaternion.Angle(scene.staffCrossDoor.pivot.localRotation, Quaternion.Euler(0, scene.staffCrossDoor.openAngle, 0)) < 2f,
                         "STAFF cross-door swings fully open via keyboard use");
@@ -585,6 +607,7 @@ namespace CTCC
                     yield return AimAndUseHere("OBS101C");
                     yield return Until(() => !busy && inspector.IsInspecting, "OBS101C Bed-2 transfer inspected");
                     yield return Tap(Key.Escape);
+                    yield return CompareFrontQA(ObservationRegistry.Bed2Transfer, 2);
 
                     yield return WalkWithInput(new Vector3(8.64f, 0f, 3.65f));
                     yield return AimAndUseHere("DRAWER-BED3");
@@ -593,6 +616,7 @@ namespace CTCC
                     yield return AimAndUseHere("OBS101D");
                     yield return Until(() => !busy && inspector.IsInspecting, "OBS101D Bed-3 meds inspected");
                     yield return Tap(Key.Escape);
+                    yield return CompareFrontQA(ObservationRegistry.Bed3Meds, 1);
 
                     yield return WalkWithInput(new Vector3(12.05f, 0f, 5.05f));
                     yield return AimAndUseHere("CURTAIN-101");
@@ -601,6 +625,10 @@ namespace CTCC
                     yield return WalkWithInput(new Vector3(11.35f, 0f, 5.25f));
                     yield return AimAndUseHere("OBS101B");
                     yield return Until(() => !busy && inspector.IsInspecting && ui.IsStandaloneOverlay, "OBS101B card inspected standalone 0-sidebar");
+                    yield return Tap(Key.Escape);
+                    yield return CompareFrontQA(ObservationRegistry.Bed4Card, 2);
+                    yield return AimAndUseHere("OBS101B");
+                    yield return Until(() => !busy && inspector.IsInspecting, "B04 card after comparing fronts");
                     yield return Hold(Key.A, 2.1f);
                     yield return Tap(Key.Digit3);
                     Require(!inspector.ShowingBack && inspector.ActiveDetailIndex == -1 &&
@@ -675,6 +703,13 @@ namespace CTCC
                     yield return new WaitForSecondsRealtime(0.24f);
                     CaptureInvestigation("an02-3d-clipboard-100");
                     yield return null;
+                    yield return Tap(Key.Z);
+                    yield return new WaitForSecondsRealtime(.36f);
+                    Require(an02Surface.ReadingClose && !an02Surface.HasVisibleSignature &&
+                        State.f101.revision == 0, "Physical F101 close read with AS-05B, no ink from a previous run");
+                    CaptureInvestigation("an02-3d-reading");
+                    yield return null;
+                    yield return Tap(Key.Z);
 
                     // Solve EX01 directly on F101's authentic graphite margin line via keyboard 0-9 (03:16 rejected -> 03:17 committed!)
                     Require(CorroborationService.CanCorroborate0317(State) && !CorroborationService.IsCorroborated(State),
@@ -760,6 +795,7 @@ namespace CTCC
                         scene.refutedBay != null && scene.refutedBay.activeInHierarchy, "Refuted visual, 3D AN02 & spatial provenance verified");
                     verification.Add("CH01 REBIRTH III PHASE 2.5 + F101 V2 INPUT PASS: 0 Journal in CH01, 3/4 Live Ward F101 Clipboard, Wooden Tool Tray, Paper-to-Paper AS-05B Bridge, 2-Slot Clinical Note, EX01 Graphite Margin & Manual Sign+Stamp.");
                     yield return LookForWardConsequence(branch);
+                    File.Copy(saves.SlotPath(SaveSlot.Auto), Path.Combine(Argument("-ctcc-input-qa"), "after-sign.json"), true);
                     if (captureExpansion) yield return new WaitForSecondsRealtime(0.75f);
 
                     // Walk back out of Room 101 to Reception (B->R collapse), outer gate seam, and Reception (CH02 handoff) — ZERO TELEPORTS!
@@ -768,12 +804,17 @@ namespace CTCC
                         "Refuted reaction plays on the normal return route before collapse");
                     yield return Until(() => voice.Transcript.Any(entry => entry.LineId == "CH01-D19"), "03:17 monologue begins in the corridor",
                         timeoutSeconds: 15);
-                    yield return Until(() => !voice.IsSpeaking, "03:17 monologue finishes before collapse", timeoutSeconds: 20);
+                    yield return Until(() => !voice.IsSpeaking, "03:17 has no voice track", timeoutSeconds: 20);
                     verification.Add("CH01 INPUT PASS: full Lan scene, Large Print time reveal, wrong and right time, optional monologue, and Refuted signing reaction.");
                     player.Eye.transform.LookAt(new Vector3(5.46f, 1.66f, 3.78f));
                     ScreenCapture.CaptureScreenshot(Path.Combine(Argument("-ctcc-input-qa"), "f101-corridor-slip.png"));
                     yield return null;
+                    yield return WalkWithInput(new Vector3(4.00f, 0f, .65f));
+                    Require(voice.Transcript.Count(t => t.LineId == "CH01-PA04") == 1, "B06 PA04 after EX01");
+                    CaptureInvestigation("b06-hall-pa");
+                    yield return null;
                     yield return WalkWithInput(new Vector3(4.00f, 0f, -3.30f));
+                    yield return VerifyDeskQA();
                     yield return AimAndUseHere("AN01");
                     yield return Until(() => !busy && State.layer == Reality.R && State.Happened("CH01-T08"), "reception B→R collapse at the ledger");
                     Require(InventoryService.FindByDef(State, BackpackCatalog.PaperObs101B)?.status == BackpackItemStatus.MemoryRef &&
@@ -845,6 +886,12 @@ namespace CTCC
                     yield return Tap(Key.Escape);
                     yield return AimAndUseHere("AN01");
                     yield return Until(() => !busy && State.chapter == "CH02", "CH02 handoff via pure keyboard+mouse CH01 route");
+                    Require(HandoverReview.Choice(State) == ObservationRegistry.Bed4Card &&
+                        !GateService.G02(State) && route == Route.Revisit, "CH02 remembers only the chosen question");
+                    yield return Until(() => !reminderPending, "question after chapter title", 15f);
+                    yield return new WaitForSecondsRealtime(.9f);
+                    CaptureInvestigation("handover-ch02");
+                    yield return null;
                     verification.Add("INPUT CH01-R FULL ROUTE PASS: zero teleportation from AP00 through Diegetic Phone 3D, Physical Envelope 3D, Lan cinematic+skip, standalone BOARD inspect, ajar DOOR-101, STAFF loop, Room 101 stow+AN02 clip, Diegetic Direct-Surface AN02, B->R reconciliation, B07 gate pull+slam, B08 echo+Sổ tay nhỏ, and CH02 handoff.");
                 }
                 finally { captureExpansion = false; }
@@ -919,9 +966,19 @@ namespace CTCC
                 yield return WalkWithInput(new Vector3(7.24f, 0f, 4.93f));
                 yield return OpenFormInput();
                 Require(IsAn02DirectSurfaceActive && ui.IsStandaloneOverlay, $"Diegetic Direct-Surface AN02 opens for {branch}");
+            yield return Tap(Key.Z);
+            Require(an02Surface.ReadingClose && !an02LargePrint && !GateService.G01(State), "AN02 close read stays on paper");
+            yield return Tap(Key.V);
+            Require(an02PeekToggled, "AN02 peek while reading");
+            yield return Tap(Key.V);
+            yield return Tap(Key.Z);
+            Require(!an02Surface.ReadingClose && !an02PeekToggled, "AN02 ward framing restored");
                 Require(an02Surface.TriggerZoneById(branch == FormStatus.Affirmed ? "TOOL_STAMP_A" : "TOOL_STAMP_B") && an02View == An02View.Preview,
                     $"Pick wooden stamp {branch} from tool tray");
-                AdvanceManualSignature(1.0f, true);
+            yield return Hold(Key.Space, 2.2f);
+            Require(!GateService.G01(State) && State.f101.revision == 0 && an02StampHoldProgress == 0,
+                "One uninterrupted hold cannot sign and stamp");
+            verification.Add($"AN02 {branch} PASS · Z/V return, long hold leaves the stamp uncommitted.");
                 Require(an02SignComplete && an02View == An02View.Confirm, $"Manual cursive Sign N. H. Minh {branch} completed");
                 if (branch == FormStatus.Affirmed)
                 {
@@ -954,7 +1011,8 @@ namespace CTCC
                         "retry after disposal durably publishes one F101 decision to the primary slot");
                     verification.Add("F101 SLOT RETRY PASS: lock disposal allows one durable publication without leaving a temp snapshot.");
                 }
-                yield return Until(() => !busy && State.HasDreadEvent(AmbientDreadDirector.F101ReactionId(branch)),
+            player.SetViewRotation(Quaternion.LookRotation(Vector3.left));
+            yield return Until(() => !busy && State.HasDreadEvent(AmbientDreadDirector.F101ReactionId(branch)),
                     $"F101 {branch} cue follows the signature");
                 if (branch == FormStatus.Unverified)
                 {
@@ -965,10 +1023,12 @@ namespace CTCC
                     yield return Until(() => !voice.IsSpeaking && !SignatureCuePlaying(), "first signature cue finished");
                     int historyCount = State.f101History.Count;
                     yield return OpenFormInput();
-                    Require(an02Surface.TriggerZoneById("OPT_B") && an02Surface.TriggerZoneById("SIGN_PREVIEW") && an02Surface.TriggerZoneById("SIGN_NAME"),
-                        "Duplicate B sign armed on 3D paper");
+                Require(an02Surface.TriggerZoneById("TOOL_STAMP_B") && an02View == An02View.Preview,
+                    "Duplicate B stamp selected on the tray");
+                AdvanceManualSignature(1f, true);
+                Require(an02SignComplete && an02View == An02View.Confirm, "Duplicate B signed on 3D paper");
                     long sequence = State.sequence;
-                    Require(an02Surface.TriggerZoneById("SIGN_STAMP"), "Duplicate B stamp");
+                CompleteManualStampNow();
                     yield return Until(() => !busy && !ui.IsModal, "duplicate F101 submission closes");
                     Require(!voice.IsSpeaking && !SignatureCuePlaying() && State.sequence == sequence &&
                         State.f101.revision == 1 && State.f101History.Count == historyCount,
@@ -1006,6 +1066,17 @@ namespace CTCC
                 yield return Until(() => !busy && State.chapter == "CH02", "CH02 handoff");
             }
 
+            if (Argument("-ctcc-input-ch01-only") == "true")
+            {
+                Require(State.layer == Reality.R && State.checkpoint == "CH01-CP04" &&
+                    GateService.G01(State) && !GateService.G02(State) && State.f101.firstDecision == branch &&
+                    State.f101History[0].consequenceObserved, "CH01 input handoff and observation");
+                verification.Add($"CH01 INPUT {branch} PASS · CP04 R, G01 only, observation retained.");
+                Require(voice.Transcript.Count(t => t.LineId == "CH01-PA04") == 1, $"B06 PA04 once for {branch}");
+                yield return Tap(Key.Escape);
+                yield return Choose("Về màn hình đầu");
+                yield break;
+            }
             if (branch == FormStatus.Unverified && scene.IsAdditiveMode &&
                 (s1Only || !Environment.GetCommandLineArgs().Contains("-ctcc-ch01-ch02-only")))
                 yield return InputS1BeforeG02();
@@ -1570,6 +1641,21 @@ namespace CTCC
                 "PZ01 opens cabinet with animation");
             yield return Until(() => (scene.cabinet.localPosition - scene.cabinetOpen).sqrMagnitude < 0.0004f,
                 "cabinet settles at open pose");
+            bool revisit = HandoverReview.Choice(State) == ObservationRegistry.Bed4Card;
+            if (revisit)
+            {
+                Require(route == Route.CompareYears && !State.Has(EvidenceRegistry.Transfer) &&
+                    !State.Has(EvidenceRegistry.Drawing), "no later sources before they are collected");
+                player.Teleport(scene.Pad("AP04"));
+                yield return AimAndUseHere("F101", Key.R);
+                yield return Tap(Key.Space);
+                Require(ui.ReviewHasImages && ui.ReviewReply.Contains("Tờ thẻ"), "only the bed list at E12");
+                yield return Tap(Key.RightArrow);
+                Require(ui.ReviewReply.Contains("Tờ thẻ"), "other views still absent");
+                CaptureInvestigation("seven-years-list");
+                yield return null;
+                yield return Tap(Key.Escape);
+            }
             foreach (string id in new[] { "DRAW1", "DRAW2", "DRAW3", "WRIST", "TRANSFER" })
             {
                 yield return UseFrom(id, new Vector3(15.0f, 0.02f, 3.64f));
@@ -1605,6 +1691,23 @@ namespace CTCC
                 player.SetTorchEnabled(false);
             }
             player.Teleport(scene.Pad("AP04"));
+            if (revisit && !sideDoor)
+            {
+                int evidence = State.evidence.Count;
+                yield return AimAndUseHere("F101", Key.R);
+                yield return Tap(Key.Space);
+                Require(ui.ReviewHasImages && ui.ReviewReply.Contains("cái khóa"), "earned drawing");
+                CaptureInvestigation("seven-years-drawing");
+                yield return null;
+                yield return Tap(Key.LeftArrow);
+                yield return Tap(Key.Space);
+                Require(ui.ReviewHasImages && ui.ReviewReply.Contains("tên An"), "earned transfer");
+                CaptureInvestigation("seven-years-transfer");
+                yield return null;
+                yield return Tap(Key.Escape);
+                Require(State.evidence.Count == evidence && !GateService.G02(State), "optional review cannot identify");
+                verification.Add("HANDOVER REVISIT PASS · list only after E12, then acquired transfer and assembled drawing, G02 still closed.");
+            }
             yield return AimAndUseHere("F101");
             yield return Choose("Ghép tranh và kiểm hồ sơ");
             if (!State.Has(EvidenceRegistry.Drawing))
@@ -1637,7 +1740,130 @@ namespace CTCC
                 yield return Choose("Đặt giấy lên bảng kẹp");
         }
 
-        private IEnumerator AimAndUseHere(string id)
+        private IEnumerator ResumeHandoverQA()
+        {
+            yield return LoadAsync(SaveSlot.Auto);
+            if (live && State.chapter == "CH02")
+            {
+                Require(route == Route.Revisit && !State.Has("E12") && !GateService.G02(State) &&
+                    HandoverReview.Choice(State) == ObservationRegistry.Bed4Card, "question read from CP04");
+                yield return Until(() => !reminderPending && !busy, "loaded question");
+                yield return InputPhysicalCase(false);
+                yield break;
+            }
+            if (live && State.chapter == "CH01" && State.layer == Reality.B)
+            {
+                Require(route == Route.Report && GateService.G01(State) && !State.Happened("CH01-T08"),
+                    "post-signature fixture");
+                yield return Until(() => !reminderPending && !busy, "restored room direction");
+                yield return Tap(Key.G);
+                yield return new WaitForSecondsRealtime(.9f);
+                Require(ui.RouteDetail.Contains("Về quầy"), "B06 leads to reception");
+                CaptureInvestigation("signed-return");
+                yield return null;
+                yield return WalkWithInput(new Vector3(4f, 0f, 4.75f));
+                yield return WalkWithInput(new Vector3(4f, 0f, -3.30f));
+                yield return VerifyDeskQA();
+                yield return AimAndUseHere("AN01");
+                yield return Until(() => !busy && State.layer == Reality.R && State.Happened("CH01-T08"), "voluntary T08");
+                verification.Add("HANDOVER SIGNED PASS · B06 resume, direction, select and close ledger.");
+                yield break;
+            }
+            Require(live && State.chapter == "CH01" && State.layer == Reality.R &&
+                State.Happened("CH01-T09") && !State.Happened("CH01-T10") && route == Route.Return,
+                "B08 fixture after gate loop");
+            int revision = State.f101.revision;
+            var first = State.f101.firstDecision;
+            var current = State.f101.current;
+            int sources = State.evidence.Count;
+            yield return Until(() => !reminderPending, "prompt after loading a pre-review save", 15f);
+            yield return new WaitForSecondsRealtime(.9f);
+            Require(ui.RouteDetail.Contains("giở lại") && ui.RouteDetail.Contains("quầy"), "direction after T09");
+            CaptureInvestigation("return-gate");
+            yield return new WaitForSecondsRealtime(8.5f);
+            yield return Tap(Key.G);
+            Require(routeRecalls == 1 && !ui.IsModal && !State.Happened("CH01-T10"), "G repeats without progression");
+            yield return WalkWithInput(new Vector3(4f, 0f, -10.5f));
+            yield return WalkWithInput(new Vector3(3.65f, 0f, -3.30f));
+            yield return Tap(Key.G);
+            yield return new WaitForSecondsRealtime(.85f);
+            Require(ui.RouteDetail.Contains("Giở lại") && ui.LedgerDirection.Contains("trái"),
+                "R desk gives ledger verb and direction " + ui.LedgerDirection);
+            CaptureInvestigation("return-desk");
+            yield return null;
+            var options = JsonUtility.FromJson<VisitSettings>(JsonUtility.ToJson(Options));
+            options.volume = 0; options.textScale = 1.35f; options.reduceMotion = true;
+            options.hintsEnabled = false; options.alternateBindings = true;
+            Apply(casework.UpdateSettings(options, player.Feet), "return accessibility");
+            yield return Until(() => !reminderPending, "no automatic directions with hints off");
+            Require(ui.RouteDetail == "" && AudioListener.volume == 0, "mute with optional detail off");
+            player.SetViewRotation(Quaternion.LookRotation(scene.ReceptionLedger.Contact - player.Eye.transform.position));
+            yield return Tap(Key.G);
+            yield return new WaitForSecondsRealtime(.8f);
+            Require(ui.LedgerDirection == "Sổ trực" && ui.RouteDetail.Contains("[K]"), "manual G with alternate key");
+            CaptureInvestigation("return-aim");
+            yield return null;
+            yield return AimAndUseHere("AN01", Key.R);
+            Require(ui.Reviewing && ui.ReviewHasImages && ui.ReviewReply.Length > 0, "signature comparison from v7");
+            CaptureInvestigation("return-revisions");
+            yield return null;
+            yield return Tap(Key.RightArrow);
+            yield return Tap(Key.Space);
+            Require(!ui.IsModal && !State.Happened("CH01-T10") && State.evidence.Count == sources &&
+                HandoverReview.Choice(State) == null, "R is memory only");
+            yield return AimAndUseHere("AN01");
+            yield return Until(() => !busy && State.chapter == "CH02", "T10 after returning from the old slot", 25);
+            Require(saves.Read(SaveSlot.Auto, out var saved) == SaveRead.Valid &&
+                saved.checkpoint == "CH01-CP04" && saved.layer == Reality.R && GateService.G01(saved) &&
+                !GateService.G02(saved) && saved.f101.firstDecision == first && saved.f101.current == current &&
+                saved.f101.revision == revision && saved.events.Count(e => e == "CH01-T09") == 1,
+                "CP04 survives the second walk");
+            verification.Add($"HANDOVER RESUME PASS · old T09 {first} → {current} r{revision}, G recall, visible desk, hints off, mute/large/K/reduced, R memory, T10, CP04 G01 only.");
+        }
+
+        private IEnumerator CompareFrontQA(string id, int answer)
+        {
+            yield return Until(() => !ui.IsModal && !busy, "paper returned " + id);
+            yield return AimAndUseHere(id, Key.R);
+            Require(ui.Reviewing && ui.ReviewHasImages && !State.Happened(HandoverReview.Compared(id)),
+                "only examined fronts " + id);
+            long sequence = State.sequence;
+            yield return Tap(Key.Space);
+            Require(sequence == State.sequence && !State.Happened(HandoverReview.Compared(id)),
+                "irrelevant line never saves " + id);
+            for (int i = 0; i < answer; i++) yield return Tap(Key.RightArrow);
+            yield return Tap(Key.Space);
+            yield return Until(() => !busy && State.Happened(HandoverReview.Compared(id)), "compare " + id);
+            Require(!GateService.G01(State) && !State.f101Annotations.HasLink && !CorroborationService.HasCardTimestamp(State),
+                "no automatic deduction " + id);
+            sequence = State.sequence;
+            yield return Tap(Key.Space);
+            Require(sequence == State.sequence, "duplicate comparison is a no-op");
+            CaptureInvestigation("compare-" + id);
+            yield return null;
+            yield return Tap(Key.Escape);
+            verification.Add("HANDOVER PAPER PASS · wrong / correct / repeat on front only " + id);
+        }
+
+        private IEnumerator VerifyDeskQA()
+        {
+            yield return Until(() => !F101SignaturePlaying && !busy, "signature before desk");
+            yield return Tap(Key.G);
+            Require(ui.RouteDetail.Contains("Gấp sổ"), "B06 suggests closing the book");
+            yield return AimAndUseHere("AN01", Key.R);
+            Require(ui.Reviewing && ui.ReviewHasImages, "desk with signed form");
+            yield return Tap(Key.LeftArrow);
+            CaptureInvestigation("handover-desk");
+            yield return null;
+            yield return Tap(Key.Space);
+            yield return Until(() => !busy && !ui.IsModal, "desk selection");
+            Require(HandoverReview.Choice(State) == ObservationRegistry.Bed4Card &&
+                !State.Happened("CH01-T08") && saves.Read(SaveSlot.Auto, out var check) == SaveRead.Valid &&
+                HandoverReview.Choice(check) == ObservationRegistry.Bed4Card, "durable question before voluntary T08");
+            verification.Add("HANDOVER DESK PASS · Q stored independently from T08 and revision.");
+        }
+
+        private IEnumerator AimAndUseHere(string id, Key? key = null)
         {
             var target = FindObjectsByType<SceneTarget>(FindObjectsSortMode.None).Single(t => t.id == id);
             yield return Until(() => !busy && !savingDialogue, "ready to aim at " + id);
@@ -1655,7 +1881,7 @@ namespace CTCC
                     $"available={Available(target)}, focus={focus?.id}, obstruction={occlusion.collider?.name}");
             }
             player.CanPlay = false;
-            yield return Tap(State.settings.alternateBindings ? Key.K : Key.E);
+            yield return Tap(key ?? (State.settings.alternateBindings ? Key.K : Key.E));
             RefreshControls();
         }
 

@@ -57,6 +57,9 @@ Shader "CTCC/AtmosphericHeightFog"
             float _CtccAnchorVignette;
             float _CtccAnchorPulse;
             float4 _CtccAnchorTint;
+            // DEC-V48-AN01-AAA-01: Zero-copy anatomical eyelid closure (0..1) & AS-05 firewall hypotensive periphery (0..1)
+            float _CtccEyelidClose;
+            float _CtccFirewallWarp;
             // Driven zero-copy by HorrorExperienceDirector (DEC-V41-HORROR-EXP-01, strictly 0 at calm/QA/capture!)
             float _CtccTensionVignette;
             float _CtccTensionDesat;
@@ -320,18 +323,42 @@ Shader "CTCC/AtmosphericHeightFog"
                 half3 outRgb = finalFogCol * totalFogAlpha + haloAdd;
                 half outAlpha = saturate(1.0h - contactShadowMul * (1.0h - totalFogAlpha));
 
-                // Zero-copy non-strobe perceptual pressure vignette & soft sage veil during anchor transitions
-                bool anchorActive = (_CtccAnchorVignette > 0.001 || _CtccAnchorPulse > 0.001);
+                // Zero-copy non-strobe perceptual pressure vignette, AS-05 hypotensive veil & anatomical eyelid blink (0 cost at idle!)
+                float eyelid = saturate(_CtccEyelidClose);
+                float fwWarp = saturate(_CtccFirewallWarp);
+                bool anchorActive = (_CtccAnchorVignette > 0.001 || _CtccAnchorPulse > 0.001 || eyelid > 0.001 || fwWarp > 0.001);
                 if (anchorActive)
                 {
                     float2 centered = (screenUV - 0.5) * float2(1.18, 1.0);
                     float rad = length(centered);
                     half vigMask = (half)(smoothstep(0.32, 0.88, rad) * saturate(_CtccAnchorVignette));
                     half pulseMask = (half)(saturate(_CtccAnchorPulse) * (0.28 + 0.72 * smoothstep(0.18, 0.92, rad)));
-                    half3 anchorCol = (_CtccAnchorTint.a > 0.01) ? (half3)_CtccAnchorTint.rgb : half3(0.032, 0.052, 0.048);
-                    half anchorAlpha = saturate(vigMask * 0.72h + pulseMask * 0.24h);
+                    // Restrained AS-05 hypotensive peripheral constriction & subtle cold clinical haze (non-strobe!)
+                    half fwPeriph = (half)(smoothstep(0.28, 0.86, rad) * fwWarp * 0.62);
+                    half3 anchorCol = (_CtccAnchorTint.a > 0.01) ? (half3)_CtccAnchorTint.rgb : half3(0.022, 0.036, 0.038);
+                    half anchorAlpha = saturate(vigMask * 0.72h + pulseMask * 0.24h + fwPeriph);
                     outRgb = outRgb * (1.0h - anchorAlpha) + anchorCol * anchorAlpha;
                     outAlpha = saturate(outAlpha + anchorAlpha * (1.0h - outAlpha));
+
+                    // Anatomical parabolic upper + lower eyelid blink wrapping CommitAsync() seamlessly (0 fake flat fade!)
+                    if (eyelid > 0.001)
+                    {
+                        float xOff = screenUV.x - 0.5;
+                        float lidArch = 0.115 * (xOff * xOff) * (1.0 - eyelid * 0.72);
+                        float meetY = 0.45;
+                        // Upper lid drops from 1.08 -> meetY; lower lid rises from -0.08 -> meetY
+                        float upperEdge = lerp(1.08, meetY - 0.015, eyelid) - lidArch;
+                        float lowerEdge = lerp(-0.08, meetY + 0.015, eyelid) + lidArch * 0.75;
+                        float feather = lerp(0.11, 0.035, eyelid * eyelid);
+                        float topMask = smoothstep(upperEdge - feather, upperEdge + feather * 0.65, screenUV.y);
+                        float botMask = 1.0 - smoothstep(lowerEdge - feather * 0.65, lowerEdge + feather, screenUV.y);
+                        // Seal cleanly to 1.0 when eyelid >= 0.96 so the R->B swap occurs in complete natural darkness
+                        float seal = smoothstep(0.92, 0.985, eyelid);
+                        half lidAlpha = (half)saturate(max(max(topMask, botMask), seal));
+                        half3 lidCol = half3(0.013, 0.011, 0.012);
+                        outRgb = outRgb * (1.0h - lidAlpha) + lidCol * lidAlpha;
+                        outAlpha = saturate(outAlpha + lidAlpha * (1.0h - outAlpha));
+                    }
                 }
 
                 // DEC-V41-HORROR-EXP-01: Zero-copy somatic tension tunnel & cold institutional dread veil (0 cost when idle!)

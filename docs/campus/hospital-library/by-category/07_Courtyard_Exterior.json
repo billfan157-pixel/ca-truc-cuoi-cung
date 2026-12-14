@@ -4,9 +4,9 @@
     "folder": "07_Courtyard_Exterior",
     "viName": "Ngoại thất, Sân vườn & Hạ tầng Quần thể",
     "enName": "Courtyard, Landscaping & Site Utilities",
-    "itemCount": 34,
-    "subFamilyCount": 4,
-    "totalTriangles": 180933,
+    "itemCount": 52,
+    "subFamilyCount": 5,
+    "totalTriangles": 258569,
     "unityPrefabDir": "Assets/CTCC/Art/Library/07_Courtyard_Exterior",
     "subFamilies": [
       {
@@ -23,8 +23,8 @@
         "folder": "07B_Site_Utilities_And_Kiosks",
         "viName": "Trạm Oxy, TBA, Căng-tin & Hạ tầng",
         "enName": "O2 Shed, Transformer & Site Utilities",
-        "itemCount": 10,
-        "totalTriangles": 27624,
+        "itemCount": 11,
+        "totalTriangles": 31238,
         "unityPrefabDir": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07B_Site_Utilities_And_Kiosks"
       },
       {
@@ -32,8 +32,8 @@
         "folder": "07C_Landscape_And_Street_Furniture",
         "viName": "Cảnh quan, Ghế đá, Cây & Đèn sân",
         "enName": "Landscaping, Benches & Site Lighting",
-        "itemCount": 15,
-        "totalTriangles": 40593,
+        "itemCount": 16,
+        "totalTriangles": 41093,
         "unityPrefabDir": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07C_Landscape_And_Street_Furniture"
       },
       {
@@ -41,9 +41,18 @@
         "folder": "07D_Campus_Vehicles",
         "viName": "Xe cứu thương & Phương tiện sân viện",
         "enName": "Ambulance & Commuter Vehicles",
-        "itemCount": 2,
-        "totalTriangles": 56104,
+        "itemCount": 5,
+        "totalTriangles": 61000,
         "unityPrefabDir": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07D_Campus_Vehicles"
+      },
+      {
+        "code": "07E",
+        "folder": "07E_Surrounding_Neighborhood",
+        "viName": "Khu phố, Nhà dân & Hạ tầng Ngoài viện",
+        "enName": "Surrounding District, Housing & Street Life",
+        "itemCount": 13,
+        "totalTriangles": 68626,
+        "unityPrefabDir": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07E_Surrounding_Neighborhood"
       }
     ]
   },
@@ -1341,6 +1350,696 @@
       "triangleCount": 28725,
       "sourceBlend": "ArtSource/Blender/LOC01/CTCC_PROP_CommuterMotorbike.blend",
       "generatorScript": "tools/blender_assets/build_m2_props.py"
+    },
+    {
+      "libId": "LIB-EXT-035",
+      "categoryCode": "LIB-EXT",
+      "categoryFolder": "07_Courtyard_Exterior",
+      "subFamilyCode": "07E",
+      "subFamilyFolder": "07E_Surrounding_Neighborhood",
+      "subFamilyViName": "Khu phố, Nhà dân & Hạ tầng Ngoài viện",
+      "subFamilyEnName": "Surrounding District, Housing & Street Life",
+      "viName": "Cụm nhà ống 3 tầng mặt phố lô gia & chuồng cọp VN (1995–2005)",
+      "enName": "Twin 3-Story Vietnamese Narrow Tube Shophouse",
+      "era": "1995-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_URBAN_TubeHouse3F",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_URBAN_TubeHouse3F.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07E_Surrounding_Neighborhood/LIB-EXT-035_URBAN_TubeHouse3F.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-EXT-035.png",
+      "mountType": "ExteriorGround",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Neighborhood"
+      ],
+      "researchRefs": [
+        "R88",
+        "R89"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        10.04,
+        13.5,
+        8.337
+      ],
+      "triangleCount": 13686,
+      "sourceBlend": "ArtSource/Blender/Neighborhood/CTCC_URBAN_TubeHouse3F.blend",
+      "generatorScript": "tools/blender_assets/neighborhood/build_neighborhood_kits.py"
+    },
+    {
+      "libId": "LIB-EXT-036",
+      "categoryCode": "LIB-EXT",
+      "categoryFolder": "07_Courtyard_Exterior",
+      "subFamilyCode": "07E",
+      "subFamilyFolder": "07E_Surrounding_Neighborhood",
+      "subFamilyViName": "Khu phố, Nhà dân & Hạ tầng Ngoài viện",
+      "subFamilyEnName": "Surrounding District, Housing & Street Life",
+      "viName": "Nhà phố góc ngã tư 3 tầng vát góc & biển vẫy nhà thuốc",
+      "enName": "Chamfered 3-Story Street-Corner Shophouse",
+      "era": "1995-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_URBAN_CornerHouse",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_URBAN_CornerHouse.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07E_Surrounding_Neighborhood/LIB-EXT-036_URBAN_CornerHouse.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-EXT-036.png",
+      "mountType": "ExteriorGround",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Neighborhood"
+      ],
+      "researchRefs": [
+        "R88",
+        "R89"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        10.439,
+        12.09,
+        10.439
+      ],
+      "triangleCount": 9238,
+      "sourceBlend": "ArtSource/Blender/Neighborhood/CTCC_URBAN_CornerHouse.blend",
+      "generatorScript": "tools/blender_assets/neighborhood/build_neighborhood_kits.py"
+    },
+    {
+      "libId": "LIB-EXT-037",
+      "categoryCode": "LIB-EXT",
+      "categoryFolder": "07_Courtyard_Exterior",
+      "subFamilyCode": "07E",
+      "subFamilyFolder": "07E_Surrounding_Neighborhood",
+      "subFamilyViName": "Khu phố, Nhà dân & Hạ tầng Ngoài viện",
+      "subFamilyEnName": "Surrounding District, Housing & Street Life",
+      "viName": "Nhà cấp 4 & 1,5 tầng mái ngói đỏ đất nung cũ kèm tường rào",
+      "enName": "Traditional Terracotta Tile-Roof House & Yard Wall",
+      "era": "1985-2000",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_URBAN_TileRoofHouse",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_URBAN_TileRoofHouse.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07E_Surrounding_Neighborhood/LIB-EXT-037_URBAN_TileRoofHouse.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-EXT-037.png",
+      "mountType": "ExteriorGround",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Neighborhood"
+      ],
+      "researchRefs": [
+        "R88"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        9.61,
+        5.79,
+        7.91
+      ],
+      "triangleCount": 5846,
+      "sourceBlend": "ArtSource/Blender/Neighborhood/CTCC_URBAN_TileRoofHouse.blend",
+      "generatorScript": "tools/blender_assets/neighborhood/build_neighborhood_kits.py"
+    },
+    {
+      "libId": "LIB-EXT-038",
+      "categoryCode": "LIB-EXT",
+      "categoryFolder": "07_Courtyard_Exterior",
+      "subFamilyCode": "07E",
+      "subFamilyFolder": "07E_Surrounding_Neighborhood",
+      "subFamilyViName": "Khu phố, Nhà dân & Hạ tầng Ngoài viện",
+      "subFamilyEnName": "Surrounding District, Housing & Street Life",
+      "viName": "Khu tập thể cũ 4 tầng thập niên 1980s kèm chuồng cọp cơi nới",
+      "enName": "1980s 4-Story Vietnamese Collective Apartment Block",
+      "era": "1980-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_URBAN_CollectiveBlock",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_URBAN_CollectiveBlock.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07E_Surrounding_Neighborhood/LIB-EXT-038_URBAN_CollectiveBlock.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-EXT-038.png",
+      "mountType": "ExteriorGround",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Neighborhood"
+      ],
+      "researchRefs": [
+        "R88"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        22.2,
+        15.15,
+        10.25
+      ],
+      "triangleCount": 31592,
+      "sourceBlend": "ArtSource/Blender/Neighborhood/CTCC_URBAN_CollectiveBlock.blend",
+      "generatorScript": "tools/blender_assets/neighborhood/build_neighborhood_kits.py"
+    },
+    {
+      "libId": "LIB-EXT-039",
+      "categoryCode": "LIB-EXT",
+      "categoryFolder": "07_Courtyard_Exterior",
+      "subFamilyCode": "07E",
+      "subFamilyFolder": "07E_Surrounding_Neighborhood",
+      "subFamilyViName": "Khu phố, Nhà dân & Hạ tầng Ngoài viện",
+      "subFamilyEnName": "Surrounding District, Housing & Street Life",
+      "viName": "Nhà chờ xe buýt đô thị VN 2005–2012 (Tuyến 04/11 BV An Sinh)",
+      "enName": "2005-2012 Vietnamese Municipal Bus Shelter",
+      "era": "2005-2012",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_URBAN_BusShelter",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_URBAN_BusShelter.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07E_Surrounding_Neighborhood/LIB-EXT-039_URBAN_BusShelter.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-EXT-039.png",
+      "mountType": "ExteriorGround",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Neighborhood"
+      ],
+      "researchRefs": [
+        "R84",
+        "R89"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        4.9,
+        2.76,
+        1.805
+      ],
+      "triangleCount": 2072,
+      "sourceBlend": "ArtSource/Blender/Neighborhood/CTCC_URBAN_BusShelter.blend",
+      "generatorScript": "tools/blender_assets/neighborhood/build_neighborhood_kits.py"
+    },
+    {
+      "libId": "LIB-EXT-040",
+      "categoryCode": "LIB-EXT",
+      "categoryFolder": "07_Courtyard_Exterior",
+      "subFamilyCode": "07E",
+      "subFamilyFolder": "07E_Surrounding_Neighborhood",
+      "subFamilyViName": "Khu phố, Nhà dân & Hạ tầng Ngoài viện",
+      "subFamilyEnName": "Surrounding District, Housing & Street Life",
+      "viName": "Cột biển báo I.425 Bệnh viện, Cấm bóp còi & Biển Phố An Sinh",
+      "enName": "QCVN 41 Hospital Sign I.425 & Street Plate",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_URBAN_StreetPropsKit",
+      "subPart": "TrafficSignHospital",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_URBAN_StreetPropsKit.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07E_Surrounding_Neighborhood/LIB-EXT-040_TrafficSignHospital.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-EXT-040.png",
+      "mountType": "ExteriorGround",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Neighborhood"
+      ],
+      "researchRefs": [
+        "R85"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        0.98,
+        3.41,
+        0.24
+      ],
+      "triangleCount": 414,
+      "sourceBlend": "ArtSource/Blender/Neighborhood/CTCC_URBAN_StreetPropsKit.blend",
+      "generatorScript": "tools/blender_assets/neighborhood/build_neighborhood_kits.py"
+    },
+    {
+      "libId": "LIB-EXT-041",
+      "categoryCode": "LIB-EXT",
+      "categoryFolder": "07_Courtyard_Exterior",
+      "subFamilyCode": "07E",
+      "subFamilyFolder": "07E_Surrounding_Neighborhood",
+      "subFamilyViName": "Khu phố, Nhà dân & Hạ tầng Ngoài viện",
+      "subFamilyEnName": "Surrounding District, Housing & Street Life",
+      "viName": "Cột biển báo hạn chế tốc độ 30 km/h (QCVN 41:2012)",
+      "enName": "QCVN 41 Speed Limit 30 km/h Sign Post",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_URBAN_StreetPropsKit",
+      "subPart": "TrafficSignSpeed30",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_URBAN_StreetPropsKit.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07E_Surrounding_Neighborhood/LIB-EXT-041_TrafficSignSpeed30.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-EXT-041.png",
+      "mountType": "ExteriorGround",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Neighborhood"
+      ],
+      "researchRefs": [
+        "R85"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        0.64,
+        2.98,
+        0.22
+      ],
+      "triangleCount": 160,
+      "sourceBlend": "ArtSource/Blender/Neighborhood/CTCC_URBAN_StreetPropsKit.blend",
+      "generatorScript": "tools/blender_assets/neighborhood/build_neighborhood_kits.py"
+    },
+    {
+      "libId": "LIB-EXT-042",
+      "categoryCode": "LIB-EXT",
+      "categoryFolder": "07_Courtyard_Exterior",
+      "subFamilyCode": "07E",
+      "subFamilyFolder": "07E_Surrounding_Neighborhood",
+      "subFamilyViName": "Khu phố, Nhà dân & Hạ tầng Ngoài viện",
+      "subFamilyEnName": "Surrounding District, Housing & Street Life",
+      "viName": "Cổng khung thép đầu Ngõ 14 Phố An Sinh kèm đèn ngõ",
+      "enName": "Residential Alley Portal Arch Sign (Ngo 14)",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_URBAN_StreetPropsKit",
+      "subPart": "AlleyArchSign",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_URBAN_StreetPropsKit.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07E_Surrounding_Neighborhood/LIB-EXT-042_AlleyArchSign.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-EXT-042.png",
+      "mountType": "ExteriorGround",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Neighborhood"
+      ],
+      "researchRefs": [
+        "R88",
+        "R89"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        5.44,
+        4.64,
+        0.34
+      ],
+      "triangleCount": 1436,
+      "sourceBlend": "ArtSource/Blender/Neighborhood/CTCC_URBAN_StreetPropsKit.blend",
+      "generatorScript": "tools/blender_assets/neighborhood/build_neighborhood_kits.py"
+    },
+    {
+      "libId": "LIB-EXT-043",
+      "categoryCode": "LIB-EXT",
+      "categoryFolder": "07_Courtyard_Exterior",
+      "subFamilyCode": "07E",
+      "subFamilyFolder": "07E_Surrounding_Neighborhood",
+      "subFamilyViName": "Khu phố, Nhà dân & Hạ tầng Ngoài viện",
+      "subFamilyEnName": "Surrounding District, Housing & Street Life",
+      "viName": "Sạp trà đá vỉa hè (bàn gỗ, phích nước, ghế nhựa & dù gấp)",
+      "enName": "Vietnamese Sidewalk Iced-Tea Stall Set",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_URBAN_StreetPropsKit",
+      "subPart": "SidewalkTeaStall",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_URBAN_StreetPropsKit.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07E_Surrounding_Neighborhood/LIB-EXT-043_SidewalkTeaStall.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-EXT-043.png",
+      "mountType": "ExteriorGround",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Neighborhood"
+      ],
+      "researchRefs": [
+        "R89"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        1.455,
+        2.052,
+        1.23
+      ],
+      "triangleCount": 1696,
+      "sourceBlend": "ArtSource/Blender/Neighborhood/CTCC_URBAN_StreetPropsKit.blend",
+      "generatorScript": "tools/blender_assets/neighborhood/build_neighborhood_kits.py"
+    },
+    {
+      "libId": "LIB-EXT-044",
+      "categoryCode": "LIB-EXT",
+      "categoryFolder": "07_Courtyard_Exterior",
+      "subFamilyCode": "07E",
+      "subFamilyFolder": "07E_Surrounding_Neighborhood",
+      "subFamilyViName": "Khu phố, Nhà dân & Hạ tầng Ngoài viện",
+      "subFamilyEnName": "Surrounding District, Housing & Street Life",
+      "viName": "Xe đẩy bán cháo dinh dưỡng / phở đêm khung kính inox",
+      "enName": "Night Porridge & Pho Street Vendor Cart",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_URBAN_StreetPropsKit",
+      "subPart": "FoodVendorCart",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_URBAN_StreetPropsKit.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07E_Surrounding_Neighborhood/LIB-EXT-044_FoodVendorCart.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-EXT-044.png",
+      "mountType": "ExteriorGround",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Neighborhood"
+      ],
+      "researchRefs": [
+        "R89"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        1.72,
+        2.108,
+        1.119
+      ],
+      "triangleCount": 862,
+      "sourceBlend": "ArtSource/Blender/Neighborhood/CTCC_URBAN_StreetPropsKit.blend",
+      "generatorScript": "tools/blender_assets/neighborhood/build_neighborhood_kits.py"
+    },
+    {
+      "libId": "LIB-EXT-045",
+      "categoryCode": "LIB-EXT",
+      "categoryFolder": "07_Courtyard_Exterior",
+      "subFamilyCode": "07E",
+      "subFamilyFolder": "07E_Surrounding_Neighborhood",
+      "subFamilyViName": "Khu phố, Nhà dân & Hạ tầng Ngoài viện",
+      "subFamilyEnName": "Surrounding District, Housing & Street Life",
+      "viName": "Tủ điện phân phối hạ thế & tủ cáp viễn thông vỉa hè",
+      "enName": "Municipal LV Power & Telecom Street Cabinet",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_URBAN_StreetPropsKit",
+      "subPart": "StreetUtilityCabinet",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_URBAN_StreetPropsKit.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07E_Surrounding_Neighborhood/LIB-EXT-045_StreetUtilityCabinet.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-EXT-045.png",
+      "mountType": "ExteriorGround",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Neighborhood"
+      ],
+      "researchRefs": [
+        "R84",
+        "R86"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        1.28,
+        1.625,
+        0.68
+      ],
+      "triangleCount": 540,
+      "sourceBlend": "ArtSource/Blender/Neighborhood/CTCC_URBAN_StreetPropsKit.blend",
+      "generatorScript": "tools/blender_assets/neighborhood/build_neighborhood_kits.py"
+    },
+    {
+      "libId": "LIB-EXT-046",
+      "categoryCode": "LIB-EXT",
+      "categoryFolder": "07_Courtyard_Exterior",
+      "subFamilyCode": "07E",
+      "subFamilyFolder": "07E_Surrounding_Neighborhood",
+      "subFamilyViName": "Khu phố, Nhà dân & Hạ tầng Ngoài viện",
+      "subFamilyEnName": "Surrounding District, Housing & Street Life",
+      "viName": "Hố trồng cây xanh vỉa hè viền bê tông chuẩn TCXDVN 362:2005",
+      "enName": "TCXDVN 362 Sidewalk Tree Pit Concrete Curb",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_URBAN_StreetPropsKit",
+      "subPart": "TreeGrateCurb",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_URBAN_StreetPropsKit.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07E_Surrounding_Neighborhood/LIB-EXT-046_TreeGrateCurb.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-EXT-046.png",
+      "mountType": "ExteriorGround",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Neighborhood"
+      ],
+      "researchRefs": [
+        "R87"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        1.4,
+        0.12,
+        1.4
+      ],
+      "triangleCount": 540,
+      "sourceBlend": "ArtSource/Blender/Neighborhood/CTCC_URBAN_StreetPropsKit.blend",
+      "generatorScript": "tools/blender_assets/neighborhood/build_neighborhood_kits.py"
+    },
+    {
+      "libId": "LIB-EXT-047",
+      "categoryCode": "LIB-EXT",
+      "categoryFolder": "07_Courtyard_Exterior",
+      "subFamilyCode": "07E",
+      "subFamilyFolder": "07E_Surrounding_Neighborhood",
+      "subFamilyViName": "Khu phố, Nhà dân & Hạ tầng Ngoài viện",
+      "subFamilyEnName": "Surrounding District, Housing & Street Life",
+      "viName": "Thùng rác công cộng vỉa hè & cột biển vẫy quán đêm",
+      "enName": "Public Street Trash Bin & Vertical Shop Blade Sign",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_URBAN_StreetPropsKit",
+      "subPart": "PublicTrashAndBlade",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_URBAN_StreetPropsKit.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07E_Surrounding_Neighborhood/LIB-EXT-047_PublicTrashAndBlade.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-EXT-047.png",
+      "mountType": "ExteriorGround",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Neighborhood"
+      ],
+      "researchRefs": [
+        "R89"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        1.55,
+        1.62,
+        0.44
+      ],
+      "triangleCount": 544,
+      "sourceBlend": "ArtSource/Blender/Neighborhood/CTCC_URBAN_StreetPropsKit.blend",
+      "generatorScript": "tools/blender_assets/neighborhood/build_neighborhood_kits.py"
+    },
+    {
+      "libId": "LIB-EXT-048",
+      "categoryCode": "LIB-EXT",
+      "categoryFolder": "07_Courtyard_Exterior",
+      "subFamilyCode": "07D",
+      "subFamilyFolder": "07D_Campus_Vehicles",
+      "subFamilyViName": "Xe cứu thương & Phương tiện sân viện",
+      "subFamilyEnName": "Ambulance & Commuter Vehicles",
+      "viName": "Ô tô con sedan 4 chỗ 1998–2005 đỗ ven phố (29B-408.15)",
+      "enName": "1998-2005 Provincial 4-Door Sedan Car",
+      "era": "1998-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_URBAN_StreetVehicles",
+      "subPart": "VintageSedan",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_URBAN_StreetVehicles.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07D_Campus_Vehicles/LIB-EXT-048_VintageSedan.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-EXT-048.png",
+      "mountType": "ExteriorGround",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Neighborhood"
+      ],
+      "researchRefs": [
+        "R89"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        1.86,
+        1.37,
+        4.44
+      ],
+      "triangleCount": 2636,
+      "sourceBlend": "ArtSource/Blender/Neighborhood/CTCC_URBAN_StreetVehicles.blend",
+      "generatorScript": "tools/blender_assets/neighborhood/build_neighborhood_kits.py"
+    },
+    {
+      "libId": "LIB-EXT-049",
+      "categoryCode": "LIB-EXT",
+      "categoryFolder": "07_Courtyard_Exterior",
+      "subFamilyCode": "07D",
+      "subFamilyFolder": "07D_Campus_Vehicles",
+      "subFamilyViName": "Xe cứu thương & Phương tiện sân viện",
+      "subFamilyEnName": "Ambulance & Commuter Vehicles",
+      "viName": "Xe tải nhẹ thùng bạt 1,25 tấn chở hàng (29C-118.42)",
+      "enName": "1.25-Ton Vietnamese Blue-Cab Canvas Delivery Truck",
+      "era": "1998-2008",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_URBAN_StreetVehicles",
+      "subPart": "LightCargoTruck",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_URBAN_StreetVehicles.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07D_Campus_Vehicles/LIB-EXT-049_LightCargoTruck.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-EXT-049.png",
+      "mountType": "ExteriorGround",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Neighborhood"
+      ],
+      "researchRefs": [
+        "R89"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        1.869,
+        2.37,
+        4.875
+      ],
+      "triangleCount": 1544,
+      "sourceBlend": "ArtSource/Blender/Neighborhood/CTCC_URBAN_StreetVehicles.blend",
+      "generatorScript": "tools/blender_assets/neighborhood/build_neighborhood_kits.py"
+    },
+    {
+      "libId": "LIB-EXT-050",
+      "categoryCode": "LIB-EXT",
+      "categoryFolder": "07_Courtyard_Exterior",
+      "subFamilyCode": "07D",
+      "subFamilyFolder": "07D_Campus_Vehicles",
+      "subFamilyViName": "Xe cứu thương & Phương tiện sân viện",
+      "subFamilyEnName": "Ambulance & Commuter Vehicles",
+      "viName": "Xe đạp khung thép cổ điển có giỏ trước",
+      "enName": "Classic Vietnamese Steel Commuter Bicycle",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_URBAN_StreetVehicles",
+      "subPart": "OldBicycle",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_URBAN_StreetVehicles.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07D_Campus_Vehicles/LIB-EXT-050_OldBicycle.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-EXT-050.png",
+      "mountType": "ExteriorGround",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Neighborhood"
+      ],
+      "researchRefs": [
+        "R89"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        0.56,
+        0.954,
+        1.72
+      ],
+      "triangleCount": 716,
+      "sourceBlend": "ArtSource/Blender/Neighborhood/CTCC_URBAN_StreetVehicles.blend",
+      "generatorScript": "tools/blender_assets/neighborhood/build_neighborhood_kits.py"
+    },
+    {
+      "libId": "LIB-EXT-051",
+      "categoryCode": "LIB-EXT",
+      "categoryFolder": "07_Courtyard_Exterior",
+      "subFamilyCode": "07C",
+      "subFamilyFolder": "07C_Landscape_And_Street_Furniture",
+      "subFamilyViName": "Cảnh quan, Ghế đá, Cây & Đèn sân",
+      "subFamilyEnName": "Landscaping, Benches & Site Lighting",
+      "viName": "Gốc cây sân viện quét vôi trắng diệt sâu & bồn gạch bo tròn",
+      "enName": "Whitewashed Lower Tree Trunk Collar & Brick Tree Ring",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_VN2005ArchSignage",
+      "subPart": "WhitewashedTreeTrunkCollar",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_VN2005ArchSignage.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07C_Landscape_And_Street_Furniture/LIB-EXT-051_WhitewashedTreeTrunkCollar.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-EXT-051.png",
+      "mountType": "ExteriorGround",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Courtyard"
+      ],
+      "researchRefs": [
+        "R105",
+        "R109"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Đặc trưng nhận diện sân bệnh viện/công sở Việt Nam: thân cây quét vôi trắng cao 1,2 m chống sâu đục thân.",
+      "measuredSizeMeters": [
+        1.3,
+        1.2,
+        1.3
+      ],
+      "triangleCount": 500,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005ArchSignage.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
+    },
+    {
+      "libId": "LIB-EXT-052",
+      "categoryCode": "LIB-EXT",
+      "categoryFolder": "07_Courtyard_Exterior",
+      "subFamilyCode": "07B",
+      "subFamilyFolder": "07B_Site_Utilities_And_Kiosks",
+      "subFamilyViName": "Trạm Oxy, TBA, Căng-tin & Hạ tầng",
+      "subFamilyEnName": "O2 Shed, Transformer & Site Utilities",
+      "viName": "Chốt ghi vé gửi xe đạp/xe máy 500đ–1.000đ & 2 xe đạp khung thép 2005",
+      "enName": "2005 Hospital Bike Parking Ticket Desk (500d/1000d) & 2 Bicycles",
+      "era": "1995-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_VN2005ArchSignage",
+      "subPart": "ParkingTicketBoothAndBikes",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_VN2005ArchSignage.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07B_Site_Utilities_And_Kiosks/LIB-EXT-052_ParkingTicketBoothAndBikes.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-EXT-052.png",
+      "mountType": "ExteriorGround",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Courtyard"
+      ],
+      "researchRefs": [
+        "R109"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Bàn gỗ ghi phấn vé gửi xe, ghế nhựa bảo vệ, biển giá 2005 (500đ xe đạp / 1.000đ xe máy) và 2 xe đạp cổ điển.",
+      "measuredSizeMeters": [
+        2.846,
+        1.892,
+        1.761
+      ],
+      "triangleCount": 3614,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005ArchSignage.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
     }
   ]
 }

@@ -47,6 +47,9 @@ namespace CTCC
                 "AN01-Q00 AN01_GlassHandprintMask.png loaded cleanly");
             Require(scene.ReceptionHandset != null && scene.clockHandsR != null && scene.clockHandsB != null,
                 "AN01-Q00 ReceptionHandset and 3D clockHandsR/B bound on HospitalScene");
+            Require(scene.InspectTemplate("MINH_HAND") != null && scene.InspectTemplate("MINH_HAND_LEFT") != null &&
+                    scene.ReceptionDutyLedger != null && scene.ReceptionDutyChair != null && scene.ReceptionBackDoorLeaf != null,
+                "AN01-Q00 DEC-V48 dual FP hand rigs (MINH_HAND + MINH_HAND_LEFT), DutyLedger, DutyChair & articulated S1Door_NorthLeaf bound cleanly");
 
             var bus = scene.atmosphere;
             AudioClip[] requiredClips =
@@ -54,10 +57,11 @@ namespace CTCC
                 bus?.an01VacuumR2B, bus?.an01TubeIgnition, bus?.an01BreakerCascade, bus?.an01EchoDissolve,
                 bus?.an01DreadRiser, bus?.an01PhoneRing, bus?.an01ClockSnap, bus?.an01GlassHandprint,
                 bus?.an01CorridorSurge, bus?.an01BreakerHorror, bus?.an01Ch02Overture,
-                bus?.an01PenDrop, bus?.an01GateSlamLock, bus?.an01PhantomNib
+                bus?.an01PenDrop, bus?.an01GateSlamLock, bus?.an01PhantomNib,
+                bus?.an01LedgerPickup, bus?.an01As05Firewall, bus?.an01LedgerDropBrace, bus?.an01PenSetQuiet
             };
             Require(requiredClips.All(c => c != null && c.frequency == 48000 && c.samples > 0),
-                "AN01-Q00 all 14 synthesized AN01 48 kHz WAV cues preloaded non-null");
+                "AN01-Q00 all 18 synthesized AN01 48 kHz WAV cues preloaded non-null");
 
             var stdSettings = new VisitSettings
             {
@@ -81,8 +85,6 @@ namespace CTCC
             bool sawCinematicActive = false;
             bool sawCinemachineBrain = false;
             bool sawExternalCamera = false;
-            bool sawTurningPageVisible = false;
-            bool sawGlassHandVisible = false;
             bool sawLanDuringReveal = false;
             bool sawLanListenOrBoardClip = false;
 
@@ -99,9 +101,7 @@ namespace CTCC
                 if (anchorDirector.IsCinematicActive) sawCinematicActive = true;
                 if (anchorDirector.IsCinemachineBrainActive) sawCinemachineBrain = true;
                 if (player.ExternalCameraControl) sawExternalCamera = true;
-                if (scene.An01TurningPage != null && scene.An01TurningPage.gameObject.activeSelf) sawTurningPageVisible = true;
-                if (scene.An01GlassHand != null && scene.An01GlassHand.gameObject.activeSelf) sawGlassHandVisible = true;
-                if (t03Markers.Contains("T03_S08_UNCANNY_LAN_REVEAL") && !t03Markers.Contains("T03_S10_BOARD_PEN_DROP") &&
+                if (t03Markers.Contains("T03_P5A_LAN_D03") && !t03Markers.Contains("T03_P6_BOARD_DOOR_TWIST") &&
                     scene.LanActor != null && scene.LanActor.gameObject.activeSelf)
                 {
                     sawLanDuringReveal = true;
@@ -109,30 +109,33 @@ namespace CTCC
                     if (act.Contains("Lan_ReceptionListen") || act.Contains("Lan_ReceptionBoard"))
                         sawLanListenOrBoardClip = true;
                 }
-                Require(Time.unscaledTime - waitStart < 40f, "AN01-Q01 3-shot Cinemachine Act 1 completed within 40s");
+                Require(Time.unscaledTime - waitStart < 48f, "AN01-Q01 7-phase embodied Act 1 completed within 48s");
                 yield return null;
             }
 
             string[] requiredAct1Beats =
             {
-                "T03_S01_LEDGER_MACRO", "T03_S02_PAGE_AND_FROST", "T03_S03_IMPOSSIBLE_PHONE",
-                "T03_S04_CLOCK_REWIND", "T03_S05_CORRIDOR_SILHOUETTE", "T03_S06_GLASS_HANDPRINT",
-                "T03_S07_ATOMIC_SWAP", "T03_S08_UNCANNY_LAN_REVEAL", "T03_S09_LAN_HAUNTING_LINE",
-                "T03_S09B_LAN_BOARD_GESTURE", "T03_S10_BOARD_PEN_DROP", "T03_S11_EMPTY_CHAIR_TWIST", "T03_P6_HANDOFF"
+                "T03_P1_LEDGER_PICKUP", "T03_P2_AS05_FIREWALL", "T03_P3_BRACE_BLINK_COMMIT",
+                "T03_P4_REALITY_OVERWRITE", "T03_P5A_LAN_D03", "T03_P5B_MINH_D04_SILENCE",
+                "T03_P5C_LAN_D05_D07", "T03_P6_BOARD_DOOR_TWIST", "T03_P6B_DOOR_CLOSING_TWIST", "T03_P7_FPS_HANDOFF"
             };
             foreach (string beat in requiredAct1Beats)
                 Require(t03Markers.Contains(beat), "AN01-Q01 missing Act 1 beat: " + beat);
 
-            Require(sawCinematicActive && sawCinemachineBrain && sawExternalCamera && sawTurningPageVisible && sawGlassHandVisible && sawLanDuringReveal && sawLanListenOrBoardClip,
-                $"AN01-Q01 Act 1 engaged full Cinemachine 3.1 horror rig + Lan Listen/Board choreography (active={sawCinematicActive}, cmBrain={sawCinemachineBrain}, cam={sawExternalCamera}, page={sawTurningPageVisible}, hand3D={sawGlassHandVisible}, lanReveal={sawLanDuringReveal}, lanListenOrBoard={sawLanListenOrBoardClip})");
+            Require(sawCinematicActive && sawCinemachineBrain && sawExternalCamera &&
+                    anchorDirector.LastAct1UsedDualHands && anchorDirector.LastAct1SpokeAllFourLines &&
+                    anchorDirector.LastAct1BackDoorClosed && sawLanDuringReveal && sawLanListenOrBoardClip,
+                $"AN01-Q01 Act 1 (DEC-V48-AN01-AAA-01) engaged Cinemachine 3.1 + dual 3D FP hands + 4 VO lines (D03/D04/D05/D07) + back door closing (active={sawCinematicActive}, cmBrain={sawCinemachineBrain}, cam={sawExternalCamera}, dualHands={anchorDirector.LastAct1UsedDualHands}, lines4={anchorDirector.LastAct1SpokeAllFourLines}, doorShut={anchorDirector.LastAct1BackDoorClosed}, lanReveal={sawLanDuringReveal}, lanClip={sawLanListenOrBoardClip})");
             Require(State.layer == Reality.B && State.Happened("CH01-T03") && State.Happened("CH01-T04") &&
                     !State.Observed(ObservationRegistry.StoppedClock0317) && !State.Happened("CH01-T05") &&
                     (scene.LanActor == null || !scene.LanActor.gameObject.activeSelf) &&
                     (scene.AnActor == null || !scene.AnActor.gameObject.activeSelf) &&
                     (scene.An01GlassHand == null || !scene.An01GlassHand.gameObject.activeSelf) &&
                     scene.clockHandsB.activeSelf && !scene.clockHandsR.activeSelf &&
+                    Shader.GetGlobalFloat("_CtccEyelidClose") <= 0.001f &&
+                    Shader.GetGlobalFloat("_CtccFirewallWarp") <= 0.001f &&
                     !anchorDirector.IsCinemachineBrainActive && !anchorDirector.HasAnyActiveOverrides && !player.ExternalCameraControl,
-                "AN01-Q01 Act 1 Empty Chair Twist: Lan vanished, 3D GlassHand hidden, CinemachineBrain disabled at rest, clock=03:17, T03+T04 done, 0 leaked overrides");
+                "AN01-Q01 Act 1 Back Door Twist: Lan departed, back door closed, CinemachineBrain disabled at rest, clock=03:17, T03+T04 done, 0 leaked shader/rig overrides");
 
             // =========================================================================
             // AN01-Q06 + AN01-Q02: ACT 2 (4-SHOT ELECTRICAL ARC BLOWOUT + PHYSICAL GATE SLAM & LATCH + ROLLBACK)
@@ -285,8 +288,9 @@ namespace CTCC
             StartAn01Transition(AnchorTransitionKind.An01EnterB_T03, () => casework.AtHubAsync(player.Feet), null, overrideFastPath: false, onBeatMarker: m => noCamMarkers.Add(m));
             while (busy || anchorDirector.IsCinematicActive) { Require(!player.ExternalCameraControl, "NoCam 0 camera"); yield return null; }
             Require(anchorDirector.LastUsedNoCameraAssist && !anchorDirector.LastUsedCameraTakeover &&
-                    noCamMarkers.Contains("T03_S11_EMPTY_CHAIR_TWIST") && State.layer == Reality.B && !anchorDirector.HasAnyActiveOverrides,
-                "AN01-Q05 DisableCameraAssist ran live world horror choreography with 0 camera takeover");
+                    noCamMarkers.Contains("T03_P6_BOARD_DOOR_TWIST") && noCamMarkers.Contains("T03_P7_FPS_HANDOFF") &&
+                    State.layer == Reality.B && !anchorDirector.HasAnyActiveOverrides,
+                "AN01-Q05 DisableCameraAssist ran live embodied world Act 1 with 0 camera takeover");
 
             // AN01-Q07: 143/143 canonical dialogue rows intact + DEC-V39 POV Fidelity asset/shader/rig checks
             Require(canonicalDialogueCount == 143, $"AN01-Q07 canonical dialogue count intact ({canonicalDialogueCount}/143)");
@@ -395,7 +399,7 @@ namespace CTCC
             handPresenter?.SyncState(State, scene, hideViewModel: false);
             scene.B08Echo?.Sync(State, player.Eye.transform, scene.atmosphere, State.settings.reduceMotion, instantForQa: true);
 
-            verification.Add("AN01 AAA V3.0 (DEC-V37-AN01-03) + B02 SILHOUETTE PASS: AN01-Q00..Q07, POV-Q01..Q03, B02-SIL-Q01 (0 solid Lan in R + 3-mesh faceless CTCC/ReceptionSilhouette + 2x48kHz WAV), B02-SIL-Q02 (approach vanish + persistence), B02-SIL-Q03 (hard proximity floor + ReducedMotion).");
+            verification.Add("AN01 AAA V4.8 (DEC-V48-AN01-AAA-01 + DEC-V37-AN01-03) + B02 SILHOUETTE PASS: AN01-Q00..Q07 (dual 3D FP hands, 18x48kHz WAV, 7-phase embodied Act 1 w/ blink CommitAsync, D03/D04/D05/D07, 0.80s silence & S1 back door close), POV-Q01..Q03, B02-SIL-Q01..Q03.");
         }
     }
 }

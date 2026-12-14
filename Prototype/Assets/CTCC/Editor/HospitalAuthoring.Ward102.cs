@@ -75,7 +75,10 @@ namespace CTCC.Editor
                 bool mattressRemoved = slot is 0 or 5;
                 PlaceBlenderPart("CTCC_PROP_Ward102Bed", "Mattress", mattressRemoved ? working : ward102,
                     at, yaw, pairRB: !mattressRemoved, castShadows: true);
-                PlaceBlenderPart("CTCC_PROP_Ward102Bed", "Linen", working, at, yaw, pairRB: false, castShadows: true);
+                if (slot is 0 or 1 or 3 or 5)
+                    AddWardTextiles(working, at, yaw, tucked: slot is 0 or 3);
+                else
+                    PlaceBlenderPart("CTCC_PROP_Ward102Bed", "Linen", working, at, yaw, pairRB: false, castShadows: true);
                 if (slot is 0 or 3 or 5)
                     Decal("P102 · Gỉ ở bản đỡ và guốc bánh", "CH01_RustBracketDrip", at + new Vector3(intoRoom * .93f, .40f, .04f),
                         Vector3.right * intoRoom, .78f, .78f, .32f, vacant, .88f);
@@ -123,9 +126,9 @@ namespace CTCC.Editor
                 castShadows: false);
 
             Lamp("P102 · Máng đèn huỳnh quang hoạt động", LightType.Point, new Vector3(13.56f, 3.05f, -5.54f),
-                2.9f, 7.1f, new Color(.85f, .93f, .83f), working);
+                3.25f, 7.1f, new Color(.96f, .97f, .91f), working);
             Lamp("P102 · Máng đèn gần cửa", LightType.Point, new Vector3(12.69f, 2.95f, -1.82f),
-                2.3f, 6.4f, new Color(.93f, .94f, .86f), working);
+                2.55f, 6.4f, new Color(.97f, .97f, .91f), working);
             Lamp("P102 · Ánh hắt ngoài cửa sổ", LightType.Point, new Vector3(16.98f, 2.13f, -6.40f),
                 1.76f, 6.3f, new Color(.59f, .73f, .88f), vacant);
             Lamp("P102 · Ánh tràn từ lối vào", LightType.Point, new Vector3(9.75f, 2.15f, Ward102DoorZ),

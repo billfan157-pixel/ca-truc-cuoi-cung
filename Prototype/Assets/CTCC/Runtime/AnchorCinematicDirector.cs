@@ -58,9 +58,9 @@ namespace CTCC
         public static AnchorTransitionProfile For(AnchorTransitionKind kind) => kind switch
         {
             AnchorTransitionKind.An01EnterB_T03 => new AnchorTransitionProfile(
-                "AN01", kind, 26.8f, 6.2f, 0.28f,
+                "AN01", kind, 29.8f, 12.5f, 0.28f,
                 new Color(0.022f, 0.040f, 0.038f, 1f),
-                useTurningPage: true, useGlassDissolve: true, useTubeCascade: true, useEchoDissolve: false),
+                useTurningPage: false, useGlassDissolve: true, useTubeCascade: true, useEchoDissolve: false),
 
             AnchorTransitionKind.An01CollapseR_T08 => new AnchorTransitionProfile(
                 "AN01", kind, 15.2f, 5.2f, 0.28f,
@@ -117,6 +117,8 @@ namespace CTCC
         private static readonly int IdAnchorTint = Shader.PropertyToID("_CtccAnchorTint");
         private static readonly int IdB02Mist = Shader.PropertyToID("_CtccB02SilhouetteMist");
         private static readonly int IdB02GlassPos = Shader.PropertyToID("_CtccB02SilhouetteGlassPos");
+        private static readonly int IdEyelidClose = Shader.PropertyToID("_CtccEyelidClose");
+        private static readonly int IdFirewallWarp = Shader.PropertyToID("_CtccFirewallWarp");
 
         // Key LOC02, LOC01 & North Corridor world anchors
         private static readonly Vector3 An01LedgerPos = new(1.61f, 1.16f, -3.40f);
@@ -125,8 +127,24 @@ namespace CTCC
         private static readonly Vector3 ReceptionTubePos = new(1.28f, 3.50f, -3.21f);
         private static readonly Vector3 NorthCorridorPos = new(4.02f, 2.20f, 12.50f);
         private static readonly Vector3 LanDeskAudioPos = new(0.83f, 1.15f, -3.24f);
+        private static readonly Vector3 BackDoorAudioPos = new(-1.04f, 1.18f, -3.42f);
         private static readonly Vector3 BoardFallbackPos = new(2.12f, 1.133f, -2.90f);
         private static readonly Vector3 OuterGatePos = new(4.00f, 1.25f, -20.00f);
+
+        // DEC-V48-AN01-AAA-01 Embodied One-Take Act 1 World Coordinates (verified 1080p pixel-audited framing!)
+        private static readonly Vector3 Act1CounterFeet = new(2.66f, 0.015f, -3.26f);
+        private static readonly Vector3 Act1LedgerHoldPos = new(2.33f, 1.335f, -3.26f);
+        private static readonly Vector3 Act1LedgerDropPos = new(1.90f, 1.204f, -3.26f);
+        private static readonly Vector3 Act1LeftBracePalm = new(2.14f, 1.152f, -3.49f);
+        private static readonly Vector3 Act1RightBracePalm = new(2.14f, 1.152f, -3.03f);
+        private static readonly Vector3 Act1ReadEye = new(2.68f, 1.60f, -3.26f);
+        private static readonly Vector3 Act1BowedEye = new(2.58f, 1.46f, -3.26f);
+        private static readonly Vector3 Act1BowedLook = new(2.04f, 1.155f, -3.26f);
+        private static readonly Vector3 Act1BracedUpEye = new(2.58f, 1.60f, -3.14f);
+        private static readonly Vector3 Act1BracedUpLook = new(0.41f, 1.62f, -3.32f);
+        private static readonly Vector3 Act1BoardPanEye = new(2.56f, 1.46f, -3.02f);
+        private static readonly Vector3 Act1DoorTwistEye = new(2.58f, 1.61f, -3.14f);
+        private static readonly Vector3 Act1DoorTwistLook = new(0.10f, 1.56f, -3.34f);
 
         // Authored AAA v3.0 Camera Coordinates (verified collision-free, pillar-clear & crossbar-clear!)
         private static readonly Vector3 ShotLedgerEye = new(2.14f, 1.335f, -3.42f);
@@ -221,6 +239,19 @@ namespace CTCC
         // OuterGate Act 2 slam animation state
         private bool outerGateAnimOwned;
 
+        // DEC-V48-AN01-AAA-01 Embodied Act 1 Dual-Hand Rig, DutyLedger, DutyChair & S1 Back Door state
+        private MinhCutsceneHandsController cutsceneHands;
+        private bool ledgerSaved;
+        private Vector3 savedLedgerPos;
+        private Quaternion savedLedgerRot;
+        private bool chairCanonicalCached;
+        private Vector3 chairCanonicalPos;
+        private Quaternion chairCanonicalRot;
+        private bool chairRollbackPending;
+        private bool backDoorSaved;
+        private Quaternion savedBackDoorRot;
+        private float backDoorSwingSign = 1f;
+
         // Cached LOC02 lights (restored atomically on end/rollback)
         private bool lightsCached;
         private Light deskLampR;
@@ -230,6 +261,7 @@ namespace CTCC
         private Light receptionFrontFillB;
         private Light glassSilBacklight;
         private float baseDeskLampR, baseDeskLampB, baseEntrySpillR, baseReceptionBounceB, baseReceptionFrontFillB, baseGlassSilBacklight;
+        private Color baseDeskLampRColor = new(1f, 0.86f, 0.68f);
 
         // Temporary cutscene lighting & corridor blackout cache
         private readonly Light[] corridorWaveLights = new Light[3];
@@ -277,11 +309,16 @@ namespace CTCC
         public bool LastUsedReducedMotion { get; private set; }
         public bool LastUsedNoCameraAssist { get; private set; }
         public bool LastUsedNarratorCaptions { get; private set; }
+        public bool LastAct1UsedDualHands { get; private set; }
+        public bool LastAct1SpokeAllFourLines { get; private set; }
+        public bool LastAct1BackDoorClosed { get; private set; }
         public string LastCompletedKind { get; private set; } = "";
 
         public bool HasAnyActiveOverrides =>
             cinematicActive || cameraOwned || torchOwned || shaderOverridesActive || dofOwned || turningPageOwned ||
             deskPenSaved || glassHandSaved || outerGateAnimOwned ||
+            ledgerSaved || chairRollbackPending || backDoorSaved ||
+            (cutsceneHands != null && cutsceneHands.IsVisible) ||
             handsetSaved || clockHandsSaved || anSilhouetteSaved || gkSilhouetteSaved ||
             ambientSaved || reportExposureSaved || realExposureSaved ||
             cinemaKeyLight != null || cachedCorridorLights.Count > 0 ||
@@ -377,6 +414,12 @@ namespace CTCC
             LastUsedCameraTakeover = false;
             LastUsedCinemachine = false;
             LastUsedNarratorCaptions = false;
+            if (kind == AnchorTransitionKind.An01EnterB_T03)
+            {
+                LastAct1UsedDualHands = false;
+                LastAct1SpokeAllFourLines = false;
+                LastAct1BackDoorClosed = false;
+            }
             overrideHandoffLook = false;
 
             if (glassHandprintTex == null)
@@ -475,7 +518,15 @@ namespace CTCC
         }
 
         // =========================================================================
-        // ACT 1: CH01-T03 — "ĐÊM 18 · GIỜ THỨ BA" (3 Seamless Cinemachine Shots)
+        // ACT 1: CH01-T03 — "ĐÊM 18 · CHẠM VẬT NEO" (DEC-V48-AN01-AAA-01)
+        //   7-Phase Embodied First-Person One-Take (0 teleport, 0 fake black screen, 0 cheap jumpscares):
+        //   Pha 1: Smooth step-in + dual 3D hands lift 2012 moldy DutyLedger under cold 6800K lamp
+        //   Pha 2: AS-05 Firewall Onset (DoF blur, rain LPF vacuum, SFX-EEG, ink warp, 03:17 clock snap + transient mist handprint)
+        //   Pha 3: Vertigo ledger drop + dual 3D CounterBrace on ceramic lip + 0.36s natural parabolic eyelid blink wrapping R->B CommitAsync
+        //   Pha 4: Eyes flutter open -> rack-focus onto freshly overwritten 2005 wet-ink pages between braced palms under 3200K Chiaroscuro
+        //   Pha 5: Raise head facing Lan across misty glass -> CH01-D03 -> CH01-D04 (Minh) -> 0.80s chilling unreactive silence w/ 03:17 clock -> CH01-D05 -> CH01-D07
+        //   Pha 6: Smooth pan down to F101 BOARD + spatialized pen/chair/slippers/creak off-screen departure -> raise eyes to empty angled chair & S1 back door closing shut + latch!
+        //   Pha 7: Seamless 0.65s Cinemachine FPS handoff facing empty booth & BOARD (0 idle cost)
         // =========================================================================
         private IEnumerator RunAct1HorrorEnterB(
             AnchorTransitionProfile profile,
@@ -486,12 +537,6 @@ namespace CTCC
             Action<string> onBeatMarker)
         {
             float baseFov = Mathf.Clamp(options.fov, 55f, 82f);
-            Vector3 phoneTarget = PhoneFallbackPos;
-            if (scene?.ReceptionHandset != null)
-            {
-                var handsetRenderer = scene.ReceptionHandset.GetComponent<Renderer>();
-                phoneTarget = handsetRenderer != null ? handsetRenderer.bounds.center : scene.ReceptionHandset.position;
-            }
             Vector3 boardTarget = scene?.ReceptionBoard != null ? scene.ReceptionBoard.transform.position : BoardFallbackPos;
 
             if (!takeCamera)
@@ -509,310 +554,259 @@ namespace CTCC
             if (scene?.LanActor != null) scene.LanActor.gameObject.SetActive(false);
             if (scene?.ReceptionGlassSilhouette != null) scene.ReceptionGlassSilhouette.SetActive(false);
             Hide3DGlassHand();
+            ResetDutyChairCanonical();
+            SaveBackDoorState();
+            SetBackDoorAngle(0f);
 
-            // ---------------------------------------------------------------------
-            // SHOT 1 (0.0 -> 9.2s) ONE-TAKE CONTINUOUS POV:
-            //   EaseInOut 0.8s POV -> DeskPen rolls off page -> 5-bone S-curve Page Turn ->
-            //   continuous pan to rattling Phone (mid-ring cut) -> continuous tilt-up to Wall Clock 03:17 snap!
-            // ---------------------------------------------------------------------
-            onBeatMarker?.Invoke("T03_S01_LEDGER_MACRO");
-            scene?.atmosphere?.From("an01DreadRiser", An01LedgerPos, 0.82f);
-            SetAnchorVignette(0.08f, 0.03f, new Color(0.022f, 0.038f, 0.036f, 1f));
-            ApplyBokehDof(true, 0.62f, scene?.realGrade, focalLength: 48f, aperture: 2.8f);
+            // Mount embodied dual 3D hands (Right + true anatomically mirrored Left)
+            EnsureCutsceneHands();
+            LastAct1UsedDualHands = cutsceneHands != null && cutsceneHands.IsMounted;
 
-            // Smooth 0.80s EaseInOut Cinemachine blend from Minh's live FPS eye down onto the 2012 ledger!
-            Quaternion ledgerRot = LookRot(ShotLedgerEye, ShotLedgerLook);
-            SetActiveVcam(vcamA, ShotLedgerEye, ledgerRot, 36f, blendSec: 0.80f, noiseAmp: 0.35f, noiseFreq: 0.45f);
-            for (float t = 0f; t < 0.85f && !skipRequested; t += CinemaDt())
+            // Zero-teleport smooth step-in to counter edge stance if player triggered AN01 from AP02 / farther back
+            Vector3 counterFeet = ResolveSafeCounterFeet(Act1CounterFeet);
+            Vector3 startFeet = player != null ? player.Feet : counterFeet;
+            Vector3 startEye = savedCameraPose.WorldPosition;
+            Quaternion startRot = savedCameraPose.WorldRotation;
+            float startFov = savedCameraPose.Fov > 20f ? savedCameraPose.Fov : baseFov;
+            float stepDist = Vector2.Distance(new Vector2(startFeet.x, startFeet.z), new Vector2(counterFeet.x, counterFeet.z));
+
+            // Update saved handoff pose to this exact counter-edge stance looking across empty counter & BOARD (ZERO teleport snap!)
+            Vector3 handoffEyePos = counterFeet + Vector3.up * 1.62f;
+            Quaternion handoffRot = LookRot(handoffEyePos, new Vector3(1.12f, 1.40f, -3.12f));
+            Vector3 handoffEuler = handoffRot.eulerAngles;
+            savedCameraPose = new FirstPerson.CameraPoseSnapshot
             {
-                float k = Smooth(t / 0.85f);
-                scene?.atmosphere?.SetExteriorRainLowPassOverride(Mathf.Lerp(8500f, 420f, k), Mathf.Lerp(1f, 0.38f, k));
-                SetAnchorVignette(Mathf.Lerp(0.08f, 0.22f, k), 0.05f, new Color(0.022f, 0.040f, 0.038f, 1f));
+                WorldPosition = handoffEyePos,
+                WorldRotation = handoffRot,
+                LocalPosition = Vector3.up * 1.62f,
+                BodyRotation = Quaternion.Euler(0f, handoffEuler.y, 0f),
+                Pitch = Mathf.Clamp(Mathf.DeltaAngle(0f, handoffEuler.x), -86f, 86f),
+                Fov = baseFov
+            };
+
+            SetActiveVcam(vcamA, startEye, startRot, startFov, blendSec: 0f, noiseAmp: 0.18f, noiseFreq: 0.36f);
+            if (stepDist > 0.12f && !skipRequested)
+            {
+                float stepDur = Mathf.Clamp(stepDist / 2.35f, 0.28f, 0.62f);
+                bool stepSfx1 = false, stepSfx2 = false;
+                Quaternion readStartRot = LookRot(Act1ReadEye, An01LedgerPos);
+                for (float t = 0f; t < stepDur && !skipRequested; t += CinemaDt())
+                {
+                    float k = Smooth(t / stepDur);
+                    Vector3 curFeet = Vector3.Lerp(startFeet, counterFeet, k);
+                    MovePlayerFeetDirect(curFeet);
+                    float bob = Mathf.Sin(k * Mathf.PI * 2f) * 0.016f * (1f - k * 0.35f);
+                    Vector3 curEye = Vector3.Lerp(startEye, Act1ReadEye, k) + Vector3.up * bob;
+                    Quaternion curRot = Quaternion.Slerp(startRot, readStartRot, k);
+                    UpdateVcamPose(vcamA, curEye, curRot, Mathf.Lerp(startFov, 50f, k));
+                    if (!stepSfx1 && k >= 0.25f)
+                    {
+                        stepSfx1 = true;
+                        scene?.atmosphere?.From("slippers", curFeet, 0.22f);
+                    }
+                    if (!stepSfx2 && k >= 0.72f)
+                    {
+                        stepSfx2 = true;
+                        scene?.atmosphere?.From("slippers", curFeet, 0.20f);
+                    }
+                    yield return null;
+                }
+                MovePlayerFeetDirect(counterFeet);
+            }
+
+            // ---------------------------------------------------------------------
+            // PHA 1 (0.00 -> 3.20s, R · 2012): DUAL 3D HANDS LIFT MOLDY 2012 LEDGER UNDER COLD 6800K LAMP
+            // ---------------------------------------------------------------------
+            onBeatMarker?.Invoke("T03_P1_LEDGER_PICKUP");
+            SaveDutyLedgerPose(out Vector3 restLedgerCenter, out Quaternion restLedgerWorldRot, out Vector3 ledgerPivotOffsetLocal, out float halfBookWidthZ);
+            SaveDeskPenPose();
+
+            // Cold 2012 abandoned night desk lamp wash (6800K pale fluorescent spill preserving weathered moldy paper patina!)
+            if (deskLampR != null)
+            {
+                deskLampR.color = Color.Lerp(baseDeskLampRColor, new Color(0.66f, 0.84f, 0.96f), 0.72f);
+                deskLampR.intensity = Mathf.Max(baseDeskLampR, 0.85f) * 1.18f;
+            }
+            EnsureCinemaKeyLight(LightType.Spot, new Vector3(2.42f, 2.02f, -3.52f), Act1LedgerHoldPos,
+                new Color(0.68f, 0.85f, 0.96f), intensity: 1.38f, range: 3.4f, spotAngle: 48f, castSoftShadows: false);
+
+            scene?.atmosphere?.From("an01LedgerPickup", restLedgerCenter, 0.88f);
+            SetAnchorVignette(0.08f, 0f, new Color(0.018f, 0.032f, 0.038f, 1f));
+            ApplyBokehDof(true, 0.42f, scene?.realGrade, focalLength: 42f, aperture: 2.8f);
+
+            Vector3 p1CamStartEye = vcamA.transform.position;
+            Quaternion p1CamStartRot = vcamA.transform.rotation;
+            float p1CamStartFov = vcamA.Lens.FieldOfView;
+            Vector3 pullThroughMid = new(2.06f, 1.24f, -3.32f);
+
+            const float p1Dur = 3.15f;
+            for (float t = 0f; t < p1Dur && !skipRequested; t += CinemaDt())
+            {
+                // 0.00 -> 1.15s: pull ledger forward through pass-through gap & tilt -42 deg up into reading pose
+                float liftK = Smooth(Mathf.Clamp01(t / 1.15f));
+                Vector3 ledgerCenter = liftK < 0.45f
+                    ? Vector3.Lerp(restLedgerCenter, pullThroughMid, Smooth(liftK / 0.45f))
+                    : Vector3.Lerp(pullThroughMid, Act1LedgerHoldPos, Smooth((liftK - 0.45f) / 0.55f));
+                float tiltDeg = Mathf.Lerp(0f, -42f, liftK);
+                Quaternion tiltWorldDelta = Quaternion.AngleAxis(tiltDeg, Vector3.forward);
+                SetDutyLedgerWorldPose(ledgerCenter, tiltWorldDelta * restLedgerWorldRot, ledgerPivotOffsetLocal);
+
+                // Gently drop DeskPen onto countertop as ledger leaves its rest spot so pen never floats in mid-air!
+                if (scene?.ReceptionDeskPen != null && deskPenSaved)
+                {
+                    float penDrop = Smooth(Mathf.Clamp01(t / 0.35f));
+                    scene.ReceptionDeskPen.localPosition = savedDeskPenPos + new Vector3(0.02f * penDrop, -0.024f * penDrop, 0.01f * penDrop);
+                }
+
+                float reachBlend = Mathf.Clamp01(t / 0.55f);
+                cutsceneHands?.SetLedgerGrip(ledgerCenter, tiltWorldDelta, halfBookWidthZ, reachBlend, tremor01: 0.02f, time: t, reducedMotion: false);
+
+                float camK = Smooth(Mathf.Clamp01(t / 1.10f));
+                float readDrift = t > 1.15f ? Smooth((t - 1.15f) / 2.00f) : 0f;
+                Vector3 curEye = Vector3.Lerp(p1CamStartEye, Act1ReadEye, camK) + new Vector3(-0.020f * readDrift, -0.008f * readDrift, 0f);
+                Vector3 lookTarget = Vector3.Lerp(restLedgerCenter, Act1LedgerHoldPos + new Vector3(0.01f, -0.015f, 0f), camK);
+                Quaternion curRot = Quaternion.Slerp(p1CamStartRot, LookRot(curEye, lookTarget), camK);
+                float curFov = Mathf.Lerp(p1CamStartFov, 47.5f, camK) - readDrift * 1.8f;
+                UpdateVcamPose(vcamA, curEye, curRot, curFov);
+                ApplyBokehDof(true, Vector3.Distance(curEye, ledgerCenter), scene?.realGrade, focalLength: 42f, aperture: 2.8f);
+                SetVcamNoise(perlinA, 0.22f, 0.38f);
                 yield return null;
             }
 
-            // Phase 1B (0.85 -> 3.55s): DeskPen rolls off page onto wood BEFORE 5-bone SkinnedMesh page lifts!
+            // ---------------------------------------------------------------------
+            // PHA 2 (3.20 -> 7.40s): AS-05 FIREWALL ONSET (ORGANIC BLUR + LPF VACUUM + SFX-EEG + PERIPHERAL 03:17 & MIST HANDPRINT)
+            // ---------------------------------------------------------------------
             if (!skipRequested)
             {
-                onBeatMarker?.Invoke("T03_S02_PAGE_AND_FROST");
-                SaveDeskPenPose();
-                scene?.atmosphere?.From("an01PenDrop", An01LedgerPos + new Vector3(0.18f, 0f, -0.04f), 0.56f);
-                SfxCaption(options, "[Tiếng bút lăn]", 1.1f);
-
-                bool flipAudioFired = false;
-                for (float t = 0f; t < 2.65f && !skipRequested; t += CinemaDt())
-                {
-                    float k = Smooth(t / 2.65f);
-                    // 0.00 -> 0.55s: Physical DeskPen smoothly rolls off the right page onto the timber counter!
-                    UpdateDeskPenRoll(Mathf.Clamp01(t / 0.58f));
-
-                    // 0.18 -> 2.48s: 5-bone SkinnedMesh page lifts & curls in a smooth physical S-curve (0 -> 176 deg)!
-                    if (t >= 0.18f)
-                    {
-                        if (!flipAudioFired)
-                        {
-                            flipAudioFired = true;
-                            scene?.atmosphere?.From("paperFlip", An01LedgerPos, 0.88f);
-                        }
-                        float pageP = Smooth((t - 0.18f) / 2.24f);
-                        SetTurningPageBent(true, pageP * 176f, reverse: false, flutterTime: t);
-                    }
-
-                    // Gentle continuous micro-orbit closer as the page arcs over
-                    Vector3 orbitEye = Vector3.Lerp(ShotLedgerEye, new Vector3(2.10f, 1.335f, -3.28f), k);
-                    UpdateVcamPose(vcamA, orbitEye, LookRot(orbitEye, An01LedgerPos + Vector3.up * 0.02f), Mathf.Lerp(36f, 33f, k));
-                    if (deskLampR != null) deskLampR.intensity = Mathf.Lerp(baseDeskLampR, baseDeskLampR * 0.55f, k);
-                    SetGlassFrostAndHand(Mathf.Lerp(0f, 0.34f, k), 0f, 0f, mist: k * 0.35f, refractionOn: 1f);
-                    scene?.atmosphere?.SetExteriorRainLowPassOverride(Mathf.Lerp(420f, 200f, k), Mathf.Lerp(0.38f, 0.14f, k));
-                    yield return null;
-                }
-                SetTurningPageBent(false, 176f);
-            }
-
-            // Phase 1C (3.55 -> 6.30s): CONTINUOUS PAN (Zero cut!) to rattling vintage landline phone!
-            if (!skipRequested)
-            {
-                onBeatMarker?.Invoke("T03_S03_IMPOSSIBLE_PHONE");
-                SaveHandsetPose();
-                scene?.atmosphere?.From("an01PhoneRing", phoneTarget, 1.0f);
-                SfxCaption(options, "[Chuông điện thoại]", 1.8f);
-
-                Vector3 startEye = vcamA.transform.position;
-                Quaternion startRot = vcamA.transform.rotation;
-                Vector3 phoneLook = phoneTarget + new Vector3(0f, -0.01f, 0f);
-                Quaternion phoneRot = LookRot(ShotPhoneEye, phoneLook);
-                bool impulseFired = false;
-
-                for (float t = 0f; t < 2.65f && !skipRequested; t += CinemaDt())
-                {
-                    // Smooth 0.52s continuous pan right to the phone (no cut!)
-                    float panK = Smooth(Mathf.Clamp01(t / 0.52f));
-                    Vector3 curEye = Vector3.Lerp(startEye, ShotPhoneEye, panK);
-                    Quaternion curRot = Quaternion.Slerp(startRot, phoneRot, panK);
-                    float fov = Mathf.Lerp(33f, 29f, Smooth(t / 2.2f));
-                    UpdateVcamPose(vcamA, curEye, curRot, fov);
-                    ApplyBokehDof(true, Vector3.Distance(curEye, phoneLook), scene?.realGrade, focalLength: 52f, aperture: 2.6f);
-
-                    bool ringing = (t >= 0.08f && t <= 1.12f) || (t >= 1.66f && t <= 1.98f);
-                    if (scene?.ReceptionHandset != null && handsetSaved)
-                    {
-                        if (ringing)
-                        {
-                            float vib = Mathf.Sin(t * 118f);
-                            scene.ReceptionHandset.localPosition = savedHandsetPos + new Vector3(vib * 0.0018f, Mathf.Abs(vib) * 0.0056f, Mathf.Sin(t * 91f) * 0.0024f);
-                            scene.ReceptionHandset.localRotation = savedHandsetRot;
-                        }
-                        else
-                        {
-                            scene.ReceptionHandset.localPosition = savedHandsetPos;
-                            scene.ReceptionHandset.localRotation = savedHandsetRot;
-                        }
-                    }
-
-                    if (!impulseFired && t >= 1.98f)
-                    {
-                        impulseFired = true;
-                        TriggerImpulse(CinemachineImpulseDefinition.ImpulseShapes.Recoil, new Vector3(0.03f, -0.06f, 0.05f), 0.18f);
-                    }
-                    SetVcamNoise(perlinA, ringing ? 0.52f : 0.35f, ringing ? 0.85f : 0.45f);
-                    SetAnchorVignette(ringing ? 0.30f : 0.22f, ringing ? 0.12f : 0.04f, new Color(0.020f, 0.034f, 0.034f, 1f));
-                    yield return null;
-                }
-                RestoreHandsetPose();
-            }
-
-            // Phase 1D (6.30 -> 9.20s): CONTINUOUS TILT-UP (Zero cut!) to 3D Wall Clock rewinding -> 03:17 SNAP!
-            if (!skipRequested)
-            {
-                onBeatMarker?.Invoke("T03_S04_CLOCK_REWIND");
+                onBeatMarker?.Invoke("T03_P2_AS05_FIREWALL");
                 SaveClockHandsState();
-                EnsureCinemaKeyLight(LightType.Spot, new Vector3(0.32f, 3.06f, -1.92f), WallClockCenter,
-                    new Color(0.62f, 0.80f, 0.92f), intensity: 3.4f, range: 6.5f, spotAngle: 64f);
-                scene?.atmosphere?.From("an01ClockSnap", WallClockCenter, 0.96f);
+                scene?.atmosphere?.From("an01As05Firewall", Act1ReadEye, 0.94f);
+                SfxCaption(options, "[Tiếng ù trầm · Mưa xa dần]", 2.4f);
 
-                Vector3 startEye = vcamA.transform.position;
-                Quaternion startRot = vcamA.transform.rotation;
-                Quaternion clockRot = LookRot(ShotClockEye, WallClockCenter);
-                bool snapped0317 = false;
-                float prevAngle = 0f;
+                bool clockSnapped = false;
+                const float p2Dur = 4.15f;
+                Quaternion holdTiltDelta = Quaternion.AngleAxis(-42f, Vector3.forward);
+                Vector3 baseReadEye = vcamA.transform.position;
 
-                for (float t = 0f; t < 2.85f && !skipRequested; t += CinemaDt())
+                for (float t = 0f; t < p2Dur && !skipRequested; t += CinemaDt())
                 {
-                    // Smooth 0.65s continuous tilt-up from phone to wall clock!
-                    float tiltK = Smooth(Mathf.Clamp01(t / 0.65f));
-                    Vector3 curEye = Vector3.Lerp(startEye, ShotClockEye, tiltK);
-                    Quaternion curRot = Quaternion.Slerp(startRot, clockRot, tiltK);
-                    float fov = Mathf.Lerp(29f, 20.5f, Smooth(t / 2.05f));
-                    UpdateVcamPose(vcamA, curEye, curRot, fov);
-                    ApplyBokehDof(true, Vector3.Distance(curEye, WallClockCenter), scene?.realGrade, focalLength: 58f, aperture: 2.8f);
+                    float k = Smooth(t / p2Dur);
 
-                    if (t < 2.02f)
+                    // Rain sucked into low-pass vacuum (8500 -> 185 Hz, gain 1.0 -> 0.14)
+                    scene?.atmosphere?.SetExteriorRainLowPassOverride(Mathf.Lerp(8500f, 185f, k), Mathf.Lerp(1f, 0.14f, k));
+
+                    // Organic vision blur (DoF drifts out of focus from 0.42m -> 4.2m + subtle periphery darkening)
+                    float blurK = Smooth(Mathf.Clamp01((t - 0.15f) / 3.20f));
+                    ApplyBokehDof(true, Mathf.Lerp(0.42f, 4.20f, blurK), scene?.realGrade,
+                        focalLength: Mathf.Lerp(42f, 64f, blurK), aperture: Mathf.Lerp(2.8f, 1.4f, blurK), blurAllStrength: blurK * 0.85f);
+                    SetAnchorVignette(Mathf.Lerp(0.10f, 0.46f, blurK), blurK * 0.12f, new Color(0.016f, 0.028f, 0.034f, 1f));
+
+                    // Organic slow non-strobe AS-05 ink warp on 2012 ledger pages + subtle hypotensive edge distortion
+                    SetFirewallWarp(Mathf.Lerp(0f, 1.0f, Smooth(Mathf.Clamp01((t - 0.30f) / 2.80f))));
+
+                    // Subtle involuntary peripheral glance upward past the top rim of the ledger (t = 1.40 -> 3.45s)
+                    // NEVER teleports camera or hard-cuts away from Minh's embodied stance!
+                    float glanceEnv = 0f;
+                    if (t >= 1.40f && t <= 3.45f)
+                        glanceEnv = Mathf.Sin(((t - 1.40f) / 2.05f) * Mathf.PI);
+
+                    if (!clockSnapped && t >= 1.65f)
                     {
-                        float p = t / 2.02f;
-                        float targetAngle = -(p * p * 720f) - Mathf.Sin(t * 30f) * 10f * p;
-                        float delta = targetAngle - prevAngle;
-                        prevAngle = targetAngle;
-                        if (scene?.clockHandsR != null)
-                            scene.clockHandsR.transform.RotateAround(WallClockCenter, Vector3.right, delta);
-                    }
-                    else if (!snapped0317)
-                    {
-                        snapped0317 = true;
+                        clockSnapped = true;
+                        scene?.atmosphere?.From("an01ClockSnap", WallClockCenter, 0.78f);
                         if (scene?.clockHandsR != null) scene.clockHandsR.SetActive(false);
                         if (scene?.clockHandsB != null) scene.clockHandsB.SetActive(true);
-                        TriggerImpulse(CinemachineImpulseDefinition.ImpulseShapes.Bump, new Vector3(0f, -0.10f, 0.08f), 0.24f);
+                        TriggerImpulse(CinemachineImpulseDefinition.ImpulseShapes.Bump, new Vector3(0f, -0.04f, 0.04f), 0.18f);
                     }
 
-                    SetVcamNoise(perlinA, 0.35f, 0.45f);
-                    SetAnchorVignette(Mathf.Lerp(0.24f, 0.40f, Smooth(t / 2.2f)), snapped0317 ? 0.16f : 0.06f,
-                        new Color(0.018f, 0.034f, 0.040f, 1f));
+                    // Fleeting canon-grounded condensation mist + translucent 5-finger palm print on frosted glass (no loud slam!)
+                    float glassEnv = t >= 1.55f && t <= 3.75f ? Mathf.Sin(((t - 1.55f) / 2.20f) * Mathf.PI) : 0f;
+                    SetGlassFrostAndHand(frost: glassEnv * 0.76f, handprint: glassEnv * 0.78f, slide: 0f, mist: glassEnv * 0.56f, refractionOn: 1f);
+
+                    // Subtle dizzy sway + trembling hands holding the ledger
+                    float swayX = Mathf.Sin(t * 2.2f) * 0.012f * k;
+                    float swayY = Mathf.Cos(t * 1.8f) * 0.010f * k;
+                    Vector3 curEye = baseReadEye + new Vector3(swayX, swayY + glanceEnv * 0.04f, 0f);
+                    Vector3 ledgerSway = Act1LedgerHoldPos + new Vector3(0f, -0.018f * k + Mathf.Sin(t * 14f) * 0.0014f * k, 0f);
+                    SetDutyLedgerWorldPose(ledgerSway, holdTiltDelta * restLedgerWorldRot, ledgerPivotOffsetLocal);
+                    cutsceneHands?.SetLedgerGrip(ledgerSway, holdTiltDelta, halfBookWidthZ, 1f, tremor01: k * 0.78f, time: p1Dur + t, reducedMotion: false);
+
+                    Vector3 ledgerLook = ledgerSway + new Vector3(0f, 0.015f, 0f);
+                    Vector3 peripheralLook = new(1.96f, 1.94f, -3.26f);
+                    Vector3 aim = Vector3.Lerp(ledgerLook, peripheralLook, glanceEnv * 0.68f);
+                    UpdateVcamPose(vcamA, curEye, LookRot(curEye, aim), Mathf.Lerp(45.5f, 48.0f, k));
+                    SetVcamNoise(perlinA, Mathf.Lerp(0.24f, 0.52f, k), Mathf.Lerp(0.40f, 0.72f, k));
                     yield return null;
                 }
-                ClearCinemaKeyLight();
             }
 
             // ---------------------------------------------------------------------
-            // SHOT 2 (9.2 -> 16.5s): CORRIDOR FLASH -> WHIP-PAN & BOKEH RACK-FOCUS ONTO 3D HAND BEHIND FROSTED GLASS (img_2.png!)
+            // PHA 3 (7.40 -> 9.60s): DIZZY DROP + DUAL COUNTER BRACE + 0.36s NATURAL EYELID BLINK WRAPPING R->B COMMIT!
             // ---------------------------------------------------------------------
+            onBeatMarker?.Invoke("T03_P3_BRACE_BLINK_COMMIT");
             if (!skipRequested)
             {
-                onBeatMarker?.Invoke("T03_S05_CORRIDOR_SILHOUETTE");
-                EnsureCorridorWaveLights();
-                StageAnCorridorSilhouette(false, 0f);
-                scene?.atmosphere?.From("an01CorridorSurge", NorthCorridorPos, 0.96f);
+                scene?.atmosphere?.From("an01LedgerDropBrace", Act1LedgerDropPos, 0.94f);
+                TriggerImpulse(CinemachineImpulseDefinition.ImpulseShapes.Recoil, new Vector3(-0.04f, -0.14f, 0.05f), 0.26f);
+                SfxCaption(options, "[Tiếng sổ rơi xuống quầy · Tiếng thở gấp]", 1.6f);
 
-                Quaternion corrRot = LookRot(ShotCorridorStart, ShotCorridorLook);
-                // Crisp 0.32s Cinemachine blend whipping attention toward the dark North Corridor!
-                SetActiveVcam(vcamB, ShotCorridorStart, corrRot, 54f, blendSec: 0.32f, noiseAmp: 0.40f, noiseFreq: 0.52f);
-                ApplyBokehDof(true, 10.5f, scene?.realGrade, focalLength: 42f, aperture: 2.8f);
+                Vector3 dropStartLedger = Act1LedgerHoldPos;
+                Quaternion dropStartTilt = Quaternion.AngleAxis(-42f, Vector3.forward);
+                Vector3 bowStartEye = vcamA.transform.position;
+                Quaternion bowStartRot = vcamA.transform.rotation;
+                float bowStartFov = vcamA.Lens.FieldOfView;
 
-                Vector3 anFarPos = new(4.24f, 0.015f, 8.85f);
-                Vector3 anNearPos = new(3.88f, 0.015f, 5.45f);
-                bool anImpulse = false;
-
-                for (float t = 0f; t < 2.65f && !skipRequested; t += CinemaDt())
+                const float dropBraceDur = 1.48f;
+                for (float t = 0f; t < dropBraceDur && !skipRequested; t += CinemaDt())
                 {
-                    float k = Smooth(t / 2.65f);
-                    Vector3 eye = Vector3.Lerp(ShotCorridorStart, ShotCorridorEnd, k);
-                    UpdateVcamPose(vcamB, eye, corrRot, Mathf.Lerp(54f, 41f, k));
+                    // 0.00 -> 0.40s: heavy ledger falls flat onto the stainless steel pass-through tray
+                    float fallK = Mathf.Clamp01(t / 0.38f);
+                    float fallEase = fallK * fallK;
+                    float settleBounce = t > 0.38f && t < 0.56f ? Mathf.Sin(((t - 0.38f) / 0.18f) * Mathf.PI) * 0.004f : 0f;
+                    Vector3 lPos = Vector3.Lerp(dropStartLedger, Act1LedgerDropPos, fallEase) + Vector3.up * settleBounce;
+                    Quaternion lTilt = Quaternion.Slerp(dropStartTilt, Quaternion.identity, fallEase);
+                    SetDutyLedgerWorldPose(lPos, lTilt * restLedgerWorldRot, ledgerPivotOffsetLocal);
 
-                    bool blackout1 = t >= 1.48f && t < 1.66f;
-                    bool blackoutEnd = t >= 2.30f;
-                    float farInt = (!blackout1 && !blackoutEnd && t >= 0.14f) ? Smooth((t - 0.14f) / 0.16f) * 4.4f : 0.04f;
-                    float midInt = (!blackout1 && !blackoutEnd && t >= 0.65f && t < 1.48f) ? Smooth((t - 0.65f) / 0.14f) * 5.6f : 0.03f;
-                    float nearInt = (!blackout1 && !blackoutEnd && t >= 1.66f) ? Smooth((t - 1.66f) / 0.12f) * 4.8f : 0.03f;
-                    SetCorridorWaveLightIntensities(farInt, midInt, nearInt);
+                    // 0.08 -> 0.52s: BOTH 3D hands slap & brace tightly onto the front ceramic counter lip!
+                    float braceK = Mathf.Clamp01((t - 0.06f) / 0.44f);
+                    cutsceneHands?.SetCounterBrace(Act1LeftBracePalm, Act1RightBracePalm, braceK,
+                        tension01: Mathf.Lerp(0.45f, 0.95f, braceK), tremor01: 0.55f, time: 7.4f + t, reducedMotion: false);
 
-                    if (t >= 0.65f && t < 1.48f)
-                        StageAnCorridorSilhouette(true, Mathf.Lerp(0.28f, 0.46f, Smooth((t - 0.65f) / 0.30f)), anFarPos);
-                    else if (t >= 1.66f && t < 2.30f)
-                    {
-                        StageAnCorridorSilhouette(true, Mathf.Lerp(0.46f, 0.56f, Smooth((t - 1.66f) / 0.15f)), anNearPos);
-                        if (!anImpulse)
-                        {
-                            anImpulse = true;
-                            TriggerImpulse(CinemachineImpulseDefinition.ImpulseShapes.Bump, new Vector3(0.05f, -0.05f, -0.10f), 0.22f);
-                        }
-                    }
-                    else
-                        StageAnCorridorSilhouette(false, 0f);
+                    // Head bows steadily down close to the open pages directly between Minh's braced palms (Lan stays hidden above crossbar!)
+                    float bowK = Smooth(Mathf.Clamp01(t / 1.18f));
+                    Vector3 curEye = Vector3.Lerp(bowStartEye, Act1BowedEye, bowK);
+                    Quaternion targetBowRot = LookRot(Act1BowedEye, Act1BowedLook);
+                    Quaternion curRot = Quaternion.Slerp(bowStartRot, targetBowRot, bowK);
+                    UpdateVcamPose(vcamA, curEye, curRot, Mathf.Lerp(bowStartFov, 55f, bowK));
 
+                    // Natural anatomical eyelids droop heavily (0.72 -> 1.24s) then seal shut cleanly (1.24 -> 1.46s)!
+                    float eyelid = t < 0.72f ? 0f
+                        : t < 1.24f ? Mathf.Lerp(0f, 0.36f, Smooth((t - 0.72f) / 0.52f))
+                        : Mathf.Lerp(0.36f, 1.0f, Smooth((t - 1.24f) / 0.22f));
+                    SetEyelidClose(eyelid);
+                    SetAnchorVignette(Mathf.Lerp(0.44f, 0.62f, bowK), 0.06f, new Color(0.012f, 0.018f, 0.022f, 1f));
+                    SetGlassFrostAndHand(Mathf.Lerp(0.24f, 0.08f, bowK), 0f, 0f, mist: 0.34f, refractionOn: 1f);
                     yield return null;
                 }
-                ClearCorridorWaveLights();
-                RestoreAnCorridorSilhouette();
             }
 
-            // Phase 2B (11.85 -> 16.5s): WHIP-PAN & BOKEH RACK-FOCUS (10.5m -> 0.58m, f/2.0) ONTO 3D GLASS HAND!
+            // Seal anatomical eyelids completely shut (ZERO fake UI black cut!) during 0.36s natural blink & atomic R->B CommitAsync!
+            SetEyelidClose(1.0f);
+            SetDutyLedgerWorldPose(Act1LedgerDropPos, restLedgerWorldRot, ledgerPivotOffsetLocal);
             if (!skipRequested)
-            {
-                onBeatMarker?.Invoke("T03_S06_GLASS_HANDPRINT");
-                if (scene?.LanActor != null) scene.LanActor.gameObject.SetActive(false);
-                if (scene?.ReceptionGlassSilhouette != null) scene.ReceptionGlassSilhouette.SetActive(false);
+                yield return WaitCinema(0.14f);
 
-                scene?.atmosphere?.From("an01GlassHandprint", new Vector3(1.92f, 1.72f, -3.24f), 0.98f);
-                SfxCaption(options, "[Tiếng bàn tay áp mạnh lên kính]", 1.8f);
-
-                Quaternion glassRot = LookRot(ShotGlassStart, ShotGlassLook);
-                // Crisp 0.38s whip-pan back to the frosted reception glass!
-                SetActiveVcam(vcamA, ShotGlassStart, glassRot, 40f, blendSec: 0.38f, noiseAmp: 0.42f, noiseFreq: 0.55f);
-
-                // Moody cool moonlight rim grazing frosted glass & damp 3D palm + eerie booth backlight outlining blurred silhouette (img_2.png!)
-                EnsureBackstageShadowLight(new Vector3(1.18f, 1.84f, -3.24f), new Color(0.48f, 0.70f, 0.78f), 3.1f);
-                EnsureCinemaKeyLight(LightType.Spot, new Vector3(2.44f, 1.98f, -2.88f), new Vector3(1.98f, 1.70f, -3.24f),
-                    new Color(0.70f, 0.84f, 0.92f), intensity: 1.15f, range: 3.8f, spotAngle: 58f);
-
-                Save3DGlassHandState();
-                bool handSlammed = false;
-                bool penStarted = false;
-
-                for (float t = 0f; t < 4.20f && !skipRequested; t += CinemaDt())
-                {
-                    float k = Smooth(t / 4.20f);
-                    // Rack-focus from distant corridor (8.5m) straight onto inner glass plane (0.66m) in 0.72s!
-                    float focusDist = Mathf.Lerp(8.50f, 0.66f, Smooth(Mathf.Clamp01(t / 0.72f)));
-                    ApplyBokehDof(true, focusDist, scene?.realGrade, focalLength: 50f, aperture: 2.2f);
-
-                    Vector3 eye = Vector3.Lerp(ShotGlassStart, ShotGlassEnd, k);
-                    float frost = Mathf.Lerp(0.45f, 0.96f, Smooth(t / 0.95f));
-                    // 3D Hand SLAMS flat onto inner glass at t = 0.76s, then slides 13cm down (t = 1.25 -> 3.85s) leaving 5 wet drip streaks!
-                    float slam = t < 0.76f ? 0f : Smooth((t - 0.76f) / 0.14f);
-                    float slide = t < 1.25f ? 0f : Smooth((t - 1.25f) / 2.55f);
-
-                    if (t >= 0.76f)
-                    {
-                        if (!handSlammed)
-                        {
-                            handSlammed = true;
-                            TriggerImpulse(CinemachineImpulseDefinition.ImpulseShapes.Bump, new Vector3(-0.14f, -0.08f, 0.04f), 0.28f);
-                        }
-                        Stage3DGlassHand(visible: true, pressProgress: slam, slideProgress: slide);
-                    }
-                    else
-                    {
-                        Stage3DGlassHand(visible: false, pressProgress: 0f, slideProgress: 0f);
-                    }
-
-                    Vector3 trackLook = ShotGlassLook + Vector3.down * (slide * 0.10f);
-                    UpdateVcamPose(vcamA, eye, LookRot(eye, trackLook), Mathf.Lerp(42f, 36f, k));
-                    SetGlassFrostAndHand(frost, slam, slide, mist: 0.60f, refractionOn: 1f);
-
-                    if (backstageShadowLight != null)
-                        backstageShadowLight.intensity = t < 0.76f ? 1.2f : Mathf.Lerp(3.6f, 2.2f, slide);
-
-                    if (!penStarted && t >= 2.20f)
-                    {
-                        penStarted = true;
-                        scene?.atmosphere?.SetPenWriting(true, LanDeskAudioPos, 1f, 0.08f);
-                    }
-                    SetAnchorVignette(Mathf.Lerp(0.24f, 0.48f, k), (t >= 0.76f && t <= 1.05f) ? 0.28f : 0.08f,
-                        new Color(0.018f, 0.032f, 0.034f, 1f));
-                    yield return null;
-                }
-                ClearBackstageShadowLight();
-                ClearCinemaKeyLight();
-            }
-
-            // ---------------------------------------------------------------------
-            // ATOMIC R -> B SWAP (0.16s fast threshold veil — ZERO 1-second black screen!)
-            // ---------------------------------------------------------------------
-            onBeatMarker?.Invoke("T03_S07_ATOMIC_SWAP");
-            float veilIn = skipRequested ? 0.04f : 0.14f;
-            for (float t = 0f; t < veilIn; t += CinemaDt())
-            {
-                ui?.Fade(Smooth(t / veilIn) * 0.96f, profile.VeilColor);
-                yield return null;
-            }
-            ui?.Fade(0.96f, profile.VeilColor);
-
+            // Cut 2012 SFX-EEG + rain LPF + cold lamp cleanly inside closed eyelids BEFORE CommitAsync!
+            scene?.atmosphere?.StopActiveTransitionCues();
+            scene?.atmosphere?.ClearExteriorRainOverride();
             RestoreClockHandsState();
-            RestoreHandsetPose();
-            RestoreDeskPenPose();
-            Restore3DGlassHandState();
-            ClearCorridorWaveLights();
-            RestoreAnCorridorSilhouette();
+            ClearCinemaKeyLight();
             ApplyBokehDof(false, 2f, scene?.realGrade);
-            SetTurningPageBent(false, 176f);
+            if (deskLampR != null)
+            {
+                deskLampR.color = baseDeskLampRColor;
+                deskLampR.intensity = baseDeskLampR;
+            }
 
             CommitResult outcome = CommitResult.SaveUnavailable;
             yield return ExecuteAtomicCommit(applyAsync, r => outcome = r);
@@ -820,186 +814,325 @@ namespace CTCC
 
             if (outcome != CommitResult.Applied)
             {
-                ui?.Fade(0f);
+                SetEyelidClose(0f);
+                SetFirewallWarp(0f);
                 yield break;
             }
             if (skipRequested)
             {
                 if (scene?.LanActor != null) scene.LanActor.gameObject.SetActive(false);
                 scene?.atmosphere?.SetPenWriting(false, Vector3.zero);
-                ui?.Fade(0f);
+                SetEyelidClose(0f);
+                SetFirewallWarp(0f);
                 yield break;
             }
 
-            // ---------------------------------------------------------------------
-            // SHOT 3 (16.5 -> 26.8s): RULE-OF-THIRDS 3/4 MEDIUM ANGLE THROUGH MISTY GLASS
-            //   Green desk lamp anchored in LEFT third + Lan in RIGHT third under soft-shadowed 3200K Rembrandt chiaroscuro ->
-            //   Exact frame-synced subtitles for CH01-D03 & CH01-D05 -> Dead Silence -> Pen Drop & Tilt to BOARD ->
-            //   Empty Chair Twist -> Seamless EaseInOut 0.8s Cinemachine FPS Handoff!
-            // ---------------------------------------------------------------------
+            // Stage Layer B (2005) reality behind closed eyelids:
+            //   - DutyLedger already swapped AN01_TurnPage_R -> AN01_TurnPage_B (fresh cream + glossy wet blue ink!)
+            //   - Warm 3200K tungsten Chiaroscuro illuminates both the overwritten pages & Lan behind the glass!
+            //   - Steady ceiling fan & ballpoint pen scratching replace the vanished rain & SFX-EEG!
             ui?.ClearTransientMessages();
+            SetFirewallWarp(0f);
             StageLanWritingAtDesk();
-            scene?.motion?.SetAnchorCorridorMultipliers(0.04f, 0.14f, 0.30f, 0.30f, 0.30f);
-            scene?.motion?.SetAnchorFanOverride(0.20f);
+            SetBackDoorAngle(0f);
+            scene?.motion?.SetAnchorCorridorMultipliers(0.05f, 0.16f, 0.32f, 0.32f, 0.32f);
+            scene?.motion?.SetAnchorFanOverride(0.84f);
 
-            // True Chiaroscuro 3200K Rembrandt half-face lighting: kill flat overhead/front/backlight fills so the glowing
-            // green desk lamp side rakes warm golden tungsten sharply across Lan's right cheek while her opposite cheek
-            // falls into deep moody night shadow!
-            if (deskLampB != null) deskLampB.intensity = baseDeskLampB * 2.15f;
+            if (deskLampB != null) deskLampB.intensity = baseDeskLampB * 1.40f;
             if (glassSilBacklight != null) glassSilBacklight.intensity = baseGlassSilBacklight * 0.05f;
-            if (receptionBounceB != null) receptionBounceB.intensity = baseReceptionBounceB * 0.02f;
+            if (receptionBounceB != null) receptionBounceB.intensity = baseReceptionBounceB * 0.04f;
             if (receptionFrontFillB != null) receptionFrontFillB.intensity = 0f;
-            SetReportAtmosphereMood(ambientScale: 0.08f, exposureDelta: -0.68f);
-            EnsureCinemaKeyLight(LightType.Spot, new Vector3(1.12f, 1.48f, -4.38f), new Vector3(0.50f, 1.44f, -3.22f),
-                new Color(1.0f, 0.70f, 0.30f), intensity: 9.2f, range: 3.6f, spotAngle: 34f, castSoftShadows: true);
+            SetReportAtmosphereMood(ambientScale: 0.11f, exposureDelta: -0.62f);
 
-            // Preserve subtle vertical condensation streaks across reception glass for depth & realism
-            SetGlassOverride(0.36f, 0.22f, 0.28f);
-            SetGlassFrostAndHand(0.46f, 0f, 0f, mist: 0.44f, refractionOn: 1f);
-            scene?.atmosphere?.ClearExteriorRainOverride();
-            scene?.atmosphere?.From("an01TubeIgnition", ReceptionTubePos, 0.84f);
+            // Balanced warm 3200K grazing spill so freshly overwritten 2005 wet blue ink & braced palms read razor-sharp (zero highlight clipping!)
+            EnsureCinemaKeyLight(LightType.Spot, new Vector3(1.68f, 1.92f, -3.78f), Act1LedgerDropPos + new Vector3(0.08f, 0f, 0f),
+                new Color(1.0f, 0.72f, 0.36f), intensity: 1.48f, range: 3.4f, spotAngle: 56f, castSoftShadows: false);
+            SetGlassOverride(0.32f, 0.18f, 0.24f);
+            SetGlassFrostAndHand(0.12f, 0f, 0f, mist: 0.32f, refractionOn: 1f);
+            scene?.atmosphere?.SetPenWriting(true, LanDeskAudioPos, 1f, 0.12f);
 
-            Quaternion lan34Rot = LookRot(ShotLan34Eye, ShotLan34Look);
-            SetActiveVcam(vcamB, ShotLan34Eye, lan34Rot, 43.5f, blendSec: 0f, noiseAmp: 0.26f, noiseFreq: 0.38f);
-            ApplyBokehDof(true, 0.72f, scene?.reportGrade, focalLength: 45f, aperture: 2.4f);
-            scene?.atmosphere?.SetPenWriting(true, LanDeskAudioPos, 1f, 0.10f);
+            // Finish the 0.36s natural closed-eyelid hold (0.14s pre + CommitAsync + 0.22s post)
+            yield return WaitCinema(0.22f);
 
+            // ---------------------------------------------------------------------
+            // PHA 4 (9.60 -> 12.60s, B · 2005): EYES FLUTTER OPEN -> REALITY OVERWRITTEN UNDER BRACED PALMS!
+            // ---------------------------------------------------------------------
+            onBeatMarker?.Invoke("T03_P4_REALITY_OVERWRITE");
             Transform lanPenTr = scene?.LanActor?.receptionPen != null ? scene.LanActor.receptionPen.transform : null;
             Vector3 lanPenBaseLocalPos = lanPenTr != null ? lanPenTr.localPosition : Vector3.zero;
             Quaternion lanPenBaseLocalRot = lanPenTr != null ? lanPenTr.localRotation : Quaternion.identity;
 
-            onBeatMarker?.Invoke("T03_S08_UNCANNY_LAN_REVEAL");
-            for (float t = 0f; t < 2.45f && !skipRequested; t += CinemaDt())
+            Vector3 p4Eye = Act1BowedEye;
+            Quaternion p4Rot = LookRot(p4Eye, Act1LedgerDropPos + new Vector3(0.03f, 0.01f, 0f));
+            const float p4Dur = 3.00f;
+            for (float t = 0f; t < p4Dur && !skipRequested; t += CinemaDt())
             {
-                float veil = t < 0.24f ? (1f - Smooth(t / 0.24f)) * 0.96f : 0f;
-                ui?.Fade(veil, profile.VeilColor);
+                float k = Smooth(t / p4Dur);
+                // Natural 2-beat waking eyelid flutter: 1.0 -> 0.22 -> 0.40 -> 0.0
+                float eyelid;
+                if (t < 0.42f)
+                    eyelid = Mathf.Lerp(1.0f, 0.22f, Smooth(t / 0.42f));
+                else if (t < 0.66f)
+                    eyelid = Mathf.Lerp(0.22f, 0.40f, Smooth((t - 0.42f) / 0.24f));
+                else if (t < 1.15f)
+                    eyelid = Mathf.Lerp(0.40f, 0.0f, Smooth((t - 0.66f) / 0.49f));
+                else
+                    eyelid = 0f;
+                SetEyelidClose(eyelid);
 
-                float k = Smooth(t / 2.45f);
-                // Keep overhead reception tube ultra-low (0.04 -> 0.07) so 3200K green desk lamp owns Lan's half-lit face!
-                scene?.motion?.SetAnchorCorridorMultipliers(Mathf.Lerp(0.04f, 0.07f, k), 0.14f, 0.32f, 0.32f, 0.32f);
-                scene?.motion?.SetAnchorFanOverride(Mathf.Lerp(0.20f, 0.82f, k));
+                // DoF rack-focuses crisp onto the freshly overwritten 2005 ledger pages right between Minh's braced palms!
+                float rackK = Smooth(Mathf.Clamp01((t - 0.25f) / 1.35f));
+                float pageDist = Vector3.Distance(p4Eye, Act1LedgerDropPos);
+                ApplyBokehDof(true, Mathf.Lerp(2.35f, pageDist, rackK), scene?.reportGrade,
+                    focalLength: 44f, aperture: Mathf.Lerp(1.8f, 2.8f, rackK), blurAllStrength: (1f - rackK) * 0.40f);
 
-                // Subtle organic hand-writing pen strokes across ledger before Lan pauses to look up!
+                // Subtle living breathing heave as Minh stares down at the fresh 2005 pages framed directly between BOTH braced palms!
+                Vector3 breathEye = p4Eye + new Vector3(0f, Mathf.Sin(t * 2.4f) * 0.005f + k * 0.012f, 0f);
+                UpdateVcamPose(vcamA, breathEye, LookRot(breathEye, Act1BowedLook), Mathf.Lerp(55f, 52.5f, k));
+                cutsceneHands?.SetCounterBrace(Act1LeftBracePalm, Act1RightBracePalm, 1f,
+                    tension01: Mathf.Lerp(0.85f, 0.55f, k), tremor01: Mathf.Lerp(0.42f, 0.14f, k), time: 9.6f + t, reducedMotion: false);
+
+                // Lan keeps writing steadily behind the glass until Minh looks up!
                 if (lanPenTr != null)
                 {
-                    float writeAmp = 1f - Smooth((t - 1.95f) / 0.45f);
-                    float strokeX = Mathf.Sin(t * 14.5f) * 0.0055f * writeAmp;
-                    float strokeZ = Mathf.Cos(t * 9.2f) * 0.0040f * writeAmp;
-                    float tilt = Mathf.Sin(t * 11.8f) * 4.2f * writeAmp;
+                    float strokeX = Mathf.Sin(t * 14.5f) * 0.0055f;
+                    float strokeZ = Mathf.Cos(t * 9.2f) * 0.0040f;
+                    float tilt = Mathf.Sin(t * 11.8f) * 4.2f;
                     lanPenTr.localPosition = lanPenBaseLocalPos + new Vector3(strokeX, 0f, strokeZ);
                     lanPenTr.localRotation = lanPenBaseLocalRot * Quaternion.Euler(tilt, 0f, tilt * 0.65f);
                 }
 
-                // Frost clears smoothly into light misty glass while rack-focusing onto Lan (~2.15m)
-                float frost = Mathf.Lerp(0.46f, 0.08f, Smooth(t / 1.40f));
-                SetGlassFrostAndHand(frost, 0f, 0f, mist: 0.38f, refractionOn: 1f);
-                SetAnchorVignette(Mathf.Lerp(0.28f, 0.16f, k), 0f, new Color(0.018f, 0.032f, 0.030f, 1f));
-
-                Vector3 curEye = Vector3.Lerp(ShotLan34Eye, ShotLan34PushEye, k * 0.65f);
-                UpdateVcamPose(vcamB, curEye, LookRot(curEye, ShotLan34Look), Mathf.Lerp(43.5f, 40.5f, k));
-                ApplyBokehDof(true, Mathf.Lerp(0.72f, Vector3.Distance(curEye, new Vector3(0.52f, 1.44f, -3.23f)), Smooth((t - 0.25f) / 1.40f)),
-                    scene?.reportGrade, focalLength: 46f, aperture: 2.4f);
+                SetAnchorVignette(Mathf.Lerp(0.46f, 0.16f, rackK), 0f, new Color(0.020f, 0.028f, 0.022f, 1f));
+                SetVcamNoise(perlinA, Mathf.Lerp(0.32f, 0.22f, k), 0.36f);
                 yield return null;
             }
-            if (lanPenTr != null)
-            {
-                lanPenTr.localPosition = lanPenBaseLocalPos;
-                lanPenTr.localRotation = lanPenBaseLocalRot;
-            }
-            ui?.Fade(0f);
+            SetEyelidClose(0f);
 
-            // Phase 3B: 3-Beat Act 1 Master Performance (DEC-V39):
-            //   Beat 1 (CH01-D03): Pen pauses -> micro-blink -> crossfades cleanly to Lan_ReceptionListen
-            //                      -> head & eyes lift to warm-weary 3/4 eye contact with Minh (Duchenne AU6/AU7 eye-scrunch!)
-            //   Beat 2 (CH01-D05): Eye-lead glance down-right toward BOARD 0.22s BEFORE arm gestures with Lan_ReceptionBoard ->
-            //                      mid-line eyes return to direct haunted eye contact for the eerie 0.85s silent hold!
+            // ---------------------------------------------------------------------
+            // PHA 5 (12.60 -> 25.80s): RAISE HEAD FACING LAN + CH01-D03 -> CH01-D04 -> 0.80s SILENCE -> CH01-D05 -> CH01-D07
+            // ---------------------------------------------------------------------
             if (!skipRequested)
             {
-                onBeatMarker?.Invoke("T03_S09_LAN_HAUNTING_LINE");
+                onBeatMarker?.Invoke("T03_P5A_LAN_D03");
+
+                // Switch cinema key light smoothly to balanced Rembrandt 3200K Chiaroscuro on Lan behind the glass!
+                if (deskLampB != null) deskLampB.intensity = baseDeskLampB * 1.32f;
+                SetReportAtmosphereMood(ambientScale: 0.10f, exposureDelta: -0.58f);
+                EnsureCinemaKeyLight(LightType.Spot, new Vector3(1.38f, 2.06f, -4.10f), new Vector3(0.48f, 1.43f, -3.22f),
+                    new Color(1.0f, 0.79f, 0.58f), intensity: 3.35f, range: 3.8f, spotAngle: 43f, castSoftShadows: true);
+
+                Vector3 liftStartEye = vcamA.transform.position;
+                Quaternion liftStartRot = vcamA.transform.rotation;
+                float liftStartFov = vcamA.Lens.FieldOfView;
+                Quaternion upRot = LookRot(Act1BracedUpEye, Act1BracedUpLook);
+                float lanDist = Vector3.Distance(Act1BracedUpEye, new Vector3(0.50f, 1.44f, -3.23f));
+
+                // 0.00 -> 1.45s: Minh takes a shaky breath and slowly lifts his head straight up from the counter!
+                const float raiseDur = 1.45f;
+                for (float t = 0f; t < raiseDur && !skipRequested; t += CinemaDt())
+                {
+                    float k = Smooth(t / raiseDur);
+                    Vector3 curEye = Vector3.Lerp(liftStartEye, Act1BracedUpEye, k);
+                    Quaternion curRot = Quaternion.Slerp(liftStartRot, upRot, k);
+                    UpdateVcamPose(vcamA, curEye, curRot, Mathf.Lerp(liftStartFov, 48f, k));
+                    ApplyBokehDof(true, Mathf.Lerp(0.62f, lanDist, k), scene?.reportGrade, focalLength: 44f, aperture: 2.4f);
+                    cutsceneHands?.SetCounterBrace(Act1LeftBracePalm, Act1RightBracePalm, 1f,
+                        tension01: 0.62f, tremor01: 0.18f, time: 12.6f + t, reducedMotion: false);
+
+                    if (lanPenTr != null)
+                    {
+                        float writeAmp = 1f - Smooth(Mathf.Clamp01((t - 0.85f) / 0.50f));
+                        lanPenTr.localPosition = lanPenBaseLocalPos + new Vector3(Mathf.Sin(t * 14.5f) * 0.0055f * writeAmp, 0f, Mathf.Cos(t * 9.2f) * 0.0040f * writeAmp);
+                        lanPenTr.localRotation = lanPenBaseLocalRot * Quaternion.Euler(Mathf.Sin(t * 11.8f) * 4.2f * writeAmp, 0f, 0f);
+                    }
+                    yield return null;
+                }
+                if (lanPenTr != null)
+                {
+                    lanPenTr.localPosition = lanPenBaseLocalPos;
+                    lanPenTr.localRotation = lanPenBaseLocalRot;
+                }
+
+                // Pen stops -> Lan looks up calmly through the misty glass -> CH01-D03 ("Anh đến trễ rồi.")
                 scene?.atmosphere?.SetPenWriting(false, Vector3.zero);
                 if (scene?.LanActor != null)
                 {
-                    scene.LanActor.PlayAction("Lan_ReceptionListen", 0.42f, restart: false);
+                    scene.LanActor.PlayAction("Lan_ReceptionListen", 0.40f, restart: false);
                     scene.LanActor.LookTarget = player.Eye.transform;
-                    scene.LanActor.GazeYawBias = -2.5f;
+                    scene.LanActor.GazeYawBias = -2.0f;
                     scene.LanActor.GazePitchBias = 0.0f;
-                    scene.LanActor.SetExpression(0.28f, 0.14f, 0.06f);
-                    scene.LanActor.SetMicroExpression(browDown: 0.04f, eyeWide: 0.10f, eyeSquint: 0.18f);
+                    scene.LanActor.SetExpression(0.26f, 0.14f, 0.06f);
+                    scene.LanActor.SetMicroExpression(browDown: 0.04f, eyeWide: 0.08f, eyeSquint: 0.16f);
                     scene.LanActor.TriggerMicroBlink();
                 }
-                voice?.SetLanMotif(true, 0.22f);
+                voice?.SetLanMotif(true, 0.20f);
 
-                yield return SpeakLanCutsceneLine34("CH01-D03", options, ShotLan34PushEye, ShotLan34Look, 40.5f, 39.4f, 3.6f);
+                bool spokeD03 = false, spokeD04 = false, spokeD05 = false, spokeD07 = false;
+                yield return SpeakLanCutsceneLineOnVcam(vcamA, "CH01-D03", options, Act1BracedUpEye, Act1BracedUpLook, 48f, 47f, 2.8f,
+                    onTick: (el, _) => cutsceneHands?.SetCounterBrace(Act1LeftBracePalm, Act1RightBracePalm, 1f, 0.68f, 0.22f, 14.1f + el, false),
+                    onDelivered: ok => spokeD03 = ok);
+
+                // PHA 5B: CH01-D04 (Minh, intimate non-spatial VO: "Lan…? Không thể nào. Anh đã đến đám tang em.")
+                //         + 0.80s CHILLING UNREACTIVE SILENCE (Lan never flinches; 03:17 wall clock sharpens behind her shoulder!)
                 if (!skipRequested)
                 {
-                    // Eye-lead beat: eyes glance down-right toward BOARD 0.22s BEFORE hand gestures!
+                    onBeatMarker?.Invoke("T03_P5B_MINH_D04_SILENCE");
+                    SetVcamNoise(perlinA, 0.28f, 0.48f);
+                    yield return SpeakMinhCutsceneLine(vcamA, "CH01-D04", options, Act1BracedUpEye, Act1BracedUpLook, 47f, 43.5f, 4.4f,
+                        onTick: (el, k) =>
+                        {
+                            cutsceneHands?.SetCounterBrace(Act1LeftBracePalm, Act1RightBracePalm, 1f,
+                                tension01: Mathf.Lerp(0.72f, 0.96f, k), tremor01: Mathf.Lerp(0.28f, 0.65f, k), 16.0f + el, false);
+                        },
+                        onDelivered: ok => spokeD04 = ok);
+
+                    // 0.80s dead silence — Lan does NOT flinch at "đám tang"; calm weary blink while 03:17 clock sharpens behind her!
+                    if (!skipRequested)
+                    {
+                        if (scene?.LanActor != null)
+                        {
+                            scene.LanActor.TriggerMicroBlink();
+                            scene.LanActor.GazeYawBias = -1.0f;
+                            scene.LanActor.GazePitchBias = 0.0f;
+                            scene.LanActor.SetExpression(0.06f, 0.24f, 0.10f);
+                            scene.LanActor.SetMicroExpression(browDown: 0.14f, eyeWide: 0.0f, eyeSquint: 0.14f);
+                        }
+                        const float silenceDur = 0.82f;
+                        for (float t = 0f; t < silenceDur && !skipRequested; t += CinemaDt())
+                        {
+                            float k = Smooth(t / silenceDur);
+                            ApplyBokehDof(true, Mathf.Lerp(lanDist, lanDist + 0.65f, k), scene?.reportGrade,
+                                focalLength: 44f, aperture: Mathf.Lerp(2.4f, 4.4f, k));
+                            cutsceneHands?.SetCounterBrace(Act1LeftBracePalm, Act1RightBracePalm, 1f, 0.84f, 0.34f, 19.6f + t, false);
+                            SetVcamNoise(perlinA, 0.18f, 0.28f);
+                            yield return null;
+                        }
+                    }
+                }
+
+                // PHA 5C: CH01-D05 (eye-lead -> Lan_ReceptionBoard gesture to F101) + CH01-D07 (direct eye lock)
+                if (!skipRequested)
+                {
+                    onBeatMarker?.Invoke("T03_P5C_LAN_D05_D07");
                     if (scene?.LanActor != null)
                     {
                         scene.LanActor.TriggerMicroBlink();
                         scene.LanActor.GazeYawBias = 14.5f;
                         scene.LanActor.GazePitchBias = 7.5f;
-                        scene.LanActor.SetExpression(0.14f, 0.18f, 0.08f);
-                        scene.LanActor.SetMicroExpression(browDown: 0.10f, eyeWide: 0.04f, eyeSquint: 0.12f);
+                        scene.LanActor.SetExpression(0.12f, 0.18f, 0.08f);
+                        scene.LanActor.SetMicroExpression(browDown: 0.10f, eyeWide: 0.02f, eyeSquint: 0.12f);
                     }
                     yield return WaitCinema(0.22f);
 
-                    onBeatMarker?.Invoke("T03_S09B_LAN_BOARD_GESTURE");
                     if (scene?.LanActor != null)
-                        scene.LanActor.PlayAction("Lan_ReceptionBoard", 0.36f, restart: true);
+                        scene.LanActor.PlayAction("Lan_ReceptionBoard", 0.34f, restart: true);
 
-                    yield return SpeakLanCutsceneLine34("CH01-D05", options, ShotLan34PushEye, ShotLan34Look, 39.4f, 38.2f, 5.2f,
-                        onMidlineReturnEyeLock: true);
+                    ApplyBokehDof(true, lanDist, scene?.reportGrade, focalLength: 44f, aperture: 2.8f);
+                    yield return SpeakLanCutsceneLineOnVcam(vcamA, "CH01-D05", options, Act1BracedUpEye, Act1BracedUpLook, 43.5f, 42.5f, 4.8f,
+                        onMidlineReturnEyeLock: true,
+                        onTick: (el, _) => cutsceneHands?.SetCounterBrace(Act1LeftBracePalm, Act1RightBracePalm, 1f, 0.62f, 0.18f, 20.6f + el, false),
+                        onDelivered: ok => spokeD05 = ok);
+
+                    if (!skipRequested)
+                    {
+                        if (scene?.LanActor != null)
+                        {
+                            scene.LanActor.TriggerMicroBlink();
+                            scene.LanActor.GazeYawBias = 0f;
+                            scene.LanActor.GazePitchBias = 0f;
+                            scene.LanActor.SetExpression(0.05f, 0.22f, 0.16f);
+                            scene.LanActor.SetMicroExpression(browDown: 0.14f, eyeWide: 0.02f, eyeSquint: 0.14f);
+                            // Continue the settled portion of the take through D07.
+                        }
+                        yield return WaitCinema(0.20f);
+                        yield return SpeakLanCutsceneLineOnVcam(vcamA, "CH01-D07", options, Act1BracedUpEye, Act1BracedUpLook, 42.5f, 41.5f, 3.8f,
+                            onTick: (el, _) => cutsceneHands?.SetCounterBrace(Act1LeftBracePalm, Act1RightBracePalm, 1f, 0.56f, 0.14f, 24.4f + el, false),
+                            onDelivered: ok => spokeD07 = ok);
+                    }
                 }
+                LastAct1SpokeAllFourLines = spokeD03 && spokeD04 && spokeD05 && spokeD07;
                 voice?.SetLanMotif(false);
                 ui?.ClearTransientMessages();
             }
 
-            // Phase 3C: Eerie Dead Silence -> Pen Drop -> CONTINUOUS Smooth Tilt Down to BOARD (Lan vanishes off-screen!)
+            // ---------------------------------------------------------------------
+            // PHA 6 (25.80 -> 29.20s): SMOOTH PAN DOWN TO F101 BOARD + OFF-SCREEN DEPARTURE + BACK DOOR CLOSING TWIST!
+            // ---------------------------------------------------------------------
             if (!skipRequested)
             {
-                onBeatMarker?.Invoke("T03_S10_BOARD_PEN_DROP");
-                // 0.85s eerie silent beat holding on Lan before the pen drops!
-                for (float t = 0f; t < 0.85f && !skipRequested; t += CinemaDt())
-                {
-                    SetVcamNoise(perlinB, 0.22f, 0.32f);
-                    yield return null;
-                }
-
-                // Pen drops onto desk behind glass -> camera smoothly tilts down toward BOARD (ZERO jarring cut!)
-                scene?.atmosphere?.From("an01PenDrop", LanDeskAudioPos, 0.88f);
-                scene?.atmosphere?.From("chairScrape", LanDeskAudioPos, 0.30f);
-                SfxCaption(options, "[Tiếng bút rơi]", 1.2f);
-
-                Vector3 startEye = vcamB.transform.position;
-                Quaternion startRot = vcamB.transform.rotation;
+                onBeatMarker?.Invoke("T03_P6_BOARD_DOOR_TWIST");
+                Vector3 panStartEye = vcamA.transform.position;
+                Quaternion panStartRot = vcamA.transform.rotation;
+                float panStartFov = vcamA.Lens.FieldOfView;
                 Vector3 boardAim = boardTarget + new Vector3(-0.04f, 0.01f, 0f);
-                Quaternion boardRot = LookRot(ShotBoardTiltEye, boardAim);
-                bool lanHidden = false;
+                Quaternion boardRot = LookRot(Act1BoardPanEye, boardAim);
 
-                for (float t = 0f; t < 1.55f && !skipRequested; t += CinemaDt())
+                bool penSetFired = false;
+                bool chairScrapeFired = false;
+                bool step1Fired = false, step2Fired = false, step3Fired = false, step4Fired = false;
+                bool doorCreakFired = false;
+                bool ledgerRestoredOffscreen = false;
+
+                const float boardPanDur = 2.05f;
+                for (float t = 0f; t < boardPanDur && !skipRequested; t += CinemaDt())
                 {
-                    float tiltK = Smooth(Mathf.Clamp01(t / 0.62f));
-                    Vector3 curEye = Vector3.Lerp(startEye, ShotBoardTiltEye, tiltK);
-                    Quaternion curRot = Quaternion.Slerp(startRot, boardRot, tiltK);
-                    UpdateVcamPose(vcamB, curEye, curRot, Mathf.Lerp(29.5f, 30.5f, tiltK));
-                    ApplyBokehDof(true, Vector3.Distance(curEye, boardAim), scene?.reportGrade, focalLength: 50f, aperture: 2.6f);
+                    float panK = Smooth(Mathf.Clamp01(t / 0.65f));
+                    Vector3 curEye = Vector3.Lerp(panStartEye, Act1BoardPanEye, panK);
+                    Quaternion curRot = Quaternion.Slerp(panStartRot, boardRot, panK);
+                    UpdateVcamPose(vcamA, curEye, curRot, Mathf.Lerp(panStartFov, 35.5f, panK));
+                    ApplyBokehDof(true, Vector3.Distance(curEye, boardAim), scene?.reportGrade, focalLength: 48f, aperture: 2.6f);
 
-                    // Once camera has tilted cleanly down onto BOARD (t >= 0.72s), Lan vanishes from her chair!
-                    if (!lanHidden && t >= 0.72f)
+                    // Minh lowers braced hands cleanly off bottom edge of frame
+                    cutsceneHands?.SetLoweredFromBrace(Act1LeftBracePalm, Act1RightBracePalm, Mathf.Clamp01(t / 0.55f));
+
+                    // Spatialized 3D physical off-screen departure behind the counter:
+                    //   0.16s: quiet pen set down onto ledger
+                    if (!penSetFired && t >= 0.16f)
                     {
-                        lanHidden = true;
+                        penSetFired = true;
+                        scene?.atmosphere?.From("an01PenSetQuiet", LanDeskAudioPos, 0.82f);
+                    }
+                    //   0.48s: chair gently pushed back (-0.18m, +16 deg)
+                    if (!chairScrapeFired && t >= 0.48f)
+                    {
+                        chairScrapeFired = true;
+                        scene?.atmosphere?.From("chairScrape", LanDeskAudioPos, 0.56f);
+                        SfxCaption(options, "[Tiếng bút đặt xuống · Ghế kéo nhẹ · Bước dép khuất sau quầy]", 2.0f);
+                    }
+                    if (t >= 0.48f && t <= 0.96f)
+                        SetDutyChairPushed(Smooth((t - 0.48f) / 0.48f));
+                    else if (t > 0.96f)
+                        SetDutyChairPushed(1f);
+
+                    //   0.88..1.72s: 4 receding rubber-slipper steps moving from chair -> S1 back door
+                    if (!step1Fired && t >= 0.88f) { step1Fired = true; scene?.atmosphere?.From("slippers", new Vector3(0.28f, 0.05f, -3.32f), 0.64f); }
+                    if (!step2Fired && t >= 1.16f) { step2Fired = true; scene?.atmosphere?.From("slippers", new Vector3(-0.14f, 0.05f, -3.50f), 0.58f); }
+                    if (!step3Fired && t >= 1.44f) { step3Fired = true; scene?.atmosphere?.From("slippers", new Vector3(-0.56f, 0.05f, -3.70f), 0.52f); }
+                    if (!step4Fired && t >= 1.72f) { step4Fired = true; scene?.atmosphere?.From("slippers", new Vector3(-0.92f, 0.05f, -3.88f), 0.44f); }
+
+                    //   1.40s: while tight on BOARD (ledger is off left edge), restore DutyLedger & DeskPen cleanly to desk!
+                    if (!ledgerRestoredOffscreen && t >= 1.40f)
+                    {
+                        ledgerRestoredOffscreen = true;
+                        RestoreDutyLedgerPose();
+                        RestoreDeskPenPose();
+                    }
+
+                    //   1.62s: soft back door creak -> Lan hides off-screen & S1 north door leaf staged 22 deg ajar!
+                    if (!doorCreakFired && t >= 1.62f)
+                    {
+                        doorCreakFired = true;
+                        scene?.atmosphere?.From("doorCreak", BackDoorAudioPos, 0.66f);
                         if (scene?.LanActor != null) scene.LanActor.gameObject.SetActive(false);
+                        SetBackDoorAngle(22.0f);
                     }
                     yield return null;
                 }
                 if (scene?.LanActor != null) scene.LanActor.gameObject.SetActive(false);
-            }
+                cutsceneHands?.SetVisible(false);
 
-            // Phase 3D: CONTINUOUS Smooth Tilt-Up to EMPTY CHAIR TWIST -> Seamless EaseInOut 0.80s Cinemachine FPS Handoff!
-            if (!skipRequested)
-            {
-                onBeatMarker?.Invoke("T03_S11_EMPTY_CHAIR_TWIST");
-                ui?.ClearTransientMessages();
+                // Raise eyes back up -> EMPTY PUSHED-BACK CHAIR + S1 BACK DOOR LEAF SWINGING FINAL 22° -> 0° SHUT + LATCH!
+                onBeatMarker?.Invoke("T03_P6B_DOOR_CLOSING_TWIST");
                 ClearCinemaKeyLight();
                 RestoreReportBlackoutExposure();
                 scene?.motion?.ClearAnchorOverrides();
@@ -1007,30 +1140,49 @@ namespace CTCC
                 ResetGlobalShaders();
                 ApplyBokehDof(false, 2f, scene?.reportGrade);
 
-                Vector3 fromEye = vcamB.transform.position;
-                Quaternion fromRot = vcamB.transform.rotation;
-                Quaternion emptyRot = LookRot(ShotEmptyChairEye, ShotEmptyChairLook);
+                Vector3 twistStartEye = vcamA.transform.position;
+                Quaternion twistStartRot = vcamA.transform.rotation;
+                float twistStartFov = vcamA.Lens.FieldOfView;
+                Quaternion twistRot = LookRot(Act1DoorTwistEye, Act1DoorTwistLook);
 
-                for (float t = 0f; t < 0.52f && !skipRequested; t += CinemaDt())
+                bool latchFired = false;
+                const float twistDur = 1.75f;
+                for (float t = 0f; t < twistDur && !skipRequested; t += CinemaDt())
                 {
-                    float k = Smooth(t / 0.52f);
-                    UpdateVcamPose(vcamB, Vector3.Lerp(fromEye, ShotEmptyChairEye, k),
-                        Quaternion.Slerp(fromRot, emptyRot, k), Mathf.Lerp(30.5f, 44f, k));
+                    float tiltUpK = Smooth(Mathf.Clamp01(t / 0.50f));
+                    Vector3 curEye = Vector3.Lerp(twistStartEye, Act1DoorTwistEye, tiltUpK);
+                    Quaternion curRot = Quaternion.Slerp(twistStartRot, twistRot, tiltUpK);
+                    UpdateVcamPose(vcamA, curEye, curRot, Mathf.Lerp(twistStartFov, 48.5f, tiltUpK));
+
+                    // Back door leaf smoothly swings the final 22° -> 0° shut as Minh raises his eyes!
+                    float closeK = Smooth(Mathf.Clamp01((t - 0.22f) / 0.96f));
+                    float doorDeg = Mathf.Lerp(22.0f, 0f, closeK);
+                    SetBackDoorAngle(doorDeg);
+
+                    if (!latchFired && t >= 1.18f)
+                    {
+                        latchFired = true;
+                        SetBackDoorAngle(0f);
+                        scene?.atmosphere?.From("doorLatch", BackDoorAudioPos, 0.78f);
+                        scene?.atmosphere?.From("clockTick", WallClockCenter, 0.48f);
+                        LastAct1BackDoorClosed = true;
+                    }
                     yield return null;
                 }
-                scene?.atmosphere?.From("clockTick", WallClockCenter, 0.55f);
-                for (float t = 0f; t < 1.15f && !skipRequested; t += CinemaDt())
-                {
-                    UpdateVcamPose(vcamB, ShotEmptyChairEye, emptyRot, Mathf.Lerp(44f, 48f, Smooth(t / 1.15f)));
-                    yield return null;
-                }
+                SetBackDoorAngle(0f);
+                LastAct1BackDoorClosed = true;
+                // Keep pushed chair during post-cutscene gameplay (no rollback needed after successful commit)
+                chairRollbackPending = false;
+            }
 
-                if (!skipRequested)
-                {
-                    onBeatMarker?.Invoke("T03_P6_HANDOFF");
-                    SoftenSavedPitchForHorizon(-10f, 12f);
-                    yield return BlendBackToPlayerViaCinemachine(0.80f, baseFov);
-                }
+            // ---------------------------------------------------------------------
+            // PHA 7 (29.20 -> 29.85s): SEAMLESS FPS HANDOFF FACING EMPTY COUNTER & BOARD
+            // ---------------------------------------------------------------------
+            if (!skipRequested)
+            {
+                onBeatMarker?.Invoke("T03_P7_FPS_HANDOFF");
+                SoftenSavedPitchForHorizon(-12f, 10f);
+                yield return BlendBackToPlayerViaCinemachine(0.65f, baseFov);
             }
         }
 
@@ -1047,49 +1199,113 @@ namespace CTCC
                 lanDirector.SuppressAmbientPenLoop = true;
                 lanDirector.ForceHideB02SilhouetteForCutscene();
             }
-            onBeatMarker?.Invoke("T03_S01_LEDGER_MACRO");
-            scene?.atmosphere?.From("an01DreadRiser", An01LedgerPos, 0.80f);
-            scene?.atmosphere?.From("paperFlip", An01LedgerPos, 0.80f);
-            SetTurningPageBent(true, 0f);
-            for (float t = 0f; t < 1.45f && !skipRequested; t += CinemaDt())
-            {
-                float k = Smooth(t / 1.45f);
-                SetTurningPageBent(true, k * 148f, reverse: false, flutterTime: t);
-                SetGlassFrostAndHand(k * 0.85f, k > 0.45f ? Smooth((k - 0.45f) / 0.45f) : 0f, 0f, mist: k * 0.5f, refractionOn: 1f);
-                scene?.atmosphere?.SetExteriorRainLowPassOverride(Mathf.Lerp(8500f, 260f, k), Mathf.Lerp(1f, 0.22f, k));
-                yield return null;
-            }
+            ResetDutyChairCanonical();
+            SaveBackDoorState();
+            SetBackDoorAngle(0f);
+
+            onBeatMarker?.Invoke("T03_P1_LEDGER_PICKUP");
+            scene?.atmosphere?.From("an01LedgerPickup", An01LedgerPos, 0.80f);
+            yield return WaitCinema(0.75f);
 
             if (!skipRequested)
             {
-                onBeatMarker?.Invoke("T03_S03_IMPOSSIBLE_PHONE");
-                scene?.atmosphere?.From("an01PhoneRing", PhoneFallbackPos, 0.85f);
-                SfxCaption(options, "[Chuông điện thoại]", 1.5f);
-                yield return WaitCinema(1.10f);
+                onBeatMarker?.Invoke("T03_P2_AS05_FIREWALL");
+                SaveClockHandsState();
+                scene?.atmosphere?.From("an01As05Firewall", An01LedgerPos, 0.85f);
+                for (float t = 0f; t < 1.35f && !skipRequested; t += CinemaDt())
+                {
+                    float k = Smooth(t / 1.35f);
+                    SetGlassFrostAndHand(k * 0.48f, k > 0.45f ? Smooth((k - 0.45f) / 0.45f) * 0.40f : 0f, 0f, mist: k * 0.42f, refractionOn: 1f);
+                    scene?.atmosphere?.SetExteriorRainLowPassOverride(Mathf.Lerp(8500f, 220f, k), Mathf.Lerp(1f, 0.18f, k));
+                    yield return null;
+                }
+                scene?.atmosphere?.From("an01ClockSnap", WallClockCenter, 0.72f);
+                if (scene?.clockHandsR != null) scene.clockHandsR.SetActive(false);
+                if (scene?.clockHandsB != null) scene.clockHandsB.SetActive(true);
             }
 
-            ui?.Fade(0.96f, profile.VeilColor);
-            SetTurningPageBent(false, 176f);
+            onBeatMarker?.Invoke("T03_P3_BRACE_BLINK_COMMIT");
+            scene?.atmosphere?.From("an01LedgerDropBrace", An01LedgerPos, 0.82f);
+            SetEyelidClose(1.0f);
+            yield return WaitCinema(0.18f);
+
+            scene?.atmosphere?.StopActiveTransitionCues();
+            scene?.atmosphere?.ClearExteriorRainOverride();
+            RestoreClockHandsState();
             CommitResult outcome = CommitResult.SaveUnavailable;
             yield return ExecuteAtomicCommit(applyAsync, r => outcome = r);
             setOutcome(outcome);
-            if (outcome != CommitResult.Applied) { ui?.Fade(0f); yield break; }
+            if (outcome != CommitResult.Applied) { SetEyelidClose(0f); yield break; }
 
-            onBeatMarker?.Invoke("T03_S08_UNCANNY_LAN_REVEAL");
-            scene?.atmosphere?.ClearExteriorRainOverride();
-            scene?.atmosphere?.From("an01TubeIgnition", ReceptionTubePos, 0.90f);
-            scene?.motion?.SetAnchorCorridorMultipliers(0f, 0f, 0f, 0f, 0f);
-            if (scene?.LanActor != null) scene.LanActor.gameObject.SetActive(false);
-
-            for (float t = 0f; t < 1.50f && !skipRequested; t += CinemaDt())
+            onBeatMarker?.Invoke("T03_P4_REALITY_OVERWRITE");
+            scene?.motion?.SetAnchorFanOverride(0.84f);
+            scene?.atmosphere?.SetPenWriting(true, LanDeskAudioPos, 1f, 0.10f);
+            for (float t = 0f; t < 0.75f && !skipRequested; t += CinemaDt())
             {
-                ui?.Fade(t < 0.28f ? (1f - Smooth(t / 0.28f)) * 0.96f : 0f, profile.VeilColor);
-                float k = Smooth(t / 1.25f);
-                scene?.motion?.SetAnchorCorridorMultipliers(k, k, k, k, k);
-                SetGlassFrostAndHand(1f - k, 1f - k, 0f, mist: 0.25f * (1f - k), refractionOn: 1f);
+                float k = Smooth(t / 0.75f);
+                SetEyelidClose(1f - k);
+                SetGlassFrostAndHand(0.12f * (1f - k), 0f, 0f, mist: 0.22f * (1f - k), refractionOn: 1f);
                 yield return null;
             }
-            onBeatMarker?.Invoke("T03_S11_EMPTY_CHAIR_TWIST");
+            SetEyelidClose(0f);
+
+            // Live world dialogue without camera takeover (D03 -> D04 -> 0.8s pause -> D05 -> D07)
+            if (!skipRequested)
+            {
+                onBeatMarker?.Invoke("T03_P5A_LAN_D03");
+                StageLanWritingAtDesk();
+                scene?.atmosphere?.SetPenWriting(false, Vector3.zero);
+                var seatedLan = scene?.LanActor;
+                if (seatedLan != null)
+                {
+                    seatedLan.LookTarget = player.Eye.transform;
+                    seatedLan.SetExpression(.26f, .14f, .06f);
+                    seatedLan.PlayAction("Lan_ReceptionListen", .35f);
+                }
+                yield return SpeakNoCamLine("CH01-D03", options, isMinh: false);
+                if (!skipRequested)
+                {
+                    onBeatMarker?.Invoke("T03_P5B_MINH_D04_SILENCE");
+                    yield return SpeakNoCamLine("CH01-D04", options, isMinh: true);
+                    yield return WaitCinema(0.80f);
+                }
+                if (!skipRequested)
+                {
+                    onBeatMarker?.Invoke("T03_P5C_LAN_D05_D07");
+                    if (seatedLan != null)
+                    {
+                        seatedLan.GazeYawBias = 14.5f;
+                        seatedLan.GazePitchBias = 7.5f;
+                        seatedLan.PlayAction("Lan_ReceptionBoard", .30f, restart: true);
+                    }
+                    yield return SpeakNoCamLine("CH01-D05", options, isMinh: false);
+                    if (seatedLan != null)
+                    {
+                        seatedLan.GazeYawBias = seatedLan.GazePitchBias = 0f;
+                        seatedLan.SetExpression(.05f, .22f, .16f);
+                    }
+                    yield return SpeakNoCamLine("CH01-D07", options, isMinh: false);
+                }
+                ui?.ClearTransientMessages();
+            }
+
+            onBeatMarker?.Invoke("T03_P6_BOARD_DOOR_TWIST");
+            scene?.atmosphere?.From("an01PenSetQuiet", LanDeskAudioPos, 0.78f);
+            scene?.atmosphere?.From("chairScrape", LanDeskAudioPos, 0.54f);
+            SetDutyChairPushed(1f);
+            if (scene?.LanActor != null) scene.LanActor.gameObject.SetActive(false);
+            SetBackDoorAngle(14f);
+            scene?.atmosphere?.From("doorCreak", BackDoorAudioPos, 0.60f);
+            for (float t = 0f; t < 0.72f && !skipRequested; t += CinemaDt())
+            {
+                SetBackDoorAngle(Mathf.Lerp(14f, 0f, Smooth(t / 0.72f)));
+                yield return null;
+            }
+            SetBackDoorAngle(0f);
+            scene?.atmosphere?.From("doorLatch", BackDoorAudioPos, 0.75f);
+            LastAct1BackDoorClosed = true;
+            chairRollbackPending = false;
+            onBeatMarker?.Invoke("T03_P7_FPS_HANDOFF");
         }
 
         // =========================================================================
@@ -2024,6 +2240,180 @@ namespace CTCC
         }
 
         // =========================================================================
+        // DEC-V48-AN01-AAA-01 EMBODIED ACT 1 RIG, LEDGER, CHAIR & BACK DOOR HELPERS
+        // =========================================================================
+        private void EnsureCutsceneHands()
+        {
+            if (cutsceneHands == null)
+            {
+                var go = new GameObject("AN01_MinhCutsceneHands");
+                go.transform.SetParent(transform, false);
+                cutsceneHands = go.AddComponent<MinhCutsceneHandsController>();
+            }
+            if (!cutsceneHands.IsMounted && scene != null)
+            {
+                var rightTpl = scene.InspectTemplate("MINH_HAND");
+                var leftTpl = scene.InspectTemplate("MINH_HAND_LEFT");
+                cutsceneHands.Initialize(rightTpl, leftTpl);
+            }
+        }
+
+        private void ReleaseCutsceneHands()
+        {
+            if (cutsceneHands != null)
+            {
+                cutsceneHands.Release();
+                Destroy(cutsceneHands.gameObject);
+                cutsceneHands = null;
+            }
+        }
+
+        private Vector3 ResolveSafeCounterFeet(Vector3 preferred)
+        {
+            float baseY = player != null ? player.Feet.y : preferred.y;
+            for (int i = 0; i < 6; i++)
+            {
+                Vector3 candidate = new(preferred.x + i * 0.05f, baseY, preferred.z);
+                if (!HospitalScene.Occupied(candidate))
+                    return candidate;
+            }
+            return player != null ? player.Feet : preferred;
+        }
+
+        private void MovePlayerFeetDirect(Vector3 feet)
+        {
+            if (player == null) return;
+            var cc = player.BodyCapsule;
+            bool wasEnabled = cc != null && cc.enabled;
+            if (wasEnabled) cc.enabled = false;
+            player.transform.position = feet;
+            if (wasEnabled) cc.enabled = true;
+        }
+
+        private void SaveDutyLedgerPose(
+            out Vector3 visualCenter, out Quaternion restWorldRot, out Vector3 pivotToCenterLocal, out float halfWidthZ)
+        {
+            var tf = scene?.ReceptionDutyLedger;
+            if (tf == null)
+            {
+                visualCenter = An01LedgerPos;
+                restWorldRot = Quaternion.identity;
+                pivotToCenterLocal = Vector3.zero;
+                halfWidthZ = 0.17f;
+                return;
+            }
+            if (!ledgerSaved)
+            {
+                ledgerSaved = true;
+                savedLedgerPos = tf.localPosition;
+                savedLedgerRot = tf.localRotation;
+            }
+            restWorldRot = tf.rotation;
+            var rend = tf.GetComponent<Renderer>();
+            if (rend != null)
+            {
+                Bounds b = rend.bounds;
+                visualCenter = b.center;
+                pivotToCenterLocal = tf.InverseTransformPoint(b.center);
+                halfWidthZ = Mathf.Clamp(b.size.z * 0.5f, 0.14f, 0.20f);
+            }
+            else
+            {
+                visualCenter = tf.position;
+                pivotToCenterLocal = Vector3.zero;
+                halfWidthZ = 0.17f;
+            }
+        }
+
+        private void SetDutyLedgerWorldPose(Vector3 targetVisualCenter, Quaternion targetWorldRot, Vector3 pivotToCenterLocal)
+        {
+            var tf = scene?.ReceptionDutyLedger;
+            if (tf == null) return;
+            tf.rotation = targetWorldRot;
+            Vector3 scaledOffset = Vector3.Scale(pivotToCenterLocal, tf.lossyScale);
+            tf.position = targetVisualCenter - targetWorldRot * scaledOffset;
+        }
+
+        private void RestoreDutyLedgerPose()
+        {
+            if (!ledgerSaved) return;
+            ledgerSaved = false;
+            if (scene?.ReceptionDutyLedger != null)
+            {
+                scene.ReceptionDutyLedger.localPosition = savedLedgerPos;
+                scene.ReceptionDutyLedger.localRotation = savedLedgerRot;
+            }
+        }
+
+        private void ResetDutyChairCanonical()
+        {
+            var chair = scene?.ReceptionDutyChair;
+            if (chair == null) return;
+            if (!chairCanonicalCached)
+            {
+                chairCanonicalCached = true;
+                chairCanonicalPos = chair.localPosition;
+                chairCanonicalRot = chair.localRotation;
+            }
+            chair.localPosition = chairCanonicalPos;
+            chair.localRotation = chairCanonicalRot;
+            chairRollbackPending = true;
+        }
+
+        private void SetDutyChairPushed(float push01)
+        {
+            var chair = scene?.ReceptionDutyChair;
+            if (chair == null || !chairCanonicalCached) return;
+            float k = Mathf.Clamp01(push01);
+            // Smoothly slide chair slightly back-south & rotate +16 deg strictly around world +Y (immune to FBX -90 X bake)!
+            Vector3 worldDelta = new(-0.16f * k, 0f, -0.09f * k);
+            Vector3 localDelta = chair.parent != null ? chair.parent.InverseTransformVector(worldDelta) : worldDelta;
+            Vector3 localUp = chair.parent != null ? chair.parent.InverseTransformDirection(Vector3.up).normalized : Vector3.up;
+            chair.localPosition = chairCanonicalPos + localDelta;
+            chair.localRotation = Quaternion.AngleAxis(16f * k, localUp) * chairCanonicalRot;
+        }
+
+        private void SaveBackDoorState()
+        {
+            var leaf = scene?.ReceptionBackDoorLeaf;
+            if (leaf == null || backDoorSaved) return;
+            backDoorSaved = true;
+            savedBackDoorRot = leaf.localRotation;
+
+            // Runtime geometric sign invariant: positive openDeg ALWAYS swings S1Door_NorthLeaf into the -X stairwell (away from Lan)!
+            var rend = leaf.GetComponentInChildren<Renderer>();
+            if (rend != null)
+            {
+                Vector3 hingeToCenter = rend.bounds.center - leaf.position;
+                Vector3 testPlus = Quaternion.AngleAxis(14f, Vector3.up) * hingeToCenter;
+                Vector3 testMinus = Quaternion.AngleAxis(-14f, Vector3.up) * hingeToCenter;
+                backDoorSwingSign = testPlus.x < testMinus.x ? 1f : -1f;
+            }
+            else
+            {
+                backDoorSwingSign = 1f;
+            }
+        }
+
+        private void SetBackDoorAngle(float openDeg)
+        {
+            var leaf = scene?.ReceptionBackDoorLeaf;
+            if (leaf == null || !backDoorSaved) return;
+            // Pre-multiply around parent-space world +Y hinge axis (100% immune to FBX -90 X rotation!)
+            Vector3 localHingeUp = leaf.parent != null ? leaf.parent.InverseTransformDirection(Vector3.up).normalized : Vector3.up;
+            Quaternion delta = Quaternion.AngleAxis(Mathf.Clamp(openDeg, 0f, 80f) * backDoorSwingSign, localHingeUp);
+            leaf.localRotation = delta * savedBackDoorRot;
+        }
+
+        private void RestoreBackDoorState()
+        {
+            if (!backDoorSaved) return;
+            backDoorSaved = false;
+            if (scene?.ReceptionBackDoorLeaf != null)
+                scene.ReceptionBackDoorLeaf.localRotation = savedBackDoorRot;
+        }
+
+        // =========================================================================
         // DIALOGUE, SFX CLOSED CAPTIONS, CHARACTERS & LIGHTING HELPERS
         // =========================================================================
         private void SfxCaption(VisitSettings options, string shortSfxTag, float duration)
@@ -2033,17 +2423,26 @@ namespace CTCC
                 ui?.Caption(shortSfxTag, duration, essential: false, aboveModal: true);
         }
 
-        private IEnumerator SpeakLanCutsceneLine34(
-            string lineId, VisitSettings options, Vector3 eyePos, Vector3 lookTarget,
-            float fovStart, float fovEnd, float maxWaitSeconds, bool onMidlineReturnEyeLock = false)
+        private IEnumerator SpeakLanCutsceneLineOnVcam(
+            CinemachineCamera vcam, string lineId, VisitSettings options, Vector3 eyePos, Vector3 lookTarget,
+            float fovStart, float fovEnd, float maxWaitSeconds, bool onMidlineReturnEyeLock = false,
+            Action<float, float> onTick = null, Action<bool> onDelivered = null)
         {
-            if (lineLookup == null || voice == null || scene?.LanActor == null || scene?.LanVoiceAnchor == null) yield break;
+            if (lineLookup == null || voice == null || scene?.LanActor == null || scene?.LanVoiceAnchor == null)
+            {
+                onDelivered?.Invoke(false);
+                yield break;
+            }
             var (speaker, text) = lineLookup(lineId);
-            if (string.IsNullOrWhiteSpace(text)) yield break;
+            if (string.IsNullOrWhiteSpace(text))
+            {
+                onDelivered?.Invoke(false);
+                yield break;
+            }
 
             // Lock exact wait window & subtitle duration to the real VO AudioClip length (prevents early cutoff & capture desync!)
             float clipLen = voice.GetClipLength(lineId);
-            float waitCap = clipLen > 0.1f ? Mathf.Max(clipLen + 0.50f, 1.85f) : maxWaitSeconds;
+            float waitCap = clipLen > 0.1f ? Mathf.Max(clipLen + 0.42f, 1.45f) : maxWaitSeconds;
 
             bool finished = false;
             voice.Speak(lineId, speaker, text, scene.LanVoiceAnchor, scene.LanActor, onComplete: _ => finished = true,
@@ -2059,8 +2458,8 @@ namespace CTCC
             {
                 elapsed += CinemaDt();
                 // Mid-line eye-contact return on CH01-D05: after gesturing toward BOARD, Lan brings her gaze
-                // calmly back onto Minh with quiet sorrow/concern for the haunting silent beat before she vanishes!
-                if (onMidlineReturnEyeLock && !returnedEyeLock && elapsed >= 1.48f)
+                // calmly back onto Minh before delivering CH01-D07!
+                if (onMidlineReturnEyeLock && !returnedEyeLock && elapsed >= 1.87f)
                 {
                     returnedEyeLock = true;
                     if (scene?.LanActor != null)
@@ -2068,13 +2467,86 @@ namespace CTCC
                         scene.LanActor.TriggerMicroBlink();
                         scene.LanActor.GazeYawBias = -1.0f;
                         scene.LanActor.GazePitchBias = 0.0f;
-                        scene.LanActor.SetExpression(0.06f, 0.28f, 0.18f);
-                        scene.LanActor.SetMicroExpression(browDown: 0.16f, eyeWide: 0.02f, eyeSquint: 0.14f);
-                        scene.LanActor.PlayAction("Lan_ReceptionListen", 0.48f, restart: false);
+                        scene.LanActor.SetExpression(0.06f, 0.24f, 0.14f);
+                        scene.LanActor.SetMicroExpression(browDown: 0.14f, eyeWide: 0.02f, eyeSquint: 0.14f);
                     }
                 }
                 float k = Smooth(Mathf.Clamp01(elapsed / Mathf.Max(0.4f, waitCap)));
-                UpdateVcamPose(vcamB, eyePos, rot, Mathf.Lerp(fovStart, fovEnd, k));
+                UpdateVcamPose(vcam, eyePos, rot, Mathf.Lerp(fovStart, fovEnd, k));
+                onTick?.Invoke(elapsed, k);
+                yield return null;
+            }
+            if (skipRequested) voice.StopCurrent();
+            ui?.ClearCaption(displayLine);
+            onDelivered?.Invoke(!skipRequested);
+        }
+
+        private IEnumerator SpeakMinhCutsceneLine(
+            CinemachineCamera vcam, string lineId, VisitSettings options, Vector3 eyePos, Vector3 lookTarget,
+            float fovStart, float fovEnd, float maxWaitSeconds,
+            Action<float, float> onTick = null, Action<bool> onDelivered = null)
+        {
+            if (lineLookup == null || voice == null)
+            {
+                onDelivered?.Invoke(false);
+                yield break;
+            }
+            var (speaker, text) = lineLookup(lineId);
+            if (string.IsNullOrWhiteSpace(text))
+            {
+                onDelivered?.Invoke(false);
+                yield break;
+            }
+
+            float clipLen = voice.GetClipLength(lineId);
+            float waitCap = clipLen > 0.1f ? Mathf.Max(clipLen + 0.35f, 1.85f) : maxWaitSeconds;
+
+            bool finished = false;
+            // Minh's live voice plays intimately non-spatial (spatialAnchor: null -> zero glass low-pass occlusion!)
+            voice.Speak(lineId, speaker, text, spatialAnchor: null, speakerActor: null, onComplete: _ => finished = true,
+                suppressHudCaption: true);
+            string displayLine = string.IsNullOrWhiteSpace(speaker) ? text : $"{speaker}: {text}";
+            if (options == null || options.captions)
+                ui?.Caption(displayLine, waitCap + 1.2f, essential: true, aboveModal: true);
+
+            Quaternion rot = LookRot(eyePos, lookTarget);
+            float elapsed = 0f;
+            while (!finished && !skipRequested && elapsed < waitCap)
+            {
+                elapsed += CinemaDt();
+                float k = Smooth(Mathf.Clamp01(elapsed / Mathf.Max(0.4f, waitCap)));
+                UpdateVcamPose(vcam, eyePos, rot, Mathf.Lerp(fovStart, fovEnd, k));
+                onTick?.Invoke(elapsed, k);
+                yield return null;
+            }
+            if (skipRequested) voice.StopCurrent();
+            ui?.ClearCaption(displayLine);
+            onDelivered?.Invoke(!skipRequested);
+        }
+
+        private IEnumerator SpeakNoCamLine(string lineId, VisitSettings options, bool isMinh)
+        {
+            if (lineLookup == null || voice == null) yield break;
+            var (speaker, text) = lineLookup(lineId);
+            if (string.IsNullOrWhiteSpace(text)) yield break;
+
+            float clipLen = voice.GetClipLength(lineId);
+            float waitCap = clipLen > 0.1f ? Mathf.Max(clipLen + 0.35f, 1.4f) : 2.6f;
+
+            bool finished = false;
+            voice.Speak(lineId, speaker, text,
+                spatialAnchor: isMinh ? null : scene?.LanVoiceAnchor,
+                speakerActor: isMinh ? null : scene?.LanActor,
+                onComplete: _ => finished = true,
+                suppressHudCaption: true);
+            string displayLine = string.IsNullOrWhiteSpace(speaker) ? text : $"{speaker}: {text}";
+            if (options == null || options.captions)
+                ui?.Caption(displayLine, waitCap + 1.0f, essential: true, aboveModal: true);
+
+            float elapsed = 0f;
+            while (!finished && !skipRequested && elapsed < waitCap)
+            {
+                elapsed += CinemaDt();
                 yield return null;
             }
             if (skipRequested) voice.StopCurrent();
@@ -2541,7 +3013,19 @@ namespace CTCC
         {
             ReleaseCinemachineRig();
             ReleaseCorridorArcVfx();
+            ReleaseCutsceneHands();
             ResetGlobalShaders();
+            RestoreDutyLedgerPose();
+            RestoreBackDoorState();
+            if (chairRollbackPending)
+            {
+                chairRollbackPending = false;
+                if (chairCanonicalCached && scene?.ReceptionDutyChair != null)
+                {
+                    scene.ReceptionDutyChair.localPosition = chairCanonicalPos;
+                    scene.ReceptionDutyChair.localRotation = chairCanonicalRot;
+                }
+            }
             RestoreDeskPenPose();
             Restore3DGlassHandState();
             RestoreHandsetPose();
@@ -2641,6 +3125,20 @@ namespace CTCC
             Shader.SetGlobalVector(IdAnchorTint, new Vector4(tint.r, tint.g, tint.b, 1f));
         }
 
+        private void SetEyelidClose(float close01)
+        {
+            float c = Mathf.Clamp01(close01);
+            if (c > 0.001f) shaderOverridesActive = true;
+            Shader.SetGlobalFloat(IdEyelidClose, c);
+        }
+
+        private void SetFirewallWarp(float warp01)
+        {
+            float w = Mathf.Clamp01(warp01);
+            if (w > 0.001f) shaderOverridesActive = true;
+            Shader.SetGlobalFloat(IdFirewallWarp, w);
+        }
+
         private void ResetGlobalShaders()
         {
             shaderOverridesActive = false;
@@ -2657,13 +3155,15 @@ namespace CTCC
             Shader.SetGlobalVector(IdAnchorTint, Vector4.zero);
             Shader.SetGlobalFloat(IdB02Mist, 0f);
             Shader.SetGlobalVector(IdB02GlassPos, Vector4.zero);
+            Shader.SetGlobalFloat(IdEyelidClose, 0f);
+            Shader.SetGlobalFloat(IdFirewallWarp, 0f);
         }
 
-        private void ApplyBokehDof(bool active, float focusDist, Volume vol, float focalLength = 48f, float aperture = 2.4f)
+        private void ApplyBokehDof(bool active, float focusDist, Volume vol, float focalLength = 48f, float aperture = 2.4f, float blurAllStrength = 0f)
         {
             if (vol == null || vol.sharedProfile == null) return;
             if (!vol.sharedProfile.TryGet<DepthOfField>(out var dof)) return;
-            if (!active || QualitySettings.names[QualitySettings.GetQualityLevel()] != "High")
+            if (!active)
             {
                 dof.active = false;
                 dofOwned = false;
@@ -2671,10 +3171,31 @@ namespace CTCC
             }
             dof.active = true;
             dofOwned = true;
-            dof.mode.Override(DepthOfFieldMode.Bokeh);
-            dof.focusDistance.Override(Mathf.Clamp(focusDist, 0.42f, 12.0f));
-            dof.focalLength.Override(focalLength);
-            dof.aperture.Override(aperture);
+            bool isHigh = QualitySettings.names[QualitySettings.GetQualityLevel()] == "High";
+            if (isHigh)
+            {
+                dof.mode.Override(DepthOfFieldMode.Bokeh);
+                dof.focusDistance.Override(Mathf.Clamp(focusDist, 0.34f, 12.0f));
+                dof.focalLength.Override(focalLength);
+                dof.aperture.Override(Mathf.Clamp(aperture, 1.4f, 8.0f));
+            }
+            else
+            {
+                // Medium quality uses lightweight Gaussian DoF so AS-05 vision blur & 2005 rack-focus remain readable!
+                dof.mode.Override(DepthOfFieldMode.Gaussian);
+                if (blurAllStrength > 0.05f)
+                {
+                    dof.gaussianStart.Override(Mathf.Lerp(0.45f, 0.08f, blurAllStrength));
+                    dof.gaussianEnd.Override(Mathf.Lerp(2.40f, 0.72f, blurAllStrength));
+                    dof.gaussianMaxRadius.Override(Mathf.Lerp(0.6f, 1.45f, blurAllStrength));
+                }
+                else
+                {
+                    dof.gaussianStart.Override(Mathf.Clamp(focusDist * 0.75f, 0.35f, 4.0f));
+                    dof.gaussianEnd.Override(Mathf.Clamp(focusDist * 2.10f + 0.6f, 1.1f, 12.0f));
+                    dof.gaussianMaxRadius.Override(Mathf.Clamp(2.8f / Mathf.Max(1.4f, aperture), 0.5f, 1.35f));
+                }
+            }
         }
 
         private static ChromaticAberration GetVolumeCA(Volume vol)
@@ -2707,7 +3228,11 @@ namespace CTCC
 
         private void CaptureLightBaselines()
         {
-            if (deskLampR != null) baseDeskLampR = deskLampR.intensity;
+            if (deskLampR != null)
+            {
+                baseDeskLampR = deskLampR.intensity;
+                baseDeskLampRColor = deskLampR.color;
+            }
             if (deskLampB != null) baseDeskLampB = deskLampB.intensity;
             if (entrySpillR != null) baseEntrySpillR = entrySpillR.intensity;
             if (receptionBounceB != null) baseReceptionBounceB = receptionBounceB.intensity;
@@ -2717,7 +3242,11 @@ namespace CTCC
 
         private void RestoreLoc02LightBaselines()
         {
-            if (deskLampR != null) deskLampR.intensity = baseDeskLampR;
+            if (deskLampR != null)
+            {
+                deskLampR.intensity = baseDeskLampR;
+                deskLampR.color = baseDeskLampRColor;
+            }
             if (deskLampB != null) deskLampB.intensity = baseDeskLampB;
             if (entrySpillR != null) entrySpillR.intensity = baseEntrySpillR;
             if (receptionBounceB != null) receptionBounceB.intensity = baseReceptionBounceB;

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEditor;
+using UnityEditor.SceneManagement;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
@@ -64,6 +65,25 @@ namespace CTCC.Editor
             }
         }
 
+        public static void RefreshLanReceptionPerformance()
+        {
+            var scene = EditorSceneManager.OpenScene(Root + "/Scenes/LOC02_Reception.unity");
+            var lan = scene.GetRootGameObjects().SelectMany(go => go.GetComponentsInChildren<CharacterActor>(true))
+                .Single(actor => actor.receptionPen != null);
+            BakeLanReceptionClips(lan);
+            Material MaterialFor(string key) => AssetDatabase.LoadAssetAtPath<Material>(
+                Root + "/Generated/Materials/Reference_" + key + ".mat");
+            SetLanPortraitMaterials(MaterialFor("LanSkin"), MaterialFor("LanEye"), MaterialFor("LanEyelash"));
+            AssetDatabase.SaveAssets();
+            Debug.Log("CTCC_LAN_RECEPTION_REFRESHED");
+        }
+
+        private static float Ease(float start, float end, float seconds)
+        {
+            float t = Mathf.InverseLerp(start, end, seconds);
+            return t * t * t * (10f + t * (-15f + 6f * t));
+        }
+
         private static void BakeLanReceptionClips(CharacterActor lan)
         {
             var imported = lan.clips.Where(c => c != null && !c.name.StartsWith("Lan_Reception", StringComparison.Ordinal)).ToArray();
@@ -77,7 +97,7 @@ namespace CTCC.Editor
                 {
                     BakeLanDeskClip(sample, idle, "Lan_ReceptionWrite", LanDeskAction.Write, 4.5f),
                     BakeLanDeskClip(sample, listen, "Lan_ReceptionListen", LanDeskAction.Listen, 4f),
-                    BakeLanDeskClip(sample, listen, "Lan_ReceptionBoard", LanDeskAction.IndicateBoard, 2.35f)
+                    BakeLanDeskClip(sample, listen, "Lan_ReceptionBoard", LanDeskAction.IndicateBoard, 7.4f)
                 };
                 lan.clips = imported.Concat(clips).ToArray();
             }
@@ -96,6 +116,13 @@ namespace CTCC.Editor
             var hips = Bone("Hips");
             var head = Bone("Head");
             var spine = Bone("Spine");
+            var chest = Bone("Spine2");
+            var leftShoulder = Bone("LeftShoulder");
+            var rightShoulder = Bone("RightShoulder");
+            var fingerBindRotations = bones.Values.Where(b => b.name.Contains("Hand", StringComparison.Ordinal)
+                && char.IsDigit(b.name[b.name.Length-1])).ToDictionary(b => b, b => b.localRotation);
+            bool board = action == LanDeskAction.IndicateBoard;
+            bool writing = action == LanDeskAction.Write;
 
             var rotations = new Dictionary<Transform, List<Keyframe>[]>();
             foreach (var bone in bones.Values)
@@ -105,14 +132,28 @@ namespace CTCC.Editor
             foreach (var item in new[] { hips, pen })
                 positions.Add(item, new[] { new List<Keyframe>(), new List<Keyframe>(), new List<Keyframe>() });
             rotations.Add(pen, new[] { new List<Keyframe>(), new List<Keyframe>(), new List<Keyframe>(), new List<Keyframe>() });
-            const int samples = 45;
+            int samples = Mathf.RoundToInt(duration * 30f);
+            var sleeveTension = new List<Keyframe>(samples + 1);
             for (int frame = 0; frame <= samples; frame++)
             {
-                float phase = frame == samples ? 0f : frame / (float)samples;
+                float phase = !board && frame == samples ? 0f : frame / (float)samples;
                 source.SampleAnimation(rig, phase * source.length);
-                float breath = Mathf.Sin(phase * 2 * Mathf.PI);
+                foreach (var pair in fingerBindRotations) pair.Key.localRotation = pair.Value;
                 float seconds = duration * frame / samples;
-                hips.position = new Vector3(-.006f + breath * .004f, .758f + breath * .003f, -.012f);
+                float cycle = (board ? seconds / 3.86f : phase) * 2f * Mathf.PI;
+                float breath = .78f * Mathf.Sin(cycle) + .22f * Mathf.Sin(2f * cycle - .38f);
+                // Shift the seated load first. The elbow lifts before the palm extends;
+                // on return the fingers close before the wrist lands beside the ledger.
+                float prepare = board ? Ease(.02f, .42f, seconds) * (1f - Ease(.48f, .93f, seconds)) : 0f;
+                float away = board ? Ease(.30f, 1.13f, seconds) : 0f;
+                float back = board ? Ease(1.56f, 2.83f, seconds) : 0f;
+                float reach = away * (1f - back);
+                float lift = board ? Ease(.16f, .82f, seconds) * (1f - Ease(1.94f, 2.88f, seconds)) : 0f;
+                float palmOpen = board ? Ease(.42f, 1.20f, seconds) * (1f - Ease(1.67f, 2.65f, seconds)) : 0f;
+                float support = board ? Ease(.02f, .65f, seconds) * (1f - .70f * Ease(1.71f, 3.08f, seconds)) : 0f;
+                sleeveTension.Add(new Keyframe(seconds, 100f * (.68f * lift + .32f * reach)));
+                hips.position = new Vector3(-.006f - .017f * support + breath * .003f,
+                    .758f - .005f * support + breath * .002f, -.012f + .011f * support);
                 foreach (string side in new[] { "Left", "Right" })
                 {
                     float sign = side == "Left" ? -1f : 1f;
@@ -168,36 +209,40 @@ namespace CTCC.Editor
                 }
                 float microStroke = strokeEnv > 0.05f ? Mathf.Sin(phase * 2 * Mathf.PI * 11f) * strokeEnv : 0f;
 
-                float reach = action == LanDeskAction.IndicateBoard && frame != samples
-                    ? Mathf.Pow(Mathf.Sin(Mathf.PI * phase), 2.2f) : 0f;
-                bool writing = action == LanDeskAction.Write;
                 float glanceLift = writing && !inPhrase1 && !inPhrase2 ? -2.4f : 0f;
                 // Natural posture shift: bowed & focused while writing; upright & warmly oriented toward Minh when listening/gesturing!
-                float spinePitch = writing ? 5.2f : (action == LanDeskAction.IndicateBoard ? 1.4f - reach * 0.8f : 1.2f);
-                float spineYaw = writing ? 0f : (action == LanDeskAction.IndicateBoard ? -4.5f + reach * 8.0f : -4.2f);
-                spine.rotation = Quaternion.AngleAxis(spineYaw, Vector3.up) * Quaternion.AngleAxis(spinePitch, Vector3.right) * spine.rotation;
+                float spinePitch = (writing ? 5.2f : 1.6f) + 2.6f * support + .95f * breath;
+                float spineYaw = (writing ? -1.6f : -4.2f) + 5.3f * reach + 1.8f * back;
+                spine.rotation = Quaternion.Euler(spinePitch, spineYaw, 2.8f * support - .65f * breath) * spine.rotation;
+                chest.rotation = Quaternion.Euler(-1.15f * breath + 1.8f * reach,
+                    5.8f * reach - 1.6f * prepare, 1.15f * support) * chest.rotation;
+                leftShoulder.rotation = Quaternion.Euler(.8f * breath, -.9f * support, -3.5f * support) * leftShoulder.rotation;
+                rightShoulder.rotation = Quaternion.Euler(-3f * lift, 3.4f * lift, 2.8f * prepare) * rightShoulder.rotation;
                 float headPitchDeg = writing ? (12.2f + glanceLift + breath * 0.7f) : (-0.6f + breath * 0.9f + reach * 2.2f);
                 float headRollDeg = writing ? (-3.2f + across * 1.5f) : (-1.6f + reach * 2.8f);
                 head.rotation = Quaternion.AngleAxis(headPitchDeg, Vector3.right)
                     * Quaternion.AngleAxis(headRollDeg, Vector3.forward) * head.rotation;
 
                 // Lift desk wrists cleanly (+2.2cm) above open duty book surface (~1.166m) so fingers & knuckles stay 100% ABOVE paper!
-                SetDeskArm("Left", -.17f, new Vector3(-.116f, 1.198f + breath * .003f, .332f), wristTiltDeg: 6f);
+                SetDeskArm("Left", -.17f, new Vector3(-.116f, 1.184f, .344f), wristTiltDeg: 3f - 2.5f * support);
                 Vector3 rightWrist = writing
                     ? new Vector3(.112f + across * .026f, 1.202f + penLift * 0.65f + Mathf.Abs(microStroke) * .004f, .322f + lineZ + microStroke * .007f)
-                    : new Vector3(.136f + reach * .115f, 1.196f + .115f * reach, .318f + .135f * reach);
-                // IndicateBoard rolls thumb UP (+72 deg) into a graceful open-palm Vietnamese nurse gesture toward BOARD!
-                float rightWristTilt = writing ? 36f : (action == LanDeskAction.IndicateBoard ? Mathf.Lerp(8f, 74f, reach) : 8f);
-                SetDeskArm("Right", .17f, rightWrist, wristTiltDeg: rightWristTilt);
+                    : new Vector3(.136f - .012f * prepare + .142f * reach + .043f * back,
+                        1.184f + .092f * lift + .024f * reach, .318f - .014f * prepare + .134f * reach + .042f * back);
+                float rightWristTilt = writing ? 36f : 8f + 46f * palmOpen + 5f * back;
+                SetDeskArm("Right", .17f, rightWrist, wristTiltDeg: rightWristTilt, indicated: reach, penGrip: writing);
 
                 // Pose ALL 30 finger bones anatomically (eliminates splayed flat claw hands!)
-                PoseLanHandFingers("Left", writing ? 0 : 1, 0f);
+                PoseLanHandFingers("Left", 0, support + .14f * breath);
                 if (writing)
                     PoseLanHandFingers("Right", 2, microStroke); // Dynamic tripod pen grip!
                 else if (action == LanDeskAction.IndicateBoard)
-                    PoseLanHandFingers("Right", 3, reach);       // Restrained open-palm nurse gesture toward BOARD!
+                    PoseLanHandFingers("Right", 3, palmOpen);
                 else
                     PoseLanHandFingers("Right", 1, breath * 0.25f); // Soft relaxed listening hand beside ledger!
+
+                LandFingerPads("Left", -.17f, 1f);
+                if (!writing) LandFingerPads("Right", .17f, 1f - lift);
 
                 // Lock ballpoint pen nib right under posed RightHandIndex3 fingertip, rising cleanly ~54 deg above her index-thumb web
                 // so the gleaming navy barrel & brass clip are clearly visible from across the reception glass!
@@ -245,6 +290,14 @@ namespace CTCC.Editor
             }
 
             var clip = new AnimationClip { name = name, frameRate = 30 };
+            foreach (var skin in rig.GetComponentsInChildren<SkinnedMeshRenderer>(true))
+            {
+                if (skin.sharedMesh == null || skin.sharedMesh.GetBlendShapeIndex("Desk_ReachFold") < 0) continue;
+                var binding = EditorCurveBinding.FloatCurve(AnimationUtility.CalculateTransformPath(skin.transform, rig.transform),
+                    typeof(SkinnedMeshRenderer), "blendShape.Desk_ReachFold");
+                AnimationUtility.SetEditorCurve(clip, binding, board ? new AnimationCurve(sleeveTension.ToArray())
+                    : AnimationCurve.Constant(0f, duration, 0f));
+            }
             foreach (var entry in positions)
             {
                 string path = AnimationUtility.CalculateTransformPath(entry.Key, rig.transform);
@@ -273,7 +326,38 @@ namespace CTCC.Editor
             Object.DestroyImmediate(clip);
             return stored;
 
-            void SetDeskArm(string side, float outward, Vector3 end, float wristTiltDeg = 0f)
+            void SetDeskArm(string side, float outward, Vector3 end, float wristTiltDeg, float indicated = 0f, bool penGrip = false)
+            {
+                PositionWrist(side, outward, end);
+                var hand = Bone(side + "Hand");
+                var palmDirection = new Vector3(outward * -.26f + .40f * indicated, penGrip ? -.22f : -.065f + .075f * indicated, 1f);
+                if (indicated > 0f)
+                {
+                    var forearmDirection = (hand.position - Bone(side + "ForeArm").position).normalized;
+                    palmDirection = Vector3.Slerp(palmDirection.normalized, forearmDirection, .52f * indicated);
+                }
+                OrientPalm(side, outward, wristTiltDeg, hand, palmDirection.normalized);
+            }
+
+            void LandFingerPads(string side, float outward, float contact)
+            {
+                if (contact <= 0f) return;
+                var hand = Bone(side + "Hand");
+                float lowest = float.PositiveInfinity;
+                foreach (string finger in new[] { "Index", "Middle", "Ring", "Pinky" })
+                {
+                    var dip = Bone(side + "Hand" + finger + "3");
+                    var pad = dip.position + (dip.position - dip.parent.position) * .66f;
+                    lowest = Mathf.Min(lowest, pad.y - .0032f);
+                }
+                var orientation = hand.rotation;
+                // Move by the support correction measured at rest, fading out on lift.
+                float correction = Mathf.Clamp(1.168f - lowest, -.032f, .032f);
+                PositionWrist(side, outward, hand.position + Vector3.up * (correction * contact));
+                hand.rotation = orientation;
+            }
+
+            void PositionWrist(string side, float outward, Vector3 end)
             {
                 Transform arm = Bone(side + "Arm");
                 Transform elbow = Bone(side + "ForeArm");
@@ -287,9 +371,12 @@ namespace CTCC.Editor
                 Vector3 joint = arm.position + direction * projection + bend * Mathf.Sqrt(Mathf.Max(0f, upper * upper - projection * projection));
                 AimAlong(arm, elbow, joint - arm.position);
                 AimAlong(elbow, hand, end - elbow.position);
+            }
+
+            void OrientPalm(string side, float outward, float wristTiltDeg, Transform hand, Vector3 aimDir)
+            {
                 if (bones.TryGetValue("mixamorig:" + side + "HandMiddle1", out var palm))
                 {
-                    Vector3 aimDir = new Vector3(outward * -.26f, -.22f, 1f).normalized;
                     AimAlong(hand, palm, aimDir);
                     // Pronate wrist gently palm-down toward desk ledger using Index1 -> Pinky1 span, then apply natural radial/supination tilt!
                     if (bones.TryGetValue("mixamorig:" + side + "HandIndex1", out var idx) &&
@@ -365,18 +452,18 @@ namespace CTCC.Editor
                 {
                     // Graceful restrained open-palm gesture toward BOARD (opens smoothly as reach -> 1)
                     float open = Mathf.Clamp01(param);
-                    CurlThumb(adduct: Mathf.Lerp(-12f, -4f, open), flex1: Mathf.Lerp(14f, 6f, open), flex2: 10f, flex3: 6f);
-                    CurlChain("Index", Mathf.Lerp(24f, 10f, open), Mathf.Lerp(24f, 12f, open), Mathf.Lerp(14f, 8f, open), -3f * open);
-                    CurlChain("Middle", Mathf.Lerp(28f, 12f, open), Mathf.Lerp(28f, 14f, open), Mathf.Lerp(16f, 8f, open), 0f);
-                    CurlChain("Ring", Mathf.Lerp(34f, 18f, open), Mathf.Lerp(34f, 18f, open), Mathf.Lerp(20f, 12f, open), 3f * open);
-                    CurlChain("Pinky", Mathf.Lerp(40f, 24f, open), Mathf.Lerp(40f, 22f, open), Mathf.Lerp(24f, 14f, open), 5f * open);
+                    CurlThumb(adduct: Mathf.Lerp(-7f, -4f, open), flex1: Mathf.Lerp(8f, 6f, open), flex2: 8f, flex3: 5f);
+                    CurlChain("Index", Mathf.Lerp(8f, 2f, open), Mathf.Lerp(8f, 4f, open), 5f, -2f - 2f * open);
+                    CurlChain("Middle", Mathf.Lerp(11f, 6f, open), Mathf.Lerp(11f, 7f, open), 6f);
+                    CurlChain("Ring", 14f, Mathf.Lerp(15f, 12f, open), 7f, 2f + open);
+                    CurlChain("Pinky", 18f, Mathf.Lerp(18f, 17f, open), 10f, 4f + open);
                 }
                 else if (mode == 0)
                 {
                     // Left hand calmly resting flat-arched above left ledger page (zero clipping into book!)
                     CurlThumb(adduct: -8f, flex1: 8f, flex2: 8f, flex3: 5f);
-                    CurlChain("Index", 10f, 12f, 6f, -2f);
-                    CurlChain("Middle", 13f, 14f, 8f, 0f);
+                    CurlChain("Index", 10f - 4f * param, 12f - 5f * param, 6f, -2f);
+                    CurlChain("Middle", 13f - 3f * param, 14f - 3f * param, 8f, 0f);
                     CurlChain("Ring", 16f, 18f, 10f, 2f);
                     CurlChain("Pinky", 20f, 22f, 12f, 4f);
                 }
@@ -384,11 +471,11 @@ namespace CTCC.Editor
                 {
                     // Relaxed natural listening hand resting cleanly above ledger edge
                     float b = param * 2.5f;
-                    CurlThumb(adduct: -10f, flex1: 10f, flex2: 10f, flex3: 6f);
-                    CurlChain("Index", 14f + b, 15f, 8f, -2f);
-                    CurlChain("Middle", 18f + b, 18f, 10f, 0f);
-                    CurlChain("Ring", 22f + b, 22f, 12f, 3f);
-                    CurlChain("Pinky", 26f + b, 26f, 14f, 5f);
+                    CurlThumb(adduct: -7f, flex1: 8f, flex2: 8f, flex3: 5f);
+                    CurlChain("Index", 8f + b, 8f, 5f, -2f);
+                    CurlChain("Middle", 11f + b, 11f, 6f, 0f);
+                    CurlChain("Ring", 14f + b, 15f, 7f, 2f);
+                    CurlChain("Pinky", 18f + b, 18f, 10f, 4f);
                 }
             }
 
@@ -396,10 +483,41 @@ namespace CTCC.Editor
             {
                 bool constant = keys.All(k => Mathf.Abs(k.value - keys[0].value) < .00002f);
                 var curve = constant ? AnimationCurve.Constant(0f, duration, keys[0].value)
-                    : new AnimationCurve(keys.ToArray());
+                    : new AnimationCurve(ReduceCurve(keys, attribute.Contains("Position", StringComparison.Ordinal)
+                        ? .00021f : .00037f).ToArray());
                 for (int k = 0; k < curve.length; k++)
                     curve.SmoothTangents(k, 0f);
                 AnimationUtility.SetEditorCurve(clip, EditorCurveBinding.FloatCurve(path, typeof(Transform), attribute), curve);
+            }
+        }
+
+        private static List<Keyframe> ReduceCurve(List<Keyframe> keys, float tolerance)
+        {
+            var result = new List<Keyframe> { keys[0] };
+            AddSegment(0, keys.Count - 1);
+            return result;
+
+            void AddSegment(int first, int last)
+            {
+                var a = keys[first];
+                var b = keys[last];
+                int split = -1;
+                float error = tolerance;
+                for (int i = first + 1; i < last; i++)
+                {
+                    var k = keys[i];
+                    float residual = Mathf.Abs(k.value - Mathf.LerpUnclamped(a.value, b.value, (k.time-a.time)/(b.time-a.time)));
+                    if (residual <= error) continue;
+                    error = residual;
+                    split = i;
+                }
+                if (split < 0)
+                {
+                    result.Add(b);
+                    return;
+                }
+                AddSegment(first, split);
+                AddSegment(split, last);
             }
         }
 

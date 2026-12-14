@@ -2,7 +2,7 @@
 
 19/11/2026 · `M0R-0.2.0-26e052568278` · Unity 6.3 LTS `6000.3.28f1` · URP 17.3 · Blender 4.5.10 LTS · Windows x64
 
-[Điều khiển và dự án Unity](../../README.md) · [Production Database](../07_Production_Database.xlsx) · [Register nghiên cứu V/I/F/U](research.md)
+[Điều khiển và dự án Unity](../../README.md) · [Production Database](../Core/07_Production_Database.xlsx) · [Register nghiên cứu V/I/F/U](research.md)
 
 Gói bản dựng M0-R đã kiểm nằm tại `output/CaTrucCuoiCung-M0R-Windows.zip` trên máy phát triển (`196.698.385 bytes`, 178 tệp, `testzip() = None`). Giải nén cả gói và mở `CaTrucCuoiCung.exe`. SHA-256 của ZIP là `b9853de07c4bbcc1d35b32b2e6848ea3a1600ab0b5512182ac149ac43789651a`.
 

@@ -326,6 +326,8 @@ namespace CTCC
                 candidate.Remember("CH01-T03");
                 // Director's Cut v2.0 (DEC-V37-AN01-02): Lan's multi-shot RPG talk scene is retired;
                 // her single haunting encounter & Empty Chair Twist resolve atomically inside AN01 Act 1!
+                // Minh places both hands on the 2012 reception ledger, stowing any held 2012 item before entering 2005 Layer B.
+                InventoryService.UnequipAll(candidate);
                 candidate.Remember("CH01-LAN-NOTICED");
                 candidate.Remember("CH01-T04");
                 next = candidate;
@@ -439,6 +441,32 @@ namespace CTCC
 
         public bool CanRevise => State.Happened("CH01-T05") &&
             (State.chapter == "CH02" || State.layer == Reality.B && !State.Happened("CH01-T08"));
+
+        internal Task<CommitResult> CompareHandoverAsync(string source, int index)
+        {
+            if (!HandoverReview.InWard(State) || !HandoverReview.CanRead(State, source))
+                return Task.FromResult(CommitResult.PadRequired);
+            var fields = HandoverReview.Fields(source);
+            if (index < 0 || index >= fields.Length || !fields[index].Answers)
+                return Task.FromResult(CommitResult.PadRequired);
+            string id = HandoverReview.Compared(source);
+            var proposed = PrepareRecord(id, null);
+            return proposed == null ? Task.FromResult(CommitResult.Applied) : reality.CommitEvidenceAsync(proposed);
+        }
+
+        internal Task<CommitResult> KeepHandoverQuestionAsync(string topic, int revision, Vector3 feet)
+        {
+            if (!HandoverReview.InWard(State) || !GateService.G01(State) || revision != State.f101.revision ||
+                !HandoverReview.Available(State, topic) || !reality.AtRequiredPlace(feet, RealityTransaction.ReceptionDesk))
+                return Task.FromResult(CommitResult.PadRequired);
+            if (HandoverReview.Choice(State) == topic) return Task.FromResult(CommitResult.Applied);
+            var next = State.Copy();
+            // Only the selected reminder is replaceable. Preserve older revisions and once events.
+            string key = HandoverReview.ChoiceKey(next);
+            next.events.RemoveAll(e => e.StartsWith(key, StringComparison.Ordinal));
+            next.Remember(key + topic);
+            return reality.CommitEvidenceAsync(next);
+        }
 
         public CommitResult Observe(string id, Vector3 feet, string location = null, ObservationStage stage = ObservationStage.Examined)
         {

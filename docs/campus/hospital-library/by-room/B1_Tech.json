@@ -1,6 +1,6 @@
 {
   "roomType": "B1_Tech",
-  "itemCount": 16,
+  "itemCount": 21,
   "presetCount": 0,
   "recommendedPresets": [],
   "items": [
@@ -487,6 +487,212 @@
       "triangleCount": 252,
       "sourceBlend": "ArtSource/Blender/CTCC_ENV_EnamelSignPlate.blend",
       "generatorScript": "tools/blender_assets/build_architecture.py"
+    },
+    {
+      "libId": "LIB-MEP-034",
+      "categoryCode": "LIB-MEP",
+      "categoryFolder": "04_MEP_Signage_Safety",
+      "subFamilyCode": "04A",
+      "subFamilyFolder": "04A_Medical_Gas_And_Power",
+      "subFamilyViName": "Khí y tế, Điện nguồn & Máng cáp",
+      "subFamilyEnName": "Medical Gas Headwalls & Electrical",
+      "viName": "Hộp van khóa khí y tế tầng (ZVB — O2/Hút/Khí nén) kèm đồng hồ áp suất",
+      "enName": "Floor Medical Gas Zone Valve Box (ZVB) w/ Break-Glass & Gauges",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_MainBlockClinical",
+      "subPart": "MedGasZoneValveBox",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_MainBlockClinical.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04A_Medical_Gas_And_Power/LIB-MEP-034_MedGasZoneValveBox.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-MEP-034.png",
+      "mountType": "Wall",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Corridor",
+        "NurseStation",
+        "ER_Trauma",
+        "B1_Tech"
+      ],
+      "researchRefs": [
+        "R98"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Chuẩn TCVN 8022-1:2009 / ISO 7396-1: 3 van cầu O2/VAC/AIR có kính đập khẩn cấp và cụm báo động áp suất.",
+      "measuredSizeMeters": [
+        0.56,
+        0.9,
+        0.17
+      ],
+      "triangleCount": 2464,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockClinical.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
+    },
+    {
+      "libId": "LIB-MEP-035",
+      "categoryCode": "LIB-MEP",
+      "categoryFolder": "04_MEP_Signage_Safety",
+      "subFamilyCode": "04C",
+      "subFamilyFolder": "04C_Fire_Safety_And_PA",
+      "subFamilyViName": "PCCC, Thoát hiểm & Loa phát thanh",
+      "subFamilyEnName": "Fire Safety, Exit & PA Audio",
+      "viName": "Đèn chiếu sáng sự cố hai mắt ếch gắn tường thoát hiểm (TCVN 2622)",
+      "enName": "Twin-Spot Emergency Exit Floodlight (Frog-Eye)",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_MainBlockInfra",
+      "subPart": "EmergencyTwinSpotLight",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_MainBlockInfra.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04C_Fire_Safety_And_PA/LIB-MEP-035_EmergencyTwinSpotLight.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-MEP-035.png",
+      "mountType": "Wall",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Corridor",
+        "Reception",
+        "B1_Tech",
+        "B1_Morgue",
+        "ER_Trauma"
+      ],
+      "researchRefs": [
+        "R100"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Đèn tích điện 2 bóng chiếu sáng cầu thang, nút giao hành lang và cửa thoát hiểm khi mất điện lưới.",
+      "measuredSizeMeters": [
+        0.313,
+        0.307,
+        0.119
+      ],
+      "triangleCount": 584,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockInfra.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
+    },
+    {
+      "libId": "LIB-MEP-037",
+      "categoryCode": "LIB-MEP",
+      "categoryFolder": "04_MEP_Signage_Safety",
+      "subFamilyCode": "04A",
+      "subFamilyFolder": "04A_Medical_Gas_And_Power",
+      "subFamilyViName": "Khí y tế, Điện nguồn & Máng cáp",
+      "subFamilyEnName": "Medical Gas Headwalls & Electrical",
+      "viName": "Tủ điện phân phối tầng (Lưới / Máy phát ưu tiên K-A)",
+      "enName": "Floor Electrical Distribution Panel Box (Mains/Generator)",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_MainBlockInfra",
+      "subPart": "FloorDistPanelBox",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_MainBlockInfra.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04A_Medical_Gas_And_Power/LIB-MEP-037_FloorDistPanelBox.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-MEP-037.png",
+      "mountType": "Wall",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Corridor",
+        "B1_Tech",
+        "Storage"
+      ],
+      "researchRefs": [
+        "R100"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Gồm đèn báo 3 pha, đồng hồ Volt/Ampe, khóa tay gạt và tem cảnh báo điện giật.",
+      "measuredSizeMeters": [
+        0.56,
+        1.41,
+        0.21
+      ],
+      "triangleCount": 578,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockInfra.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
+    },
+    {
+      "libId": "LIB-MEP-038",
+      "categoryCode": "LIB-MEP",
+      "categoryFolder": "04_MEP_Signage_Safety",
+      "subFamilyCode": "04A",
+      "subFamilyFolder": "04A_Medical_Gas_And_Power",
+      "subFamilyViName": "Khí y tế, Điện nguồn & Máng cáp",
+      "subFamilyEnName": "Medical Gas Headwalls & Electrical",
+      "viName": "Tuyến ống đồng khí y tế sơn màu chuẩn chạy nổi hành lang (O2/VAC/AIR)",
+      "enName": "Color-Coded Overhead Medical Gas Copper Pipe Run (O2/VAC/AIR)",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_MainBlockInfra",
+      "subPart": "OverheadMedGasPipeRun",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_MainBlockInfra.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04A_Medical_Gas_And_Power/LIB-MEP-038_OverheadMedGasPipeRun.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-MEP-038.png",
+      "mountType": "Ceiling",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Corridor",
+        "B1_Tech",
+        "ER_Trauma"
+      ],
+      "researchRefs": [
+        "R98"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Mô-đun dài 3,0 m sơn mã màu TCVN 8022-1: Trắng-O2, Vàng-Hút, Đen/Trắng-Khí nén.",
+      "measuredSizeMeters": [
+        3.6,
+        0.24,
+        0.28
+      ],
+      "triangleCount": 1022,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockInfra.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
+    },
+    {
+      "libId": "LIB-MEP-039",
+      "categoryCode": "LIB-MEP",
+      "categoryFolder": "04_MEP_Signage_Safety",
+      "subFamilyCode": "04B",
+      "subFamilyFolder": "04B_HVAC_Lighting_And_Plumbing",
+      "subFamilyViName": "Điều hòa, Chiếu sáng, Quạt & Bơm",
+      "subFamilyEnName": "HVAC, Lighting, Fans & Pumps",
+      "viName": "Quạt hút thông gió áp lực âm cho WC, Phòng Đồ bẩn & Nhà xác",
+      "enName": "Negative-Pressure Wall Exhaust Fan Box w/ Louvers",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_MainBlockInfra",
+      "subPart": "WallExhaustFanBox",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_MainBlockInfra.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04B_HVAC_Lighting_And_Plumbing/LIB-MEP-039_WallExhaustFanBox.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-MEP-039.png",
+      "mountType": "Wall",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "WC",
+        "SluiceUtility",
+        "InjectionRoom",
+        "B1_Morgue",
+        "B1_Tech"
+      ],
+      "researchRefs": [
+        "R95",
+        "R99"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Kiểm soát mùi & thông gió áp lực âm bắt buộc ở khu bẩn/WC theo TCVN 4470:2012.",
+      "measuredSizeMeters": [
+        0.36,
+        0.36,
+        0.105
+      ],
+      "triangleCount": 916,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockInfra.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
     },
     {
       "libId": "LIB-ADMN-023",

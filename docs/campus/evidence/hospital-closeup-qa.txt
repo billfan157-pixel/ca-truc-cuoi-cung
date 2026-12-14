@@ -1,0 +1,44 @@
+Chi tiết nội thất An Sinh · DEC-WORLD-10 / TASK030-N · 08/12/2026
+
+Định danh bản kiểm
+HEAD lúc làm ae9ae4ec673565688a5e06df9ccc8ab275704ad9
+Unity 6000.3.28f1 · Windows x64 · Direct3D12 · Medium
+SHA-256 bản trước của Campus_Interiors 5ee915fca1e8a8e1bf3b275c646fe66cdbc4bbc51bbc98f816c0529dbf2d65fa
+SHA-256 cảnh Campus_Interiors eb5e28ce91f60e280266229610902648ac8ec15b08cfc74c19fef0bf068499cf
+SHA-256 cảnh LOC02_Reception d10f206f0374da13f1df565e1705d92f632b1b4d739e9af97ee2148494752eb9
+SHA-256 TileGeometry.asset c31f5f82ca899162f9d00756c1343675b35828791ec349f7e6195f1baf94e205
+SHA-256 dữ liệu Windows sharedassets0.assets 0ac381a69e98df0590309fd7c5739ae9ef75b8ddd4ae8b66905f31e0445c2b96
+SHA-256 dữ liệu Windows level8 d6719e97f99aeadcfb9181f78876964e2c48e7c915e4c20a60f056ca03768207
+SHA-256 Assembly-CSharp.dll e8c96aed41bf1d1b7614e772825d7adc73891b4f281864389eb74703063fdb17 (cùng assembly với bản đối chiếu)
+
+WORLD-CLOSEUP-Q01 · Ảnh và hình học
+48 vị trí dùng 7 lưới. Gồm 20 bộ ga gối và chăn, 3 ga cáng, 8 hộp công tắc và 17 phễu sàn.
+Cảnh lưu có MeshFilter và MeshRenderer tại cả 48 vị trí. Unity dựng lại 7 lưới với kiểm tra đỉnh hữu hạn.
+32 cặp ảnh Player 1920 × 1080. Mỗi cặp giữ vị trí máy, hướng nhìn, FOV, lớp và trạng thái đèn pin.
+Soi trực quan 16 góc × 2 lớp ở K-A, K-B, K-C, K-D, K-E, K-F, B1 và dưới mái đón.
+B thấy rõ ga đã soạn và nếp chăn. R hiện vật liệu xỉn và vết tích sử dụng ở các góc có chiếu đèn.
+Ảnh đối chiếu và ảnh R/B lưu cùng thư mục.
+
+WORLD-CLOSEUP-Q02 · Mặt bằng và hồi quy
+CTCC_HOSPITAL_DIMENSIONS passed=72 failed=0
+CTCC_GI_PROBES_BAKE okR=True (148,8s, 558 probes) okB=True (118,1s, 558 probes)
+CTCC_OCCLUSION_BAKE success=True activeScene=AnSinh_Bootstrap loadedScenes=9
+CTCC_SCENE additive-8regions 5072 paired finishes, 2700 static objects
+CTCC_INTERIOR_ROUTE R PASS P102 lối tới giữa buồng, 1.20 m
+CTCC_INTERIOR_ROUTE R PASS P102 lối giữa hai dãy, 2.80 m
+CTCC_INTERIOR_ROUTE R P102 beds=6 thresholdSupport=18/18
+CTCC_INTERIOR_ROUTE B PASS P102 lối tới giữa buồng, 1.20 m
+CTCC_INTERIOR_ROUTE B PASS P102 lối giữa hai dãy, 2.80 m
+CTCC_INTERIOR_ROUTE B P102 beds=6 thresholdSupport=18/18
+CTCC_INTERIOR_CHECK PASS assets=15 fixed=47 B=32 solidColliders=17
+QA Windows trong cửa sổ game RESULT=PASS · 48 dòng nhóm PASS.
+Lượt chạy ẩn dừng vì Renderer.isVisible của Lan ở LOD0 là false. Cửa sổ game đã qua cả ba LOD.
+Lượt QA cửa sổ đầu gặp SaveUnavailable lúc khôi phục P2. Lượt chạy lại dùng thư mục save tạm riêng.
+Lượt chạy lại đã qua. Lượt trước gặp khóa tệp lúc khôi phục P2.
+
+WORLD-CLOSEUP-Q03 · Hiệu năng
+Benchmark trên cùng máy với D3D12 Medium và probe kép. Bản trước và bản sau đều đạt trạng thái cuối của tuyến.
+Hai lượt đo chạy ở cửa sổ ẩn. Chưa có kết quả đối chứng FPS khi trình bày khung hình trong phiên riêng.
+
+Trạng thái nghiệm thu
+Bản dựng và bằng chứng kiểm kỹ thuật đã có. Đo FPS độc lập, TASK010 và thẩm định chuyên gia TASK026–028 còn mở.

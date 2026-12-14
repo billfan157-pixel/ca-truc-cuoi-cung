@@ -1,9 +1,49 @@
 {
   "roomType": "BriefingHall",
-  "itemCount": 11,
+  "itemCount": 17,
   "presetCount": 0,
   "recommendedPresets": [],
   "items": [
+    {
+      "libId": "LIB-CLIN-034",
+      "categoryCode": "LIB-CLIN",
+      "categoryFolder": "02_Clinical_Equipment",
+      "subFamilyCode": "02A",
+      "subFamilyFolder": "02A_Radiology_And_Darkroom",
+      "subFamilyViName": "Chẩn đoán hình ảnh & Buồng tối",
+      "subFamilyEnName": "Radiology, X-Ray & Darkroom",
+      "viName": "Hộp đèn đọc phim X-Quang 4 khoang gắn tường phòng giao ban",
+      "enName": "4-Bay Wall-Mounted Clinical Briefing X-Ray Viewbox",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_MainBlockClinical",
+      "subPart": "FourBayXRayViewbox",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_MainBlockClinical.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/02_Clinical_Equipment/02A_Radiology_And_Darkroom/LIB-CLIN-034_FourBayXRayViewbox.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-CLIN-034.png",
+      "mountType": "Wall",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "BriefingHall",
+        "DoctorOffice",
+        "XRay"
+      ],
+      "researchRefs": [
+        "R96"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Kẹp 4 phim X-Quang phổi & chấn thương chiếu sáng nền phục vụ giao ban chuyên môn sáng.",
+      "measuredSizeMeters": [
+        1.54,
+        0.56,
+        0.138
+      ],
+      "triangleCount": 1300,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockClinical.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
+    },
     {
       "libId": "LIB-MEP-008",
       "categoryCode": "LIB-MEP",
@@ -259,6 +299,131 @@
       "generatorScript": "tools/blender_assets/build_props.py"
     },
     {
+      "libId": "LIB-MEP-044",
+      "categoryCode": "LIB-MEP",
+      "categoryFolder": "04_MEP_Signage_Safety",
+      "subFamilyCode": "04B",
+      "subFamilyFolder": "04B_HVAC_Lighting_And_Plumbing",
+      "subFamilyViName": "Điều hòa, Chiếu sáng, Quạt & Bơm",
+      "subFamilyEnName": "HVAC, Lighting, Fans & Pumps",
+      "viName": "Hộp số quạt trần 5 nấc gắn tường & ống gen điện nổi",
+      "enName": "Wall-Mounted 5-Speed Ceiling Fan Regulator Box & Conduit",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_VN2005WardLife",
+      "subPart": "CeilingFanRegulatorBox",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_VN2005WardLife.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04B_HVAC_Lighting_And_Plumbing/LIB-MEP-044_CeilingFanRegulatorBox.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-MEP-044.png",
+      "mountType": "Wall",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward",
+        "Clinic",
+        "Reception",
+        "BriefingHall",
+        "Corridor"
+      ],
+      "researchRefs": [
+        "R105",
+        "R107"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Hộp số quạt trần cơ 5 số mặt chia vạch gắn ngang tầm công tắc tường (+1,38 m).",
+      "measuredSizeMeters": [
+        0.363,
+        1.133,
+        0.102
+      ],
+      "triangleCount": 1062,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005WardLife.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
+    },
+    {
+      "libId": "LIB-MEP-046",
+      "categoryCode": "LIB-MEP",
+      "categoryFolder": "04_MEP_Signage_Safety",
+      "subFamilyCode": "04D",
+      "subFamilyFolder": "04D_Signage_Posters_And_Clocks",
+      "subFamilyViName": "Áp phích BYT, Biển hiệu & Đồng hồ",
+      "subFamilyEnName": "MOH Posters, Wayfinding & Clocks",
+      "viName": "Bảng khẩu hiệu đỏ chữ vàng \"LƯƠNG Y NHƯ TỪ MẪU\"",
+      "enName": "Red-and-Gold Hospital Slogan Banner: Luong Y Nhu Tu Mau",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_VN2005ArchSignage",
+      "subPart": "RedSloganBannerLuongY",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_VN2005ArchSignage.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04D_Signage_Posters_And_Clocks/LIB-MEP-046_RedSloganBannerLuongY.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-MEP-046.png",
+      "mountType": "Wall",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Reception",
+        "NurseStation",
+        "BriefingHall",
+        "AdminOffice"
+      ],
+      "researchRefs": [
+        "R106"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Khẩu hiệu trung tâm truyền thống ngành Y tế Việt Nam, khung viền vàng đặt tại sảnh khám, trạm trực và hội trường.",
+      "measuredSizeMeters": [
+        2.75,
+        0.66,
+        0.059
+      ],
+      "triangleCount": 542,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005ArchSignage.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
+    },
+    {
+      "libId": "LIB-MEP-048",
+      "categoryCode": "LIB-MEP",
+      "categoryFolder": "04_MEP_Signage_Safety",
+      "subFamilyCode": "04D",
+      "subFamilyFolder": "04D_Signage_Posters_And_Clocks",
+      "subFamilyViName": "Áp phích BYT, Biển hiệu & Đồng hồ",
+      "subFamilyEnName": "MOH Posters, Wayfinding & Clocks",
+      "viName": "Bảng khung gỗ \"12 ĐIỀU Y ĐỨC\" (QĐ 2088/BYT-QĐ)",
+      "enName": "Framed 12 Principles of Vietnamese Medical Ethics Board (1996)",
+      "era": "1996-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_VN2005ArchSignage",
+      "subPart": "TwelveMedicalEthicsBoard",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_VN2005ArchSignage.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04D_Signage_Posters_And_Clocks/LIB-MEP-048_TwelveMedicalEthicsBoard.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-MEP-048.png",
+      "mountType": "Wall",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Reception",
+        "NurseStation",
+        "BriefingHall",
+        "AdminOffice"
+      ],
+      "researchRefs": [
+        "R106"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Đầy đủ 12 Điều Y Đức ban hành kèm QĐ 2088/BYT-QĐ (06/11/1996), in sắc nét 2048px.",
+      "measuredSizeMeters": [
+        1.02,
+        1.34,
+        0.056
+      ],
+      "triangleCount": 542,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005ArchSignage.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
+    },
+    {
       "libId": "LIB-ADMN-024",
       "categoryCode": "LIB-ADMN",
       "categoryFolder": "05_Admin_Archive_Office",
@@ -451,6 +616,86 @@
       "triangleCount": 2052,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_WardLife.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
+    },
+    {
+      "libId": "LIB-ADMN-031",
+      "categoryCode": "LIB-ADMN",
+      "categoryFolder": "05_Admin_Archive_Office",
+      "subFamilyCode": "05A",
+      "subFamilyFolder": "05A_Reception_And_Information",
+      "subFamilyViName": "Quầy tiếp đón, Ghế chờ & Thông tin",
+      "subFamilyEnName": "Reception Counters, Waiting & Info",
+      "viName": "Bảng phân công trực chuyên môn & theo dõi bệnh nhân nặng khoa Nội",
+      "enName": "Ward Shift Duty Roster & Critical Patient Status Board",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_MainBlockInfra",
+      "subPart": "WardDutyRosterBoard",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_MainBlockInfra.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/05_Admin_Archive_Office/05A_Reception_And_Information/LIB-ADMN-031_WardDutyRosterBoard.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ADMN-031.png",
+      "mountType": "Wall",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "NurseStation",
+        "DoctorOffice",
+        "BriefingHall"
+      ],
+      "researchRefs": [
+        "R96"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Phân công bác sĩ trực 1/2, điều dưỡng trực, danh mục giường nặng — 100% phi spoiler.",
+      "measuredSizeMeters": [
+        0.9,
+        0.719,
+        0.07
+      ],
+      "triangleCount": 274,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockInfra.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
+    },
+    {
+      "libId": "LIB-ADMN-035",
+      "categoryCode": "LIB-ADMN",
+      "categoryFolder": "05_Admin_Archive_Office",
+      "subFamilyCode": "05B",
+      "subFamilyFolder": "05B_Desks_Seating_And_Offices",
+      "subFamilyViName": "Bàn ghế làm việc & Văn phòng",
+      "subFamilyEnName": "Office Desks, Seating & Cabinets",
+      "viName": "Bộ ấm chén sứ hoa xanh tiếp khách, hộp chè & lọ hoa bàn Giám đốc/Hội trường",
+      "enName": "Vietnamese Floral Porcelain Guest Tea Set & Table Vase",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_VN2005ClinicalOffice",
+      "subPart": "CeramicTeaSetGuestTable",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_VN2005ClinicalOffice.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/05_Admin_Archive_Office/05B_Desks_Seating_And_Offices/LIB-ADMN-035_CeramicTeaSetGuestTable.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ADMN-035.png",
+      "mountType": "Tabletop",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "DirectorOffice",
+        "BriefingHall",
+        "AdminOffice"
+      ],
+      "researchRefs": [
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Khay gỗ, ấm tích 6 chén sứ hoa văn xanh cổ điển, hộp chè và lọ hoa bàn tiếp khách lãnh đạo.",
+      "measuredSizeMeters": [
+        0.5,
+        0.255,
+        0.322
+      ],
+      "triangleCount": 1444,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005ClinicalOffice.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "roomType": "Pharmacy",
-  "itemCount": 4,
+  "itemCount": 5,
   "presetCount": 0,
   "recommendedPresets": [],
   "items": [
@@ -84,6 +84,48 @@
       "triangleCount": 15444,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_PROP_PharmacyCounter.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_campus_v2_equipment.py"
+    },
+    {
+      "libId": "LIB-CLIN-036",
+      "categoryCode": "LIB-CLIN",
+      "categoryFolder": "02_Clinical_Equipment",
+      "subFamilyCode": "02E",
+      "subFamilyFolder": "02E_Laboratory_And_Pharmacy",
+      "subFamilyViName": "Xét nghiệm & Dược phẩm",
+      "subFamilyEnName": "Clinical Laboratory & Pharmacy",
+      "viName": "Tủ thuốc kính gỗ sơn xanh bạc hà kiểu bệnh viện Việt Nam 2005",
+      "enName": "Vietnamese Mint-Painted Wood & Glass Medicine Cabinet",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_VN2005ClinicalOffice",
+      "subPart": "VietnameseWoodMedicineCabinet",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_VN2005ClinicalOffice.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/02_Clinical_Equipment/02E_Laboratory_And_Pharmacy/LIB-CLIN-036_VietnameseWoodMedicineCabinet.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-CLIN-036.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "SolidBox",
+      "recommendedClearanceM": 0.8,
+      "roomTypes": [
+        "Clinic",
+        "NurseStation",
+        "Pharmacy",
+        "InjectionRoom",
+        "ER_Trauma"
+      ],
+      "researchRefs": [
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Tủ 2 tầng cánh kính chia ô trên, ngăn gỗ sơn bạc hà dưới xếp đầy chai lọ thuốc màu hổ phách.",
+      "measuredSizeMeters": [
+        0.9,
+        1.683,
+        0.446
+      ],
+      "triangleCount": 3196,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005ClinicalOffice.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
     },
     {
       "libId": "LIB-SERV-007",

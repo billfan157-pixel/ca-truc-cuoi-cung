@@ -137,8 +137,10 @@ namespace CTCC.Editor
             mistShape.scale = new Vector3(13.2f, .28f, 12.6f);
             var rainLoop = region.roomLoops.Single(loop => loop.source.name == "Loop · Rain");
             rainLoop.source.transform.position = new Vector3(3.2f, 1.7f, -14.1f);
-            rainLoop.source.minDistance = 3.0f;
-            rainLoop.level = .70f;
+            rainLoop.source.minDistance = 2.6f;
+            rainLoop.source.maxDistance = 22.0f;
+            EnvironmentalAudio.ApplyNaturalRolloff(rainLoop.source);
+            rainLoop.level = 0.46f;
             TuneDecal(region, "CourtyardPuddle_1", .76f, 13f);
             TuneDecal(region, "CourtyardPuddle_2", .71f, 13f);
             TuneDecal(region, "ApproachPuddle", .74f, 11f);
@@ -157,7 +159,10 @@ namespace CTCC.Editor
             var prop = WorkingProp(region, "CTCC_PROP_ReceptionProps", "CTCC_PROP_ReceptionWorking", true, castShadows: true);
             region.receptionHandset = Named(prop, "Handset");
             region.receptionDeskPen = prop.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "DeskPen");
-            Bounds ledger = Named(prop, "DutyLedger").GetComponent<Renderer>().bounds;
+            var dutyLedgerTf = Named(prop, "DutyLedger");
+            region.receptionDutyLedger = dutyLedgerTf;
+            Bounds ledger = dutyLedgerTf.GetComponent<Renderer>().bounds;
+            MountDutyLedgerReadablePages(region, dutyLedgerTf, ledger);
             Contact(Target(region, "AN01"), new Vector3(ledger.max.x - .035f, ledger.max.y + .02f, ledger.center.z));
             MountAn01TurningPage(region, prop, ledger);
             MountAn01GlassHand(region);
@@ -191,6 +196,7 @@ namespace CTCC.Editor
             }
             region.lanVoiceAnchor.minDistance = 1.35f;
             region.lanVoiceAnchor.maxDistance = 11f;
+            EnvironmentalAudio.ApplyNaturalRolloff(region.lanVoiceAnchor);
         }
 
         private static void DressRebirthWard(ZoneRegion region)
@@ -265,12 +271,14 @@ namespace CTCC.Editor
             var drips = region.roomLoops.Single(loop => loop.source.name == "Loop · Drips");
             drips.source.transform.position = new Vector3(9.05f, .30f, 7.70f);
             drips.source.maxDistance = 6.5f;
-            drips.level = .69f;
+            EnvironmentalAudio.ApplyNaturalRolloff(drips.source);
+            drips.level = 0.36f;
             foreach (var tube in region.roomLoops.Where(loop => loop.source.name == "Loop · Tube" && loop.source.transform.position.x > 5.5f))
             {
                 tube.source.transform.position = new Vector3(9.74f, 3.25f, 5.62f);
                 tube.source.maxDistance = 6.2f;
-                tube.level = .35f;
+                EnvironmentalAudio.ApplyNaturalRolloff(tube.source);
+                tube.level = 0.24f;
             }
 
             void TraceTarget(string id, string title, string partName)
@@ -373,6 +381,59 @@ namespace CTCC.Editor
             // Hidden outside active AN01 cutscene for zero idle draw calls and zero visual change!
             pivotGo.SetActive(false);
             region.an01TurningPage = pivotGo.transform;
+        }
+
+        private static void MountDutyLedgerReadablePages(ZoneRegion region, Transform dutyLedgerTf, Bounds ledger)
+        {
+            if (region == null || dutyLedgerTf == null) return;
+            foreach (string oldName in new[] { "AN01_LedgerPageNear", "AN01_LedgerPageFar" })
+            {
+                var old = dutyLedgerTf.Find(oldName);
+                if (old != null)
+                {
+                    var oldRend = old.GetComponent<Renderer>();
+                    if (oldRend != null)
+                        region.finishes.RemoveAll(f => f.renderer == oldRend);
+                    Object.DestroyImmediate(old.gameObject);
+                }
+            }
+
+            var pageShader = Shader.Find("CTCC/CloseUpHeroPBR") ?? Shader.Find("Universal Render Pipeline/Lit");
+            Material matR = CreateTurnPageMat("AN01_LedgerFace_R", pageShader, "AN01_TurnPage_R.png", smooth: 0.08f);
+            Material matB = CreateTurnPageMat("AN01_LedgerFace_B", pageShader, "AN01_TurnPage_B.png", smooth: 0.24f);
+            // Boost subtle glossy wet-ink specular highlight on 2005 B page under 3200K lamp!
+            matB.SetFloat("_InkSpecBoost", 0.36f);
+            matB.SetFloat("_Translucency", 0.0f);
+            matR.SetFloat("_Translucency", 0.0f);
+            EditorUtility.SetDirty(matR);
+            EditorUtility.SetDirty(matB);
+
+            // Quad front (-Z_local) faces straight UP (+Y_world); top of text (+Y_local) faces -X_world (away from Minh);
+            // right of text (+X_local) faces +Z_world (to Minh's right) -> 100% upright & readable when Minh lifts the ledger!
+            Quaternion uprightForMinh = Quaternion.LookRotation(Vector3.down, Vector3.left);
+            float pageW = Mathf.Clamp(ledger.size.z * 0.90f, 0.24f, 0.33f);
+            float halfX = Mathf.Clamp(ledger.size.x * 0.44f, 0.20f, 0.27f);
+            float pageTopY = ledger.max.y + 0.0022f;
+
+            void AddPageSheet(string name, float xOffset, float slopeDeg)
+            {
+                var q = GameObject.CreatePrimitive(PrimitiveType.Quad);
+                q.name = name;
+                Object.DestroyImmediate(q.GetComponent<Collider>());
+                q.transform.position = new Vector3(ledger.center.x + xOffset, pageTopY, ledger.center.z);
+                q.transform.rotation = Quaternion.AngleAxis(slopeDeg, Vector3.forward) * uprightForMinh;
+                q.transform.localScale = new Vector3(pageW, halfX, 1f);
+                q.transform.SetParent(dutyLedgerTf, true);
+                var mr = q.GetComponent<MeshRenderer>();
+                mr.shadowCastingMode = ShadowCastingMode.Off;
+                mr.receiveShadows = true;
+                mr.sharedMaterial = matR;
+                region.finishes.Add(new LayerFinish { renderer = mr, real = matR, report = matB });
+            }
+
+            // Near page (+X toward Minh, tilted gently -3 deg) & Far page (-X toward Lan, tilted +3 deg)
+            AddPageSheet("AN01_LedgerPageNear", +halfX * 0.52f, -3.0f);
+            AddPageSheet("AN01_LedgerPageFar", -halfX * 0.52f, +3.0f);
         }
 
         private static void MountAn01GlassHand(ZoneRegion region)

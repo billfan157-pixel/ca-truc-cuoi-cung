@@ -1,6 +1,6 @@
 {
   "roomType": "Corridor",
-  "itemCount": 28,
+  "itemCount": 44,
   "presetCount": 0,
   "recommendedPresets": [],
   "items": [
@@ -375,6 +375,92 @@
       "triangleCount": 1246,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_WardLife.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
+    },
+    {
+      "libId": "LIB-HYGN-018",
+      "categoryCode": "LIB-HYGN",
+      "categoryFolder": "03_Hygiene_Sanitation",
+      "subFamilyCode": "03A",
+      "subFamilyFolder": "03A_Handwash_And_Scrub",
+      "subFamilyViName": "Bồn rửa tay & Sát khuẩn tay",
+      "subFamilyEnName": "Clinical Sinks & Hand Hygiene",
+      "viName": "Trạm sát khuẩn tay nhanh cần khuỷu tay & hộp găng/khẩu trang gắn tường",
+      "enName": "Elbow-Lever Alcohol Sanitizer, Glove & Mask Wall Station",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_MainBlockInfra",
+      "subPart": "WallSanitizerAndGloves",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_MainBlockInfra.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/03_Hygiene_Sanitation/03A_Handwash_And_Scrub/LIB-HYGN-018_WallSanitizerAndGloves.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-HYGN-018.png",
+      "mountType": "Wall",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Corridor",
+        "Ward",
+        "InjectionRoom",
+        "NurseStation",
+        "SluiceUtility",
+        "B1_Morgue"
+      ],
+      "researchRefs": [
+        "R99"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Gắn trước cửa buồng bệnh và trong phòng thủ thuật theo chuẩn kiểm soát nhiễm khuẩn BYT.",
+      "measuredSizeMeters": [
+        0.5,
+        0.38,
+        0.155
+      ],
+      "triangleCount": 654,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockInfra.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
+    },
+    {
+      "libId": "LIB-HYGN-020",
+      "categoryCode": "LIB-HYGN",
+      "categoryFolder": "03_Hygiene_Sanitation",
+      "subFamilyCode": "03C",
+      "subFamilyFolder": "03C_Ward_WC_Water_And_Cleaning",
+      "subFamilyViName": "WC bệnh nhân, Nước uống & Vệ sinh",
+      "subFamilyEnName": "Ward WC, Drinking Water & Cleaning",
+      "viName": "Bình lọc nước uống 20L có vòi & chân kê inox hành lang/phòng trực",
+      "enName": "20L Vietnamese Gravity Water Filter Urn on Stainless Stand",
+      "era": "1998-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_VN2005ClinicalOffice",
+      "subPart": "WaterFilterStand20L",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_VN2005ClinicalOffice.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/03_Hygiene_Sanitation/03C_Ward_WC_Water_And_Cleaning/LIB-HYGN-020_WaterFilterStand20L.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-HYGN-020.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Reception",
+        "NurseStation",
+        "Clinic",
+        "Corridor",
+        "Courtyard"
+      ],
+      "researchRefs": [
+        "R107",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Bình lọc nước 2 tầng trắng–xanh kèm vòi bấm đặt trên chân sắt/inox bốn chân đặc trưng năm 2005.",
+      "measuredSizeMeters": [
+        0.374,
+        1.27,
+        0.383
+      ],
+      "triangleCount": 1284,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005ClinicalOffice.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
     },
     {
       "libId": "LIB-MEP-003",
@@ -869,6 +955,492 @@
       "generatorScript": "tools/blender_assets/build_architecture.py"
     },
     {
+      "libId": "LIB-MEP-033",
+      "categoryCode": "LIB-MEP",
+      "categoryFolder": "04_MEP_Signage_Safety",
+      "subFamilyCode": "04A",
+      "subFamilyFolder": "04A_Medical_Gas_And_Power",
+      "subFamilyViName": "Khí y tế, Điện nguồn & Máng cáp",
+      "subFamilyEnName": "Medical Gas Headwalls & Electrical",
+      "viName": "Đèn báo gọi y tá hình vòm gắn hành lang trên cửa buồng bệnh",
+      "enName": "Corridor Over-Door Nurse Call Dome Light",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_MainBlockClinical",
+      "subPart": "CorridorCallDomeLight",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_MainBlockClinical.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04A_Medical_Gas_And_Power/LIB-MEP-033_CorridorCallDomeLight.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-MEP-033.png",
+      "mountType": "Wall",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Corridor",
+        "Ward"
+      ],
+      "researchRefs": [
+        "R98"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Đèn 2 màu đỏ/vàng gắn phía trên khung cửa từng buồng nội trú, liên kết bảng NurseCallMasterPanel.",
+      "measuredSizeMeters": [
+        0.14,
+        0.14,
+        0.09
+      ],
+      "triangleCount": 792,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockClinical.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
+    },
+    {
+      "libId": "LIB-MEP-034",
+      "categoryCode": "LIB-MEP",
+      "categoryFolder": "04_MEP_Signage_Safety",
+      "subFamilyCode": "04A",
+      "subFamilyFolder": "04A_Medical_Gas_And_Power",
+      "subFamilyViName": "Khí y tế, Điện nguồn & Máng cáp",
+      "subFamilyEnName": "Medical Gas Headwalls & Electrical",
+      "viName": "Hộp van khóa khí y tế tầng (ZVB — O2/Hút/Khí nén) kèm đồng hồ áp suất",
+      "enName": "Floor Medical Gas Zone Valve Box (ZVB) w/ Break-Glass & Gauges",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_MainBlockClinical",
+      "subPart": "MedGasZoneValveBox",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_MainBlockClinical.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04A_Medical_Gas_And_Power/LIB-MEP-034_MedGasZoneValveBox.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-MEP-034.png",
+      "mountType": "Wall",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Corridor",
+        "NurseStation",
+        "ER_Trauma",
+        "B1_Tech"
+      ],
+      "researchRefs": [
+        "R98"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Chuẩn TCVN 8022-1:2009 / ISO 7396-1: 3 van cầu O2/VAC/AIR có kính đập khẩn cấp và cụm báo động áp suất.",
+      "measuredSizeMeters": [
+        0.56,
+        0.9,
+        0.17
+      ],
+      "triangleCount": 2464,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockClinical.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
+    },
+    {
+      "libId": "LIB-MEP-035",
+      "categoryCode": "LIB-MEP",
+      "categoryFolder": "04_MEP_Signage_Safety",
+      "subFamilyCode": "04C",
+      "subFamilyFolder": "04C_Fire_Safety_And_PA",
+      "subFamilyViName": "PCCC, Thoát hiểm & Loa phát thanh",
+      "subFamilyEnName": "Fire Safety, Exit & PA Audio",
+      "viName": "Đèn chiếu sáng sự cố hai mắt ếch gắn tường thoát hiểm (TCVN 2622)",
+      "enName": "Twin-Spot Emergency Exit Floodlight (Frog-Eye)",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_MainBlockInfra",
+      "subPart": "EmergencyTwinSpotLight",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_MainBlockInfra.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04C_Fire_Safety_And_PA/LIB-MEP-035_EmergencyTwinSpotLight.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-MEP-035.png",
+      "mountType": "Wall",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Corridor",
+        "Reception",
+        "B1_Tech",
+        "B1_Morgue",
+        "ER_Trauma"
+      ],
+      "researchRefs": [
+        "R100"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Đèn tích điện 2 bóng chiếu sáng cầu thang, nút giao hành lang và cửa thoát hiểm khi mất điện lưới.",
+      "measuredSizeMeters": [
+        0.313,
+        0.307,
+        0.119
+      ],
+      "triangleCount": 584,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockInfra.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
+    },
+    {
+      "libId": "LIB-MEP-036",
+      "categoryCode": "LIB-MEP",
+      "categoryFolder": "04_MEP_Signage_Safety",
+      "subFamilyCode": "04C",
+      "subFamilyFolder": "04C_Fire_Safety_And_PA",
+      "subFamilyViName": "PCCC, Thoát hiểm & Loa phát thanh",
+      "subFamilyEnName": "Fire Safety, Exit & PA Audio",
+      "viName": "Gương cầu lồi chống va chạm xe cáng tại nút giao hành lang",
+      "enName": "Corridor Stretcher-Intersection Convex Safety Mirror",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_MainBlockInfra",
+      "subPart": "CorridorConvexMirror",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_MainBlockInfra.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04C_Fire_Safety_And_PA/LIB-MEP-036_CorridorConvexMirror.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-MEP-036.png",
+      "mountType": "Wall",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Corridor"
+      ],
+      "researchRefs": [
+        "R100"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Gương lồi viền cam gắn cao 2,35 m tại góc cua hành lang đẩy cáng & sảnh thang máy.",
+      "measuredSizeMeters": [
+        0.47,
+        0.434,
+        0.378
+      ],
+      "triangleCount": 788,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockInfra.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
+    },
+    {
+      "libId": "LIB-MEP-037",
+      "categoryCode": "LIB-MEP",
+      "categoryFolder": "04_MEP_Signage_Safety",
+      "subFamilyCode": "04A",
+      "subFamilyFolder": "04A_Medical_Gas_And_Power",
+      "subFamilyViName": "Khí y tế, Điện nguồn & Máng cáp",
+      "subFamilyEnName": "Medical Gas Headwalls & Electrical",
+      "viName": "Tủ điện phân phối tầng (Lưới / Máy phát ưu tiên K-A)",
+      "enName": "Floor Electrical Distribution Panel Box (Mains/Generator)",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_MainBlockInfra",
+      "subPart": "FloorDistPanelBox",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_MainBlockInfra.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04A_Medical_Gas_And_Power/LIB-MEP-037_FloorDistPanelBox.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-MEP-037.png",
+      "mountType": "Wall",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Corridor",
+        "B1_Tech",
+        "Storage"
+      ],
+      "researchRefs": [
+        "R100"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Gồm đèn báo 3 pha, đồng hồ Volt/Ampe, khóa tay gạt và tem cảnh báo điện giật.",
+      "measuredSizeMeters": [
+        0.56,
+        1.41,
+        0.21
+      ],
+      "triangleCount": 578,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockInfra.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
+    },
+    {
+      "libId": "LIB-MEP-038",
+      "categoryCode": "LIB-MEP",
+      "categoryFolder": "04_MEP_Signage_Safety",
+      "subFamilyCode": "04A",
+      "subFamilyFolder": "04A_Medical_Gas_And_Power",
+      "subFamilyViName": "Khí y tế, Điện nguồn & Máng cáp",
+      "subFamilyEnName": "Medical Gas Headwalls & Electrical",
+      "viName": "Tuyến ống đồng khí y tế sơn màu chuẩn chạy nổi hành lang (O2/VAC/AIR)",
+      "enName": "Color-Coded Overhead Medical Gas Copper Pipe Run (O2/VAC/AIR)",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_MainBlockInfra",
+      "subPart": "OverheadMedGasPipeRun",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_MainBlockInfra.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04A_Medical_Gas_And_Power/LIB-MEP-038_OverheadMedGasPipeRun.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-MEP-038.png",
+      "mountType": "Ceiling",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Corridor",
+        "B1_Tech",
+        "ER_Trauma"
+      ],
+      "researchRefs": [
+        "R98"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Mô-đun dài 3,0 m sơn mã màu TCVN 8022-1: Trắng-O2, Vàng-Hút, Đen/Trắng-Khí nén.",
+      "measuredSizeMeters": [
+        3.6,
+        0.24,
+        0.28
+      ],
+      "triangleCount": 1022,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockInfra.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
+    },
+    {
+      "libId": "LIB-MEP-041",
+      "categoryCode": "LIB-MEP",
+      "categoryFolder": "04_MEP_Signage_Safety",
+      "subFamilyCode": "04D",
+      "subFamilyFolder": "04D_Signage_Posters_And_Clocks",
+      "subFamilyViName": "Áp phích BYT, Biển hiệu & Đồng hồ",
+      "subFamilyEnName": "MOH Posters, Wayfinding & Clocks",
+      "viName": "Bảng Sơ đồ Mặt bằng & Lối Thoát hiểm Khối chính K-A",
+      "enName": "Framed Main Block K-A Floor Evacuation & Gas-Valve Map",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_MainBlockInfra",
+      "subPart": "PosterFloorEscape",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_MainBlockInfra.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04D_Signage_Posters_And_Clocks/LIB-MEP-041_PosterFloorEscape.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-MEP-041.png",
+      "mountType": "Wall",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Corridor",
+        "Reception"
+      ],
+      "researchRefs": [
+        "R100"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Bản vẽ mặt bằng K-A chỉ rõ thang S1/S2/S3, thang cáng, vị trí van O2 và tủ chữa cháy.",
+      "measuredSizeMeters": [
+        0.688,
+        0.528,
+        0.028
+      ],
+      "triangleCount": 218,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockInfra.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
+    },
+    {
+      "libId": "LIB-MEP-042",
+      "categoryCode": "LIB-MEP",
+      "categoryFolder": "04_MEP_Signage_Safety",
+      "subFamilyCode": "04D",
+      "subFamilyFolder": "04D_Signage_Posters_And_Clocks",
+      "subFamilyViName": "Áp phích BYT, Biển hiệu & Đồng hồ",
+      "subFamilyEnName": "MOH Posters, Wayfinding & Clocks",
+      "viName": "Bảng Nội quy Sử dụng Thang máy Chở Cáng & Bệnh nhân",
+      "enName": "Framed Stretcher-Elevator Usage & Priority Rules Sign",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_MainBlockInfra",
+      "subPart": "PosterLiftRules",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_MainBlockInfra.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04D_Signage_Posters_And_Clocks/LIB-MEP-042_PosterLiftRules.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-MEP-042.png",
+      "mountType": "Wall",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Corridor",
+        "Reception"
+      ],
+      "researchRefs": [
+        "R100"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Gắn cạnh cửa thang máy cáng K-A (ưu tiên cáng cấp cứu, trọng tải 1600 kg).",
+      "measuredSizeMeters": [
+        0.508,
+        0.668,
+        0.028
+      ],
+      "triangleCount": 218,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockInfra.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
+    },
+    {
+      "libId": "LIB-MEP-043",
+      "categoryCode": "LIB-MEP",
+      "categoryFolder": "04_MEP_Signage_Safety",
+      "subFamilyCode": "04B",
+      "subFamilyFolder": "04B_HVAC_Lighting_And_Plumbing",
+      "subFamilyViName": "Điều hòa, Chiếu sáng, Quạt & Bơm",
+      "subFamilyEnName": "HVAC, Lighting, Fans & Pumps",
+      "viName": "Quạt treo tường 2 dây giật cánh xanh kiểu Việt Nam 2005",
+      "enName": "Vietnamese 2005 Dual-Pull-Cord Wall Oscillating Fan",
+      "era": "1995-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_VN2005WardLife",
+      "subPart": "WallOscillatingFanVN",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_VN2005WardLife.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04B_HVAC_Lighting_And_Plumbing/LIB-MEP-043_WallOscillatingFanVN.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-MEP-043.png",
+      "mountType": "Wall",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward",
+        "Clinic",
+        "Reception",
+        "Corridor",
+        "ER_Trauma",
+        "DoctorOffice"
+      ],
+      "researchRefs": [
+        "R105",
+        "R107"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Lồng nan bảo vệ, cánh xanh dương và 2 dây giật tốc độ/tuốc-năng thay thế điều hòa ở buồng bệnh & sảnh mở.",
+      "measuredSizeMeters": [
+        0.448,
+        0.861,
+        0.337
+      ],
+      "triangleCount": 2284,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005WardLife.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
+    },
+    {
+      "libId": "LIB-MEP-044",
+      "categoryCode": "LIB-MEP",
+      "categoryFolder": "04_MEP_Signage_Safety",
+      "subFamilyCode": "04B",
+      "subFamilyFolder": "04B_HVAC_Lighting_And_Plumbing",
+      "subFamilyViName": "Điều hòa, Chiếu sáng, Quạt & Bơm",
+      "subFamilyEnName": "HVAC, Lighting, Fans & Pumps",
+      "viName": "Hộp số quạt trần 5 nấc gắn tường & ống gen điện nổi",
+      "enName": "Wall-Mounted 5-Speed Ceiling Fan Regulator Box & Conduit",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_VN2005WardLife",
+      "subPart": "CeilingFanRegulatorBox",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_VN2005WardLife.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04B_HVAC_Lighting_And_Plumbing/LIB-MEP-044_CeilingFanRegulatorBox.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-MEP-044.png",
+      "mountType": "Wall",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward",
+        "Clinic",
+        "Reception",
+        "BriefingHall",
+        "Corridor"
+      ],
+      "researchRefs": [
+        "R105",
+        "R107"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Hộp số quạt trần cơ 5 số mặt chia vạch gắn ngang tầm công tắc tường (+1,38 m).",
+      "measuredSizeMeters": [
+        0.363,
+        1.133,
+        0.102
+      ],
+      "triangleCount": 1062,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005WardLife.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
+    },
+    {
+      "libId": "LIB-MEP-047",
+      "categoryCode": "LIB-MEP",
+      "categoryFolder": "04_MEP_Signage_Safety",
+      "subFamilyCode": "04D",
+      "subFamilyFolder": "04D_Signage_Posters_And_Clocks",
+      "subFamilyViName": "Áp phích BYT, Biển hiệu & Đồng hồ",
+      "subFamilyEnName": "MOH Posters, Wayfinding & Clocks",
+      "viName": "Bảng khẩu hiệu đỏ chữ vàng \"TẤT CẢ VÌ SỨC KHỎE NGƯỜI BỆNH\"",
+      "enName": "Red-and-Gold Slogan Banner: Tat Ca Vi Suc Khoe Nguoi Benh",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_VN2005ArchSignage",
+      "subPart": "RedSloganBannerSucKhoe",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_VN2005ArchSignage.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04D_Signage_Posters_And_Clocks/LIB-MEP-047_RedSloganBannerSucKhoe.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-MEP-047.png",
+      "mountType": "Wall",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Reception",
+        "NurseStation",
+        "Corridor"
+      ],
+      "researchRefs": [
+        "R106"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Khẩu hiệu thi đua ngành Y đặt tại sảnh chờ Khối K-B và trạm điều dưỡng nội trú Khối K-C.",
+      "measuredSizeMeters": [
+        2.6,
+        0.62,
+        0.059
+      ],
+      "triangleCount": 542,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005ArchSignage.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
+    },
+    {
+      "libId": "LIB-MEP-050",
+      "categoryCode": "LIB-MEP",
+      "categoryFolder": "04_MEP_Signage_Safety",
+      "subFamilyCode": "04D",
+      "subFamilyFolder": "04D_Signage_Posters_And_Clocks",
+      "subFamilyViName": "Áp phích BYT, Biển hiệu & Đồng hồ",
+      "subFamilyEnName": "MOH Posters, Wayfinding & Clocks",
+      "viName": "Bộ 3 áp phích truyền thông y tế 2005 (Sốt xuất huyết · Tiêm chủng · Cấm hút thuốc)",
+      "enName": "2005 Vietnamese Public Health Education Poster Trio",
+      "era": "2000-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_VN2005ArchSignage",
+      "subPart": "HealthEducationPosterPair",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_VN2005ArchSignage.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04D_Signage_Posters_And_Clocks/LIB-MEP-050_HealthEducationPosterPair.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-MEP-050.png",
+      "mountType": "Wall",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Reception",
+        "Clinic",
+        "Corridor",
+        "InjectionRoom"
+      ],
+      "researchRefs": [
+        "R106"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "3 khung áp phích xanh dương đặc trưng: Phòng Sốt xuất huyết, Tiêm chủng mở rộng 7 bệnh, Giờ thăm & Cấm hút thuốc.",
+      "measuredSizeMeters": [
+        1.9,
+        0.78,
+        0.034
+      ],
+      "triangleCount": 330,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005ArchSignage.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
+    },
+    {
       "libId": "LIB-ADMN-010",
       "categoryCode": "LIB-ADMN",
       "categoryFolder": "05_Admin_Archive_Office",
@@ -1161,6 +1733,86 @@
       "triangleCount": 8159,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_PROP_HospitalWheelchair.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_campus_v2_equipment.py"
+    },
+    {
+      "libId": "LIB-ARCH-054",
+      "categoryCode": "LIB-ARCH",
+      "categoryFolder": "08_Modular_Architecture",
+      "subFamilyCode": "08D",
+      "subFamilyFolder": "08D_Doors_Windows_And_Thresholds",
+      "subFamilyViName": "Cửa bệnh viện, Cửa sổ & Ngưỡng cửa",
+      "subFamilyEnName": "Hospital Doors, Windows & Sills",
+      "viName": "Bộ khung cửa gỗ, ô gió trên & cánh mở phòng lâm sàng",
+      "enName": "Hospital Interior Clinical Door Frame, Transom & Open Leaf",
+      "era": "1987-2012",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_HospitalArchKit",
+      "subPart": "HospitalInteriorDoorSet",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_HospitalArchKit.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/08_Modular_Architecture/08D_Doors_Windows_And_Thresholds/LIB-ARCH-054_HospitalInteriorDoorSet.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ARCH-054.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Architecture",
+        "Ward",
+        "Corridor"
+      ],
+      "researchRefs": [
+        "R95",
+        "R102"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        1.54,
+        2.685,
+        1.095
+      ],
+      "triangleCount": 2636,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_HospitalArchKit.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_hospital_arch_upgrade_kit.py"
+    },
+    {
+      "libId": "LIB-ARCH-057",
+      "categoryCode": "LIB-ARCH",
+      "categoryFolder": "08_Modular_Architecture",
+      "subFamilyCode": "08C",
+      "subFamilyFolder": "08C_Structural_Beams_Arches_And_Rails",
+      "subFamilyViName": "Dầm trần, Vòm, Tay vịn & Lan can",
+      "subFamilyEnName": "Beams, Arches, Handrails & Stairs",
+      "viName": "Tay vịn gỗ lim gắn tường cầu thang bộ (TCVN 4319)",
+      "enName": "Stairwell Wall-Mounted Ironwood Handrail Bay",
+      "era": "1987-2012",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_HospitalArchKit",
+      "subPart": "StairWallHandrailBay",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_HospitalArchKit.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/08_Modular_Architecture/08C_Structural_Beams_Arches_And_Rails/LIB-ARCH-057_StairWallHandrailBay.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ARCH-057.png",
+      "mountType": "Wall",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Architecture",
+        "Corridor"
+      ],
+      "researchRefs": [
+        "R101"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "",
+      "measuredSizeMeters": [
+        3.206,
+        0.163,
+        0.123
+      ],
+      "triangleCount": 608,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_HospitalArchKit.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_hospital_arch_upgrade_kit.py"
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "roomType": "Lab",
-  "itemCount": 15,
+  "itemCount": 17,
   "presetCount": 1,
   "recommendedPresets": [
     {
@@ -263,6 +263,88 @@
       "triangleCount": 686,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_ClinicalProps.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
+    },
+    {
+      "libId": "LIB-CLIN-033",
+      "categoryCode": "LIB-CLIN",
+      "categoryFolder": "02_Clinical_Equipment",
+      "subFamilyCode": "02D",
+      "subFamilyFolder": "02D_Treatment_And_Sterilization",
+      "subFamilyViName": "Tiêm truyền, Thủ thuật & Tiệt khuẩn",
+      "subFamilyEnName": "Injection, Procedures & Sterilization",
+      "viName": "Ghế tiêm – lấy máu tĩnh mạch có hai tay tỳ inox bọc simili",
+      "enName": "Phlebotomy & IV Injection Chair w/ Dual Armrests",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_MainBlockClinical",
+      "subPart": "PhlebotomyInjectionChair",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_MainBlockClinical.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/02_Clinical_Equipment/02D_Treatment_And_Sterilization/LIB-CLIN-033_PhlebotomyInjectionChair.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-CLIN-033.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "InjectionRoom",
+        "Clinic",
+        "Lab"
+      ],
+      "researchRefs": [
+        "R95",
+        "R96"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Trang bị tiêu chuẩn phòng tiêm – truyền – thay băng nội trú (TCVN 4470:2012).",
+      "measuredSizeMeters": [
+        0.77,
+        0.931,
+        0.675
+      ],
+      "triangleCount": 1044,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockClinical.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
+    },
+    {
+      "libId": "LIB-CLIN-035",
+      "categoryCode": "LIB-CLIN",
+      "categoryFolder": "02_Clinical_Equipment",
+      "subFamilyCode": "02C",
+      "subFamilyFolder": "02C_Outpatient_And_Diagnostics",
+      "subFamilyViName": "Phòng khám ngoại trú & Chẩn đoán",
+      "subFamilyEnName": "Outpatient Exam & Diagnostics",
+      "viName": "Ghế đôn tròn inox xoay phòng khám bác sĩ (chuẩn VN 2005)",
+      "enName": "Round Stainless Steel Doctor Examination Stool",
+      "era": "1995-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_VN2005ClinicalOffice",
+      "subPart": "StainlessDoctorStool",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_VN2005ClinicalOffice.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/02_Clinical_Equipment/02C_Outpatient_And_Diagnostics/LIB-CLIN-035_StainlessDoctorStool.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-CLIN-035.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Clinic",
+        "InjectionRoom",
+        "ER_Trauma",
+        "Lab"
+      ],
+      "researchRefs": [
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Ghế đôn mặt inox tròn 4 chân có vòng kê chân đặc trưng phòng khám và phòng tiêm Việt Nam.",
+      "measuredSizeMeters": [
+        0.334,
+        0.512,
+        0.336
+      ],
+      "triangleCount": 788,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005ClinicalOffice.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
     },
     {
       "libId": "LIB-HYGN-001",

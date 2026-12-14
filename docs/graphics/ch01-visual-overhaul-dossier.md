@@ -1,9 +1,145 @@
 # Hồ Sơ Tổng Hợp Nâng Cấp Đồ Họa, Ngoại Thất & Mỹ Thuật Chương 1
 
+## 13/12/2026 · Nâng cấp Toàn diện Chương 1 (`DEC-CH01-AAA-POLISH-01` · DLL `d82fcddd74ea`)
+
+- **Phạm vi & Bản dựng:** Windows x64 D3D12 High 1080p, biên dịch `Assembly-CSharp.dll` (`d82fcddd74ea`, tái sử dụng gói cảnh/asset hiện hành; đồng bộ đầy đủ 19 tệp C# & nguồn shader `TarnishedMirror.shader`, `DigitalHumanEye.shader` cho lần build Editor kế tiếp). Giữ nguyên 143/143 ID thoại `DEC-VO-01`, `Save Schema v7`, cổng `G01–G08`, `ReducedMotion` và các human gate `TASK010`, `TASK026–028`.
+- **Nâng cấp Đồ họa, Nhân vật & Đạo cụ Xúc giác 3D:**
+  - **Điện thoại phổ thông 2012 (`B01`):** Khắc phục triệt để lỗi xuyên ngón tay qua màn hình LCD và lỗi ô trắng đục trên bàn phím bằng thế cầm ngang lưng máy (`PalmTarget`/`MinhHandPose.PhoneHold`, `0 mm` chạm viền màn hình), phủ chất liệu xám nòng súng cho phím điều hướng, và dựng bàn phím T9 đèn nền `512×384` (`1–9`, `ABC–WXYZ`, phím Gọi xanh/Kết thúc đỏ) trên `Sprites/Default` ([Điện thoại B01](../ch01r/evidence/ch01-aaa-phone-b01.png)).
+  - **Gương bồn rửa Phòng 101 & Sảnh B02:** Khử 100% bóng hình nhân vest CH07 (`_ReflectionEcho=0,65`) bằng vật liệu bạc thủy ngân ố viền PBR phản xạ môi trường thực ([Gương P.101 R](../ch01r/evidence/ch01-aaa-ward101-mirror.png)), ánh trăng hắt dịu bàn `STAFF` ([Bàn STAFF R](../ch01r/evidence/ch01-aaa-staff-r.png)), và dọn sạch HUD ở pha khám phá bóng mờ quầy tiếp nhận ([Bóng mờ B02](../ch01r/evidence/ch01-aaa-b02-silhouette.png)).
+  - **Y tá Lan (`AN01`):** Nạp atlas mống mắt nâu trầm Việt Nam khử lóa cubemap trên `Lan_Eye_*` (giữ nguyên lông mày đen), hạ đèn mặt xuống chiaroscuro ấm `3200K` (`3,35`), hiệu chỉnh cổ tay/ngón tay tựa mặt sổ trực kèm bút bi đúng trục, và tinh chỉnh cử chỉ mở lòng bàn tay mời tự nhiên khi chỉ bảng `BOARD` ([Viết sổ](../ch01r/evidence/ch01-aaa-lan-write.png) · [Nghe](../ch01r/evidence/ch01-aaa-lan-listen.png) · [Chỉ bảng BOARD](../ch01r/evidence/ch01-aaa-lan-board.png) · [Cận mặt mắt nâu](../ch01r/evidence/ch01-aaa-lan-portrait.png)).
+  - **Bảng kẹp `F101` & Đạo cụ `E10a`:** Gắn bàn tay trái 3D của Minh đeo đồng hồ cơ giữ mép trái bảng gỗ `F101`, dựng khay gỗ lim 3D khắc rãnh kèm 5 đạo cụ 3D xếp gọn lệch phải không đè chữ nhãn và tự ẩn khi tay phải nhấc lên ([F101 hai tay](../ch01r/evidence/ch01-aaa-f101-hands.png) · [Đóng dấu](../ch01r/evidence/ch01-aaa-f101-stamp.png)); gắn chữ viết tay chú Bảy lên thẻ ngoài phong bì 3D ([Phong bì 3D](../ch01r/evidence/ch01-aaa-envelope-note.png)); và bù ánh sáng đèn thực địa khi soi giấy để thư Lan 2005 hết cháy lóa ([Thư Lan 2005](../ch01r/evidence/ch01-aaa-letter-clean.png)).
+- **Nâng cấp Tự sự Môi trường, Kinh dị Tâm lý `B01–B08`, Hậu quả `AP04`, HUD & Âm thanh:**
+  - Bổ sung chớp gió mùa không tốn shadow (`TriggerMonsoonLightningPulse`) đồng bộ tiếng sấm `B01` mở cổng và `B07` sau cú sập `T08` (tắt hoàn toàn trong `ReducedMotion`), dẫn mắt tự nhiên bằng đèn kẹp bệnh án ấm `3100K` ở Giường 02 (`OBS101C`), thang bất an lâm sàng trong Phòng 101 khi phát hiện `OBS101A/B` và kẹt cổng `WR05`, tách 3 dấu ấn thị giác rõ rệt tại `AP04` ([Nhánh A](../ch01r/evidence/ch01-aaa-ward-a.png) · [Nhánh B](../ch01r/evidence/ch01-aaa-ward-b.png) · [Nhánh C](../ch01r/evidence/ch01-aaa-ward-c.png)), làm rõ phiếu ngoài cửa Phòng 101, tăng sắc tố mực sắt ướt theo nhánh của dư ảnh `B08` ([Dư ảnh B08](../ch01r/evidence/ch01-aaa-b08-echo.png)), tự cất vật cầm 2012 khi vào Lớp B `T03` ([Sảnh B](../ch01r/evidence/ch01-aaa-reception-b.png)), căn phải `QuickSlotBar` tự ẩn khi hiện phụ đề, và sửa cướp kênh `AcquireCue` cho foley xúc giác.
+- **Bằng chứng Nghiệm thu Tự động (`RESULT=PASS`):** `28/28` góc POV `PASS`, `52/52` Module QA `PASS` ([Module QA](../ch01r/evidence/ch01-aaa-module-qa.txt)), `3/3` nhánh Input QA CH01 `PASS` không timeout ([Input QA](../ch01r/evidence/ch01-aaa-input-qa.txt)), [Định danh build JSON](../ch01r/evidence/ch01-aaa-run.json).
+
+---
+
+## CH01 · Từ dấu vết đến hậu quả · 12/12/2026
+
+**Nhận định chính.** Khoảnh khắc đáng sợ nhất của chương là lúc người chơi vừa viết xong và nhìn lại căn phòng mình đã kiểm tra. Họ vẫn nhớ ở đó có bao nhiêu chỗ nằm. Nếu vách mới khép mà họ không nhận ra, cả câu chuyện về một con người bị gạt khỏi hồ sơ sẽ thu lại thành việc bấm đúng con dấu. Đây là lý do ưu tiên độ rõ của hiện trường, khoảng lặng và khả năng tự đối chiếu.
+
+Phạm vi kiểm tra gồm TASK007-A/B/C và phần CH01 của TASK009-A/B/C. [Core 01](../Core/01_Game_Design_Document.docx) sở hữu trải nghiệm. Đối chiếu [Core 02](../Core/02_Narrative_Bible.docx) về giới hạn thông tin, [Core 03](../Core/03_World_Architecture_Bible.docx) về LOC01–03, [Core 04](../Core/04_Level_Chapter_Design.docx) về walkthrough, [Core 05](../Core/05_Art_Audio_Bible.docx) về hình và tiếng, [Core 06](../Core/06_Technical_Design_Document.docx) về giao dịch và [Core 07](../Core/07_Production_Database.xlsx) về Decisions, Research và QA. Phần này báo cáo trải nghiệm của bản thử. Các phần bên dưới ghi nhận những mốc trước đó.
+
+### Cách đọc kết quả
+
+- **Đã chạy** có bằng chứng từ Windows Player. Bài kiểm thử thao tác có cả phím mô phỏng, hướng nhìn do kịch bản điều khiển và thao tác gọi thẳng vào vùng chọn 3D. Bộ kiểm thử mô-đun còn bố trí trước trạng thái và vị trí.
+- **Nhận xét** là đánh giá thiết kế khi xem khung hình, đường đi và phản hồi. Một đường ngắm hợp lệ chỉ chứng tỏ vật thể lọt vào tầm nhìn. Sự chú ý, suy luận và cảm giác sợ cần người chơi xác nhận.
+- **Giới hạn** gồm dữ liệu cảnh dựng trước, một máy Intel Arc, một cấu hình High D3D11 1920 × 1080. Không suy ra thời lượng chơi tự nhiên từ lượt thao tác tự động. Số đo khung hình bên dưới đến từ bài thử riêng.
+
+### Đánh giá từng nhịp
+
+| Nhịp | Điểm đáng giữ và rủi ro | Can thiệp và bằng chứng | Câu hỏi chưa có đáp án |
+| --- | --- | --- | --- |
+| B01 · Ngoài cổng | Tin hoãn hẹn khiến việc đi tiếp là quyết định cá nhân. Hộp thư nhỏ bên phải có thể chìm trong vùng tối, nhất là khi người chơi nhìn thẳng vào tên viện. | Viền ấm trước lúc lấy gói. Gợi ý riêng khi đã mở nắp. Đã thử đường đọc tin, đường bỏ qua, chìa sai và chìa đúng. | Người chơi có hiểu vì sao Minh vẫn vào viện khi chưa đọc hết giấy tờ? |
+| B02 · Qua sân | Bóng sau kính tạo một lời hứa thị giác. Cảnh cần hoạt động cả khi người chơi bỏ lỡ bóng hoặc đã đọc tin muộn. | Tách ánh quầy khỏi nền mưa. Kiểm D01 đúng một lần sau khi điện thoại đóng và người chơi đã thấy vùng sáng. D02 giữ im lặng. | Họ tìm đúng quầy nhờ ánh đèn, bố cục hay do đi theo gợi ý? |
+| B03 · Nhận ca | Lan hành xử như đang làm việc. Động tác đưa bảng cho Minh có sức thuyết phục hơn phần giải thích dài. Rủi ro là người chơi chờ game tự trao đồ. | Kiểm cảnh hiện có, bỏ qua cảnh và nhận bảng chủ động. Gợi ý sau lần chạm sổ hướng về bảng kẹp. Không dựng lại diễn xuất Lan trong đợt này. | Sau khi lấy lại điều khiển, họ có tự tìm bảng? Mắt và ngón tay Lan còn cứng ở cự ly gần. |
+| B04 · Kiểm phòng | Vật dụng sát nền gợi một người từng nằm ở đây. Một chỗ ghi đủ người nhận giúp người chơi hiểu vì sao ô còn trống đáng ngờ. Tuyến đi thẳng vẫn có thể bỏ qua phép so này. | T11 đổi theo tình trạng phòng, thẻ, chăn dép và dấu đã khoanh. Cửa STAFF dừng khi chạm người, lưu góc dở và mở tiếp sau khi lùi. Đã đi xuyên tuyến phụ và thử hai giờ nhập khác nhau. | Có bao nhiêu người tự so giường 02 trước khi hệ thống gợi ý? Họ hiểu 03:17 là mốc đối chiếu đến đâu? |
+| B05 · Chọn điều mình có thể ký | Xác nhận, trì hoãn và phản chứng cho người chơi ba mức cam kết. Một lần giữ phím kéo dài từng có thể đi qua cả hai thao tác, làm mất thời điểm đổi ý. | Đọc gần, liếc phòng, chữ lớn, mực bên lề, giữ phím tách hai bước. Thử hủy, ký lại, lỗi ghi và quan sát ba hậu quả từ cùng vị trí. | Họ có giải thích được vì sao chưa xác minh cũng là lựa chọn có trách nhiệm? |
+| B06 · Ghế trống | Từ sau khi ký đến khi thấy quầy trống, người chơi cần thời gian nghe và nhìn. Khi đi nhanh, câu loa từng biến mất vì D19 đang chạy. | Màu đèn trên đường về dịu đi. Khi hai câu sát nhau, phụ đề loa có chỗ riêng, chữ nghiêng tiếp tục hết thời gian đọc. Đối chiếu transcript trước và sau sửa. | Người xem có kịp đọc cả hai câu ở cỡ chữ lớn, hay chỉ nghe thấy tiếng loa? |
+| B07 · Cổng chốt | Việc tự kéo cổng tạo cảm giác mất đường lui. Nếu sân trông giống hệt lúc vào, hiện tượng dễ bị hiểu là lỗi di chuyển. | Đổi sắc đèn và mức mưa theo T08/T09, kiểm thao tác chủ động, chốt một lần và kiểm biên khi chạy. Giữ khoảng im lặng, không ép xoay máy. | Người chơi nhận ra mình vẫn ở cùng một nơi nhờ chi tiết nào? |
+| B08 · Trở lại quầy | Dấu vết ngoài phòng giúp người chơi nhớ ai đã quyết định. Phản hồi tinh tế có thể bị bỏ qua nếu họ chỉ chăm nhìn mục tiêu tiếp theo. | Giữ mục tiêu sau T09, thử sổ nhỏ, dấu vết trong ba lô theo điều đã xem, chuyển chương và nạp CP04. Màu đèn riêng của CH01 được trả về giá trị cảnh. | Sau khi bước vào CH02, họ có nhắc lại một hậu quả cụ thể mà không cần gợi ý? |
+
+### Logic kể chuyện và quyền quyết định
+
+- **Minh và Lan.** Tin nhắn, bức thư và sự có mặt của Lan tạo ba nguồn thông tin với mức tin cậy khác nhau. Cho người chơi tự chọn thứ tự đọc giúp họ hình thành giả thuyết riêng. Việc người chơi chưa biết một chi tiết không xóa điều Minh đã biết. Cần kiểm việc hiểu động cơ ở đầu chương bằng câu hỏi mở.
+- **Từ người bệnh đến hồ sơ.** Chăn và dép, thẻ bàn giao và ô trống là ba cách tiếp cận cùng một khoảng thiếu. Chúng đủ để tranh luận về độ tin cậy của con số tổng hợp. Chưa thể từ đó suy ra danh tính, số phận hay giờ tử vong. Đây là giới hạn quan trọng để CH02 và đoạn kết còn giá trị điều tra.
+- **Lời nhắn của Lan.** Nét mực bên lề khiến khoảng trống dành cho người ký trở thành việc một người cụ thể nhờ Minh. Nhịp gợi lại ở CH08 vẫn thuộc phạm vi tích hợp sau. Chỉ phần gài ở AN02 được tính trong đợt này.
+- **Rủi ro lớn nhất còn lại.** Người chơi có thể hoàn tất nhanh mà chưa từng tự đi kiểm kê. Tăng phản hồi cho tuyến khám phá không chứng minh đã khắc phục rủi ro này. Hai phương án buộc kiểm giường 02 và bắt đi vòng kiểm kê vẫn chờ quyết định ở 07/Decisions (`DEC-V36-CH01-02`, `DEC-CH01-F101-ROUND-01`). Không áp đặt hai phương án lên bản thử.
+
+### Ba chỗ người chơi có thể hiểu sai câu chuyện
+
+**Vì sao Minh nghe lời Lan?** Ở lượt C, lời nhắn D15 và phản ứng D04 cho thấy Minh có đủ lý do để quay ra. Lan đáp lại bằng một việc quen thuộc. D05b là đoạn chuyển quan trọng nhất ở quầy vì nó cho thấy Minh nhận ra thói quen của hai người. Nhận bảng là cách anh thử xem ký ức ấy còn đúng ở đâu. Nếu người chơi chỉ nhắc được “có ma ở quầy”, cảnh đã tạo bất ngờ nhưng chưa thuyết phục họ nhận ca. Khi thử đường bỏ qua cảnh, nên ghi riêng việc họ tự đọc lại hội thoại và việc họ tự tìm bảng.
+
+**Có ai còn ở đây và có ai đã nhận bàn giao là hai câu hỏi khác nhau.** Ảnh phòng cho phép người chơi trả lời câu đầu bằng mắt. Thẻ giường 02 mới chỉ ra một bàn giao hoàn tất để lại dấu gì. Đó là lý do mẫu có người nhận quan trọng hơn một tờ giấy giải thích bí ẩn. Một người lần đầu chọn A vì thấy giường trống là phản ứng hợp lý. Điều đáng lo là họ không thể giải thích tại sao người khác lại chọn B sau khi xem cùng căn phòng. Đo riêng những người đã đọc mẫu và những người chưa chạm vào nó.
+
+**Cái gì khiến người chơi thấy có lỗi?** So ảnh A với ảnh trước ký, vách mới trông rất bình thường. Điều gây bất an là người chơi còn nhớ nơi vừa bị che. Ở C, nếu họ chỉ nhớ nhập đúng giờ, câu đố đã lấn át số phận người được bàn giao. D19 ghép hai dữ kiện mà vẫn để ngỏ nguyên nhân. Đến B08, câu hỏi có giá trị nhất là “Nếu được quay lại phòng, bạn sẽ kiểm tra chỗ nào trước, vì sao?”. Một địa điểm cụ thể cùng một lý do đáng tin hơn việc nhắc đúng mã vật chứng.
+
+### Cơ sở đối chiếu thiết kế
+
+| Nguồn | Ý áp dụng và cách kiểm |
+| --- | --- |
+| [Harvey Smith và Matthias Worch, GDC · What Happened Here?](https://www.gdcvault.com/play/1012647/What_Happened_Here__Environmental_Storytelling) · R4 | Người chơi tự nối vật chứng với sự kiện. Đặt cùng một góc máy trước và sau khi ký để xem thay đổi trong phòng có đủ rõ. |
+| [Steve Gaynor và Nina Freeman, GDC · Tacoma](https://www.gdcvault.com/play/1025178/Level-Design-Workshop-Designing-for) · R119 | Thứ tự khám phá tùy người chơi. Gợi ý đọc trạng thái thật, thử đi thẳng và đi vòng qua phòng nhân viên. |
+| [PlayStation Blog · Silent Hill 2](https://blog.playstation.com/2024/05/30/silent-hill-2-launches-october-8-new-gameplay-revealed/) · R120 | Âm thanh vừa báo điều ở ngoài tầm mắt vừa định hướng. Tại An Sinh, loa thuộc hành lang, mưa thuộc sân. Kiểm thêm bằng phụ đề khi các tín hiệu đến sát nhau. |
+
+### Đánh giá hình ảnh, âm thanh và khả năng điều khiển
+
+| Khía cạnh | Đối chiếu trước và sau | Phần còn yếu |
+| --- | --- | --- |
+| Ánh sáng, màu và chiều sâu | Hộp thư ấm hơn nền cổng. Cùng mặt bằng có ánh hắt khác nhau khi quay lại. Phòng 101 dùng một nguồn xiên có họa tiết song cửa, không thêm bóng động. | Vùng tối bên trái quầy vẫn thiếu chi tiết. Chưa kiểm cân bằng trên màn hình có dải sáng hẹp. |
+| Bề mặt và bản sắc bệnh viện | Giấy ngả màu, dấu mực, biển tên, gạch và kính cũ giữ được không khí hành chính tại bệnh viện Việt Nam. Mực tím hiện cả khi soi lại và khi đọc chữ lớn. | Mảng tường lớn, chân tường và dãy ghế còn lặp. Đợt này chưa thay bộ kiến trúc, đạo cụ hay vật liệu toàn viện. |
+| Cử động người | Sửa hướng trục bút theo mesh thật. Đầu ngón trỏ và ngón cái bám thân bút. Dùng biên vải của mẫu tay để nối tay áo khi đưa bút lên cao. | Cần soi thêm đường ráp tay áo, ngón cầm dấu và tiếp xúc với giấy khi đổi FOV. |
+| Khả năng đọc | Ở khung 1080p thử nghiệm, giấy chính rộng xấp xỉ 418 px ở tư thế thường, 560 px khi đưa gần, tăng khoảng 34%. Nhãn nổi rời khỏi vùng ký. | Đây là bề rộng giấy, chưa phải kết quả kiểm thị lực. Cần kiểm chữ nhỏ ở 720p và bố cục màn hình hẹp. |
+| Điều khiển và tiếp cận | Z đọc gần, V liếc, F soi tờ, L chữ lớn. Dừng giữ để phân biệt ký với đóng dấu. Dấu mực cũ được xóa khi mở phiên mới. | Khay vẫn có nhiều dụng cụ. Cần quan sát người mới tìm cách đánh dấu và sửa sai, nhất là khi chỉ dùng phím. |
+| Âm thanh và căng thẳng | Nhịp tĩnh sau dấu đóng, phản ứng loa, câu nghĩ có điều kiện và tiếng mưa phân biệt đoạn đi và đoạn về. Dữ liệu phát xác nhận thứ tự. | Chưa có phiên nghe mù. Âm do loa máy tính nhỏ và mức dễ hiểu khi đi nhanh cần kiểm riêng. |
+| Hiệu năng | Đèn hắt được dùng lại, mặt nạ 128 × 128 tạo một lần. Phần nối tay áo dùng lại vật liệu. Không tăng số vùng nạp. | Đã đo năm góc ở lớp R. Cần đo riêng chi phí dựng lại mặt giấy, chuyển lớp và tải vùng trên bản dựng mới từ Editor. |
+
+### Đo thử năm góc ở lớp R
+
+Mỗi ô ghi **bản cũ → bản thử**. Cùng máy Core Ultra 7 155H, Intel Arc, D3D11, 1080p High, tỉ lệ dựng 100%, tắt VSync, năm vùng đã nạp. Mỗi góc lấy khoảng 4 giây sau khi làm nóng. Loại lượt đầu của bản cũ vì mất tiêu điểm 643 khung. Hai lượt dùng trong bảng có tiêu điểm suốt thời gian lấy mẫu.
+
+| Góc | Số khung | Trung vị (ms) | P95 (ms) | FPS trung bình |
+| --- | ---: | ---: | ---: | ---: |
+| Cổng, đứng yên | 178 → 177 | 22,39 → 22,65 | 23,29 → 24,36 | 44,5 → 44,2 |
+| Cổng, xoay máy | 179 → 179 | 22,18 → 22,41 | 23,29 → 24,14 | 44,8 → 44,6 |
+| Đi qua mái hiên | 179 → 180 | 22,72 → 22,36 | 24,14 → 24,42 | 44,6 → 44,9 |
+| Hành lang, đèn pin | 180 → 183 | 22,51 → 22,26 | 24,01 → 24,42 | 44,9 → 45,6 |
+| Phòng 101, xoay máy | 201 → 203 | 19,89 → 19,71 | 21,76 → 22,01 | 50,1 → 50,7 |
+
+FPS trung bình chênh dưới 1 ở cả năm góc. P95 tăng ở cả năm, nhiều nhất 1,07 ms khi đứng trước cổng. Đây là dấu hiệu cần đo lặp trước khi tăng thêm chi tiết ở sân. Chưa có góc nào đạt trung bình 60 FPS. Một lượt ngắn cho mỗi bản chưa tách được chi phí của từng thay đổi khỏi dao động máy.
+
+Bài thử dùng cột `wall_ms` của Player. P95 là thời gian mà 95% khung hình không vượt quá, làm tròn thứ hạng lên. FPS bằng số khung chia tổng thời gian mẫu. D3D11 đã báo chuyển về đồng hồ CPU. Phép đo chưa kiểm thời gian thực sự hiển thị của từng khung bằng PresentMon, chưa đủ nghiệm thu hiệu năng.
+
+Dữ liệu gốc của [bản cũ](../ch01r/evidence/ch01-ux-motion-prior.csv) và [bản thử](../ch01r/evidence/ch01-ux-motion-current.csv) đi kèm [cấu hình cũ](../ch01r/evidence/ch01-ux-motion-prior.txt) và [cấu hình thử](../ch01r/evidence/ch01-ux-motion-current.txt). Để tính lại, bỏ `motion-warmup` và chỉ lấy các dòng `focused=1` theo từng góc.
+
+### Bằng chứng kỹ thuật
+
+**Bản thử 6ca09dc273e2** chạy trên Windows x64, Intel Arc, High, D3D11. Mã C# được biên dịch bằng bộ công cụ đi kèm Unity 6000.3.28f1 trên nền `ae9ae4ec6735` và các thay đổi cục bộ. Player riêng dùng lại dữ liệu cảnh của bản `642102781af3`. Editor gặp lỗi khởi tạo dịch vụ cấp phép khi lấy thông tin hệ thống. Không thực hiện lại sinh cảnh, bake GI hoặc đóng gói phát hành. Các ảnh dưới đây xuất trực tiếp từ Player.
+
+| So sánh | Trước | Sau |
+| --- | --- | --- |
+| Hướng bút, tư thế ngón tay và khay dụng cụ tại cùng góc nhìn | [Bản nền](../ch01r/evidence/ch01-ux-before.png) | [Bản thử](../ch01r/evidence/ch01-ux-hand.png) |
+| Bề rộng tờ chính khi đọc | [Khoảng cách thường](../ch01r/evidence/ch01-ux-hand.png) | [Đọc gần bằng Z](../ch01r/evidence/ch01-ux-read.png) |
+| Từ phòng về sảnh | [Khung cửa lúc D19 vừa được ghi vào nhật ký, chữ chưa hiện rõ](../ch01r/evidence/ch01-ux-thought.png) | [Cả D19 và PA04 cùng đọc được](../ch01r/evidence/ch01-ux-pa.png) |
+
+#### Điều có thể thấy từ vị trí ký
+
+Ở bản thử đầu, ngưỡng bình phương khoảng cách 15 m² chỉ cho tầm nhìn khoảng 3,87 m. Từ AP04, điểm xa trong hốc nằm cách mắt gần 6,55 m. Phép đo ba nhánh đều trả về sai dù ảnh hiển thị phản ứng. Đã tách tầm quan sát khỏi tầm tương tác, kiểm góc nhìn, khung hình và vật cản. Cần nhìn liên tục 0,42 giây sau khi lấy lại quyền điều khiển. Cờ đã xem thuộc từng lần ký, không mở khóa tiến trình.
+
+Các ảnh bên dưới dùng bản đo `b8d6819d8eab` có thêm lệnh đặt camera. Cùng vị trí AP04, mắt cao 1,55 m so với mốc, FOV 66°. Chuỗi 40 ảnh dùng để so mặt bằng, tách riêng bộ 28 ảnh chuẩn và các lần chơi độc lập.
+
+| [Trước khi ký](../ch01r/evidence/ch01-ux-pre.png) | [A · Xác nhận](../ch01r/evidence/ch01-ux-a.png) | [B · Chờ kiểm tra](../ch01r/evidence/ch01-ux-b.png) | [C · Ghi sai lệch](../ch01r/evidence/ch01-ux-c.png) |
+| --- | --- | --- | --- |
+| ![Ban đầu](../ch01r/evidence/ch01-ux-pre.png) | ![Mặt vách](../ch01r/evidence/ch01-ux-a.png) | ![Rèm](../ch01r/evidence/ch01-ux-b.png) | ![Hốc lạnh](../ch01r/evidence/ch01-ux-c.png) |
+
+**B là nhánh khó đọc nhất về thị giác.** Ảnh từ cửa phòng giữ phần lớn bố cục cũ. Đó là lựa chọn phù hợp khi chưa xác minh. Rủi ro là người chơi hiểu nhầm rằng thao tác chưa có hiệu lực. Khi kiểm thử người mới, hỏi họ đã thấy gì khác trước khi chỉ vào rèm.
+
+#### Kết quả và giới hạn
+
+| Phép thử | Kết quả | Bằng chứng |
+| --- | --- | --- |
+| CH01-UX-Q01 và Q02 | Đổi gợi ý sau T06. Z/V về đúng trạng thái. Giữ Space 2,2 giây ở A/B chưa đóng dấu. Thử lưu bị khóa rồi ghi lại ở A, ký lặp B không tăng lần sửa. | [Thao tác](../ch01r/evidence/ch01-ux-input.txt) |
+| CH01-UX-Q03 | Ba nhánh × ba cách nhìn. Từ AP04 thấy mục tiêu, quay lưng hoặc có vật cản đều từ chối. Xác minh cờ đã xem trên bản lưu sau khi quay lại. | [Mô-đun](../ch01r/evidence/ch01-ux-module.txt) |
+| CH01-UX-Q04 | Đi qua STAFF, cửa vướng mở tiếp sau khi lùi, sai 03:16 rồi nhập đúng thời điểm, giữ D19 và PA04 trước T08. C ký với nguồn tại chỗ. | [Điều tra](../ch01r/evidence/ch01-ux-read.png) · [Phụ đề](../ch01r/evidence/ch01-ux-pa.png) |
+| CH01-UX-Q05 | Chạy liên tiếp A/B/C tới CH02. CP04 ở R, giữ quyết định đầu, G01 mở và G02 đóng. Chụp chuẩn 28/28. | [Nhận diện bản thử và kiểm dữ liệu](../ch01r/evidence/ch01-ux-run.json) |
+| Hồi quy | Bộ mô-đun trả về PASS, gồm thử cứu hộ khi ghi lỗi, tải vùng, trợ năng và các chương sau theo dữ liệu đang chạy. | [Nhật ký](../ch01r/evidence/ch01-ux-module.txt) |
+
+**Một lần lỗi cần theo dõi.** Lần thử đầu của bản này đi hết A, sau đó quá thời gian khi quay lại nhìn rèm ở B. Cờ quan sát vẫn là false. Windows cũng báo lỗi giữ con trỏ, chưa xác định quan hệ nhân quả. Lần chạy lại giữ nguyên mã, cự ly, thời lượng và điều kiện, dùng thư mục lưu riêng. Không dùng một lần đạt để kết luận lỗi đã biến mất. [Bản ghi lần lỗi](../ch01r/evidence/ch01-ux-retry.txt).
+
+Đối chiếu 28/28 dòng thuộc CH01 và 5 biến thể ở các trường nội dung, mode và yêu cầu VO. D16b vẫn thuộc CH04. Sai khác giữa dữ liệu ứng dụng và đợt thiết kế V48 ở chương sau cần tích hợp riêng. Không thay JSON thoại gốc, số ID, đường đi Campus-v2, điều kiện phản chứng hoặc schema save. Các ảnh không thay thế kiểm nghe và kết quả hồi quy không nghiệm thu toàn bộ V48.
+
+### Việc cần kiểm với người mới
+
+TASK010 vẫn mở, chưa có người chơi mới trong đợt này. Mời người chơi tự đi, không chỉ giường 02 hoặc giải thích ý nghĩa số 0. Ghi thời điểm họ tự dừng quan sát, vật đầu tiên chạm vào trong 101, lượt chủ động quay lại kiểm, gợi ý đầu tiên phải dùng, dấu được chọn và câu giải thích ngay sau khi ra cổng. Tách lượt đi nhanh khỏi lượt điều tra kỹ. Đối chiếu mục tiêu 24–34 phút của tuyến sâu và 4–6 phút tùy chọn trong Core 04 bằng thời gian của người thật.
+
+Ưu tiên tiếp theo là xác định vì sao người chơi bỏ qua kiểm kê, liệu họ có hiểu mình vừa xác nhận điều gì và điều gì khiến họ muốn xem lại. Nếu nhiều người chỉ thấy một bài ký giấy, dùng dữ liệu đó khi xét hai quyết định đang chờ. Kiểm thêm mức sáng, khung hình và tiếng loa trên bản dựng mới. Giữ nguyên các cổng TASK026–028.
+
+---
+
 Tài liệu này hợp nhất trọn bộ **5 báo cáo nâng cấp đồ họa, ngoại cảnh, kiến trúc hành lang/quầy, đạo cụ và mỹ thuật Chương 01** (từ 4 báo cáo `docs/graphics/*` và `docs/ch01r/art-production.md`) thành một hồ sơ duy nhất để chủ dự án và AI agent tra cứu liền mạch.
 
 > [!NOTE]
-> Nguồn chân lý mỹ thuật & kiến trúc nằm tại [Core 05 Art & Audio Bible](../05_Art_Audio_Bible.docx), [Core 03 World & Architecture](../03_World_Architecture_Bible.docx) và [Prototype/ThirdPartyNotices.md](../../Prototype/ThirdPartyNotices.md). Hồ sơ nghiệm thu gameplay CH01-R giữ riêng tại [docs/ch01r/acceptance.md](../ch01r/acceptance.md) (được Core 07 dẫn chiếu trực tiếp).
+> Nguồn chân lý mỹ thuật & kiến trúc nằm tại [Core 05 Art & Audio Bible](../Core/05_Art_Audio_Bible.docx), [Core 03 World & Architecture](../Core/03_World_Architecture_Bible.docx) và [Prototype/ThirdPartyNotices.md](../../Prototype/ThirdPartyNotices.md). Hồ sơ nghiệm thu gameplay CH01-R giữ riêng tại [docs/ch01r/acceptance.md](../ch01r/acceptance.md) (được Core 07 dẫn chiếu trực tiếp).
 
 ## Mục lục Hợp nhất
 1. Phần 1 · Đại tu Ngoại thất & Mặt tiền K-A (LOC01)
@@ -154,7 +290,7 @@ Chạy trọn bộ tự động trên bản Final ở cả hai preset **Medium**
 - **Project**: *Ca Trực Cuối Cùng* (An Sinh District General Hospital, 1987–2012)
 - **Scope**: Comprehensive architectural, modular asset, PBR material, lighting, R/B differentiation, and environmental storytelling overhaul of **HALL** (Main Ground-Floor Corridor, `x ∈ [2.50..5.50], z ∈ [0..16]`) and **STAFF** (Nursing Alcove & Parallel Staff Corridor, `x ∈ [-1.00..1.10], z ∈ [0..16]`), plus natural portal transitions (`LOC02 ↔ HALL ↔ STAFF ↔ LOC03 ↔ LOC04`).
 - **Pipeline**: Blender **4.5.10 LTS** (procedural BMesh modeling + Cycles multi-pass PBR baking + LOD0–2 FBX export) → Unity **6000.3.28f1** (URP **17.3** Forward+, D3D12, Dual GI LightProbes R/B, Multi-Scene Occlusion Culling).
-- **Canon & Constraints Compliance**: Core v3.6.2 (`docs/01…07`, `DEC-VO-01`, `DEC-V36-CH01-01`, `DEC-V361-CH01-01`, `AR03`). Preserves exact topology, clear widths (HALL 3.0 m, STAFF 2.1 m with ≥ 1.72 m Door-B escape lane), `GATE-CAPCUU` (Door A), `GATE-CAPCUU-B` (Door B), `DOOR-STAFF`, `DOOR-101`, `CHAIR-STAFF`, `DRAWER-NURSE`, `OBS_SHIFT_LOG`, `OBS_CORRIDOR_NOTICE`, `CH01_NURSE_DESK`, `CH01_EXTINGUISHER`, `CH01_PA_BOX`, Save v7, and LOC02/LOC03 visual fidelity.
+- **Canon & Constraints Compliance**: Core v3.6.2 (`docs/Core/01…07`, `DEC-VO-01`, `DEC-V36-CH01-01`, `DEC-V361-CH01-01`, `AR03`). Preserves exact topology, clear widths (HALL 3.0 m, STAFF 2.1 m with ≥ 1.72 m Door-B escape lane), `GATE-CAPCUU` (Door A), `GATE-CAPCUU-B` (Door B), `DOOR-STAFF`, `DOOR-101`, `CHAIR-STAFF`, `DRAWER-NURSE`, `OBS_SHIFT_LOG`, `OBS_CORRIDOR_NOTICE`, `CH01_NURSE_DESK`, `CH01_EXTINGUISHER`, `CH01_PA_BOX`, Save v7, and LOC02/LOC03 visual fidelity.
 
 ---
 
@@ -284,7 +420,7 @@ Run on the final optimized build (`output/hall-staff-hero/final/windows/CaTrucCu
 - **Mốc hoàn thành:** 2026-11-30 (Pass 1 → Kiểm định hình ảnh & benchmark → Pass 2 Polish → Xác minh cuối)
 - **Môi trường build & đo kiểm:** Unity `6000.3.28f1` · URP `17.3.0` (Forward+) · Direct3D 12 · Windows x64 (`1920×1080`) · Intel Core Ultra 7 155H / Intel Arc Graphics (iGPU)
 - **Tài liệu gốc & nghiên cứu nền:**
-  - Core 03 (`docs/03_World_Layout_Architecture.docx`) · Core 04 (`docs/04_Level_Chapter_Design.docx`) · Core 05 (`docs/05_Art_Audio_Bible.docx` — Visual Language, Campus Art, CH01 Staging) · Core 06 (`docs/06_Technical_Architecture.docx`) · Core 07 (`docs/07_Master_Data_Production.xlsx` — `TASK023`, `TASK031-D`)
+  - Core 03 (`docs/03_World_Layout_Architecture.docx`) · Core 04 (`docs/Core/04_Level_Chapter_Design.docx`) · Core 05 (`docs/Core/05_Art_Audio_Bible.docx` — Visual Language, Campus Art, CH01 Staging) · Core 06 (`docs/06_Technical_Architecture.docx`) · Core 07 (`docs/07_Master_Data_Production.xlsx` — `TASK023`, `TASK031-D`)
   - Báo cáo nghiên cứu chuyên sâu tiền nâng cấp: `ch01-aaa-graphics-research-v2.md` *(lưu trữ lịch sử trên Git)*
 - **Build cuối cùng đã nghiệm thu:** [CaTrucCuoiCung.exe](file:///c:/Ca%20trực%20cuối%20cùng/output/ch01-aaa-upgrade/final/windows/CaTrucCuoiCung.exe) (`2,218,903,051 bytes`, `assembly_sha256 = ec6922d8cd1e809e2b3bc7bb92344a7124adab296050cc297d9fddebd49863c2`, **0 lỗi & 0 cảnh báo shader**)
 
@@ -442,7 +578,7 @@ Playtest với người chơi mới và duyệt mỹ thuật độc lập còn m
 
 #### Phạm vi
 
-Đợt nâng cấp dựa trên Campus-v1 và hướng dẫn mỹ thuật của Core 05 v3.3.1. Các điểm chính là cổng phụ và sân trước LOC01, quầy tiếp nhận LOC02, hành lang STAFF, Phòng 101 và sân sáng LOC03. Dàn dựng B03 theo walkthrough B01–B08 mốc trước Core v3.6.2 *(lưu trữ Git `345034c`: `docs/archive/ch01-history/walkthrough-gameplay-B01-B08-investigation-v1.md`; hợp đồng hiện hành tại [Core 04](../04_Level_Chapter_Design.docx))* và DEC-CH01R-04. Lan ghi sổ phía sau quầy, ngẩng lên khi Minh đến gần và tiếp tục cảnh thoại khi người chơi chủ động tương tác.
+Đợt nâng cấp dựa trên Campus-v1 và hướng dẫn mỹ thuật của Core 05 v3.3.1. Các điểm chính là cổng phụ và sân trước LOC01, quầy tiếp nhận LOC02, hành lang STAFF, Phòng 101 và sân sáng LOC03. Dàn dựng B03 theo walkthrough B01–B08 mốc trước Core v3.6.2 *(lưu trữ Git `345034c`: `docs/archive/ch01-history/walkthrough-gameplay-B01-B08-investigation-v1.md`; hợp đồng hiện hành tại [Core 04](../Core/04_Level_Chapter_Design.docx))* và DEC-CH01R-04. Lan ghi sổ phía sau quầy, ngẩng lên khi Minh đến gần và tiếp tục cảnh thoại khi người chơi chủ động tương tác.
 
 #### Hạng mục đã đưa vào bản dựng
 
@@ -501,7 +637,7 @@ Playtest người mới theo TASK010 và review niên đại, tạo hình, công
 
 ## Phần 6 · Đại tu Cutscene Kinh dị Điểm neo `AN01` — Director's Cut v2.0 (`DEC-V37-AN01-02`)
 
-- **Ngày chốt kỹ thuật:** 01/12/2026 · **Quyết định sở hữu:** `DEC-V37-AN01-02` *(đồng bộ [Core 04](../04_Level_Chapter_Design.docx), [Core 05](../05_Art_Audio_Bible.docx), [Core 06](../06_Technical_Design_Document.docx), [Core 07](../07_Production_Database.xlsx) và [ThirdPartyNotices.md](../../Prototype/ThirdPartyNotices.md))*.
+- **Ngày chốt kỹ thuật:** 01/12/2026 · **Quyết định sở hữu:** `DEC-V37-AN01-02` *(đồng bộ [Core 04](../Core/04_Level_Chapter_Design.docx), [Core 05](../Core/05_Art_Audio_Bible.docx), [Core 06](../Core/06_Technical_Design_Document.docx), [Core 07](../Core/07_Production_Database.xlsx) và [ThirdPartyNotices.md](../../Prototype/ThirdPartyNotices.md))*.
 - **Bản dựng Windows x64 D3D12 đã kiểm chứng (v2.1):** `Unity 6000.3.28f1` · `URP 17.3.0` · `3.156.320.051 bytes` · `assembly_sha256 = 95767f97727c26ac5caf28160540072f8f0d4a444db4ef86f03eb0648d00cfd6` · `scene_LOC02_Reception_sha256 = cf3a73c5593ffa6d5638e8c1160e99f65f5a4372700b0b109121480060d857fd`.
 
 ### 1. Kiến trúc Điện ảnh Kinh dị 3 Hồi (11 + 8 + 6 Shot) & Loại bỏ Cảnh Hội thoại Lan 4-Shot
@@ -532,7 +668,7 @@ Theo chỉ đạo sáng tạo đã duyệt (**Phương án A — *"Cú Twist Chi
 
 ## Phần 7 · Nâng cấp Chuẩn AAA 3 Hồi Cutscene Điểm neo `AN01` v3.0 (`DEC-V37-AN01-03`)
 
-- **Ngày chốt kỹ thuật:** 02/12/2026 · **Quyết định sở hữu:** `DEC-V37-AN01-03` *(kế thừa & thay thế `DEC-V37-AN01-02`; đồng bộ [Core 02](../02_Narrative_Bible.docx), [Core 04](../04_Level_Chapter_Design.docx), [Core 05](../05_Art_Audio_Bible.docx), [Core 06](../06_Technical_Design_Document.docx), [Core 07](../07_Production_Database.xlsx) và [ThirdPartyNotices.md](../../Prototype/ThirdPartyNotices.md))*.
+- **Ngày chốt kỹ thuật:** 02/12/2026 · **Quyết định sở hữu:** `DEC-V37-AN01-03` *(kế thừa & thay thế `DEC-V37-AN01-02`; đồng bộ [Core 02](../Core/02_Narrative_Bible.docx), [Core 04](../Core/04_Level_Chapter_Design.docx), [Core 05](../Core/05_Art_Audio_Bible.docx), [Core 06](../Core/06_Technical_Design_Document.docx), [Core 07](../Core/07_Production_Database.xlsx) và [ThirdPartyNotices.md](../../Prototype/ThirdPartyNotices.md))*.
 - **Bản dựng Windows x64 D3D12 chốt v3.0:** `Unity 6000.3.28f1` · `URP 17.3.0` · `com.unity.cinemachine@3.1.8` · `3.149.184.148 bytes` · `assembly_sha256 = 936e4f2e0f79ac724617480b0a26f77c38b2ad07bb5602d9f23da00707f7b1fb` · `scene_LOC02_Reception_sha256 = f977adb9044aa76d5368aeb008f9ef414c147f59c8ffaf54a7374dfb0c11acf3`.
 
 ### 1. Giải quyết dứt điểm 8 Lỗi Kiểm toán & Nâng cấp Kỹ thuật
@@ -563,7 +699,7 @@ Theo chỉ đạo sáng tạo đã duyệt (**Phương án A — *"Cú Twist Chi
 
 ## Phần 8 · Nâng cấp Chuẩn Kinh dị AAA Toàn diện Chương 1: Ánh sáng, Âm thanh 48 kHz, Chi tiết Vật thể, Cảnh quan & Tương tác Xúc giác (`DEC-V38-CH01-AAA-01`)
 
-- **Ngày chốt kỹ thuật:** 02/12/2026 · **Quyết định sở hữu:** `DEC-V38-CH01-AAA-01` *(đồng bộ [Core 05](../05_Art_Audio_Bible.docx), [Core 06](../06_Technical_Design_Document.docx), [Core 07](../07_Production_Database.xlsx) và [ThirdPartyNotices.md](../../Prototype/ThirdPartyNotices.md); bảo toàn 100% `DEC-V37-AN01-03`, 143 thoại `DEC-VO-01`, Save Schema v7 và toàn bộ gate `G01–G08`)*.
+- **Ngày chốt kỹ thuật:** 02/12/2026 · **Quyết định sở hữu:** `DEC-V38-CH01-AAA-01` *(đồng bộ [Core 05](../Core/05_Art_Audio_Bible.docx), [Core 06](../Core/06_Technical_Design_Document.docx), [Core 07](../Core/07_Production_Database.xlsx) và [ThirdPartyNotices.md](../../Prototype/ThirdPartyNotices.md); bảo toàn 100% `DEC-V37-AN01-03`, 143 thoại `DEC-VO-01`, Save Schema v7 và toàn bộ gate `G01–G08`)*.
 - **Bản dựng Windows x64 D3D12 chốt:** `Unity 6000.3.28f1` · `URP 17.3.0 (Forward+)` · `3.164.355.184 bytes` · `assembly_sha256 = 8e6def75d97f7df2010341b17a1915f0f5b27027aba5e7b3f01c47c5d6703de9`.
 
 ### 1. Nâng cấp Toàn diện trên 5 Trụ cột Kinh dị AAA
@@ -592,7 +728,7 @@ Theo chỉ đạo sáng tạo đã duyệt (**Phương án A — *"Cú Twist Chi
 
 ## Phần 9 · Đầu tư Chuyên sâu Chất lượng Theo Từng Góc nhìn Người chơi (`DEC-V39-POV-FIDELITY-01`)
 
-- **Ngày chốt kỹ thuật:** 02/12/2026 · **Quyết định sở hữu:** `DEC-V39-POV-FIDELITY-01` *(xây dựng nối tiếp `DEC-WORLD-02`, `DEC-V37-AN01-03`, `DEC-V38-CH01-AAA-01` và `DEC-CH01-PROP-01`; đồng bộ [Core 05](../05_Art_Audio_Bible.docx), [Core 06](../06_Technical_Design_Document.docx), [Core 07](../07_Production_Database.xlsx) và [ThirdPartyNotices.md](../../Prototype/ThirdPartyNotices.md); bảo toàn 100% canon, 143 thoại `DEC-VO-01`, 0 VO mới, Save Schema v7 và toàn bộ gate `G01–G08`)*.
+- **Ngày chốt kỹ thuật:** 02/12/2026 · **Quyết định sở hữu:** `DEC-V39-POV-FIDELITY-01` *(xây dựng nối tiếp `DEC-WORLD-02`, `DEC-V37-AN01-03`, `DEC-V38-CH01-AAA-01` và `DEC-CH01-PROP-01`; đồng bộ [Core 05](../Core/05_Art_Audio_Bible.docx), [Core 06](../Core/06_Technical_Design_Document.docx), [Core 07](../Core/07_Production_Database.xlsx) và [ThirdPartyNotices.md](../../Prototype/ThirdPartyNotices.md); bảo toàn 100% canon, 143 thoại `DEC-VO-01`, 0 VO mới, Save Schema v7 và toàn bộ gate `G01–G08`)*.
 - **Bản dựng Windows x64 D3D12 chốt:** `Unity 6000.3.28f1` · `URP 17.3.0 (Forward+)` · tổng gói dựng `3.174.136.649 bytes` · `CaTrucCuoiCung.exe` (`667.136 bytes`, `sha256 = fbd073ca59c4918edbc6704f5393cf59021173af11714c00db4212c50117492b`) · `assembly_sha256 = da6820cc5a5f77a6051ff80acfa0f449a800150af11dcdfb16bbec5e1647d5b6` · Dual-GI `R=531 / B=531` · Umbra Occlusion `9/9 scenes`.
 
 ### 1. Tổng hợp Triển khai trên 5 Trụ cột Theo Góc nhìn Người chơi
@@ -629,7 +765,7 @@ Mọi chỉnh sửa đều được xác minh bằng công cụ chụp tự đ�
 
 ## Phần 10 · Hoàn thiện Last-Mile 3 Hồi Cutscene AN01 v3.1 (`DEC-V37-AN01-03` · 7,1/10 → Chuẩn Điện ảnh Cuối)
 
-- **Ngày chốt kỹ thuật:** 02/12/2026 · **Quyết định sở hữu:** `DEC-V37-AN01-03` (bản hoàn thiện Last-Mile v3.1) *(đồng bộ [Core 04](../04_Level_Chapter_Design.docx), [Core 05](../05_Art_Audio_Bible.docx), [Core 06](../06_Technical_Design_Document.docx), [Core 07](../07_Production_Database.xlsx) và [ThirdPartyNotices.md](../../Prototype/ThirdPartyNotices.md); bảo toàn 100% canon, 143/143 thoại `DEC-VO-01`, Save Schema v7 và `G01–G08`)*.
+- **Ngày chốt kỹ thuật:** 02/12/2026 · **Quyết định sở hữu:** `DEC-V37-AN01-03` (bản hoàn thiện Last-Mile v3.1) *(đồng bộ [Core 04](../Core/04_Level_Chapter_Design.docx), [Core 05](../Core/05_Art_Audio_Bible.docx), [Core 06](../Core/06_Technical_Design_Document.docx), [Core 07](../Core/07_Production_Database.xlsx) và [ThirdPartyNotices.md](../../Prototype/ThirdPartyNotices.md); bảo toàn 100% canon, 143/143 thoại `DEC-VO-01`, Save Schema v7 và `G01–G08`)*.
 - **Bản dựng Windows x64 D3D12 chốt:** `Unity 6000.3.28f1` · `URP 17.3.0 (Forward+)` · `3.176.385.780 bytes` · `assembly_sha256 = 2c419c977a59477720a990d519e60990be23e7901db0f8202c269322b246550f` · `scene_LOC02_Reception_sha256 = 60648c35a1c8fdfc8a4d787405130cb21f49d9ac31cf6ebfb8e92d7df82987bb`.
 
 ### 1. Giải quyết 6 Điểm trừ "Last-Mile" (Soi Khung hình & Phổ Âm lượng)
@@ -661,7 +797,7 @@ Mọi chỉnh sửa đều được xác minh bằng công cụ chụp tự đ�
 
 ## Phần 11 · Nghiên cứu Chuyên sâu & Nâng cấp Trải nghiệm Kinh dị Toàn diện 5 Trụ cột (`DEC-V41-HORROR-EXP-01`)
 
-- **Ngày chốt kỹ thuật:** 05/12/2026 · **Quyết định sở hữu:** `DEC-V41-HORROR-EXP-01` *(đồng bộ [Core 01](../01_Game_Design_Document.docx), [Core 05](../05_Art_Audio_Bible.docx), [Core 06](../06_Technical_Design_Document.docx), [Core 07](../07_Production_Database.xlsx) và [ThirdPartyNotices.md](../../Prototype/ThirdPartyNotices.md); bảo toàn 100% canon, 143/143 thoại `DEC-VO-01`, 0 VO mới, tính trung lập đạo đức 3 nhánh `F101`, Save Schema v7 và toàn bộ gate `G01–G08`)*.
+- **Ngày chốt kỹ thuật:** 05/12/2026 · **Quyết định sở hữu:** `DEC-V41-HORROR-EXP-01` *(đồng bộ [Core 01](../Core/01_Game_Design_Document.docx), [Core 05](../Core/05_Art_Audio_Bible.docx), [Core 06](../Core/06_Technical_Design_Document.docx), [Core 07](../Core/07_Production_Database.xlsx) và [ThirdPartyNotices.md](../../Prototype/ThirdPartyNotices.md); bảo toàn 100% canon, 143/143 thoại `DEC-VO-01`, 0 VO mới, tính trung lập đạo đức 3 nhánh `F101`, Save Schema v7 và toàn bộ gate `G01–G08`)*.
 - **Bản dựng Windows x64 D3D12 chốt:** `Unity 6000.3.28f1` · `URP 17.3.0 (Forward+)` · tổng gói dựng `3.216.543.372 bytes` · `CaTrucCuoiCung.exe` (`667.136 bytes`, `sha256 = fbd073ca59c4918edbc6704f5393cf59021173af11714c00db4212c50117492b`) · `assembly_sha256 = 34037aaa9875d5d53fe5b5b9400684f746c5acc17925eb95ffd920dbe9dacedb` · Dual-GI `R=558 / B=558`.
 
 ### 1. Chẩn đoán Chuyên sâu & Nâng cấp Toàn diện trên 5 Trụ cột Kinh dị (Chuẩn Quốc tế)
@@ -692,7 +828,7 @@ Mọi chỉnh sửa đều được xác minh bằng công cụ chụp tự đ�
 
 ## Phần 12 · Nghiên cứu & Nâng cấp Toàn diện Nhóm B (Gameplay & Game Design) và Nhóm C (Cốt truyện & Xây dựng Thế giới) (`DEC-V42-DESIGN-NARR-01`)
 
-- **Ngày chốt kỹ thuật:** 05/12/2026 · **Quyết định sở hữu:** `DEC-V42-DESIGN-NARR-01` *(đồng bộ [Core 01](../01_Game_Design_Document.docx), [Core 02](../02_Narrative_Bible.docx), [Core 04](../04_Level_Chapter_Design.docx), [Core 06](../06_Technical_Design_Document.docx), [Core 07](../07_Production_Database.xlsx) và [ThirdPartyNotices.md](../../Prototype/ThirdPartyNotices.md); bảo toàn 100% canon `CAN01–09`, 143/143 thoại `DEC-VO-01`, 0 VO mới, tính trung lập `F101`, `C12` khuyết danh vĩnh viễn, `Ch01JournalPolicy`, Save Schema v7 và toàn bộ gate `G01–G08`)*.
+- **Ngày chốt kỹ thuật:** 05/12/2026 · **Quyết định sở hữu:** `DEC-V42-DESIGN-NARR-01` *(đồng bộ [Core 01](../Core/01_Game_Design_Document.docx), [Core 02](../Core/02_Narrative_Bible.docx), [Core 04](../Core/04_Level_Chapter_Design.docx), [Core 06](../Core/06_Technical_Design_Document.docx), [Core 07](../Core/07_Production_Database.xlsx) và [ThirdPartyNotices.md](../../Prototype/ThirdPartyNotices.md); bảo toàn 100% canon `CAN01–09`, 143/143 thoại `DEC-VO-01`, 0 VO mới, tính trung lập `F101`, `C12` khuyết danh vĩnh viễn, `Ch01JournalPolicy`, Save Schema v7 và toàn bộ gate `G01–G08`)*.
 - **Bản dựng Windows x64 D3D12 chốt:** `Unity 6000.3.28f1` · `URP 17.3.0 (Forward+)` · tổng gói dựng `3.216.593.724 bytes` · `assembly_sha256 = 309abc809341905a66863be928ac9a35806dbd9d856a08bf7fdf8d5acd927af2` · Dual-GI `R=558 / B=558`.
 
 ### 1. Chẩn đoán Thực địa & Nâng cấp Chuẩn Quốc tế trên 8 Tiêu chí Nhóm B (6–10) & Nhóm C (11–13)
@@ -720,7 +856,7 @@ Mọi chỉnh sửa đều được xác minh bằng công cụ chụp tự đ�
 
 ## Phần 13 · Nâng cấp Toàn diện Nhóm D (Hình ảnh & Âm thanh), Nhóm E (Kỹ thuật & UX) và Nhóm F (Bản sắc & Giá trị lâu dài) (`DEC-V43-AUDIO-UX-ID-01` · 05/12/2026)
 
-- **Nguồn chân lý sở hữu:** [Core 01](../01_Game_Design_Document.docx) (UX, hướng dẫn điều khiển, micro-cue tối giản & Hồ sơ Dư âm), [Core 05](../05_Art_Audio_Bible.docx) (OST ngũ cung 3 lớp, 5 âm thanh không gian khuất/phòng bên, chuyển không gian âm học & hiệu chỉnh ánh sáng), [Core 06](../06_Technical_Design_Document.docx) (hợp đồng kỹ thuật `EnvironmentalAudio`, `HorrorExperienceDirector`, `AtmosphericHeightFog.shader`, `HospitalUI`, `HospitalGame*`) và [Core 07](../07_Production_Database.xlsx) (`DEC-V43-AUDIO-UX-ID-01`, `AUDIO-UX-ID-A01..A02`, `AUDIO-UX-ID-Q01..Q07`, `v3.6.2-AUDIO-UX-ID`).
+- **Nguồn chân lý sở hữu:** [Core 01](../Core/01_Game_Design_Document.docx) (UX, hướng dẫn điều khiển, micro-cue tối giản & Hồ sơ Dư âm), [Core 05](../Core/05_Art_Audio_Bible.docx) (OST ngũ cung 3 lớp, 5 âm thanh không gian khuất/phòng bên, chuyển không gian âm học & hiệu chỉnh ánh sáng), [Core 06](../Core/06_Technical_Design_Document.docx) (hợp đồng kỹ thuật `EnvironmentalAudio`, `HorrorExperienceDirector`, `AtmosphericHeightFog.shader`, `HospitalUI`, `HospitalGame*`) và [Core 07](../Core/07_Production_Database.xlsx) (`DEC-V43-AUDIO-UX-ID-01`, `AUDIO-UX-ID-A01..A02`, `AUDIO-UX-ID-Q01..Q07`, `v3.6.2-AUDIO-UX-ID`).
 - **Tóm tắt triển khai kỹ thuật (100% nguyên bản, sạch `AR03`, 0 VO mới theo `DEC-VO-01`, 0 sửa Save Schema v7):**
   - **Nhóm D — Âm thanh, OST Ngũ cung & Ánh sáng (`tools/bake_ost_and_acoustics_audio.py`, `EnvironmentalAudio.cs`, `HorrorExperienceDirector.cs`, `AtmosphericHeightFog.shader`):** Tổng hợp **8 tệp WAV 48 kHz mono 16-bit PCM** (peak `−4,60` đến `−5,80 dBTP`): 3 vòng lặp OST tối giản mang âm hưởng ngũ cung Việt Nam hòa theo mô-típ 5 nốt của Lan (`CTCC_OST_AnSinhSolitude.wav` 24 s, `CTCC_OST_FirewallDissonance.wav` 20 s, `CTCC_OST_MemoryReprise.wav` 20 s — nối đầy đủ thanh `musicVolume`, tự ducking khi có VO và rút về im lặng tuyệt đối khi `DeadAir` hoặc cao trào `Peak`) cùng 5 âm thanh không gian khuất/phòng bên & tầng trên (`NextRoomChair`, `NextRoomTap`, `DistantWheelRoll`, `CeilingFootstep`, `PipeResonanceB1`, phát sau vách/trần qua wall-occlusion LPF + 12 `AudioReverbZone` + `sfxCaptions` định hướng). Bổ sung theo dõi chuyển không gian âm học (`Exterior / WardCorridor / UpperArchive / BasementB1`), uniform zero-copy `_CtccSanctuaryWarmth` (ánh đèn bàn ấm 2900K tại vùng an toàn) & `_CtccListeningFocus`, và đồng nhất đường cong Độ sáng/Gamma trên cả `ColorAdjustments.postExposure` lẫn `ShadowsMidtonesHighlights.shadows` ngay cả khi chỉnh từ `MainMenu` (khôi phục bit-exact ở `visibility=0`).
   - **Nhóm E — Kỹ thuật & UX/Accessibility (`HospitalGame.Pages.cs`, `HospitalUI.cs`, `HospitalUI.MinimalHud.cs`, `HospitalGame.InputQA.cs`):** Bổ sung màn hình **`Điều khiển & Hướng dẫn`** từ cả `MainMenu` và `Pause` (tự động đổi ký hiệu phím theo `WASD` vs `alternateBindings`), micro-cue trạng thái tối giản góc dưới trái (`Lắng nghe tập trung`, `Ẩn trong bóng tối`, `Pin đèn yếu`, `Vùng an toàn CH03–CH05`, `0` cấp phát chuỗi khi ổn định & giữ `LegacyCenterPromptVisible == false` theo Phase 2.5), phản hồi âm bấm UI xúc giác (`OnUiClick`), và sửa điểm biên va chạm cánh cửa mở S1 trong `HospitalGame.InputQA.cs` (`-2,50 → -2,05`).
@@ -734,3 +870,39 @@ Mọi chỉnh sửa đều được xác minh bằng công cụ chụp tự đ�
     - **`main_ms` (CPU):** P50 **`4,54 ms`** · mean `4,98 ms` · P95 `7,77 ms` · P99 `12,17 ms`.
     - **Độ phức tạp cảnh:** `Draws` P50 **`696`** · `SetPass` P50 **`102`** · `Triangles` P50 **`416,5k`**.
 - **Giới hạn ghi nhận trung thực:** Thẩm định cảm xúc âm nhạc, chất lượng giọng thu diễn viên thật thay Temp VO (`TASK009-B`), playtest mù **`TASK010 (0/6)`**, thẩm định chuyên gia **`TASK026–028 (0/3)`**, một lượt `-PlayerInput` có focus desktop và nội dung `CH06–CH08` vẫn giữ trạng thái cổng mở đúng lộ trình.
+
+---
+
+## Phần 14 · Tái thiết kế Cutscene AN01 Act 1 7 Pha & Đại tu Đồ họa Cánh tay – Chuyển động Cầm nắm Minh Chuẩn AAA (`DEC-V48-AN01-AAA-01` & `DEC-V48-MINH-HANDS-AAA-01` · 10/12/2026)
+
+- **Nguồn chân lý sở hữu:** [Core 02](../Core/02_Narrative_Bible.docx) (4 câu thoại đối diện Lan & khoảng lặng 0,80 s chuẩn canon), [Core 04](../Core/04_Level_Chapter_Design.docx) (dàn dựng one-take 7 pha `CH01-T03` tại `LOC02`), [Core 05](../Core/05_Art_Audio_Bible.docx) (cánh tay MPFB2 `hm08`, đồng hồ cổ tay trái, vật liệu 2048², `S1DoorWorking` & 4 WAV mới), [Core 06](../Core/06_Technical_Design_Document.docx) (hợp đồng `MinhHandRig` 20 xương, vật lý chuyển động & shader `_CtccEyelidClose`/`_CtccFirewallWarp`) và [Core 07](../Core/07_Production_Database.xlsx) (`DEC-V48-AN01-AAA-01`, `DEC-V48-MINH-HANDS-AAA-01`, `AN01-V48-AAA-A01`, `MINH-HANDS-AAA-A01`, `AN01-V48-AAA-Q01`, `MINH-HANDS-AAA-Q01`, `v3.6.2-AN01-V48-MINH-HANDS-AAA`).
+- **Bản dựng Windows x64 D3D12 chốt:** `Unity 6000.3.28f1` · `URP 17.3.0 (Forward+)` · tổng gói dựng **`3.906.914.110 bytes`** · `CaTrucCuoiCung.exe` (`667.136 bytes`, `sha256 = fbd073ca59c4918edbc6704f5393cf59021173af11714c00db4212c50117492b`) · **`assembly_sha256 = ec405e99e4c58400e33739594d94675ae6d9238d3420e968e74533b45e3ddb43`** · Dual-GI `R=649 / B=649`.
+
+### 1. Cutscene AN01 Act 1 — One-Take Góc nhìn Thứ nhất 7 Pha (`DEC-V48-AN01-AAA-01`)
+- **0 teleport, 0 cắt màn đen giả, 0 jumpscare rẻ:** bước mượt từ `AP02` tới mép quầy → hai bàn tay 3D Minh nhấc Sổ trực 2012 ẩm mốc dưới ánh đèn bàn lạnh 6800K → tường lửa `AS-05` (DoF nhòe tiêu cự, hút tiếng mưa qua LPF `8500 → 185 Hz`, `SFX-EEG`, chữ 2012 biến dạng bằng `_CtccFirewallWarp`, kim đồng hồ giật ngược về `03:17` kèm hơi lạnh & dấu bàn tay 5 ngón mờ thoáng trên kính) → choáng đánh rơi sổ, chống chặt hai bàn tay lên mép quầy sứ và cúi đầu nhắm mí mắt giải phẫu `0,36 s` (`_CtccEyelidClose`) bọc kín lệnh chuyển lớp `R → B CommitAsync()` → mở mắt lấy nét lại trang sổ 2005 mực xanh còn ướt dưới ánh đèn 3200K giữa hai bàn tay → ngẩng đầu đối diện Lan (`CH01-D03` → `CH01-D04` Minh → khoảng lặng `0,80 s` Lan không giật mình trước chữ *"đám tang"* cạnh đồng hồ `03:17` → `CH01-D05` → `CH01-D07`) → lia mượt xuống bảng kẹp `F101 BOARD` đồng thời phát âm thanh hậu trường (đặt bút, kéo ghế, 4 bước dép lùi xa, cọt kẹt cửa) → ngẩng lên thấy ghế trống đẩy lùi và cánh cửa sau quầy `CTCC_LOC02_S1DoorWorking.fbx` (`S1Door_NorthLeaf`) khép chặt `22° → 0°` kèm tiếng chốt → bàn giao FPS liền mạch `0,65 s`.
+- **Âm thanh mới (`244/244 WAV PASS`):** tổng hợp vật lý nguyên bản `AR03` thêm 4 tệp 48 kHz mono (`AN01_LedgerPickupDamp.wav`, `AN01_As05FirewallOnset.wav`, `AN01_LedgerDropCounterBrace.wav`, `AN01_PenSetQuiet.wav` qua `tools/bake_an01_horror_audio.py`); giữ nguyên 143/143 thoại `DEC-VO-01` (0 VO mới) và `Save Schema v7`.
+
+### 2. Đồ họa Cánh tay Digital-Human MPFB2 & Động học Cơ sinh học (`DEC-V48-MINH-HANDS-AAA-01`)
+- **Hình học & Giải phẫu (`tools/character_pipeline/build_minh_fp_arms.py`):** thay hoàn toàn đôi tay ống thủ tục cũ bằng cánh tay nam Việt Nam 33 tuổi thật trích từ **MPFB 2.0.18 `hm08` CC0-1.0** (`SubD Level 1`, `CTCC_CHR_MinhHand_FP.fbx` **`15.232` tris** tay phải, `CTCC_CHR_MinhHand_Left_FP.fbx` **`16.312` tris** tay trái, `20` xương bổ sung `Minh_ForearmTwist`, định hướng `det = +1` đúng thuận tay tuyệt đối), điêu khắc 3D 4 gân duỗi mu bàn tay, khớp `MCP/PIP/DIP`, mỏm trâm trụ, hố lào giải phẫu và nhánh tĩnh mạch mu bàn tay.
+- **Bản đồ PBR 2048² Đóng gói Riêng, Cổ tay áo Kín & Đồng hồ Cổ tay trái:** đóng gói lại UV bàn tay + cẳng tay vào atlas riêng `MinhHandSkin_{Color,Normal,Mask}.png` (tăng mật độ texel **5,33×** trên bàn tay và **25×** trên cẳng tay, loại bỏ 92,6% vùng thừa toàn thân), hiệu chỉnh tông da nam Việt Nam ấm tự nhiên, độ bóng keratin móng tay `0,82`; dựng ống tay áo khoác chéo 2/2 tối hai lớp định hướng pháp tuyến tường minh + bịt kín vách trong (xóa sạch lỗi nhìn xuyên cổ tay từ trên cao), cổ tay áo sơ-mi poplin ngà, cúc sừng 4 lỗ (`MinhSleeve_*`) và đồng hồ cơ thép chải dây da espresso cổ tay trái kim chỉ **`03:14`** (`MinhWatchSteel`, `MinhWatchLeather`, `MinhWatchDial`); nâng cấp `DigitalHumanSkin.shader` tách lobe GGX keratin móng tay (`F0 = 0,048`), vi hạt da cận cảnh `< 0,95 m`, giảm bóng khe nếp gấp và ánh mịn lông tơ góc lướt.
+- **Động học Cơ sinh học (`MinhSigningHandController.cs`, `MinhCutsceneHandsController.cs`, `HandItemPresenter.cs`):** trục gập/xòe/xoay sấp tự hiệu chuẩn bất biến thuận tay, chia xoay cẳng tay 58%/42% lên `Minh_ForearmTwist`/`Minh_Hand`, xoay trục gập đốt ngón cái `Thumb2/3` theo trục xoay sấp thực (`q1 * flexAxis`), góc duỗi lưng cổ tay chống quầy (`-34°`), độ trễ bất đối xứng tay thuận `55–90 ms`, nén cổ tay `13 mm` tắt dần tới hạn khi chống quầy, lò xo quán tính vận tốc góc camera bậc 2 và động tác vặn chìa khóa 3 nhịp có mô-men xoay cẳng tay (tắt hoàn toàn rung/lắc trong `ReducedMotion`, 0 B/frame GC).
+
+### 3. Bằng chứng Kiểm định Thực tế trên Build `ec405e99e4c5`
+- **Windows Module QA Toàn dự án (`tools/verify_windows.ps1`, `1920×1080`):**
+  - **Medium D3D12** (`output/an01-v48/qa-medium/gameplay.txt`): **`RESULT=PASS` (`48/48` suite PASS)**, gồm `AN01 AAA V4.8 (DEC-V48-AN01-AAA-01 + DEC-V37-AN01-03) + B02 SILHOUETTE PASS`, `F101 REBIRTH V47 SUITE PASS`, `AUDIO-AAA-MIX-Q01 PASS`, `P3-FINALE-Q01..Q08 PASS`.
+  - **High D3D11** (`output/an01-v48/qa-high-d3d11/gameplay.txt`): **`RESULT=PASS` (`48/48` suite PASS)**.
+  - **Fault-injection probe `v36-wr05-bypass`** (`output/an01-v48/qa-probe-wr05/`): **PASS** (`exit code 1`).
+- **Kiểm định Âm thanh & Video Review `1920×1080@60fps`:**
+  - `tools/audit_audio_quality.py`: **`244/244` WAV PASS** (đạt toàn bộ ngưỡng LUFS, độ êm phổ 2–6 kHz, true-peak và seam vòng lặp).
+  - Capture 1080p High D3D12 (`output/an01-v48/capture-hands-v5/`, `capture-pov-v5/`, `capture-high-60fps/`): `result=PASS`, `overrides_clean=True`, `18/18` ảnh hero AN01 + `28` ảnh POV, đã kiểm duyệt trực quan từng ảnh (`01`, `03`, `04`, `05`, `09`, `12`, `13`, `14`, `15`) và 2 ảnh macro Cycles (`minh-hand-mpfb2-right/left.png`).
+  - Video review `output/an01-v48/act1.mp4`: **`34.673.150 bytes`** (`32,30 s`, `1.938` khung `1920×1080@60fps` H.264 High + AAC `48 kHz` Stereo `192 kbps`), master **`-23,00 LUFS`** (`ITU-R BS.1770-4`, `TruePeak = -10,63 dBTP`, đồng bộ `22/22` sự kiện `audio-timeline.tsv`).
+- **Giới hạn ghi nhận trung thực:** Thay giọng Temp TTS bằng diễn viên lồng tiếng thật thuộc cổng `TASK009-B` / `TASK028`; playtest mù **`TASK010 (0/6)`**, thẩm định chuyên gia **`TASK026–028 (0/3)`** và một lượt `-PlayerInput` đầy đủ có focus desktop vẫn giữ nguyên trạng thái mở.
+
+
+## Lan ở T03 · DEC-AN01-LAN-PERF-01 · 11/12/2026
+
+Nguồn sở hữu tại [Core 04](../Core/04_Level_Chapter_Design.docx), [Core 05](../Core/05_Art_Audio_Bible.docx), [Core 06](../Core/06_Technical_Design_Document.docx) và [Core 07](../Core/07_Production_Database.xlsx).
+
+- **AN01-LAN-Q01** Windows Player 1080p High D3D11 xuất đủ 28 ảnh POV, gồm bốn góc Lan. Đối chiếu với bản V4.8 ec405e99e4c5 trên cùng preset. Góc cận cho thấy đường tóc được phủ liền và có sợi mảnh, phản xạ giác mạc dịu hơn và nếp áo đọc được khi đưa tay. Nghiệm thu mỹ thuật qua playtest vẫn mở.
+- **AN01-LAN-Q02** 18 ảnh AN01 và bản quay 30 fps. Cổ tay phải cao nhất ở 00:21,50 (8,7 cm so với đầu cử chỉ), đặt lại cách 6,1 cm và hông dịch 1,5 cm. Ba câu Lan có khẩu hình theo SHA-256 của WAV. AN01, skip, Reduced Motion, Disable Camera Assist và giao trạng thái về FPS đạt.
+- Windows x64 trên nền HEAD `ae9ae4ec6735` và thay đổi cục bộ. Assembly SHA-256 642102781af3afaf1cc47d1bc1c9442c8011c383ebbe796bf5a4de0e8848441e. LOC02 SHA-256 7498bdafa2a893b23cf09f7289967d56f463b6b2659192de5b30676fa765a852. Máy Intel Arc. Các phép đo cổ tay, đầu và hông lấy từ khung hình Player. Windows từng ghi D3D12Core.dll / 0xc0000005 ở lúc thoát trình chụp của cả bản V4.8 và bản thử Lan. Bộ bằng chứng bàn giao chạy D3D11. Hai lượt High D3D11 dừng ở AUDIO-AAA-MIX-Q01 khi ca giấy đọc tên cue bước chân cũ. Lượt Medium D3D12 ghi 44 nhóm PASS rồi dừng tại AUDIO-AAA-MIX-Q01 Round-robin paper foley never repeats consecutively (iter=1, clip=CTCC_Acoustic_CeilingFootstep).

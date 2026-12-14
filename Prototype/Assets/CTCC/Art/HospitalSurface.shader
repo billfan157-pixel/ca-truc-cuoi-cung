@@ -15,6 +15,7 @@ Shader "CTCC/HospitalSurface"
         _CeilingGrime("Ceiling Cornice Grime", Range(0.0, 0.50)) = 0.22
         _FloorWear("Floor Specular Wear Breakup", Range(0.0, 0.45)) = 0.0
         _MicroGrain("Near Micro-Grain Normal", Range(0.0, 0.30)) = 0.08
+        _TileCells("Cement Tiles per UV Repeat", Float) = 0
         _DampTint("Damp/Grime Tint", Color) = (0.34, 0.37, 0.31, 1.0)
     }
 
@@ -42,6 +43,7 @@ Shader "CTCC/HospitalSurface"
             half _CeilingGrime;
             half _FloorWear;
             half _MicroGrain;
+            float _TileCells;
             half4 _DampTint;
         CBUFFER_END
         ENDHLSL
@@ -184,6 +186,17 @@ Shader "CTCC/HospitalSurface"
                 // Floor specular wear breakup: worn glossy terrazzo walkways vs dusty matte corners!
                 float isFloor = smoothstep(0.65, 0.90, Ngeom.y);
                 half smoothness = saturate(maskTex.a * _Smoothness);
+                if (_TileCells > 0.0)
+                {
+                    // The cement motif repeats in UV space, while the batch colour and sheen
+                    // vary between laid tiles. Fade the discontinuity as the joints become subpixel.
+                    float2 tileUv = input.uv * _TileCells;
+                    float paintBatch = Hash21(floor(tileUv) + float2(19.0, 11.0)) - 0.5;
+                    float2 coverage = fwidth(tileUv);
+                    half variation = (half)((1.0 - smoothstep(0.08, 0.46, max(coverage.x, coverage.y))) * isFloor);
+                    albedo *= 1.0h + (half)paintBatch * variation * 0.12h;
+                    smoothness = saturate(smoothness + (half)paintBatch * variation * 0.16h * smoothstep(0.13h, 0.26h, maskTex.a));
+                }
                 // Slight glossy film on damp wall streaks + mottled wear variation on floors
                 smoothness = saturate(smoothness + (half)(risingDamp * 0.16) - (half)(ceilGrime * 0.10));
                 if (_FloorWear > 0.001h)

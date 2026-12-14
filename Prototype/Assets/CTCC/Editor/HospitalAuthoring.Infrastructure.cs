@@ -204,7 +204,15 @@ namespace CTCC.Editor
             PlaceBlenderModel("CTCC_LOC03_WardSink", wc, new Vector3(-half + .092f, .005f, .77f), -90f,
                 pairRB: true, castShadows: false);
             Box("Tay vịn vệ sinh", new Vector3(half - .15f, .73f, depth - .52f), new Vector3(.043f, .044f, .55f), Mat("Steel"), wc);
-            Box("Phễu thu sàn", new Vector3(-.32f, .008f, depth - .59f), new Vector3(.13f, .008f, .13f), Mat("Steel"), wc);
+            var drain = new Vector3(-.32f, .009f, depth - .59f);
+            if (art && multiScene)
+            {
+                AddSlottedDrain(wc, "Phễu thu sàn · Song và vít", drain);
+                PlaceWear(ZoneForTransform(wc).region.zoneId, id + " · Cặn quanh phễu", "Interior_DrainDeposit",
+                    wc.TransformPoint(drain), Vector3.up, .49f, .58f, .76f, yaw, workingOpacity: .22f);
+            }
+            else
+                Box("Phễu thu sàn", drain, new Vector3(.13f, .008f, .13f), Mat("Steel"), wc);
             if (existingFront)
                 Lamp("Vệ sinh · đèn chụp opal", LightType.Point, new Vector3(.28f, height - .19f, depth * .55f), .73f, 3.1f,
                     new Color(.87f, .91f, .83f), wc);
@@ -250,8 +258,16 @@ namespace CTCC.Editor
                 {
                     float z = row == 0 ? near : far;
                     var bed = new Vector3(headX + intoRoom * 1.13f, y, z);
-                    staticArchitecture.Add(PlaceBlenderModel("CTCC_PROP_WardBed", ward, bed, bedYaw,
-                        pairRB: true, castShadows: false));
+                    if (row == 0 && side == 0)
+                    {
+                        staticArchitecture.Add(PlaceBlenderPart("CTCC_PROP_Ward102Bed", "Frame", ward, bed, bedYaw,
+                            castShadows: false));
+                        PlaceBlenderPart("CTCC_PROP_Ward102Bed", "Mattress", ward, bed, bedYaw, castShadows: false);
+                        AddWardTextiles(family, bed, bedYaw, tucked: Mathf.RoundToInt(room.xMin + y) % 2 == 0);
+                    }
+                    else
+                        staticArchitecture.Add(PlaceBlenderModel("CTCC_PROP_WardBed", ward, bed, bedYaw,
+                            pairRB: true, castShadows: false));
                     staticArchitecture.Add(PlaceBlenderModel("CTCC_PROP_BedsideCabinet", ward,
                         new Vector3(headX + intoRoom * .31f, y, z + (row == 0 ? .78f : -.78f)), bedYaw,
                         pairRB: true, castShadows: false));
@@ -270,6 +286,8 @@ namespace CTCC.Editor
             InfrastructureSign("Family", new Vector3(room.xMin + .015f, y + 1.10f, familyAt.z), Vector3.right, new Vector2(.40f, .13f), ward);
             PlaceBlenderModel("CTCC_ENV_FluorescentFixture", ward, new Vector3(room.center.x, y + 3.42f, room.center.y),
                 0f, pairRB: true, castShadows: false);
+            Lamp(id + " · Ánh đèn máng giường", LightType.Point, new Vector3(room.center.x, y + 3.24f, room.center.y),
+                2.05f, 5.0f, new Color(.96f, .97f, .93f), reported);
             RecordWardArea(ward, id, new Vector3(room.xMin + .51f, y + .38f, room.center.y + .22f), minPerBed);
         }
     }

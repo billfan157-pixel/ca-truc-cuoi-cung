@@ -176,14 +176,14 @@ namespace CTCC
                         CurrentFactor = 1f
                     });
                 }
-                // Track strictly occluded distant South/West campus exterior meshes (z < -9m or x < -5m)
-                // so enclosed Ward 101 / Emergency / Basement skip submitting invisible street/gate/west-wing geometry
-                // while preserving 100% of Inner Light Court foliage/walls visible through Room 101 windows!
+                // Track strictly occluded distant campus & surrounding neighborhood exterior meshes
+                // (South z<-9, West x<-5.5, East x>57, North z>79) so enclosed Ward 101 / Emergency / Basement
+                // skip submitting invisible outer-district geometry while preserving 100% of Inner Light Court!
                 foreach (var rend in region.GetComponentsInChildren<Renderer>(true))
                 {
                     if (rend == null || rend is ParticleSystemRenderer) continue;
                     var b = rend.bounds;
-                    if (b.max.z < -9.0f || b.max.x < -5.5f)
+                    if (b.max.z < -9.0f || b.max.x < -5.5f || b.min.x > 57.0f || b.min.z > 79.0f)
                     {
                         trackedDistantExteriorMeshes.Add(new TrackedDistantExteriorMesh
                         {
@@ -347,7 +347,8 @@ namespace CTCC
             {
                 if (light.range > 18f) light.range = 18f;
             }
-            else if (n.IndexOf("Campus sodium streetlamp", StringComparison.OrdinalIgnoreCase) >= 0)
+            else if (n.IndexOf("Campus sodium streetlamp", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                     n.IndexOf("Neighborhood sodium streetlamp", StringComparison.OrdinalIgnoreCase) >= 0)
             {
                 if (light.range > 16f) light.range = 16f;
             }
@@ -394,7 +395,11 @@ namespace CTCC
                 return (pos.x >= 5.65f && pos.z >= 1.85f && pos.z <= 8.25f)
                     ? RenderBudgetBucket.WardRoom
                     : RenderBudgetBucket.Corridor;
-            return RenderBudgetBucket.Emergency;
+            // Strictly scope tight Emergency culling to locked LOC04 (x=[-1.2..9.2], z=[15.2..22.3]) so
+            // KA-KD-LINK (x>9.2) and K-A 1F North clinical rooms (z>22.3) render 100% of CAMPUS_WINGS & lights!
+            if (pos.z <= 22.3f && pos.x >= -1.2f && pos.x <= 9.2f)
+                return RenderBudgetBucket.Emergency;
+            return RenderBudgetBucket.Exterior;
         }
 
         internal static bool IsEnclosedIndoorBudget(Vector3 pos)

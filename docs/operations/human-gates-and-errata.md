@@ -3,7 +3,7 @@
 Hồ sơ vận hành hợp nhất toàn bộ các **cổng nghiệm thu con người đang mở**, **Errata đã chủ dự án phê duyệt** và **Bảng truy vết lưu trữ Git (`345034c`)** vào một tài liệu điều hành duy nhất (hợp nhất từ `playtest-kit-task010.md`, `specialist-review-dossiers.md`, `human-review-checklist.md`, `design-lock-errata.md` và `operations/README.md`).
 
 > [!IMPORTANT]
-> Không viết lại canon, bảng thoại hay walkthrough tại đây. Nguồn chân lý nằm tại **Tầng 1 (`docs/01…07`)**; kho tra cứu nhanh nằm tại [PROJECT-HANDBOOK.md](../reference/PROJECT-HANDBOOK.md) & [portal.html](../reference/portal.html). Nghiên cứu `R42–R50` & quy trình âm thanh nằm tại [production-research-and-audio-pipeline.md](production-research-and-audio-pipeline.md).
+> Không viết lại canon, bảng thoại hay walkthrough tại đây. Nguồn chân lý nằm tại **Tầng 1 (`docs/Core/01…07`)**; kho tra cứu nhanh nằm tại [PROJECT-HANDBOOK.md](../reference/PROJECT-HANDBOOK.md) & [portal.html](../reference/portal.html). Nghiên cứu `R42–R50` & quy trình âm thanh nằm tại [production-research-and-audio-pipeline.md](production-research-and-audio-pipeline.md).
 
 ## Tổng quan Các Cổng Đang Mở
 
@@ -255,11 +255,13 @@ Record the source and revision, specialist name and credentials, dated findings 
 | Nguồn | Chi tiết cần đối chiếu |
 | --- | --- |
 | Core 02 §2, `EVT026` | Minh trở lên sân khi hiện trường đang chờ cứu hỏa. |
-| Core 07 `Timeline!D27`, `EVT026` | Minh trở lên sân giữa lúc cứu hỏa đổ vào. |
+| Core 07 `Timeline!D27`, `EVT026` | Minh trở lên sân giữa tiếng còi, định báo điều đã thấy lúc giao chìa 04:15 rồi im lặng. |
 | Core 07 `Dialogue!E104`, `CH07-D15` | Minh rụt tay, rút lên sân giữa tiếng còi. Sau chuyển thời gian, anh giao chìa lúc 04:15. |
 | `E02` và Core 07 `Backlog!89`, `TASK027` | E02 xác lập mốc giao chìa. TASK027 cần thẩm định công tác ứng cứu cùng mặt cắt C và cơ chế khói. |
 
 **Cách diễn đạt đã duyệt.** Khoảng 03:25, Minh rụt tay khỏi chùm chìa khóa, rời cửa Khu C và trở lên sân giữa tiếng còi cứu hỏa. Sau đoạn chuyển thời gian, lúc 04:15, Minh giao lại chùm chìa khóa tại bàn chỉ huy, khớp E02.
+
+**Phạm vi bổ sung theo DEC-V48-NARRATIVE-POLISH-01.** Thẩm định bản trích tùy chọn FH01, tác động của cảnh báo lên việc tiếp cận cửa Khu C và cách dàn dựng cơ hội lên tiếng ở bàn chỉ huy. Giờ lực lượng vào sân, thời lượng và cách xử lý khoảng hoãn vẫn mở. TASK028 rà liên hồng XK12, đường lưu giữ, ngày nhập lưu và giờ xuất N-04.
 
 Xác minh với chuyên gia khoảng thời gian lực lượng có thể vào sân và mức độ chắc chắn của kết luận. Ghi nguồn, giả định và giới hạn trong hồ sơ `TASK027` *(Phần 2 trong cùng tài liệu này)*. Phạm vi áp dụng là hồ sơ thẩm định. Bảy nguồn đóng băng, mốc 07:40, hành động và trách nhiệm của Minh, stable ID và Save Schema v7 tiếp tục theo bản Design Lock. Sau kết quả TASK027, trình phương án đồng bộ chính thức nếu cần. Errata này đã gỡ điểm chặn đối với runtime CH01–CH04.
 
@@ -291,14 +293,14 @@ Khung thép, ngưỡng phẳng và vách bao thuộc tile LOC02 để NavMesh th
 
 Trong đợt hợp nhất tài liệu về **Core v3.6.2 · Campus V2.0 Sync**, các báo cáo mốc lịch sử cũ (`docs/m2/`, `docs/m3/`, `docs/archive/`, walkthrough rời cũ và gói ảnh/video nặng của bản dựng trước) đã được dọn khỏi thư mục làm việc để giảm nhiễu, đồng thời giữ toàn vẹn lịch sử trên Git.
 
-Khi cần đối chiếu các đường dẫn lịch sử ghi trong các ô nhật ký cũ của [Core 07](../07_Production_Database.xlsx) (`QA!G*`, `Decisions!C31/C33/C35`, `Changelog!D12/D13`), trích trực tiếp bằng `git show 345034c:<đường-dẫn>`:
+Khi cần đối chiếu các đường dẫn lịch sử ghi trong các ô nhật ký cũ của [Core 07](../Core/07_Production_Database.xlsx) (`QA!G*`, `Decisions!C31/C33/C35`, `Changelog!D12/D13`), trích trực tiếp bằng `git show 345034c:<đường-dẫn>`:
 
 | Đường dẫn lịch sử trong sổ cũ | Vị trí hiện hành hoặc lệnh trích từ Git |
 | --- | --- |
 | `docs/m2/playtest-kit-task010.md`, `specialist-review-dossiers.md`, `design-lock-errata.md`, `docs/archive/ch01-history/human-review-checklist.md` | Đã hợp nhất vào **chính tài liệu này** (`docs/operations/human-gates-and-errata.md`) |
 | `docs/m2/research-and-art-direction.md`, `docs/m2/audio-research-and-pipeline.md` | Đã hợp nhất vào [production-research-and-audio-pipeline.md](production-research-and-audio-pipeline.md) |
 | `docs/m2/evidence/audio/masters.json`, `docs/m3/evidence/ch03-audio-masters.json` | Đã chuyển sang [audio-masters-m2.json](audio-masters-m2.json) và [audio-masters-ch03.json](audio-masters-ch03.json) |
-| `docs/archive/ch01-history/walkthrough-gameplay-B01-B08-investigation-v1.md` | **Hợp nhất vào [Core 04](../04_Level_Chapter_Design.docx)** (`CH01 / Walkthrough B01–B08`). Bản cũ: `git show 345034c:docs/archive/ch01-history/walkthrough-gameplay-B01-B08-investigation-v1.md` |
+| `docs/archive/ch01-history/walkthrough-gameplay-B01-B08-investigation-v1.md` | **Hợp nhất vào [Core 04](../Core/04_Level_Chapter_Design.docx)** (`CH01 / Walkthrough B01–B08`). Bản cũ: `git show 345034c:docs/archive/ch01-history/walkthrough-gameplay-B01-B08-investigation-v1.md` |
 | `docs/m2/acceptance.md`, `m2c-acceptance.md`, `m2c1-acceptance.md`, `m2-final-candidate-report.md` | Lưu trữ lịch sử trên Git: `git show 345034c:docs/m2/<file>` |
 | `docs/m3/m31-acceptance.md`, `m32-implementation-and-acceptance-report.md`, `m33-phase-a-audit-and-test-plan.md` | Lưu trữ lịch sử trên Git: `git show 345034c:docs/m3/<file>` |
 | `docs/ch01r/puzzle-dependency-graph.md`, `docs/archive/m1-to-m2/m2-scene-handoff.md`, `docs/archive/m3-history/m31/m31-world.md` | Lưu trữ lịch sử trên Git: `git show 345034c:<path>` |

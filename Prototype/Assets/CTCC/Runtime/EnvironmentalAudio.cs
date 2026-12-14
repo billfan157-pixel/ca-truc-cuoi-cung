@@ -36,9 +36,12 @@ namespace CTCC
         {
             public AudioSource source;
             public AudioLowPassFilter filter;
+            public AudioBusKind bus;
             public float level;
             public float obstruction;
+            public bool throughGlass;
             public bool checkWalls;
+            public bool isDryCloseCue;
             public float reverbSend;
             public int importance;
             public double startedAt;
@@ -47,24 +50,89 @@ namespace CTCC
         }
 
         private const int CueVoiceCount = 16;
+        private static AnimationCurve naturalRolloffCurve;
+
+        public HospitalAudioMixer Mixer { get; } = new();
+        private HospitalMasterLimiter masterLimiter;
+        internal bool HasMasterLimiterAttached => masterLimiter != null;
+        internal string LastPlayedCueClipName { get; private set; } = "";
+        internal int OccludedLoopCount
+        {
+            get
+            {
+                int count = 0;
+                for (int i = 0; i < activeLoops.Count; i++)
+                {
+                    var l = activeLoops[i];
+                    if (l?.source != null && l.filter != null && l.source.rolloffMode == AudioRolloffMode.Custom)
+                        count++;
+                }
+                return count;
+            }
+        }
+        internal int TactilePoolLoadedCount
+        {
+            get
+            {
+                int count = 0;
+                AudioClip[][] allPools =
+                {
+                    foleyPaper, foleyPaperFlip, foleyDoorCreak, foleyDoorLatch,
+                    foleyDrawerSlide, foleyDrawerStop, foleySwitch, foleyCurtain, foleyUiTap
+                };
+                for (int p = 0; p < allPools.Length; p++)
+                    for (int i = 0; i < allPools[p].Length; i++)
+                        if (allPools[p][i] != null) count++;
+                return count;
+            }
+        }
+        internal int FootstepPoolLoadedCount
+        {
+            get
+            {
+                int count = 0;
+                AudioClip[][] pools =
+                {
+                    asphaltWetSteps, concreteDrySteps, terrazzoSteps,
+                    corridorTileSteps, metalGrateSteps, leavesWetSteps
+                };
+                for (int p = 0; p < pools.Length; p++)
+                    for (int i = 0; i < pools[p].Length; i++)
+                        if (pools[p][i] != null && pools[p][i].frequency == 48000 && pools[p][i].channels == 1) count++;
+                return count;
+            }
+        }
+
         private readonly List<RoomLoop> activeLoops = new();
         private readonly List<CueVoice> cueVoices = new(CueVoiceCount);
         private bool mono;
         private float footstepPitch;
         private readonly AudioClip[] waterSteps = new AudioClip[3];
-        private readonly AudioClip[] asphaltWetSteps = new AudioClip[4];
-        private readonly AudioClip[] concreteDrySteps = new AudioClip[4];
-        private readonly AudioClip[] terrazzoSteps = new AudioClip[4];
-        private readonly AudioClip[] corridorTileSteps = new AudioClip[4];
-        private readonly AudioClip[] metalGrateSteps = new AudioClip[4];
-        private readonly AudioClip[] leavesWetSteps = new AudioClip[4];
+        private readonly AudioClip[] asphaltWetSteps = new AudioClip[8];
+        private readonly AudioClip[] concreteDrySteps = new AudioClip[8];
+        private readonly AudioClip[] terrazzoSteps = new AudioClip[8];
+        private readonly AudioClip[] corridorTileSteps = new AudioClip[8];
+        private readonly AudioClip[] metalGrateSteps = new AudioClip[8];
+        private readonly AudioClip[] leavesWetSteps = new AudioClip[8];
         private readonly AudioClip[] clothRustles = new AudioClip[3];
         private readonly AudioClip[] buildingCreaks = new AudioClip[3];
         private readonly AudioClip[] thunderRolls = new AudioClip[2];
+        // DEC-AUDIO-AAA-02: 9 x 3-variant studio physical-modeling round-robin tactile foley pools
+        private readonly AudioClip[] foleyPaper = new AudioClip[3];
+        private readonly AudioClip[] foleyPaperFlip = new AudioClip[3];
+        private readonly AudioClip[] foleyDoorCreak = new AudioClip[3];
+        private readonly AudioClip[] foleyDoorLatch = new AudioClip[3];
+        private readonly AudioClip[] foleyDrawerSlide = new AudioClip[3];
+        private readonly AudioClip[] foleyDrawerStop = new AudioClip[3];
+        private readonly AudioClip[] foleySwitch = new AudioClip[3];
+        private readonly AudioClip[] foleyCurtain = new AudioClip[3];
+        private readonly AudioClip[] foleyUiTap = new AudioClip[3];
+        private readonly int[] lastFoleyPick = { -1, -1, -1, -1, -1, -1, -1, -1, -1 };
         private int nextWaterStep;
         private int stepVariantCursor;
         private int clothVariantCursor;
         private int thunderVariantCursor;
+        private int loopOcclusionCursor;
         private float ambienceScale = 0.85f;
         private float sfxScale = 0.90f;
         private float duckGain = 1.0f;
@@ -91,6 +159,7 @@ namespace CTCC
         internal AudioClip an01DreadRiser, an01PhoneRing, an01ClockSnap, an01GlassHandprint;
         internal AudioClip an01CorridorSurge, an01BreakerHorror, an01Ch02Overture;
         internal AudioClip an01PenDrop, an01GateSlamLock, an01PhantomNib;
+        internal AudioClip an01LedgerPickup, an01As05Firewall, an01LedgerDropBrace, an01PenSetQuiet;
         internal AudioClip b02SilhouetteNotice, b02SilhouetteVanish;
         // DEC-V41-HORROR-EXP-01: 14 mastered 48 kHz psychological horror & atmospheric stems
         private AudioClip horrorInfrasoundClip, horrorFluorStrainClip, horrorHeartPulseClip;
@@ -171,7 +240,7 @@ namespace CTCC
         {
             for (int i = 0; i < waterSteps.Length; i++)
                 waterSteps[i] = Resources.Load<AudioClip>("CTCC/CH01_SoleWater_" + (i + 1));
-            for (int i = 0; i < 4; i++)
+            for (int i = 0; i < 8; i++)
             {
                 asphaltWetSteps[i] = Resources.Load<AudioClip>("CTCC/CH01_Step_AsphaltWet_" + (i + 1));
                 concreteDrySteps[i] = Resources.Load<AudioClip>("CTCC/CH01_Step_ConcreteDry_" + (i + 1));
@@ -186,6 +255,19 @@ namespace CTCC
                 buildingCreaks[i] = Resources.Load<AudioClip>("CTCC/CH01_BuildingCreak_" + (i + 1));
             for (int i = 0; i < thunderRolls.Length; i++)
                 thunderRolls[i] = Resources.Load<AudioClip>("CTCC/CH01_ThunderRoll_" + (i + 1));
+            for (int i = 0; i < 3; i++)
+            {
+                int idx = i + 1;
+                foleyPaper[i] = Resources.Load<AudioClip>("CTCC/CTCC_Foley_Paper_" + idx);
+                foleyPaperFlip[i] = Resources.Load<AudioClip>("CTCC/CTCC_Foley_PaperFlip_" + idx);
+                foleyDoorCreak[i] = Resources.Load<AudioClip>("CTCC/CTCC_Foley_DoorCreak_" + idx);
+                foleyDoorLatch[i] = Resources.Load<AudioClip>("CTCC/CTCC_Foley_DoorLatch_" + idx);
+                foleyDrawerSlide[i] = Resources.Load<AudioClip>("CTCC/CTCC_Foley_DrawerSlide_" + idx);
+                foleyDrawerStop[i] = Resources.Load<AudioClip>("CTCC/CTCC_Foley_DrawerStop_" + idx);
+                foleySwitch[i] = Resources.Load<AudioClip>("CTCC/CTCC_Foley_Switch_" + idx);
+                foleyCurtain[i] = Resources.Load<AudioClip>("CTCC/CTCC_Foley_Curtain_" + idx);
+                foleyUiTap[i] = Resources.Load<AudioClip>("CTCC/CTCC_Foley_UiTap_" + idx);
+            }
             flashlightClick ??= Resources.Load<AudioClip>("CTCC/CH01_FlashlightClick");
             bakeliteSwitch ??= Resources.Load<AudioClip>("CTCC/CH01_BakeliteSwitch");
             switchDeadBuzz ??= Resources.Load<AudioClip>("CTCC/CH01_SwitchDeadBuzz");
@@ -198,7 +280,11 @@ namespace CTCC
             drawerSlideLoopClip ??= Resources.Load<AudioClip>("CTCC/CH01_DrawerSlideLoop");
 
             var cam = Camera.main;
-            if (cam != null) listener = cam.transform;
+            if (cam != null)
+            {
+                listener = cam.transform;
+                EnsureMasterLimiter();
+            }
             if (loops != null)
             {
                 foreach (var loop in loops)
@@ -219,6 +305,10 @@ namespace CTCC
             an01PenDrop ??= Resources.Load<AudioClip>("CTCC/AN01_PenDropDesk");
             an01GateSlamLock ??= Resources.Load<AudioClip>("CTCC/AN01_OuterGateSlamLock");
             an01PhantomNib ??= Resources.Load<AudioClip>("CTCC/AN01_PhantomNibScratch");
+            an01LedgerPickup ??= Resources.Load<AudioClip>("CTCC/AN01_LedgerPickupDamp");
+            an01As05Firewall ??= Resources.Load<AudioClip>("CTCC/AN01_As05FirewallOnset");
+            an01LedgerDropBrace ??= Resources.Load<AudioClip>("CTCC/AN01_LedgerDropCounterBrace");
+            an01PenSetQuiet ??= Resources.Load<AudioClip>("CTCC/AN01_PenSetQuiet");
             b02SilhouetteNotice ??= Resources.Load<AudioClip>("CTCC/CH01_B02_SilhouetteNotice");
             b02SilhouetteVanish ??= Resources.Load<AudioClip>("CTCC/CH01_B02_SilhouetteVanish");
             // DEC-V41-HORROR-EXP-01: Preload all 14 48 kHz horror experience stems (0 disk hitch in gameplay)
@@ -261,10 +351,54 @@ namespace CTCC
             finaleRepriseOverride = active;
         }
 
+        internal void SetMixSnapshot(AudioMixSnapshot snapshot) => Mixer.SetSnapshot(snapshot);
+
+        private void EnsureMasterLimiter()
+        {
+            if (masterLimiter != null || listener == null) return;
+            masterLimiter = listener.gameObject.GetComponent<HospitalMasterLimiter>();
+            if (masterLimiter == null)
+                masterLimiter = listener.gameObject.AddComponent<HospitalMasterLimiter>();
+            masterLimiter.SetCeilingLinear(Mixer.GetMasterLimiterCeilingLinear());
+        }
+
+        /// <summary>
+        /// DEC-AUDIO-AAA-02: Physically-grounded inverse-square distance attenuation curve with smooth zero-floor tail.
+        /// Eliminates unnatural Linear rolloff ambient overlap bleed between rooms while keeping near sources intimate.
+        /// </summary>
+        public static AnimationCurve BuildNaturalRolloffCurve()
+        {
+            if (naturalRolloffCurve != null) return naturalRolloffCurve;
+            naturalRolloffCurve = new AnimationCurve(
+                new Keyframe(0.00f, 1.000f, 0f, -0.50f),
+                new Keyframe(0.06f, 0.955f, -1.60f, -1.60f),
+                new Keyframe(0.18f, 0.580f, -2.35f, -2.35f),
+                new Keyframe(0.36f, 0.275f, -1.18f, -1.18f),
+                new Keyframe(0.58f, 0.112f, -0.52f, -0.52f),
+                new Keyframe(0.80f, 0.032f, -0.24f, -0.24f),
+                new Keyframe(1.00f, 0.000f, -0.10f, 0f));
+            return naturalRolloffCurve;
+        }
+
+        public static void ApplyNaturalRolloff(AudioSource source)
+        {
+            if (source == null) return;
+            source.rolloffMode = AudioRolloffMode.Custom;
+            source.SetCustomCurve(AudioSourceCurveType.CustomRolloff, BuildNaturalRolloffCurve());
+        }
+
+        internal static float EvaluateNaturalRolloff(float distance, float minDistance, float maxDistance)
+        {
+            if (distance <= minDistance) return 1f;
+            if (maxDistance <= minDistance + 0.001f || distance >= maxDistance) return 0f;
+            float t = Mathf.InverseLerp(minDistance, maxDistance, distance);
+            return Mathf.Clamp01(BuildNaturalRolloffCurve().Evaluate(t));
+        }
+
         internal void PlayUiClick(float gain = 0.22f)
         {
             if (sfxScale <= 0.01f || AudioListener.volume <= 0.01f) return;
-            var clip = clipTouch != null ? clipTouch : clipTouch = Resources.Load<AudioClip>("CTCC/CH01_ClipTouch");
+            var clip = PickNonRepeating(foleyUiTap, 8, clipTouch != null ? clipTouch : clipTouch = Resources.Load<AudioClip>("CTCC/CH01_ClipTouch"));
             if (clip == null) clip = paper;
             if (clip == null) return;
             if (uiClickSrc == null)
@@ -279,8 +413,8 @@ namespace CTCC
                 uiClickSrc.ignoreListenerPause = true;
                 uiClickSrc.priority = 96;
             }
-            uiClickSrc.pitch = UnityEngine.Random.Range(0.97f, 1.04f);
-            uiClickSrc.PlayOneShot(clip, Mathf.Clamp01(gain) * sfxScale);
+            uiClickSrc.pitch = UnityEngine.Random.Range(0.96f, 1.05f);
+            uiClickSrc.PlayOneShot(clip, Mathf.Clamp01(gain) * Mixer.GetBusGain(AudioBusKind.TactileFoley));
         }
 
         internal void ResetAcousticTracking()
@@ -335,9 +469,8 @@ namespace CTCC
             }
             var src = EnsureHorrorLoop(ref slot, label, clip);
             if (src == null) return;
-            float voiceDuck = duckGain < 0.90f ? 0.56f : 1f;
             src.priority = 120;
-            src.volume = currentGain * ceilingVol * musicScale * voiceDuck * signatureGain;
+            src.volume = Mathf.Clamp01(currentGain * ceilingVol * Mixer.GetBusGain(AudioBusKind.Music) * signatureGain);
             if (!src.isPlaying) src.Play();
         }
 
@@ -426,7 +559,7 @@ namespace CTCC
             var src = EnsureHorrorLoop(ref slot, label, clip);
             if (src == null) return;
             src.pitch = pitch;
-            src.volume = currentGain * ceilingVol * busScale * duckGain;
+            src.volume = Mathf.Clamp01(currentGain * ceilingVol * busScale);
             if (!src.isPlaying) src.Play();
         }
 
@@ -462,16 +595,15 @@ namespace CTCC
             loop.mixLevel = 0f;
             loop.obstruction = 0f;
             loop.source.volume = 0f;
+            ApplyNaturalRolloff(loop.source);
             loop.source.spatialBlend = mono ? 0f : 1f;
-            loop.source.reverbZoneMix = mono ? 0f : 0.40f;
-            if (loop.exteriorOccluded)
-            {
-                loop.filter = loop.source.gameObject.GetComponent<AudioLowPassFilter>();
-                if (loop.filter == null)
-                    loop.filter = loop.source.gameObject.AddComponent<AudioLowPassFilter>();
-                loop.currentCutoff = 3200f;
-                loop.filter.cutoffFrequency = 3200f;
-            }
+            loop.source.reverbZoneMix = mono ? 0f : (loop.exteriorOccluded ? 0.16f : 0.34f);
+            // DEC-AUDIO-AAA-02: Mount physical LPF occlusion on ALL RoomLoops (exterior & indoor!) so rooms never bleed through concrete walls.
+            loop.filter = loop.source.gameObject.GetComponent<AudioLowPassFilter>();
+            if (loop.filter == null)
+                loop.filter = loop.source.gameObject.AddComponent<AudioLowPassFilter>();
+            loop.currentCutoff = loop.exteriorOccluded ? 3200f : 12000f;
+            loop.filter.cutoffFrequency = loop.currentCutoff;
             if (Application.isPlaying && loop.source.clip != null)
                 loop.source.Play();
         }
@@ -479,6 +611,7 @@ namespace CTCC
         public void SetVoiceDucking(bool ducking)
         {
             duckTarget = ducking ? 0.56f : 1.0f;
+            Mixer.SetVoiceDucking(ducking);
         }
 
         internal void LeaveSilenceAfterStamp(float seconds) => signatureQuietUntil = Time.unscaledTime + seconds;
@@ -529,10 +662,10 @@ namespace CTCC
                 penWriteLoop.loop = true;
                 penWriteLoop.playOnAwake = false;
                 penWriteLoop.dopplerLevel = 0f;
-                penWriteLoop.rolloffMode = AudioRolloffMode.Logarithmic;
                 penWriteLoop.minDistance = 0.65f;
                 penWriteLoop.maxDistance = 4.6f;
-                penWriteLoop.reverbZoneMix = 0.20f;
+                ApplyNaturalRolloff(penWriteLoop);
+                penWriteLoop.reverbZoneMix = 0.18f;
                 penWriteLoop.volume = 0f;
                 penWriteFilter = go.AddComponent<AudioLowPassFilter>();
                 penWriteFilter.cutoffFrequency = 2200f;
@@ -581,9 +714,9 @@ namespace CTCC
                 exitBoundaryHumLoop.loop = true;
                 exitBoundaryHumLoop.playOnAwake = false;
                 exitBoundaryHumLoop.dopplerLevel = 0f;
-                exitBoundaryHumLoop.rolloffMode = AudioRolloffMode.Linear;
                 exitBoundaryHumLoop.minDistance = 1.4f;
                 exitBoundaryHumLoop.maxDistance = 10.0f;
+                ApplyNaturalRolloff(exitBoundaryHumLoop);
                 exitBoundaryHumLoop.volume = 0f;
                 if (propCue != null) exitBoundaryHumLoop.outputAudioMixerGroup = propCue.outputAudioMixerGroup;
                 exitBoundaryHumLoop.Play();
@@ -597,47 +730,65 @@ namespace CTCC
 
         internal static float DistanceGain(AudioSource source, Transform ear)
         {
-            if (ear == null) return 1f;
+            if (ear == null || source == null) return 1f;
             float distance = Vector3.Distance(ear.position, source.transform.position);
-            return 1f - Mathf.InverseLerp(source.minDistance, source.maxDistance, distance);
+            return EvaluateNaturalRolloff(distance, source.minDistance, source.maxDistance);
+        }
+
+        private static bool IsGlassOrPartitionHit(RaycastHit hit)
+        {
+            if (hit.point.x > 1.72f && hit.point.x < 2.28f && hit.point.z > -4.65f && hit.point.z < -1.85f)
+                return true;
+            if (hit.collider == null) return false;
+            string n = hit.collider.name;
+            if (string.IsNullOrEmpty(n)) return false;
+            return n.IndexOf("Glass", StringComparison.OrdinalIgnoreCase) >= 0
+                || n.IndexOf("Window", StringComparison.OrdinalIgnoreCase) >= 0
+                || n.IndexOf("Partition", StringComparison.OrdinalIgnoreCase) >= 0
+                || n.IndexOf("Pane", StringComparison.OrdinalIgnoreCase) >= 0;
         }
 
         /// <summary>
-        /// Multi-ray acoustic occlusion & doorway diffraction (0 = clear LOS, ~0.5 = diffracted around corner/doorway, 1 = deep behind solid wall).
-        /// For short distances (<= 1.8m) uses strict direct ray so tight test walls & glass panes preserve sharp acoustic separation.
+        /// DEC-AUDIO-AAA-02: Multi-ray material-aware acoustic occlusion &amp; doorway diffraction solver.
+        /// Distinguishes glazed partitions/windows from solid concrete/brick walls while keeping tight &lt;= 1.85m
+        /// barriers sharp for AU01 and reception counter realism.
         /// </summary>
-        private float ComputeOcclusion(Vector3 target)
+        internal float ComputeWorldOcclusion(Vector3 target, out bool throughGlass)
         {
+            throughGlass = false;
             if (listener == null) return 0f;
             Vector3 origin = listener.position;
             Vector3 offset = target - origin;
             float distance = offset.magnitude;
             if (distance <= 0.55f) return 0f;
             Vector3 dir = offset / distance;
-            bool directBlocked = Physics.Raycast(origin, dir, distance - 0.32f,
+            bool directBlocked = Physics.Raycast(origin, dir, out var directHit, distance - 0.30f,
                 HospitalScene.SolidMask, QueryTriggerInteraction.Ignore);
             if (!directBlocked) return 0f;
+            throughGlass = IsGlassOrPartitionHit(directHit);
             if (distance <= 1.85f) return 1f;
 
-            // Acoustic diffraction probes around doorway jambs & transoms (3 lightweight rays at 10 Hz cadence!)
+            // Acoustic diffraction probes around doorway jambs & transoms (3 lightweight rays at 10 Hz cadence)
             Vector3 right = Vector3.Cross(Vector3.up, dir);
             if (right.sqrMagnitude < 0.001f) right = Vector3.right;
             else right.Normalize();
             float spread = Mathf.Clamp(distance * 0.14f, 0.35f, 0.65f);
-            int blockedProbes = 1; // direct ray already blocked
+            int blockedProbes = 1;
+            int glassHits = throughGlass ? 1 : 0;
             Vector3[] offsets = { right * spread, -right * spread, Vector3.up * (spread * 0.72f) };
             for (int i = 0; i < offsets.Length; i++)
             {
                 Vector3 probeTarget = target + offsets[i];
                 Vector3 probeDelta = probeTarget - origin;
                 float probeDist = probeDelta.magnitude;
-                if (probeDist > 0.4f && Physics.Raycast(origin, probeDelta / probeDist, probeDist - 0.30f,
+                if (probeDist > 0.4f && Physics.Raycast(origin, probeDelta / probeDist, out var probeHit, probeDist - 0.28f,
                     HospitalScene.SolidMask, QueryTriggerInteraction.Ignore))
                 {
                     blockedProbes++;
+                    if (IsGlassOrPartitionHit(probeHit)) glassHits++;
                 }
             }
-            // 1/4 blocked -> 0.48 (gentle doorway bleed), 2/4 -> 0.68, 3/4 -> 0.84, 4/4 -> 1.0 (full solid wall)
+            throughGlass = glassHits >= Mathf.Max(1, (blockedProbes + 1) / 2);
             return blockedProbes switch
             {
                 1 => 0.48f,
@@ -647,13 +798,17 @@ namespace CTCC
             };
         }
 
-        private float CutoffForOcclusion(float occlusion, float distance)
+        private float ComputeOcclusion(Vector3 target) => ComputeWorldOcclusion(target, out _);
+
+        private static float CutoffForOcclusion(float occlusion, float distance, bool throughGlass = false)
         {
-            // Air absorption softly attenuates ultra-highs beyond 8m even on clear outdoor paths
+            // Air absorption softly attenuates ultra-highs beyond 7m even on clear outdoor paths
             float airCeiling = Mathf.Lerp(22000f, 10500f, Mathf.InverseLerp(7f, 34f, distance));
             if (occlusion <= 0.01f) return airCeiling;
-            // Exponential perceptual frequency scale: 1.0 -> 1850 Hz (strictly < 3000 Hz QA check!), 0.48 -> ~5800 Hz
-            float occludedHz = Mathf.Lerp(airCeiling, 1850f, Mathf.Pow(occlusion, 0.72f));
+            if (throughGlass)
+                return Mathf.Min(airCeiling, Mathf.Lerp(6400f, 2400f, Mathf.Pow(occlusion, 0.78f)));
+            // Solid wall perceptual exponential curve: 1.0 -> 1250 Hz (strictly < 3000 Hz AU01!), doorway 0.48 -> ~4200 Hz
+            float occludedHz = Mathf.Lerp(airCeiling, 1250f, Mathf.Pow(occlusion, 0.74f));
             return Mathf.Min(airCeiling, occludedHz);
         }
 
@@ -672,9 +827,9 @@ namespace CTCC
                 dragLoopSource.loop = true;
                 dragLoopSource.playOnAwake = false;
                 dragLoopSource.dopplerLevel = 0f;
-                dragLoopSource.rolloffMode = AudioRolloffMode.Linear;
                 dragLoopSource.minDistance = 0.8f;
                 dragLoopSource.maxDistance = 8.5f;
+                ApplyNaturalRolloff(dragLoopSource);
                 dragLoopSource.volume = 0f;
                 if (propCue != null) dragLoopSource.outputAudioMixerGroup = propCue.outputAudioMixerGroup;
                 dragLoopFilter = go.AddComponent<AudioLowPassFilter>();
@@ -701,15 +856,30 @@ namespace CTCC
 
         private void Update()
         {
-            if (listener == null && Camera.main != null) listener = Camera.main.transform;
+            if (listener == null && Camera.main != null)
+            {
+                listener = Camera.main.transform;
+                EnsureMasterLimiter();
+            }
             float dt = Time.unscaledDeltaTime;
-            duckGain = Mathf.MoveTowards(duckGain, duckTarget, dt * (duckTarget < duckGain ? 4f : 0.95f));
+            Mixer.Tick(dt);
+            if (masterLimiter != null)
+                masterLimiter.SetCeilingLinear(Mixer.GetMasterLimiterCeilingLinear());
+            duckGain = Mathf.MoveTowards(duckGain, duckTarget, dt * (duckTarget < duckGain ? 12.5f : 1.48f));
             float signatureTarget = Time.unscaledTime < signatureQuietUntil ? 0.14f : 1f;
             signatureGain = Mathf.MoveTowards(signatureGain, signatureTarget, dt * (signatureTarget < signatureGain ? 9f : 1.8f));
             float tensionTarget = Time.unscaledTime < tensionDipUntil ? tensionDipFloor : 1f;
             tensionGain = Mathf.MoveTowards(tensionGain, tensionTarget, dt * (tensionTarget < tensionGain ? 6.5f : 1.3f));
             bool checkOcclusion = Time.unscaledTime >= nextWallCheck;
-            if (checkOcclusion) nextWallCheck = Time.unscaledTime + 0.1f;
+            if (checkOcclusion)
+            {
+                nextWallCheck = Time.unscaledTime + 0.10f;
+                loopOcclusionCursor = (loopOcclusionCursor + 1) & 1;
+            }
+
+            float ambienceBusGain = Mixer.GetBusGain(AudioBusKind.Ambience);
+            float somaticBusGain = Mixer.GetBusGain(AudioBusKind.SomaticHorror);
+            float tactileBusGain = Mixer.GetBusGain(AudioBusKind.TactileFoley);
 
             for (int i = activeLoops.Count - 1; i >= 0; i--)
             {
@@ -725,23 +895,42 @@ namespace CTCC
                     : ReportLayer == loop.report;
                 loop.mixLevel = Mathf.MoveTowards(loop.mixLevel, loopActive ? 1f : 0f, dt / 0.75f);
 
-                if (loop.exteriorOccluded && loop.filter != null && listener != null)
+                if (loop.filter != null && listener != null)
                 {
-                    if (exteriorRainCutoffOverride.HasValue)
+                    if (loop.exteriorOccluded && exteriorRainCutoffOverride.HasValue)
                     {
                         loop.currentCutoff = exteriorRainCutoffOverride.Value;
                         loop.filter.cutoffFrequency = Mathf.MoveTowards(loop.filter.cutoffFrequency, loop.currentCutoff, dt * 14000f);
+                        loop.obstruction = Mathf.MoveTowards(loop.obstruction, Mathf.InverseLerp(8800f, 620f, loop.currentCutoff) * 0.72f, dt * 4.5f);
                     }
                     else
                     {
-                        if (checkOcclusion && loop.mixLevel > 0f && DistanceGain(source, listener) > 0f)
+                        float distToLoop = Vector3.Distance(listener.position, source.transform.position);
+                        bool inRange = distToLoop <= source.maxDistance + 2.5f;
+                        // Staggered 10 Hz / 5 Hz occlusion probing across ALL RoomLoops (exterior & indoor)
+                        if (checkOcclusion && loop.mixLevel > 0.005f && inRange && ((i & 1) == loopOcclusionCursor || loop.exteriorOccluded))
                         {
-                            float occ = ComputeOcclusion(source.transform.position);
-                            loop.currentCutoff = Mathf.Lerp(8800f, 1180f, occ);
+                            float occ = ComputeWorldOcclusion(source.transform.position, out bool throughGlass);
+                            float clearHz = loop.exteriorOccluded ? 8800f : 15000f;
+                            if (occ <= 0.01f)
+                            {
+                                loop.currentCutoff = clearHz;
+                            }
+                            else if (throughGlass)
+                            {
+                                loop.currentCutoff = Mathf.Lerp(5400f, 2400f, occ);
+                            }
+                            else
+                            {
+                                loop.currentCutoff = Mathf.Lerp(3200f, 620f, Mathf.Pow(occ, 0.78f));
+                            }
                         }
-                        loop.filter.cutoffFrequency = Mathf.MoveTowards(loop.filter.cutoffFrequency, loop.currentCutoff, dt * 3800f);
+                        loop.filter.cutoffFrequency = Mathf.MoveTowards(loop.filter.cutoffFrequency, loop.currentCutoff, dt * 4200f);
+                        // Real architectural attenuation: -5 dB behind glass (~0.44), -14 dB behind solid concrete (~0.80)
+                        float clearRef = loop.exteriorOccluded ? 8800f : 15000f;
+                        float obsTarget = Mathf.InverseLerp(clearRef, 620f, loop.filter.cutoffFrequency) * 0.80f;
+                        loop.obstruction = Mathf.MoveTowards(loop.obstruction, obsTarget, dt * 4.2f);
                     }
-                    loop.obstruction = Mathf.MoveTowards(loop.obstruction, Mathf.InverseLerp(8800f, 1180f, loop.currentCutoff), dt * 4f);
                 }
 
                 float distance = mono ? DistanceGain(source, listener) : 1f;
@@ -759,24 +948,25 @@ namespace CTCC
                 }
                 float rainFactor = !loop.report && loop.exteriorOccluded ? returnWalkRainScale * exteriorRainGainOverride : 1f;
                 float compressionFactor = 1f - horrorRoomCompression * 0.48f;
-                source.volume = loop.level * envelope * ambienceScale * duckGain * signatureGain * tensionGain * compressionFactor * rainFactor * distance * (1f - 0.36f * loop.obstruction);
+                float occGain = Mathf.Clamp(1f - loop.obstruction, 0.20f, 1f);
+                source.volume = Mathf.Clamp01(loop.level * envelope * ambienceBusGain * signatureGain * tensionGain * compressionFactor * rainFactor * distance * occGain);
             }
 
-            // DEC-V41-HORROR-EXP-01: Dynamic room-tone compression & 6 sub-perceptual 48 kHz psychological horror beds
+            // DEC-V41-HORROR-EXP-01 + DEC-AUDIO-AAA-02: Dynamic room-tone compression & 6 threshold-gated somatic beds
             horrorRoomCompression = Mathf.MoveTowards(horrorRoomCompression, Mathf.Clamp01(horrorMixTarget.RoomToneCompression), dt * 2.2f);
             DriveHorrorLoop(ref horrorInfrasoundSrc, "Horror Infrasound Bed", horrorInfrasoundClip,
-                ref horrorInfrasoundGain, horrorMixTarget.Infrasound, 0.26f, ambienceScale, dt);
+                ref horrorInfrasoundGain, horrorMixTarget.Infrasound, 0.19f, somaticBusGain, dt);
             DriveHorrorLoop(ref horrorFluorStrainSrc, "Horror Fluorescent Strain", horrorFluorStrainClip,
-                ref horrorFluorStrainGain, horrorMixTarget.FluorescentStrain, 0.16f, ambienceScale, dt);
+                ref horrorFluorStrainGain, horrorMixTarget.FluorescentStrain, 0.13f, somaticBusGain, dt);
             DriveHorrorLoop(ref horrorHeartPulseSrc, "Horror Heart Pulse", horrorHeartPulseClip,
-                ref horrorHeartGain, horrorMixTarget.HeartPulse, 0.24f, sfxScale, dt,
+                ref horrorHeartGain, horrorMixTarget.HeartPulse, 0.22f, somaticBusGain, dt,
                 Mathf.Clamp(horrorMixTarget.HeartPitch > 0.1f ? horrorMixTarget.HeartPitch : 1f, 0.84f, 1.44f));
             DriveHorrorLoop(ref horrorBreathSlowSrc, "Horror Breath Slow", horrorBreathSlowClip,
-                ref horrorBreathSlowGain, horrorMixTarget.BreathSlow, 0.15f, sfxScale, dt);
+                ref horrorBreathSlowGain, horrorMixTarget.BreathSlow, 0.14f, somaticBusGain, dt);
             DriveHorrorLoop(ref horrorBreathTenseSrc, "Horror Breath Tense", horrorBreathTenseClip,
-                ref horrorBreathTenseGain, horrorMixTarget.BreathTense, 0.20f, sfxScale, dt);
+                ref horrorBreathTenseGain, horrorMixTarget.BreathTense, 0.18f, somaticBusGain, dt);
             DriveHorrorLoop(ref horrorEegDecisionSrc, "Horror EEG Decision Hum", horrorEegDecisionClip,
-                ref horrorEegGain, horrorMixTarget.EegDecisionHum, 0.18f, ambienceScale, dt);
+                ref horrorEegGain, horrorMixTarget.EegDecisionHum, 0.13f, somaticBusGain, dt);
 
             // DEC-V43-AUDIO-UX-ID-01: Adaptive Vietnamese Minimal OST (strictly respects musicVolume & yields to Dead-Air silence)
             float ostSilenceSuppress = finaleRepriseOverride
@@ -786,11 +976,11 @@ namespace CTCC
             float effectiveFirewall = finaleRepriseOverride ? 0f : ostFirewallTarget;
             float effectiveMemory = finaleRepriseOverride ? 0.88f : ostMemoryTarget;
             DriveOstLoop(ref ostSolitudeSrc, "OST An Sinh Solitude", ostSolitudeClip,
-                ref ostSolitudeGain, effectiveSolitude, 0.24f, ostSilenceSuppress, dt);
+                ref ostSolitudeGain, effectiveSolitude, 0.22f, ostSilenceSuppress, dt);
             DriveOstLoop(ref ostFirewallSrc, "OST Firewall Dissonance", ostFirewallClip,
-                ref ostFirewallGain, effectiveFirewall, 0.20f, ostSilenceSuppress, dt);
+                ref ostFirewallGain, effectiveFirewall, 0.18f, ostSilenceSuppress, dt);
             DriveOstLoop(ref ostMemoryRepriseSrc, "OST Memory Reprise", ostMemoryRepriseClip,
-                ref ostMemoryGain, effectiveMemory, 0.30f, finaleRepriseOverride ? 1f : ostSilenceSuppress, dt);
+                ref ostMemoryGain, effectiveMemory, 0.28f, finaleRepriseOverride ? 1f : ostSilenceSuppress, dt);
 
             // Track physical acoustic-space transitions (Exterior <-> WardCorridor <-> UpperArchive <-> BasementB1)
             if (listener != null)
@@ -856,7 +1046,7 @@ namespace CTCC
                 float distAtten = mono
                     ? (1f - Mathf.SmoothStep(0.65f, 4.6f, distToEar))
                     : Mathf.Clamp01(1f - Mathf.InverseLerp(3.6f, 5.0f, distToEar));
-                penWriteLoop.volume = 0.24f * penWriteGain * strokeGate * penWriteOcclusionGain * sfxScale * duckGain * signatureGain * tensionGain * distAtten;
+                penWriteLoop.volume = Mathf.Clamp01(0.24f * penWriteGain * strokeGate * penWriteOcclusionGain * tactileBusGain * signatureGain * tensionGain * distAtten);
                 if (penWriteGain <= 0.001f && penWriteLoop.isPlaying) penWriteLoop.Stop();
             }
 
@@ -866,7 +1056,7 @@ namespace CTCC
                 exitBoundaryHumGain = Mathf.MoveTowards(exitBoundaryHumGain, targetHum, dt * (targetHum < exitBoundaryHumGain ? 4.8f : 2.6f));
                 exitBoundaryHumLoop.spatialBlend = mono ? 0f : 0.65f;
                 float humDist = mono ? DistanceGain(exitBoundaryHumLoop, listener) : 1f;
-                exitBoundaryHumLoop.volume = 0.46f * exitBoundaryHumGain * sfxScale * duckGain * humDist;
+                exitBoundaryHumLoop.volume = Mathf.Clamp01(0.42f * exitBoundaryHumGain * somaticBusGain * humDist);
                 if (exitBoundaryHumGain <= 0.001f && exitBoundaryHumLoop.isPlaying) exitBoundaryHumLoop.Stop();
             }
 
@@ -893,7 +1083,7 @@ namespace CTCC
                 float targetBell = MemoryEvacuationLayer ? 1f : 0f;
                 fireBellGain = Mathf.MoveTowards(fireBellGain, targetBell, dt * (targetBell < fireBellGain ? 4.5f : 1.2f));
                 if (MemoryEvacuationLayer && !fireBellLoop.isPlaying) fireBellLoop.Play();
-                fireBellLoop.volume = 0.24f * fireBellGain * ambienceScale * duckGain;
+                fireBellLoop.volume = Mathf.Clamp01(0.22f * fireBellGain * ambienceBusGain);
                 if (fireBellGain <= 0.001f && fireBellLoop.isPlaying) fireBellLoop.Stop();
             }
 
@@ -902,12 +1092,15 @@ namespace CTCC
                 if (Time.unscaledTime >= dragLoopUntil) StopDragFoley();
                 dragLoopCurrentGain = Mathf.MoveTowards(dragLoopCurrentGain, dragLoopTargetGain, dt * (dragLoopTargetGain > dragLoopCurrentGain ? 9.5f : 6.5f));
                 dragLoopSource.spatialBlend = mono ? 0f : 1f;
-                dragLoopSource.reverbZoneMix = mono ? 0f : 0.45f;
+                float dragDist = listener != null ? Vector3.Distance(listener.position, dragLoopSource.transform.position) : 1f;
+                dragLoopSource.reverbZoneMix = mono ? 0f : Mathf.Lerp(0.10f, 0.42f, Mathf.InverseLerp(0.8f, 7.5f, dragDist));
                 if (checkOcclusion && dragLoopSource.isPlaying)
-                    dragLoopFilter.cutoffFrequency = CutoffForOcclusion(ComputeOcclusion(dragLoopSource.transform.position),
-                        listener != null ? Vector3.Distance(listener.position, dragLoopSource.transform.position) : 0f);
+                {
+                    float dOcc = ComputeWorldOcclusion(dragLoopSource.transform.position, out bool dGlass);
+                    dragLoopFilter.cutoffFrequency = CutoffForOcclusion(dOcc, dragDist, dGlass);
+                }
                 dragLoopSource.pitch = Mathf.Lerp(dragLoopSource.pitch, dragLoopTargetPitch, 1f - Mathf.Exp(-dt * 12f));
-                dragLoopSource.volume = dragLoopCurrentGain * sfxScale * duckGain;
+                dragLoopSource.volume = Mathf.Clamp01(dragLoopCurrentGain * tactileBusGain);
                 if (dragLoopCurrentGain <= 0.002f && dragLoopSource.isPlaying)
                     dragLoopSource.Stop();
             }
@@ -929,9 +1122,9 @@ namespace CTCC
             {
                 if (cue.endsAt <= now) continue;
                 if (checkOcclusion && cue.checkWalls)
-                    cue.obstruction = ComputeOcclusion(cue.source.transform.position);
+                    cue.obstruction = ComputeWorldOcclusion(cue.source.transform.position, out cue.throughGlass);
                 float dist = listener != null ? Vector3.Distance(listener.position, cue.source.transform.position) : 1f;
-                float cutoff = cue.fixedCutoffHz ?? CutoffForOcclusion(cue.obstruction, dist);
+                float cutoff = cue.fixedCutoffHz ?? CutoffForOcclusion(cue.obstruction, dist, cue.throughGlass);
                 cue.filter.cutoffFrequency = cue.fixedCutoffHz.HasValue
                     ? cutoff
                     : Mathf.Lerp(cue.filter.cutoffFrequency, cutoff, 1f - Mathf.Exp(-dt * 16f));
@@ -946,51 +1139,67 @@ namespace CTCC
             sfxScale = Mathf.Clamp01(options.sfxVolume);
             musicScale = Mathf.Clamp01(options.musicVolume >= 0f ? options.musicVolume : 0.65f);
             mono = options.monoAudio;
+            Mixer.ApplySettings(options);
+            EnsureMasterLimiter();
+            if (masterLimiter != null)
+                masterLimiter.SetCeilingLinear(Mixer.GetMasterLimiterCeilingLinear());
             foreach (var loop in activeLoops)
                 if (loop?.source != null)
                 {
                     loop.source.spatialBlend = mono ? 0f : 1f;
-                    loop.source.reverbZoneMix = mono ? 0f : 0.40f;
+                    loop.source.reverbZoneMix = mono ? 0f : (loop.exteriorOccluded ? 0.16f : 0.34f);
                 }
             foreach (var cue in cueVoices)
                 if (cue.endsAt > AudioSettings.dspTime)
                     UpdateCueMix(cue);
             if (handset != null)
-                handset.volume = .62f * sfxScale;
+                handset.volume = Mathf.Clamp01(0.58f * Mixer.GetBusGain(AudioBusKind.TactileFoley));
         }
 
         private void UpdateCueMix(CueVoice cue)
         {
+            float distMeters = listener != null ? Vector3.Distance(listener.position, cue.source.transform.position) : 1f;
             float distance = mono ? DistanceGain(cue.source, listener) : 1f;
             cue.source.spatialBlend = mono ? 0f : 1f;
-            cue.source.reverbZoneMix = mono ? 0f : cue.reverbSend;
-            float wallGain = Mathf.Lerp(0.64f, 1f, Mathf.InverseLerp(2300f, 22000f, cue.filter.cutoffFrequency));
+            // Distance-scaled reverb send: close tactile interactions stay dry & crisp, distant room sounds bloom naturally!
+            float scaledReverb = (mono || cue.isDryCloseCue)
+                ? 0f
+                : Mathf.Lerp(0.08f, cue.reverbSend, Mathf.InverseLerp(0.85f, 11.5f, distMeters));
+            cue.source.reverbZoneMix = scaledReverb;
+            float wallGain = cue.fixedCutoffHz.HasValue
+                ? 1f
+                : Mathf.Lerp(0.30f, 1f, Mathf.InverseLerp(800f, 14000f, cue.filter.cutoffFrequency));
             // DEC-V42-DESIGN-NARR-01: Focused Listening (RMB / V) lifts distant spatial clarity up to +24%
             float listenBoost = 1f + Mathf.Clamp01(ListeningFocus01) * 0.24f;
-            cue.source.volume = Mathf.Clamp01(cue.level * sfxScale * distance * wallGain * listenBoost);
+            float busGain = Mixer.GetBusGain(cue.bus);
+            cue.source.volume = Mathf.Clamp01(cue.level * busGain * distance * wallGain * listenBoost);
         }
 
         private CueVoice AcquireCue(int importance, double now)
         {
             CueVoice replace = null;
+            CueVoice oldest = null;
             foreach (var voice in cueVoices)
             {
                 if (voice.endsAt <= now) return voice;
+                if (oldest == null || voice.startedAt < oldest.startedAt)
+                    oldest = voice;
                 if (voice.importance <= importance && (replace == null || voice.importance < replace.importance ||
                     (voice.importance == replace.importance && voice.startedAt < replace.startedAt)))
                     replace = voice;
             }
 
-            if (cueVoices.Count == CueVoiceCount) return replace;
+            if (cueVoices.Count == CueVoiceCount)
+                return replace ?? (importance >= 1 ? oldest : null);
             var emitter = new GameObject("World cue voice");
             emitter.transform.SetParent(propCue.transform.parent, false);
             var source = emitter.AddComponent<AudioSource>();
             source.playOnAwake = false;
             source.dopplerLevel = 0f;
-            source.rolloffMode = AudioRolloffMode.Linear;
+            ApplyNaturalRolloff(source);
             source.outputAudioMixerGroup = propCue.outputAudioMixerGroup;
             var filter = emitter.AddComponent<AudioLowPassFilter>();
-            var created = new CueVoice { source = source, filter = filter };
+            var created = new CueVoice { source = source, filter = filter, bus = AudioBusKind.WorldSfx };
             cueVoices.Add(created);
             return created;
         }
@@ -1004,42 +1213,44 @@ namespace CTCC
         {
             var sound = cue switch
             {
-                "paper" => paper,
+                "paper" => PickNonRepeating(foleyPaper, 0, paper),
                 "signaturePen" => signaturePen != null ? signaturePen : signaturePen = Resources.Load<AudioClip>("CTCC/F101Pen"),
                 "stamp" => stamp,
                 "slippers" => slippers,
                 "switch" => switchLayer,
                 "switchToB" => switchToB != null ? switchToB : switchLayer,
                 "switchToR" => switchToR != null ? switchToR : switchLayer,
-                "doorCreak" => doorCreak,
-                "doorLatch" => doorLatch,
-                "curtainSlide" => curtainSlide,
+                "doorCreak" => PickNonRepeating(foleyDoorCreak, 2, doorCreak),
+                "doorLatch" => PickNonRepeating(foleyDoorLatch, 3, doorLatch),
+                "curtainSlide" => PickNonRepeating(foleyCurtain, 7, curtainSlide),
                 "cabinetRoll" => cabinetRoll,
                 "keyJingle" => keyJingle,
                 "trolleyRoll" => trolleyRoll,
                 "phoneBuzz" or "phonePocketBuzz" => phoneBuzz,
                 "handsetCradle" => cradleClick != null ? cradleClick : cradleClick = Resources.Load<AudioClip>("CTCC/CH01_Plastic_Cradle"),
+                // DEC-V49-DIEGETIC-INTERACT-01: jacket-sleeve brush when Minh raises / lowers a handheld device.
+                "clothRustle" => PickVariant(clothRustles, ref clothVariantCursor, null),
                 "enamelPedal" => enamelPedal != null ? enamelPedal : enamelPedal = Resources.Load<AudioClip>("CTCC/CH01_Enamel_Pedal"),
                 "ceramicContact" => ceramicContact != null ? ceramicContact : ceramicContact = Resources.Load<AudioClip>("CTCC/CH01_Ceramic_Contact"),
                 "paStatic" => paStatic,
                 "breakerCut" => breakerCut,
                 "emergencyHum" => emergencyHum,
                 "distantThunder" => PickThunderRoll(),
-                "flashlightClick" => flashlightClick != null ? flashlightClick : doorLatch,
-                "bakeliteSwitch" => bakeliteSwitch != null ? bakeliteSwitch : doorLatch,
+                "flashlightClick" => flashlightClick != null ? flashlightClick : PickNonRepeating(foleySwitch, 6, doorLatch),
+                "bakeliteSwitch" => PickNonRepeating(foleySwitch, 6, bakeliteSwitch != null ? bakeliteSwitch : doorLatch),
                 "switchDeadBuzz" => switchDeadBuzz != null ? switchDeadBuzz : breakerCut,
                 "faucetSputter" => faucetSputter != null ? faucetSputter : ceramicContact,
                 "lockedRattle" => lockedRattle != null ? lockedRattle : doorLatch,
                 "glassKnock" => glassKnock != null ? glassKnock : partitionKnock,
                 "fanPullChain" => fanPullChain != null ? fanPullChain : latchClick,
-                "motorbikeSwitch" => motorbikeSwitch != null ? motorbikeSwitch : doorLatch,
+                "motorbikeSwitch" => motorbikeSwitch != null ? motorbikeSwitch : PickNonRepeating(foleySwitch, 6, doorLatch),
                 "buildingCreak" => PickVariant(buildingCreaks, ref stepVariantCursor, doorCreak),
-                "drawerSlide" => drawerSlide != null ? drawerSlide : cabinetRoll,
-                "drawerStop" or "doorBump" => drawerStop != null ? drawerStop : drawerStop = Resources.Load<AudioClip>("CTCC/CH01_DrawerStop"),
+                "drawerSlide" => PickNonRepeating(foleyDrawerSlide, 4, drawerSlide != null ? drawerSlide : cabinetRoll),
+                "drawerStop" or "doorBump" => PickNonRepeating(foleyDrawerStop, 5, drawerStop != null ? drawerStop : drawerStop = Resources.Load<AudioClip>("CTCC/CH01_DrawerStop")),
                 "pencilTap" => pencilTap != null ? pencilTap : pencilTap = Resources.Load<AudioClip>("CTCC/CH01_PencilTap"),
                 "gauzeFold" => gauzeFold != null ? gauzeFold : gauzeFold = Resources.Load<AudioClip>("CTCC/CH01_GauzeFold"),
-                "clipTouch" => clipTouch != null ? clipTouch : clipTouch = Resources.Load<AudioClip>("CTCC/CH01_ClipTouch"),
-                "paperFlip" => paperFlip != null ? paperFlip : paper,
+                "clipTouch" => PickNonRepeating(foleyUiTap, 8, clipTouch != null ? clipTouch : clipTouch = Resources.Load<AudioClip>("CTCC/CH01_ClipTouch")),
+                "paperFlip" => PickNonRepeating(foleyPaperFlip, 1, paperFlip != null ? paperFlip : paper),
                 "clockTick" => clockTick != null ? clockTick : doorLatch,
                 "distantSteps" => distantSteps != null ? distantSteps : stepCorridor,
                 "chairScrape" => chairScrape != null ? chairScrape : cabinetRoll,
@@ -1071,6 +1282,10 @@ namespace CTCC
                 "an01PenDrop" => an01PenDrop != null ? an01PenDrop : an01PenDrop = Resources.Load<AudioClip>("CTCC/AN01_PenDropDesk"),
                 "an01GateSlamLock" => an01GateSlamLock != null ? an01GateSlamLock : an01GateSlamLock = Resources.Load<AudioClip>("CTCC/AN01_OuterGateSlamLock"),
                 "an01PhantomNib" => an01PhantomNib != null ? an01PhantomNib : an01PhantomNib = Resources.Load<AudioClip>("CTCC/AN01_PhantomNibScratch"),
+                "an01LedgerPickup" => an01LedgerPickup != null ? an01LedgerPickup : an01LedgerPickup = Resources.Load<AudioClip>("CTCC/AN01_LedgerPickupDamp"),
+                "an01As05Firewall" => an01As05Firewall != null ? an01As05Firewall : an01As05Firewall = Resources.Load<AudioClip>("CTCC/AN01_As05FirewallOnset"),
+                "an01LedgerDropBrace" => an01LedgerDropBrace != null ? an01LedgerDropBrace : an01LedgerDropBrace = Resources.Load<AudioClip>("CTCC/AN01_LedgerDropCounterBrace"),
+                "an01PenSetQuiet" => an01PenSetQuiet != null ? an01PenSetQuiet : an01PenSetQuiet = Resources.Load<AudioClip>("CTCC/AN01_PenSetQuiet"),
                 "b02SilhouetteNotice" => b02SilhouetteNotice != null ? b02SilhouetteNotice : b02SilhouetteNotice = Resources.Load<AudioClip>("CTCC/CH01_B02_SilhouetteNotice"),
                 "b02SilhouetteVanish" => b02SilhouetteVanish != null ? b02SilhouetteVanish : b02SilhouetteVanish = Resources.Load<AudioClip>("CTCC/CH01_B02_SilhouetteVanish"),
                 "deadAirVacuum" => horrorDeadAirClip != null ? horrorDeadAirClip : horrorDeadAirClip = Resources.Load<AudioClip>("CTCC/CTCC_Horror_DeadAirVacuum"),
@@ -1095,9 +1310,17 @@ namespace CTCC
             bool transition = cue is "switch" or "switchToB" or "switchToR" or "an01VacuumR2B" or "an01TubeIgnition"
                 or "an01BreakerCascade" or "an01EchoDissolve" or "an01DreadRiser" or "an01PhoneRing"
                 or "an01ClockSnap" or "an01GlassHandprint" or "an01CorridorSurge" or "an01BreakerHorror" or "an01Ch02Overture"
-                or "an01PenDrop" or "an01GateSlamLock" or "an01PhantomNib";
+                or "an01PenDrop" or "an01GateSlamLock" or "an01PhantomNib"
+                or "an01LedgerPickup" or "an01As05Firewall" or "an01LedgerDropBrace" or "an01PenSetQuiet";
+            bool tactileClose = cue is "paper" or "paperFlip" or "signaturePen" or "stamp" or "doorCreak" or "doorLatch"
+                or "curtainSlide" or "drawerSlide" or "drawerStop" or "doorBump" or "handsetCradle" or "enamelPedal"
+                or "ceramicContact" or "flashlightClick" or "bakeliteSwitch" or "switchDeadBuzz" or "faucetSputter"
+                or "lockedRattle" or "glassKnock" or "fanPullChain" or "motorbikeSwitch" or "pencilTap" or "gauzeFold"
+                or "clipTouch" or "keyTurn" or "latchClick" or "bagZip" or "clipSnap" or "mailboxLatch" or "mailboxLidCreak"
+                or "mailboxPackagePickup" or "phoneSmsChime" or "phoneBuzz" or "phonePocketBuzz" or "clothRustle";
             double now = AudioSettings.dspTime;
-            var voice = AcquireCue(directionCue ? 2 : transition ? 1 : 0, now);
+            int cueImportance = directionCue ? 2 : (transition || tactileClose) ? 1 : 0;
+            var voice = AcquireCue(cueImportance, now);
             if (voice == null) return;
             voice.source.Stop();
             voice.source.transform.position = at;
@@ -1110,7 +1333,8 @@ namespace CTCC
                 "an01VacuumR2B" or "an01TubeIgnition" or "an01BreakerCascade" or "an01EchoDissolve"
                     or "an01DreadRiser" or "an01PhoneRing" or "an01ClockSnap" or "an01GlassHandprint"
                     or "an01CorridorSurge" or "an01BreakerHorror" or "an01Ch02Overture"
-                    or "an01PenDrop" or "an01PhantomNib" => 28f,
+                    or "an01PenDrop" or "an01PhantomNib"
+                    or "an01LedgerPickup" or "an01As05Firewall" or "an01LedgerDropBrace" or "an01PenSetQuiet" => 28f,
                 "chairScrape" or "partitionKnock" or "signKnock" or "b02SilhouetteNotice" or "b02SilhouetteVanish"
                     or "glassReplyKnock" or "distantDoorLatch" or "ceilingPipeDrop" or "shadowWhisperRoom"
                     or "thresholdCreak" or "switchClickGhost"
@@ -1119,16 +1343,25 @@ namespace CTCC
                 "slippers" or "clockTick" => 11f,
                 _ => propCue.maxDistance
             };
+            voice.bus = tactileClose ? AudioBusKind.TactileFoley : AudioBusKind.WorldSfx;
             voice.source.priority = directionCue ? 110 : transition ? 115 : 135;
-            voice.reverbSend = transition || cue is "paperFlip" or "bagZip" or "clipSnap" ? 0f : 0.62f;
-            voice.importance = directionCue ? 2 : transition ? 1 : 0;
+            voice.isDryCloseCue = transition || cue is "paperFlip" or "bagZip" or "clipSnap" or "paper" or "clipTouch" or "phoneSmsChime";
+            voice.reverbSend = voice.isDryCloseCue ? 0f : 0.56f;
+            voice.importance = cueImportance;
             voice.checkWalls = !lowPassOverrideHz.HasValue && (directionCue || cue is "distantThunder" or "paStatic" or "clockTick" or "buildingCreak" or "faucetSputter" or "lockedRattle");
-            voice.obstruction = voice.checkWalls ? ComputeOcclusion(at) : 0f;
+            voice.obstruction = voice.checkWalls ? ComputeWorldOcclusion(at, out voice.throughGlass) : 0f;
+            if (!voice.checkWalls) voice.throughGlass = false;
             voice.fixedCutoffHz = lowPassOverrideHz;
             float initialDist = listener != null ? Vector3.Distance(listener.position, at) : 1f;
-            voice.filter.cutoffFrequency = lowPassOverrideHz ?? CutoffForOcclusion(voice.obstruction, initialDist);
-            voice.source.pitch = cue == "doorBump" ? .78f : cue is "distantThunder" or "buildingCreak" or "glassKnock" or "lockedRattle"
-                ? UnityEngine.Random.Range(0.94f, 1.06f) : 1.0f;
+            voice.filter.cutoffFrequency = lowPassOverrideHz ?? CutoffForOcclusion(voice.obstruction, initialDist, voice.throughGlass);
+            // Organic micro-pitch & micro-gain variation on everyday foley; keep timed cutscenes & signature sync cues exact!
+            bool allowMicroJitter = tactileClose && cue is not ("phonePocketBuzz" or "phoneBuzz" or "faucetSputter" or "signaturePen" or "phoneSmsChime");
+            voice.source.pitch = cue == "doorBump"
+                ? UnityEngine.Random.Range(0.75f, 0.82f)
+                : (allowMicroJitter || cue is "distantThunder" or "buildingCreak" or "chairScrape" or "partitionKnock" or "signKnock")
+                    ? UnityEngine.Random.Range(0.95f, 1.055f)
+                    : 1.0f;
+            float microGain = allowMicroJitter ? UnityEngine.Random.Range(0.94f, 1.05f) : 1.0f;
             float baseVol = cue switch
             {
                 "switch" or "switchToB" or "switchToR" => 0.44f,
@@ -1183,12 +1416,13 @@ namespace CTCC
                 "phoneBuzz" or "phonePocketBuzz" => 0.55f,
                 _ => 0.58f
             };
-            voice.level = baseVol * gainScale;
+            voice.level = baseVol * gainScale * microGain;
             voice.startedAt = now;
             // Use the first motor pulse of PhoneBuzz, before its second pulse and the alert tones.
             double duration = cue == "phonePocketBuzz" ? .34 : sound.length;
             voice.endsAt = now + duration + 0.05;
             voice.source.clip = sound;
+            LastPlayedCueClipName = sound.name;
             UpdateCueMix(voice);
             voice.source.Play();
             if (cue == "phonePocketBuzz") voice.source.SetScheduledEndTime(now + duration);
@@ -1207,11 +1441,42 @@ namespace CTCC
                 if (propCue != null) handset.outputAudioMixerGroup = propCue.outputAudioMixerGroup;
                 handset.clip = Resources.Load<AudioClip>("CTCC/CH01_Handset_Line");
             }
-            handset.volume = .62f * sfxScale;
+            handset.volume = Mathf.Clamp01(0.58f * Mixer.GetBusGain(AudioBusKind.TactileFoley));
             handset.PlayDelayed(.15f);
         }
 
         internal void PutHandsetDown() => handset?.Stop();
+
+        private AudioClip PickNonRepeating(AudioClip[] pool, int slotIndex, AudioClip fallback)
+        {
+            if (pool == null || pool.Length == 0) return fallback;
+            int available = 0;
+            for (int i = 0; i < pool.Length; i++)
+                if (pool[i] != null) available++;
+            if (available == 0) return fallback;
+            int last = slotIndex >= 0 && slotIndex < lastFoleyPick.Length ? lastFoleyPick[slotIndex] : -1;
+            int chosen = -1;
+            if (available == 1)
+            {
+                for (int i = 0; i < pool.Length; i++)
+                    if (pool[i] != null) { chosen = i; break; }
+            }
+            else
+            {
+                // Guaranteed non-repeating random pick among valid variants
+                int pickRank = UnityEngine.Random.Range(0, available - (last >= 0 && last < pool.Length && pool[last] != null ? 1 : 0));
+                int seen = 0;
+                for (int i = 0; i < pool.Length; i++)
+                {
+                    if (pool[i] == null || i == last) continue;
+                    if (seen == pickRank) { chosen = i; break; }
+                    seen++;
+                }
+            }
+            if (chosen < 0) return fallback;
+            if (slotIndex >= 0 && slotIndex < lastFoleyPick.Length) lastFoleyPick[slotIndex] = chosen;
+            return pool[chosen];
+        }
 
         private AudioClip PickThunderRoll()
         {
@@ -1219,6 +1484,41 @@ namespace CTCC
             if (thunderVariantCursor == 1 && thunderRolls[0] != null) return thunderRolls[0];
             if (thunderVariantCursor == 2 && thunderRolls[1] != null) return thunderRolls[1];
             return distantThunder;
+        }
+
+        private readonly int[] lastStepPick = { -1, -1, -1, -1, -1, -1 };
+        private readonly int[] prevStepPick = { -1, -1, -1, -1, -1, -1 };
+        private readonly int[] olderStepPick = { -1, -1, -1, -1, -1, -1 };
+
+        /// <summary>Random footstep take that never repeats any of the previous three takes on an 8-take surface pool.</summary>
+        private AudioClip PickStepVariant(AudioClip[] pool, int slot, AudioClip fallback)
+        {
+            if (pool == null || pool.Length == 0) return fallback;
+            int last = lastStepPick[slot], prev = prevStepPick[slot], older = olderStepPick[slot];
+            int valid = 0;
+            for (int i = 0; i < pool.Length; i++)
+                if (pool[i] != null) valid++;
+            if (valid == 0) return fallback;
+            int chosen = -1;
+            for (int attempt = 0; attempt < 20 && chosen < 0; attempt++)
+            {
+                int c = UnityEngine.Random.Range(0, pool.Length);
+                if (pool[c] == null) continue;
+                bool blocked = valid > 3 ? (c == last || c == prev || c == older)
+                    : valid > 2 ? (c == last || c == prev)
+                    : valid > 1 && c == last;
+                if (!blocked) chosen = c;
+            }
+            if (chosen < 0)
+            {
+                for (int i = 0; i < pool.Length; i++)
+                    if (pool[i] != null && i != last) { chosen = i; break; }
+                if (chosen < 0) chosen = last >= 0 ? last : 0;
+            }
+            olderStepPick[slot] = prev;
+            prevStepPick[slot] = last;
+            lastStepPick[slot] = chosen;
+            return pool[chosen] != null ? pool[chosen] : fallback;
         }
 
         private static AudioClip PickVariant(AudioClip[] pool, ref int cursor, AudioClip fallback)
@@ -1262,31 +1562,45 @@ namespace CTCC
             bool underPortico = worldPos.x > 1.75f && worldPos.x < 6.25f &&
                 worldPos.z >= -10.95f && worldPos.z < -8.2f;
 
+            float surfaceTrim;
             if (standingWater)
             {
                 clip = waterSteps[nextWaterStep] ?? stepWet ?? step;
                 nextWaterStep = (nextWaterStep + 1) % waterSteps.Length;
+                surfaceTrim = 1.12f;
             }
-            else if (onMetalSillOrGrate) clip = PickVariant(metalGrateSteps, ref stepVariantCursor, stepCorridor ?? step);
-            else if (onWetLeaves) clip = PickVariant(leavesWetSteps, ref stepVariantCursor, stepWet ?? step);
-            else if (underPortico || (reportLayer && outsideKA)) clip = PickVariant(concreteDrySteps, ref stepVariantCursor, step);
-            else if (wetZone) clip = PickVariant(asphaltWetSteps, ref stepVariantCursor, stepWet ?? step);
-            else if (receptionLobby) clip = PickVariant(terrazzoSteps, ref stepVariantCursor, step);
-            else if (corridorZone) clip = PickVariant(corridorTileSteps, ref stepVariantCursor, stepCorridor ?? step);
-            else clip = PickVariant(terrazzoSteps, ref stepVariantCursor, step);
+            else if (onMetalSillOrGrate) { clip = PickStepVariant(metalGrateSteps, 4, stepCorridor ?? step); surfaceTrim = 1.05f; }
+            else if (onWetLeaves) { clip = PickStepVariant(leavesWetSteps, 5, stepWet ?? step); surfaceTrim = 0.84f; }
+            else if (underPortico || (reportLayer && outsideKA)) { clip = PickStepVariant(concreteDrySteps, 1, step); surfaceTrim = 0.94f; }
+            else if (wetZone) { clip = PickStepVariant(asphaltWetSteps, 0, stepWet ?? step); surfaceTrim = 0.96f; }
+            else if (receptionLobby) { clip = PickStepVariant(terrazzoSteps, 2, step); surfaceTrim = 0.88f; }
+            else if (corridorZone) { clip = PickStepVariant(corridorTileSteps, 3, stepCorridor ?? step); surfaceTrim = 0.96f; }
+            else { clip = PickStepVariant(terrazzoSteps, 2, step); surfaceTrim = 0.88f; }
             if (clip == null) return;
 
-            footstepPitch = Mathf.Repeat(footstepPitch + 0.618f, 1f);
-            float gaitPitch = crouched ? 0.88f : running ? 1.04f : 0.94f;
-            source.pitch = gaitPitch + footstepPitch * 0.14f;
-            source.reverbZoneMix = mono ? 0f : (outsideKA ? 0.24f : 0.42f);
-            float gain = (crouched ? 0.16f : running ? 0.50f : 0.33f) * sfxScale;
+            // DEC-AUDIO-AAA-03: Grounded near-field first-person step — comfortable loudness under room tone & VO,
+            // subtle L/R shoe asymmetry, gait-dependent LPF (crouch softens heel attack, sprint opens impact).
+            float sideOffset = listener != null ? Vector3.Dot(listener.right, worldPos - listener.position) : 0f;
+            float footBiasPitch = sideOffset < -0.01f ? 0.986f : sideOffset > 0.01f ? 1.014f : 1.0f;
+            float gaitPitch = crouched ? 0.95f : running ? 1.055f : 0.995f;
+            source.pitch = gaitPitch * footBiasPitch * UnityEngine.Random.Range(0.972f, 1.028f);
+            source.reverbZoneMix = mono ? 0f : (outsideKA ? 0.12f : (crouched ? 0.16f : 0.26f));
+            float tactileBus = Mixer.GetBusGain(AudioBusKind.TactileFoley);
+            float baseGain = crouched ? 0.10f : running ? 0.33f : 0.18f;
+            float gain = baseGain * surfaceTrim * UnityEngine.Random.Range(0.87f, 1.13f) * tactileBus;
+            source.panStereo = (listener != null && !mono) ? Mathf.Clamp(sideOffset * 0.95f, -0.09f, 0.09f) : 0f;
+            var stepFilter = source.GetComponent<AudioLowPassFilter>();
+            if (stepFilter != null)
+                stepFilter.cutoffFrequency = crouched ? 2400f : running ? 8200f : 4800f;
             source.PlayOneShot(clip, gain);
 
-            // Subtle raincoat / clothing fabric gait rustle layered organically onto movement!
-            var cloth = PickVariant(clothRustles, ref clothVariantCursor, null);
-            if (cloth != null)
-                source.PlayOneShot(cloth, (crouched ? 0.05f : running ? 0.18f : 0.09f) * sfxScale);
+            // Irregular, whisper-quiet jacket fabric brush (~22% walk, ~55% sprint, 0% crouch stealth)
+            if (!crouched && UnityEngine.Random.value < (running ? 0.55f : 0.22f))
+            {
+                var cloth = PickVariant(clothRustles, ref clothVariantCursor, null);
+                if (cloth != null)
+                    source.PlayOneShot(cloth, (running ? 0.048f : 0.020f) * UnityEngine.Random.Range(0.72f, 1.22f) * tactileBus);
+            }
 
             OnCuePlayedForCapture?.Invoke("footstep", clip.name, worldPos, gain);
         }

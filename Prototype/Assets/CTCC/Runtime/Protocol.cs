@@ -60,6 +60,8 @@ namespace CTCC
         // Accessibility Cursor & Crosshair settings (backward compatible Save v7 defaults)
         public int cursorSize = 1; // 0 = Nhỏ, 1 = Vừa, 2 = Lớn
         public bool highContrastCursor;
+        // DEC-AUDIO-AAA-02: Dynamic Range Audio Profile (backward compatible Save v7 default = 0 WideHeadphones)
+        public int audioDynamicProfile = 0; // 0 = Tai nghe (Dải động rộng), 1 = Loa ngoài cân bằng, 2 = Đêm khuya
     }
 
     /// <summary>

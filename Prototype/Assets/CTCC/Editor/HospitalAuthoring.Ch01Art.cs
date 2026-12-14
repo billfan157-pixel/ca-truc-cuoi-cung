@@ -11,9 +11,9 @@ namespace CTCC.Editor
         private void PrepareChapterOneDetailMaterials()
         {
             HospitalSurf("CH01_CementTileR", "CH01_CementTileR", bump: .48f, ao: .72f,
-                macro: .21f, macroScale: .29f, risingDamp: 0f, ceilGrime: 0f, floorWear: .17f, microGrain: .02f);
+                macro: .21f, macroScale: .29f, risingDamp: 0f, ceilGrime: 0f, floorWear: .17f, microGrain: .02f, tileCells: 8f);
             HospitalSurf("CH01_CementTileB", "CH01_CementTileB", bump: .42f, ao: .66f,
-                macro: .11f, macroScale: .28f, risingDamp: 0f, ceilGrime: 0f, floorWear: .12f, microGrain: .02f);
+                macro: .11f, macroScale: .28f, risingDamp: 0f, ceilGrime: 0f, floorWear: .12f, microGrain: .02f, tileCells: 8f);
             HeroAtlasMat("LOC01_ChapterDoorSill", hasR: true, bump: .56f, ao: .84f);
         }
 
@@ -213,9 +213,11 @@ namespace CTCC.Editor
         private void DressLanWorkstation(Transform common, Transform deskMark)
         {
             // Native-height ergonomic counter stool-chair (seat 0.60m, zero Y-stretch!) + knees fit inside recessed kneehole!
+            // DEC-V48-AN01-AAA-01: Keep dynamic (excluded from staticArchitecture batching) so Act 1 can physically nudge it back when Lan departs!
             var chair = PlaceBlenderModel("CTCC_PROP_CH01DutyChair", common,
                 deskMark.position - deskMark.forward * .07f, -88, castShadows: true);
-            staticArchitecture.Add(chair);
+            if (multiScene && zones.TryGetValue("LOC02", out var loc02Zone))
+                loc02Zone.region.receptionDutyChair = chair.transform;
             var shelf = PlaceBlenderModel("CTCC_PROP_CH01FileRack", common,
                 new Vector3(-.985f, 1.38f, -1.92f), -90, castShadows: true);
             staticArchitecture.Add(shelf);

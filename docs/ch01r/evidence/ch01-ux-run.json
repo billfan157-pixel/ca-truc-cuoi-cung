@@ -1,0 +1,191 @@
+{
+  "identifier": "CH01-UX",
+  "date": "2026-12-12",
+  "head": "ae9ae4ec673565688a5e06df9ccc8ab275704ad9",
+  "dirtyTree": true,
+  "platform": "Windows x64, D3D11 High, 1920x1080, Intel Arc",
+  "editor": "6000.3.28f1",
+  "packaging": "Compiled project Player assembly with Unity tools, reused existing Player and serialized scenes. No fresh Editor build or lighting bake.",
+  "baseAssembly": "642102781af3afaf1cc47d1bc1c9442c8011c383ebbe796bf5a4de0e8848441e",
+  "assembly": "6ca09dc273e2b247ac997a08fc163f8f8aba514d4750703d7644641ffa008d32",
+  "reusedExe": "fbd073ca59c4918edbc6704f5393cf59021173af11714c00db4212c50117492b",
+  "qa": {
+    "input": "PASS A B C on repeat, focus or sight timeout at B on first attempt",
+    "module": "PASS",
+    "moduleReportLines": 51,
+    "pov": 28,
+    "CP04": "CH01-CP04",
+    "chapter": "CH02",
+    "saveSchema": 7,
+    "refutedTranscriptIds": [
+      "CH01-PA03",
+      "CH01-D12",
+      "CH01-D19",
+      "CH01-PA04",
+      "CH01-D13",
+      "CH01-D14"
+    ],
+    "qaFlags": [
+      "-ctcc-input-qa <dir> -ctcc-input-ch01-only true",
+      "-ctcc-qa <dir>",
+      "-ctcc-pov-capture <dir>"
+    ],
+    "commonFlags": "-screen-fullscreen 0 -screen-width 1920 -screen-height 1080 -force-d3d11 -ctcc-quality High -ctcc-save <separate-path> -logFile <file>",
+    "AP04": {
+      "prior": [
+        false,
+        false,
+        false
+      ],
+      "after": [
+        true,
+        true,
+        true
+      ],
+      "order": [
+        "Affirmed",
+        "Unverified",
+        "Refuted"
+      ],
+      "cameraFixtureAssembly": "b8d6819d8eabd3c67a0fb903fdec73228c8ac00430fb97b1e1c033c0bbb4faf3",
+      "fixtureFrames": 40
+    },
+    "ch01Rows": 28,
+    "ch01Variants": 5,
+    "humanPlaytest": false,
+    "motionProfile": {
+      "prior-2": {
+        "unfocusedFrames": 0,
+        "motion": {
+          "gate-static": {
+            "n": 178,
+            "median_ms": 22.39,
+            "p95_ms": 23.29,
+            "mean_fps": 44.5
+          },
+          "gate-pan": {
+            "n": 179,
+            "median_ms": 22.18,
+            "p95_ms": 23.29,
+            "mean_fps": 44.8
+          },
+          "portico-crossing": {
+            "n": 179,
+            "median_ms": 22.72,
+            "p95_ms": 24.14,
+            "mean_fps": 44.6
+          },
+          "corridor-torch": {
+            "n": 180,
+            "median_ms": 22.51,
+            "p95_ms": 24.01,
+            "mean_fps": 44.9
+          },
+          "ward-101-pan": {
+            "n": 201,
+            "median_ms": 19.89,
+            "p95_ms": 21.76,
+            "mean_fps": 50.1
+          }
+        }
+      },
+      "current": {
+        "unfocusedFrames": 0,
+        "motion": {
+          "gate-static": {
+            "n": 177,
+            "median_ms": 22.65,
+            "p95_ms": 24.36,
+            "mean_fps": 44.2
+          },
+          "gate-pan": {
+            "n": 179,
+            "median_ms": 22.41,
+            "p95_ms": 24.14,
+            "mean_fps": 44.6
+          },
+          "portico-crossing": {
+            "n": 180,
+            "median_ms": 22.36,
+            "p95_ms": 24.42,
+            "mean_fps": 44.9
+          },
+          "corridor-torch": {
+            "n": 183,
+            "median_ms": 22.26,
+            "p95_ms": 24.42,
+            "mean_fps": 45.6
+          },
+          "ward-101-pan": {
+            "n": 203,
+            "median_ms": 19.71,
+            "p95_ms": 22.01,
+            "mean_fps": 50.7
+          }
+        }
+      }
+    },
+    "performanceAcceptance": false
+  },
+  "runtimeSourceSha256": {
+    "DiegeticAn02Surface.cs": "936855585b726615798f4ddc4e8dfc2cf12dfada5bc37a7b9743dc78effb6f44",
+    "HospitalGame.An02Clipboard.cs": "903c2cd5d498bfc22749a689683f164fc56ffd8995b73a20ae5d12e252d6610b",
+    "HospitalGame.cs": "e70ed75eca7ff67a6c441ee7cdaa46f7f12cfd20a56b7b4be24583874af4680c",
+    "HospitalGame.InputQA.cs": "8318019b5d7a9a4e1e8e968773e2c2ca2978817bb357fc9494a8a00ba3faf584",
+    "HospitalGame.Pages.cs": "c301128f41aae358ac240c72da573c11da07e239b610dcba8160d7c842c6fbaf",
+    "HospitalGame.QA.cs": "a08dcdbce22474f0273e89ca98cf9aa3fcf5419b2a083cab19203e857aa9a796",
+    "HospitalGame.World.cs": "5f53251668f36ef1e50a39a7d99531f9671a15fca16c74f38996d352a56f4995",
+    "HospitalScene.cs": "3a2ad6dbfcc4ec2e3de955d4b763ab315ba92b0cd4daab1874762700bbe38816",
+    "HospitalUI.cs": "6c4bcf7c500837f93f1a5668ccc9f08618a9668138770e07286be21ca54ed574",
+    "HospitalUI.MinimalHud.cs": "504da8a5e27b461dbff2ca01667c7ae53fdb066a6651555330457256fb35db1a",
+    "MinhSigningHandController.cs": "1ee3088d6b036ebdada00a64fb4e6b9e87a83f0f6a0d631595d5d38565f26527"
+  },
+  "evidenceSha256": {
+    "ch01-ux-before.png": "5dec0e5c56e2aa3150cbb0b1c38d1b08a2218127f034b50b30778f5fc6a2824d",
+    "ch01-ux-hand.png": "1b928d5f1fbe46181d30b3a2b615784909227635db5f70513d4939d56fd0cb97",
+    "ch01-ux-read.png": "65701dd4e09cd5b4d4d8ed08e4c45d391e5d3e51388d906e2d822b6959b7e532",
+    "ch01-ux-thought.png": "1c56132091b73c6953621437699d5b7659ef5ccd6c55a35875e02fdbfc6c7e85",
+    "ch01-ux-pa.png": "8ad0fbf47d179c4ab4c9576ea658e64429f8b7704d5ebc6114a598f86c63fa3c",
+    "ch01-ux-pre.png": "9def0db41b86dd307cb645876bfb8f07958bed2ab118d8edce95930e2d1c4e80",
+    "ch01-ux-a.png": "b4e2da3c148dd101a61511ca26ffe14f0a1ce20b558df3f67eb2136b5a0ab016",
+    "ch01-ux-b.png": "db2da1c76dda43a44a72e14cb9f55820a636ba992e8ab822d3670fd80dc4d097",
+    "ch01-ux-c.png": "f3575f859dde6c5b0fb737c9de61d27e528032f6b72c4d5e18184fee5d2e7d84",
+    "ch01-ux-input.txt": "6a10c70f2e1e09aad35315baa9c0664ac53bb7064c454549501bf33cf6741ab0",
+    "ch01-ux-module.txt": "db80102f6bee3c58d247cf385104cf82b694aadf2b7f2f1214fd860ce9374cb0",
+    "ch01-ux-retry.txt": "b364bc923a66c731eb43292c0fae5942574486c83bf66f72cda96ba4e67b255a",
+    "ch01-ux-motion-prior.csv": "2ba541521a7f6cf6e573af518649bdfb4d2cae2197f567ed90f531cdf3f54f88",
+    "ch01-ux-motion-prior.txt": "67a27ff22c387bb39fe7367813108349a1aa99e0f80b58060edf8372d049224c",
+    "ch01-ux-motion-current.csv": "b1abdef692f691534f6fbebc590bf28920278f38255157afc891ce6b9fecae22",
+    "ch01-ux-motion-current.txt": "d47cfeab9e481e4357e3d442c6edbce99c2cb5ad36e78d773ef7bf6685347421"
+  },
+  "capturedPovSha256": {
+    "01_P1_GateArrival_R.png": "60fb1df7c85ad0d12eae0dbbe5e158196b5fd8bc31f9d381000a2ba16e6ef96c",
+    "02_P1_CourtyardCanopy_R.png": "244ada3302e538b00c529d8dcf512d00fd5c63053f8f0a5ef3e0dcf641eaec23",
+    "03_P1_Reception_R.png": "687e38073d044faf8087febd7cfbe6d3da86047d654a3f9c4a609b470e62b2c3",
+    "04_P1_Reception_B.png": "b2d43652cb517b1713158bfece95500352b65410c2397e74b863726ba086fec4",
+    "05_P1_HallwayDoorSlash_R.png": "601ed1849cb215fe35c02861afb9e4a31156ba30e86f3ac74f964a430945ccf4",
+    "06_P1_StaffDesk_R.png": "f55705ba5653477ee1bcb91351670cd8446d139a3fdaae60433d80e251cd55ad",
+    "07_P1_Ward101Wide_R.png": "17a8385a817d87fdb1f6bd094117c8dc6ae236952ac50bf4dd804ade6cf1adb8",
+    "08_P1_Bed4Torch_R.png": "f2cdaabeca9e4590b447a4bac47c54dc43bf9b2dc95f931e593bb30af8d5c380",
+    "09_P2_DarkInspect_E10a_R.png": "2cd66b3f285d130e1b0fb19eef0177551b20d4b1dd9490dde5bed95d98005945",
+    "10_P2_DarkInspect_AS05B_Raking0317_R.png": "d326b347aabc75b7e5e08704fc3350597bbb121b02d7f5d4f7550c66756343b3",
+    "11_P2_DarkInspect_WingCKey_R.png": "dc354a128fd29d7843025397ae52a45d571d4f9dc1831c7179ae978b4a87208d",
+    "12_P3_An02_F101_HoverPen.png": "1b928d5f1fbe46181d30b3a2b615784909227635db5f70513d4939d56fd0cb97",
+    "13_P3_An02_F101_MidCursiveSign.png": "9c28f065cacd8e551d205dacad6a8e3c45d454c26856b7c0ed3e225b927a5760",
+    "14_P3_An02_F101_RubberStampPress.png": "91dc302d72484572e9eaef77431adc35ec289e0a3d0d14ffa21cfb70a748f77c",
+    "15_P3_FP_EquippedGateKeyHand.png": "d95713b1c8e99d26bcfff907cab030cb830ce5290b04ca94bbeef2b7f0510eed",
+    "16_P4_Closeup_MailboxStucco_R.png": "d5b1a7835d588782e4039731e0094eae592b661641003f6953c84ae7b0d8e74d",
+    "17_P4_Closeup_ReceptionDesk_B.png": "38c8cba79dd4a695d40cc4132db18e6ed99f406c2bc9dd91b00404d433f581f8",
+    "18_P4_Closeup_An01TurnPage_FixedNormal.png": "d831a1d7eb52b32dfa29e2fcd024dace8f297706c9038add57cc26fccedcbe96",
+    "19_P5_Lan_WriteTripod_S08.png": "bf01328826359ee21b0bdf8c34f3b22bf2725e028d69a3199e25cfcc87bed88b",
+    "20_P5_Lan_ListenEyeContact_D03.png": "c1118cbafcf0eaad59a09fada47ecb7a447d2c1c8149f6e2ffdff2b72dc50227",
+    "21_P5_Lan_BoardGesture_D05.png": "50dd1dad9dc3add5f1d8384a972d7b981e73451dfe64b845f10459f22e9d7acd",
+    "22_P5_Lan_ClosePortrait_Eyes.png": "ac254c3bd92375f9044785554d35815e2d6b37f597f1370d9d9226d9b3c05c37",
+    "B02_01_EntryArrival_R.png": "97d62fc5e1b696b2a5f57538708361f1e209b9b8685332b9e22f1ef4a2a66a5e",
+    "B02_02_LobbyDiscovery_R.png": "136698c122b4f5181455cc404bc521e4cf30640859e73d5e25af751ea431f14e",
+    "B02_03_AwareHeadTurn_R.png": "f176804966d1b8112d11718321d9b43cecab49f09193bb4457a309d0750e6d13",
+    "B02_04_TorchGlare_R.png": "166afb9ac4af069a7d34c02d827cd712852599f1d112138f4d67ae36ad971483",
+    "B02_05_MidVanishDissolve_R.png": "03d51ddb02cc3bdc1abb1d17b1cc62188742739829f6a9df94d645701eaa9da1",
+    "B02_06_EmptyBoothAfterVanish_R.png": "1eec5f73c4b8682d4ce70a699f9404a0b0c7a17868245234ad36dde777889151"
+  }
+}

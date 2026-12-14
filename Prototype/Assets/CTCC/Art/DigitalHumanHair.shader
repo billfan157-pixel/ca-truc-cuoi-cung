@@ -44,6 +44,36 @@ Shader "CTCC/DigitalHumanHair"
             half _SpecIntensity;
             half _BackScatter;
         CBUFFER_END
+
+        // Lan's new cards carry strand coordinates in a second UV set.
+        // Coverage is shared between lighting, depth and shadow passes.
+        float2 HairPigmentUV(float2 uv)
+        {
+            if (uv.x <= 1.0) return uv;
+            return float2(.227 + frac(uv.x) * .088, .605 + uv.y * .174);
+        }
+
+        half HairCoverage(float2 uv, half atlasAlpha)
+        {
+            if (uv.x <= 1.0) return atlasAlpha;
+            float u = frac(uv.x);
+            float tuft = abs(frac(u * 18.0 + sin(uv.y * 5.0 + u * 16.0) * .24) - .5);
+            half strand = 1.0h - smoothstep(.16h, .49h, (half)tuft);
+            if (uv.x > 2.0)
+            {
+                float edge = .018 + .042 * (.5 + .5 * sin(u * 299.0));
+                return lerp(.23h + strand * .30h, .97h, smoothstep(edge, edge + .14, uv.y))
+                    * smoothstep(edge * .30, edge + .035, uv.y);
+            }
+            half root = smoothstep(0.0h, .31h, (half)uv.y);
+            half end = 1.0h - smoothstep(.70h + strand * .17h, 1.0h, (half)uv.y);
+            return root * end * lerp(.07h, .84h, strand);
+        }
+
+        float2 HairCoordinates(float2 atlas, float2 groom)
+        {
+            return groom.x > 1.0 ? groom : TRANSFORM_TEX(atlas, _BaseMap);
+        }
         ENDHLSL
 
         // PASS 1: Solid opaque hair card core (ZWrite On, crisp depth & zero sorting artifacts!)
@@ -78,6 +108,7 @@ Shader "CTCC/DigitalHumanHair"
                 float3 normalOS : NORMAL;
                 float4 tangentOS : TANGENT;
                 float2 uv : TEXCOORD0;
+                float2 groom : TEXCOORD1;
             };
 
             struct Varyings
@@ -101,7 +132,7 @@ Shader "CTCC/DigitalHumanHair"
                 o.positionWS = posInputs.positionWS;
                 o.normalWS = normInputs.normalWS;
                 o.tangentWS = float4(normInputs.tangentWS, input.tangentOS.w * GetOddNegativeScale());
-                o.uv = TRANSFORM_TEX(input.uv, _BaseMap);
+                o.uv = HairCoordinates(input.uv, input.groom);
                 o.vertexSH = SampleSHVertex(normInputs.normalWS);
                 o.fogFactor = ComputeFogFactor(posInputs.positionCS.z);
                 o.shadowCoord = GetShadowCoord(posInputs);
@@ -151,10 +182,11 @@ Shader "CTCC/DigitalHumanHair"
                 float3 B_ws = normalize(cross(N_geom, T_ws) * input.tangentWS.w);
                 float3x3 TBN = float3x3(T_ws, B_ws, N_geom);
 
-                half3 nTS = UnpackNormalScale(SAMPLE_TEXTURE2D(_BumpMap, sampler_BumpMap, input.uv), _BumpScale);
+                float2 atlasUV = HairPigmentUV(input.uv);
+                half3 nTS = UnpackNormalScale(SAMPLE_TEXTURE2D(_BumpMap, sampler_BumpMap, atlasUV), _BumpScale);
                 half3 N = normalize(mul(nTS, TBN));
 
-                half3 flowSample = SAMPLE_TEXTURE2D(_FlowMap, sampler_FlowMap, input.uv).rgb;
+                half3 flowSample = SAMPLE_TEXTURE2D(_FlowMap, sampler_FlowMap, atlasUV).rgb;
                 float2 flowDir2D = flowSample.rg * 2.0 - 1.0;
                 float flen = length(flowDir2D);
                 float2 fd = flen > 0.1 ? (flowDir2D / flen) : float2(0.0, 1.0);
@@ -201,8 +233,8 @@ Shader "CTCC/DigitalHumanHair"
 
             half4 FragCore(Varyings input, bool isFrontFace : SV_IsFrontFace) : SV_Target
             {
-                half4 baseSample = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, input.uv);
-                clip(baseSample.a - _Cutoff);
+                half4 baseSample = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, HairPigmentUV(input.uv));
+                clip(HairCoverage(input.uv, baseSample.a) - _Cutoff);
                 // Natural darker root self-occlusion eliminates bright scalp-seam gaps at crown parting
                 half rootShade = lerp(0.56h, 1.0h, smoothstep(0.06h, 0.44h, (half)input.uv.y));
                 half3 col = ShadeHair(input, isFrontFace, baseSample.rgb * _BaseColor.rgb * rootShade);
@@ -242,6 +274,7 @@ Shader "CTCC/DigitalHumanHair"
                 float3 normalOS : NORMAL;
                 float4 tangentOS : TANGENT;
                 float2 uv : TEXCOORD0;
+                float2 groom : TEXCOORD1;
             };
 
             struct Varyings
@@ -261,7 +294,7 @@ Shader "CTCC/DigitalHumanHair"
                 o.positionCS = posInputs.positionCS;
                 o.positionWS = posInputs.positionWS;
                 o.normalWS = TransformObjectToWorldNormal(input.normalOS);
-                o.uv = TRANSFORM_TEX(input.uv, _BaseMap);
+                o.uv = HairCoordinates(input.uv, input.groom);
                 o.vertexSH = SampleSHVertex(o.normalWS);
                 o.fogFactor = ComputeFogFactor(posInputs.positionCS.z);
                 return o;
@@ -269,7 +302,8 @@ Shader "CTCC/DigitalHumanHair"
 
             half4 FragWisp(Varyings input, bool isFrontFace : SV_IsFrontFace) : SV_Target
             {
-                half4 tex = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, input.uv);
+                half4 tex = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, HairPigmentUV(input.uv));
+                tex.a = HairCoverage(input.uv, tex.a);
                 // Render only soft semi-transparent edges below _Cutoff so hairline & ends feather organically!
                 clip(tex.a - 0.03h);
                 if (tex.a >= _Cutoff)
@@ -294,7 +328,7 @@ Shader "CTCC/DigitalHumanHair"
 
                 col = MixFog(col, input.fogFactor);
                 half softAlpha = saturate(tex.a / max(_Cutoff, 0.05h));
-                return half4(col, softAlpha * 0.92h);
+                return half4(col, input.uv.x <= 1.0 ? softAlpha * 0.92h : tex.a);
             }
             ENDHLSL
         }
@@ -319,7 +353,7 @@ Shader "CTCC/DigitalHumanHair"
             float3 _LightDirection;
             float3 _LightPosition;
 
-            struct Attributes { float4 positionOS : POSITION; float3 normalOS : NORMAL; float2 uv : TEXCOORD0; };
+            struct Attributes { float4 positionOS : POSITION; float3 normalOS : NORMAL; float2 uv : TEXCOORD0; float2 groom : TEXCOORD1; };
             struct Varyings { float4 positionCS : SV_POSITION; float2 uv : TEXCOORD0; };
 
             Varyings VertShadow(Attributes input)
@@ -339,12 +373,12 @@ Shader "CTCC/DigitalHumanHair"
                     posCS.z = max(posCS.z, UNITY_NEAR_CLIP_VALUE);
                 #endif
                 o.positionCS = posCS;
-                o.uv = TRANSFORM_TEX(input.uv, _BaseMap);
+                o.uv = HairCoordinates(input.uv, input.groom);
                 return o;
             }
             half4 FragShadow(Varyings input) : SV_Target
             {
-                clip(SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, input.uv).a - _Cutoff);
+                clip(HairCoverage(input.uv, SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, HairPigmentUV(input.uv)).a) - _Cutoff);
                 return 0;
             }
             ENDHLSL
@@ -365,19 +399,19 @@ Shader "CTCC/DigitalHumanHair"
 
             TEXTURE2D(_BaseMap); SAMPLER(sampler_BaseMap);
 
-            struct Attributes { float4 positionOS : POSITION; float2 uv : TEXCOORD0; };
+            struct Attributes { float4 positionOS : POSITION; float2 uv : TEXCOORD0; float2 groom : TEXCOORD1; };
             struct Varyings { float4 positionCS : SV_POSITION; float2 uv : TEXCOORD0; };
 
             Varyings VertDepth(Attributes input)
             {
                 Varyings o;
                 o.positionCS = TransformObjectToHClip(input.positionOS.xyz);
-                o.uv = TRANSFORM_TEX(input.uv, _BaseMap);
+                o.uv = HairCoordinates(input.uv, input.groom);
                 return o;
             }
             half4 FragDepth(Varyings input) : SV_Target
             {
-                clip(SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, input.uv).a - _Cutoff);
+                clip(HairCoverage(input.uv, SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, HairPigmentUV(input.uv)).a) - _Cutoff);
                 return 0;
             }
             ENDHLSL
@@ -397,7 +431,7 @@ Shader "CTCC/DigitalHumanHair"
 
             TEXTURE2D(_BaseMap); SAMPLER(sampler_BaseMap);
 
-            struct Attributes { float4 positionOS : POSITION; float3 normalOS : NORMAL; float2 uv : TEXCOORD0; };
+            struct Attributes { float4 positionOS : POSITION; float3 normalOS : NORMAL; float2 uv : TEXCOORD0; float2 groom : TEXCOORD1; };
             struct Varyings { float4 positionCS : SV_POSITION; float3 normalWS : TEXCOORD0; float2 uv : TEXCOORD1; };
 
             Varyings VertDN(Attributes input)
@@ -405,12 +439,12 @@ Shader "CTCC/DigitalHumanHair"
                 Varyings o;
                 o.positionCS = TransformObjectToHClip(input.positionOS.xyz);
                 o.normalWS = TransformObjectToWorldNormal(input.normalOS);
-                o.uv = TRANSFORM_TEX(input.uv, _BaseMap);
+                o.uv = HairCoordinates(input.uv, input.groom);
                 return o;
             }
             half4 FragDN(Varyings input, bool isFrontFace : SV_IsFrontFace) : SV_Target
             {
-                clip(SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, input.uv).a - _Cutoff);
+                clip(HairCoverage(input.uv, SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, HairPigmentUV(input.uv)).a) - _Cutoff);
                 return half4(NormalizeNormalPerPixel(isFrontFace ? input.normalWS : -input.normalWS), 0.0h);
             }
             ENDHLSL

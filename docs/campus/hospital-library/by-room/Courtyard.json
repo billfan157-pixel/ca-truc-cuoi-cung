@@ -1,9 +1,133 @@
 {
   "roomType": "Courtyard",
-  "itemCount": 35,
+  "itemCount": 41,
   "presetCount": 0,
   "recommendedPresets": [],
   "items": [
+    {
+      "libId": "LIB-WARD-025",
+      "categoryCode": "LIB-WARD",
+      "categoryFolder": "01_Ward_Furniture",
+      "subFamilyCode": "01D",
+      "subFamilyFolder": "01D_Patient_Life_And_Care",
+      "subFamilyViName": "Đời sống bệnh nhân & Thăm nuôi",
+      "subFamilyEnName": "Patient Life, Care & Seating",
+      "viName": "Ghế nhựa đúc 4 chân xanh – đỏ Việt Nam xếp chồng",
+      "enName": "Stacked Vietnamese Blue & Red Molded Plastic Caregiver Stools",
+      "era": "1995-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_VN2005WardLife",
+      "subPart": "PlasticStoolStackVN",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_VN2005WardLife.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/01_Ward_Furniture/01D_Patient_Life_And_Care/LIB-WARD-025_PlasticStoolStackVN.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-WARD-025.png",
+      "mountType": "Floor",
+      "defaultLayer": "ReportBOnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward",
+        "Reception",
+        "Courtyard"
+      ],
+      "researchRefs": [
+        "R107",
+        "R109"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Dùng cho người nhà ngồi chăm bệnh tại buồng bệnh và quầy nước sôi căng-tin sân viện.",
+      "measuredSizeMeters": [
+        0.702,
+        0.573,
+        0.372
+      ],
+      "triangleCount": 2280,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005WardLife.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
+    },
+    {
+      "libId": "LIB-WARD-027",
+      "categoryCode": "LIB-WARD",
+      "categoryFolder": "01_Ward_Furniture",
+      "subFamilyCode": "01D",
+      "subFamilyFolder": "01D_Patient_Life_And_Care",
+      "subFamilyViName": "Đời sống bệnh nhân & Thăm nuôi",
+      "subFamilyEnName": "Patient Life, Care & Seating",
+      "viName": "Dây phơi quần áo bệnh nhân kẻ sọc, khăn mặt & xô chậu ban công",
+      "enName": "Inpatient Balcony Clothesline w/ Striped Pajamas & Towels",
+      "era": "1990-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_VN2005WardLife",
+      "subPart": "BalconyClotheslineLaundry",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_VN2005WardLife.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/01_Ward_Furniture/01D_Patient_Life_And_Care/LIB-WARD-027_BalconyClotheslineLaundry.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-WARD-027.png",
+      "mountType": "Floor",
+      "defaultLayer": "ReportBOnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward",
+        "Courtyard"
+      ],
+      "researchRefs": [
+        "R107",
+        "R109"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Hình ảnh đặc trưng lô-gia ban công dãy nội trú Khối K-C 2005.",
+      "measuredSizeMeters": [
+        2.727,
+        1.56,
+        0.386
+      ],
+      "triangleCount": 2084,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005WardLife.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
+    },
+    {
+      "libId": "LIB-HYGN-020",
+      "categoryCode": "LIB-HYGN",
+      "categoryFolder": "03_Hygiene_Sanitation",
+      "subFamilyCode": "03C",
+      "subFamilyFolder": "03C_Ward_WC_Water_And_Cleaning",
+      "subFamilyViName": "WC bệnh nhân, Nước uống & Vệ sinh",
+      "subFamilyEnName": "Ward WC, Drinking Water & Cleaning",
+      "viName": "Bình lọc nước uống 20L có vòi & chân kê inox hành lang/phòng trực",
+      "enName": "20L Vietnamese Gravity Water Filter Urn on Stainless Stand",
+      "era": "1998-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_VN2005ClinicalOffice",
+      "subPart": "WaterFilterStand20L",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_VN2005ClinicalOffice.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/03_Hygiene_Sanitation/03C_Ward_WC_Water_And_Cleaning/LIB-HYGN-020_WaterFilterStand20L.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-HYGN-020.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Reception",
+        "NurseStation",
+        "Clinic",
+        "Corridor",
+        "Courtyard"
+      ],
+      "researchRefs": [
+        "R107",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Bình lọc nước 2 tầng trắng–xanh kèm vòi bấm đặt trên chân sắt/inox bốn chân đặc trưng năm 2005.",
+      "measuredSizeMeters": [
+        0.374,
+        1.27,
+        0.383
+      ],
+      "triangleCount": 1284,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005ClinicalOffice.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
+    },
     {
       "libId": "LIB-MEP-009",
       "categoryCode": "LIB-MEP",
@@ -1335,6 +1459,122 @@
       "triangleCount": 28725,
       "sourceBlend": "ArtSource/Blender/LOC01/CTCC_PROP_CommuterMotorbike.blend",
       "generatorScript": "tools/blender_assets/build_m2_props.py"
+    },
+    {
+      "libId": "LIB-EXT-051",
+      "categoryCode": "LIB-EXT",
+      "categoryFolder": "07_Courtyard_Exterior",
+      "subFamilyCode": "07C",
+      "subFamilyFolder": "07C_Landscape_And_Street_Furniture",
+      "subFamilyViName": "Cảnh quan, Ghế đá, Cây & Đèn sân",
+      "subFamilyEnName": "Landscaping, Benches & Site Lighting",
+      "viName": "Gốc cây sân viện quét vôi trắng diệt sâu & bồn gạch bo tròn",
+      "enName": "Whitewashed Lower Tree Trunk Collar & Brick Tree Ring",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_VN2005ArchSignage",
+      "subPart": "WhitewashedTreeTrunkCollar",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_VN2005ArchSignage.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07C_Landscape_And_Street_Furniture/LIB-EXT-051_WhitewashedTreeTrunkCollar.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-EXT-051.png",
+      "mountType": "ExteriorGround",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Courtyard"
+      ],
+      "researchRefs": [
+        "R105",
+        "R109"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Đặc trưng nhận diện sân bệnh viện/công sở Việt Nam: thân cây quét vôi trắng cao 1,2 m chống sâu đục thân.",
+      "measuredSizeMeters": [
+        1.3,
+        1.2,
+        1.3
+      ],
+      "triangleCount": 500,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005ArchSignage.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
+    },
+    {
+      "libId": "LIB-EXT-052",
+      "categoryCode": "LIB-EXT",
+      "categoryFolder": "07_Courtyard_Exterior",
+      "subFamilyCode": "07B",
+      "subFamilyFolder": "07B_Site_Utilities_And_Kiosks",
+      "subFamilyViName": "Trạm Oxy, TBA, Căng-tin & Hạ tầng",
+      "subFamilyEnName": "O2 Shed, Transformer & Site Utilities",
+      "viName": "Chốt ghi vé gửi xe đạp/xe máy 500đ–1.000đ & 2 xe đạp khung thép 2005",
+      "enName": "2005 Hospital Bike Parking Ticket Desk (500d/1000d) & 2 Bicycles",
+      "era": "1995-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_VN2005ArchSignage",
+      "subPart": "ParkingTicketBoothAndBikes",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_VN2005ArchSignage.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07B_Site_Utilities_And_Kiosks/LIB-EXT-052_ParkingTicketBoothAndBikes.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-EXT-052.png",
+      "mountType": "ExteriorGround",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Courtyard"
+      ],
+      "researchRefs": [
+        "R109"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Bàn gỗ ghi phấn vé gửi xe, ghế nhựa bảo vệ, biển giá 2005 (500đ xe đạp / 1.000đ xe máy) và 2 xe đạp cổ điển.",
+      "measuredSizeMeters": [
+        2.846,
+        1.892,
+        1.761
+      ],
+      "triangleCount": 3614,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005ArchSignage.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
+    },
+    {
+      "libId": "LIB-ARCH-061",
+      "categoryCode": "LIB-ARCH",
+      "categoryFolder": "08_Modular_Architecture",
+      "subFamilyCode": "08B",
+      "subFamilyFolder": "08B_Roofs_Chimney_And_Site_Walls",
+      "subFamilyViName": "Mái tôn, Đài nước, Ống khói & Tường",
+      "subFamilyEnName": "Roofs, Water Tower & Site Fences",
+      "viName": "Hệ mái tôn chống nóng khung thép chữ A trên mái bằng BTCT & ăng-ten TV xương cá",
+      "enName": "Vietnamese Tropical Anti-Heat Steel Truss Roof Canopy & Fishbone TV Antenna",
+      "era": "1995-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_VN2005ArchSignage",
+      "subPart": "AntiHeatRoofCanopyTruss",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_VN2005ArchSignage.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/08_Modular_Architecture/08B_Roofs_Chimney_And_Site_Walls/LIB-ARCH-061_AntiHeatRoofCanopyTruss.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-ARCH-061.png",
+      "mountType": "ExteriorGround",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Architecture",
+        "Courtyard"
+      ],
+      "researchRefs": [
+        "R105"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Khung kèo thép chữ A lợp tôn xanh chống nắng nóng tầng áp mái đặc trưng bệnh viện Việt Nam 2005, kèm ăng-ten UHF/VHF.",
+      "measuredSizeMeters": [
+        8.333,
+        4.33,
+        6.104
+      ],
+      "triangleCount": 3120,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005ArchSignage.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
     }
   ]
 }

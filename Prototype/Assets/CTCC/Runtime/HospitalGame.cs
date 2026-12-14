@@ -135,6 +135,7 @@ namespace CTCC
         private string lastObjectiveKey = "";
         private float objectiveStagnantSeconds;
         private int hintTierShown;
+        private int lastCh01Progress;
         private FirstPerson.FuncTarget availableTarget;
 
         // Phase 2.5 Universal Left-Click Interaction & Zero-Bleed Input Guards
@@ -296,6 +297,7 @@ namespace CTCC
 
             phone3D = gameObject.AddComponent<DiegeticPhone3D>();
             phone3D.Initialize(player.Eye, scene.atmosphere);
+            phone3D.SetHandTemplate(scene.InspectTemplate("MINH_HAND"));
 
             an02Surface = gameObject.AddComponent<DiegeticAn02Surface>();
             an02Surface.Initialize(player.Eye, scene.atmosphere, scene.closeUpHeroShader,
@@ -575,7 +577,8 @@ namespace CTCC
             RefreshQuickSlotHud(current);
 
             bool b08ReturnWalk = current.chapter == "CH01" && current.Happened("CH01-T09") && !current.Happened("CH01-T10");
-            scene.atmosphere?.SetReturnWalkRainScale(b08ReturnWalk ? 0.62f : 1f);
+            bool b07Walk = current.chapter == "CH01" && current.Happened("CH01-T08");
+            scene.atmosphere?.SetReturnWalkRainScale(b08ReturnWalk ? 0.68f : b07Walk ? 0.94f : 1f);
             scene.B08Echo?.Sync(current, player?.Eye?.transform, scene.atmosphere, current.settings.reduceMotion, instantForQa: qaFolder != null);
 
             RefreshObjective();
@@ -898,10 +901,10 @@ namespace CTCC
             }
 
             // Upgrade #5 (CH01-EX01): Corroborating 03:17 wall clock + AS-05B 03g17 timestamp unlocks Minh's chilling pre-collapse monologue!
-            if (!playedCh01Ex01Monologue && State.chapter == "CH01" && State.layer == Reality.B && GateService.G01(State) &&
+            if (!playedCh01Ex01Monologue && !ui.IsReadingThought && State.chapter == "CH01" && State.layer == Reality.B && GateService.G01(State) &&
                 !State.Happened("CH01-T08") && CorroborationService.IsCorroborated(State) &&
                 !F101SignaturePlaying && voice?.IsSpeaking != true &&
-                feet.x < 5.5f && feet.z < 6.0f && feet.z > -0.5f)
+                feet.x < 8.6f && feet.z < 6.0f && feet.z > -3.4f)
             {
                 playedCh01Ex01Monologue = true;
                 var clockAnchor = new Vector3(-0.99f, 2.74f, -3.26f);
@@ -911,16 +914,18 @@ namespace CTCC
             }
 
             // HE04: After handling F101 in B, walking back down corridor slows ceiling fans & cuts PA04 mid-sentence!
-            if (!playedHe04CorridorCut && State.chapter == "CH01" && State.layer == Reality.B && GateService.G01(State) &&
+            if (!playedHe04CorridorCut && (!ui.IsReadingThought || feet.z < 1.8f) &&
+                State.chapter == "CH01" && State.layer == Reality.B && GateService.G01(State) &&
                 !State.Happened("CH01-T08") && !F101SignaturePlaying && voice?.IsSpeaking != true &&
-                feet.x < 5.2f && feet.z < 3.6f && feet.z > -0.8f)
+                feet.x < 5.2f && feet.z < 3.6f && feet.z > -4.1f)
             {
                 playedHe04CorridorCut = true;
+                ui.PreserveThoughtForPa();
                 if (State.f101.current == FormStatus.Unverified)
                     scene.motion?.SlowFans(3.5f);
                 scene.atmosphere?.From("paStatic", scene.PaSpeakerAnchor != null ? scene.PaSpeakerAnchor.transform.position : new Vector3(5.5f, 2.6f, 3.35f));
                 voice?.Speak("CH01-PA04", "Loa hành lang", Line("CH01-PA04"), scene.PaSpeakerAnchor,
-                    directionalPrefix: "[Loa hành lang · rè và ngắt đột ngột]");
+                    directionalPrefix: "[Rè rồi ngắt đột ngột]");
             }
 
             // CH01 Room 101 threshold checkpoint
@@ -965,6 +970,7 @@ namespace CTCC
             }
 
             // CH01-T11: Progressive gentle inactivity hints (60s / 120s / 180s, toggleable in Settings)
+            TickRouteReminder(keys, feet);
             UpdateProgressiveHints();
 
             // Regional Patrol/Investigate/Chase/Search/Return AI & Orderly/Unrecorded sync (TASK011-A..E, TASK013-C)
@@ -987,6 +993,7 @@ namespace CTCC
                 return;
             }
             var target = player.Focus(availableTarget);
+            if (keys.rKey.wasPressedThisFrame && TryOpenHandover(target)) return;
             if (target?.id == "MAILBOX" && anchorPressed && State.Happened(E10aParts.MailboxOpened) &&
                 !State.Happened(E10aParts.MailboxPickedUp))
             {
@@ -1081,7 +1088,7 @@ namespace CTCC
             }
 
             WorldMarkerKind kind = ClassifyWorldMarker(target);
-            string whisper = ResolveMinimalBottomWhisper(target);
+            string whisper = HandoverPrompt(target) ?? ResolveMinimalBottomWhisper(target);
             ui.UpdateWorldMarker(player.Eye, target, null, kind, whisper);
         }
 
@@ -1189,6 +1196,25 @@ namespace CTCC
         private string ResolveMinimalBottomWhisper(SceneTarget target)
         {
             if (target == null) return null;
+            if (State.chapter == "CH01")
+            {
+                // The same hardware has different verbs on the outward and return walks.
+                if (target.id == "SEAM")
+                    return CanPullB07Gate ? $"[{UseKey}] Thử kéo cổng   ·   Hoặc giữ chuột trái và kéo"
+                        : "Cổng đã chốt   ·   Quay lại sổ trực dưới ô kính";
+                if (target.id == "AN01" && State.Happened("CH01-T08") && !State.Happened("CH01-T09"))
+                    return $"[{UseKey}] Xem sổ   ·   Cổng phụ ở bên kia sân";
+                if (target.id == "MAILBOX" && !State.Happened(E10aParts.MailboxOpened) &&
+                    !State.Happened(E10aParts.MailboxPickedUp))
+                    return $"[{UseKey}] Mở nắp hộp thư";
+                if (target.id == "AN01" && NeedsHub())
+                    return GateService.G01(State) && !State.Happened("CH01-T08")
+                        ? $"[{UseKey}] Gấp sổ bàn giao" : $"[{UseKey}] Giở sổ trực";
+                if (target.id == "BOARD" && !State.Happened("CH01-T05"))
+                    return $"[{UseKey}] Nhận bảng kẹp phòng 101";
+                if (target.id == "F101" && casework.CanRevise)
+                    return State.f101.revision > 0 ? $"[{UseKey}] Xem lại phiếu đã ký" : $"[{UseKey}] Xem phiếu bàn giao";
+            }
             // Secondary [Q] interactions — only show terse contextual whisper when actually available
             if (target.id == "MAILBOX" && State.Happened(E10aParts.MailboxOpened) && !State.Happened(E10aParts.MailboxPickedUp))
                 return "Lấy chìa & phong bì   ·   [Q] Xem giấy nhắn";
@@ -1308,6 +1334,8 @@ namespace CTCC
         private void UpdateProgressiveHints()
         {
             if (!Options.hintsEnabled || State.Happened(ChapterFive.EvHandoff)) return;
+            if (State.chapter == "CH01" && (!Application.isFocused || player.ExternalCameraControl ||
+                F101SignaturePlaying || voice?.IsSpeaking == true || scene.interactables?.IsDragging == true)) return;
             objectiveStagnantSeconds += Time.unscaledDeltaTime;
             int tier = objectiveStagnantSeconds >= 180f ? 3 : objectiveStagnantSeconds >= 120f ? 2 : objectiveStagnantSeconds >= 60f ? 1 : 0;
             if (tier <= hintTierShown) return;
@@ -1321,20 +1349,7 @@ namespace CTCC
 
         private string BuildProgressiveHint(int tier)
         {
-            if (State.chapter == "CH01")
-            {
-                if (!State.Happened(E10aParts.MailboxPickedUp))
-                    return "Kiểm tra hộp thư sắt gắn ở trụ cổng bên phải để lấy chìa cổng phụ và phong bì chú Bảy gửi lại (hoặc nhấn [P] mở điện thoại).";
-                if (!State.Happened("CH01-T02")) return "Dùng chìa cổng phụ đang cầm trên tay để mở khóa cổng sắt phía trước.";
-                if (!State.Happened("CH01-T03")) return "Qua sân vào sảnh và giở sổ trực trên quầy tiếp nhận.";
-                if (!State.Happened("CH01-T05")) return "Xem và nhận bảng kẹp phân công Phòng 101 đặt trên mặt quầy lễ tân.";
-                if (!GateService.G01(State))
-                    return tier == 1 ? "Đi dọc hành lang, mở cửa Phòng 101 bên phải để kiểm tra phiếu bàn giao F101."
-                        : "Kiểm tra các dấu vết quanh buồng trước khi ký trên bảng kẹp.";
-                if (!State.Happened("CH01-T08")) return "Quay lại sổ trực ở quầy tiếp nhận để bàn giao.";
-                if (!State.Happened("CH01-T09")) return "Quay ra cánh cổng sắt ngoài sân và kéo thử để rời khỏi bệnh viện.";
-                return "Trở lại sổ trực ở bàn lễ tân để ghi nhận bất thường và mở bước điều tra hiện trường.";
-            }
+            if (State.chapter == "CH01") return Ch01Hint(tier);
             if (State.chapter == "CH03")
             {
                 if (!State.Has(EvidenceRegistry.PatientRegister))
@@ -1417,6 +1432,84 @@ namespace CTCC
             if (!GateService.G02(State))
                 return "Mở hồ sơ trên bảng kẹp Phòng 101 để ghép tranh và đối chiếu.";
             return "Cửa Cấp cứu ở cuối hành lang chính (hoặc hành lang nhân viên bên trái) đã mở. Tới sổ giao ca Cấp cứu.";
+        }
+
+        // T11 tracks discoveries in either order, independently of the six locked HUD strings.
+        // Re-reading the same page, moving, or writing an autosave must not postpone help.
+        private int Ch01Progress()
+        {
+            int progress = 0;
+            if (State.Happened(E10aParts.PostponementSms)) progress |= 1;
+            if (State.Happened(E10aParts.MailboxOpened)) progress |= 2;
+            if (State.Happened("CH01-T06")) progress |= 4;
+            if (Examined101(ObservationRegistry.F101Sheet)) progress |= 8;
+            if (Examined101(ObservationRegistry.Bed2Transfer)) progress |= 16;
+            if (Examined101(ObservationRegistry.Bed3Meds)) progress |= 2048;
+            if (State.Happened(HandoverReview.Compared(ObservationRegistry.Bed2Transfer))) progress |= 4096;
+            if (State.Happened(HandoverReview.Compared(ObservationRegistry.Bed3Meds))) progress |= 8192;
+            if (State.Happened(HandoverReview.Compared(ObservationRegistry.Bed4Card))) progress |= 16384;
+            if (HandoverReview.SeenChange(State)) progress |= 32768;
+            if (HandoverReview.Choice(State) != null) progress |= 65536;
+            if (Examined101(ObservationRegistry.Bed4Traces)) progress |= 32;
+            if (Examined101(ObservationRegistry.Bed4Card)) progress |= 64;
+            if (State.f101Annotations?.MarkedHotspot(ObservationRegistry.Bed4Card) == F101Annotations.Receiver) progress |= 128;
+            if (State.f101Annotations?.MarkedHotspot(ObservationRegistry.F101Sheet) == F101Annotations.Zero) progress |= 256;
+            if (State.f101Annotations?.HasLink == true) progress |= 512;
+            if (CorroborationService.IsCorroborated(State)) progress |= 1024;
+            return progress;
+        }
+
+        private bool Examined101(string id) => HypothesisService.HasExaminedInLayerB(State, id);
+
+        private string Ch01Hint(int tier)
+        {
+            string Cue(string what, string where, string how) => tier == 1 ? what : tier == 2 ? where : how;
+            if (!State.Happened(E10aParts.MailboxPickedUp))
+            {
+                if (State.Happened(E10aParts.MailboxOpened))
+                    return Cue("Trong hộp còn đồ.", "Nhìn vào ngăn dưới nắp hộp thư.", $"[{UseKey}] Lấy chìa và phong bì.");
+                return Cue(State.Happened(E10aParts.PostponementSms)
+                        ? "Chú Bảy có để gì lại ngoài cổng không?" : "Tìm thứ chú Bảy để lại. Có thể xem điện thoại bằng [P].",
+                    "Nhìn sang trụ bên phải cổng phụ.", $"[{UseKey}] Mở hộp thư sắt rồi lấy gói bên trong.");
+            }
+            if (!State.Happened("CH01-T02"))
+                return Cue("Thử chiếc chìa vừa nhận.", "Ổ khóa ở cánh cổng phụ, cạnh hộp thư.",
+                    InventoryService.GetEquipped(State)?.itemDefId == BackpackCatalog.GateKey
+                        ? $"Nhìn ổ khóa rồi nhấn [{UseKey}]." : $"Mở ba lô [{(Options.alternateBindings ? "J" : "Tab")}], cầm chìa cổng phụ rồi dùng ở ổ khóa.");
+            if (!State.Happened("CH01-T03"))
+                return Cue("Tìm sổ trực trong vùng sáng.", "Qua sân, tìm ngọn đèn bàn sau ô kính.", $"[{UseKey}] Giở cuốn sổ đang mở trên quầy.");
+            if (!State.Happened("CH01-T05"))
+                return Cue("Lan vừa chỉ thứ gì trên quầy?", "Nhìn dọc mép quầy bên cuốn sổ.", $"[{UseKey}] Nhận bảng kẹp phòng 101.");
+            if (State.Happened("CH01-T09"))
+                return Cue("Có gì thay đổi trong sảnh?", "Trở lại chỗ Lan từng ngồi.", $"[{UseKey}] Giở lại sổ trực trên quầy.");
+            if (State.Happened("CH01-T08"))
+                return Cue("Thử lối đã đưa anh vào.", "Qua sân tới cổng phụ cạnh hộp thư.", $"[{UseKey}] Thử kéo cổng, hoặc giữ chuột trái và kéo.");
+            if (GateService.G01(State))
+                return Cue("Mang phiếu về bàn trực.", "Theo hành lang về quầy có đồng hồ.", $"[{UseKey}] Gấp sổ trực để bàn giao.");
+            if (!State.Happened("CH01-T06"))
+                return Cue("Tìm phòng trên phiếu bàn giao.", "Theo hành lang, tìm biển 101 bên phải.", $"[{UseKey}] Mở cửa 101 và bước qua ngưỡng.");
+
+            bool traces = Examined101(ObservationRegistry.Bed4Traces);
+            bool card = Examined101(ObservationRegistry.Bed4Card);
+            if (!card && !traces)
+                return Cue("Phòng trống đã đủ để ký chưa?",
+                    Examined101(ObservationRegistry.Bed2Transfer) ? "Thử so dãy giường với khoảng khuất ở cuối phòng."
+                        : "Thử xem một ca đã bàn giao ở đầu giường 02.",
+                    "Có thể hé rèm để kiểm tra thêm, hoặc xử lý phiếu ở bảng kẹp gần cửa.");
+            if (!card)
+                return Cue("Vị trí vừa thấy có hồ sơ đi kèm không?", "Tìm giá thẻ ở đầu giường, sát hốc rèm.",
+                    "Cầm thẻ lên và xem kỹ phần ký nhận.");
+            if (!traces)
+                return Cue("Tấm thẻ này thuộc chỗ nào trong phòng?", "Kiểm tra khoảng khuất sau rèm.",
+                    "Hé rèm rồi tự xem đồ để lại ở sát nền.");
+            if (State.f101Annotations.MarkedHotspot(ObservationRegistry.Bed4Card) != F101Annotations.Receiver)
+                return Cue("Ai đã nhận bàn giao?", "Xem lại phần cuối thẻ AS-05B.", "So ô người nhận với một thẻ đã hoàn tất rồi đánh dấu trên thẻ.");
+            if (!State.f101Annotations.HasLink)
+                return Cue("Hai ghi nhận có cùng một chỗ không?", "Quay lại vị trí có chăn và dép.",
+                    "Đứng sát dấu vết, nhìn vào đó và dùng [Q] để đối chứng thẻ.");
+            return Cue("Số trên phiếu có khớp với những gì vừa thấy?",
+                "Đọc dòng tổng hợp và lời phê trên bảng kẹp cạnh cửa.",
+                "Nếu muốn ghi sai lệch, kiểm hai dấu trên giấy rồi dùng bút chì đỏ ghi điều đã thấy và kết luận.");
         }
 
         private bool NeedsHub() => !State.Happened("CH01-T03") && State.Happened("CH01-T02") ||
@@ -1525,7 +1618,9 @@ namespace CTCC
                     SpeakAtReception();
                     break;
                 case "LAN_EMPTY_DESK":
-                    ui.Caption("Ghế trực trống, cây bút đặt ngang mép sổ. Không còn tiếng viết hay bóng dáng Lan.", 4.6f, true);
+                    ui.Caption(GateService.G01(State)
+                        ? "Ghế trực vẫn trống. Trên quầy, cây bút nằm ngang cuốn sổ cần gấp lại."
+                        : "Ghế trực trống, cây bút đặt ngang mép sổ. Không còn tiếng viết hay bóng dáng Lan.", 4.6f, true);
                     break;
                 case "COMPARE_CLIP_AN02":
                 case "COMPARE_DESK_STAFF":
@@ -1925,6 +2020,9 @@ namespace CTCC
             if (anchorDirector != null)
             {
                 scene.Fixtures?.RestoreCanonicalLightsForCutscene();
+                // Hide right-hand equipped item viewmodel (e.g. gate key) so Act 1's embodied dual-hand rig has clean hands!
+                if (!useFastPath)
+                    handPresenter?.SyncState(State, scene, hideViewModel: true);
                 // Act 1 & Act 2 suppress headlamp during authored cinema camera takeover; Act 3 (CH01-T10)
                 // keeps Minh's real volumetric flashlight ON over the diegetic ink-bleed ledger & dark corridor!
                 if (!useFastPath && !Options.reduceMotion && !Options.disableCameraAssist &&
@@ -1968,6 +2066,8 @@ namespace CTCC
             public bool rakingIndentRevealed;
             public int dreadEventsCount;
             public bool hintsEnabled;
+            public int objectiveRecallsThisVisit, documentsCompared;
+            public string returnQuestion;
             public bool storyMode;
             public bool reduceMotion;
         }
@@ -1995,6 +2095,9 @@ namespace CTCC
                     rakingIndentRevealed = CorroborationService.HasRakingIndent(State),
                     dreadEventsCount = State.dreadEventsSeen != null ? State.dreadEventsSeen.Count : 0,
                     hintsEnabled = Options.hintsEnabled,
+                    objectiveRecallsThisVisit = routeRecalls,
+                    documentsCompared = WardPapers.Count(p => State.Happened(HandoverReview.Compared(p))),
+                    returnQuestion = HandoverReview.Choice(State) ?? "",
                     storyMode = Options.storyMode,
                     reduceMotion = Options.reduceMotion
                 };
@@ -2367,7 +2470,7 @@ namespace CTCC
             string obj06 = dialogue.TryGetValue("CH01-OBJ06", out var o6) && !string.IsNullOrWhiteSpace(o6.runtimeCopy)
                 ? o6.runtimeCopy : "Tìm lối ra.";
             if (State.Happened("CH01-T09"))
-                return obj06;
+                return Options.hintsEnabled ? obj06 + "   ·   Trở lại quầy trực" : obj06;
 
             string[] steps = null;
             if (dialogue.TryGetValue("CH01-OBJ01–05", out var o15) && !string.IsNullOrWhiteSpace(o15.runtimeCopy))
@@ -2476,8 +2579,10 @@ namespace CTCC
                 : !EvidenceRegistry.BundleComplete(State) ? "Tìm và ghép các phần hồ sơ trong kho 101."
                 : "Đối chiếu hồ sơ tại bảng kẹp Phòng 101.";
 
-            if (task != lastObjectiveKey)
+            int progress = State.chapter == "CH01" ? Ch01Progress() : 0;
+            if (task != lastObjectiveKey || lastCh01Progress != progress)
             {
+                lastCh01Progress = progress;
                 lastObjectiveKey = task;
                 objectiveStagnantSeconds = 0f;
                 hintTierShown = 0;
@@ -2486,6 +2591,7 @@ namespace CTCC
                 : State.layer == Reality.B ? "ĐÊM 18.11.2005  ·  BÀN GIAO" : "17.11.2012  ·  AN SINH";
             string hudLine = State.chapter == "CH01" ? ResolveCh01ObjectiveHud() : task;
             ui.Hud(layerLabel, hudLine);
+            QueueRouteReminder();
         }
     }
 }

@@ -366,7 +366,7 @@ namespace CTCC
                 rig.particles.Add((psr, psr.enabled));
                 psr.enabled = false;
             }
-            var ring = GameObject.Find("CTCC_OrganicHorizonRing");
+            var ring = GameObject.Find("Organic Horizon Ring 360") ?? GameObject.Find("CTCC_OrganicHorizonRing");
             if (ring != null)
             {
                 rig.horizonRing = ring;
@@ -458,7 +458,7 @@ namespace CTCC
         private static void PlaceLoc02Camera(Camera camera, Vector3 eye, Vector3 look, float fov)
         {
             camera.fieldOfView = fov;
-            camera.farClipPlane = Mathf.Max(camera.farClipPlane, 240f);
+            camera.farClipPlane = Mathf.Max(camera.farClipPlane, 360f);
             camera.transform.position = eye;
             camera.transform.LookAt(look);
         }

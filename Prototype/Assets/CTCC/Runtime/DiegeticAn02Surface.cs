@@ -190,6 +190,11 @@ namespace CTCC
 
         // Offscreen RT #1: Authentic F101 Sheet (1024 x 1360) — NO DecisionBox covering lower half!
         private RenderTexture f101Rt;
+        private GameObject f101Overlays;
+        internal const string LanMargin = "Em chừa một dòng cho anh.";
+        private bool readingClose;
+        private float readingBlend;
+        internal bool ReadingClose => readingClose;
         private GameObject f101OffscreenRoot;
         private Camera f101Cam;
         private RawImage f101BaseImage;
@@ -210,6 +215,8 @@ namespace CTCC
         private GameObject f101SignGuideBg;
         private Text f101SignPromptText;
         private DiegeticInkGraphic f101SignInk;
+        internal bool HasVisibleSignature => f101SignInk != null && f101SignInk.gameObject.activeInHierarchy &&
+            f101SignInk.RevealProgress > .005f;
         private Text f101Phantom0740Text;
         private GameObject f101ScarBadge;
         private Text f101ScarText;
@@ -245,6 +252,8 @@ namespace CTCC
         private readonly Image[] traySlotAccent = new Image[5];
         private readonly Text[] traySlotTitles = new Text[5];
         private readonly Text[] traySlotSubs = new Text[5];
+        private readonly GameObject[] trayPhysicalTools = new GameObject[5];
+        private MaterialPropertyBlock trayToolMpb;
 
         private readonly List<ClickZone> activeZones = new(24);
         private bool active;
@@ -283,6 +292,7 @@ namespace CTCC
             if (eye != null) eye.cullingMask &= ~(1 << OffscreenLayer);
 
             BuildWorldSurfaceQuads();
+            BuildPhysicalTrayTools(penTemplate, stampTemplate);
             BuildOffscreenF101Canvas();
             BuildOffscreenSlipCanvas();
             BuildOffscreenTrayCanvas();
@@ -365,9 +375,24 @@ namespace CTCC
             Vector3 fwd = cameraRot * Vector3.forward;
             Vector3 right = cameraRot * Vector3.right;
             Vector3 up = cameraRot * Vector3.up;
-            baseAnchorPos = cameraPos + fwd * 0.545f - right * 0.148f - up * 0.010f;
+            // Move the actual pair of sheets, clips, tool tray and hands together. Projection,
+            // signing and hit tests continue to use the same real surfaces at either distance.
+            float focus = Mathf.SmoothStep(0f, 1f, readingBlend) * (1f - currentPeekBlend);
+            float tan = Mathf.Tan(eye.fieldOfView * Mathf.Deg2Rad * .5f);
+            float near = Mathf.Max(.325f, Mathf.Max(.243f, .30f / eye.aspect) / tan);
+            float far = Mathf.Max(.545f, .44f / (eye.aspect * tan));
+            baseAnchorPos = cameraPos + fwd * Mathf.Lerp(far, near, focus)
+                - right * Mathf.Lerp(.148f, .008f, focus) - up * Mathf.Lerp(.010f, -.004f, focus);
             baseAnchorRot = Quaternion.LookRotation(fwd, up) * Quaternion.Euler(2.5f, -6.5f, 0f);
+            if (focus > 0f) baseAnchorRot = Quaternion.Slerp(baseAnchorRot, cameraRot, focus);
             ApplyPeekTransform();
+        }
+
+        internal void SetReadingClose(bool value)
+        {
+            if (!active || InputBlocked || pointerHeldOnSign || pointerHeldOnStamp) return;
+            readingClose = value;
+            if (reducedMotionMode) readingBlend = value ? 1f : 0f;
         }
 
         public void SetPeekTarget(float blend01)
@@ -399,6 +424,8 @@ namespace CTCC
 
         public void Close()
         {
+            readingClose = false;
+            readingBlend = 0f;
             if (sharpnessAcquired)
             {
                 InspectionSharpnessGuard.Release();
@@ -506,6 +533,7 @@ namespace CTCC
             if (!active || eye == null) return;
 
             float dt = Time.unscaledDeltaTime;
+            readingBlend = Mathf.MoveTowards(readingBlend, readingClose ? 1f : 0f, dt * 4.5f);
             float peekSpeed = reducedMotionMode ? 30f : 9.5f;
             if (!Mathf.Approximately(currentPeekBlend, targetPeekBlend))
             {
@@ -750,7 +778,7 @@ namespace CTCC
             paperclipBridge3D.SetActive(false);
 
             // 3. Physical Wooden Ward Tool Tray along bottom edge (5 physical tools: Blue Pen, Red Pencil, Stamps A/B/C)
-            trayRt = CreatePaperRt("CTCC_An02ToolTrayLiveRT", 1024, 160);
+            trayRt = CreatePaperRt("CTCC_An02ToolTrayLiveRT", 1536, 240);
             traySurfaceMat = CreatePaperMat(lit, "CTCC_An02ToolTrayLiveMat", trayRt, null, isCloseUp: false, 0.10f);
             traySurfaceMat.SetColor("_BaseColor", new Color(0.95f, 0.93f, 0.89f, 1f));
             traySurfaceMat.SetColor("_EmissionColor", new Color(0.20f, 0.19f, 0.17f, 1f));
@@ -767,7 +795,22 @@ namespace CTCC
             trayQuadCollider = trayGo.GetComponent<MeshCollider>();
 
             AddDecorCube(trayGo.transform, "An02_TrayWoodBase", new Vector3(0f, -0.02f, 0.008f),
-                new Vector3(1.03f, 1.12f, 0.014f), trayWoodMat);
+                new Vector3(1.03f, 1.16f, 0.014f), trayWoodMat);
+            // 3D Recessed wooden tray outer molding & 4 brushed metal compartment dividers (colliders stripped in AddDecorCube)
+            AddDecorCube(trayGo.transform, "An02_TrayRimTop", new Vector3(0f, 0.53f, -0.0045f),
+                new Vector3(1.03f, 0.09f, 0.011f), trayWoodMat);
+            AddDecorCube(trayGo.transform, "An02_TrayRimBot", new Vector3(0f, -0.55f, -0.0055f),
+                new Vector3(1.03f, 0.11f, 0.013f), trayWoodMat);
+            AddDecorCube(trayGo.transform, "An02_TrayRimL", new Vector3(-0.505f, -0.01f, -0.0045f),
+                new Vector3(0.024f, 1.16f, 0.011f), trayWoodMat);
+            AddDecorCube(trayGo.transform, "An02_TrayRimR", new Vector3(0.505f, -0.01f, -0.0045f),
+                new Vector3(0.024f, 1.16f, 0.011f), trayWoodMat);
+            for (int d = 0; d < 4; d++)
+            {
+                float divU = -0.298f + d * 0.195f;
+                AddDecorCube(trayGo.transform, "An02_TrayDivider_" + d, new Vector3(divU, -0.01f, -0.0038f),
+                    new Vector3(0.007f, 0.96f, 0.009f), clipBarMat);
+            }
 
             // Subtle ward-fluorescent-matched reading light (dynamically modulated by Room 101 tube sag/flicker!)
             var lGo = new GameObject("An02WardTubeBounce");
@@ -873,6 +916,17 @@ namespace CTCC
             baseRt.offsetMin = Vector2.zero; baseRt.offsetMax = Vector2.zero;
             f101BaseImage = baseGo.GetComponent<RawImage>();
             f101BaseImage.color = Color.white;
+
+            // DEC-V48-NARRATIVE-POLISH-01. Between the nurse's name and the header
+            // rule (y=354..392 on the 1360 px form). Ink is part of the page, never evidence.
+            var margin = RectOf(root, "LanMargin", new Vector2(.481f, .711f), new Vector2(.933f, .741f));
+            margin.localRotation = Quaternion.Euler(0f, 0f, 1.05f);
+            var note = MakeText(margin, LanMargin, 26, new Color32(74, 31, 111, 248), TextAnchor.MiddleRight, false);
+            note.fontStyle = FontStyle.Italic;
+            note.horizontalOverflow = HorizontalWrapMode.Overflow;
+            note.verticalOverflow = VerticalWrapMode.Overflow;
+            root = RectOf(root, "WorkingMarks", Vector2.zero, Vector2.one);
+            f101Overlays = root.gameObject;
 
             // 2. Authentic EX01 graphite margin line tucked cleanly in the 100% blank lower-right margin below the hospital stamp
             var exBox = RectOf(root, "Ex01Margin", new Vector2(0.555f, 0.068f), new Vector2(0.922f, 0.144f));
@@ -1090,15 +1144,19 @@ namespace CTCC
             {
                 float x0 = 0.014f + i * 0.195f;
                 float x1 = x0 + 0.186f;
+                bool isStampSlot = i >= 2;
                 var slot = MakePanel(root, "ToolSlot_" + i, new Vector2(x0, 0.10f), new Vector2(x1, 0.90f), new Color(0.24f, 0.18f, 0.13f, 1f));
                 var sOut = slot.gameObject.AddComponent<Outline>();
                 sOut.effectColor = new Color(0.50f, 0.42f, 0.30f, 0.65f);
                 sOut.effectDistance = new Vector2(2f, -2f);
                 var accent = MakePanel(slot.rectTransform, "Accent", new Vector2(0f, 0.84f), new Vector2(1f, 1f), new Color(0.20f, 0.34f, 0.62f, 1f));
-                var title = MakeText(RectOf(slot.rectTransform, "Title", new Vector2(0.04f, 0.36f), new Vector2(0.96f, 0.82f)),
-                    "", 20, new Color(0.95f, 0.92f, 0.85f, 1f), TextAnchor.MiddleCenter, bold: true);
-                var sub = MakeText(RectOf(slot.rectTransform, "Sub", new Vector2(0.04f, 0.04f), new Vector2(0.96f, 0.38f)),
-                    "", 14, new Color(0.82f, 0.78f, 0.70f, 0.90f), TextAnchor.MiddleCenter, bold: false);
+                // Keep stamp labels cleanly left-aligned inside 74% width so resting 3D wooden stamps sit proudly on the right with 0% text overlap!
+                float textMaxX = isStampSlot ? 0.76f : 0.96f;
+                TextAnchor align = isStampSlot ? TextAnchor.MiddleLeft : TextAnchor.MiddleCenter;
+                var title = MakeText(RectOf(slot.rectTransform, "Title", new Vector2(0.04f, isStampSlot ? 0.44f : 0.46f), new Vector2(textMaxX, 0.84f)),
+                    "", isStampSlot ? 18 : 20, new Color(0.95f, 0.92f, 0.85f, 1f), align, bold: true);
+                var sub = MakeText(RectOf(slot.rectTransform, "Sub", new Vector2(0.04f, isStampSlot ? 0.10f : 0.18f), new Vector2(textMaxX, isStampSlot ? 0.44f : 0.46f)),
+                    "", 14, new Color(0.82f, 0.78f, 0.70f, 0.90f), align, bold: false);
 
                 traySlotBgs[i] = slot;
                 traySlotAccent[i] = accent;
@@ -1146,6 +1204,7 @@ namespace CTCC
         private void RedrawF101Sheet(in An02SurfaceState s)
         {
             bool ch06 = s.Mode == An02PresentationMode.Ch06DirectorDesk;
+            AddZone("LAN_MARGIN", "Mực tím  ·  “" + LanMargin + "”", new Rect(.525f, .710f, .409f, .032f), 0, false);
 
             // 1. Authentic EX01 graphite margin line (blank lower-right margin below hospital stamp; hidden completely in CH06 mirror)
             if (f101Ex01Root != null) f101Ex01Root.SetActive(!ch06);
@@ -1198,7 +1257,7 @@ namespace CTCC
             {
                 f101ScarBadge.SetActive(true);
                 string firstText = StampShortLabel(s.FirstCommittedDecision);
-                bool revised = s.CommittedRevision > 1 || (s.DraftDecision != FormStatus.Pending && s.DraftDecision != s.FirstCommittedDecision);
+                bool revised = s.CommittedRevision > 1;
                 f101ScarText.text = revised
                     ? $"Lần 1: {firstText} (đã gạch sửa · Lần {s.CommittedRevision})"
                     : $"Bản đã đóng dấu lần {s.CommittedRevision}: {firstText}";
@@ -1229,7 +1288,7 @@ namespace CTCC
                 f101LedgerLine.text = s.DraftDecision switch
                 {
                     FormStatus.Affirmed => "Xác nhận theo bản kê: 0 bệnh nhân chưa bàn giao.",
-                    FormStatus.Unverified => "Chưa đủ thông tin xác nhận — giữ phiếu chờ kiểm tra.",
+                    FormStatus.Unverified => "Chưa đủ căn cứ. Giữ phiếu chờ kiểm tra.",
                     FormStatus.Refuted => "Ghi nhận sai lệch — chưa đủ căn cứ xác nhận số 0.",
                     _ => ch06
                         ? $"Bản lưu CH01 · {StampShortLabel(s.CommittedStatus)}"
@@ -1244,7 +1303,7 @@ namespace CTCC
             {
                 f101SignPromptText.text = s.SignProgress > 0.04f
                     ? ""
-                    : "Kéo bút qua dòng này (hoặc giữ Space) để ký N. H. Minh";
+                    : "Kéo bút để ký hoặc giữ [Space]";
                 AddZone("SIGN_LINE_HOLD", "Kéo bút ký N. H. Minh", SignZoneUv, 0, false);
             }
             else
@@ -1336,10 +1395,9 @@ namespace CTCC
                 }
 
                 clipFieldNoteText.text = s.SpatialLinked
-                    ? "✎ Ghi chú hiện trường (sau rèm G.4): Đã đối chứng trực tiếp chăn gấp vội & đôi dép nhỏ."
-                    : s.HasObsA
-                        ? "✎ Chưa đối chứng trực tiếp thẻ AS-05B với dấu vết sau rèm giường 4."
-                        : "✎ Chưa kiểm tra hiện trường phía sau rèm giường 4.";
+                    ? "Đã đối chiếu với chăn và đôi dép sau rèm."
+                    : s.HasObsA ? "Đã thấy dấu sử dụng. Chưa đối chiếu tại chỗ."
+                    : "Chưa kiểm tại chỗ.";
                 clipFieldNoteText.color = s.SpatialLinked
                     ? new Color(0.10f, 0.24f, 0.46f, 0.95f)
                     : new Color(0.42f, 0.30f, 0.20f, 0.88f);
@@ -1374,11 +1432,86 @@ namespace CTCC
             }
         }
 
+        private void BuildPhysicalTrayTools(GameObject penTemplate, GameObject stampTemplate)
+        {
+            if (trayQuadRenderer == null) return;
+            trayToolMpb ??= new MaterialPropertyBlock();
+            int baseColorId = Shader.PropertyToID("_BaseColor");
+            Transform trayParent = trayQuadRenderer.transform.parent; // worldRoot (uniform scale = 1, zero non-uniform shear!)
+            Vector3 trayCenter = trayQuadRenderer.transform.localPosition;
+            Quaternion trayRot = trayQuadRenderer.transform.localRotation;
+
+            // Mount resting 3D tools along the lower front cradle of each wooden slot so labels remain 100% legible
+            // and picking up any tool physically removes it from the tray into Minh's right hand!
+            Color[] slotTints =
+            {
+                new(0.14f, 0.24f, 0.48f, 1f), // [1] Blue ballpoint pen
+                new(0.72f, 0.17f, 0.15f, 1f), // [2] Red audit pencil
+                new(0.48f, 0.18f, 0.14f, 1f), // [3] Stamp A (Affirmed)
+                new(0.22f, 0.28f, 0.38f, 1f), // [4] Stamp B (Unverified)
+                new(0.38f, 0.24f, 0.15f, 1f), // [5] Stamp C (Refuted)
+            };
+
+            for (int i = 0; i < 5; i++)
+            {
+                bool isStamp = i >= 2;
+                GameObject tpl = isStamp ? stampTemplate : penTemplate;
+                if (tpl == null) continue;
+
+                float slotCenterU = (0.014f + i * 0.195f + 0.093f) - 0.5f;
+                Vector3 localOnTray = new(slotCenterU * TrayWidth, -TrayHeight * 0.36f, -0.0085f);
+                var inst = Instantiate(tpl, trayParent, false);
+                inst.name = "An02_TrayRestingTool_" + i;
+                foreach (var c in inst.GetComponentsInChildren<Collider>(true)) Destroy(c);
+                var rends = inst.GetComponentsInChildren<Renderer>(true);
+                for (int r = 0; r < rends.Length; r++)
+                {
+                    var rend = rends[r];
+                    if (rend == null) continue;
+                    rend.shadowCastingMode = ShadowCastingMode.Off;
+                    string rn = rend.gameObject.name;
+                    if (!isStamp && (rn.IndexOf("Nib", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                                     rn.IndexOf("Tip", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                                     rn.IndexOf("Brass", StringComparison.OrdinalIgnoreCase) >= 0))
+                        continue;
+                    rend.GetPropertyBlock(trayToolMpb);
+                    trayToolMpb.SetColor(baseColorId, slotTints[i]);
+                    rend.SetPropertyBlock(trayToolMpb);
+                }
+
+                if (!isStamp)
+                {
+                    // Rest pen/pencil horizontally along its recessed wooden groove (auto-detecting FBX barrel axis)
+                    float farthestZ = 0f;
+                    for (int r = 0; r < rends.Length; r++)
+                    {
+                        if (rends[r] == null) continue;
+                        float lz = inst.transform.InverseTransformPoint(rends[r].bounds.center).z;
+                        if (Mathf.Abs(lz) > Mathf.Abs(farthestZ)) farthestZ = lz;
+                    }
+                    Vector3 aim = farthestZ < 0f ? Vector3.left : Vector3.right;
+                    inst.transform.localScale = Vector3.one * 0.54f;
+                    inst.transform.localPosition = trayCenter + trayRot * new Vector3(slotCenterU * TrayWidth - 0.032f, -TrayHeight * 0.37f, -0.011f);
+                    inst.transform.localRotation = trayRot * Quaternion.LookRotation(aim, Vector3.back);
+                }
+                else
+                {
+                    // Rest turned wooden hospital stamp cleanly on the right pedestal of its compartment (zero overlap with Vietnamese slot label!)
+                    inst.transform.localScale = Vector3.one * 0.36f;
+                    inst.transform.localPosition = trayCenter + trayRot * new Vector3(slotCenterU * TrayWidth + 0.031f, -TrayHeight * 0.14f, -0.013f);
+                    inst.transform.localRotation = trayRot * Quaternion.Euler(-52f, (i - 3) * 6f - 8f, 0f);
+                }
+                trayPhysicalTools[i] = inst;
+            }
+        }
+
         private void RedrawToolTray(in An02SurfaceState s)
         {
             bool ch06 = s.Mode == An02PresentationMode.Ch06DirectorDesk;
             if (ch06)
             {
+                for (int i = 0; i < 5; i++)
+                    if (trayPhysicalTools[i] != null) trayPhysicalTools[i].SetActive(false);
                 ConfigureTraySlot(0, "CH06_CLOSE", "Đóng đối chiếu", "[Esc]", false, new Color(0.32f, 0.30f, 0.26f), true);
                 ConfigureTraySlot(1, "CH06_FLIP_E01", "Lật E01-A / B", "Soi 07:40", false, new Color(0.62f, 0.44f, 0.22f), true);
                 ConfigureTraySlot(2, "", "Bản gốc 07:40", "Đã lưu kho", false, new Color(0.45f, 0.22f, 0.20f), false);
@@ -1393,21 +1526,30 @@ namespace CTCC
                 return;
             }
 
-            ConfigureTraySlot(0, "TOOL_PEN", "[1] Bút bi xanh", "Khoanh & ký tên",
+            ConfigureTraySlot(0, "TOOL_PEN", "[1] Bút bi", "Khoanh và ký",
                 s.ActiveTool == SigningTool.BluePen && s.DraftDecision == FormStatus.Pending,
                 new Color(0.16f, 0.34f, 0.68f), true);
-            ConfigureTraySlot(1, "TOOL_RED_PENCIL", "[2] Bút chì đỏ", "Gạch & nối sai lệch",
-                s.ActiveTool == SigningTool.RedAuditPencil || s.ContradictionBridged,
+            ConfigureTraySlot(1, "TOOL_RED_PENCIL", "[2] Chì đỏ", "Đối chiếu",
+                s.ActiveTool == SigningTool.RedAuditPencil && s.DraftDecision == FormStatus.Pending,
                 new Color(0.72f, 0.18f, 0.16f), true);
-            ConfigureTraySlot(2, "TOOL_STAMP_A", "[3] ĐÃ BÀN GIAO", "Xác nhận số 0",
+            ConfigureTraySlot(2, "TOOL_STAMP_A", "[3] ĐÃ BÀN GIAO", "Xác nhận 0",
                 s.DraftDecision == FormStatus.Affirmed,
                 new Color(0.66f, 0.20f, 0.18f), true);
-            ConfigureTraySlot(3, "TOOL_STAMP_B", "[4] CHỜ KIỂM TRA", "Giữ phiếu chưa chốt",
+            ConfigureTraySlot(3, "TOOL_STAMP_B", "[4] CHỜ KIỂM TRA", "Để ngỏ",
                 s.DraftDecision == FormStatus.Unverified,
                 new Color(0.22f, 0.34f, 0.50f), true);
-            ConfigureTraySlot(4, "TOOL_STAMP_C", "[5] SAI LỆCH", "Ghi nhận đối chiếu",
+            ConfigureTraySlot(4, "TOOL_STAMP_C", "[5] SAI LỆCH", "Bác số 0",
                 s.DraftDecision == FormStatus.Refuted,
                 new Color(0.58f, 0.24f, 0.18f), true);
+
+            // Show resting 3D tool models in compartments EXCEPT the one currently held in Minh's right hand!
+            bool holdPen = s.ActiveTool == SigningTool.BluePen && s.DraftDecision == FormStatus.Pending;
+            bool holdRed = s.ActiveTool == SigningTool.RedAuditPencil && s.DraftDecision == FormStatus.Pending;
+            if (trayPhysicalTools[0] != null) trayPhysicalTools[0].SetActive(!holdPen);
+            if (trayPhysicalTools[1] != null) trayPhysicalTools[1].SetActive(!holdRed);
+            if (trayPhysicalTools[2] != null) trayPhysicalTools[2].SetActive(s.DraftDecision != FormStatus.Affirmed);
+            if (trayPhysicalTools[3] != null) trayPhysicalTools[3].SetActive(s.DraftDecision != FormStatus.Unverified);
+            if (trayPhysicalTools[4] != null) trayPhysicalTools[4].SetActive(s.DraftDecision != FormStatus.Refuted);
         }
 
         private void ConfigureTraySlot(int idx, string zoneId, string title, string sub, bool selected, Color accent, bool enabled)
@@ -1415,10 +1557,14 @@ namespace CTCC
             traySlotTitles[idx].text = title;
             traySlotSubs[idx].text = sub;
             traySlotAccent[idx].color = enabled ? accent : new Color(0.32f, 0.30f, 0.28f, 0.55f);
-            traySlotBgs[idx].color = selected
-                ? new Color(0.36f, 0.28f, 0.20f, 1f)
-                : enabled ? new Color(0.22f, 0.17f, 0.12f, 1f) : new Color(0.16f, 0.14f, 0.12f, 0.72f);
-            traySlotTitles[idx].color = enabled ? new Color(0.96f, 0.93f, 0.86f, 1f) : new Color(0.56f, 0.53f, 0.48f, 0.75f);
+            // Manila labels set into the wooden tray. The chosen tool has a visible
+            // pencil stroke as well as reversed contrast, independent of stamp colour.
+            traySlotBgs[idx].color = selected ? new Color32(45, 53, 46, 255)
+                : enabled ? new Color32(231, 218, 187, 255) : new Color32(152, 145, 126, 255);
+            traySlotTitles[idx].color = selected ? new Color32(255, 248, 218, 255) : new Color32(26, 32, 27, 255);
+            traySlotSubs[idx].color = selected ? new Color32(252, 233, 187, 255) : new Color32(45, 41, 33, 255);
+            traySlotSubs[idx].fontSize = 18;
+            traySlotSubs[idx].text = selected ? "— " + sub + " —" : sub;
             if (enabled && !string.IsNullOrEmpty(zoneId))
             {
                 float x0 = 0.014f + idx * 0.195f;
@@ -1433,6 +1579,28 @@ namespace CTCC
             FormStatus.Refuted => "GHI NHẬN SAI LỆCH",
             _ => "CHƯA KÝ"
         };
+
+        // The inspection view borrows the idle sheet target. Render only the signed/unsigned
+        // scan and Lan's ink. Never transfer a pending signature or a player's pencil marks.
+        internal Texture InspectionFront(Texture scan)
+        {
+            if (active || scan == null || f101Cam == null || f101Overlays == null ||
+                SystemInfo.graphicsDeviceType == UnityEngine.Rendering.GraphicsDeviceType.Null) return scan;
+            var previous = f101BaseImage.texture;
+            try
+            {
+                f101Overlays.SetActive(false);
+                f101BaseImage.texture = scan;
+                Canvas.ForceUpdateCanvases();
+                f101Cam.Render();
+                return f101Rt;
+            }
+            finally
+            {
+                f101BaseImage.texture = previous;
+                f101Overlays.SetActive(true);
+            }
+        }
 
         private void RenderOffscreenNow()
         {

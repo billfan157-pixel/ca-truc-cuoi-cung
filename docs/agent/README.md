@@ -1,6 +1,6 @@
 # Hệ thống vận hành & Tra cứu AI Agent · Ca trực cuối cùng
 
-[AGENTS.md](../../AGENTS.md) chọn skill theo đầu việc. **Core v3.6.2 · Campus V2.0 Sync (`DEC-WORLD-02`)** tại `docs/01…07` và [dialogue_silent_exploration_runtime.json](../dialogue_silent_exploration_runtime.json) là **Nguồn chân lý duy nhất (Tầng 1 — SSoT)** của dự án (`11/11` SHA-256 khóa tại [SHA256SUMS.txt](../SHA256SUMS.txt)).
+[AGENTS.md](../../AGENTS.md) chọn skill theo đầu việc. **Core v3.6.2 · Campus V2.0 Sync (`DEC-WORLD-02`)** tại `docs/Core/01…07` và [dialogue_silent_exploration_runtime.json](../Core/dialogue_silent_exploration_runtime.json) là **Nguồn chân lý duy nhất (Tầng 1 — SSoT)** của dự án (`11/11` SHA-256 khóa tại [SHA256SUMS.txt](../Core/SHA256SUMS.txt)).
 
 Để tăng tốc tra cứu cho cả **Người chủ dự án** và **AI Agent** mà không tạo đặc tả song song hay phân mảnh tệp nhỏ, hệ thống biên dịch tự động một **Kho Tham chiếu Read-Only (Tầng 2B)** gọn sạch tại `docs/reference/` (gồm [portal.html](../reference/portal.html), [PROJECT-HANDBOOK.md](../reference/PROJECT-HANDBOOK.md), [DESIGN-REFERENCE.md](../reference/DESIGN-REFERENCE.md) và 7 bản chiếu Markdown `core-mirrors/01…07.md`), được kiểm độ tươi mới tự động bằng `manifest.json` trong `audit-docs`. Các cổng con người đang mở (`TASK010`, `TASK026–028`), errata đã duyệt và bảng truy vết Git archive (`345034c`) gom trọn trong [human-gates-and-errata.md](../operations/human-gates-and-errata.md).
 
@@ -23,13 +23,13 @@ Với yêu cầu đi qua nhiều khâu, chọn skill theo đầu ra chính và c
 
 | Nguồn | Dùng để quyết định | Tra nhanh |
 | --- | --- | --- |
-| [Core 01 Game Design](../01_Game_Design_Document.docx) | Vòng chơi, UX, phạm vi sản phẩm và mục tiêu chất lượng | §2 hệ thống chơi, §3 quản trị sản xuất, §6 hợp đồng trải nghiệm v3.6.2 |
-| [Core 02 Narrative](../02_Narrative_Bible.docx) | Canon, tri thức nhân vật, WR, ending và hậu đề | §1.3 CAN01–09, §2 timeline, §3 các chương/ending, §4 nhân vật, §§5–10 |
-| [Core 03 World & Architecture](../03_World_Architecture_Bible.docx) | Hình học R, mặt bằng 6 khối + B1 + `UT-01..05`, cao độ, tuyến sử dụng, xuất xứ vật chứng và tính thời kỳ | §§3.1–3.6, §6.1 W-Q01–07, §8 liên tục 2005/2012, `DEC-WORLD-01/02/03` |
-| [Core 04 Level & Chapter](../04_Level_Chapter_Design.docx) | Tuyến CH01–08, **nguồn walkthrough CH01 B01–B08 duy nhất**, trigger, checkpoint và hậu đề | §1, `CH01 / Walkthrough B01–B08`, heading từng chương và phần V3.1–V3.6.2 |
-| [Core 05 Art & Audio](../05_Art_Audio_Bible.docx) | Vật liệu, kit, lighting, cue/mixer/VO (82 dòng VO + 14 bark, WCAG AA `INNER_SUB_SILENT`), license | §§01–04 và phần V3.1–V3.6.2 |
-| [Core 06 Technical Design](../06_Technical_Design_Document.docx) | Module, schema, gate, giao dịch, save, 2 kênh phụ đề (`SilentThoughtSubtitle`), validator & kiểm kỹ thuật | §§01–04, Save v7, mục validator kích thước An Sinh và phần V3.1–V3.6.2 |
-| [Core 07 Production Database](../07_Production_Database.xlsx) | 28 sheet dữ liệu theo ID, master Dialogue (10+ cột `DEC-VO-01`) & Voice Bible, 77 quyết định, 100 task và 150 QA | Nhóm sheet theo bảng dưới (hoặc dùng `brief`/`search`) |
+| [Core 01 Game Design](../Core/01_Game_Design_Document.docx) | Vòng chơi, UX, phạm vi sản phẩm và mục tiêu chất lượng | §2 hệ thống chơi, §3 quản trị sản xuất, §6 hợp đồng trải nghiệm v3.6.2 |
+| [Core 02 Narrative](../Core/02_Narrative_Bible.docx) | Canon, tri thức nhân vật, WR, ending và hậu đề | §1.3 CAN01–09, §2 timeline, §3 các chương/ending, §4 nhân vật, §§5–10 |
+| [Core 03 World & Architecture](../Core/03_World_Architecture_Bible.docx) | Hình học R, mặt bằng 6 khối + B1 + `UT-01..05`, cao độ, tuyến sử dụng, xuất xứ vật chứng và tính thời kỳ | §§3.1–3.6, §6.1 W-Q01–07, §8 liên tục 2005/2012, `DEC-WORLD-01/02/03` |
+| [Core 04 Level & Chapter](../Core/04_Level_Chapter_Design.docx) | Tuyến CH01–08, **nguồn walkthrough CH01 B01–B08 duy nhất**, trigger, checkpoint và hậu đề | §1, `CH01 / Walkthrough B01–B08`, heading từng chương và phần V3.1–V3.6.2 |
+| [Core 05 Art & Audio](../Core/05_Art_Audio_Bible.docx) | Vật liệu, kit, lighting, cue/mixer/VO (82 dòng VO + 14 bark, WCAG AA `INNER_SUB_SILENT`), license | §§01–04 và phần V3.1–V3.6.2 |
+| [Core 06 Technical Design](../Core/06_Technical_Design_Document.docx) | Module, schema, gate, giao dịch, save, 2 kênh phụ đề (`SilentThoughtSubtitle`), validator & kiểm kỹ thuật | §§01–04, Save v7, mục validator kích thước An Sinh và phần V3.1–V3.6.2 |
+| [Core 07 Production Database](../Core/07_Production_Database.xlsx) | 28 sheet dữ liệu theo ID, master Dialogue (10+ cột `DEC-VO-01`) & Voice Bible, 77 quyết định, 100 task và 150 QA | Nhóm sheet theo bảng dưới (hoặc dùng `brief`/`search`) |
 
 | Việc đang làm | Sheet Core 07 mở theo nhu cầu |
 | --- | --- |
@@ -104,12 +104,12 @@ python docs/agent/project_docs.py hashes
 ```
 
 **6 lớp kiểm soát tự động của `audit-docs` v2.0:**
-1. Khớp `11/11` SHA-256 trong `docs/SHA256SUMS.txt`.
+1. Khớp `11/11` SHA-256 trong `docs/Core/SHA256SUMS.txt`.
 2. Khớp whitelist vị trí `.md` toàn repo (duyệt nhanh có cắt tỉa `Prototype/Library/`, `.git`, `output/`).
 3. **0 liên kết gãy trên 100% tệp `.md` toàn repo** (không chỉ 4 tệp điều phối).
-4. **100% tài liệu trong `docs/`** đã đăng ký tại `docs/INDEX.md`.
+4. **100% tài liệu trong `docs/`** đã đăng ký tại `docs/Core/INDEX.md`.
 5. **Độ tươi mới 100% của `docs/reference/`** (`manifest.json` khớp SHA-256 của gói Core và từng tệp sinh tự động — phát hiện ngay bản mirror cũ hoặc bị sửa tay).
-6. **Đối khớp `143/143` dòng thoại** giữa `07/Dialogue` và `docs/dialogue_silent_exploration_runtime.json` (kèm thông báo nếu Unity `Dialogue.json` cần đồng bộ `sourceSha256`).
+6. **Đối khớp `143/143` dòng thoại** giữa `07/Dialogue` và `docs/Core/dialogue_silent_exploration_runtime.json` (kèm thông báo nếu Unity `Dialogue.json` cần đồng bộ `sourceSha256`).
 
 **Cổng Git Pre-Commit Tự động (`.githooks/pre-commit`):** Đã cấu hình qua `git config core.hooksPath .githooks` — tự động chạy `check` và `audit-docs` mỗi khi commit có thay đổi trong `docs/`, `AGENTS.md`, `README.md`, `.agents/` hoặc `Prototype/ThirdPartyNotices.md` để chặn triệt để liên kết gãy, tệp sai vị trí hoặc bản chiếu `docs/reference/` cũ.
 

@@ -17,6 +17,7 @@ Shader "CTCC/DigitalHumanSkin"
         _SSSStrength("Subsurface Scatter Strength", Range(0.0, 1.5)) = 0.58
         _BackScatter("Back-Scatter Translucency", Range(0.0, 1.0)) = 0.24
         _SpecIntensity("Skin Specular Intensity", Range(0.0, 1.5)) = 0.72
+        _FaceAnatomy("Painted facial tissue masks", Range(0, 1)) = 0
     }
 
     SubShader
@@ -44,6 +45,7 @@ Shader "CTCC/DigitalHumanSkin"
             half _SSSStrength;
             half _BackScatter;
             half _SpecIntensity;
+            half _FaceAnatomy;
         CBUFFER_END
         ENDHLSL
 
@@ -80,6 +82,7 @@ Shader "CTCC/DigitalHumanSkin"
                 float3 normalOS : NORMAL;
                 float4 tangentOS : TANGENT;
                 float2 uv : TEXCOORD0;
+                float4 tissue : COLOR;
             };
 
             struct Varyings
@@ -92,6 +95,7 @@ Shader "CTCC/DigitalHumanSkin"
                 half3 vertexSH : TEXCOORD4;
                 float fogFactor : TEXCOORD5;
                 float4 shadowCoord : TEXCOORD6;
+                half3 tissue : TEXCOORD7;
             };
 
             Varyings Vert(Attributes input)
@@ -108,6 +112,7 @@ Shader "CTCC/DigitalHumanSkin"
                 o.vertexSH = SampleSHVertex(normInputs.normalWS);
                 o.fogFactor = ComputeFogFactor(posInputs.positionCS.z);
                 o.shadowCoord = GetShadowCoord(posInputs);
+                o.tissue = input.tissue.rgb;
                 return o;
             }
 
@@ -119,7 +124,7 @@ Shader "CTCC/DigitalHumanSkin"
                 return a2 / (3.14159265h * d * d + 1e-5h);
             }
 
-            half3 EvaluateSkinLight(Light light, half3 albedo, half3 N, half3 N_macro, half3 V, half roughness, half thickness, half ao)
+            half3 EvaluateSkinLight(Light light, half3 albedo, half3 N, half3 N_macro, half3 V, half roughness, half thickness, half ao, half nailMask, half creaseSlope)
             {
                 half atten = light.distanceAttenuation * light.shadowAttenuation;
                 if (atten <= 0.0001h)
@@ -130,34 +135,47 @@ Shader "CTCC/DigitalHumanSkin"
                 half NdotL = dot(N, L);
                 half NdotL_macro = dot(N_macro, L);
 
-                // Pre-integrated RGB skin wrap scatter (subtle warm dermal gradient without harsh orange terminator rings)
-                half sss = saturate(thickness * _SSSStrength);
+                // Pre-integrated RGB skin wrap scatter (reduced smoothly over hard keratin fingernails!)
+                half sss = saturate(thickness * _SSSStrength * (1.0h - nailMask * 0.68h));
                 half3 wrap = half3(0.32h, 0.18h, 0.11h) * sss;
                 half3 wrapDiff = saturate((NdotL_macro.xxx + wrap) / (1.0h + wrap));
                 half terminator = exp(-pow((NdotL_macro - 0.04h) / max(0.28h, 0.42h * sss), 2.0h));
                 half3 scatterTerm = _SSSColor.rgb * (terminator * 0.11h * sss);
 
                 half3 diffuse = lerp(saturate(NdotL).xxx, wrapDiff, saturate(0.38h + 0.42h * sss)) + scatterTerm;
+                // Approximate wavelength-dependent diffusion across the light terminator.
+                // Keep specular on the surface normal, separate from the broader red diffuse lobe.
+                half3 radius = half3(.58h, .27h, .13h) * sss;
+                half3 skinDiffuse = saturate((NdotL_macro + radius) / (1.0h + radius));
+                diffuse = lerp(diffuse, lerp(saturate(NdotL).xxx, skinDiffuse, .78h), _FaceAnatomy);
 
                 // Soft back-scattering through thin skin (ears, nostrils, finger edges)
                 half3 backVec = -(L + N_macro * 0.45h);
-                half backAmt = pow(saturate(dot(V, normalize(backVec))), 3.2h) * thickness * _BackScatter;
+                half backAmt = pow(saturate(dot(V, normalize(backVec))), 3.2h) * thickness * _BackScatter * (1.0h - nailMask * 0.55h);
                 half3 backLit = _SSSColor.rgb * (backAmt * 0.65h) * light.color * light.distanceAttenuation;
 
-                // Dual-lobe human sebum specular (F0 = 0.028 dielectric skin oil, energy-conserving roll-off)
+                // Dual-lobe human sebum specular (F0 = 0.028 skin oil -> 0.048 glossy keratin fingernail!)
                 half3 H = normalize(L + V);
                 half NdotH = saturate(dot(N, H));
                 half NdotV = max(dot(N, V), 0.001h);
                 half VdotH = saturate(dot(V, H));
-                half fresnel = 0.028h + (1.0h - 0.028h) * pow(1.0h - VdotH, 5.0h);
+                half f0 = lerp(0.028h, 0.048h, nailMask);
+                half fresnel = f0 + (1.0h - f0) * pow(1.0h - VdotH, 5.0h);
 
-                half r1 = clamp(roughness * 0.74h, 0.24h, 0.90h);
+                half r1Skin = clamp(roughness * 0.74h, 0.24h, 0.90h);
+                half r1Nail = clamp(roughness * 0.44h, 0.09h, 0.28h);
+                half r1 = lerp(r1Skin, r1Nail, nailMask);
                 half r2 = clamp(lerp(roughness, 0.90h, 0.56h), 0.42h, 0.96h);
-                half D = 0.64h * GGXDistribution(NdotH, r1) + 0.36h * GGXDistribution(NdotH, r2);
+                half D = lerp(0.64h, 0.84h, nailMask) * GGXDistribution(NdotH, r1) + lerp(0.36h, 0.16h, nailMask) * GGXDistribution(NdotH, r2);
                 half vis = 0.25h / max(NdotV * max(NdotL, 0.12h), 0.20h);
-                half spec = min(0.45h, D * vis * fresnel * saturate(NdotL * 3.2h) * _SpecIntensity);
+                half specCap = lerp(0.45h, 0.88h, nailMask);
+                half creaseDamp = saturate(ao * 1.06h) * (1.0h - creaseSlope * 0.22h * (1.0h - nailMask));
+                half spec = min(specCap, D * vis * fresnel * saturate(NdotL * 3.2h) * _SpecIntensity * creaseDamp);
 
-                return (albedo * diffuse * ao + spec.xxx) * radiance + backLit * albedo;
+                // Subtle grazing vellus micro-hair / peach-fuzz rim scatter (breaks plastic mannequin look on close-up forearms/hands!)
+                half fuzzRim = pow(1.0h - NdotV, 3.6h) * saturate(NdotL_macro + 0.35h) * (1.0h - nailMask) * 0.11h;
+
+                return (albedo * (diffuse * ao + fuzzRim.xxx) + spec.xxx) * radiance + backLit * albedo;
             }
 
             half4 Frag(Varyings input) : SV_Target
@@ -168,8 +186,15 @@ Shader "CTCC/DigitalHumanSkin"
 
                 half ao = lerp(1.0h, mask.g, _OcclusionStrength);
                 half thickness = mask.b;
-                half smoothness = saturate(mask.a * _SmoothnessScale);
-                half roughness = max(0.18h, 1.0h - smoothness);
+                half roots = _FaceAnatomy * input.tissue.b;
+                half perfusion = _FaceAnatomy * input.tissue.g;
+                ao *= lerp(1.0h, input.tissue.r, _FaceAnatomy);
+                thickness = saturate(thickness + .32h * perfusion) * (1.0h - .90h * roots);
+                albedo *= lerp(half3(1,1,1), half3(1.08h,.93h,.91h), perfusion);
+                albedo = lerp(albedo, half3(.018h,.011h,.008h), roots * .96h);
+                half nailMask = saturate((mask.a - 0.68h) / 0.14h);
+                half smoothness = saturate(mask.a * lerp(_SmoothnessScale, 1.0h, nailMask));
+                half roughness = max(lerp(0.18h, 0.10h, nailMask), 1.0h - smoothness);
 
                 float3 N_geom = normalize(input.normalWS);
                 float3 T_ws = normalize(input.tangentWS.xyz);
@@ -177,8 +202,9 @@ Shader "CTCC/DigitalHumanSkin"
                 float3x3 TBN = float3x3(T_ws, B_ws, N_geom);
 
                 half3 nMacroTS = UnpackNormalScale(SAMPLE_TEXTURE2D(_BumpMap, sampler_BumpMap, input.uv), _BumpScale);
+                half creaseSlope = saturate(length(nMacroTS.xy) * 0.55h);
                 float camDist = length(_WorldSpaceCameraPos - input.positionWS);
-                half poreFade = saturate(1.0 - (camDist - 0.45) / max(0.25, _DetailFadeDist - 0.45));
+                half poreFade = saturate(1.0 - (camDist - 0.45) / max(0.25, _DetailFadeDist - 0.45)) * (1.0h - nailMask * 0.88h);
                 half3 nCombinedTS = nMacroTS;
                 float2 poreUv = input.uv * _DetailTiling;
                 float2 poreDx = ddx(poreUv);
@@ -188,6 +214,16 @@ Shader "CTCC/DigitalHumanSkin"
                     half3 detail = UnpackNormalScale(
                         SAMPLE_TEXTURE2D_GRAD(_DetailNormalMap, sampler_DetailNormalMap, poreUv, poreDx, poreDy),
                         _DetailScale * poreFade);
+                    // Close-range (< 0.95m) sub-millimeter epidermal micro-relief for first-person macro hands
+                    half macroClose = saturate(1.0 - (camDist - 0.45) / 0.50) * (1.0h - nailMask);
+                    if (macroClose > 0.001h)
+                    {
+                        float2 mUv = input.uv * 420.0;
+                        half mx = sin(mUv.x + mUv.y * 0.7) * cos(mUv.y - mUv.x * 0.6);
+                        half my = cos(mUv.x * 0.8 - mUv.y) * sin(mUv.y * 0.9 + mUv.x * 0.5);
+                        detail.xy += half2(mx, my) * (0.045h * macroClose);
+                        detail = normalize(detail);
+                    }
                     half3 t = nMacroTS + half3(0.0h, 0.0h, 1.0h);
                     half3 u = detail * half3(-1.0h, -1.0h, 1.0h);
                     nCombinedTS = normalize(t * dot(t, u) - u * t.z);
@@ -220,7 +256,7 @@ Shader "CTCC/DigitalHumanSkin"
                 half4 shadowMask = half4(1, 1, 1, 1);
                 Light mainLight = GetMainLight(inputData.shadowCoord, input.positionWS, shadowMask);
 
-                half3 color = EvaluateSkinLight(mainLight, albedo, N, N_macro, V, roughness, thickness, ao);
+                half3 color = EvaluateSkinLight(mainLight, albedo, N, N_macro, V, roughness, thickness, ao, nailMask, creaseSlope);
 
                 #if defined(_ADDITIONAL_LIGHTS)
                     uint pixelLightCount = GetAdditionalLightsCount();
@@ -229,12 +265,12 @@ Shader "CTCC/DigitalHumanSkin"
                     {
                         CLUSTER_LIGHT_LOOP_SUBTRACTIVE_LIGHT_CHECK
                         Light addLight = GetAdditionalLight(lightIndex, input.positionWS, shadowMask);
-                        color += EvaluateSkinLight(addLight, albedo, N, N_macro, V, roughness, thickness, ao);
+                        color += EvaluateSkinLight(addLight, albedo, N, N_macro, V, roughness, thickness, ao, nailMask, creaseSlope);
                     }
                     #endif
                     LIGHT_LOOP_BEGIN(pixelLightCount)
                         Light addLight = GetAdditionalLight(lightIndex, input.positionWS, shadowMask);
-                        color += EvaluateSkinLight(addLight, albedo, N, N_macro, V, roughness, thickness, ao);
+                        color += EvaluateSkinLight(addLight, albedo, N, N_macro, V, roughness, thickness, ao, nailMask, creaseSlope);
                     LIGHT_LOOP_END
                 #endif
 
@@ -245,7 +281,8 @@ Shader "CTCC/DigitalHumanSkin"
                     half3 envSpec = GlossyEnvironmentReflection(reflect(-V, N), roughness, finalAO);
                 #endif
                 half NdotV = saturate(dot(N, V));
-                half envFresnel = 0.028h + (0.28h * smoothness) * pow(1.0h - NdotV, 4.0h);
+                half envF0 = lerp(0.028h, 0.048h, nailMask);
+                half envFresnel = envF0 + (lerp(0.28h, 0.56h, nailMask) * smoothness) * pow(1.0h - NdotV, 4.0h);
 
                 color += albedo * bakedGI * finalAO + envSpec * envFresnel * _SpecIntensity * 0.65h;
                 color = MixFog(color, input.fogFactor);

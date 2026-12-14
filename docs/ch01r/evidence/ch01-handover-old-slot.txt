@@ -1,0 +1,2 @@
+HANDOVER RESUME PASS · old T09 Affirmed → Unverified r2, G recall, visible desk, hints off, mute/large/K/reduced, R memory, T10, CP04 G01 only.
+RESULT=PASS

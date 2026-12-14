@@ -90,6 +90,9 @@ Shader "CTCC/CloseUpHeroPBR"
             TEXTURE2D(_MetallicGlossMap); SAMPLER(sampler_MetallicGlossMap);
             TEXTURE2D(_EmissionMap);      SAMPLER(sampler_EmissionMap);
 
+            // DEC-V48-AN01-AAA-01: Subtle slow organic ink/text wavering on 2012 archival paper during AS-05 onset (0 at idle!)
+            float _CtccFirewallWarp;
+
             struct Attributes
             {
                 float4 positionOS : POSITION;
@@ -147,9 +150,27 @@ Shader "CTCC/CloseUpHeroPBR"
 
             half4 Frag(Varyings input) : SV_Target
             {
-                half4 baseTex = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, input.uv);
-                half4 maskTex = SAMPLE_TEXTURE2D(_MetallicGlossMap, sampler_MetallicGlossMap, input.uv);
-                half3 normalTS = UnpackNormalScale(SAMPLE_TEXTURE2D(_BumpMap, sampler_BumpMap, input.uv), _BumpScale);
+                float2 sampleUv = input.uv;
+                half4 baseTex;
+                UNITY_BRANCH if (_CtccFirewallWarp > 0.001 && _MicroProfile > 3.5h)
+                {
+                    // Restrained non-strobe organic ink-drift & double-vision smear on 2012 ledger lines during AS-05 shock
+                    float fw = saturate(_CtccFirewallWarp);
+                    float tSlow = _Time.y * 1.15;
+                    float wx = sin(input.uv.y * 26.0 + tSlow) * 0.0036 + cos(input.uv.x * 19.0 - tSlow * 0.72) * 0.0022;
+                    float wy = cos(input.uv.x * 22.0 + tSlow * 0.85) * 0.0028;
+                    float2 warpedUv = input.uv + float2(wx, wy) * fw;
+                    half4 cMain = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, warpedUv);
+                    half4 cGhost = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, warpedUv + float2(0.0042, -0.0024) * fw);
+                    baseTex = lerp(cMain, (cMain * 0.62h + cGhost * 0.38h), (half)(fw * 0.85));
+                    sampleUv = warpedUv;
+                }
+                else
+                {
+                    baseTex = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, sampleUv);
+                }
+                half4 maskTex = SAMPLE_TEXTURE2D(_MetallicGlossMap, sampler_MetallicGlossMap, sampleUv);
+                half3 normalTS = UnpackNormalScale(SAMPLE_TEXTURE2D(_BumpMap, sampler_BumpMap, sampleUv), _BumpScale);
 
                 float3 posWS = input.positionWS;
                 float3 Ngeom = normalize(input.normalWS);

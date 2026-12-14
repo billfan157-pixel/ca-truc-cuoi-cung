@@ -74,6 +74,9 @@ namespace CTCC
         public Transform an01TurningPage;
         public Transform[] an01TurningPageBones = Array.Empty<Transform>();
         public Transform receptionDeskPen;
+        public Transform receptionDutyLedger;
+        public Transform receptionDutyChair;
+        public Transform receptionBackDoorLeaf;
         public Transform an01GlassHand;
         public AudioSource receptionFan;
         public GameObject trolleyShadowProp;

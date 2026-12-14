@@ -49,6 +49,7 @@ namespace CTCC
             string videoActiveMarker = "INIT";
             float actCaptureElapsed = 0f;
             var videoTrace = new List<string>();
+            var performance = new List<string> { "frame\ttime\taction\tline\twristX\twristY\twristZ\tleftX\tleftY\tleftZ\thipsX\theadRoll\tbrow\tlipSeal\tjaw\tsleeve" };
             var audioTimeline = new List<string> { "act\ttime_sec\tkind\tcue\tclip_name\tgain\tduration" };
 
             void LogSfxCue(string cue, string clipName, Vector3 at, float gain)
@@ -75,6 +76,14 @@ namespace CTCC
                 videoFrameIndex = 0;
                 actCaptureElapsed = 0f;
                 Time.captureFramerate = videoFps;
+                var lan = actName == "act1" ? scene?.LanActor : null;
+                var bones = lan != null ? lan.GetComponentsInChildren<Transform>(true)
+                    .Where(b => b.name.StartsWith("mixamorig:", StringComparison.Ordinal)).ToDictionary(b => b.name) : null;
+                var meshes = lan != null ? lan.GetComponentsInChildren<SkinnedMeshRenderer>(true) : null;
+                var faces = meshes?.Where(m => m.name.StartsWith("Lan_Body_LOD", StringComparison.Ordinal)).ToArray();
+                var shirts = meshes?.Where(m => m.name.StartsWith("Lan_Uniform_LOD", StringComparison.Ordinal)).ToArray();
+                float Weight(SkinnedMeshRenderer skin, string shape) =>
+                    skin.GetBlendShapeWeight(skin.sharedMesh.GetBlendShapeIndex(shape));
 
                 while (videoActiveAct == actName)
                 {
@@ -88,6 +97,16 @@ namespace CTCC
                             Destroy(tex);
                             string fname = $"f_{videoFrameIndex:D5}.jpg";
                             File.WriteAllBytes(Path.Combine(videoActiveDir, fname), jpg);
+                            if (lan != null && lan.isActiveAndEnabled)
+                            {
+                                var face = Array.Find(faces, m => m.isVisible) ?? faces[0];
+                                var shirt = Array.Find(shirts, m => m.isVisible) ?? shirts[0];
+                                Vector3 Local(string bone) => lan.transform.InverseTransformPoint(bones["mixamorig:" + bone].position);
+                                var r = Local("RightHand");
+                                var l = Local("LeftHand");
+                                float roll = (Quaternion.Inverse(lan.transform.rotation) * bones["mixamorig:Head"].rotation).eulerAngles.z;
+                                performance.Add(FormattableString.Invariant($"{videoFrameIndex}\t{actCaptureElapsed:F4}\t{lan.ActiveActionName}\t{lan.ActiveLineId}\t{r.x:F5}\t{r.y:F5}\t{r.z:F5}\t{l.x:F5}\t{l.y:F5}\t{l.z:F5}\t{Local("Hips").x:F5}\t{roll:F3}\t{Weight(face,"Brow_InnerUp"):F2}\t{Weight(face,"Viseme_PP"):F2}\t{Weight(face,"Jaw_Open"):F2}\t{Weight(shirt,"Desk_ReachFold"):F2}"));
+                            }
                             if (videoFrameIndex % 10 == 0)
                             {
                                 var cam = player?.Eye;
@@ -177,15 +196,15 @@ namespace CTCC
                     {
                         act1Markers.Add(m);
                         videoActiveMarker = m;
-                        if (m == "T03_S02_PAGE_AND_FROST") ScheduleShot("01-T03-S02-page-bent-pen-roll.png", 1.15f);
-                        else if (m == "T03_S03_IMPOSSIBLE_PHONE") ScheduleShot("02-T03-S03-phone-ring.png", 0.90f);
-                        else if (m == "T03_S04_CLOCK_REWIND") ScheduleShot("03-T03-S04-clock-0317.png", 2.25f);
-                        else if (m == "T03_S05_CORRIDOR_SILHOUETTE") ScheduleShot("04-T03-S05-corridor-silhouette.png", 1.95f);
-                        else if (m == "T03_S06_GLASS_HANDPRINT") ScheduleShot("05-T03-S06-glass-3d-hand.png", 2.25f);
-                        else if (m == "T03_S08_UNCANNY_LAN_REVEAL") ScheduleShot("06-T03-S08-lan-34-misty-glass.png", 1.90f);
-                        else if (m == "T03_S09_LAN_HAUNTING_LINE") ScheduleShot("07-T03-S09-lan-34-chiaroscuro.png", 1.35f);
-                        else if (m == "T03_S10_BOARD_PEN_DROP") ScheduleShot("08-T03-S10-board-tilt.png", 1.55f);
-                        else if (m == "T03_S11_EMPTY_CHAIR_TWIST") ScheduleShot("09-T03-S11-empty-chair-twist.png", 0.95f);
+                        if (m == "T03_P1_LEDGER_PICKUP") ScheduleShot("01-T03-P1-hands-ledger-2012.png", 1.85f);
+                        else if (m == "T03_P2_AS05_FIREWALL") ScheduleShot("02-T03-P2-as05-blur-glass-0317.png", 2.45f);
+                        else if (m == "T03_P3_BRACE_BLINK_COMMIT") ScheduleShot("03-T03-P3-counter-brace-drop.png", 0.95f);
+                        else if (m == "T03_P4_REALITY_OVERWRITE") ScheduleShot("04-T03-P4-overwrite-2005-3200k.png", 1.95f);
+                        else if (m == "T03_P5A_LAN_D03") ScheduleShot("05-T03-P5A-lan-d03-clock0317.png", 1.95f);
+                        else if (m == "T03_P5B_MINH_D04_SILENCE") ScheduleShot("06-T03-P5B-minh-d04-silence.png", 1.50f);
+                        else if (m == "T03_P5C_LAN_D05_D07") ScheduleShot("07-T03-P5C-lan-d05-d07-gesture.png", 1.15f);
+                        else if (m == "T03_P6_BOARD_DOOR_TWIST") ScheduleShot("08-T03-P6-board-pan.png", 1.05f);
+                        else if (m == "T03_P6B_DOOR_CLOSING_TWIST") ScheduleShot("09-T03-P6-empty-chair-door-closing.png", 0.62f);
                     });
 
                 while (busy || anchorDirector.IsCinematicActive)
@@ -320,6 +339,8 @@ namespace CTCC
                     File.WriteAllLines(Path.Combine(directory, "video-trace.txt"), videoTrace);
                 if (audioTimeline.Count > 1)
                     File.WriteAllLines(Path.Combine(directory, "audio-timeline.tsv"), audioTimeline);
+                if (performance.Count > 1)
+                    File.WriteAllLines(Path.Combine(directory, "lan-performance.tsv"), performance);
 
                 while (captureBusy) yield return null;
             }

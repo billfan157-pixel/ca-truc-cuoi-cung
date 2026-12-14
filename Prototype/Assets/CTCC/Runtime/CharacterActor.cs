@@ -64,9 +64,28 @@ namespace CTCC
         private Transform headBone;
         private Transform eyeLeft;
         private Transform eyeRight;
+        private readonly List<(SkinnedMeshRenderer mesh, Transform pivot)> portraitEyes = new();
+        private MaterialPropertyBlock eyeProperties;
+        private Material portraitEyeMaterial;
+        private static Texture2D runtimeVietnameseEyeTex;
+        private Vector3 headUpLocal;
+        private bool receptionPenBarrelFacesBack;
+        private bool receptionPenAxisChecked;
+        private static readonly int LidPlaneId = Shader.PropertyToID("_LidPlane");
+        private static readonly int LidOcclusionId = Shader.PropertyToID("_LidOcclusion");
+        private static readonly int CausticTintId = Shader.PropertyToID("_CausticTint");
+        private static readonly int CausticStrengthId = Shader.PropertyToID("_CausticStrength");
+        private static readonly int CorneaSpecId = Shader.PropertyToID("_CorneaSpecIntensity");
+        private static readonly int CorneaRoughId = Shader.PropertyToID("_CorneaRoughness");
+        private static readonly int LimbalDarkId = Shader.PropertyToID("_LimbalDarkening");
+        private static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
+        private static readonly int SheenId = Shader.PropertyToID("_SheenIntensity");
+        private static readonly int CreaseOcclusionId = Shader.PropertyToID("_CreaseOcclusion");
         private Transform jawBone;
         private Transform rightArm, rightForeArm, rightHand, clipboardSocket;
         private Transform leftArm, leftForeArm, leftHand;
+        private readonly Transform[,] leftHandChains = new Transform[5, 3];
+        private readonly Transform[,] rightHandChains = new Transform[5, 3];
         private Transform leftFoot, rightFoot, leftToe, rightToe;
         private float propIkWeight;
         private Quaternion unmodifiedNeckRotation, appliedNeckRotation;
@@ -119,6 +138,7 @@ namespace CTCC
         private readonly float[] visemeTargets = new float[12];
         private bool poseDirty = true;
         private float currentAsymmetry;
+        private float speechTilt, speechTurn;
         private float currentBlink;
         private static readonly ProfilerMarker FaceMarker = new("CTCC.Character.Face");
         private static readonly ProfilerMarker GazeMarker = new("CTCC.Character.Gaze");
@@ -196,6 +216,7 @@ namespace CTCC
         private void OnDestroy()
         {
             if (graph.IsValid()) graph.Destroy();
+            if (portraitEyeMaterial != null) Destroy(portraitEyeMaterial);
             foreach (var material in apparitionMaterials)
                 Destroy(material);
         }
@@ -224,6 +245,7 @@ namespace CTCC
             EndSpeech();
             Array.Clear(curVisemes, 0, curVisemes.Length);
             currentJawRad = currentNodDeg = currentAsymmetry = 0f;
+            speechTilt = speechTurn = 0f;
         }
 
         private void CacheBonesAndShapes()
@@ -249,15 +271,42 @@ namespace CTCC
                 else if (n == "mixamorig:RightFoot") rightFoot = t;
                 else if (n == "mixamorig:LeftToeBase") leftToe = t;
                 else if (n == "mixamorig:RightToeBase") rightToe = t;
+
+                TryBindFingerJoint(n, "mixamorig:LeftHand", leftHandChains, t);
+                TryBindFingerJoint(n, "mixamorig:RightHand", rightHandChains, t);
             }
 
             faceBindings.Clear();
+            if (receptionPen != null && headBone != null)
+            {
+                headUpLocal = headBone.InverseTransformDirection(transform.up);
+                eyeProperties = new MaterialPropertyBlock();
+            }
             foreach (var smr in GetComponentsInChildren<SkinnedMeshRenderer>(true))
             {
                 // The imported animation bounds remain active even when Unity skips skinning.
                 smr.updateWhenOffscreen = false;
                 var mesh = smr.sharedMesh;
-                if (mesh == null || mesh.blendShapeCount <= 0) continue;
+                if (eyeProperties != null && smr.name.StartsWith("Lan_Eye_", StringComparison.Ordinal))
+                {
+                    var pivot = smr.name.StartsWith("Lan_Eye_L_", StringComparison.Ordinal) ? eyeLeft : eyeRight;
+                    if (pivot != null) portraitEyes.Add((smr, pivot));
+                    ApplyVietnameseIrisCalibration(smr);
+                }
+                if (eyeProperties != null && smr.name.StartsWith("Lan_Uniform_", StringComparison.Ordinal))
+                {
+                    var slots = smr.sharedMaterials;
+                    for (int slot = 0; slot < slots.Length; slot++)
+                    {
+                        if (slots[slot] == null || slots[slot].name != "NurseBlouse") continue;
+                        smr.GetPropertyBlock(eyeProperties, slot);
+                        eyeProperties.SetColor(BaseColorId, new Color(.86f, .855f, .84f));
+                        eyeProperties.SetFloat(SheenId, .095f);
+                        eyeProperties.SetFloat(CreaseOcclusionId, 1f);
+                        smr.SetPropertyBlock(eyeProperties, slot);
+                    }
+                }
+                if (mesh == null || mesh.GetBlendShapeIndex("Blink_L") < 0) continue;
                 var b = new FaceBinding
                 {
                     smr = smr,
@@ -579,7 +628,7 @@ namespace CTCC
         private void Update()
         {
             long before = MeasureAnimationAllocations ? GC.GetAllocatedBytesForCurrentThread() : 0;
-            float dt = Mathf.Min(Time.unscaledDeltaTime, 0.05f);
+            float dt = AnimationDelta;
             UpdateMixerFade(dt);
             using (FaceMarker.Auto()) UpdateFacialAnimation(dt);
             if (MeasureAnimationAllocations)
@@ -598,11 +647,348 @@ namespace CTCC
                 using (GazeMarker.Auto())
                 {
                     ApplyGazeAndJaw();
-                    ApplyCharacterPropIK(Mathf.Min(Time.unscaledDeltaTime, 0.05f));
+                    UpdateLidShadow();
+                    ApplyReceptionDeskHandRefinement();
+                    ApplyCharacterPropIK(AnimationDelta);
                 }
             }
             if (MeasureAnimationAllocations)
                 AnimationAllocationBytes += GC.GetAllocatedBytesForCurrentThread() - before;
+        }
+
+        private static float AnimationDelta => Mathf.Min(Time.captureFramerate > 0 ? Time.deltaTime : Time.unscaledDeltaTime, .05f);
+
+        private static void TryBindFingerJoint(string boneName, string prefix, Transform[,] table, Transform joint)
+        {
+            if (!boneName.StartsWith(prefix, StringComparison.Ordinal) || boneName.Length <= prefix.Length + 1) return;
+            int seg = boneName[boneName.Length - 1] - '1';
+            if (seg < 0 || seg > 2) return;
+            string finger = boneName.Substring(prefix.Length, boneName.Length - prefix.Length - 1);
+            int fIdx = finger switch
+            {
+                "Thumb" => 0,
+                "Index" => 1,
+                "Middle" => 2,
+                "Ring" => 3,
+                "Pinky" => 4,
+                _ => -1
+            };
+            if (fIdx >= 0) table[fIdx, seg] = joint;
+        }
+
+        private void ApplyVietnameseIrisCalibration(SkinnedMeshRenderer eyeMesh)
+        {
+            if (eyeMesh == null) return;
+            EnsurePortraitEyeMaterial(eyeMesh.sharedMaterial);
+            if (portraitEyeMaterial != null)
+                eyeMesh.sharedMaterial = portraitEyeMaterial;
+        }
+
+        private void EnsurePortraitEyeMaterial(Material sourceMat)
+        {
+            if (portraitEyeMaterial != null) return;
+            // The precompiled DigitalHumanEye shader adds an un-damped GlossyEnvironmentReflection cubemap wash
+            // over dark irises inside bright Layer B reception. Use URP/Lit with crisp corneal specular & dark Vietnamese iris atlas!
+            var lit = Shader.Find("Universal Render Pipeline/Lit");
+            portraitEyeMaterial = lit != null
+                ? new Material(lit) { name = "Lan_VietnameseBrownEye_Runtime" }
+                : (sourceMat != null ? new Material(sourceMat) { name = "Lan_VietnameseBrownEye_Runtime" } : null);
+            if (portraitEyeMaterial == null) return;
+            portraitEyeMaterial.SetTexture("_BaseMap", GetOrBuildVietnameseEyeAtlas());
+            portraitEyeMaterial.SetColor(BaseColorId, new Color(0.92f, 0.88f, 0.85f, 1f));
+            portraitEyeMaterial.SetFloat("_Metallic", 0f);
+            portraitEyeMaterial.SetFloat("_Smoothness", 0.88f);
+            portraitEyeMaterial.SetFloat("_EnvironmentReflections", 0f);
+            portraitEyeMaterial.EnableKeyword("_ENVIRONMENTREFLECTIONS_OFF");
+        }
+
+        private static Texture2D GetOrBuildVietnameseEyeAtlas()
+        {
+            if (runtimeVietnameseEyeTex != null) return runtimeVietnameseEyeTex;
+            const int n = 512;
+            var tex = new Texture2D(n, n, TextureFormat.RGBA32, true, false)
+            {
+                name = "CTCC_Lan_VietnameseDarkBrownEyeAtlas",
+                wrapMode = TextureWrapMode.Clamp,
+                filterMode = FilterMode.Trilinear,
+                anisoLevel = 8
+            };
+            var px = new Color32[n * n];
+            Vector2 cLeft = new(0.704f, 0.704f);
+            Vector2 cRight = new(0.290f, 0.292f);
+            const float pupilR = 0.043f;
+            const float irisR = 0.118f;
+
+            for (int y = 0; y < n; y++)
+            {
+                float v = (y + 0.5f) / n;
+                for (int x = 0; x < n; x++)
+                {
+                    float u = (x + 0.5f) / n;
+                    Vector2 uv = new(u, v);
+                    Vector2 center = (u + v > 1.0f) ? cLeft : cRight;
+                    Vector2 rel = uv - center;
+                    float r = rel.magnitude;
+
+                    Color col;
+                    if (r < irisR + 0.012f)
+                    {
+                        float angle = Mathf.Atan2(rel.y, rel.x);
+                        float fiber1 = Mathf.Sin(angle * 46f + Mathf.PerlinNoise(u * 18f, v * 18f) * 3.4f) * 0.5f + 0.5f;
+                        float fiber2 = Mathf.Sin(angle * 94f - Mathf.PerlinNoise(u * 32f + 4f, v * 32f + 2f) * 2.6f) * 0.5f + 0.5f;
+                        float fibers = fiber1 * 0.65f + fiber2 * 0.35f;
+
+                        // Warm Vietnamese dark-espresso & chestnut-amber collarette around pupil
+                        float radialT = Mathf.InverseLerp(pupilR, irisR, r);
+                        float collarette = Mathf.Exp(-Mathf.Pow((radialT - 0.30f) / 0.20f, 2f));
+                        Color deepEspresso = new(0.115f, 0.052f, 0.022f, 1f);
+                        Color warmChestnut = new(0.355f, 0.168f, 0.066f, 1f);
+                        Color irisCol = Color.Lerp(deepEspresso, warmChestnut, fibers * (0.48f + 0.52f * collarette));
+
+                        // Dark limbal ring at outer iris boundary
+                        float limbal = Mathf.SmoothStep(0.74f, 0.98f, radialT);
+                        irisCol = Color.Lerp(irisCol, new Color(0.022f, 0.012f, 0.008f, 1f), limbal * 0.88f);
+
+                        // Crisp velvet-black pupil
+                        float pupilMask = 1f - Mathf.SmoothStep(pupilR * 0.86f, pupilR * 1.06f, r);
+                        irisCol = Color.Lerp(irisCol, new Color(0.008f, 0.006f, 0.006f, 1f), pupilMask);
+
+                        // Soft anatomical transition into warm off-white sclera
+                        float scleraBlend = Mathf.SmoothStep(irisR - 0.003f, irisR + 0.010f, r);
+                        Color scleraNear = new(0.82f, 0.78f, 0.75f, 1f);
+                        col = Color.Lerp(irisCol, scleraNear, scleraBlend);
+                    }
+                    else
+                    {
+                        float nBroad = Mathf.PerlinNoise(u * 7.5f + 1.3f, v * 7.5f + 4.7f);
+                        float vein = Mathf.PerlinNoise(u * 36f + nBroad * 2.5f, v * 18f);
+                        float outerTint = Mathf.SmoothStep(irisR + 0.02f, 0.28f, r);
+                        float veinMask = Mathf.Max(0f, 1f - Mathf.Abs(vein - 0.5f) * 18f) * outerTint * 0.35f;
+                        col = Color.Lerp(new Color(0.85f, 0.81f, 0.78f, 1f), new Color(0.74f, 0.58f, 0.55f, 1f), outerTint * 0.28f + veinMask);
+                    }
+                    px[y * n + x] = col;
+                }
+            }
+            tex.SetPixels32(px);
+            tex.Apply(true, true);
+            runtimeVietnameseEyeTex = tex;
+            return tex;
+        }
+
+        private void UpdateLidShadow()
+        {
+            if (portraitEyes.Count == 0) return;
+            Vector3 up = headBone.TransformDirection(headUpLocal);
+            float lidDrop = Mathf.Max(currentBlink, currentLidFollow) * .00010f;
+            foreach (var (mesh, pivot) in portraitEyes)
+            {
+                if (!mesh.isVisible && !poseDirty) continue;
+                if (portraitEyeMaterial != null && mesh.sharedMaterial != portraitEyeMaterial)
+                    mesh.sharedMaterial = portraitEyeMaterial;
+                float height = Vector3.Dot(up, pivot.position) + .0045f - lidDrop;
+                if (portraitEyeMaterial != null)
+                    portraitEyeMaterial.SetVector(LidPlaneId, new Vector4(up.x, up.y, up.z, -height));
+            }
+        }
+
+        /// <summary>
+        /// Biomechanical desk-hand posture refinement for Lan_ReceptionWrite / Listen / Board (0 B/frame GC):
+        /// Grounds floating wrists directly onto the open ledger surface and aligns finger chains along natural
+        /// shallow desk-resting arcs (eliminating vertical 90-degree spider-claw fingers) while seating the pen nib.
+        /// </summary>
+        private void ApplyReceptionDeskHandRefinement()
+        {
+            if (receptionPen == null || string.IsNullOrEmpty(ActiveActionName) ||
+                ActiveActionName.IndexOf("Lan_Reception", StringComparison.OrdinalIgnoreCase) < 0)
+                return;
+
+            if (!receptionPenAxisChecked)
+            {
+                receptionPenAxisChecked = true;
+                float farthestZ = 0f;
+                foreach (var r in receptionPen.GetComponentsInChildren<Renderer>(true))
+                {
+                    if (r == null) continue;
+                    float lz = receptionPen.transform.InverseTransformPoint(r.bounds.center).z;
+                    if (Mathf.Abs(lz) > Mathf.Abs(farthestZ)) farthestZ = lz;
+                }
+                receptionPenBarrelFacesBack = farthestZ < 0f;
+            }
+
+            bool isWrite = ActiveActionName.IndexOf("Write", StringComparison.OrdinalIgnoreCase) >= 0;
+            bool isBoard = ActiveActionName.IndexOf("Board", StringComparison.OrdinalIgnoreCase) >= 0;
+            Transform rigRoot = rigAnimator != null ? rigAnimator.transform : transform;
+            Vector3 up = transform.up;
+            Vector3 right = transform.right;
+            Vector3 fwd = transform.forward;
+            float deskSurfaceWorldY = rigRoot.TransformPoint(new Vector3(0f, 1.158f, 0f)).y;
+
+            // 1. Left hand: rest wrist heel on left ledger page & drape fingers along gentle shallow surface arc
+            if (leftArm != null && leftForeArm != null && leftHand != null && leftHandChains[2, 0] != null)
+            {
+                Vector3 goalL = leftHand.position;
+                goalL.y = deskSurfaceWorldY + 0.008f;
+                goalL += fwd * 0.010f - right * 0.010f;
+                Vector3 poleL = leftArm.position - up * 0.22f - right * 0.24f - fwd * 0.08f;
+                SolveTwoBoneArmIK(leftArm, leftForeArm, leftHand, goalL, poleL, 0.92f);
+
+                Vector3 palmFwdL = (fwd - right * 0.14f - up * 0.05f).normalized;
+                Vector3 palmUpL = (up + right * 0.14f).normalized;
+                OrientHandWorld(leftHand, leftHandChains, isRightHand: false, palmFwdL, palmUpL);
+                PoseDeskFingersWorld(leftHandChains, isRightHand: false, palmFwdL, palmUpL, tripodGrip: false, blend: 0.88f);
+            }
+
+            // 2. Right hand: tripod pen grip when writing, calm flat-arched rest when listening, smooth release when gesturing to BOARD
+            if (rightArm != null && rightForeArm != null && rightHand != null && rightHandChains[2, 0] != null)
+            {
+                float localWristY = rigRoot.InverseTransformPoint(rightHand.position).y;
+                float gestureLift01 = isBoard ? Mathf.InverseLerp(1.195f, 1.255f, localWristY) : 0f;
+                float deskContact = 1f - gestureLift01;
+
+                if (deskContact > 0.01f)
+                {
+                    Vector3 goalR = rightHand.position;
+                    goalR.y = Mathf.Lerp(goalR.y, deskSurfaceWorldY + (isWrite ? 0.014f : 0.009f), deskContact);
+                    goalR += (fwd * (isWrite ? 0.006f : 0.010f) + right * 0.012f) * deskContact;
+                    Vector3 poleR = rightArm.position - up * 0.22f + right * 0.25f - fwd * 0.08f;
+                    SolveTwoBoneArmIK(rightArm, rightForeArm, rightHand, goalR, poleR, 0.92f * deskContact);
+
+                    Vector3 palmFwdR = isWrite
+                        ? (fwd - right * 0.24f - up * 0.04f).normalized
+                        : (fwd + right * 0.12f - up * 0.05f).normalized;
+                    Vector3 palmUpR = isWrite
+                        ? (up - right * 0.42f).normalized
+                        : (up - right * 0.14f).normalized;
+
+                    Quaternion origHandR = rightHand.rotation;
+                    OrientHandWorld(rightHand, rightHandChains, isRightHand: true, palmFwdR, palmUpR);
+                    if (deskContact < 0.999f)
+                        rightHand.rotation = Quaternion.Slerp(origHandR, rightHand.rotation, deskContact);
+
+                    PoseDeskFingersWorld(rightHandChains, isRightHand: true, palmFwdR, palmUpR,
+                        tripodGrip: isWrite, blend: 0.90f * deskContact);
+                }
+
+                // Graceful open-palm invitation when Lan lifts her right hand toward the F101 BOARD (replaces raw FBX claw curl!)
+                if (isBoard && gestureLift01 > 0.01f)
+                {
+                    float liftBlend = gestureLift01 * 0.88f;
+                    Vector3 curFwd = (rightHandChains[2, 0].position - rightHand.position);
+                    Vector3 aimFwd = curFwd.sqrMagnitude > 1e-5f
+                        ? Vector3.Slerp(curFwd.normalized, (fwd * 0.72f + right * 0.64f - up * 0.16f).normalized, 0.55f).normalized
+                        : (fwd * 0.72f + right * 0.64f - up * 0.16f).normalized;
+                    // Supinate dorsal normal outward/down-right so Lan's open palm faces gently inward-upward toward Minh & the F101 board!
+                    Vector3 aimUp = (-up * 0.28f + right * 0.86f + fwd * 0.42f).normalized;
+
+                    Quaternion origHandR = rightHand.rotation;
+                    OrientHandWorld(rightHand, rightHandChains, isRightHand: true, aimFwd, aimUp);
+                    rightHand.rotation = Quaternion.Slerp(origHandR, rightHand.rotation, liftBlend);
+                    PoseOpenBoardHandWorld(rightHandChains, isRightHand: true, aimFwd, aimUp, liftBlend);
+                }
+
+                // Seat ballpoint pen nib cleanly between index/thumb pads with barrel rising UP out of the hand!
+                if (isWrite && receptionPen.activeSelf && rightHandChains[1, 2] != null && rightHandChains[0, 2] != null)
+                {
+                    Transform idx2 = rightHandChains[1, 1] != null ? rightHandChains[1, 1] : rightHandChains[1, 0];
+                    Transform idx3 = rightHandChains[1, 2];
+                    Transform thm3 = rightHandChains[0, 2];
+                    Vector3 idxTip = idx3.position + (idx3.position - idx2.position) * 0.65f;
+                    Vector3 nibWorld = Vector3.Lerp(idxTip, thm3.position, 0.42f) - up * 0.005f + fwd * 0.005f;
+                    nibWorld.y = Mathf.Max(deskSurfaceWorldY + 0.002f, nibWorld.y);
+                    Vector3 barrelUpDir = (up * 0.76f - fwd * 0.44f + right * 0.46f).normalized;
+                    Vector3 lookDir = receptionPenBarrelFacesBack ? -barrelUpDir : barrelUpDir;
+                    receptionPen.transform.SetPositionAndRotation(nibWorld, Quaternion.LookRotation(lookDir, up));
+                }
+            }
+        }
+
+        private static void OrientHandWorld(Transform hand, Transform[,] chains, bool isRightHand, Vector3 wantFwd, Vector3 wantUp)
+        {
+            Transform mid1 = chains[2, 0];
+            Transform idx1 = chains[1, 0];
+            Transform pnk1 = chains[4, 0];
+            if (mid1 == null || idx1 == null || pnk1 == null) return;
+
+            Vector3 curFwd = (mid1.position - hand.position).normalized;
+            if (curFwd.sqrMagnitude > 1e-5f)
+                hand.rotation = Quaternion.FromToRotation(curFwd, wantFwd) * hand.rotation;
+
+            // Align knuckle span (Index1 -> Pinky1): for Right hand facing +fwd, Pinky is toward -wantRight (viewer's left = +right of character)
+            Vector3 wantOutward = Vector3.Cross(wantUp, wantFwd).normalized * (isRightHand ? 1f : -1f);
+            Vector3 curSpan = Vector3.ProjectOnPlane(pnk1.position - idx1.position, wantFwd);
+            Vector3 desSpan = Vector3.ProjectOnPlane(wantOutward, wantFwd);
+            if (curSpan.sqrMagnitude > 1e-5f && desSpan.sqrMagnitude > 1e-5f)
+            {
+                float roll = Vector3.SignedAngle(curSpan.normalized, desSpan.normalized, wantFwd);
+                hand.rotation = Quaternion.AngleAxis(roll, wantFwd) * hand.rotation;
+            }
+        }
+
+        private static void PoseDeskFingersWorld(Transform[,] chains, bool isRightHand, Vector3 palmFwd, Vector3 palmUp,
+            bool tripodGrip, float blend)
+        {
+            if (blend <= 0.001f) return;
+            // outward points from Index toward Pinky
+            Vector3 outward = Vector3.Cross(palmUp, palmFwd).normalized * (isRightHand ? 1f : -1f);
+
+            // Thumb (f = 0): angled inward (-outward) and slightly down onto page / pen barrel
+            AimChainSegment(chains[0, 0], chains[0, 1],
+                (palmFwd * 0.80f - outward * (tripodGrip ? 0.34f : 0.46f) - palmUp * (tripodGrip ? 0.32f : 0.16f)).normalized, blend);
+            AimChainSegment(chains[0, 1], chains[0, 2],
+                (palmFwd * 0.84f - outward * (tripodGrip ? 0.10f : 0.24f) - palmUp * (tripodGrip ? 0.38f : 0.18f)).normalized, blend);
+
+            // Fingers 1..4 (Index, Middle, Ring, Pinky): shallow horizontal drape so pads rest flat on paper, never 90-deg spider claws!
+            for (int f = 1; f <= 4; f++)
+            {
+                float splay = (f - 2.1f) * 0.065f;
+                float d1, d2;
+                if (tripodGrip)
+                {
+                    // Index extends gently onto pen barrel; Middle/Ring/Pinky tuck softly in increasing cascade
+                    d1 = f == 1 ? 0.24f : (0.32f + (f - 2) * 0.10f);
+                    d2 = f == 1 ? 0.44f : (0.58f + (f - 2) * 0.12f);
+                }
+                else
+                {
+                    d1 = 0.13f + (f - 1) * 0.025f;
+                    d2 = 0.24f + (f - 1) * 0.035f;
+                }
+                Vector3 dir1 = (palmFwd + outward * splay - palmUp * d1).normalized;
+                Vector3 dir2 = (palmFwd + outward * (splay * 0.7f) - palmUp * d2).normalized;
+                AimChainSegment(chains[f, 0], chains[f, 1], dir1, blend);
+                AimChainSegment(chains[f, 1], chains[f, 2], dir2, blend);
+            }
+        }
+
+        private static void PoseOpenBoardHandWorld(Transform[,] chains, bool isRightHand, Vector3 palmFwd, Vector3 palmUp, float blend)
+        {
+            if (blend <= 0.001f) return;
+            Vector3 outward = Vector3.Cross(palmUp, palmFwd).normalized * (isRightHand ? 1f : -1f);
+
+            // Relaxed open thumb resting gently alongside palm edge
+            AimChainSegment(chains[0, 0], chains[0, 1], (palmFwd * 0.78f - outward * 0.42f + palmUp * 0.08f).normalized, blend);
+            AimChainSegment(chains[0, 1], chains[0, 2], (palmFwd * 0.88f - outward * 0.24f + palmUp * 0.04f).normalized, blend);
+
+            // Restrained, graceful extended fingers with soft organic cascade (zero clenched fist or limp wrist!)
+            for (int f = 1; f <= 4; f++)
+            {
+                float splay = (f - 2.0f) * 0.045f;
+                float d1 = 0.04f + (f - 1) * 0.025f;
+                float d2 = 0.08f + (f - 1) * 0.038f;
+                Vector3 dir1 = (palmFwd + outward * splay - palmUp * d1).normalized;
+                Vector3 dir2 = (palmFwd + outward * (splay * 0.65f) - palmUp * d2).normalized;
+                AimChainSegment(chains[f, 0], chains[f, 1], dir1, blend);
+                AimChainSegment(chains[f, 1], chains[f, 2], dir2, blend);
+            }
+        }
+
+        private static void AimChainSegment(Transform joint, Transform child, Vector3 desiredWorldDir, float blend)
+        {
+            if (joint == null || child == null) return;
+            Vector3 cur = child.position - joint.position;
+            if (cur.sqrMagnitude < 1e-7f) return;
+            Quaternion full = Quaternion.FromToRotation(cur.normalized, desiredWorldDir) * joint.rotation;
+            joint.rotation = blend >= 0.999f ? full : Quaternion.Slerp(joint.rotation, full, blend);
         }
 
         private void ApplyCharacterPropIK(float dt)
@@ -775,7 +1161,7 @@ namespace CTCC
 
         private void ApplyGazeAndJaw()
         {
-            float dt = Mathf.Min(Time.unscaledDeltaTime, 0.05f);
+            float dt = AnimationDelta;
 
             // 1. Eye-lead Head/Neck Gaze with organic micro-saccades (prevents static mannequin stare!)
             if (enableLookAt && headBone != null)
@@ -824,8 +1210,17 @@ namespace CTCC
                 float headSpeed = ReducedMotion ? 150f : 68f;
                 eyeYaw = Mathf.MoveTowards(eyeYaw, goalYaw + saccadeYaw, dt * eyeSpeed);
                 eyePitch = Mathf.MoveTowards(eyePitch, goalPitch + saccadePitch, dt * eyeSpeed);
-                headYaw = Mathf.MoveTowards(headYaw, goalYaw, dt * headSpeed);
-                headPitch = Mathf.MoveTowards(headPitch, goalPitch + currentNodDeg, dt * headSpeed);
+                if (receptionPen != null && !ReducedMotion)
+                {
+                    float follow = 1f - Mathf.Exp(-dt * 6.8f);
+                    headYaw = Mathf.Lerp(headYaw, goalYaw + speechTurn, follow);
+                    headPitch = Mathf.Lerp(headPitch, goalPitch + currentNodDeg, follow);
+                }
+                else
+                {
+                    headYaw = Mathf.MoveTowards(headYaw, goalYaw, dt * headSpeed);
+                    headPitch = Mathf.MoveTowards(headPitch, goalPitch + currentNodDeg, dt * headSpeed);
+                }
 
                 // Distribute gaze across Neck (32%) + Head (68%) for natural cervical posture!
                 if (neckBone != null && neckBone.parent != null)
@@ -846,7 +1241,8 @@ namespace CTCC
                     if (!hasLookRotation || Mathf.Abs(Quaternion.Dot(curH, appliedHeadRotation)) < 0.999999f)
                         unmodifiedHeadRotation = curH;
                     Quaternion offH = Quaternion.AngleAxis(headYaw * 0.48f, transform.up) *
-                        Quaternion.AngleAxis(headPitch * 0.42f, transform.right);
+                        Quaternion.AngleAxis(headPitch * 0.42f, transform.right) *
+                        Quaternion.AngleAxis(speechTilt, transform.forward);
                     Quaternion pH = headBone.parent.rotation;
                     appliedHeadRotation = Quaternion.Inverse(pH) * offH * pH * unmodifiedHeadRotation;
                     headBone.localRotation = appliedHeadRotation;
@@ -970,6 +1366,7 @@ namespace CTCC
             float tPP = 0f, tFF = 0f, tTH = 0f, tCH = 0f;
             float tAA = 0f, tEE = 0f, tIH = 0f, tOH = 0f, tOO = 0f, tUH = 0f, tMM = 0f, tJaw = 0f;
             float tBrow = 0f, tNod = 0f, asymmetry = 0f;
+            float tilt = 0f, turn = 0f;
 
             bool forced = enableLipSync && forcedSpeechTime >= 0f && activeTrack != null && activeTrack.frames != null && activeTrack.frames.Length > 0;
             bool speaking = forced || (enableLipSync && voiceSource != null &&
@@ -1006,6 +1403,48 @@ namespace CTCC
                 ApplyReceptionAccent(activeLineId, playT, ref tBrow, ref tNod, out asymmetry);
                 // A bilabial closure overrides the jaw aperture left by adjacent vowels.
                 tJaw *= 1f - Mathf.Max(tPP / 68f, tMM / 55f) * 0.86f;
+                if (receptionPen != null && (activeLineId == "CH01-D03" || activeLineId == "CH01-D05" || activeLineId == "CH01-D07"))
+                {
+                    // Closed lips dominate neighbouring open vowels while the jaw and lower teeth settle.
+                    float seal = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(10f, 54f, Mathf.Max(tPP,tMM)));
+                    tPP *= 1.30f;
+                    tAA *= 1.18f * (1f - seal);
+                    tOH *= 1.13f * (1f - seal);
+                    tOO *= 1.20f * (1f - seal);
+                    tEE *= 1.13f * (1f - seal);
+                    tIH *= 1f - seal;
+                    tUH *= 1f - seal;
+                    tJaw *= 1.25f * (1f - seal);
+                    tBrow *= .65f;
+                    if (!ReducedMotion)
+                    {
+                        if (activeLineId == "CH01-D03")
+                        {
+                            float recognition = Accent(playT, .03f, .49f, 1.06f);
+                            tilt = -3.0f * recognition;
+                            turn = 3.2f * recognition;
+                            tBrow += 16f * recognition;
+                        }
+                        else if (activeLineId == "CH01-D05")
+                        {
+                            float indicate = Accent(playT, .18f, .95f, 1.88f);
+                            float confide = Accent(playT, 2.53f, 2.92f, 3.52f);
+                            tilt = 2.5f * indicate - 1.8f * confide;
+                            turn = 4.2f * indicate - 2.6f * confide;
+                            tNod += 2.5f * confide;
+                            tBrow += 14f * indicate - 5f * confide;
+                        }
+                        else
+                        {
+                            float caution = Accent(playT, .32f, .99f, 1.47f);
+                            float soften = Accent(playT, 1.50f, 1.96f, 2.54f);
+                            tilt = -2.6f * soften;
+                            turn = -3f * caution;
+                            tBrow += 15f * caution;
+                            asymmetry += 4f * soften;
+                        }
+                    }
+                }
             }
             else if (speaking)
             {
@@ -1054,6 +1493,9 @@ namespace CTCC
             curBrowAccent = Mathf.MoveTowards(curBrowAccent, tBrow, dt * 160f);
             currentAsymmetry = Mathf.MoveTowards(currentAsymmetry, asymmetry, dt * 55f);
             currentNodDeg = Mathf.MoveTowards(currentNodDeg, tNod, dt * 22f);
+            float tissueFollow = 1f - Mathf.Exp(-dt * 13f);
+            speechTilt = Mathf.Lerp(speechTilt, tilt, tissueFollow);
+            speechTurn = Mathf.Lerp(speechTurn, turn, tissueFollow);
             currentJawRad = Mathf.MoveTowards(currentJawRad, (curVisemes[11] / 100f) * 0.065f, dt * 2.0f);
             currentBlink = blinkWeight;
         }
@@ -1075,8 +1517,8 @@ namespace CTCC
                 SetShape(b.smr, b.concern, curConcern);
                 SetShape(b.smr, b.sorrow, curSorrow);
                 SetShape(b.smr, b.browInnerUp, Mathf.Clamp(curBrowAccent + curSorrow * 0.35f, 0f, 100f));
-                SetShape(b.smr, b.browOuterUpL, curBrowAccent * 0.56f);
-                SetShape(b.smr, b.browOuterUpR, curBrowAccent * 0.44f);
+                SetShape(b.smr, b.browOuterUpL, Mathf.Max(0f, curBrowAccent * .56f - speechTilt * 1.8f));
+                SetShape(b.smr, b.browOuterUpR, Mathf.Max(0f, curBrowAccent * .44f + speechTilt * 1.8f));
 
                 // All 7 newly active FACS micro-expression channels (0 B/frame GC):
                 // Brow_Down (concentration / tension), Eye_Squint (Duchenne AU6/AU7 warmth & concern), Eye_Wide (recognition/up-gaze), Nose_Wrinkle!

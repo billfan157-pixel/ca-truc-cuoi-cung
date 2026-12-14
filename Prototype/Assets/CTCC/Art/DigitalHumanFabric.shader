@@ -9,6 +9,7 @@ Shader "CTCC/DigitalHumanFabric"
         _MaskMap("Mask (G=AO, A=Smoothness)", 2D) = "white" {}
         _SmoothnessScale("Smoothness Scale", Range(0.05, 1.0)) = 0.65
         _OcclusionStrength("AO Strength", Range(0.0, 1.0)) = 0.80
+        _CreaseOcclusion("Local garment crease occlusion", Range(0,1)) = 0
         _SheenColor("Microfiber Grazing Sheen Color", Color) = (0.92, 0.93, 0.90, 1.0)
         _SheenIntensity("Sheen Intensity", Range(0.0, 1.0)) = 0.26
         _SheenRoughness("Sheen Roughness", Range(0.15, 0.95)) = 0.58
@@ -32,6 +33,7 @@ Shader "CTCC/DigitalHumanFabric"
             half _BumpScale;
             half _SmoothnessScale;
             half _OcclusionStrength;
+            half _CreaseOcclusion;
             half4 _SheenColor;
             half _SheenIntensity;
             half _SheenRoughness;
@@ -70,6 +72,7 @@ Shader "CTCC/DigitalHumanFabric"
                 float3 normalOS : NORMAL;
                 float4 tangentOS : TANGENT;
                 float2 uv : TEXCOORD0;
+                float4 creases : COLOR;
             };
 
             struct Varyings
@@ -82,6 +85,7 @@ Shader "CTCC/DigitalHumanFabric"
                 half3 vertexSH : TEXCOORD4;
                 float fogFactor : TEXCOORD5;
                 float4 shadowCoord : TEXCOORD6;
+                half creaseAO : TEXCOORD7;
             };
 
             Varyings Vert(Attributes input)
@@ -97,6 +101,7 @@ Shader "CTCC/DigitalHumanFabric"
                 o.vertexSH = SampleSHVertex(normInputs.normalWS);
                 o.fogFactor = ComputeFogFactor(posInputs.positionCS.z);
                 o.shadowCoord = GetShadowCoord(posInputs);
+                o.creaseAO = input.creases.r;
                 return o;
             }
 
@@ -136,6 +141,7 @@ Shader "CTCC/DigitalHumanFabric"
                 half3 albedo = baseSample.rgb * _BaseColor.rgb;
                 half4 mask = SAMPLE_TEXTURE2D(_MaskMap, sampler_MaskMap, input.uv);
                 half ao = lerp(1.0h, mask.g, _OcclusionStrength);
+                ao *= lerp(1.0h, input.creaseAO, _CreaseOcclusion);
                 half smoothness = saturate(mask.a * _SmoothnessScale);
                 half roughness = max(0.45h, 1.0h - smoothness);
 

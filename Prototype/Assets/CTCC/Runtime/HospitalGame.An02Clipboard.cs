@@ -65,6 +65,7 @@ namespace CTCC
         private string ex01Feedback;
         private float an02SignProgress;
         private bool an02SignComplete;
+        private bool an02AwaitKeyRelease;
         private float an02StampHoldProgress;
         private float an02Phantom0740Timer;
         private bool an02Phantom0740Triggered;
@@ -122,6 +123,7 @@ namespace CTCC
 
         private void ResetAn02ClipboardState()
         {
+            an02AwaitKeyRelease = false;
             horrorDirector?.SetDecisionTension(null, false);
             dreadDirector?.SetF101RitualActive(false);
             an02Surface?.Close();
@@ -309,6 +311,8 @@ namespace CTCC
             float dt = Time.unscaledDeltaTime;
             var k = Keyboard.current;
             var mouse = Mouse.current;
+            if (k == null || (!k.spaceKey.isPressed && !k.enterKey.isPressed))
+                an02AwaitKeyRelease = false;
 
             // Pillar 1: Live Shoulder Peek ([RMB] hold or [V] keyboard toggle) lowers clipboard to inspect Room 101 & Bed 4!
             if (!busy && !ui.ModalInputBlocked && !an02LargePrint)
@@ -323,7 +327,8 @@ namespace CTCC
             }
 
             bool peeking = !an02LargePrint && (an02PeekHeld || an02PeekToggled);
-            an02Surface?.SetPeekTarget(peeking ? 1f : 0f);
+                // During the imprint the coroutine owns the hand-off to the ward.
+                if (!busy) an02Surface?.SetPeekTarget(peeking ? 1f : 0f);
 
             // Smoothly ease camera between 3/4 live Ward framing and Bed-4 peek look
             Quaternion wantRot = peeking ? an02PeekCamRot : an02CamTargetRot;
@@ -353,7 +358,7 @@ namespace CTCC
                     else
                     {
                         an02Surface.ProjectHotspots(projectedHotspotsBuf);
-                        ui.Update3DHotspotMarkers(projectedHotspotsBuf, showIdleMarkers: false);
+                        ui.Update3DHotspotMarkers(projectedHotspotsBuf, showIdleMarkers: false, paperReading: true);
                     }
                 }
             }
@@ -363,11 +368,18 @@ namespace CTCC
             {
                 if (!an02LargePrint)
                 {
+                    if (an02Surface == null || !an02Surface.IsActive) return;
+                    if (k.zKey.wasPressedThisFrame && !an02Ex01Editing)
+                        an02Surface.SetReadingClose(!an02Surface.ReadingClose);
                     if (an02Ex01Editing && !CorroborationService.IsCorroborated(State))
                     {
                         HandleEx01KeyboardDigits(k);
                         if (k.enterKey.wasPressedThisFrame || k.numpadEnterKey.wasPressedThisFrame)
+                        {
+                            an02AwaitKeyRelease = true;
                             SubmitAn02Ex01Timecode();
+                        }
+                        return;
                     }
                     else
                     {
@@ -380,10 +392,13 @@ namespace CTCC
                     }
 
                     if (an02Mode == An02PresentationMode.Ward101Handheld && k.fKey.wasPressedThisFrame)
+                    {
                         LiftF101SheetToInspector();
+                        return;
+                    }
 
                     // Accessible keyboard signing & stamping ([Space] or [Enter] when not editing EX01)
-                    if (!an02Ex01Editing && reportDraft.Decision != FormStatus.Pending)
+                    if (!an02Ex01Editing && !an02AwaitKeyRelease && reportDraft.Decision != FormStatus.Pending)
                     {
                         bool holdKey = k.spaceKey.isPressed || k.enterKey.isPressed;
                         bool tapKey = k.spaceKey.wasPressedThisFrame || k.enterKey.wasPressedThisFrame;
@@ -521,6 +536,9 @@ namespace CTCC
             {
                 an02SignProgress = 1f;
                 an02SignComplete = true;
+                // A sustained press may finish the pen stroke, never also authorize the seal.
+                an02AwaitKeyRelease = Keyboard.current is { } keyboard &&
+                    (keyboard.spaceKey.isPressed || keyboard.enterKey.isPressed);
                 an02View = An02View.Confirm;
                 an02ActiveTool = StampToolForDecision(reportDraft.Decision);
                 an02Surface?.SigningHand?.SetTool(an02ActiveTool);
@@ -728,8 +746,9 @@ namespace CTCC
                 }
                 : new[]
                 {
-                    new ActionChoice("Liếc phòng [RMB / V]", () => { an02PeekToggled = !an02PeekToggled; }),
-                    new ActionChoice("Soi mặt sau [F]", LiftF101SheetToInspector),
+                    new ActionChoice("Liếc [V]", () => { an02PeekToggled = !an02PeekToggled; }),
+                    new ActionChoice("Đọc gần [Z]", () => an02Surface.SetReadingClose(!an02Surface.ReadingClose)),
+                    new ActionChoice("Lật [F]", LiftF101SheetToInspector),
                     new ActionChoice("Chữ lớn [L]", ToggleAn02LargePrint),
                     new ActionChoice("Đặt xuống [Esc]", () => ExitAn02Clipboard3D(clearDraft: false))
                 };
@@ -745,19 +764,23 @@ namespace CTCC
             }
             else if (an02Ex01Editing)
             {
-                whisper = "Đang cầm bút chì gỗ · Gõ 4 chữ số giờ đối chiếu (0–9) rồi nhấn Enter · Esc đặt bảng xuống";
+                whisper = "Ghi giờ bằng bốn chữ số   ·   [Enter] Đối chiếu   ·   [Esc] Đặt xuống";
             }
             else if (an02SignComplete)
             {
-                whisper = "Giữ chuột trái (hoặc Space) 0,55s lên ô dấu để ấn con dấu gỗ · Giữ RMB liếc Phòng 101";
+                whisper = Options.reduceMotion || Options.alternateBindings
+                    ? "Đã ký   ·   Nhấn [Space] lần nữa để đóng dấu   ·   [Esc] Giữ bản nháp"
+                    : "Đã ký   ·   Thả rồi giữ [Space] hoặc ấn chuột trên ô dấu   ·   [Esc] Giữ bản nháp";
             }
             else if (reportDraft.Decision != FormStatus.Pending)
             {
-                whisper = "Kéo bút qua dòng chữ ký (hoặc giữ Space) để viết N. H. Minh · Buông giữa chừng bút sẽ dừng";
+                whisper = Options.reduceMotion || Options.alternateBindings
+                    ? "[Space] Ký tên   ·   [V] Liếc phòng   ·   [Esc] Giữ bản nháp"
+                    : "Kéo bút qua dòng ký tên hoặc giữ [Space]   ·   [V] Liếc phòng";
             }
             else
             {
-                whisper = "Chọn dụng cụ trên khay gỗ [1–5] · Kẹp giấy thật ở mép dưới phải · Giữ RMB / [V] liếc Phòng 101 · [F] soi mặt sau";
+                whisper = "[1–5] Chọn dụng cụ   ·   [Z] Đọc gần   ·   Giữ chuột phải để nhìn phòng";
             }
 
             if (openedNow || !ui.IsStandaloneOverlay)
@@ -945,6 +968,11 @@ namespace CTCC
                 return;
             }
             if (zoneId == "LIFT_F101") { LiftF101SheetToInspector(); return; }
+            if (zoneId == "LAN_MARGIN")
+            {
+                an02Surface?.SetReadingClose(!an02Surface.ReadingClose);
+                return;
+            }
 
             // --- PHYSICAL WOODEN TOOL TRAY (ZERO A/B/C CHECKBOXES!) ---
             if (zoneId == "TOOL_PEN")
@@ -1249,23 +1277,24 @@ namespace CTCC
 
             var sb = new StringBuilder();
             sb.AppendLine("Bệnh viện An Sinh · Phòng 101 · Ca đêm 18/11/2005");
+            sb.AppendLine("Mực tím bên lề   “" + DiegeticAn02Surface.LanMargin + "”");
             sb.AppendLine(revLine);
             sb.AppendLine();
             sb.AppendLine("TỔNG HỢP BẢN KÊ: Bệnh nhân chưa bàn giao: 0" + (zeroMarked ? "   [✓ ĐÃ KHOANH SỐ 0]" : ""));
-            sb.AppendLine("• Giường 01–03 đã ghi chốt trên bảng in; không có dòng giường 04.");
+            sb.AppendLine("• 01 và 03 đã xuất viện. 02 chuyển Nội B, phiếu 19g20 đủ hai chữ ký.");
             if (hasObsC)
                 sb.AppendLine("• Phiếu chuyển Giường 02: chuyển Nội B có đủ 2 chữ ký giao–nhận.");
             sb.AppendLine();
             sb.AppendLine("GHI NHẬN THỰC ĐỊA & ĐỐI CHIẾU:");
             if (!hasObsA && !hasObsB)
-                sb.AppendLine("• Chưa ghi nhận dấu vết sau rèm giường 4 (Dấu ĐÃ BÀN GIAO và CHỜ KIỂM TRA không yêu cầu quan sát thêm).");
+                sb.AppendLine("• Chưa có ghi nhận tại chỗ. Có thể ký theo bản kê hoặc để ngỏ.");
             else
             {
                 if (hasObsA) sb.AppendLine("• Sau rèm giường 4: chăn bông gấp vội & đôi dép nhỏ.");
                 if (hasObsB) sb.AppendLine("• Thẻ AS-05B giường 4 còn trống ô ký nhận" + (cardMarked ? " [✓ ĐÃ KHOANH Ô NHẬN]." : "."));
-                sb.AppendLine(spatialLinked
-                    ? "• Đối chứng thực địa sau rèm: ✓ Đã xác thực trực tiếp thẻ AS-05B với dấu vết giường 4."
-                    : "• Đối chứng thực địa sau rèm: Chưa đối chứng trực tiếp tại hốc giường 4.");
+                if (hasObsA && hasObsB)
+                    sb.AppendLine(spatialLinked ? "• Đã đối chiếu thẻ với dấu sử dụng tại chỗ."
+                        : "• Chưa đối chiếu thẻ với dấu sử dụng tại chỗ.");
             }
             if (ex01Solved)
                 sb.AppendLine("• Ghi bút chì lề giờ đối chiếu: ✓ 03:17.");
@@ -1333,8 +1362,9 @@ namespace CTCC
             var sb = new StringBuilder();
             sb.AppendLine("BIÊN BẢN ĐỐI CHIẾU SAI LỆCH · LỜI PHÊ 2 Ô");
             sb.AppendLine($"• Khoanh dòng số 0 trên F101: {(zeroMarked ? "✓ Đã khoanh" : "Chưa khoanh")}");
-            sb.AppendLine($"• Khoanh ô ký nhận trống trên AS-05B: {(cardMarked ? "✓ Đã khoanh" : "Chưa khoanh")}");
-            sb.AppendLine($"• Đối chứng thực địa sau rèm giường 4: {(spatialLinked ? "✓ Đã xác thực" : "Chưa đối chứng tại hốc giường 4")}");
+            if (Examined101(ObservationRegistry.Bed4Card))
+                sb.AppendLine(cardMarked ? "• Đã khoanh ô người nhận trên AS-05B." : "• Xem lại ô ký nhận trên AS-05B.");
+            sb.AppendLine(spatialLinked ? "• Đã đối chiếu tại chỗ." : "• Chưa có đối chiếu tại chỗ.");
             sb.AppendLine($"• Giấy đang kẹp đối chiếu: {(string.IsNullOrEmpty(an02ClippedObsId) ? "Chưa kẹp" : ShortClipTabName(an02ClippedObsId))}");
             sb.AppendLine();
             sb.AppendLine("LỜI PHÊ CỦA NGƯỜI TRỰC:");
@@ -1511,6 +1541,7 @@ namespace CTCC
             sb.AppendLine(confirmStep ? "BƯỚC 2/2 · ĐÓNG DẤU GỖ CA TRỰC" : "BƯỚC 1/2 · KÝ TÊN N. H. MINH");
             sb.AppendLine();
             sb.AppendLine(FormNotation(reportDraft.Decision));
+            sb.AppendLine("Mực tím bên lề   “" + DiegeticAn02Surface.LanMargin + "”");
             if (reportDraft.Decision == FormStatus.Refuted && submission != null)
             {
                 sb.AppendLine();

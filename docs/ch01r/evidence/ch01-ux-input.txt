@@ -1,0 +1,16 @@
+AN02 Affirmed PASS · Z/V return, long hold leaves the stamp uncommitted.
+REBIRTH II SAVE FAILURE PASS: locked autosave leaves the same draft and revision, with the gate closed.
+F101 SLOT RETRY PASS: lock disposal allows one durable publication without leaving a temp snapshot.
+WARD AFTERMATH PASS Affirmed: looking away defers the observation, returning to the ward records it durably.
+CH01 INPUT Affirmed PASS · CP04 R, G01 only, observation retained.
+AN02 Unverified PASS · Z/V return, long hold leaves the stamp uncommitted.
+TASK03 INPUT PASS: unchanged F101 submission through the 3D surface is silent and preserves the revision.
+WARD AFTERMATH PASS Unverified: looking away defers the observation, returning to the ward records it durably.
+CH01 INPUT Unverified PASS · CP04 R, G01 only, observation retained.
+STAFF partial swing 55 % · stepped clear and used the same handle again.
+CH01 REBIRTH III PHASE 2.5 + F101 V2 INPUT PASS: 0 Journal in CH01, 3/4 Live Ward F101 Clipboard, Wooden Tool Tray, Paper-to-Paper AS-05B Bridge, 2-Slot Clinical Note, EX01 Graphite Margin & Manual Sign+Stamp.
+WARD AFTERMATH PASS Refuted: looking away defers the observation, returning to the ward records it durably.
+CH01 INPUT PASS: full Lan scene, Large Print time reveal, wrong and right time, optional monologue, and Refuted signing reaction.
+INPUT CH01-R FULL ROUTE PASS: zero teleportation from AP00 through Diegetic Phone 3D, Physical Envelope 3D, Lan cinematic+skip, standalone BOARD inspect, ajar DOOR-101, STAFF loop, Room 101 stow+AN02 clip, Diegetic Direct-Surface AN02, B->R reconciliation, B07 gate pull+slam, B08 echo+Sổ tay nhỏ, and CH02 handoff.
+CH01 INPUT Refuted PASS · CP04 R, G01 only, observation retained.
+RESULT=PASS

@@ -1,0 +1,11 @@
+AN02 Affirmed PASS · Z/V return, long hold leaves the stamp uncommitted.
+REBIRTH II SAVE FAILURE PASS: locked autosave leaves the same draft and revision, with the gate closed.
+F101 SLOT RETRY PASS: lock disposal allows one durable publication without leaving a temp snapshot.
+WARD AFTERMATH PASS Affirmed: looking away defers the observation, returning to the ward records it durably.
+CH01 INPUT Affirmed PASS · CP04 R, G01 only, observation retained.
+AN02 Unverified PASS · Z/V return, long hold leaves the stamp uncommitted.
+TASK03 INPUT PASS: unchanged F101 submission through the 3D surface is silent and preserves the revision.
+FAIL: System.InvalidOperationException: Unverified follows the player's renewed sightline
+  at CTCC.HospitalGame+<Until>d__323.MoveNext () [0x00074] in <d05b5308cf9c4ebeb47a51f1039936ab>:0 
+  at CTCC.HospitalGame+<FinishVerification>d__484.MoveNext () [0x00060] in <d05b5308cf9c4ebeb47a51f1039936ab>:0 
+RESULT=FAIL

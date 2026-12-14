@@ -1,0 +1,63 @@
+# DEC-WORLD-12 / TASK030-P — Hospital Building Architectural Integrity & Upgrade QA Summary
+Date: 2026-12-09
+Decision: DEC-WORLD-12 | Backlog: TASK030-P | Research: R101–R104 | Asset: WORLD-ARCH-INTEGRITY-A01
+QA Cases: WORLD-ARCH-Q01, WORLD-ARCH-Q02, WORLD-ARCH-Q03, WORLD-ARCH-Q04
+Changelog Version: v3.6.2-ARCH-INTEGRITY-V1
+
+## 1. Final Windows x64 Build Fingerprint (Pass-2 Verified)
+- Executable: CaTrucCuoiCung.exe (3,794,695,784 bytes, shipping=False)
+- SHA-256 (CaTrucCuoiCung.exe): FBD073CA59C4918EDBC6704F5393CF59021173AF11714C00DB4212C50117492B
+- SHA-256 (Assembly-CSharp.dll): 9FE870C323B0EF26C2E04EEDD1B3B5EC478F54F70020A7CBDA8E56E0151D7026 (9fe870c323b0)
+- Unity Version: 6000.3.28f1 | Graphics API: Direct3D 12 [level 12.2] | GPU: Intel(R) Arc(TM) Graphics
+- Scenes: 9 additive scenes (AnSinh_Bootstrap + 8 ZoneRegions), 6,698 paired finishes, 3,069 static objects
+- Dual-GI LightProbes: okR=True (163.1s, 649 probes) | okB=True (138.9s, 649 probes)
+- Multi-Scene Static Occlusion Culling: success=True (loadedScenes=9)
+- Audio Importers: CTCC_AUDIO_IMPORTERS checked=240 updated=0 (143/143 dialogue DEC-VO-01 untouched)
+
+## 2. Automated Verification Gates (ALL PASS)
+- VerifyBlockout (Greybox + NavMesh + Routes + S1/S2/S3 + E05b):
+  CTCC_GREYBOX_PASS R, three B branches, LOC04 routes, upper and basement safe pads, 0.72 m stretcher, W-Q02 S1 independence, W-Q03 E05b exterior access & seal
+- VerifyHospitalDimensions (TCVN 4470:2012 & TCVN 9213:2012):
+  CTCC_HOSPITAL_DIMENSIONS passed=72 failed=0
+- VerifyBuildingArchitecture (WORLD-ARCH-Q01 — 12/12 Structural Checks):
+  CTCC_BUILDING_ARCH passed=12 failed=0 RESULT=PASS
+    1. LIGHTCOURT_OPEN_SKY      PASS (0 solid obstructions in [6.3..13.5, 8.7..13.5, y=2.8..13.6])
+    2. S2_STAIR_UNBURIED_CLEAR  PASS (6/6 headroom samples clear — colliders + terrain mesh)
+    3. KB_STAIR_SLAB_CLEAR      PASS (5/5 headroom samples clear — colliders + floor slabs)
+    4. KC_STAIR_F1_CLEAR        PASS (5/5 headroom samples clear — colliders + floor slabs)
+    5. KC_STAIR_F2_CLEAR        PASS (5/5 headroom samples clear — colliders + floor slabs)
+    6. KE_STAIR_SLAB_CLEAR      PASS (5/5 headroom samples clear — colliders + floor slabs)
+    7. LIFT_LANDINGS_3FLOORS    PASS (found=3: 1F, 2F, 3F continuous shaft + rooftop machine room)
+    8. ROOF_PENTHOUSES          PASS (found=3: KA Lift Machine Room + KA S1 Headhouse + KC East Headhouse)
+    9. PORTALS_GLAZED_ALL       PASS (1987=4, 2002=5 across all exterior porticos & covered bridges)
+   10. WHEELCHAIR_RAMPS         PASS (found=2: KB South Portico + KE East Portico, QCVN 10:2014 1:12)
+   11. CLINICAL_INTERIOR_DOORS  PASS (found=23 across KA 1F–3F w/ overhead frosted louver transoms)
+   12. ROOF_PARAPETS_COMPLETE   PASS (found=32 perimeter parapet walls + copings across KA..KF + LightCourt + 2F Terraces)
+- VerifyHospitalInteriorDetails:
+  CTCC_INTERIOR_CHECK PASS assets=15 fixed=47 B=32 solidColliders=17 (P.102 1.20m/2.80m sweeps & 18/18 threshold support R/B)
+- Standardized 3-Tier Hospital Prop Library (schema v2.3.0):
+  CTCC_PROP_LIBRARY_VERIFY PASS items=276/276 presets=12/12 subFolders=36 thumbs=288/288 missingMeshes=0 missingMaterials=0 invalidBounds=0
+  LIBRARY VALIDATE PASS: 276 items (276/276 3-tier Prefabs, 276/276 measured) | 12/12 room presets | 288/288 3D thumbnails | 224/224 FBX+.blend+.py 100% traced (0 orphans)
+- Windows x64 Automated Gameplay/Visual/Audio/Save QA (WORLD-ARCH-Q02):
+  verify_windows.ps1 D3D12 Medium 1920x1080 -> 49/49 PASS, RESULT=PASS (exit=0, 0 regressions)
+
+## 3. Forensic Visual Inspection (WORLD-ARCH-Q03 — 2 Passes x 34 1080p Captures)
+- Pass 0 (Before): 24 Neutral 1080p diagnostic angles identified 16 real construction defects across K-A..K-F.
+- Pass 1 (After): 34 Neutral + R/B 1080p angles confirmed 16/16 major architectural defects eliminated; identified 5 fine visual polish items (3F East step return north face solid closure, door plaques raised to +2.82m above frosted transoms, 3F Lift Lobby door swing reversed south, S2 extra horizontal dado removed & East LightGallery fire cabinet moved off window, K-B/K-E top stair tread flush with 2F balustrade).
+- Pass 2 (Final): Re-captured all 34 angles (CTCC_LOC02_SHOTS PASS 34) — verified 5/5 micro-polishes 100% clean, 0 geometry/seam/clipping defects remaining.
+- Permanent Visual Evidence Boards:
+  - docs/campus/evidence/arch-integrity-before-after.jpg (6 side-by-side Before vs After bug fixes)
+  - docs/campus/evidence/arch-integrity-roof-portals-stairs.jpg (8 upgraded building showcase panels)
+
+## 4. 1080p Medium D3D12 Performance Benchmark (WORLD-ARCH-Q04)
+- Mode: 1920x1080, Quality=Medium, render_scale=1.0, D3D12, Dual-Probes, 5 boot zones, 828 LODGroups, 674 streaming textures
+- Result: passed=True, error="", frames=3,442
+- Frame Rate / Timing: mean_fps=58.4 FPS (median=57.9 FPS) | mean_ms=17.14 ms | p95_ms=20.95 ms | p99_ms=23.37 ms
+- Draw Calls & Triangles: draws med=775 / p95=1,986 / peak=3,207 | tris med=528,138 / peak=1,603,899
+- Memory Peak: System RAM=3,199 MiB | Unity Heap=433 MiB | Active Mips=1,188 MiB
+
+## 5. Open Human Gates (Unchanged & Explicitly Preserved)
+- TASK010 blind playtest (0/6)
+- TASK026–028 independent expert reviews (0/3)
+- TASK009-B live studio VO recording
+- Pending design proposals: DEC-V36-CH01-02, DEC-CH01-F101-ROUND-01

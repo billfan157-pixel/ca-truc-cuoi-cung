@@ -274,6 +274,8 @@ namespace CTCC.Editor
         [MenuItem("Ca Trực Cuối Cùng/2 — Dựng cảnh M2 Vertical Slice (5 Additive Scenes)")]
         public static void ReferenceScene()
         {
+            AssetDatabase.Refresh();
+            ConfigureAudioImporters();
             new HospitalAuthoring(true, multiScene: true).Generate(true);
             UpdateRebirthTwo();
             UpdateWeathering();
@@ -302,6 +304,8 @@ namespace CTCC.Editor
         {
             if (!File.Exists(BootstrapSceneFile))
                 throw new InvalidOperationException("Build the M2 additive scenes first.");
+            AssetDatabase.Refresh();
+            ConfigureAudioImporters();
             ConfigureEnvironment(multiScene: true);
             string destination = Argument("-ctcc-build") ?? "../output/m2/windows/CaTrucCuoiCung.exe";
             destination = Path.GetFullPath(destination);
@@ -440,6 +444,7 @@ namespace CTCC.Editor
                 foreach (var slot in zones.Values)
                     BuildInteriorDetails(slot.region);
                 BuildHospitalRealismOverhaul();
+                DressHospitalCloseups();
             }
             MarkInteractions();
             LightAndStage();
@@ -468,7 +473,12 @@ namespace CTCC.Editor
             if (verify)
             {
                 VerifyBlockout();
-                if (art && multiScene) VerifyHospitalDimensions();
+                if (art && multiScene)
+                {
+                    VerifyHospitalDimensions();
+                    VerifyBuildingArchitecture();
+                    VerifyVN2005HospitalAuthenticity();
+                }
             }
 
             // Save scenes first so Unity Lightmapper & StaticOcclusionCulling have valid on-disk scene assets!

@@ -1,0 +1,105 @@
+DEC-WORLD-11 / TASK030-O — MAIN BLOCK (K-A) FULL CLINICAL REALISM & INFRASTRUCTURE VERIFICATION SUMMARY
+========================================================================================================
+Date: 2026-12-09
+Decision: DEC-WORLD-11 (Locked / Hiệu lực) | Task: TASK030-O (M4) | Research: R95-R100 | Asset: WORLD-MAINBLOCK-A01
+Engine: Unity 6000.3.28f1 (URP 17.3 Forward+, D3D12) + Blender 4.5.10 LTS (Cycles PBR)
+
+1. LOCKED FINAL WINDOWS x64 BUILD IDENTITY (output/mainblock-k-a/windows-pass2/CaTrucCuoiCung.exe)
+   - total_build_size:              3,759,148,428 bytes
+   - assembly_sha256:               9fe870c323b0ef26c2e04eedd1b3b5ec478f54f70020a7cbda8e56e0151d7026
+   - scene_AnSinh_Bootstrap:        359e210691c1e5b5313542a9fd0384db854a6bbeb32786b2588241d5e42fb1cd
+   - scene_Campus_Grounds:          6be44dc7ddb634726e65b9d9aa15b6e0152ed51e7e89c6ab1e54814631456cc9
+   - scene_Campus_Interiors:        67938948a4b9d4195228c4551a04253fb4247f6db8a9b3ff56917a1360d1c0f7
+   - scene_LOC01_Exterior:          c1504bf45d1e31892d4cba8ea496699aa39746e3e939a1f0bf348b38a586bb5a
+   - scene_LOC02_Reception:         1f1ad0c3fdb280b70743f8f1c4188bb098300f304dab6e0184ace7b9d6cded12
+   - scene_LOC03_Ward101:           4ee92a75c9622392f8b4b1c6631c90466fffee9dd805430e968d65c8d4223ea
+   - scene_LOC04_Emergency:         7f90da286ad2d4216d3c87c3a19cdd9d51cebc6cdbf8ca0daea3b1345e196920
+   - scene_LOC05_ArchiveWing:       b31fc913d070c7a8626153acdb008121ba1976382a25818ff1b1b01718202a0d
+   - scene_LOC09_ServiceWing:       bd95b7b34c3ea2be645d81976e5e853b5e5cb7732011a9f63bc52b3602990fe3
+
+2. DOMAIN RESEARCH & CLINICAL ARCHITECTURE PROGRAM (R95-R100, HospitalAuthoring.MainBlockClinical.cs)
+   - Standards Applied: TCVN 4470:2012 & TCVN 9213:2012 (R95), QĐ 1895/1997/QĐ-BYT & QĐ 2032/1999/QĐ-BYT (R96),
+     TT 08/1999/TT-BYT (R97), TCVN 8022-1:2009 / ISO 7396-1 (R98), TT 18/2009/TT-BYT & QĐ 3671/2012/QĐ-BYT (R99),
+     TCVN 2622:1995 (R100).
+   - 4-Level Main Block (K-A, 1987) Complete Program (97 distinct LIB-* items + 27 Vietnamese enamel room plaques):
+     * 1F (±0.00m): KA-102W Injection-Dressing & Anaphylaxis Prep (TT 08/1999), KA-101W K-B & Stretcher Lift Lobby,
+       KA-103W Patient WC + Sluice Room + Clean Linen Store (1-way dirty/clean flow, TT 18/2009), KA-106E Clean Store,
+       KA-KD-LINK ER Transfer Corridor (O2/VAC/AIR overhead pipes, ZVB, handrails, stretcher, O2 tanks),
+       KA-107N 1F Doctor Duty & On-Call Rest, KA-108E1 Sterilization Room, KA-108E2 Rehab/PT, KA-108W IV Store,
+       KA-108-HALL 1F K-C Link Lobby (slab cleanly above B1 top -0.175m), plus non-blocking Core 1F micro-infra
+       in LOC02/P.102/HALL/LOC04 (zero edits inside locked Bed 4 alcove per DEC-V361-CH01-01).
+     * 2F (+4.00m, Khoa Nội Tổng hợp / Khu B): Enhanced P.201-P.203 & South Stretcher Corridor, partitioned & furnished
+       4 new 4-bed wards P.204-P.207 (with curtains, textiles, headwalls, vitals charts, wash stations, call domes),
+       KA-2F-NS 2F Nurse Station (L-counter, 16-ward Nurse Call Master Panel, Ward Duty Roster, double-locked Poison A-B
+       Medicine Cupboard, 12-slot chart rack, injection cart, ECG, vaccine fridge), KA-2F-Proc 2F Procedure Room,
+       KA-2F-LightGallery, KA-2F-Util (2F WC + Sluice + Clean Linen), KA-2F-DocOffice (3 desks + 4-bay X-ray viewbox),
+       KA-2F-KCLink, and KA-2F-NurseOnCall flanking LOC06 (zero structural voids).
+     * 3F (+8.00m, Core 03 §3.1): KA-301 Clinical Briefing & X-Ray Consultation Hall (dual 4-bay X-ray viewboxes,
+       presidium tables, podium, benches) + Dept Chief Office + 3F Foyer, KA-302 1987-1999 Medical Records Archive
+       (8 double-sided racks, banker boxes, clean wooden reading desk, step-ladder, R spilled files),
+       KA-303 Doctors On-Call Dorm (enclosed south partition + 4 duty cots) + 3F Staff WC + Reserve Equip Store + Gallery.
+     * B1 (-3.40m): LOC09 Main B1 Medical Gas ZVB riser + sub-dist panel + exhaust fan + twin-spot emergency lights +
+       enamel plaque; LOC10 Morgue handwash sink + soap/towel + yellow pedal bin + elbow sanitizer/gloves + exhaust fan +
+       emergency light (clear of AP09/ColdBank/Autopsy/CHAR007); LOC11 emergency light & exhaust fan.
+
+3. 3D ASSETS, PRINTS & 3-TIER SCIENTIFIC LIBRARY INTEGRITY (WORLD-MAINBLOCK-Q01)
+   - 2 new Blender 4.5 Cycles PBR Kits (tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py):
+     * CTCC_REAL_MainBlockClinical.fbx (16,618 tris, 10 sub-assets, 5 paired B/R 2048² maps CAMPUS2_RealMainClin_*)
+     * CTCC_REAL_MainBlockInfra.fbx (7,098 tris, 12 sub-assets, 5 paired B/R 2048² maps CAMPUS2_RealMainInfra_*)
+     * 2 source .blend files in ArtSource/Blender/CampusV2/
+   - Vietnamese Clinical Prints & Signage (tools/bake_mainblock_clinical_prints.py, 100% AR03 original):
+     * labels_mainblock_clinical_atlas.png (2048², 4x4 = 16 clinical prints/charts/X-ray films)
+     * poster_anaphylaxis_1999.png, poster_ka_floor_escape.png, poster_lift_rules.png
+     * 27 enamel room plaques Prototype/Assets/CTCC/Art/Textures/Sign_AnSinh_KA_*.png
+   - Unity HospitalPropLibraryBuilder.VerifyLibraryIntegrity():
+     PASS items=266/266 presets=12/12 subFolders=36 thumbs=278/278 missingMeshes=0 missingMaterials=0 invalidBounds=0
+   - python tools/hospital_library_tool.py validate:
+     LIBRARY VALIDATE PASS: 266 items (266/266 3-tier Prefabs, 266/266 measured, 1,107,843 tris) |
+     12/12 room presets (added PRESET-INJECTION-ROOM & PRESET-SLUICE-UTILITY) | 278/278 3D thumbnails |
+     221/221 FBX+.blend+.py 100% traced (0 orphans).
+
+4. SCENE GENERATION, TCVN DIMENSIONS & WINDOWS REGRESSION QA (WORLD-MAINBLOCK-Q02)
+   - VerifyHospitalDimensions:      PASS (passed=72, failed=0; 100% locked LOC01-LOC12 & TCVN widths preserved)
+   - VerifyHospitalInteriorDetails: PASS (assets=15, fixed=47, B=32, solidColliders=17; P.102 6 beds, 1.20m/2.80m, 18/18 floor samples R & B)
+   - Dual GI LightProbes:           PASS (okR=True 180.4s 649 probes, okB=True 158.0s 649 probes; +91 probes across 4 K-A levels)
+   - Multi-Scene Occlusion Bake:    PASS (success=True, loadedScenes=9; 6,164 paired finishes, 2,812 static objects)
+   - Audio Importers:               PASS (CTCC_AUDIO_IMPORTERS checked=240 updated=0)
+   - Greybox / WQ03 / Routes:       PASS (CTCC_GREYBOX_PASS, CTCC_WQ03_PASS; AP00-13, S1/S2/S3, E05b, Bed 4 alcove pure, Save v7, 143/143 DEC-VO-01)
+   - verify_windows.ps1 (Medium D3D12 1080p): RESULT=PASS (49/49 QA regression groups, 0 regressions)
+
+5. 1080p MULTI-LEVEL R/B/N VISUAL INSPECTION (WORLD-MAINBLOCK-Q03)
+   - Captured 63 stills at 1920x1080 High D3D12 across 26 Main Block K-A viewpoints (1F, 2F, 3F, B1; B 2005, R 2012, Neutral N).
+   - Round 1 -> Round 2 visual audit caught and verified 100% fixed all 8 defects:
+     1) Aligned LIB-ARCH-027 HandrailBay (+Z lengthwise orientation) flush to all corridor walls (KA-KD-LINK, KA-108-HALL, 2F South/North).
+     2) Scoped RenderBudgetBucket.Emergency strictly to locked LOC04 (z <= 22.3, x in [-1.2..9.2]) so KA-KD-LINK & 1F North render 100% lit/populated.
+     3) Rebuilt MedGasZoneValveBox (LIB-MEP-034) in Blender Cycles so recessed green/blue/yellow ball valves & gauges gleam inside red bezel with copper pipes routed cleanly behind the upper pressure alarm panel.
+     4) Sealed KA-103W Sluice west corner partition wall cleanly with doorway frame.
+     5) Enclosed KA-303 3F Doctors On-Call Dorm south partition wall with doorway.
+     6) Replaced multi-part ArchiveEquipment in KA-302 reading desk with clean wooden desk + chair + tray (removed stray pipe valve cylinder).
+     7) Added subtle Layer R moonlight fill across newly partitioned K-A annexes so 2012 abandoned rooms read with moody chiaroscuro.
+     8) Refined P.205 curtain & LOC10 camera framing + renamed LIB-ADMN-030 accurately to single iron/wood staff duty cot.
+   - Permanent 1080p Evidence Boards:
+     * docs/campus/evidence/mainblock-ka-1f-clinical-rbn.jpg
+     * docs/campus/evidence/mainblock-ka-2f-wards-ns-rbn.jpg
+     * docs/campus/evidence/mainblock-ka-3f-b1-infra-rbn.jpg
+
+6. 1080p MEDIUM D3D12 PERFORMANCE BENCHMARK (WORLD-MAINBLOCK-Q04)
+   - Hardware: Intel Core Ultra 7 155H / Intel Arc integrated GPU / 15,868 MiB RAM / Direct3D 12
+   - Settings: 1920x1080, Medium, render_scale=1.0, vsync=0, gi_mode=dual-probes, ablation=none, 5 additive zones
+   - Route assertion: passed=True (frames=3,587, exit=0)
+   - Overall telemetry:
+     * wall_ms:    p50 = 17.10 ms (58.5 FPS) | mean = 16.42 ms (60.9 FPS) | p95 = 20.12 ms
+     * gpu_ms:     p50 = 16.91 ms            | mean = 16.20 ms            | p95 = 19.95 ms
+     * main_ms:    p50 =  4.43 ms            | render_ms: p50 = 1.77 ms
+     * draws:      p50 = 767                 | setpass: p50 = 123         | tris: p50 = 523k
+     * system_mem: p50 = 3.09 GiB (3,160 MiB)| unity_mem: p50 = 412 MiB
+   - Key CH01 stage performance:
+     * approach-R (exterior gate approach): 17.18 ms (58.2 FPS) | approach-return-R: 15.24 ms (65.6 FPS)
+     * hall-B (1F corridor with new O2/ZVB): 16.59 ms (60.3 FPS)
+     * enter-room / submit-F101-B (LOC03):  13.61-13.84 ms (72.3-73.5 FPS)
+     * emergency-R-torch (LOC04 scoped):    14.71 ms (68.0 FPS)
+     * store-R-torch / take-E11 (LOC03):    10.27-11.83 ms (84.5-97.4 FPS)
+
+7. OPEN HUMAN GATES (UNCHANGED)
+   - TASK010 (0/6 human playtests), TASK026-028 (0/3 expert/native reviews), TASK009-B (live VO recording),
+     DEC-V36-CH01-02 & DEC-CH01-F101-ROUND-01 (pending owner approval).

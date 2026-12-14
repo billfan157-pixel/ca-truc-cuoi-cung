@@ -408,7 +408,13 @@ namespace CTCC.Editor
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
 
-            Debug.Log($"CTCC_PROP_LIBRARY_BUILD items={catalog.entries.Count} presets={catalog.roomPresets.Count} categories=8 subFolders=35 asset={HospitalPropLibraryAsset.AssetPath}");
+            var subFolders = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            for (int i = 0; i < catalog.entries.Count; i++)
+                subFolders.Add(catalog.entries[i].subFamilyFolder);
+            for (int p = 0; p < catalog.roomPresets.Count; p++)
+                subFolders.Add(catalog.roomPresets[p].subFamilyFolder);
+
+            Debug.Log($"CTCC_PROP_LIBRARY_BUILD items={catalog.entries.Count} presets={catalog.roomPresets.Count} categories=8 subFolders={subFolders.Count} asset={HospitalPropLibraryAsset.AssetPath}");
 
             // Export Unity-measured dimensions & triangle counts so tools/hospital_library_tool.py merges real bounds!
             var metricsPath = Path.Combine(RepoRootAbs(), "output", "hospital-realism-20261207", "library-unity-metrics.json");
@@ -435,7 +441,7 @@ namespace CTCC.Editor
             VerifyLibraryIntegrity();
         }
 
-        [MenuItem("CTCC/Library/Render 3D Preview Thumbnails (238 PNGs)")]
+        [MenuItem("CTCC/Library/Render 3D Preview Thumbnails")]
         public static void RenderAllThumbnailsMenu()
         {
             var catalog = AssetDatabase.LoadAssetAtPath<HospitalPropLibraryAsset>(HospitalPropLibraryAsset.AssetPath);
@@ -530,7 +536,23 @@ namespace CTCC.Editor
                         RenderTexture.active = rt;
                         tex.ReadPixels(new Rect(0, 0, size, size), 0, 0);
                         tex.Apply();
-                        File.WriteAllBytes(Path.Combine(outDir, outName + ".png"), tex.EncodeToPNG());
+                        var pngBytes = tex.EncodeToPNG();
+                        string dstPath = Path.Combine(outDir, outName + ".png");
+                        string tmpPath = dstPath + ".tmp";
+                        for (int attempt = 0; attempt < 5; attempt++)
+                        {
+                            try
+                            {
+                                File.WriteAllBytes(tmpPath, pngBytes);
+                                if (File.Exists(dstPath)) File.Delete(dstPath);
+                                File.Move(tmpPath, dstPath);
+                                break;
+                            }
+                            catch (IOException) when (attempt < 4)
+                            {
+                                System.Threading.Thread.Sleep(80 * (attempt + 1));
+                            }
+                        }
                         rendered++;
                     }
                     finally
@@ -626,9 +648,13 @@ namespace CTCC.Editor
                     $"CTCC_PROP_LIBRARY_VERIFY FAIL missingPrefabs={missingPrefabs} missingMeshes={missingMeshes} missingMaterials={missingMaterials} invalidBounds={invalidBounds} badPresets={badPresets}");
             }
 
+            var verifySubFolders = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            for (int i = 0; i < catalog.entries.Count; i++) verifySubFolders.Add(catalog.entries[i].subFamilyFolder);
+            for (int p = 0; p < catalog.roomPresets.Count; p++) verifySubFolders.Add(catalog.roomPresets[p].subFamilyFolder);
+
             Debug.Log(
                 $"CTCC_PROP_LIBRARY_VERIFY PASS items={catalog.entries.Count}/{catalog.entries.Count} " +
-                $"presets={catalog.roomPresets.Count}/{catalog.roomPresets.Count} subFolders=35 " +
+                $"presets={catalog.roomPresets.Count}/{catalog.roomPresets.Count} subFolders={verifySubFolders.Count} " +
                 $"thumbs={catalog.entries.Count + catalog.roomPresets.Count - missingThumbs}/{catalog.entries.Count + catalog.roomPresets.Count} " +
                 $"missingMeshes=0 missingMaterials=0 invalidBounds=0");
         }

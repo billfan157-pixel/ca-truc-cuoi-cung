@@ -59,6 +59,8 @@ namespace CTCC
         private Image fade, cueBacking, promptBacking, modalBackdrop, panelBg, reticleImg, toastBacking, chapterBacking;
         private Text place, task, prompt, cue, help, toastTitle, toastBody, chapterEyebrow, chapterTitle;
         private CanvasGroup cueGroup;
+        private CanvasGroup trailingThought;
+        private float thoughtFadeInEnd, thoughtFadeOutEnd;
         private SubtitleStyle cueStyle;
         private Action dismiss;
         private Action onCloseExtra;
@@ -280,13 +282,36 @@ namespace CTCC
             else
             {
                 cueRoot.sizeDelta = new Vector2(1080f, 70f);
-                cueRoot.anchoredPosition = cueStyle == SubtitleStyle.SilentThought ? new Vector2(0f, -22f) : Vector2.zero;
+                cueRoot.anchoredPosition = cueStyle == SubtitleStyle.SilentThought ? new Vector2(0f, -22f) :
+                    trailingThought != null && trailingThought.gameObject.activeSelf ? new Vector2(0f, 58f) : Vector2.zero;
             }
         }
 
         /// <summary>Core v3.6.2 DEC-VO-01 SilentThoughtSubtitle: italic #F4F1E8, soft WCAG AA scrim #101414 (0.56 / 0.80), duration scale.</summary>
         public void SilentThought(string text, float seconds) =>
             CaptionStyled(text, seconds, true, false, SubtitleStyle.SilentThought);
+
+        // A fast return from 101 can reach the PA trigger during the EX01 reading time.
+        // Keep the existing line in place, with its original clock, below the PA caption.
+        internal void PreserveThoughtForPa()
+        {
+            if (!IsReadingThought) return;
+            if (trailingThought == null)
+            {
+                trailingThought = Instantiate(cueGroup, hud, false);
+                trailingThought.name = "CH01 · Remaining thought";
+            }
+            Text copy = trailingThought.GetComponentInChildren<Text>(true);
+            copy.text = cue.text;
+            copy.fontSize = cue.fontSize;
+            copy.color = cue.color;
+            trailingThought.GetComponent<Image>().color = cueBacking.color;
+            trailingThought.alpha = cueGroup.alpha;
+            thoughtFadeInEnd = cueFadeInEnd;
+            thoughtFadeOutEnd = cueHideAt;
+            trailingThought.gameObject.SetActive(true);
+            cueBacking.gameObject.SetActive(false);
+        }
 
         internal void ClearCaption(string text)
         {
@@ -295,6 +320,7 @@ namespace CTCC
 
         internal void ClearTransientMessages()
         {
+            if (trailingThought != null) trailingThought.gameObject.SetActive(false);
             cueUntil = 0f;
             cueHideAt = 0f;
             toastUntil = 0f;
@@ -303,6 +329,9 @@ namespace CTCC
             if (toastBacking != null) toastBacking.gameObject.SetActive(false);
             if (chapterBacking != null) chapterBacking.gameObject.SetActive(false);
         }
+
+        internal bool IsReadingThought => cueStyle == SubtitleStyle.SilentThought && cueBacking != null &&
+            cueBacking.gameObject.activeInHierarchy && UiNow < cueHideAt;
 
         internal bool IsShowingCaption(string text) =>
             cueBacking != null && cueBacking.gameObject.activeSelf && cue != null && cue.text == text;
@@ -502,6 +531,12 @@ namespace CTCC
         private void Update()
         {
             float now = UiNow;
+            if (trailingThought != null && trailingThought.gameObject.activeSelf)
+            {
+                if (now >= thoughtFadeOutEnd) trailingThought.gameObject.SetActive(false);
+                else trailingThought.alpha = Mathf.Clamp01(Mathf.Min(1f - (thoughtFadeInEnd - now) / .35f,
+                    (thoughtFadeOutEnd - now) / .6f));
+            }
             if (cueBacking != null && cueBacking.gameObject.activeSelf)
             {
                 if (cueStyle == SubtitleStyle.SilentThought && cueGroup != null)
@@ -527,6 +562,7 @@ namespace CTCC
         internal void HandleNavigation(Keyboard k)
         {
             if (k == null) return;
+            if (NavigateReview(k)) return;
             if (HandleNotebookInput(k)) return;
             if (k.escapeKey.wasPressedThisFrame)
             {

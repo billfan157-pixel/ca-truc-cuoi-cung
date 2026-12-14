@@ -29,9 +29,10 @@ namespace CTCC.Editor
             HospitalSurf("PlasterB", "PlasterB", bump: 0.24f, ao: 0.72f, macro: 0.15f, macroScale: 0.22f, risingDamp: 0.09f, ceilGrime: 0.12f, floorWear: 0f, microGrain: 0.09f);
             HospitalSurf("DadoR", "DadoR", bump: 0.34f, ao: 0.82f, macro: 0.26f, macroScale: 0.26f, risingDamp: 0.38f, ceilGrime: 0.10f, floorWear: 0f, microGrain: 0.10f);
             HospitalSurf("DadoB", "DadoB", bump: 0.22f, ao: 0.70f, macro: 0.13f, macroScale: 0.24f, risingDamp: 0.11f, ceilGrime: 0.04f, floorWear: 0f, microGrain: 0.07f);
-            HospitalSurf("FloorR", "FloorR", bump: 0.72f, ao: 0.88f, macro: 0.24f, macroScale: 0.28f, risingDamp: 0f, ceilGrime: 0f, floorWear: 0.28f, microGrain: 0.09f);
-            HospitalSurf("FloorB", "FloorB", bump: 0.56f, ao: 0.78f, macro: 0.14f, macroScale: 0.26f, risingDamp: 0f, ceilGrime: 0f, floorWear: 0.20f, microGrain: 0.06f);
+            HospitalSurf("FloorR", "FloorR", bump: 0.72f, ao: 0.88f, macro: 0.24f, macroScale: 0.28f, risingDamp: 0f, ceilGrime: 0f, floorWear: 0.24f, microGrain: 0.09f, tileCells: 8f);
+            HospitalSurf("FloorB", "FloorB", bump: 0.56f, ao: 0.78f, macro: 0.14f, macroScale: 0.26f, risingDamp: 0f, ceilGrime: 0f, floorWear: 0.17f, microGrain: 0.06f, tileCells: 8f);
             if (art && multiScene) PrepareChapterOneDetailMaterials();
+            if (art && multiScene) PrepareCloseupMaterials();
             // Authentic Vietnamese cast-in-place architectural concrete trim (replaces oversized spotted Dalmatian terrazzo!)
             Lit("BaseTrim", 0.92f, 0.93f, 0.90f, maps: "ExteriorConcreteR", tint: true, bump: 0.42f, ao: 0.78f);
 
@@ -86,6 +87,10 @@ namespace CTCC.Editor
             WetSurfaceMat("ConcretePavingR", "ConcretePavingR", new Color(0.94f, 0.96f, 0.94f), bump: 0.56f, ao: 0.84f,
                 smooth: 0.58f, wetScale: 0.95f, puddles: 0.38f, puddleSmooth: 0.91f, wetDarken: 0.72f, macro: 0.22f, ripple: 0.52f);
             HospitalSurf("ConcretePavingB", "ConcretePavingB", bump: 0.44f, ao: 0.74f, macro: 0.14f, macroScale: 0.20f, risingDamp: 0f, ceilGrime: 0f, floorWear: 0.10f, microGrain: 0.05f);
+            // DEC-WORLD-09 Vietnamese Municipal 40x40cm Terrazzo Sidewalk Pavers (R 2012 rain-damp mossy <-> B 2005 clean)
+            WetSurfaceMat("SidewalkTileR", "SidewalkTileR", new Color(0.94f, 0.96f, 0.94f), bump: 0.60f, ao: 0.86f,
+                smooth: 0.54f, wetScale: 0.90f, puddles: 0.34f, puddleSmooth: 0.90f, wetDarken: 0.74f, macro: 0.22f, ripple: 0.46f);
+            HospitalSurf("SidewalkTileB", "SidewalkTileB", bump: 0.46f, ao: 0.76f, macro: 0.14f, macroScale: 0.22f, risingDamp: 0f, ceilGrime: 0f, floorWear: 0.08f, microGrain: 0.05f);
             Lit("BrickInfill2004", 1f, 1f, 1f, maps: "BrickInfill2004", bump: 0.82f, ao: 0.86f);
             Lit("WeatheredBrick", 1f, 1f, 1f, maps: "WeatheredBrick", bump: 0.78f, ao: 0.85f);
             Lit("TerrazzoBench", 1f, 1f, 1f, maps: "TerrazzoBench", bump: 0.38f, ao: 0.76f);
@@ -182,6 +187,71 @@ namespace CTCC.Editor
             Mat("WarmGlow").SetColor("_EmissionColor", new Color(1.0f, 0.78f, 0.42f) * 2.8f);
             Mat("WarmGlow").EnableKeyword("_EMISSION");
             EditorUtility.SetDirty(Mat("WarmGlow"));
+
+            // DEC-WORLD-09 Neighborhood Lived-in Emissive Window & Shop Glow Materials (Paired B 2005 lively <-> R 2012 late-night sparse!)
+            Lit("UrbanWinWarmB", 0.96f, 0.80f, 0.48f, smooth: 0.76f);
+            Mat("UrbanWinWarmB").SetColor("_EmissionColor", new Color(1.0f, 0.76f, 0.38f) * 2.55f);
+            Mat("UrbanWinWarmB").EnableKeyword("_EMISSION");
+            EditorUtility.SetDirty(Mat("UrbanWinWarmB"));
+
+            Lit("UrbanWinWarmR", 0.74f, 0.56f, 0.32f, smooth: 0.76f);
+            Mat("UrbanWinWarmR").SetColor("_EmissionColor", new Color(0.96f, 0.66f, 0.30f) * 1.35f);
+            Mat("UrbanWinWarmR").EnableKeyword("_EMISSION");
+            EditorUtility.SetDirty(Mat("UrbanWinWarmR"));
+
+            Lit("UrbanWinNightB", 0.88f, 0.95f, 0.84f, smooth: 0.76f);
+            Mat("UrbanWinNightB").SetColor("_EmissionColor", new Color(0.78f, 0.94f, 0.82f) * 1.95f);
+            Mat("UrbanWinNightB").EnableKeyword("_EMISSION");
+            EditorUtility.SetDirty(Mat("UrbanWinNightB"));
+
+            Lit("UrbanWinNightR", 0.06f, 0.09f, 0.115f, metal: 0.18f, smooth: 0.84f);
+            Mat("UrbanWinNightR").SetColor("_EmissionColor", new Color(0.05f, 0.085f, 0.12f) * 0.55f);
+            Mat("UrbanWinNightR").EnableKeyword("_EMISSION");
+            EditorUtility.SetDirty(Mat("UrbanWinNightR"));
+
+            Lit("UrbanShopGlowB", 1.0f, 0.86f, 0.56f, smooth: 0.74f);
+            Mat("UrbanShopGlowB").SetColor("_EmissionColor", new Color(1.0f, 0.82f, 0.48f) * 2.95f);
+            Mat("UrbanShopGlowB").EnableKeyword("_EMISSION");
+            EditorUtility.SetDirty(Mat("UrbanShopGlowB"));
+
+            Lit("UrbanShopGlowR", 0.52f, 0.40f, 0.24f, smooth: 0.68f);
+            Mat("UrbanShopGlowR").SetColor("_EmissionColor", new Color(0.95f, 0.68f, 0.32f) * 1.05f);
+            Mat("UrbanShopGlowR").EnableKeyword("_EMISSION");
+            EditorUtility.SetDirty(Mat("UrbanShopGlowR"));
+
+            // QCVN 41:2012/BGTVT Thermoplastic Road Paint Materials (URP/Lit Alpha Cutout — zero reflection box ghosting, zero transparent overdraw!)
+            void RoadPaintMat(string key, string normalKey, float cutoff = 0.28f, float smooth = 0.34f)
+            {
+                var mat = MaterialAsset("RoadPaint_" + key, Shader.Find("Universal Render Pipeline/Lit"));
+                mat.SetFloat("_Surface", 0f);   // Opaque + AlphaTest Cutout!
+                mat.SetFloat("_Blend", 0f);
+                mat.SetFloat("_AlphaClip", 1f);
+                mat.SetFloat("_Cutoff", cutoff);
+                mat.SetFloat("_SrcBlend", (float)UnityEngine.Rendering.BlendMode.One);
+                mat.SetFloat("_DstBlend", (float)UnityEngine.Rendering.BlendMode.Zero);
+                mat.SetFloat("_ZWrite", 1f);
+                mat.SetFloat("_Cull", 2f);
+                mat.SetOverrideTag("RenderType", "TransparentCutout");
+                mat.SetColor("_BaseColor", new Color(0.88f, 0.87f, 0.84f, 1.0f));
+                mat.SetFloat("_Metallic", 0f);
+                mat.SetFloat("_Smoothness", smooth);
+                mat.DisableKeyword("_SURFACE_TYPE_TRANSPARENT");
+                mat.EnableKeyword("_ALPHATEST_ON");
+                mat.renderQueue = (int)UnityEngine.Rendering.RenderQueue.AlphaTest;
+                var bt = Tex(key);
+                if (bt != null) mat.SetTexture("_BaseMap", bt);
+                if (!string.IsNullOrEmpty(normalKey) && File.Exists(Maps + normalKey + ".png"))
+                {
+                    mat.SetTexture("_BumpMap", Tex(normalKey));
+                    mat.SetFloat("_BumpScale", 0.35f);
+                    mat.EnableKeyword("_NORMALMAP");
+                }
+                EditorUtility.SetDirty(mat);
+            }
+            RoadPaintMat("RoadLaneCenter", "RoadLaneCenter_Normal", 0.25f, 0.34f);
+            RoadPaintMat("RoadZebraCrosswalk", "RoadZebraCrosswalk_Normal", 0.28f, 0.32f);
+            RoadPaintMat("RoadSpeedBumpYellow", "RoadSpeedBumpYellow_Normal", 0.28f, 0.36f);
+            RoadPaintMat("RoadIntersectionStop", "RoadIntersectionStop_Normal", 0.28f, 0.34f);
 
             // LOC02 Reception Hero Blender 4.5 Cycles-Baked PBR Materials (Paired B 2005 <-> R 2012)
             // DEC-V39: Close-interaction hero surfaces (<1.0 m) upgraded to CTCC/CloseUpHeroPBR with distance-attenuated micro-detail!
@@ -320,6 +390,14 @@ namespace CTCC.Editor
             HeroAtlasMat("CAMPUS_Shophouse", hasR: true, bump: 0.80f, ao: 0.90f);
             HeroAtlasMat("CAMPUS_Planter", hasR: true, bump: 0.84f, ao: 0.92f);
             HeroAtlasMat("CAMPUS_Bollard", hasR: true, bump: 0.76f, ao: 0.90f);
+            // DEC-WORLD-09 Surrounding Vietnamese Neighborhood 7 Cycles-Baked PBR Atlases (Paired B 2005 <-> R 2012)
+            HeroAtlasMat("URBAN_TubeHouse", hasR: true, bump: 0.80f, ao: 0.90f);
+            HeroAtlasMat("URBAN_CornerHouse", hasR: true, bump: 0.78f, ao: 0.90f);
+            HeroAtlasMat("URBAN_TileHouse", hasR: true, bump: 0.84f, ao: 0.90f);
+            HeroAtlasMat("URBAN_Collective", hasR: true, bump: 0.82f, ao: 0.90f);
+            HeroAtlasMat("URBAN_BusShelter", hasR: true, bump: 0.72f, ao: 0.88f);
+            HeroAtlasMat("URBAN_StreetProps", hasR: true, bump: 0.76f, ao: 0.90f);
+            HeroAtlasMat("URBAN_Vehicles", hasR: true, bump: 0.72f, ao: 0.90f);
             HeroAtlasMat("LOC02_InfoCabinet", hasR: true, bump: 0.68f, ao: 0.90f);
             HeroAtlasMat("LOC04_CeilingArch", hasR: true, bump: 0.82f, ao: 0.90f);
             HeroAtlasMat("LOC04_ServiceDoor", hasR: true, bump: 0.82f, ao: 0.92f);
@@ -379,6 +457,15 @@ namespace CTCC.Editor
             CloseUpHeroAtlasMat("CAMPUS2_RealAdmin", hasR: true, microProfile: 0, microStrength: 0.34f, microScale: 64f, bump: 0.82f, ao: 0.92f, inkSpec: 0.14f);
             CloseUpHeroAtlasMat("CAMPUS2_RealService", hasR: true, microProfile: 2, microStrength: 0.32f, microScale: 70f, bump: 0.84f, ao: 0.92f, inkSpec: 0.12f);
             CloseUpHeroAtlasMat("CAMPUS2_RealMedStd", hasR: true, microProfile: 2, microStrength: 0.28f, microScale: 74f, bump: 0.80f, ao: 0.92f, inkSpec: 0.14f);
+            // DEC-WORLD-11 Main Block K-A Real Hospital Clinical & Infrastructure Kits (22 sub-assets, 2048 Cycles PBR B<->R)
+            CloseUpHeroAtlasMat("CAMPUS2_RealMainClin", hasR: true, microProfile: 2, microStrength: 0.28f, microScale: 74f, bump: 0.80f, ao: 0.92f, inkSpec: 0.14f);
+            CloseUpHeroAtlasMat("CAMPUS2_RealMainInfra", hasR: true, microProfile: 2, microStrength: 0.30f, microScale: 72f, bump: 0.82f, ao: 0.92f, inkSpec: 0.14f);
+            // DEC-WORLD-12 Hospital Building Architectural Integrity & Construction Upgrade Kit (8 sub-assets, 2048 Cycles PBR B<->R)
+            CloseUpHeroAtlasMat("CAMPUS2_RealArchKit", hasR: true, microProfile: 2, microStrength: 0.30f, microScale: 68f, bump: 0.82f, ao: 0.92f, inkSpec: 0.12f);
+            // DEC-WORLD-13 Vietnamese 2005 Hospital Identity Kits (24 sub-assets across 3 atlases, 2048 Cycles PBR B<->R)
+            CloseUpHeroAtlasMat("CAMPUS2_RealVN2005Ward", hasR: true, microProfile: 0, microStrength: 0.30f, microScale: 68f, bump: 0.80f, ao: 0.92f, inkSpec: 0.12f);
+            CloseUpHeroAtlasMat("CAMPUS2_RealVN2005Office", hasR: true, microProfile: 2, microStrength: 0.28f, microScale: 72f, bump: 0.80f, ao: 0.92f, inkSpec: 0.14f);
+            CloseUpHeroAtlasMat("CAMPUS2_RealVN2005Arch", hasR: true, microProfile: 2, microStrength: 0.28f, microScale: 70f, bump: 0.80f, ao: 0.92f, inkSpec: 0.14f);
             foreach (string intAsset in new[]
             {
                 "WashSink", "SoapAndTowel", "PedalBin", "WaterStation", "OverbedTable", "BedsideThings",
@@ -517,7 +604,12 @@ namespace CTCC.Editor
             MakeSkinMat("LanSkin", "LanSkin", sss: 0.44f, backScatter: 0.18f, spec: 0.50f, detailScale: 0.32f, bump: 0.72f);
             MakeSkinMat("AnSkin", "AnSkin", sss: 0.62f, backScatter: 0.28f, spec: 0.62f, detailScale: 0.24f, bump: 0.62f);
             MakeSkinMat("GatekeeperSkin", "GatekeeperSkin", sss: 0.03f, backScatter: 0.01f, spec: 0.08f, detailScale: 0.45f, bump: 0.95f);
-            MakeSkinMat("MinhHandSkin", "MinhHandSkin", sss: 0.48f, backScatter: 0.16f, spec: 0.46f, detailScale: 0.38f, bump: 0.78f);
+            var minhSkin = MakeSkinMat("MinhHandSkin", "MinhHandSkin", sss: 0.52f, backScatter: 0.22f, spec: 0.58f, detailScale: 0.36f, bump: 0.92f);
+            if (minhSkin != null && minhSkin.HasProperty("_DetailTiling"))
+            {
+                minhSkin.SetFloat("_DetailTiling", 24.0f);
+                EditorUtility.SetDirty(minhSkin);
+            }
 
             // Anatomical Eyes (Cornea IOR 1.376 parallax refraction + anterior chamber caustics + wet tear-film catchlight)
             if (dhEyeShader != null && art)
@@ -572,11 +664,12 @@ namespace CTCC.Editor
 
             // Cloth-Simulated Garments (Charlie microfiber sheen + close-range woven poplin detail)
             MakeFabricMat("NurseBlouse", "NurseBlouse", new Color(.94f, .94f, .92f), sheen: 0.16f, bump: 0.91f, tile: 1.6f);
+            if (art) SetLanPortraitMaterials(Mat("LanSkin"), Mat("LanEye"), Mat("LanEyelash"));
             MakeFabricMat("NurseTrim", null, new Color(0.56f, 0.72f, 0.74f, 1f), sheen: 0.22f, bump: 0.40f, tile: 1.0f);
             MakeFabricMat("DarkTrouser", "DarkTrouser", Color.white, sheen: 0.22f, bump: 0.82f, tile: 1.5f);
             MakeFabricMat("CharredBlouse", "CharredBlouse", Color.white, sheen: 0.12f, bump: 1.05f, tile: 1.4f);
             MakeFabricMat("AnCotton", "AnCotton", Color.white, sheen: 0.28f, bump: 0.65f, tile: 1.4f);
-            MakeFabricMat("MinhSleeve", "MinhSleeve", Color.white, sheen: 0.22f, bump: 0.88f, tile: 1.0f);
+            MakeFabricMat("MinhSleeve", "MinhSleeve", Color.white, sheen: 0.28f, bump: 0.98f, tile: 1.0f);
 
             // DEC-V39 Close-Up Signing Tools (2005 Vietnamese Ballpoint Pen & Hospital Rubber Stamp)
             var closeUpPropShader = art ? (Shader.Find("CTCC/CloseUpHeroPBR") ?? Shader.Find("Universal Render Pipeline/Lit")) : Shader.Find("Universal Render Pipeline/Lit");
@@ -607,6 +700,10 @@ namespace CTCC.Editor
             MakeCloseUpPropMat("StampWood", new Color(0.30f, 0.15f, 0.085f, 1f), 0.0f, 0.56f, 0, 0.44f, 78f);
             MakeCloseUpPropMat("StampBrass", new Color(0.74f, 0.58f, 0.32f, 1f), 0.86f, 0.68f, 3, 0.36f, 105f);
             MakeCloseUpPropMat("StampRubber", new Color(0.46f, 0.085f, 0.080f, 1f), 0.0f, 0.38f, 2, 0.40f, 95f);
+            // DEC-V48-MINH-HANDS-AAA-01: Vintage brushed-steel & stitched espresso leather dress watch (Left wrist)
+            MakeCloseUpPropMat("MinhWatchSteel", new Color(0.76f, 0.78f, 0.80f, 1f), 0.92f, 0.78f, 3, 0.30f, 128f);
+            MakeCloseUpPropMat("MinhWatchLeather", new Color(0.20f, 0.115f, 0.072f, 1f), 0.0f, 0.42f, 0, 0.44f, 96f);
+            MakeCloseUpPropMat("MinhWatchDial", new Color(0.085f, 0.105f, 0.138f, 1f), 0.14f, 0.86f, 2, 0.14f, 110f);
 
             // Clinical Footwear, ID Badge, Hair Clip & Watch Trim
             Lit("ClinicalShoe", 1f, 1f, 1f, maps: "ClinicalShoe", bump: 0.52f, ao: 0.78f);
@@ -767,7 +864,9 @@ namespace CTCC.Editor
                     "Sign_PZ04_ScheduleBoard", "Sign_PZ04_WardStatusBoard", "Sign_HospitalBulletin",
                     "Doc_Ch05_PostedMap2005", "Doc_Ch05_AsBuilt2004_E05",
                     "Sign_Shop_1", "Sign_Shop_2", "Sign_Shop_3", "Sign_Shop_4",
-                    "Sign_Shop_5", "Sign_Shop_6", "Sign_Shop_7", "Sign_Shop_8"
+                    "Sign_Shop_5", "Sign_Shop_6", "Sign_Shop_7", "Sign_Shop_8",
+                    "Sign_Shop_9", "Sign_Shop_10", "Sign_Shop_11", "Sign_Shop_12",
+                    "Sign_Shop_13", "Sign_Shop_14", "Sign_Shop_15", "Sign_Shop_16"
                 })
                 {
                     var m = Lit(name, 1f, 1f, 1f, smooth: name is "Room101" or "Welcome" or "Emergency" or "Sign_HospitalGate" or "Sign_ReceptionWindow" or "Sign_NursingAlcove" or "Sign_MainArch" or "Sign_KB_Outpatient" or "Sign_KC_Inpatient" or "Sign_CampusMap" ? 0.42f : 0.14f, twoSided: true);
@@ -903,7 +1002,8 @@ namespace CTCC.Editor
                 || fileName.StartsWith("CAMPUS_Ambulance", StringComparison.Ordinal)
                 || fileName.StartsWith("CAMPUS_Shophouse", StringComparison.Ordinal)
                 || fileName.StartsWith("CAMPUS2_Real", StringComparison.Ordinal)
-                || fileName.StartsWith("CAMPUS2_Int", StringComparison.Ordinal);
+                || fileName.StartsWith("CAMPUS2_Int", StringComparison.Ordinal)
+                || fileName.StartsWith("URBAN_", StringComparison.Ordinal);
         }
 
         private void ConfigureAssetImporters()
@@ -955,7 +1055,7 @@ namespace CTCC.Editor
                                           fileName.StartsWith("CH01_WetEntryTracks", StringComparison.Ordinal) ||
                                           fileName.StartsWith("CH01_RustBracketDrip", StringComparison.Ordinal) ||
                                           fileName.StartsWith("CH01_CeilingLeakStain", StringComparison.Ordinal);
-                bool clampedAtlas = leafOrHairAlpha || textBearing || family is "LanSkin" or "AnSkin" or "GatekeeperSkin" or "MinhHandSkin" or "MinhSleeve"
+                bool clampedAtlas = leafOrHairAlpha || textBearing || family is "Interior" or "LanSkin" or "AnSkin" or "GatekeeperSkin" or "MinhHandSkin" or "MinhSleeve"
                     or "LanEye" or "GatekeeperEye" or "LanTeeth" or "LanTongue" or "LanBadge" or "LanHair" or "AnHair"
                     or "GatekeeperHair" or "HairCards" or "LanEyebrow" or "LanEyelash" or "ObscuredFace"
                     or "ObsCard" or "F101" or "LOC01" or "LOC02" or "LOC03" or "LOC04" or "LOC08" or "HALL" or "STAFF" or "CAMPUS"
@@ -1025,7 +1125,9 @@ namespace CTCC.Editor
                 string path = f.Replace('\\', '/');
                 var importer = AssetImporter.GetAtPath(path) as ModelImporter;
                 if (importer == null) continue;
-                bool isFpHand = Path.GetFileName(path).Equals("CTCC_CHR_MinhHand_FP.fbx", StringComparison.Ordinal);
+                string fbxName = Path.GetFileName(path);
+                bool isFpHand = fbxName.Equals("CTCC_CHR_MinhHand_FP.fbx", StringComparison.Ordinal) ||
+                                fbxName.Equals("CTCC_CHR_MinhHand_Left_FP.fbx", StringComparison.Ordinal);
                 bool isCharacter = !isFpHand && Path.GetFileName(path).StartsWith("CTCC_CHR_", StringComparison.Ordinal);
                 bool needReadable = path.EndsWith("CTCC_ENV_CurtainAssembly.fbx", StringComparison.Ordinal);
 
@@ -1111,6 +1213,10 @@ namespace CTCC.Editor
                 ("FallenLeaves", "FallenLeaves_Normal", 0.82f),
                 ("MossDamp", "MossDamp_Normal", 0.78f),
                 ("RoadCrosswalkMark", "RoadCrosswalkMark_Normal", 0.42f),
+                ("RoadLaneCenter", "RoadLaneCenter_Normal", 0.36f),
+                ("RoadZebraCrosswalk", "RoadZebraCrosswalk_Normal", 0.42f),
+                ("RoadSpeedBumpYellow", "RoadSpeedBumpYellow_Normal", 0.48f),
+                ("RoadIntersectionStop", "RoadIntersectionStop_Normal", 0.38f),
                 ("PlasterPeel", "PlasterPeel_Normal", 0.85f),
                 ("FloorScuffGrime", "FloorScuffGrime_Normal", 0.50f),
                 ("B1FireSoot", "B1FireSoot_Normal", 0.72f),
@@ -1127,6 +1233,11 @@ namespace CTCC.Editor
                 ("CH01_WetEntryTracks", "CH01_WetEntryTracks_Normal", 0.54f),
                 ("CH01_RustBracketDrip", "CH01_RustBracketDrip_Normal", 0.68f),
                 ("CH01_CeilingLeakStain", "CH01_CeilingLeakStain_Normal", 0.62f),
+                ("Interior_HandPolish", null, 0f),
+                ("Interior_CasterTurn", null, 0f),
+                ("Interior_DrainDeposit", "Interior_DrainDeposit_Normal", 0.48f),
+                ("Interior_ConduitRunoff", "Interior_ConduitRunoff_Normal", 0.53f),
+                ("Interior_SkirtingScars", "Interior_SkirtingScars_Normal", 0.50f),
             })
             {
                 string path = Root + "/Generated/Materials/Decal_" + spec.key + ".mat";
@@ -1189,7 +1300,7 @@ namespace CTCC.Editor
 
         private Material HospitalSurf(string key, string maps, float bump = 0.45f, float ao = 0.80f,
             float macro = 0.22f, float macroScale = 0.22f, float risingDamp = 0.24f, float ceilGrime = 0.20f,
-            float floorWear = 0f, float microGrain = 0.08f, Color? tint = null)
+            float floorWear = 0f, float microGrain = 0.08f, Color? tint = null, float tileCells = 0f)
         {
             var shader = art ? Shader.Find("CTCC/HospitalSurface") : null;
             if (shader == null)
@@ -1208,6 +1319,7 @@ namespace CTCC.Editor
             mat.SetFloat("_CeilingGrime", ceilGrime);
             mat.SetFloat("_FloorWear", floorWear);
             mat.SetFloat("_MicroGrain", microGrain);
+            mat.SetFloat("_TileCells", tileCells);
             mat.SetColor("_DampTint", new Color(0.32f, 0.36f, 0.31f, 1f));
             EditorUtility.SetDirty(mat);
             return mat;
@@ -1397,7 +1509,7 @@ namespace CTCC.Editor
         }
 
         private void Decal(string name, string decalKey, Vector3 position, Vector3 surfaceNormal, float width, float height,
-            float depth = 0.22f, Transform parent = null, float opacity = 1.0f, float rollDeg = 0f)
+            float depth = 0.22f, Transform parent = null, float opacity = 1.0f, float rollDeg = 0f, float drawDistance = 30f)
         {
             if (!art || !decalMaterials.TryGetValue(decalKey, out var mat)) return;
             var go = Group(name, ResolveParent(parent, position), position).gameObject;
@@ -1408,7 +1520,7 @@ namespace CTCC.Editor
             proj.material = mat;
             proj.size = new Vector3(width, height, depth);
             proj.fadeFactor = opacity;
-            proj.drawDistance = 30f;
+            proj.drawDistance = drawDistance;
             proj.fadeScale = 0.9f;
             proj.startAngleFade = 150f;
             proj.endAngleFade = 180f;
@@ -1495,6 +1607,11 @@ namespace CTCC.Editor
                 for (int i = 0; i < orig.Length; i++)
                 {
                     string rawName = orig[i] != null ? CleanMatName(orig[i].name) : "MetalPaint";
+                    if (fbxName.StartsWith("CTCC_INTERIOR_", StringComparison.Ordinal))
+                    {
+                        string intKey = "CAMPUS2_Int" + fbxName.Substring("CTCC_INTERIOR_".Length) + "B";
+                        if (materials.ContainsKey(intKey)) rawName = intKey;
+                    }
                     string repKey = ReportKey(rawName);
                     string realKey = AgedKey(repKey);
                     repMats[i] = Mat(repKey);
@@ -1679,16 +1796,28 @@ namespace CTCC.Editor
             Debug.Log("CTCC_CURTAIN_MATERIALS_REFRESHED");
         }
 
+        private static void SetLanPortraitMaterials(Material skin, Material eyes, Material lashes)
+        {
+            skin.SetFloat("_FaceAnatomy", 1f);
+            skin.SetFloat("_SSSStrength", .88f);
+            skin.SetFloat("_BackScatter", .22f);
+            skin.SetFloat("_SpecIntensity", .44f);
+            skin.SetFloat("_DetailScale", .22f);
+            skin.SetFloat("_BumpScale", .70f);
+            eyes.SetFloat("_LidOcclusion", 1f);
+            eyes.SetFloat("_CorneaRoughness", .075f);
+            eyes.SetFloat("_CorneaSpecIntensity", .86f);
+            eyes.SetFloat("_CausticStrength", .68f);
+            lashes.SetFloat("_Cutoff", .58f);
+            EditorUtility.SetDirty(skin);
+            EditorUtility.SetDirty(eyes);
+            EditorUtility.SetDirty(lashes);
+        }
+
         public static void RefreshCharacterModels()
         {
             Material Generated(string key) => AssetDatabase.LoadAssetAtPath<Material>(Root + "/Generated/Materials/Reference_" + key + ".mat");
-            var lanSkin = Generated("LanSkin");
-            lanSkin.SetFloat("_SSSStrength", 0.42f);
-            lanSkin.SetFloat("_BackScatter", 0.16f);
-            lanSkin.SetFloat("_SpecIntensity", 0.44f);
-            lanSkin.SetFloat("_DetailScale", 0.22f);
-            lanSkin.SetFloat("_BumpScale", 0.68f);
-            EditorUtility.SetDirty(lanSkin);
+            SetLanPortraitMaterials(Generated("LanSkin"), Generated("LanEye"), Generated("LanEyelash"));
             foreach (var mapping in new[] { ("AnTeeth_Apparition", "LanTeeth_Color", 0.05f), ("AnTongue_Apparition", "LanTongue_Color", 0.03f) })
             {
                 var material = Generated(mapping.Item1);
@@ -1715,6 +1844,7 @@ namespace CTCC.Editor
                     var source = AssetDatabase.LoadAssetAtPath<GameObject>(path);
                     ConfigureActorModel(source, model, actor.isApparition, actor.characterId, Generated);
                     actor.clips = ActorClips(path);
+                    if (actor.receptionPen != null) BakeLanReceptionClips(actor);
                     EditorUtility.SetDirty(actor);
                 }
                 if (actors.Length > 0) EditorSceneManager.SaveScene(scene);
@@ -1747,11 +1877,15 @@ namespace CTCC.Editor
                  key.StartsWith("LOC08_", StringComparison.Ordinal) || key.StartsWith("HALL_", StringComparison.Ordinal) ||
                  key.StartsWith("STAFF_", StringComparison.Ordinal) || key.StartsWith("CAMPUS_", StringComparison.Ordinal) ||
                  key.StartsWith("CAMPUS2_", StringComparison.Ordinal) || key.StartsWith("B1_", StringComparison.Ordinal) ||
-                 key.StartsWith("UPPER_", StringComparison.Ordinal))
+                 key.StartsWith("UPPER_", StringComparison.Ordinal) || key.StartsWith("URBAN_", StringComparison.Ordinal))
                 && key.EndsWith("R", StringComparison.Ordinal))
                 return key.Substring(0, key.Length - 1) + "B";
             return key switch
             {
+                "SidewalkTileR" => "SidewalkTileB",
+                "UrbanWinWarmR" => "UrbanWinWarmB",
+                "UrbanWinNightR" => "UrbanWinNightB",
+                "UrbanShopGlowR" => "UrbanShopGlowB",
                 "PlasterR" => "PlasterB",
                 "B1SootPlasterR" => "PlasterB",
                 "B1ConcretePitR" => "B1ConcretePitB",
@@ -1786,11 +1920,15 @@ namespace CTCC.Editor
                  reportKey.StartsWith("LOC08_", StringComparison.Ordinal) || reportKey.StartsWith("HALL_", StringComparison.Ordinal) ||
                  reportKey.StartsWith("STAFF_", StringComparison.Ordinal) || reportKey.StartsWith("CAMPUS_", StringComparison.Ordinal) ||
                  reportKey.StartsWith("CAMPUS2_", StringComparison.Ordinal) || reportKey.StartsWith("B1_", StringComparison.Ordinal) ||
-                 reportKey.StartsWith("UPPER_", StringComparison.Ordinal))
+                 reportKey.StartsWith("UPPER_", StringComparison.Ordinal) || reportKey.StartsWith("URBAN_", StringComparison.Ordinal))
                 && reportKey.EndsWith("B", StringComparison.Ordinal))
                 return reportKey.Substring(0, reportKey.Length - 1) + "R";
             return reportKey switch
             {
+                "SidewalkTileB" => "SidewalkTileR",
+                "UrbanWinWarmB" => "UrbanWinWarmR",
+                "UrbanWinNightB" => "UrbanWinNightR",
+                "UrbanShopGlowB" => "UrbanShopGlowR",
                 "PlasterB" => "PlasterR",
                 "B1ConcretePitB" => "B1ConcretePitR",
                 "LabCeramicTileB" => "LabCeramicTileR",
@@ -2515,6 +2653,7 @@ namespace CTCC.Editor
                 return holder;
             }
             var minhHandTmpl = MakeNativeToolTemplate("CTCC_CHR_MinhHand_FP", castShadows: false);
+            var minhHandLeftTmpl = MakeNativeToolTemplate("CTCC_CHR_MinhHand_Left_FP", castShadows: false);
             var ballpointPenTmpl = MakeNativeToolTemplate("CTCC_PROP_BallpointPen", castShadows: false);
             var rubberStampTmpl = MakeNativeToolTemplate("CTCC_PROP_RubberStamp", castShadows: false);
             // DEC-V45-P2-DIEGETIC-REFACTOR-01 (P2-2): CH03 physical 3D inspection templates
@@ -2531,6 +2670,7 @@ namespace CTCC.Editor
                 new InspectModel { id = "WRIST", template = wristTmpl },
                 new InspectModel { id = "PHONE", template = phoneTmpl },
                 new InspectModel { id = "MINH_HAND", template = minhHandTmpl },
+                new InspectModel { id = "MINH_HAND_LEFT", template = minhHandLeftTmpl },
                 new InspectModel { id = "BALLPOINT_PEN", template = ballpointPenTmpl },
                 new InspectModel { id = "RUBBER_STAMP", template = rubberStampTmpl },
                 new InspectModel { id = "E03_LEDGER", template = e03LedgerTmpl },

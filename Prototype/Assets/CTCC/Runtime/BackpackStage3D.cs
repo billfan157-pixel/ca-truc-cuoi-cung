@@ -31,6 +31,8 @@ namespace CTCC
         private Material brassMat;
         private Material tapeMat;
         private Material notePaperMat;
+        private Material envFrontPreviewMat;
+        private Material envNotePreviewMat;
         private Material echoGhostMat;
         private GameObject echoGhostObj;
 
@@ -69,6 +71,9 @@ namespace CTCC
             brassMat = MakeMat(lit, "CTCC_InvBrassMat", new Color(0.68f, 0.53f, 0.26f, 1f), 0.80f, 0.46f);
             tapeMat = MakeMat(lit, "CTCC_InvTapeMat", new Color(0.16f, 0.16f, 0.18f, 1f), 0.12f, 0.30f);
             notePaperMat = MakeMat(lit, "CTCC_InvNoteMat", new Color(0.80f, 0.76f, 0.65f, 1f), 0f, 0.04f);
+            envFrontPreviewMat = MakeMat(lit, "CTCC_InvEnvFrontMat", new Color(0.80f, 0.78f, 0.73f, 1f), 0f, 0.025f);
+            envNotePreviewMat = MakeMat(lit, "CTCC_InvEnvNoteMat", new Color(0.82f, 0.80f, 0.76f, 1f), 0f, 0.025f);
+            envNotePreviewMat.SetFloat("_Cull", 0f);
 
             echoGhostMat = new Material(lit) { name = "CTCC_InvEchoGhostMat" };
             echoGhostMat.SetFloat("_Surface", 1f);
@@ -217,6 +222,8 @@ namespace CTCC
                 inst.transform.localPosition = Vector3.zero;
                 foreach (var c in inst.GetComponentsInChildren<Collider>(true)) c.enabled = false;
                 foreach (var r in inst.GetComponentsInChildren<Renderer>(true)) r.shadowCastingMode = ShadowCastingMode.Off;
+                if (activePreviewKey == BackpackCatalog.E10aEnvelope)
+                    DecorateEnvelopePreview(inst.transform);
                 NormalizeScale(inst, 0.21f);
                 activePreviewObj = holder;
                 return;
@@ -262,6 +269,66 @@ namespace CTCC
             var rR = Part(root.transform, "ReelR", PrimitiveType.Cylinder, new Vector3(0.036f, -0.006f, -0.012f), new Vector3(0.026f, 0.003f, 0.026f), brassMat);
             rR.transform.localRotation = Quaternion.Euler(90f, 0f, 0f);
             return root;
+        }
+
+        private void DecorateEnvelopePreview(Transform envelopeRoot)
+        {
+            // Hide inner letter/newspaper placeholders while replacing EnvSlot_BayNote at its EXACT native bounds
+            // with an upright UV-aligned quad carrying Uncle Bay's real handwritten note, plus the address print on the reverse face!
+            Transform bayNoteSlot = null;
+            foreach (var t in envelopeRoot.GetComponentsInChildren<Transform>(true))
+            {
+                if (t.name.StartsWith("EnvSlot_BayNote", StringComparison.OrdinalIgnoreCase))
+                    bayNoteSlot = t;
+                else if (t.name.StartsWith("EnvSlot_LanLetter", StringComparison.OrdinalIgnoreCase) ||
+                         t.name.StartsWith("EnvSlot_Newspaper", StringComparison.OrdinalIgnoreCase))
+                    t.gameObject.SetActive(false);
+            }
+
+            float noteSideZ = 1f; // default clasp side
+            var noteTex = textureLookup?.Invoke("Doc_BayNote");
+            if (bayNoteSlot != null && noteTex != null && envNotePreviewMat != null)
+            {
+                var slotRend = bayNoteSlot.GetComponentInChildren<Renderer>(true);
+                Vector3 centerLocal = slotRend != null
+                    ? envelopeRoot.InverseTransformPoint(slotRend.bounds.center)
+                    : bayNoteSlot.localPosition;
+                Vector3 sizeWorld = slotRend != null ? slotRend.bounds.size : new Vector3(0.088f, 0.060f, 0.002f);
+                noteSideZ = centerLocal.z >= 0f ? 1f : -1f;
+                bayNoteSlot.gameObject.SetActive(false);
+
+                envNotePreviewMat.SetTexture("_BaseMap", noteTex);
+                var noteQuad = GameObject.CreatePrimitive(PrimitiveType.Quad);
+                noteQuad.name = "PreviewEnvelopeBayNote";
+                var nc = noteQuad.GetComponent<Collider>();
+                if (nc != null) Destroy(nc);
+                noteQuad.transform.SetParent(envelopeRoot, false);
+                noteQuad.transform.localPosition = new Vector3(centerLocal.x, centerLocal.y, centerLocal.z + noteSideZ * 0.0025f);
+                // Unity Quad front faces -Z; flip 180Y when mounted on +Z clasp side
+                noteQuad.transform.localRotation = Quaternion.Euler(0f, noteSideZ > 0f ? 180f : 0f, -2.5f);
+                noteQuad.transform.localScale = new Vector3(Mathf.Max(0.072f, sizeWorld.x), Mathf.Max(0.052f, sizeWorld.y), 1f);
+                var mr = noteQuad.GetComponent<MeshRenderer>();
+                mr.sharedMaterial = envNotePreviewMat;
+                mr.shadowCastingMode = ShadowCastingMode.Off;
+            }
+
+            var envTex = textureLookup?.Invoke("Doc_BayEnvelopeFront");
+            if (envTex != null && envFrontPreviewMat != null)
+            {
+                envFrontPreviewMat.SetTexture("_BaseMap", envTex);
+                var frontQuad = GameObject.CreatePrimitive(PrimitiveType.Quad);
+                frontQuad.name = "PreviewEnvelopeFrontPrint";
+                var fc = frontQuad.GetComponent<Collider>();
+                if (fc != null) Destroy(fc);
+                frontQuad.transform.SetParent(envelopeRoot, false);
+                float addrSideZ = -noteSideZ;
+                frontQuad.transform.localPosition = new Vector3(0f, -0.002f, addrSideZ * 0.0110f);
+                frontQuad.transform.localRotation = Quaternion.Euler(0f, addrSideZ > 0f ? 180f : 0f, 0f);
+                frontQuad.transform.localScale = new Vector3(0.220f, 0.144f, 1f);
+                var mr = frontQuad.GetComponent<MeshRenderer>();
+                mr.sharedMaterial = envFrontPreviewMat;
+                mr.shadowCastingMode = ShadowCastingMode.Off;
+            }
         }
 
         private GameObject BuildPaperPreview(Texture tex)
@@ -428,6 +495,8 @@ namespace CTCC
             if (brassMat != null) Destroy(brassMat);
             if (tapeMat != null) Destroy(tapeMat);
             if (notePaperMat != null) Destroy(notePaperMat);
+            if (envFrontPreviewMat != null) Destroy(envFrontPreviewMat);
+            if (envNotePreviewMat != null) Destroy(envNotePreviewMat);
             if (echoGhostMat != null) Destroy(echoGhostMat);
         }
     }

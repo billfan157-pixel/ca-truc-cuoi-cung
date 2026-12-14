@@ -180,12 +180,12 @@ namespace CTCC
 
             var keyGo = new GameObject("Inspect Key Light");
             keyGo.transform.SetParent(eye.transform, false);
-            keyGo.transform.localPosition = new Vector3(0.24f, 0.24f, 0.08f);
+            keyGo.transform.localPosition = new Vector3(0.18f, 0.20f, -0.04f);
             keyLight = keyGo.AddComponent<Light>();
             keyLight.type = LightType.Point;
             keyLight.range = 1.8f;
-            keyLight.intensity = 0.60f;
-            keyLight.color = new Color(1.0f, 0.96f, 0.90f);
+            keyLight.intensity = 0.52f;
+            keyLight.color = new Color(1.0f, 0.95f, 0.88f);
             keyLight.shadows = LightShadows.None;
 
             var rimGo = new GameObject("Inspect Rim Light");
@@ -328,8 +328,8 @@ namespace CTCC
             {
                 currentModel = BuildDualSidedPaperSheet(documentTexture, backTexture, aspect, backIndentNormal, backIndentMask);
                 currentModel.transform.SetParent(holder, false);
-                baseKeyIntensity = 0.36f;
-                baseRimIntensity = 0.16f;
+                baseKeyIntensity = 0.30f;
+                baseRimIntensity = 0.13f;
                 SetMarkedField(markedField);
                 if (liftSheet != null)
                 {
@@ -871,7 +871,7 @@ namespace CTCC
             stage.localPosition = desiredLocal * scale;
             holder.localScale = Vector3.one * scale;
             if (keyLight != null)
-                keyLight.transform.localPosition = new Vector3(0.24f, 0.24f, 0.08f) * scale;
+                keyLight.transform.localPosition = new Vector3(0.18f, 0.20f, -0.04f) * scale;
             if (rimLight != null)
                 rimLight.transform.localPosition = new Vector3(-0.26f, -0.08f, 0.34f) * scale;
             // Inverse-square scale*scale + room luminance compensation prevents close-wall & Layer-B blowout!
@@ -1085,7 +1085,7 @@ namespace CTCC
                 return MakePaperMaterial(name, tex, doubleSided: false);
             var mat = new Material(rakingShader) { name = name };
             mat.SetTexture("_BaseMap", tex);
-            mat.SetColor("_BaseColor", new Color(0.80f, 0.79f, 0.76f, 1f));
+            mat.SetColor("_BaseColor", new Color(0.76f, 0.74f, 0.70f, 1f));
             mat.SetTexture("_IndentNormalMap", indentNormal);
             if (indentMask != null) mat.SetTexture("_IndentMaskMap", indentMask);
             mat.SetFloat("_IndentScale", 1.85f);
@@ -1104,8 +1104,8 @@ namespace CTCC
                 ? new Material(paperTemplate) { name = name }
                 : new Material(Shader.Find("Universal Render Pipeline/Lit")) { name = name };
             mat.SetTexture("_BaseMap", tex);
-            mat.SetColor("_BaseColor", new Color(0.80f, 0.79f, 0.76f, 1f));
-            mat.SetFloat("_Smoothness", 0.03f);
+            mat.SetColor("_BaseColor", new Color(0.76f, 0.74f, 0.70f, 1f));
+            mat.SetFloat("_Smoothness", 0.015f);
             mat.SetFloat("_Metallic", 0f);
             mat.SetFloat("_Cull", doubleSided ? 0f : 2f);
             return mat;

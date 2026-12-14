@@ -90,6 +90,9 @@ namespace CTCC
         private RectTransform standaloneRoot;
         private Text standaloneHintText;
         private Image standaloneHoverPill;
+        // DEC-V49-DIEGETIC-INTERACT-01: focus-economy vignette that replaces the flat dim backdrop behind held objects.
+        private Image standaloneVignette;
+        private static Sprite vignetteSprite;
         private Text standaloneHoverText;
         private RectTransform standaloneChipBar;
         private readonly List<GameObject> standaloneChips = new();
@@ -224,7 +227,8 @@ namespace CTCC
             worldMarkerRoot.gameObject.SetActive(false);
 
             // Minimal bottom contextual whisper (ONLY shown when genuinely needed: locked/wrong key/drag/Q-action/LargePrint)
-            var wRect = Fixed("MinimalWhisper", hud, new Vector2(0.5f, 0.046f), Vector2.zero, new Vector2(680f, 38f));
+            // Leave the bottom 58 units free for the inventory shortcuts, including at large print.
+            var wRect = Fixed("MinimalWhisper", hud, new Vector2(0.5f, 0), new Vector2(0, 85), new Vector2(680f, 44f));
             wRect.pivot = new Vector2(0.5f, 0.5f);
             whisperBacking = Graphic(wRect, new Color(0.032f, 0.048f, 0.044f, 0.64f), false);
             whisperText = FillText("WhisperText", Rect("WhisperInset", wRect, Vector2.zero, Vector2.one, new Vector2(14, 2), new Vector2(-14, -2)),
@@ -246,6 +250,10 @@ namespace CTCC
 
             // Standalone 0-sidebar 3D inspection overlay (inside modal, leaves 100% viewport unobstructed!)
             standaloneRoot = Rect("Standalone3DOverlay", modal, Vector2.zero, Vector2.one);
+            standaloneVignette = Graphic(Rect("FocusVignette", standaloneRoot, Vector2.zero, Vector2.one),
+                new Color(0.004f, 0.010f, 0.009f, 0f), false);
+            standaloneVignette.sprite = BuildVignetteSprite();
+            standaloneVignette.transform.SetAsFirstSibling();
             standaloneHintText = MakeText(Rect("BottomWhisper", standaloneRoot, new Vector2(0.10f, 0.014f), new Vector2(0.90f, 0.056f)),
                 15, new Color(0.86f, 0.88f, 0.82f, 0.78f), TextAnchor.MiddleCenter, false);
             var hShadow = standaloneHintText.gameObject.AddComponent<Shadow>();
@@ -272,9 +280,17 @@ namespace CTCC
 
         private void TickMinimalHud()
         {
+            if (standaloneVignette != null)
+            {
+                // Ease the periphery down as a held object comes up (and back out after it is put away).
+                float want = standaloneOverlayActive ? 0.84f : 0f;
+                var vc = standaloneVignette.color;
+                vc.a = Mathf.MoveTowards(vc.a, want, UiDt * (want > vc.a ? 2.4f : 3.2f));
+                standaloneVignette.color = vc;
+            }
             if (objectiveGroup != null)
             {
-                float targetAlpha = UiNow < objectivePulseUntil ? 0.88f : 0f;
+                float targetAlpha = routeActive ? RoutePulse() : UiNow < objectivePulseUntil ? 0.88f : 0f;
                 objectiveGroup.alpha = Mathf.MoveTowards(objectiveGroup.alpha, targetAlpha, UiDt * 1.4f);
             }
             if (statusMicroGroup != null && statusMicroRoot != null)
@@ -553,7 +569,8 @@ namespace CTCC
                 standaloneHintText.text = text ?? "";
         }
 
-        public void Update3DHotspotMarkers(IReadOnlyList<ProjectedHotspot3D> hotspots, bool showIdleMarkers = true)
+        public void Update3DHotspotMarkers(IReadOnlyList<ProjectedHotspot3D> hotspots, bool showIdleMarkers = true,
+            bool paperReading = false)
         {
             if (standaloneRoot == null || !standaloneRoot.gameObject.activeSelf)
                 return;
@@ -632,13 +649,20 @@ namespace CTCC
                 var h = hovered.Value;
                 RectTransformUtility.ScreenPointToLocalPointInRectangle(standaloneRoot, h.ScreenPos, null, out Vector2 lp);
                 var pillRt = standaloneHoverPill.rectTransform;
-                float px = Mathf.Clamp(lp.x + standaloneRoot.rect.width * 0.5f, 150f, standaloneRoot.rect.width - 150f);
-                float py = Mathf.Clamp(lp.y + standaloneRoot.rect.height * 0.5f + 22f, 70f, standaloneRoot.rect.height - 64f);
-                pillRt.anchoredPosition = new Vector2(px, py);
                 standaloneHoverText.fontSize = Scaled(15);
                 standaloneHoverText.text = h.Label;
-                float prefW = Mathf.Clamp(h.Label.Length * 9.5f + 34f, 120f, 390f);
-                pillRt.sizeDelta = new Vector2(prefW, 32f);
+                // At the normal clipboard pose the receiver line was hidden behind its
+                // own tooltip. Reserve the left margin opposite the top-right controls.
+                var size = standaloneRoot.rect.size;
+                float width = Mathf.Clamp(standaloneHoverText.preferredWidth + 30f, 120f, size.x * .50f);
+                float height = Mathf.Max(32f, standaloneHoverText.fontSize * 1.65f + 8f);
+                if (standaloneHoverText.preferredWidth + 20f > width) height *= 2f;
+                pillRt.sizeDelta = new Vector2(width, height);
+                float px = Mathf.Clamp(lp.x + size.x * .5f, width * .5f + 12f, size.x - width * .5f - 12f);
+                float py = Mathf.Clamp(lp.y + size.y * .5f + 22f, 70f, size.y - height - 32f);
+                pillRt.anchoredPosition = paperReading
+                    ? new Vector2(size.x * .025f + width * .5f, size.y * .97f - height)
+                    : new Vector2(px, py);
                 standaloneHoverPill.gameObject.SetActive(true);
             }
             else
@@ -663,19 +687,27 @@ namespace CTCC
             for (int i = 0; i < microChips.Length; i++)
             {
                 var spec = microChips[i];
+                // "Label [Key]" -> a physical keycap glyph + a quiet label (AAA prompt language) instead of a boxed button caption.
+                string chipLabel = spec.Label ?? "";
+                string capText = null;
+                int lb = chipLabel.LastIndexOf('[');
+                if (lb > 0 && chipLabel.EndsWith("]"))
+                {
+                    capText = chipLabel.Substring(lb + 1, chipLabel.Length - lb - 2);
+                    chipLabel = chipLabel.Substring(0, lb).TrimEnd();
+                }
+                float capW = capText != null ? Mathf.Max(26f, capText.Length * 10f + 14f) : 0f;
                 var go = new GameObject("MicroChip_" + i, typeof(RectTransform));
                 go.transform.SetParent(standaloneChipBar, false);
                 var rt = go.GetComponent<RectTransform>();
-                float width = Mathf.Clamp(spec.Label.Length * 9.5f + 28f, 82f, 260f);
+                float width = Mathf.Clamp(chipLabel.Length * 9.5f + 28f + (capText != null ? capW + 8f : 0f), 82f, 300f);
                 rt.sizeDelta = new Vector2(width, 34f);
-                var bg = Graphic(rt, new Color(0.032f, 0.048f, 0.044f, 0.90f), true);
-                Graphic(Rect("ChipBorder", rt, new Vector2(0, 0), new Vector2(1, 0), Vector2.zero, new Vector2(0, 2)),
-                    new Color(0.68f, 0.76f, 0.62f, 0.68f), false);
+                var bg = Graphic(rt, new Color(0.032f, 0.048f, 0.044f, 0.62f), true);
                 var btn = go.AddComponent<Button>();
                 btn.targetGraphic = bg;
                 var cols = btn.colors;
-                cols.normalColor = new Color(0.84f, 0.88f, 0.82f);
-                cols.highlightedColor = new Color(0.98f, 0.99f, 0.86f);
+                cols.normalColor = new Color(0.90f, 0.94f, 0.88f);
+                cols.highlightedColor = new Color(1f, 1f, 0.92f);
                 cols.pressedColor = new Color(0.72f, 0.84f, 0.72f);
                 btn.colors = cols;
                 var nav = btn.navigation;
@@ -687,8 +719,18 @@ namespace CTCC
                     btn.onClick.AddListener(() => { if (!ModalInputBlocked) spec.Press?.Invoke(); });
                     focus.Add(btn);
                 }
-                FillText("ChipLabel", Rect("Inset", rt, Vector2.zero, Vector2.one, new Vector2(8, 0), new Vector2(-8, 0)),
-                    15, spec.Enabled ? Ink : Secondary, TextAnchor.MiddleCenter, true).text = spec.Label;
+                float textInset = 10f;
+                if (capText != null)
+                {
+                    var cap = Rect("KeyCap", rt, new Vector2(0f, 0.14f), new Vector2(0f, 0.86f), new Vector2(7f, 0f), new Vector2(7f + capW, 0f));
+                    Graphic(cap, new Color(0.86f, 0.88f, 0.80f, 0.92f), false);
+                    Graphic(Rect("CapShade", cap, Vector2.zero, new Vector2(1f, 0.16f)), new Color(0.46f, 0.50f, 0.44f, 0.9f), false);
+                    FillText("CapGlyph", Rect("CapInset", cap, Vector2.zero, Vector2.one, new Vector2(2, 2), new Vector2(-2, -1)),
+                        13, new Color(0.07f, 0.10f, 0.09f), TextAnchor.MiddleCenter, true).text = capText;
+                    textInset = 7f + capW + 8f;
+                }
+                FillText("ChipLabel", Rect("Inset", rt, Vector2.zero, Vector2.one, new Vector2(textInset, 0), new Vector2(-10, 0)),
+                    15, spec.Enabled ? Ink : Secondary, capText != null ? TextAnchor.MiddleLeft : TextAnchor.MiddleCenter, true).text = chipLabel;
                 standaloneChips.Add(go);
             }
         }
@@ -696,11 +738,39 @@ namespace CTCC
         private void ClearStandaloneOverlayState()
         {
             standaloneOverlayActive = false;
+            if (standaloneVignette != null) { var vc = standaloneVignette.color; vc.a = 0f; standaloneVignette.color = vc; }
             onStandaloneLargePrint = null;
             onStandaloneSecondary = null;
             Hide3DHotspotMarkers();
             if (standaloneRoot != null) standaloneRoot.gameObject.SetActive(false);
             if (panel != null) panel.gameObject.SetActive(true);
+        }
+
+        /// <summary>Radial falloff: clear in the middle ~45 %, darkening smoothly to the screen corners.</summary>
+        private static Sprite BuildVignetteSprite()
+        {
+            if (vignetteSprite != null) return vignetteSprite;
+            const int w = 96, h = 54;
+            var tex = new Texture2D(w, h, TextureFormat.RGBA32, false)
+            {
+                name = "CTCC_FocusVignette",
+                filterMode = FilterMode.Bilinear,
+                wrapMode = TextureWrapMode.Clamp
+            };
+            var px = new Color32[w * h];
+            for (int y = 0; y < h; y++)
+                for (int x = 0; x < w; x++)
+                {
+                    float dx = ((x + 0.5f) / w * 2f - 1f) * 0.92f;
+                    float dy = (y + 0.5f) / h * 2f - 1f;
+                    float d = Mathf.Sqrt(dx * dx + dy * dy);
+                    float a = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.42f, 1.30f, d));
+                    px[y * w + x] = new Color32(255, 255, 255, (byte)Mathf.RoundToInt(a * 255f));
+                }
+            tex.SetPixels32(px);
+            tex.Apply(false, true);
+            vignetteSprite = Sprite.Create(tex, new Rect(0, 0, w, h), new Vector2(0.5f, 0.5f), 100f);
+            return vignetteSprite;
         }
 
         private static Sprite BuildCircleSprite(int size, bool filled)

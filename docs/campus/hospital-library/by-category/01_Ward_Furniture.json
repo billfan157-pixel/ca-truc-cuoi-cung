@@ -4,9 +4,9 @@
     "folder": "01_Ward_Furniture",
     "viName": "Nội trú & Buồng bệnh",
     "enName": "Inpatient Ward Furniture & Patient Life",
-    "itemCount": 20,
+    "itemCount": 27,
     "subFamilyCount": 4,
-    "totalTriangles": 128395,
+    "totalTriangles": 138641,
     "unityPrefabDir": "Assets/CTCC/Art/Library/01_Ward_Furniture",
     "subFamilies": [
       {
@@ -32,8 +32,8 @@
         "folder": "01C_IV_Curtains_And_Charts",
         "viName": "Truyền dịch, Rèm & Giá bệnh án",
         "enName": "IV Stands, Curtains & Chart Racks",
-        "itemCount": 4,
-        "totalTriangles": 13586,
+        "itemCount": 6,
+        "totalTriangles": 16016,
         "unityPrefabDir": "Assets/CTCC/Art/Library/01_Ward_Furniture/01C_IV_Curtains_And_Charts"
       },
       {
@@ -41,8 +41,8 @@
         "folder": "01D_Patient_Life_And_Care",
         "viName": "Đời sống bệnh nhân & Thăm nuôi",
         "enName": "Patient Life, Care & Seating",
-        "itemCount": 10,
-        "totalTriangles": 15807,
+        "itemCount": 15,
+        "totalTriangles": 23623,
         "unityPrefabDir": "Assets/CTCC/Art/Library/01_Ward_Furniture/01D_Patient_Life_And_Care"
       }
     ]
@@ -840,6 +840,280 @@
       "triangleCount": 1076,
       "sourceBlend": "ArtSource/Blender/LOC03/CTCC_PROP_CH01CareSupplies.blend",
       "generatorScript": "tools/blender_assets/build_ch01_art.py"
+    },
+    {
+      "libId": "LIB-WARD-021",
+      "categoryCode": "LIB-WARD",
+      "categoryFolder": "01_Ward_Furniture",
+      "subFamilyCode": "01C",
+      "subFamilyFolder": "01C_IV_Curtains_And_Charts",
+      "subFamilyViName": "Truyền dịch, Rèm & Giá bệnh án",
+      "subFamilyEnName": "IV Stands, Curtains & Chart Racks",
+      "viName": "Bảng kẹp phiếu theo dõi mạch – nhiệt – huyết áp chân giường",
+      "enName": "Foot-of-Bed Patient Vitals & Fever Chart Clipboard",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_MainBlockInfra",
+      "subPart": "BedheadVitalsChartBoard",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_MainBlockInfra.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/01_Ward_Furniture/01C_IV_Curtains_And_Charts/LIB-WARD-021_BedheadVitalsChartBoard.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-WARD-021.png",
+      "mountType": "Wall",
+      "defaultLayer": "ReportBOnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward",
+        "ER_Obs"
+      ],
+      "researchRefs": [
+        "R96"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Phiếu mạch–nhiệt–huyết áp mẫu BYT QĐ 1895/1997 (ẩn danh, 0 spoiler), treo ở đầu/chân giường lớp B.",
+      "measuredSizeMeters": [
+        0.28,
+        0.385,
+        0.088
+      ],
+      "triangleCount": 402,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockInfra.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
+    },
+    {
+      "libId": "LIB-WARD-022",
+      "categoryCode": "LIB-WARD",
+      "categoryFolder": "01_Ward_Furniture",
+      "subFamilyCode": "01C",
+      "subFamilyFolder": "01C_IV_Curtains_And_Charts",
+      "subFamilyViName": "Truyền dịch, Rèm & Giá bệnh án",
+      "subFamilyEnName": "IV Stands, Curtains & Chart Racks",
+      "viName": "Khung cọc màn inox 4 góc & màn tuyn trắng bệnh viện VN 2005",
+      "enName": "4-Post Stainless Mosquito-Net Frame & Tucked White Tulle Canopy",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_VN2005WardLife",
+      "subPart": "MosquitoNetBedCanopy",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_VN2005WardLife.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/01_Ward_Furniture/01C_IV_Curtains_And_Charts/LIB-WARD-022_MosquitoNetBedCanopy.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-WARD-022.png",
+      "mountType": "Floor",
+      "defaultLayer": "ReportBOnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward"
+      ],
+      "researchRefs": [
+        "R107"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Đặc trưng bắt buộc của giường bệnh nội trú công lập Việt Nam 2005 phòng chống sốt xuất huyết/sốt rét.",
+      "measuredSizeMeters": [
+        1.004,
+        1.564,
+        2.066
+      ],
+      "triangleCount": 2028,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005WardLife.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
+    },
+    {
+      "libId": "LIB-WARD-023",
+      "categoryCode": "LIB-WARD",
+      "categoryFolder": "01_Ward_Furniture",
+      "subFamilyCode": "01D",
+      "subFamilyFolder": "01D_Patient_Life_And_Care",
+      "subFamilyViName": "Đời sống bệnh nhân & Thăm nuôi",
+      "subFamilyEnName": "Patient Life, Care & Seating",
+      "viName": "Chiếu cói viền đỏ, gối kẻ sọc xanh trắng & chăn nội trú VN 2005",
+      "enName": "Red-Bordered Woven Sedge Mat, Striped Pillow & Hospital Blanket",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_VN2005WardLife",
+      "subPart": "SedgeMatAndBlanketSet",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_VN2005WardLife.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/01_Ward_Furniture/01D_Patient_Life_And_Care/LIB-WARD-023_SedgeMatAndBlanketSet.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-WARD-023.png",
+      "mountType": "Tabletop",
+      "defaultLayer": "ReportBOnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward"
+      ],
+      "researchRefs": [
+        "R107"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Trải trên mặt đệm cao độ +0,65 m của giường bệnh nội trú Lớp B.",
+      "measuredSizeMeters": [
+        0.83,
+        0.134,
+        1.84
+      ],
+      "triangleCount": 514,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005WardLife.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
+    },
+    {
+      "libId": "LIB-WARD-024",
+      "categoryCode": "LIB-WARD",
+      "categoryFolder": "01_Ward_Furniture",
+      "subFamilyCode": "01D",
+      "subFamilyFolder": "01D_Patient_Life_And_Care",
+      "subFamilyViName": "Đời sống bệnh nhân & Thăm nuôi",
+      "subFamilyEnName": "Patient Life, Care & Seating",
+      "viName": "Phích nước vỏ sắt hoa văn 2L, cặp lồng inox 3 tầng & rổ cam sữa đặc",
+      "enName": "Floral 2L Vacuum Thermos, 3-Tier Stainless Tiffin & Care Basket",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_VN2005WardLife",
+      "subPart": "VietnameseThermosAndTiffin",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_VN2005WardLife.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/01_Ward_Furniture/01D_Patient_Life_And_Care/LIB-WARD-024_VietnameseThermosAndTiffin.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-WARD-024.png",
+      "mountType": "Tabletop",
+      "defaultLayer": "ReportBOnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward",
+        "NurseStation",
+        "DoctorOffice"
+      ],
+      "researchRefs": [
+        "R107"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Bộ vật dụng thăm nuôi đặc trưng bệnh viện Việt Nam 2005 (AR03 100% phi thương hiệu thật).",
+      "measuredSizeMeters": [
+        0.49,
+        0.374,
+        0.297
+      ],
+      "triangleCount": 2122,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005WardLife.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
+    },
+    {
+      "libId": "LIB-WARD-025",
+      "categoryCode": "LIB-WARD",
+      "categoryFolder": "01_Ward_Furniture",
+      "subFamilyCode": "01D",
+      "subFamilyFolder": "01D_Patient_Life_And_Care",
+      "subFamilyViName": "Đời sống bệnh nhân & Thăm nuôi",
+      "subFamilyEnName": "Patient Life, Care & Seating",
+      "viName": "Ghế nhựa đúc 4 chân xanh – đỏ Việt Nam xếp chồng",
+      "enName": "Stacked Vietnamese Blue & Red Molded Plastic Caregiver Stools",
+      "era": "1995-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_VN2005WardLife",
+      "subPart": "PlasticStoolStackVN",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_VN2005WardLife.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/01_Ward_Furniture/01D_Patient_Life_And_Care/LIB-WARD-025_PlasticStoolStackVN.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-WARD-025.png",
+      "mountType": "Floor",
+      "defaultLayer": "ReportBOnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward",
+        "Reception",
+        "Courtyard"
+      ],
+      "researchRefs": [
+        "R107",
+        "R109"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Dùng cho người nhà ngồi chăm bệnh tại buồng bệnh và quầy nước sôi căng-tin sân viện.",
+      "measuredSizeMeters": [
+        0.702,
+        0.573,
+        0.372
+      ],
+      "triangleCount": 2280,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005WardLife.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
+    },
+    {
+      "libId": "LIB-WARD-026",
+      "categoryCode": "LIB-WARD",
+      "categoryFolder": "01_Ward_Furniture",
+      "subFamilyCode": "01D",
+      "subFamilyFolder": "01D_Patient_Life_And_Care",
+      "subFamilyViName": "Đời sống bệnh nhân & Thăm nuôi",
+      "subFamilyEnName": "Patient Life, Care & Seating",
+      "viName": "Giường xếp vải sọc xanh–trắng của người nhà chăm bệnh & chậu nhựa",
+      "enName": "Folded Striped Caregiver Cot & Plastic Washbasin",
+      "era": "1995-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_VN2005WardLife",
+      "subPart": "FoldingCaregiverCot",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_VN2005WardLife.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/01_Ward_Furniture/01D_Patient_Life_And_Care/LIB-WARD-026_FoldingCaregiverCot.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-WARD-026.png",
+      "mountType": "Floor",
+      "defaultLayer": "ReportBOnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward"
+      ],
+      "researchRefs": [
+        "R107"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Gấp dựng gọn sát gầm giường hoặc góc tường buồng bệnh ở Lớp B.",
+      "measuredSizeMeters": [
+        1.119,
+        1.042,
+        0.437
+      ],
+      "triangleCount": 816,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005WardLife.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
+    },
+    {
+      "libId": "LIB-WARD-027",
+      "categoryCode": "LIB-WARD",
+      "categoryFolder": "01_Ward_Furniture",
+      "subFamilyCode": "01D",
+      "subFamilyFolder": "01D_Patient_Life_And_Care",
+      "subFamilyViName": "Đời sống bệnh nhân & Thăm nuôi",
+      "subFamilyEnName": "Patient Life, Care & Seating",
+      "viName": "Dây phơi quần áo bệnh nhân kẻ sọc, khăn mặt & xô chậu ban công",
+      "enName": "Inpatient Balcony Clothesline w/ Striped Pajamas & Towels",
+      "era": "1990-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_VN2005WardLife",
+      "subPart": "BalconyClotheslineLaundry",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_VN2005WardLife.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/01_Ward_Furniture/01D_Patient_Life_And_Care/LIB-WARD-027_BalconyClotheslineLaundry.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-WARD-027.png",
+      "mountType": "Floor",
+      "defaultLayer": "ReportBOnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward",
+        "Courtyard"
+      ],
+      "researchRefs": [
+        "R107",
+        "R109"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Hình ảnh đặc trưng lô-gia ban công dãy nội trú Khối K-C 2005.",
+      "measuredSizeMeters": [
+        2.727,
+        1.56,
+        0.386
+      ],
+      "triangleCount": 2084,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005WardLife.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
     }
   ]
 }

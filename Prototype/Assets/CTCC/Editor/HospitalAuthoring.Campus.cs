@@ -42,6 +42,9 @@ namespace CTCC.Editor
 
             // Project An Sinh Campus V2.0: Complete furnished interiors (K-A..K-F) + Courtyard Utility Stations (UT-01..05)
             BuildCampusV2InteriorsAndUtilities(extPerm, extReal, extRep, wingPerm, wingReal, wingRep);
+
+            // DEC-WORLD-09: Full 4-Sided Vietnamese Urban Neighborhood, 4-Street Road Ring, 3 Alleys, Bus Shelter & Street Life
+            BuildSurroundingNeighborhood(extPerm, extReal, extRep);
         }
 
         // -----------------------------------------------------------------------------------------
@@ -51,11 +54,18 @@ namespace CTCC.Editor
         {
             var g = Group("Site Ground & Roads", perm);
 
-            // Full 100x110m campus turf/earth substrate split cleanly around the two sky-open sunken courts:
+            // Full 100x110m campus turf/earth substrate split cleanly around the 3 sky/stairwell cutouts:
             //   1) Rear Sunken Court (-1.90m) & B1 E05b trench: x in [34.4..52.2], z in [34.8..45.2]
-            //   2) West Morgue Sunken Service Ramp (-3.40m): x in [-20.0..-1.4], z in [37.5..43.2]
+            //   2) West Morgue Sunken Service Ramp (-3.40m):    x in [-20.0..-1.4], z in [37.5..43.2]
+            //   3) S2 Subterranean Stairwell Shaft (1F -> B1):  x in [5.50..8.50],   z in [22.0..31.5] (DEC-WORLD-12 fix!)
             // Sits below y=-0.16 so LOC01 wet apron y=0 never z-fights!
-            Box("Campus terrain South", new Vector3(8f, -0.26f, -7.1f), new Vector3(132f, 0.20f, 83.8f),
+            Box("Campus terrain South-Front", new Vector3(8f, -0.26f, -13.5f), new Vector3(132f, 0.20f, 71.0f),
+                Mat("CampusLawn"), g, solid: false, tile: 6.5f, isStatic: true);
+            Box("Campus terrain South-Back", new Vector3(8f, -0.26f, 33.15f), new Vector3(132f, 0.20f, 3.3f),
+                Mat("CampusLawn"), g, solid: false, tile: 6.5f, isStatic: true);
+            Box("Campus terrain South-S2West", new Vector3(-26.25f, -0.26f, 26.75f), new Vector3(63.5f, 0.20f, 9.5f),
+                Mat("CampusLawn"), g, solid: false, tile: 6.5f, isStatic: true);
+            Box("Campus terrain South-S2East", new Vector3(41.25f, -0.26f, 26.75f), new Vector3(65.5f, 0.20f, 9.5f),
                 Mat("CampusLawn"), g, solid: false, tile: 6.5f, isStatic: true);
             Box("Campus terrain North", new Vector3(8f, -0.26f, 72.1f), new Vector3(132f, 0.20f, 53.8f),
                 Mat("CampusLawn"), g, solid: false, tile: 6.5f, isStatic: true);
@@ -70,13 +80,11 @@ namespace CTCC.Editor
             Box("Campus terrain Morgue-North lip", new Vector3(-10.7f, -0.26f, 44.2f), new Vector3(18.6f, 0.20f, 2.0f),
                 Mat("CampusLawn"), g, solid: false, tile: 6.5f, isStatic: true);
 
-            // Outer South Hospital Avenue (z in [-39..-30.2]) + concrete roadside sidewalks on BOTH sides!
+            // Outer South Hospital Avenue (z in [-39.4..-30.2]) + hospital-side curb (opposite terrazzo sidewalk authored in Neighborhood.cs!)
             Box("South public avenue asphalt", new Vector3(8f, -0.135f, -34.8f), new Vector3(130f, 0.20f, 9.2f),
                 Mat("WetAsphalt"), g, solid: false, tile: 4.5f, isStatic: true);
             Surface("South road sidewalk curb N", new Vector3(8f, -0.055f, -30.15f), new Vector3(114f, 0.14f, 1.10f),
                 "ConcretePavingR", "ConcretePavingB", solid: false, tile: 2.0f, isStatic: true, parent: g);
-            Surface("South road opposite sidewalk S", new Vector3(8f, -0.055f, -40.4f), new Vector3(118f, 0.14f, 2.8f),
-                "ConcretePavingR", "ConcretePavingB", solid: false, tile: 2.2f, isStatic: true, parent: g);
 
             // Recessed Night Gate approach apron connecting South Avenue (-30) smoothly to LOC01 approach (-26.6)
             Box("Night gate outer approach apron", new Vector3(4f, -0.115f, -28.0f), new Vector3(18.2f, 0.20f, 4.8f),
@@ -241,10 +249,11 @@ namespace CTCC.Editor
             foreach (float x in new[] { -13.0f, -9.0f, -5.0f })
                 Bay1987(new Vector3(x, 0f, -8.0f), 0f);
             BuildS1CourtyardDischarge(g, realRoot);
-            // East ground flank (x = 9.1..18.0)
+            // East ground flank (x = 9.1..18.0) — exact full 4.0m corner closure (fixes 0.40m SE cornice gap!)
             foreach (float x in new[] { 11.1f, 15.1f })
                 Bay1987(new Vector3(x, 0f, -8.0f), 0f);
-            Box("K-A South ground corner E", new Vector3(17.55f, 1.80f, -7.86f), new Vector3(0.95f, 3.60f, 0.28f), Mat("ExteriorFacade"), g, isStatic: true);
+            Surface("K-A South ground corner E", new Vector3(17.55f, 2.00f, -7.86f), new Vector3(0.95f, 4.00f, 0.28f),
+                "ExteriorFacade", "ExteriorFacadeB", tile: 2.2f, isStatic: true, parent: g);
 
             // Floors 2 (Y=4.0) & 3 (Y=8.0): full monumental 3-story South elevation across ENTIRE width x=-15..+18!
             // Center bay at x=4.0 directly above reception canopy uses iconic perforated stairwell breeze blocks!
@@ -266,49 +275,80 @@ namespace CTCC.Editor
             Box("K-A plinth E", new Vector3(13.6f, 0.42f, -8.05f), new Vector3(8.8f, 0.84f, 0.36f), Mat("WeatheredBrick"), g, tile: 1.4f, isStatic: true);
 
             // --- B. WEST ELEVATION (x = -15.0, z = -8..40, 3 stories enclosing S1 West Gallery!) ---
-            // Ground floor (z=-6..10, step back to x=-8 north of z=10 per Campus-v0) + Floors 2 & 3!
+            // Ground floor (z=-6..10, step back to x=-8 north of z=12 per Campus-v0) + Floors 2 & 3!
+            void Portal1987(Vector3 pos, float yaw, float widthScale = 1f)
+            {
+                if (!art) { Bay1987(pos, yaw, false, widthScale); return; }
+                var obj = PlaceBlenderModel("CTCC_ENV_MainEntrancePortal_1987", g, pos, yaw, pairRB: true,
+                    scale: Mathf.Approximately(widthScale, 1f) ? null : new Vector3(widthScale, 1f, 1f), castShadows: false);
+                staticArchitecture.Add(obj);
+            }
+
             foreach (float z in new[] { -6.0f, -2.0f, 2.0f, 6.0f, 10.0f, 14.0f, 18.0f, 22.0f, 26.0f, 30.0f, 34.0f, 38.0f })
             {
                 if (z <= 10.5f)
-                    Bay1987(new Vector3(-15.0f, 0f, z), 90f, breeze: Mathf.Abs(z + 2.0f) < 0.1f);
+                {
+                    if (Mathf.Abs(z - 6.0f) < 0.1f)
+                        Portal1987(new Vector3(-15.0f, 0f, z), 90f); // Real glazed double-door portal for K-B <-> K-A Covered Link!
+                    else
+                        Bay1987(new Vector3(-15.0f, 0f, z), 90f, breeze: Mathf.Abs(z + 2.0f) < 0.1f);
+                }
                 // Floor 2 encloses S1 West Gallery (x=[-13.7..-11]) with open-air breeze blocks & windows at x=-15!
                 Bay1987(new Vector3(-15.0f, 4.0f, z), 90f, breeze: z < 32f && ((int)Mathf.Round(z) % 8 == 2));
-                // Floor 3 steps out to x=-17.0 at z>=30 to clear S1 Archive Landing (x=-16.2) cleanly!
+                // Floor 3 steps out to x=-17.0 at z>=28.0 (bays 30, 34, 38) to clear S1 Archive Landing (x=-16.2) cleanly!
                 float x3 = z >= 29.5f ? -17.0f : -15.0f;
                 Bay1987(new Vector3(x3, 8.0f, z), 90f, breeze: z >= 32f);
             }
+            // Ground floor step-in closure wall at z=12.0 (x=[-15..-8]) with real glazed double entrance portal (fixes 7m open hole!)
+            Portal1987(new Vector3(-11.5f, 0f, 12.0f), 180f);
+            Surface("K-A 1F West Step Closure W", new Vector3(-14.25f, 2.0f, 11.86f), new Vector3(1.55f, 4.0f, 0.28f), "ExteriorFacade", "ExteriorFacadeB", solid: true, tile: 2.0f, isStatic: true, parent: g);
+            Surface("K-A 1F West Step Closure E", new Vector3(-8.75f, 2.0f, 11.86f), new Vector3(1.55f, 4.0f, 0.28f), "ExteriorFacade", "ExteriorFacadeB", solid: true, tile: 2.0f, isStatic: true, parent: g);
             // Ground floor step-in wall along x=-8.0 from z=12..40
             foreach (float z in new[] { 14.0f, 18.0f, 22.0f, 26.0f, 30.0f, 34.0f, 38.0f })
                 Bay1987(new Vector3(-8.0f, 0f, z), 90f);
+            // 1F NW exterior closure at z=40.0 (x=[-8..-6]) — closes 2m open hole into KA-108W!
+            Surface("K-A 1F NW Wall Closure", new Vector3(-7.0f, 2.0f, 39.86f), new Vector3(2.12f, 4.0f, 0.28f), "ExteriorFacade", "ExteriorFacadeB", solid: true, tile: 2.0f, isStatic: true, parent: g);
             // West wing underside soffit slab at y=3.90 (x=[-15..-8], z=[12..40]) supporting overhanging 2F S1 gallery
             Surface("K-A West gallery soffit", new Vector3(-11.5f, 3.85f, 26.0f), new Vector3(7.2f, 0.28f, 28.4f), "BaseTrim", "PlasterB", tile: 2.2f, isStatic: true, parent: g);
             // Square concrete columns supporting overhanging West 2F gallery
             for (float z = 14f; z <= 38f; z += 6f)
                 Box($"K-A West colonnade col z={z}", new Vector3(-14.6f, 1.92f, z), new Vector3(0.42f, 3.84f, 0.42f), Mat("ExteriorFacade"), g, isStatic: true);
 
-            // --- C. EAST ELEVATION (x = 18.0, z = -8..40, facing K-D & East Lawn) ---
-            foreach (float y in new[] { 0f, 4.0f, 8.0f })
+            // --- C. EAST ELEVATION (x = 18.0, z = -8..40 on 1F/2F; on 3F steps to x = 10.5 cleanly NORTH of Light Court z=14.1!) ---
+            foreach (float y in new[] { 0f, 4.0f })
             {
                 foreach (float z in new[] { -6.0f, -2.0f, 2.0f, 6.0f, 10.0f, 14.0f, 18.0f, 22.0f, 26.0f, 30.0f, 34.0f, 38.0f })
                 {
                     // On Ground floor, skip z in [14..32] where K-D Emergency connects directly onto K-A East!
                     if (y < 0.5f && z >= 13.5f && z <= 32.5f) continue;
-                    // On Floor 3 north of z=12, keep main block stepped at x=10.0 (enclosing LOC08 Director x=8.5!)
-                    float xe = (y > 7.5f && z > 12f) ? 10.5f : 18.0f;
-                    Bay1987(new Vector3(xe, y, z), -90f);
+                    Bay1987(new Vector3(18.0f, y, z), -90f);
                 }
             }
+            // Floor 3 East elevation: full x=18.0 up to exact z=14.1 (clears Light Court 100%!), then x=10.5 across z=[14.1..40.0]
+            foreach (float z in new[] { -6.0f, -2.0f, 2.0f, 6.0f, 10.0f })
+                Bay1987(new Vector3(18.0f, 8.0f, z), -90f);
+            Bay1987(new Vector3(18.0f, 8.0f, 13.05f), -90f, widthScale: 2.1f / 4.0f);
+            for (int i = 0; i < 6; i++)
+            {
+                float step = 25.9f / 6f;
+                Bay1987(new Vector3(10.5f, 8.0f, 14.1f + (i + 0.5f) * step), -90f, widthScale: step / 4.0f);
+            }
 
-            // --- D. NORTH CORE ELEVATION (x = -6..10, z = 40..50, 2 stories enclosing LOC06 Duty Corridor!) ---
+            // --- D. NORTH CORE ELEVATION (x = -6..10, z = 40..50, 2 stories enclosing LOC06 Duty Corridor — ZERO 48..50m gap!) ---
             foreach (float y in new[] { 0f, 4.0f })
             {
                 foreach (float x in new[] { -4.0f, 0.0f, 4.0f, 8.0f })
                     Bay1987(new Vector3(x, y, 50.0f), 180f);
-                foreach (float z in new[] { 42.0f, 46.0f })
+                // West wall x=-6.0 spans exact 10.0m (z=40..50) in 3 zero-gap bays
+                for (int i = 0; i < 3; i++)
                 {
-                    Bay1987(new Vector3(-6.0f, y, z), 90f);
-                    Bay1987(new Vector3(10.0f, y, z), -90f);
+                    float step = 10.0f / 3f;
+                    Bay1987(new Vector3(-6.0f, y, 40.0f + (i + 0.5f) * step), 90f, widthScale: step / 4.0f);
                 }
+                // East wall x=10.0: 2 regular bays (z=40..46) + Glazed Double-Door Bridge Portal at z=48.0 (z=46..50) matching 2-Story K-A <-> K-C Bridge!
+                Bay1987(new Vector3(10.0f, y, 41.5f), -90f, widthScale: 0.75f);
+                Bay1987(new Vector3(10.0f, y, 44.5f), -90f, widthScale: 0.75f);
+                Portal1987(new Vector3(10.0f, y, 48.0f), -90f);
             }
             // Floor 1 & 2 North wall closure outside LOC06 core (z=40: west [-15..-6] on 2F, east [10..18] on 1F/2F)
             Bay1987(new Vector3(-12.75f, 4.0f, 40.0f), 180f, widthScale: 1.125f);
@@ -324,17 +364,20 @@ namespace CTCC.Editor
                 float step = 27.5f / 7f;
                 Bay1987(new Vector3(-17.0f + (i + 0.5f) * step, 8.0f, 40.0f), 180f, widthScale: step / 4.0f);
             }
-            // Floor 3 step-in return walls closing West (-17..-15 at z=29.5) and East (10.5..18 at z=12.0)
-            Surface("K-A 3F West step return", new Vector3(-16.0f, 10.0f, 29.5f), new Vector3(2.1f, 4.0f, 0.28f), "ExteriorFacade", "ExteriorFacadeB", tile: 2.0f, isStatic: true, parent: g);
-            Surface("K-A 3F East step return", new Vector3(14.25f, 10.0f, 12.0f), new Vector3(7.6f, 4.0f, 0.28f), "ExteriorFacade", "ExteriorFacadeB", tile: 2.0f, isStatic: true, parent: g);
+            // Floor 3 step-in return walls closing exact West (z=28.0, x=[-17..-15]) + underside cantilever slab & exact East (z=14.1, x=[10.5..18.0])!
+            Surface("K-A 3F West step return", new Vector3(-16.0f, 10.0f, 28.0f), new Vector3(2.12f, 4.0f, 0.28f), "ExteriorFacade", "ExteriorFacadeB", solid: true, tile: 2.0f, isStatic: true, parent: g);
+            Surface("K-A 3F West cantilever soffit", new Vector3(-16.0f, 7.88f, 34.0f), new Vector3(2.18f, 0.26f, 12.16f), "BaseTrim", "PlasterB", solid: true, tile: 2.2f, isStatic: true, parent: g);
+            Surface("K-A 3F East step return", new Vector3(14.28f, 10.0f, 14.12f), new Vector3(7.60f, 4.0f, 0.32f), "ExteriorFacade", "ExteriorFacadeB", solid: true, tile: 2.0f, isStatic: true, parent: g);
+            Surface("K-A 3F East step cornice", new Vector3(14.28f, 11.86f, 14.12f), new Vector3(7.72f, 0.28f, 0.48f), "BaseTrim", "PlasterB", solid: false, tile: 2.0f, isStatic: true, parent: g);
 
             // --- E. INNER LIGHT COURT (SÂN SÁNG: x=[5.6..14.2], z=[8.1..14.1]) — HERO VIEW OUT ROOM 101 WINDOWS! ---
-            // Opposite North wall of light court at z=14.1 (2 bays spanning exact 8.6m width -> scale 1.075)
-            foreach (float y in new[] { 0f, 4.0f, 8.0f })
+            // Opposite North wall of light court at z=14.1: 1F/2F span full [5.6..14.2]; 3F window bay spans [5.6..10.5] backing KA-303 while [10.5..14.2] is solid ochre facade backing open 2F East Terrace!
+            foreach (float y in new[] { 0f, 4.0f })
             {
                 Bay1987(new Vector3(7.75f, y, 14.1f), 0f, widthScale: 1.075f);
                 Bay1987(new Vector3(12.05f, y, 14.1f), 0f, widthScale: 1.075f);
             }
+            Bay1987(new Vector3(8.05f, 8.0f, 14.1f), 0f, widthScale: 4.9f / 4.0f);
             // East wall (x=14.2) & West wall (x=5.6) span 6.0m (z=8.1..14.1): 2 scaled 3.0m bays seal 100% of corners!
             foreach (float y in new[] { 0f, 4.0f, 8.0f })
             {
@@ -376,9 +419,9 @@ namespace CTCC.Editor
                     staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_CorrugatedRoofModule", g, new Vector3(rx, 11.95f, -3.5f), 0f, pairRB: true, castShadows: false));
                 foreach (float rx in new[] { -11.0f, -3.0f, 5.0f })
                     staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_CorrugatedRoofModule", g, new Vector3(rx, 11.95f, 27.5f), 0f, pairRB: true, castShadows: false));
-                // Rooftop stainless-steel water tank cluster + concrete stair bulkhead + lightning mast!
-                staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_RooftopTankCluster", g, new Vector3(10.5f, 11.95f, 2.0f), 0f, pairRB: true, castShadows: false));
-                staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_RooftopTankCluster", g, new Vector3(-8.5f, 11.95f, 34.0f), 180f, pairRB: true, castShadows: false));
+                // Rooftop stainless-steel water tank clusters positioned cleanly clear of pitched roof & lift/stair penthouses!
+                staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_RooftopTankCluster", g, new Vector3(10.5f, 11.95f, 4.4f), 0f, pairRB: true, castShadows: false));
+                staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_RooftopTankCluster", g, new Vector3(-3.5f, 11.95f, 34.5f), 180f, pairRB: true, castShadows: false));
 
                 // Background contextual plaques on K-A outer/upper facades
                 Sign("K-A Ward 201 sign", "Sign_Ward201", new Vector3(7.9f, 6.72f, 14.02f), Vector3.back, new Vector2(0.92f, 0.32f), g, metalBacking: true);
@@ -406,24 +449,41 @@ namespace CTCC.Editor
                 staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_ClinicFacadeBay_Glazed", g, pos, yaw, pairRB: true, castShadows: false));
             }
 
-            // Base concrete plinth & interior floor slabs (Ground Y=0, Floor 2 Y=4, Roof Y=8)
+            // Base concrete plinth & interior floor slabs (Ground Y=0, Floor 2 Y=4 split around SW Stairwell [-37.7..-35.0, -7.6..0.6], Roof Y=8)
             Box("K-B plinth", new Vector3(-30f, 0.15f, 10f), new Vector3(16.6f, 0.32f, 36.6f), Mat("BaseTrim"), g, isStatic: true);
-            Box("K-B Floor 2 slab", new Vector3(-30f, 3.92f, 10f), new Vector3(16.2f, 0.24f, 36.2f), Mat("BaseTrim"), g, isStatic: true);
+            Box("K-B Floor 2 slab East", new Vector3(-28.45f, 3.92f, 10f), new Vector3(13.1f, 0.24f, 36.2f), Mat("BaseTrim"), g, isStatic: true);
+            Box("K-B Floor 2 slab NW", new Vector3(-36.55f, 3.92f, 14.35f), new Vector3(3.1f, 0.24f, 27.5f), Mat("BaseTrim"), g, isStatic: true);
             Box("K-B Roof slab", new Vector3(-30f, 7.92f, 10f), new Vector3(16.6f, 0.26f, 36.6f), Mat("BaseTrim"), g, isStatic: true);
 
-            // 4 modular elevations across Floor 1 & Floor 2!
+            // 4 modular elevations across Floor 1 & Floor 2 — with REAL double-leaf glazed entrance portals at South Portico & East K-A Link!
             foreach (float y in new[] { 0f, 4.0f })
             {
-                // South front (z=-8) & North back (z=28): 4 bays across x=-36..-24
-                foreach (float x in new[] { -36f, -32f, -28f, -24f })
+                // South front (z=-8): on 1F center [-32..-28] is real glazed hospital entrance portal under portico (zero AC boxes blocking entry!)
+                if (y < 0.5f && art)
                 {
-                    Bay2002(new Vector3(x, y, -8f), 0f);
-                    Bay2002(new Vector3(x, y, 28f), 180f);
+                    Bay2002(new Vector3(-36f, y, -8f), 0f);
+                    staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_ClinicFacadeBay_Glazed", g, new Vector3(-33f, y, -8f), 0f, pairRB: true, scale: new Vector3(0.5f, 1f, 1f), castShadows: false));
+                    staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_ClinicEntrancePortal_2002", g, new Vector3(-30f, y, -8f), 0f, pairRB: true, castShadows: false));
+                    staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_ClinicFacadeBay_Glazed", g, new Vector3(-27f, y, -8f), 0f, pairRB: true, scale: new Vector3(0.5f, 1f, 1f), castShadows: false));
+                    Bay2002(new Vector3(-24f, y, -8f), 0f);
+                    foreach (float x in new[] { -36f, -32f, -28f, -24f })
+                        Bay2002(new Vector3(x, y, 28f), 180f);
+                }
+                else
+                {
+                    foreach (float x in new[] { -36f, -32f, -28f, -24f })
+                    {
+                        Bay2002(new Vector3(x, y, -8f), 0f);
+                        Bay2002(new Vector3(x, y, 28f), 180f);
+                    }
                 }
                 // East courtyard elevation (x=-22, facing K-A & LOC01!) & West elevation (x=-38): 9 bays z=-6..26
                 for (float z = -6f; z <= 26f; z += 4f)
                 {
-                    Bay2002(new Vector3(-22f, y, z), -90f);
+                    if (y < 0.5f && art && Mathf.Abs(z - 6f) < 0.1f)
+                        staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_ClinicEntrancePortal_2002", g, new Vector3(-22f, y, z), -90f, pairRB: true, castShadows: false));
+                    else
+                        Bay2002(new Vector3(-22f, y, z), -90f);
                     Bay2002(new Vector3(-38f, y, z), 90f);
                 }
             }
@@ -546,8 +606,14 @@ namespace CTCC.Editor
             var g = Group("Block K-C · Inpatient Ward 3F (2004)", perm);
 
             Box("K-C plinth", new Vector3(35f, 0.14f, 57f), new Vector3(26.4f, 0.30f, 22.4f), Mat("BaseTrim"), g, isStatic: true);
-            foreach (float y in new[] { 4.0f, 8.0f, 12.0f })
-                Box($"K-C slab y={y}", new Vector3(35f, y - 0.08f, 57f), new Vector3(26.4f, 0.24f, 22.4f), Mat("BaseTrim"), g, isStatic: true);
+            // Split 2F & 3F structural slabs cleanly around K-C East Stairwell opening x=[44.85..47.85], z=[54.2..62.2]!
+            foreach (float y in new[] { 4.0f, 8.0f })
+            {
+                Box($"K-C slab W y={y}", new Vector3(33.325f, y - 0.08f, 57f), new Vector3(23.05f, 0.24f, 22.4f), Mat("BaseTrim"), g, isStatic: true);
+                Box($"K-C slab ES y={y}", new Vector3(46.525f, y - 0.08f, 50.0f), new Vector3(3.35f, 0.24f, 8.4f), Mat("BaseTrim"), g, isStatic: true);
+                Box($"K-C slab EN y={y}", new Vector3(46.525f, y - 0.08f, 65.2f), new Vector3(3.35f, 0.24f, 6.0f), Mat("BaseTrim"), g, isStatic: true);
+            }
+            Box("K-C slab Roof y=12", new Vector3(35f, 11.92f, 57f), new Vector3(26.4f, 0.24f, 22.4f), Mat("BaseTrim"), g, isStatic: true);
 
             if (art)
             {
@@ -568,7 +634,9 @@ namespace CTCC.Editor
                         bool stair = i == 2 || i == 3;
                         staticArchitecture.Add(PlaceBlenderModel(stair ? "CTCC_ENV_StairwellBreezeBay_1987" : "CTCC_ENV_ClinicFacadeBay_Glazed",
                             g, new Vector3(48f, y, bz), -90f, pairRB: true, scale: new Vector3(stepZ / 4f, 1f, 1f), castShadows: false));
-                        staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_ClinicFacadeBay_Glazed", g, new Vector3(22f, y, bz), 90f, pairRB: true, scale: new Vector3(stepZ / 4f, 1f, 1f), castShadows: false));
+                        // West bay i=0 (z=47.83) on 1F & 2F is real Glazed Double-Door Bridge Portal connecting K-A <-> K-C!
+                        string westModel = (i == 0 && y < 7.5f) ? "CTCC_ENV_ClinicEntrancePortal_2002" : "CTCC_ENV_ClinicFacadeBay_Glazed";
+                        staticArchitecture.Add(PlaceBlenderModel(westModel, g, new Vector3(22f, y, bz), 90f, pairRB: true, scale: new Vector3(stepZ / 4f, 1f, 1f), castShadows: false));
                     }
                 }
                 // Pitched corrugated metal roof + rooftop stainless water tank cluster
@@ -598,12 +666,14 @@ namespace CTCC.Editor
             var g = Group("Block K-E · Administration 2F", perm);
 
             Box("K-E plinth", new Vector3(-33f, 0.14f, 52f), new Vector3(14.4f, 0.30f, 22.4f), Mat("BaseTrim"), g, isStatic: true);
-            Box("K-E floor2 slab", new Vector3(-33f, 3.92f, 52f), new Vector3(14.4f, 0.24f, 22.4f), Mat("BaseTrim"), g, isStatic: true);
+            // Split K-E 2F structural slab cleanly around SW Stairwell shaft x=[-39.7..-37.0], z=[41.4..48.2]!
+            Box("K-E floor2 slab East", new Vector3(-31.4f, 3.92f, 52f), new Vector3(11.2f, 0.24f, 22.4f), Mat("BaseTrim"), g, isStatic: true);
+            Box("K-E floor2 slab NW", new Vector3(-38.6f, 3.92f, 55.7f), new Vector3(3.2f, 0.24f, 15.0f), Mat("BaseTrim"), g, isStatic: true);
             Box("K-E roof slab", new Vector3(-33f, 7.92f, 52f), new Vector3(14.6f, 0.26f, 22.6f), Mat("BaseTrim"), g, isStatic: true);
 
             if (art)
             {
-                // Exact zero-gap glazed 2002 clinical facades (S/N 14m = 4 bays @ 0.875; E/W 22m = 6 bays @ 0.917)
+                // Exact zero-gap glazed 2002 clinical facades (S/N 14m = 4 bays; East 1F features real Glazed Double-Door Entry Portal at z=52.0!)
                 foreach (float y in new[] { 0f, 4.0f })
                 {
                     for (int i = 0; i < 4; i++)
@@ -613,11 +683,21 @@ namespace CTCC.Editor
                         staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_ClinicFacadeBay_Glazed", g, new Vector3(bx, y, 41f), 0f, pairRB: true, scale: new Vector3(stepX / 4f, 1f, 1f), castShadows: false));
                         staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_ClinicFacadeBay_Glazed", g, new Vector3(bx, y, 63f), 180f, pairRB: true, scale: new Vector3(stepX / 4f, 1f, 1f), castShadows: false));
                     }
+                    if (y < 0.5f)
+                    {
+                        // East 1F (22m z=41..63): [41..45.5]=4.5m, [45.5..50.0]=4.5m, [50.0..54.0]=PORTAL 4m, [54.0..58.5]=4.5m, [58.5..63.0]=4.5m
+                        staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_ClinicFacadeBay_Glazed", g, new Vector3(-26f, y, 43.25f), -90f, pairRB: true, scale: new Vector3(4.5f / 4f, 1f, 1f), castShadows: false));
+                        staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_ClinicFacadeBay_Glazed", g, new Vector3(-26f, y, 47.75f), -90f, pairRB: true, scale: new Vector3(4.5f / 4f, 1f, 1f), castShadows: false));
+                        staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_ClinicEntrancePortal_2002", g, new Vector3(-26f, y, 52.0f), -90f, pairRB: true, castShadows: false));
+                        staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_ClinicFacadeBay_Glazed", g, new Vector3(-26f, y, 56.25f), -90f, pairRB: true, scale: new Vector3(4.5f / 4f, 1f, 1f), castShadows: false));
+                        staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_ClinicFacadeBay_Glazed", g, new Vector3(-26f, y, 60.75f), -90f, pairRB: true, scale: new Vector3(4.5f / 4f, 1f, 1f), castShadows: false));
+                    }
                     for (int i = 0; i < 6; i++)
                     {
                         float stepZ = 22.0f / 6f;
                         float bz = 41.0f + (i + 0.5f) * stepZ;
-                        staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_ClinicFacadeBay_Glazed", g, new Vector3(-26f, y, bz), -90f, pairRB: true, scale: new Vector3(stepZ / 4f, 1f, 1f), castShadows: false));
+                        if (y >= 0.5f)
+                            staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_ClinicFacadeBay_Glazed", g, new Vector3(-26f, y, bz), -90f, pairRB: true, scale: new Vector3(stepZ / 4f, 1f, 1f), castShadows: false));
                         staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_ClinicFacadeBay_Glazed", g, new Vector3(-40f, y, bz), 90f, pairRB: true, scale: new Vector3(stepZ / 4f, 1f, 1f), castShadows: false));
                     }
                 }
@@ -702,11 +782,11 @@ namespace CTCC.Editor
 
             if (art)
             {
-                // Covered Link 1: K-B to K-A (x=[-22..-15], z=5.0)
-                staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_CoveredWalkwayBay", g, new Vector3(-20.0f, 0f, 5.0f), 0f, pairRB: true, castShadows: false));
-                staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_CoveredWalkwayBay", g, new Vector3(-16.5f, 0f, 5.0f), 0f, pairRB: true, castShadows: false));
+                // Covered Link 1: K-B to K-A (x=[-22..-15], centered at z=6.0 matching BOTH glazed double-door portals!)
+                staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_CoveredWalkwayBay", g, new Vector3(-20.0f, 0f, 6.0f), 0f, pairRB: true, castShadows: false));
+                staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_CoveredWalkwayBay", g, new Vector3(-16.5f, 0f, 6.0f), 0f, pairRB: true, castShadows: false));
 
-                // Covered Link 2: 2-Story Covered Bridge K-A to K-C (x=[10..22], z=48.0, Ground & Floor 2!)
+                // Covered Link 2: 2-Story Covered Bridge K-A to K-C (x=[10..22], z=48.0, Ground & Floor 2 — aligns with K-A & K-C double portals!)
                 foreach (float y in new[] { 0f, 4.0f })
                 {
                     foreach (float x in new[] { 12.0f, 16.0f, 20.0f })
@@ -715,10 +795,10 @@ namespace CTCC.Editor
             }
             else
             {
-                Box("Link KB-KA", new Vector3(-18.5f, 1.6f, 5.0f), new Vector3(7f, 3.2f, 4f), Mat("BaseTrim"), g, isStatic: true);
+                Box("Link KB-KA", new Vector3(-18.5f, 1.6f, 6.0f), new Vector3(7f, 3.2f, 4f), Mat("BaseTrim"), g, isStatic: true);
                 Box("Link KA-KC", new Vector3(16.0f, 1.6f, 48.0f), new Vector3(12f, 3.2f, 4f), Mat("BaseTrim"), g, isStatic: true);
             }
-            Lamp("Link KB-KA fluorescent B", LightType.Point, new Vector3(-18.5f, 2.65f, 5.0f), 3.6f, 12f, new Color(0.86f, 0.96f, 0.86f), repRoot);
+            Lamp("Link KB-KA fluorescent B", LightType.Point, new Vector3(-18.5f, 2.65f, 6.0f), 3.6f, 12f, new Color(0.86f, 0.96f, 0.86f), repRoot);
             Lamp("Link KA-KC fluorescent B", LightType.Point, new Vector3(16.0f, 2.65f, 48.0f), 3.6f, 13f, new Color(0.86f, 0.96f, 0.86f), repRoot);
 
             // REAR SUNKEN COURT (Sân sau hạ cốt y = -1.90m: x=[37.2..49.0], z=[35.0..45.0]) — permanently in CAMPUS_EXT!
@@ -731,10 +811,14 @@ namespace CTCC.Editor
             ramp.transform.localRotation = Quaternion.Euler(0f, 0f, 19.5f);
 
             // Discreet West Morgue Ramp descending from West Service Branch (-20, 40.4, y=0) toward LOC10 exterior wall (-1.5, 40.95, y=-3.4)
-            Box("Morgue exterior service pit", new Vector3(-5.8f, -3.50f, 40.4f), new Vector3(8.5f, 0.20f, 5.2f), Mat("B1ConcretePitR"), rc, tile: 2.0f, isStatic: true);
-            Box("Morgue pit retaining N", new Vector3(-5.8f, -1.70f, 43.1f), new Vector3(8.8f, 3.6f, 0.26f), Mat("ExteriorConcreteR"), rc, isStatic: true);
-            Box("Morgue pit retaining S", new Vector3(-5.8f, -1.70f, 37.7f), new Vector3(8.8f, 3.6f, 0.26f), Mat("ExteriorConcreteR"), rc, isStatic: true);
-            var morgueRamp = Box("Morgue service ramp", new Vector3(-13.8f, -1.75f, 40.4f), new Vector3(11.2f, 0.22f, 4.4f), Mat("WetAsphalt"), rc, tile: 2.4f, isStatic: true);
+            // Fully sealed retaining pit + sub-ramp concrete bed + edge curbs flush to lawn cutout [x:-20..-1.4, z:37.5..43.2] (zero sky void!)
+            Box("Morgue exterior service pit", new Vector3(-10.8f, -3.52f, 40.35f), new Vector3(19.0f, 0.24f, 6.0f), Mat("B1ConcretePitR"), rc, tile: 2.0f, isStatic: true);
+            Box("Morgue pit retaining N", new Vector3(-10.8f, -1.72f, 43.20f), new Vector3(19.2f, 3.72f, 0.44f), Mat("ExteriorConcreteR"), rc, isStatic: true);
+            Box("Morgue pit retaining S", new Vector3(-10.8f, -1.72f, 37.55f), new Vector3(19.2f, 3.72f, 0.44f), Mat("ExteriorConcreteR"), rc, isStatic: true);
+            Box("Morgue pit retaining W", new Vector3(-20.1f, -1.72f, 40.35f), new Vector3(0.42f, 3.72f, 6.0f), Mat("ExteriorConcreteR"), rc, isStatic: true);
+            Box("Morgue pit curb N", new Vector3(-10.8f, 0.04f, 43.24f), new Vector3(19.4f, 0.22f, 0.52f), Mat("BaseTrim"), rc, isStatic: true);
+            Box("Morgue pit curb S", new Vector3(-10.8f, 0.04f, 37.50f), new Vector3(19.4f, 0.22f, 0.52f), Mat("BaseTrim"), rc, isStatic: true);
+            var morgueRamp = Box("Morgue service ramp", new Vector3(-13.8f, -1.75f, 40.4f), new Vector3(11.6f, 0.22f, 5.2f), Mat("WetAsphalt"), rc, tile: 2.4f, isStatic: true);
             morgueRamp.transform.localRotation = Quaternion.Euler(0f, 0f, -17.5f);
 
             if (art)
@@ -824,18 +908,11 @@ namespace CTCC.Editor
                     (new Vector3(36.0f, 0f, -24.0f), 240f, 1.40f, true),
                     (new Vector3(38.0f, 0f, -12.0f), 15f, 1.25f, false),
                     (new Vector3(34.5f, 0f, 5.5f), 175f, 1.15f, true),
-                    // North & Rear perimeter trees
+                    // North & Rear perimeter trees (all outer street trees now placed inside TCXDVN 362 sidewalk pits in Neighborhood.cs!)
                     (new Vector3(-34.0f, 0f, 71.0f), 40f, 1.45f, true),
                     (new Vector3(-22.0f, 0f, 74.5f), 195f, 1.40f, false),
                     (new Vector3(34.0f, 0f, 74.0f), 305f, 1.35f, true),
                     (new Vector3(53.0f, 0f, 68.0f), 120f, 1.40f, false),
-                    // Outer avenue flanking trees across the street (grounds B07 gate return horizon!)
-                    (new Vector3(-36.0f, 0f, -38.5f), 15f, 1.50f, true),
-                    (new Vector3(-12.0f, 0f, -38.5f), 145f, 1.45f, false),
-                    (new Vector3(-1.5f, 0f, -35.8f), 75f, 1.38f, true),
-                    (new Vector3(9.2f, 0f, -35.5f), 205f, 1.42f, true),
-                    (new Vector3(18.0f, 0f, -38.5f), 260f, 1.50f, true),
-                    (new Vector3(44.0f, 0f, -38.5f), 60f, 1.45f, false),
                 };
                 foreach (var t in campusTrees)
                 {
@@ -843,38 +920,10 @@ namespace CTCC.Editor
                         g, t.pos, t.yaw, pairRB: t.varA, scale: Vector3.one * t.scale, castShadows: false));
                 }
 
-                // Across-the-Street Continuous 2-Story Vietnamese Shophouse Row (Zero Clone Repetition — 10 Unique Storefronts!)
-                // Framed around a 4.0m misty Vietnamese side alley (ngõ đối diện cổng viện) centered at x=4.0 so the
-                // B07 look-back (C06) gains layered provincial street authenticity AND the x=4.0 exterior LOD QA sightline stays 100% unobstructed!
-                var backdropFlags = UnityEditor.StaticEditorFlags.BatchingStatic | UnityEditor.StaticEditorFlags.OccludeeStatic |
-                                    UnityEditor.StaticEditorFlags.ReflectionProbeStatic | UnityEditor.StaticEditorFlags.ContributeGI;
-                var shopSpecs = new (float sx, float yScale, string leftSign, string rightSign)[]
-                {
-                    (-23.6f, 0.97f, "Sign_Shop_1", "Sign_Shop_2"),
-                    (-13.3f, 1.03f, "Sign_Shop_3", "Sign_Shop_4"),
-                    ( -3.0f, 1.00f, "Sign_Shop_5", null),          // Right half keeps 'CHÁO DINH DƯỠNG · CƠM BÌNH DÂN' flanking alley W!
-                    ( 11.0f, 1.01f, null,          "Sign_Shop_6"), // Left half keeps 'NHÀ THUỐC MINH TÂM' flanking alley E!
-                    ( 21.3f, 0.96f, "Sign_Shop_7", "Sign_Shop_3"),
-                    ( 31.6f, 1.04f, "Sign_Shop_8", "Sign_Shop_4"),
-                };
-                foreach (var sp in shopSpecs)
-                {
-                    var shop = PlaceBlenderModel("CTCC_ENV_StreetShophouse", g, new Vector3(sp.sx, 0f, -44.2f), 0f,
-                        pairRB: true, scale: new Vector3(1f, sp.yScale, 1f), castShadows: false);
-                    ApplyStaticRecursive(shop, backdropFlags);
-                    // Overlay unique weathered Vietnamese provincial storefront signboards flush in front of baked sign boxes!
-                    if (sp.leftSign != null)
-                        Sign($"ShopSign_L_{sp.sx:0}", sp.leftSign, new Vector3(sp.sx - 2.50f, 3.84f * sp.yScale, -41.91f),
-                            Vector3.forward, new Vector2(4.66f, 0.88f * sp.yScale), g, metalBacking: false);
-                    if (sp.rightSign != null)
-                        Sign($"ShopSign_R_{sp.sx:0}", sp.rightSign, new Vector3(sp.sx + 2.50f, 3.76f * sp.yScale, -41.97f),
-                            Vector3.forward, new Vector2(4.62f, 0.84f * sp.yScale), g, metalBacking: false);
-                }
-                // Wet asphalt lane receding down the misty ngõ alley directly opposite GATE-CONG (x=4.0)
-                Box("Opposite Ngo Alley Asphalt", new Vector3(4.0f, -0.105f, -46.8f), new Vector3(4.2f, 0.20f, 12.0f), Mat("WetAsphalt"), g, tile: 3.0f, isStatic: true);
-                // Warm dim night-watch porch bulb glow across the street flanking the ngõ alley opposite GATE-CONG!
-                Lamp("Opposite pharmacy dim porch glow", LightType.Point, new Vector3(8.5f, 3.05f, -41.4f), 1.95f, 11.5f, new Color(0.98f, 0.72f, 0.38f), perm);
-                Lamp("Opposite eatery dim porch glow", LightType.Point, new Vector3(-0.5f, 3.05f, -41.4f), 1.65f, 10.5f, new Color(0.94f, 0.66f, 0.34f), perm);
+                // Warm dim night-watch porch bulb glow across the street flanking Ngõ 14 opposite GATE-CONG!
+                // (Full 4-sided 65+ building Vietnamese neighborhood & deep Ngõ 14 authored in HospitalAuthoring.Neighborhood.cs!)
+                Lamp("Opposite pharmacy dim porch glow", LightType.Point, new Vector3(9.5f, 3.05f, -42.4f), 2.15f, 11.5f, new Color(0.98f, 0.72f, 0.38f), perm);
+                Lamp("Opposite eatery dim porch glow", LightType.Point, new Vector3(-1.5f, 3.05f, -42.4f), 1.85f, 10.5f, new Color(0.94f, 0.66f, 0.34f), perm);
 
                 // Raised 1987 Red-Brick & Washed-Stone Tree Planters + Tropical Undergrowth + Pathway Garden Bollards
                 // Transforming the barren East Lawn & West Outpatient Forecourt into a layered Vietnamese hospital campus!
@@ -962,11 +1011,11 @@ namespace CTCC.Editor
 
         private void BuildOrganicHorizonRing(Transform parent)
         {
-            const int segs = 64;
-            const float radius = 92f;
+            const int segs = 72;
+            const float radius = 152f;
             const float yBottom = -2.5f;
-            const float yTop = 28.0f;
-            Vector3 center = new Vector3(8f, 0f, 20f);
+            const float yTop = 36.0f;
+            Vector3 center = new Vector3(8f, 0f, 22f);
 
             var verts = new Vector3[(segs + 1) * 2];
             var uvs = new Vector2[(segs + 1) * 2];

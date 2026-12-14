@@ -37,7 +37,7 @@ namespace CTCC.Editor
             camera.backgroundColor = new Color(0.058f, 0.095f, 0.125f);
             camera.fieldOfView = 62f;
             camera.nearClipPlane = 0.055f;
-            camera.farClipPlane = 190f;
+            camera.farClipPlane = 290f;
             camera.allowHDR = true;
             camera.allowMSAA = false;
             var parameters = camera.GetUniversalAdditionalCameraData();
@@ -150,7 +150,7 @@ namespace CTCC.Editor
             staffSconceB.shadowNormalBias = 0.14f;
 
             // --- B (2005) Institutional Operational Fluorescent T8 Fixtures ---
-            var cleanTube = new Color(.94f, .97f, .89f);
+            var cleanTube = new Color(.98f, 1f, .94f);
             Tube(new Vector3(4.00f, 3.59f, 4.75f), 0f, cleanTube, 3.1f, castShadow: art);
             Tube(new Vector3(4.00f, 3.59f, 10.60f), 0f, cleanTube, 2.5f, castShadow: false);
             Tube(new Vector3(1.28f, 3.59f, -3.21f), 0f, cleanTube, 2.05f, castShadow: art);
@@ -270,7 +270,7 @@ namespace CTCC.Editor
             VolumetricCone("Reception desk lamp cone", new Vector3(1.56f, 1.49f, -3.94f), new Vector3(1.56f, 1.12f, -3.45f), 0.10f, 0.56f, "BeamWarm", permanent, "CH01_DeskLampCone");
 
             // --- Filmic ACES Horror URP Post-Processing Profiles (Calibrated AAA Chiaroscuro R 2012 vs Clinical B 2005!) ---
-            world.realGrade = Grade("2012", exposure: .22f, saturation: -13f, contrast: 14f,
+            world.realGrade = Grade("2012", exposure: .28f, saturation: -13f, contrast: 14f,
                 filter: new Color(.945f, .974f, 1f), vignette: .26f, grain: .13f, ca: .018f,
                 shadowTone: new Color(.34f, .43f, .49f), highlightTone: new Color(.70f, .60f, .50f),
                 bloomStrength: .30f, wbTemp: -7f, wbTint: 2f,
@@ -278,10 +278,10 @@ namespace CTCC.Editor
                 smhMid: new Vector4(0.97f, 1.00f, 0.99f, 0.0f),
                 smhHigh: new Vector4(1.07f, 1.01f, 0.93f, 0.02f),
                 flareStrength: 0.058f);
-            world.reportGrade = Grade("2005", exposure: -.06f, saturation: -6f, contrast: 9f,
+            world.reportGrade = Grade("2005", exposure: .18f, saturation: -6f, contrast: 9f,
                 filter: new Color(.985f, 1f, .968f), vignette: .14f, grain: .055f, ca: .010f,
                 shadowTone: new Color(.44f, .51f, .49f), highlightTone: new Color(.58f, .56f, .51f),
-                bloomStrength: .18f, wbTemp: 2f, wbTint: -4f,
+                bloomStrength: .18f, wbTemp: 2f, wbTint: -1f,
                 smhShadow: new Vector4(0.95f, 1.02f, 1.00f, -0.01f),
                 smhMid: new Vector4(1.00f, 1.01f, 0.99f, 0.0f),
                 smhHigh: new Vector4(1.02f, 1.01f, 0.97f, 0.01f),
@@ -356,6 +356,11 @@ namespace CTCC.Editor
             AddGrid(25.0f, 45.0f, 3, 49.0f, 65.0f, 2, new[] { 1.6f, 5.6f, 9.6f });
             AddGrid(-37.0f, -28.0f, 2, 44.0f, 60.0f, 2, new[] { 1.6f, 5.6f });
             AddGrid(-11.0f, 7.0f, 3, 62.0f, 70.0f, 2, new[] { 1.6f });
+            // DEC-WORLD-11 Main Block K-A Complete 4-Level Clinical Unit Dual-GI LightProbes (1F West/North/East, 2F Wards/NS/Util, 3F KA-301..303)
+            AddGrid(-13.8f, -2.5f, 4, -6.5f, 14.5f, 4, new[] { 1.55f });
+            AddGrid(-6.5f, 16.5f, 4, 16.0f, 46.0f, 5, new[] { 1.55f });
+            AddGrid(-9.5f, 16.5f, 5, -6.0f, 38.0f, 6, new[] { 5.55f });
+            AddGrid(-13.5f, 16.5f, 5, -6.0f, 28.0f, 5, new[] { 9.55f });
 
             group.probePositions = pts.ToArray();
 
@@ -1045,6 +1050,96 @@ namespace CTCC.Editor
             particles.Add(p);
         }
 
+        /// <summary>
+        /// DEC-AUDIO-AAA-02: Official UnityEditor.AudioImporter optimization across all CTCC WAV assets.
+        /// Never hand-edits .wav.meta YAML; preserves exact 48 kHz mono contract while choosing optimal
+        /// LoadType + CompressionFormat per duration (zero decode latency on short transients, low RAM on long loops).
+        /// </summary>
+        private static void ConfigureAudioImporters()
+        {
+            string[] roots = { Root + "/Art/Audio", Root + "/Art/Resources/CTCC" };
+            var guids = AssetDatabase.FindAssets("t:AudioClip", roots);
+            var dirtyPaths = new List<string>();
+            int checkedCount = 0;
+
+            AssetDatabase.StartAssetEditing();
+            try
+            {
+                foreach (string guid in guids)
+                {
+                    string assetPath = AssetDatabase.GUIDToAssetPath(guid);
+                    if (string.IsNullOrEmpty(assetPath) || !assetPath.EndsWith(".wav", StringComparison.OrdinalIgnoreCase))
+                        continue;
+                    if (AssetImporter.GetAtPath(assetPath) is not AudioImporter importer)
+                        continue;
+                    checkedCount++;
+
+                    // Estimate clip duration directly from 48 kHz 16-bit mono WAV file size (96000 bytes/sec)
+                    float estSeconds = 1.5f;
+                    try
+                    {
+                        var fi = new FileInfo(assetPath);
+                        if (fi.Exists && fi.Length > 44)
+                            estSeconds = (fi.Length - 44f) / 96000f;
+                    }
+                    catch { /* fallback 1.5s */ }
+
+                    AudioClipLoadType wantLoad;
+                    AudioCompressionFormat wantFmt;
+                    float wantQuality;
+                    if (estSeconds < 0.55f)
+                    {
+                        wantLoad = AudioClipLoadType.DecompressOnLoad;
+                        wantFmt = AudioCompressionFormat.PCM;
+                        wantQuality = 1.0f;
+                    }
+                    else if (estSeconds < 10.0f)
+                    {
+                        wantLoad = AudioClipLoadType.DecompressOnLoad;
+                        wantFmt = AudioCompressionFormat.Vorbis;
+                        wantQuality = 0.85f;
+                    }
+                    else
+                    {
+                        wantLoad = AudioClipLoadType.CompressedInMemory;
+                        wantFmt = AudioCompressionFormat.Vorbis;
+                        wantQuality = 0.78f;
+                    }
+
+                    var cur = importer.defaultSampleSettings;
+                    bool needsUpdate =
+                        !importer.forceToMono ||
+                        importer.loadInBackground ||
+                        cur.loadType != wantLoad ||
+                        cur.compressionFormat != wantFmt ||
+                        cur.sampleRateSetting != AudioSampleRateSetting.PreserveSampleRate ||
+                        (wantFmt == AudioCompressionFormat.Vorbis && Mathf.Abs(cur.quality - wantQuality) > 0.02f);
+
+                    if (!needsUpdate) continue;
+
+                    importer.forceToMono = true;
+                    importer.loadInBackground = false;
+                    var next = cur;
+                    next.loadType = wantLoad;
+                    next.compressionFormat = wantFmt;
+                    next.sampleRateSetting = AudioSampleRateSetting.PreserveSampleRate;
+                    if (wantFmt == AudioCompressionFormat.Vorbis)
+                        next.quality = wantQuality;
+                    importer.defaultSampleSettings = next;
+                    dirtyPaths.Add(assetPath);
+                }
+            }
+            finally
+            {
+                AssetDatabase.StopAssetEditing();
+            }
+
+            foreach (string path in dirtyPaths)
+                AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceUpdate);
+
+            Debug.Log($"CTCC_AUDIO_IMPORTERS checked={checkedCount} updated={dirtyPaths.Count}");
+        }
+
         private EnvironmentalAudio BuildAudio()
         {
             const string audioPath = Root + "/Art/Audio/";
@@ -1057,10 +1152,10 @@ namespace CTCC.Editor
                 var item = Group(name, parent, point).gameObject.AddComponent<AudioSource>();
                 item.playOnAwake = false;
                 item.dopplerLevel = 0;
-                item.rolloffMode = AudioRolloffMode.Linear;
                 item.minDistance = 1.5f;
                 item.maxDistance = max;
-                item.spatialBlend = 0.96f;
+                EnvironmentalAudio.ApplyNaturalRolloff(item);
+                item.spatialBlend = 1.0f;
                 return item;
             }
             var bootstrapLoops = new List<RoomLoop>();
@@ -1080,30 +1175,34 @@ namespace CTCC.Editor
                 else bootstrapLoops.Add(rl);
             }
 
-            AddLoop("Rain", new Vector3(4, 1.2f, -12.2f), 0.62f, 24, false, occluded: true);
-            AddLoop("RainOnWindow", new Vector3(9.4f, 1.95f, 7.85f), 0.34f, 6.4f, false, occluded: false);
-            AddLoop("RainOnWindow", new Vector3(5.6f, 1.85f, -7.85f), 0.28f, 6.8f, false, occluded: false);
-            AddLoop("RainOnWindow", new Vector3(7.15f, 1.55f, -18.55f), 0.22f, 5.5f, false, occluded: false);
-            AddLoop("Roof", new Vector3(9.4f, 2.3f, 8.85f), 0.72f, 15, false, occluded: true);
-            AddLoop("Roof", new Vector3(-16.0f, 3.2f, -10.0f), 0.44f, 28, false, occluded: true);
-            AddLoop("Rumble", new Vector3(5.52f, 2.2f, -10.0f), 0.48f, 24, false, occluded: true);
-            AddLoop("Drips", new Vector3(5.97f, .30f, -10.98f), .25f, 6.5f, false);
-            AddLoop("Drips", new Vector3(10.42f, .37f, 8.46f), .50f, 8f, false);
-            AddLoop("Drips", new Vector3(35.8f, -2.5f, 42.0f), 0.56f, 10, false, occluded: false);
-            AddLoop("Fan", new Vector3(1.36f, 2.85f, -3.77f), 0.56f, 13, true);
-            AddLoop("Fan", new Vector3(9.31f, 2.94f, 5.41f), 0.64f, 11, true);
-            AddLoop("Tube", new Vector3(4.07f, 3.31f, 4.75f), 0.52f, 10, true);
-            AddLoop("Tube", new Vector3(9.65f, 3.31f, 5.10f), 0.44f, 9, true);
-            AddLoop("EmergencyHum", new Vector3(4.0f, 2.50f, 19.2f), 0.42f, 10, false, occluded: false);
-            // Campus V2.0 — 8 new 48 kHz Spatial Ambience Loops across B1, Upper Floors & 6-Block Courtyard!
-            AddLoop("B1_MechHum", new Vector3(7.5f, -2.0f, 38.0f), 0.48f, 16f, false, occluded: false);
-            AddLoop("B1_MorgueCompressor", new Vector3(1.5f, -2.0f, 39.0f), 0.46f, 11f, false, occluded: false);
-            AddLoop("B1_PipeDrip", new Vector3(24.0f, -2.0f, 50.0f), 0.44f, 16f, false, occluded: false);
-            AddLoop("S1_BreezeWind", new Vector3(-12.3f, 5.5f, 16.0f), 0.46f, 22f, false, occluded: true);
-            AddLoop("Archive_RoomTone", new Vector3(1.5f, 9.6f, 33.5f), 0.40f, 14f, false, occluded: false);
-            AddLoop("Campus_WindTrees", new Vector3(-18.0f, 2.5f, -10.0f), 0.44f, 28f, false, occluded: true);
-            AddLoop("Campus_DistantTraffic", new Vector3(4.0f, 2.5f, -33.0f), 0.36f, 30f, false, occluded: true);
-            AddLoop("KF_BoilerHum_B", new Vector3(-8.0f, 2.0f, 66.0f), 0.46f, 22f, true, occluded: true);
+            // DEC-AUDIO-AAA-02: Calibrated headroom-rich spatial ambience levels (paired with -35..-38 LUFS beds + inverse-square rolloff + wall LPF)
+            AddLoop("Rain", new Vector3(4, 1.2f, -12.2f), 0.46f, 22f, false, occluded: true);
+            AddLoop("RainOnWindow", new Vector3(9.4f, 1.95f, 7.85f), 0.24f, 5.8f, false, occluded: true);
+            AddLoop("RainOnWindow", new Vector3(5.6f, 1.85f, -7.85f), 0.20f, 6.0f, false, occluded: true);
+            AddLoop("RainOnWindow", new Vector3(7.15f, 1.55f, -18.55f), 0.18f, 5.2f, false, occluded: true);
+            AddLoop("Roof", new Vector3(9.4f, 2.3f, 8.85f), 0.42f, 13.5f, false, occluded: true);
+            AddLoop("Roof", new Vector3(-16.0f, 3.2f, -10.0f), 0.30f, 24f, false, occluded: true);
+            AddLoop("Rumble", new Vector3(5.52f, 2.2f, -10.0f), 0.36f, 22f, false, occluded: true);
+            AddLoop("Drips", new Vector3(5.97f, .30f, -10.98f), 0.20f, 5.6f, false, occluded: false);
+            AddLoop("Drips", new Vector3(10.42f, .37f, 8.46f), 0.34f, 6.8f, false, occluded: false);
+            AddLoop("Drips", new Vector3(35.8f, -2.5f, 42.0f), 0.38f, 9.0f, false, occluded: false);
+            AddLoop("Fan", new Vector3(1.36f, 2.85f, -3.77f), 0.32f, 10.5f, true, occluded: false);
+            AddLoop("Fan", new Vector3(9.31f, 2.94f, 5.41f), 0.36f, 9.0f, true, occluded: false);
+            AddLoop("Tube", new Vector3(4.07f, 3.31f, 4.75f), 0.26f, 8.5f, true, occluded: false);
+            AddLoop("Tube", new Vector3(9.65f, 3.31f, 5.10f), 0.24f, 7.5f, true, occluded: false);
+            AddLoop("EmergencyHum", new Vector3(4.0f, 2.50f, 19.2f), 0.28f, 9.0f, false, occluded: false);
+            // Campus V2.0 — 8 Spatial Ambience Loops across B1, Upper Floors & 6-Block Courtyard
+            AddLoop("B1_MechHum", new Vector3(7.5f, -2.0f, 38.0f), 0.34f, 14f, false, occluded: false);
+            AddLoop("B1_MorgueCompressor", new Vector3(1.5f, -2.0f, 39.0f), 0.32f, 10f, false, occluded: false);
+            AddLoop("B1_PipeDrip", new Vector3(24.0f, -2.0f, 50.0f), 0.34f, 14f, false, occluded: false);
+            AddLoop("S1_BreezeWind", new Vector3(-12.3f, 5.5f, 16.0f), 0.32f, 18f, false, occluded: true);
+            AddLoop("Archive_RoomTone", new Vector3(1.5f, 9.6f, 33.5f), 0.28f, 12f, false, occluded: false);
+            AddLoop("Campus_WindTrees", new Vector3(-18.0f, 2.5f, -10.0f), 0.30f, 26f, false, occluded: true);
+            AddLoop("Campus_DistantTraffic", new Vector3(4.0f, 2.5f, -33.0f), 0.26f, 28f, false, occluded: true);
+            AddLoop("KF_BoilerHum_B", new Vector3(-8.0f, 2.0f, 66.0f), 0.30f, 18f, true, occluded: true);
+            // DEC-WORLD-09 — 2 Surrounding Neighborhood 48 kHz Spatial Night Ambience Loops (R 2012 vs B 2005)
+            AddLoop("Urban_DistantTownNight_R", new Vector3(4.0f, 3.0f, -44.0f), 0.26f, 40f, false, occluded: true);
+            AddLoop("Urban_HospitalStreetNight_B", new Vector3(4.0f, 3.0f, -42.0f), 0.28f, 40f, true, occluded: true);
 
             bus.loops = bootstrapLoops.ToArray();
             bus.propCue = Source("Localized interaction cue", root, Vector3.zero, 16);
@@ -1160,26 +1259,57 @@ namespace CTCC.Editor
             bus.voiceClips = voList.ToArray();
             Debug.Log($"CTCC_AUDIO_WIRED {voList.Count} VO clips (DEC-VO-01 filtered out {skippedNonVo} non-VO WAVs), lanMotif={(bus.lanMotif != null)}");
 
-            void AddReverb(string rName, Vector3 pos, float minD, float maxD, AudioReverbPreset preset)
+            // DEC-AUDIO-AAA-02: Physically calibrated User Architectural Acoustic Reverb Profiles
+            // (eliminates metallic stock Bathroom/SewerPipe resonances; authentic RT60 per room surface material)
+            void AddCustomReverb(
+                string rName, Vector3 pos, float minD, float maxD,
+                float decayTime, float decayHFRatio, int room, int roomHF,
+                int reflections, float reflectionsDelay, int reverb, float reverbDelay,
+                float hfRef = 4000f, float diffusion = 85f, float density = 82f)
             {
                 var rz = Group(rName, root, pos).gameObject.AddComponent<AudioReverbZone>();
                 rz.minDistance = minD;
                 rz.maxDistance = maxD;
-                rz.reverbPreset = preset;
+                rz.reverbPreset = AudioReverbPreset.User;
+                rz.room = room;
+                rz.roomHF = roomHF;
+                rz.roomLF = -180;
+                rz.decayTime = decayTime;
+                rz.decayHFRatio = decayHFRatio;
+                rz.reflections = reflections;
+                rz.reflectionsDelay = reflectionsDelay;
+                rz.reverb = reverb;
+                rz.reverbDelay = reverbDelay;
+                rz.HFReference = hfRef;
+                rz.LFReference = 240f;
+                rz.diffusion = diffusion;
+                rz.density = density;
             }
-            AddReverb("Reverb · LOC02 Reception Terrazzo", new Vector3(3.60f, 1.75f, -3.80f), 3.2f, 7.4f, AudioReverbPreset.Livingroom);
-            AddReverb("Reverb · Room 101 Tiled Ward", new Vector3(9.64f, 1.65f, 4.98f), 2.8f, 5.6f, AudioReverbPreset.Room);
-            AddReverb("Reverb · Long Tiled Corridor", new Vector3(4.00f, 1.65f, 7.50f), 2.2f, 7.8f, AudioReverbPreset.Hallway);
-            AddReverb("Reverb · Dry Store Closet", new Vector3(15.50f, 1.45f, 3.60f), 1.2f, 2.8f, AudioReverbPreset.Bathroom);
-            AddReverb("Reverb · Emergency Bay", new Vector3(4.00f, 1.65f, 19.0f), 2.5f, 6.2f, AudioReverbPreset.Hallway);
-            // Campus V2.0 — 7 Additional Acoustic Reverb Zones (11 Total across B1, Upper Floors & Campus!)
-            AddReverb("Reverb · S1 Concrete Stairwell", new Vector3(-12.3f, 5.6f, 16.0f), 3.0f, 14.0f, AudioReverbPreset.StoneCorridor);
-            AddReverb("Reverb · LOC05 Upper Ward Khu B", new Vector3(2.0f, 5.6f, 35.0f), 3.0f, 8.5f, AudioReverbPreset.Room);
-            AddReverb("Reverb · LOC07 Timber Archive", new Vector3(0.0f, 9.6f, 34.0f), 2.5f, 7.5f, AudioReverbPreset.Livingroom);
-            AddReverb("Reverb · LOC09 B1 Technical Concrete", new Vector3(7.5f, -1.8f, 38.0f), 3.0f, 10.0f, AudioReverbPreset.SewerPipe);
-            AddReverb("Reverb · LOC10 B1 Tiled Morgue", new Vector3(1.5f, -1.8f, 39.0f), 2.2f, 5.8f, AudioReverbPreset.Bathroom);
-            AddReverb("Reverb · LOC12 B1 Wing C Dormitory", new Vector3(24.5f, -1.8f, 42.0f), 4.0f, 13.0f, AudioReverbPreset.ParkingLot);
-            AddReverb("Reverb · Exterior Courtyard Open", new Vector3(4.0f, 2.0f, -18.0f), 6.0f, 26.0f, AudioReverbPreset.Alley);
+            AddCustomReverb("Reverb · LOC02 Reception Terrazzo", new Vector3(3.60f, 1.75f, -3.80f), 3.2f, 7.4f,
+                decayTime: 0.88f, decayHFRatio: 0.68f, room: -1150, roomHF: -850, reflections: -1100, reflectionsDelay: 0.012f, reverb: -750, reverbDelay: 0.022f, hfRef: 4200f);
+            AddCustomReverb("Reverb · Room 101 Tiled Ward", new Vector3(9.64f, 1.65f, 4.98f), 2.8f, 5.6f,
+                decayTime: 0.72f, decayHFRatio: 0.64f, room: -1200, roomHF: -950, reflections: -1050, reflectionsDelay: 0.010f, reverb: -850, reverbDelay: 0.018f, hfRef: 3800f);
+            AddCustomReverb("Reverb · Long Tiled Corridor", new Vector3(4.00f, 1.65f, 7.50f), 2.2f, 7.8f,
+                decayTime: 1.18f, decayHFRatio: 0.72f, room: -950, roomHF: -750, reflections: -820, reflectionsDelay: 0.014f, reverb: -520, reverbDelay: 0.026f, hfRef: 4400f);
+            AddCustomReverb("Reverb · Dry Store Closet", new Vector3(15.50f, 1.45f, 3.60f), 1.2f, 2.8f,
+                decayTime: 0.38f, decayHFRatio: 0.48f, room: -1650, roomHF: -1600, reflections: -1300, reflectionsDelay: 0.005f, reverb: -1400, reverbDelay: 0.010f, hfRef: 3200f, diffusion: 65f, density: 60f);
+            AddCustomReverb("Reverb · Emergency Bay", new Vector3(4.00f, 1.65f, 19.0f), 2.5f, 6.2f,
+                decayTime: 0.96f, decayHFRatio: 0.70f, room: -1050, roomHF: -800, reflections: -900, reflectionsDelay: 0.012f, reverb: -650, reverbDelay: 0.022f, hfRef: 4200f);
+            // Campus V2.0 — 7 Additional Calibrated Architectural Reverb Zones (12 Total across B1, Upper Floors & Campus)
+            AddCustomReverb("Reverb · S1 Concrete Stairwell", new Vector3(-12.3f, 5.6f, 16.0f), 3.0f, 14.0f,
+                decayTime: 1.62f, decayHFRatio: 0.66f, room: -820, roomHF: -900, reflections: -750, reflectionsDelay: 0.016f, reverb: -380, reverbDelay: 0.030f, hfRef: 3600f);
+            AddCustomReverb("Reverb · LOC05 Upper Ward Khu B", new Vector3(2.0f, 5.6f, 35.0f), 3.0f, 8.5f,
+                decayTime: 0.85f, decayHFRatio: 0.62f, room: -1150, roomHF: -1000, reflections: -1050, reflectionsDelay: 0.011f, reverb: -820, reverbDelay: 0.020f, hfRef: 3800f);
+            AddCustomReverb("Reverb · LOC07 Timber Archive", new Vector3(0.0f, 9.6f, 34.0f), 2.5f, 7.5f,
+                decayTime: 0.48f, decayHFRatio: 0.50f, room: -1500, roomHF: -1550, reflections: -1250, reflectionsDelay: 0.007f, reverb: -1250, reverbDelay: 0.014f, hfRef: 3000f, diffusion: 72f, density: 68f);
+            AddCustomReverb("Reverb · LOC09 B1 Technical Concrete", new Vector3(7.5f, -1.8f, 38.0f), 3.0f, 10.0f,
+                decayTime: 1.48f, decayHFRatio: 0.58f, room: -900, roomHF: -1150, reflections: -860, reflectionsDelay: 0.015f, reverb: -460, reverbDelay: 0.028f, hfRef: 3400f);
+            AddCustomReverb("Reverb · LOC10 B1 Tiled Morgue", new Vector3(1.5f, -1.8f, 39.0f), 2.2f, 5.8f,
+                decayTime: 1.05f, decayHFRatio: 0.74f, room: -1020, roomHF: -700, reflections: -880, reflectionsDelay: 0.010f, reverb: -600, reverbDelay: 0.020f, hfRef: 4600f);
+            AddCustomReverb("Reverb · LOC12 B1 Wing C Dormitory", new Vector3(24.5f, -1.8f, 42.0f), 4.0f, 13.0f,
+                decayTime: 1.32f, decayHFRatio: 0.56f, room: -1050, roomHF: -1100, reflections: -980, reflectionsDelay: 0.018f, reverb: -680, reverbDelay: 0.032f, hfRef: 3500f);
+            AddCustomReverb("Reverb · Exterior Courtyard Open", new Vector3(4.0f, 2.0f, -18.0f), 6.0f, 26.0f,
+                decayTime: 0.56f, decayHFRatio: 0.52f, room: -1550, roomHF: -1350, reflections: -1400, reflectionsDelay: 0.022f, reverb: -1200, reverbDelay: 0.034f, hfRef: 3400f, diffusion: 55f, density: 48f);
 
             return bus;
         }

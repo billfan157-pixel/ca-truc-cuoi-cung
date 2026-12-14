@@ -39,7 +39,7 @@ Material:
     m_Floats:
     - _BackScatter: 0.24
     - _BumpScale: 0.55
-    - _Cutoff: 0.45
+    - _Cutoff: 0.58
     - _ShiftPrimary: -0.1
     - _ShiftSecondary: 0.14
     - _SpecIntensity: 0.04

@@ -49,6 +49,8 @@ namespace CTCC
             staffReactions.Clear();
             CancelStaffReaction();
             heardLobbySilhouette = false;
+            interruptedDoor = null;
+            wardVisibleSeconds = observeWardAgainAt = 0f;
             playedHe04CorridorCut = false;
             playedCh01Ex01Monologue = false;
             pocketNoteOpen = false;
@@ -64,6 +66,7 @@ namespace CTCC
             scene.atmosphere?.SetPenWriting(false, Vector3.zero);
             scene.atmosphere?.SetFinaleRepriseOverride(false);
             if (!Report(casework.Begin(player.Feet, startOptions))) return;
+            ResetRouteReminder();
             ResetNotebookSession();
             orderlyAi?.ResetForLoad();
             scene.interactables?.ResetSessionProps();
@@ -136,8 +139,11 @@ namespace CTCC
             ResetAn02ClipboardState();
             b01SignKnockAt = 0f;
             heardLobbySilhouette = State != null && (State.Happened("CH01-T03") || State.transcript.Exists(t => t.LineId == "CH01-D02"));
+            interruptedDoor = null;
+            wardVisibleSeconds = observeWardAgainAt = 0f;
             playedHe04CorridorCut = State != null && (State.Happened("CH01-T08") || State.transcript.Exists(t => t.LineId == "CH01-PA04"));
             playedCh01Ex01Monologue = State != null && State.transcript.Exists(t => t.LineId == "CH01-D19");
+            ResetRouteReminder();
             ResetNotebookSession();
             RestoreJournal(State);
             live = true;
@@ -167,8 +173,9 @@ namespace CTCC
                 _ => "PHÒNG BỆNH TRỐNG"
             };
             ui.Show(chapterTitle, "Tạm dừng",
-                transaction.AtRequiredPlace(player.Feet, RealityTransaction.ReceptionDesk)
-                    ? "Có thể lưu tay tại sổ trực." : "Lưu tay khả dụng tại sổ trực ở lễ tân.",
+                (State.chapter == "CH01" ? CurrentRouteText(player.Feet) + "\n\n" : "") +
+                (transaction.AtRequiredPlace(player.Feet, RealityTransaction.ReceptionDesk)
+                    ? "Có thể lưu tay tại sổ trực." : "Lưu tay khả dụng tại sổ trực ở lễ tân."),
                 new[]
                 {
                     new ActionChoice("Tiếp tục", CloseModal),
@@ -224,6 +231,8 @@ namespace CTCC
                     new ActionChoice("Âm nền môi trường · " + Mathf.RoundToInt(ambVal * 100) + "%", () => Change(x => x.ambienceVolume = ambVal >= 0.95f ? 0f : Mathf.Min(1f, ambVal + 0.25f))),
                     new ActionChoice("Giọng thoại · " + Mathf.RoundToInt(voVal * 100) + "%", () => Change(x => x.voiceVolume = voVal >= 0.95f ? 0.25f : Mathf.Min(1f, voVal + 0.25f))),
                     new ActionChoice("Nhạc nền · " + Mathf.RoundToInt(musVal * 100) + "%", () => Change(x => x.musicVolume = musVal >= 0.95f ? 0f : Mathf.Min(1f, musVal + 0.25f))),
+                    new ActionChoice("Dải động âm thanh · " + (current.audioDynamicProfile == 1 ? "Loa ngoài cân bằng" : current.audioDynamicProfile == 2 ? "Đêm khuya" : "Tai nghe (Rộng)"),
+                        () => Change(x => x.audioDynamicProfile = (x.audioDynamicProfile + 1) % 3)),
                     new ActionChoice(current.monoAudio ? "Âm thanh · Mono" : "Âm thanh · Không gian 3D", () => Change(x => x.monoAudio = !x.monoAudio)),
                     new ActionChoice("Cỡ chữ · " + Mathf.RoundToInt(current.textScale * 100) + "%", () => Change(x => x.textScale = x.textScale >= 1.30f ? 1f : 1.30f)),
                     new ActionChoice("Cỡ con trỏ & tâm ngắm · " + (current.cursorSize == 0 ? "Nhỏ" : current.cursorSize == 2 ? "Lớn" : "Vừa"),
@@ -267,6 +276,7 @@ namespace CTCC
                 "• Lắng nghe & Quan sát tập trung: giữ Chuột phải hoặc phím [V] (tăng độ rõ tiếng động xa và thu hẹp góc nhìn)\n\n" +
                 "VẬT DỤNG, ĐIỆN THOẠI & HỒ SƠ\n" +
                 $"• Mở Ba lô & Sổ trực: {bag}   ·   Mở Điện thoại: P   ·   Đổi nhanh vật dụng: 1–4 hoặc Q   ·   Cất tay: H\n" +
+                "• Chương 1 · G nhắc việc khi đang đi. R đối chiếu giấy vừa đọc ở phòng 101 hoặc nhớ lại ca tại sổ trực.\n" +
                 "• Khi cầm giấy tờ / vật chứng 3D: Kéo chuột để xoay · Cuộn phóng to · Chuột phải / Space lật mặt · [L] đọc Chữ lớn · [Esc] đặt xuống\n\n" +
                 "SINH TỒN TÂM LÝ & AN TOÀN\n" +
                 "• Ẩn trong bóng tối & Nín thở: Tắt đèn pin và cúi thấp sát tường/kệ để giảm đáng kể tầm phát hiện của Kẻ Giữ Cửa; giữ Shift khi đang cúi hoặc bấm [B] để nín thở ngắn (tối đa 5,5 giây) tránh lộ tiếng thở khi Kẻ Giữ Cửa áp sát.\n" +
@@ -303,9 +313,10 @@ namespace CTCC
         {
             if (State.Happened("CH01-T05")) return;
             var frontTex = Image("F101");
+            if (an02Surface != null) frontTex = an02Surface.InspectionFront(frontTex);
             var backTex = Image("F101_Back");
             string copy = "Bảng kẹp bàn giao ca trực Phòng 101 đặt sẵn trên mặt quầy lễ tân.\n\n" +
-                          "Gồm phiếu tổng hợp bàn giao buồng bệnh và ghi chú yêu cầu kiểm tra thực tế Phòng 101 trước khi ký nộp lại sổ trực.";
+                          "Kiểm tra phòng trước khi ký.\n\nMực tím bên lề   “" + DiegeticAn02Surface.LanMargin + "”";
 
             void AcceptBoard()
             {
@@ -413,6 +424,8 @@ namespace CTCC
                 };
             }
             var frontTex = Image(frontKey) ?? Image(spec.FrontTexture);
+            if (spec.Id == ObservationRegistry.F101Sheet && an02Surface != null)
+                frontTex = an02Surface.InspectionFront(frontTex);
             var backTex = spec.HasBackSide ? Image(spec.BackTexture) : null;
             var details = BuildDetailTargetsFor(spec.Id);
             bool physicalView = frontTex != null && inspector != null && qaFolder == null;
@@ -698,6 +711,8 @@ namespace CTCC
             if (ObservationDescription(spec.Id) != null)
             {
                 sb.Append("MẶT TRƯỚC\n").Append(spec.FactSummary);
+                if (spec.Id == ObservationRegistry.F101Sheet)
+                    sb.Append("\nMực tím bên lề   “").Append(DiegeticAn02Surface.LanMargin).Append('”');
                 var targets = BuildDetailTargetsFor(spec.Id);
                 for (int i = 0; i < targets.Length; i++)
                     if (!targets[i].OnBackSide) sb.Append("\n\n").Append(ObservationDetailText(spec, targets[i], i));
@@ -946,7 +961,11 @@ namespace CTCC
                 // Keep the room response ahead of PA and corridor dialogue even when Minh walks away immediately.
                 if (dreadDirector?.TryPlayF101Reaction() == true)
                     yield return new WaitForSecondsRealtime(2.1f);
-                if (!SameSignature() || ui.IsModal || busy || voice?.IsSpeaking == true) yield break;
+                // A brief return to the bag or the save triggered by looking at the bay
+                // must not swallow the announcement. A newer revision cancels this one.
+                while (SameSignature() && (ui.IsModal || busy || voice?.IsSpeaking == true))
+                    yield return null;
+                if (!SameSignature()) yield break;
 
                 string paId = choice == FormStatus.Affirmed ? "CH01-PA01" : choice == FormStatus.Unverified ? "CH01-PA02" : "CH01-PA03";
                 string reactionId = choice == FormStatus.Affirmed ? "CH01-D10"
@@ -955,8 +974,11 @@ namespace CTCC
                 scene.atmosphere?.From("paStatic", paPosition, choice == FormStatus.Affirmed ? 0.20f : 0.46f);
                 string direction = scene.atmosphere?.DirectionTo(paPosition) ?? "ngoài cửa phòng 101";
                 voice?.Speak(paId, "Loa hành lang", Line(paId), scene.PaSpeakerAnchor,
-                    directionalPrefix: $"[Loa hành lang · {direction}]",
-                    onComplete: _ => PresentLine(reactionId));
+                    directionalPrefix: $"[{direction}]",
+                    onComplete: completed =>
+                    {
+                        if (completed && SameSignature()) PresentLine(reactionId);
+                    });
             }
             finally
             {

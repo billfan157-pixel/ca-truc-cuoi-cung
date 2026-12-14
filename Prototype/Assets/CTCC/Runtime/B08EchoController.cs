@@ -34,6 +34,8 @@ namespace CTCC
         private static readonly int AlphaId = Shader.PropertyToID("_Alpha");
         private static readonly int InkBleedId = Shader.PropertyToID("_InkBleed");
         private static readonly int ReduceMotionId = Shader.PropertyToID("_ReduceMotion");
+        private static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
+        private static readonly int RimColorId = Shader.PropertyToID("_RimColor");
 
         private MaterialPropertyBlock trayBlock;
 
@@ -151,11 +153,11 @@ namespace CTCC
             float dist = viewerEye != null ? Vector3.Distance(viewerEye.position, anchor) : 2.2f;
             float proximity = 1f - Mathf.InverseLerp(2.4f, 8.5f, dist);
 
-            // Organic dark wet ink resting physically on the ledger paper surface
-            float targetAlpha = Mathf.Clamp(Mathf.Lerp(0.45f, 0.94f, proximity), 0.40f, 0.96f);
+            // Organic dark wet iron-gall ink resting physically on the 2012 ledger paper surface (legible at counter distance!)
+            float targetAlpha = Mathf.Clamp(Mathf.Lerp(0.68f, 1.00f, proximity), 0.62f, 1.00f);
             if (instantForQa)
             {
-                currentAlpha = 0.94f;
+                currentAlpha = 1.00f;
                 currentBleed = 1.0f;
             }
             else
@@ -202,6 +204,21 @@ namespace CTCC
                 trayBlock.SetFloat(AlphaId, alpha);
                 trayBlock.SetFloat(InkBleedId, bleed);
                 trayBlock.SetFloat(ReduceMotionId, rm);
+                // Branch-distinct deep wet iron-gall pigment contrast so the ink bleed reads hauntingly under the desk lamp
+                Color pigment = boundBranch switch
+                {
+                    FormStatus.Affirmed => new Color(0.24f, 0.30f, 0.38f, 1f),
+                    FormStatus.Refuted => new Color(0.54f, 0.12f, 0.10f, 1f),
+                    _ => new Color(0.42f, 0.28f, 0.14f, 1f)
+                };
+                Color wetSheen = boundBranch switch
+                {
+                    FormStatus.Affirmed => new Color(0.32f, 0.42f, 0.56f, 1f),
+                    FormStatus.Refuted => new Color(0.72f, 0.16f, 0.13f, 1f),
+                    _ => new Color(0.58f, 0.42f, 0.22f, 1f)
+                };
+                trayBlock.SetColor(BaseColorId, pigment);
+                trayBlock.SetColor(RimColorId, wetSheen);
                 trayRenderer.SetPropertyBlock(trayBlock);
             }
         }

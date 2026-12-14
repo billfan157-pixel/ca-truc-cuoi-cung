@@ -1,0 +1,3 @@
+HANDOVER DESK PASS · Q stored independently from T08 and revision.
+HANDOVER SIGNED PASS · B06 resume, direction, select and close ledger.
+RESULT=PASS

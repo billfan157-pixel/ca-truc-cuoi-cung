@@ -119,6 +119,14 @@ namespace CTCC
         private UnityEngine.UI.Text f101CorridorSlip;
         public Light bed4TubeLight;
         private float bed4TubeBaseIntensity;
+        internal float Bed4TubeBaseIntensity => bed4TubeBaseIntensity;
+        private Color bed4TubeBaseColor = Color.white;
+        private FormStatus lastPresentedF101Status = FormStatus.Pending;
+        private Light bed2ChartWarmGuide;
+        private Light staffDeskMoonlightR;
+        private Material wardMirrorRealMat;
+        private Material wardMirrorReportMat;
+        private Texture2D wardMirrorFoxedTex;
         public GameObject clockHandsR, clockHandsB;
         public Transform cabinet;
         public Vector3 cabinetClosed;
@@ -158,6 +166,9 @@ namespace CTCC
         public GameObject ReceptionBoard { get; private set; }
         public Transform ReceptionHandset { get; private set; }
         public Transform ReceptionDeskPen { get; private set; }
+        public Transform ReceptionDutyLedger { get; private set; }
+        public Transform ReceptionDutyChair { get; private set; }
+        public Transform ReceptionBackDoorLeaf { get; private set; }
         public B08EchoController B08Echo { get; private set; }
         public Transform An01TurningPage { get; private set; }
         public Transform[] An01TurningPageBones { get; private set; } = Array.Empty<Transform>();
@@ -263,6 +274,7 @@ namespace CTCC
         public void PresentCasework(Investigation state)
         {
             lastCaseworkState = state;
+            PresentOpeningLights(state);
             bool prevService = lastServiceGate;
             bool prevFifth = lastFifthGate;
             lastServiceGate = state.chapter is ("CH04" or "CH05");
@@ -530,6 +542,12 @@ namespace CTCC
 
             registeredZones.Add(region);
             zonesById[region.zoneId] = region;
+            if (Application.isPlaying && region.zoneId is ("LOC01" or "LOC02" or "LOC03"))
+            {
+                BindOpeningLights(region);
+                if (region.zoneId == "LOC03")
+                    BindWardSinkMirrorPbr(region);
+            }
             RebuildAnchorLookup();
             RegisterPerformanceEntries(region);
             if (Application.isPlaying)
@@ -628,6 +646,7 @@ namespace CTCC
             {
                 bed4TubeLight = region.bed4TubeLight;
                 bed4TubeBaseIntensity = bed4TubeLight.intensity;
+                bed4TubeBaseColor = bed4TubeLight.color;
             }
             if (region.drawerBed3 != null)
                 interactables?.ConfigureDrawer("DRAWER-BED3", region.drawerBed3, region.drawerBed3ClosedPos, region.drawerBed3OpenOffset);
@@ -642,6 +661,9 @@ namespace CTCC
             if (region.receptionBoard != null) ReceptionBoard = region.receptionBoard;
             if (region.receptionHandset != null) ReceptionHandset = region.receptionHandset;
             if (region.receptionDeskPen != null) ReceptionDeskPen = region.receptionDeskPen;
+            if (region.receptionDutyLedger != null) ReceptionDutyLedger = region.receptionDutyLedger;
+            if (region.receptionDutyChair != null) ReceptionDutyChair = region.receptionDutyChair;
+            if (region.receptionBackDoorLeaf != null) ReceptionBackDoorLeaf = region.receptionBackDoorLeaf;
             if (region.b08Echo != null) B08Echo = region.b08Echo;
             if (region.an01TurningPage != null) An01TurningPage = region.an01TurningPage;
             if (region.an01TurningPageBones != null && region.an01TurningPageBones.Length > 0)
@@ -707,11 +729,20 @@ namespace CTCC
         public void UnregisterZone(ZoneRegion region)
         {
             if (region == null || !registeredZones.Remove(region)) return;
+            for (int i = openingLights.Count - 1; i >= 0; --i)
+            {
+                var lamp = openingLights[i];
+                if (lamp.owner != region) continue;
+                if (lamp.source != null) lamp.source.color = lamp.original;
+                openingLights.RemoveAt(i);
+            }
             UnregisterPerformanceEntries(region);
             ZoneUnregistering?.Invoke(region);
             if (!string.IsNullOrEmpty(region.zoneId) && zonesById.TryGetValue(region.zoneId, out var cur) && cur == region)
                 zonesById.Remove(region.zoneId);
             motion?.Unregister(region.movingFans, region.livingTubes, region.movingCloth);
+            if (openingRake != null && region.zoneId is ("LOC01" or "LOC03"))
+                PresentOpeningLights(lastCaseworkState);
             atmosphere?.UnregisterZoneLoops(region.roomLoops);
             Fixtures?.UnregisterZone(region);
             Storytelling?.UnregisterZone(region);
@@ -756,6 +787,9 @@ namespace CTCC
             if (ReceptionBoard == region.receptionBoard) ReceptionBoard = null;
             if (ReceptionHandset == region.receptionHandset) ReceptionHandset = null;
             if (ReceptionDeskPen == region.receptionDeskPen) ReceptionDeskPen = null;
+            if (ReceptionDutyLedger == region.receptionDutyLedger) ReceptionDutyLedger = null;
+            if (ReceptionDutyChair == region.receptionDutyChair) ReceptionDutyChair = null;
+            if (ReceptionBackDoorLeaf == region.receptionBackDoorLeaf) ReceptionBackDoorLeaf = null;
             if (B08Echo == region.b08Echo) B08Echo = null;
             if (An01TurningPage == region.an01TurningPage)
             {
@@ -970,9 +1004,10 @@ namespace CTCC
         private SceneTarget receptionLedgerTarget, clipboardTarget;
         internal Ch01PedalBin PedalBin { get; private set; }
 
-        internal bool CanReachWorkSurface(Vector3 feet, string id)
+        internal SceneTarget ReceptionLedger => WorkSurface(false);
+
+        private SceneTarget WorkSurface(bool clipboard)
         {
-            bool clipboard = id == RealityTransaction.WardClipboard;
             var target = clipboard ? clipboardTarget : receptionLedgerTarget;
             if (target == null)
             {
@@ -982,6 +1017,12 @@ namespace CTCC
                 if (clipboard) clipboardTarget = target;
                 else receptionLedgerTarget = target;
             }
+            return target;
+        }
+
+        internal bool CanReachWorkSurface(Vector3 feet, string id)
+        {
+            var target = WorkSurface(id == RealityTransaction.WardClipboard);
             if (target == null || !target.isActiveAndEnabled) return false;
             Vector3 pointOnPaper = target.Contact;
             Vector3 hand = feet + Vector3.up * 1.24f;
@@ -991,8 +1032,295 @@ namespace CTCC
                 target.VisibleFrom(eye, pointOnPaper);
         }
 
+        // CH01. Keep the same landmarks on both walks. Colour is relative to the
+        // authored source, leaving intensity, animation and distance culling to their owners.
+        private readonly List<(ZoneRegion owner, Light source, string id, Color original)> openingLights = new();
+        private Light openingRake;
+        private Texture2D openingBars;
+
+        private void BindOpeningLights(ZoneRegion region)
+        {
+            foreach (var lamp in region.GetComponentsInChildren<Light>(true))
+            {
+                string id = lamp.name;
+                if (id is "Mailbox warm rim R" or "Street wash at the gate" or "Sodium spill reflected by the wet court"
+                    or "Return from under the entry eave" or "Desk readable spill R" or "Reception entry monsoon spill R"
+                    or "Reception GI bounce B" or "Reception desk lamp active B" or "Corridor GI bounce B"
+                    or "Room 101 GI bounce B" or "Refuted alcove cold highlight" or "Staff GI bounce B")
+                    openingLights.Add((region, lamp, id, lamp.color));
+            }
+            if (lastCaseworkState != null) PresentOpeningLights(lastCaseworkState);
+        }
+
+        private void PresentOpeningLights(Investigation state)
+        {
+            if (!Application.isPlaying) return;
+            bool opening = state != null && state.chapter == "CH01";
+            bool beforeEntry = opening && !state.Happened("CH01-T02");
+            bool returnWalk = opening && state.Happened("CH01-T08");
+            bool afterLoop = returnWalk && state.Happened("CH01-T09");
+            bool inWard = opening && state.layer == Reality.B && state.Happened("CH01-T05");
+            bool signed = inWard && GateService.G01(state);
+            var form = signed ? state.f101.current : FormStatus.Pending;
+            foreach (var lamp in openingLights)
+            {
+                if (lamp.source == null) continue;
+                Color target = !opening ? lamp.original : lamp.id switch
+                {
+                    "Mailbox warm rim R" when beforeEntry && !state.Happened(E10aParts.MailboxPickedUp) => new Color(1.28f, .98f, .56f),
+                    "Street wash at the gate" when returnWalk => new Color(.57f, .72f, .84f),
+                    "Sodium spill reflected by the wet court" when returnWalk => new Color(.63f, .73f, .78f),
+                    "Return from under the entry eave" when afterLoop => new Color(1.12f, .91f, .60f),
+                    "Desk readable spill R" => afterLoop ? new Color(.89f, .83f, .68f) : new Color(.69f, .83f, .90f),
+                    "Reception entry monsoon spill R" when !returnWalk => new Color(.62f, .81f, .95f),
+                    "Reception GI bounce B" when opening && state.layer == Reality.B => signed
+                        ? new Color(.48f, .60f, .63f)
+                        : new Color(.64f, .70f, .65f),
+                    "Reception desk lamp active B" when opening && state.layer == Reality.B => signed
+                        ? new Color(.88f, .76f, .56f)
+                        : new Color(1.06f, .86f, .60f),
+                    "Corridor GI bounce B" when signed => new Color(.55f, .70f, .69f),
+                    "Staff GI bounce B" when opening && state.layer == Reality.B => new Color(.94f, .84f, .65f),
+                    "Room 101 GI bounce B" when inWard => form switch
+                    {
+                        FormStatus.Affirmed => new Color(.62f, .70f, .55f),
+                        FormStatus.Unverified => new Color(.86f, .76f, .53f),
+                        FormStatus.Refuted => new Color(.52f, .76f, .96f),
+                        _ => new Color(.76f, .80f, .74f)
+                    },
+                    "Refuted alcove cold highlight" when form == FormStatus.Refuted => new Color(.96f, 1.30f, 1.62f),
+                    _ => lamp.original
+                };
+                if (lamp.source.color != target) lamp.source.color = target;
+            }
+
+            UpdateCh01PracticalAccents(opening, state, inWard, signed, form);
+
+            // A single, shadowless pool through the bars. In 101 it falls across the
+            // empty floor, or shifts unmistakably across Bed 4 according to the filed F101 branch.
+            bool courtyard = opening && state.layer == Reality.R && HasZone("LOC01");
+            if ((!courtyard && !(inWard && HasZone("LOC03"))) || SystemInfo.graphicsDeviceType == GraphicsDeviceType.Null)
+            {
+                if (openingRake != null) openingRake.enabled = false;
+                return;
+            }
+            if (openingRake == null) CreateOpeningRake();
+            Vector3 source = courtyard ? new Vector3(5.63f, 3.42f, -22.16f) : new Vector3(9.25f, 2.93f, 7.69f);
+            Vector3 aim = courtyard
+                ? new Vector3(3.72f, .03f, -18.63f)
+                : form switch
+                {
+                    FormStatus.Unverified => new Vector3(11.55f, 1.02f, 4.62f),
+                    FormStatus.Refuted => new Vector3(11.42f, .76f, 4.18f),
+                    _ => new Vector3(11.3f, .11f, 3.62f)
+                };
+            openingRake.transform.SetPositionAndRotation(source, Quaternion.LookRotation(aim - source, Vector3.up));
+            openingRake.range = courtyard ? 7.6f : 7.6f;
+            openingRake.spotAngle = courtyard ? 51f : (form == FormStatus.Pending ? 43f : 47f);
+            openingRake.innerSpotAngle = courtyard ? 31f : 26f;
+            openingRake.color = courtyard && !returnWalk
+                ? new Color(1f, .78f, .45f)
+                : (!courtyard && form == FormStatus.Unverified)
+                    ? new Color(.98f, .74f, .40f)
+                    : (!courtyard && form == FormStatus.Refuted)
+                        ? new Color(.48f, .80f, 1f)
+                        : new Color(.55f, .76f, 1f);
+            openingRake.intensity = courtyard ? (returnWalk ? 12f : 8f) : form switch
+            {
+                FormStatus.Affirmed => 2.4f,
+                FormStatus.Unverified => 14.5f,
+                FormStatus.Refuted => 23.5f,
+                _ => 9f
+            };
+            openingRake.enabled = true;
+        }
+
+        private void UpdateCh01PracticalAccents(bool opening, Investigation state, bool inWard, bool signed, FormStatus form)
+        {
+            if (SystemInfo.graphicsDeviceType == GraphicsDeviceType.Null) return;
+
+            // 1) B04 Natural Investigative Guidance (without hard-gating DEC-V36-CH01-02):
+            // Warm 3100K clinical chart pool above Bed 2's completed handover sheet (OBS101C) in Layer B,
+            // creating warm-vs-cool spatial contrast against Bed 4's cold fluorescent alcove.
+            bool showBed2Warm = opening && state != null && state.layer == Reality.B && HasZone("LOC03");
+            if (showBed2Warm && bed2ChartWarmGuide == null)
+            {
+                var go = new GameObject("CH01 · Bed2 Warm Chart Practical B");
+                go.transform.SetParent(transform, false);
+                go.transform.position = new Vector3(10.18f, 1.56f, 5.38f);
+                bed2ChartWarmGuide = go.AddComponent<Light>();
+                bed2ChartWarmGuide.type = LightType.Point;
+                bed2ChartWarmGuide.shadows = LightShadows.None;
+                bed2ChartWarmGuide.range = 2.35f;
+                bed2ChartWarmGuide.color = new Color(1.0f, 0.84f, 0.58f);
+            }
+            if (bed2ChartWarmGuide != null)
+            {
+                bed2ChartWarmGuide.enabled = showBed2Warm;
+                if (showBed2Warm)
+                    bed2ChartWarmGuide.intensity = !signed ? 0.88f : (form == FormStatus.Refuted ? 0.54f : 0.68f);
+            }
+
+            // 2) Layer R STAFF Nursing Alcove Moonlight Graze:
+            // Lifts the pitch-black nursing workstation (06_P1_StaffDesk_R) just enough to read steel drawer pulls & ledger silhouette.
+            bool showStaffMoonR = opening && state != null && state.layer == Reality.R && HasZone("LOC03");
+            if (showStaffMoonR && staffDeskMoonlightR == null)
+            {
+                var go = new GameObject("CH01 · Staff Desk Moonlight Graze R");
+                go.transform.SetParent(transform, false);
+                go.transform.position = new Vector3(0.42f, 1.62f, 3.82f);
+                staffDeskMoonlightR = go.AddComponent<Light>();
+                staffDeskMoonlightR.type = LightType.Point;
+                staffDeskMoonlightR.shadows = LightShadows.None;
+                staffDeskMoonlightR.range = 2.65f;
+                staffDeskMoonlightR.color = new Color(0.54f, 0.72f, 0.88f);
+                staffDeskMoonlightR.intensity = 0.52f;
+            }
+            if (staffDeskMoonlightR != null)
+                staffDeskMoonlightR.enabled = showStaffMoonR;
+        }
+
+        private void BindWardSinkMirrorPbr(ZoneRegion region)
+        {
+            // Fix critical shader collision: LOC03 WardSink_TarnishedMirror was assigned CTCC/TarnishedMirror,
+            // which was later repurposed into CH07's unlit boss mirror with a default _ReflectionEcho=0.65 suit-and-tie silhouette!
+            // Replace LOC03's bathroom mirror finishes with physically-based URP/Lit foxed mercury-silver mirror materials
+            // that sample real box-projected room cubemaps (localReflection) and obey actual R/B room lighting.
+            EnsureWardMirrorMaterials();
+            if (wardMirrorRealMat == null || wardMirrorReportMat == null) return;
+
+            void ReplaceList(List<LayerFinish> list)
+            {
+                if (list == null) return;
+                for (int i = 0; i < list.Count; i++)
+                {
+                    var f = list[i];
+                    if (f == null || f.renderer == null) continue;
+                    bool hit = f.renderer.name.IndexOf("TarnishedMirror", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                               IsCh07MirrorShader(f.real) || IsCh07MirrorShader(f.report);
+                    if (!hit && f.realMaterials != null)
+                    {
+                        for (int m = 0; m < f.realMaterials.Length; m++)
+                            if (IsCh07MirrorShader(f.realMaterials[m])) { hit = true; break; }
+                    }
+                    if (!hit) continue;
+
+                    if (IsCh07MirrorShader(f.real) || f.real != null) f.real = wardMirrorRealMat;
+                    if (IsCh07MirrorShader(f.report) || f.report != null) f.report = wardMirrorReportMat;
+                    if (f.realMaterials != null)
+                    {
+                        for (int m = 0; m < f.realMaterials.Length; m++)
+                            if (IsCh07MirrorShader(f.realMaterials[m])) f.realMaterials[m] = wardMirrorRealMat;
+                    }
+                    if (f.reportMaterials != null)
+                    {
+                        for (int m = 0; m < f.reportMaterials.Length; m++)
+                            if (IsCh07MirrorShader(f.reportMaterials[m])) f.reportMaterials[m] = wardMirrorReportMat;
+                    }
+                    f.renderer.sharedMaterial = lastLayerB ? wardMirrorReportMat : wardMirrorRealMat;
+                }
+            }
+
+            ReplaceList(region.finishes);
+            ReplaceList(finishes);
+            foreach (var r in region.GetComponentsInChildren<Renderer>(true))
+            {
+                if (r == null) continue;
+                if (r.name.IndexOf("TarnishedMirror", StringComparison.OrdinalIgnoreCase) >= 0 || IsCh07MirrorShader(r.sharedMaterial))
+                    r.sharedMaterial = lastLayerB ? wardMirrorReportMat : wardMirrorRealMat;
+            }
+        }
+
+        private static bool IsCh07MirrorShader(Material m) =>
+            m != null && m.shader != null && string.Equals(m.shader.name, "CTCC/TarnishedMirror", StringComparison.Ordinal);
+
+        private void EnsureWardMirrorMaterials()
+        {
+            if (wardMirrorRealMat != null && wardMirrorReportMat != null) return;
+            var lit = Shader.Find("Universal Render Pipeline/Lit");
+            if (lit == null) return;
+
+            const int sz = 128;
+            wardMirrorFoxedTex = new Texture2D(sz, sz, TextureFormat.RGBA32, true, false)
+            {
+                name = "CTCC_Ward101_FoxedSilverMirror",
+                wrapMode = TextureWrapMode.Clamp,
+                filterMode = FilterMode.Trilinear
+            };
+            var px = new Color32[sz * sz];
+            for (int y = 0; y < sz; y++)
+            {
+                float v = (y + 0.5f) / sz;
+                for (int x = 0; x < sz; x++)
+                {
+                    float u = (x + 0.5f) / sz;
+                    float ex = Mathf.Abs(u - 0.5f) * 2f;
+                    float ey = Mathf.Abs(v - 0.5f) * 2f;
+                    float edge = Mathf.Max(ex, ey);
+                    // Damp sink splash desilvering concentrated along bottom & frame perimeter
+                    float n1 = Mathf.PerlinNoise(u * 7.3f + 1.7f, v * 7.9f + 3.1f);
+                    float n2 = Mathf.PerlinNoise(u * 21.4f + 5.2f, v * 19.8f + 8.4f);
+                    float splashRim = Mathf.Clamp01((1f - v) * 1.45f - 0.82f) * (0.55f + 0.45f * n1);
+                    float frameRot = Mathf.SmoothStep(0.76f, 0.99f, edge + (n2 - 0.5f) * 0.14f);
+                    float tarnish = Mathf.Clamp01(frameRot * 0.88f + splashRim * 0.65f + Mathf.Max(0f, n1 * 0.6f + n2 * 0.4f - 0.72f) * 1.35f);
+
+                    Color silver = Color.Lerp(new Color(0.68f, 0.73f, 0.74f), new Color(0.09f, 0.10f, 0.09f), tarnish);
+                    float smoothAlpha = Mathf.Lerp(0.94f, 0.22f, tarnish);
+                    px[y * sz + x] = new Color(silver.r, silver.g, silver.b, smoothAlpha);
+                }
+            }
+            wardMirrorFoxedTex.SetPixels32(px);
+            wardMirrorFoxedTex.Apply(true, true);
+
+            // Layer R (2012): Damp desilvered mercury mirror reflecting real dark Ward 101 & Minh's flashlight
+            wardMirrorRealMat = new Material(lit) { name = "Ward101_MercuryMirror_R" };
+            wardMirrorRealMat.SetTexture("_BaseMap", wardMirrorFoxedTex);
+            wardMirrorRealMat.SetColor("_BaseColor", new Color(0.58f, 0.63f, 0.64f, 1f));
+            wardMirrorRealMat.SetFloat("_Metallic", 0.92f);
+            wardMirrorRealMat.SetFloat("_Smoothness", 0.72f);
+            wardMirrorRealMat.SetFloat("_SmoothnessTextureChannel", 1f);
+
+            // Layer B (2005): Clean clinical hospital silvered glass with subtle frame edge seal
+            wardMirrorReportMat = new Material(lit) { name = "Ward101_ClinicalMirror_B" };
+            wardMirrorReportMat.SetTexture("_BaseMap", wardMirrorFoxedTex);
+            wardMirrorReportMat.SetColor("_BaseColor", new Color(0.84f, 0.88f, 0.87f, 1f));
+            wardMirrorReportMat.SetFloat("_Metallic", 0.96f);
+            wardMirrorReportMat.SetFloat("_Smoothness", 0.91f);
+            wardMirrorReportMat.SetFloat("_SmoothnessTextureChannel", 1f);
+        }
+
+        private void CreateOpeningRake()
+        {
+            var obj = new GameObject("CH01 · Ánh hắt qua song");
+            obj.transform.SetParent(transform, false);
+            openingRake = obj.AddComponent<Light>();
+            openingRake.type = LightType.Spot;
+            openingRake.shadows = LightShadows.None;
+            const int n = 128;
+            openingBars = new Texture2D(n, n, TextureFormat.RGBA32, true, true)
+            {
+                name = "CH01 · Song cửa", wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Trilinear
+            };
+            var pixels = new Color32[n * n];
+            for (int y = 0; y < n; ++y)
+            for (int x = 0; x < n; ++x)
+            {
+                float u = (x + .5f) / n, v = (y + .5f) / n;
+                float bar = Mathf.Abs(Mathf.Repeat(u * 6f + .5f, 1f) - .5f);
+                float pane = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(.025f, .16f, bar));
+                float cross = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(.012f, .055f, Mathf.Abs(v - .48f)));
+                byte light = (byte)(255f * Mathf.Lerp(.16f, 1f, pane * cross));
+                pixels[y * n + x] = new Color32(light, light, light, light);
+            }
+            openingBars.SetPixels32(pixels);
+            openingBars.Apply(true, true);
+            openingRake.cookie = openingBars;
+        }
+
         internal bool CanSeeWardChange(FormStatus decision, Transform eye)
         {
+            if (eye == null) return false;
+            eye.TryGetComponent<Camera>(out var view);
             if (decision == FormStatus.Affirmed && deniedBay != null && deniedBay.activeInHierarchy)
             {
                 var front = deniedBay.transform.Find("Denied bay front");
@@ -1003,24 +1331,35 @@ namespace CTCC
             {
                 var fabric = interactables.curtainCloth;
                 var renderer = fabric.GetComponent<Renderer>();
-                return renderer != null && fabric.gameObject.activeInHierarchy && See(renderer.bounds.center, fabric);
+                if (renderer == null || !fabric.gameObject.activeInHierarchy) return false;
+                Transform owner = pendingBay != null ? pendingBay.transform : fabric;
+                Vector3 c = renderer.bounds.center;
+                return See(c, owner) || See(c + Vector3.up * .24f, owner);
             }
             if (decision != FormStatus.Refuted || refutedBay == null || !refutedBay.activeInHierarchy) return false;
-            var corner = refutedBay.transform.Find("CH01_PR01_CornerTrace") ?? refutedBay.transform.Find("RefutedBed4DampWall");
-            return corner != null && See(corner.position + Vector3.up * .045f, corner);
+            var corner = refutedBay.transform.Find("CH01_PR01_CornerTrace");
+            var wall = refutedBay.transform.Find("RefutedBed4DampWall");
+            return (corner != null && See(corner.position + Vector3.up * .045f, corner)) ||
+                   (wall != null && See(wall.position + Vector3.forward * .055f, wall));
 
             bool SeePanel(Transform panel)
             {
                 if (panel == null || !panel.TryGetComponent<Collider>(out var surface)) return false;
-                return See(surface.ClosestPoint(eye.position), panel);
+                return See(surface.ClosestPoint(eye.position), panel) || See(surface.bounds.center, panel);
             }
 
             bool See(Vector3 position, Transform ownSurface)
             {
                 Vector3 offset = position - eye.position;
-                if (offset.sqrMagnitude > 15f || offset.sqrMagnitude < .025f ||
-                    Vector3.Dot(eye.forward, offset.normalized) < .77f)
+                // The far corner is 6.55 m from AP04. This is sight, not interaction reach.
+                if (offset.sqrMagnitude > 7f * 7f || offset.sqrMagnitude < .025f ||
+                    Vector3.Dot(eye.forward, offset.normalized) < .845f)
                     return false;
+                if (view != null)
+                {
+                    Vector3 uv = view.WorldToViewportPoint(position);
+                    if (uv.z <= 0f || uv.x < .08f || uv.x > .92f || uv.y < .08f || uv.y > .92f) return false;
+                }
                 return !Physics.Raycast(eye.position, offset.normalized, out var hit, offset.magnitude - .025f,
                            SightMask, QueryTriggerInteraction.Collide) || hit.transform.IsChildOf(ownSurface);
             }
@@ -1267,14 +1606,28 @@ namespace CTCC
             if (atmosphere != null) atmosphere.F101Report = form;
             PresentF101CorridorSlip(form);
 
+            if (form != lastPresentedF101Status)
+            {
+                if (form == FormStatus.Unverified && Application.isPlaying)
+                    interactables?.PulseCurtainDraft();
+                lastPresentedF101Status = form;
+            }
+
             if (bed4TubeLight != null && bed4TubeBaseIntensity > 0f)
             {
                 float intensity = bed4TubeBaseIntensity * (form switch
                 {
                     FormStatus.Affirmed => 1.08f,
-                    FormStatus.Refuted => 0.48f,
+                    FormStatus.Unverified => 0.64f,
+                    FormStatus.Refuted => 0.54f,
                     _ => 1f
                 });
+                bed4TubeLight.color = form switch
+                {
+                    FormStatus.Unverified => new Color(1.0f, 0.78f, 0.44f),
+                    FormStatus.Refuted => new Color(0.64f, 0.86f, 1.0f),
+                    _ => bed4TubeBaseColor
+                };
                 if (motion != null)
                     motion.SetTubeBaseline(bed4TubeLight, intensity);
                 else
@@ -1308,8 +1661,19 @@ namespace CTCC
                 slipRect.offsetMin = new Vector2(14f, 12f);
                 slipRect.offsetMax = new Vector2(-14f, -12f);
                 var paper = slip.GetComponent<UnityEngine.UI.Image>();
-                paper.color = new Color(0.68f, 0.65f, 0.56f);
+                paper.color = new Color(0.80f, 0.77f, 0.67f);
                 paper.raycastTarget = false;
+
+                var accentStrip = new GameObject("VienTren", typeof(RectTransform), typeof(UnityEngine.UI.Image));
+                accentStrip.transform.SetParent(slip.transform, false);
+                var accRect = (RectTransform)accentStrip.transform;
+                accRect.anchorMin = new Vector2(0f, 0.90f);
+                accRect.anchorMax = Vector2.one;
+                accRect.offsetMin = Vector2.zero;
+                accRect.offsetMax = Vector2.zero;
+                var accImg = accentStrip.GetComponent<UnityEngine.UI.Image>();
+                accImg.color = new Color(0.20f, 0.24f, 0.21f);
+                accImg.raycastTarget = false;
 
                 var label = new GameObject("Dòng bàn giao", typeof(RectTransform));
                 label.transform.SetParent(slip.transform, false);
@@ -1337,8 +1701,29 @@ namespace CTCC
             });
         }
 
+        private float monsoonLightningTimer;
+        private float monsoonLightningStrength;
+        private bool currentIndirectLayerR = true;
+        private static readonly Color RealSkyAmbient = new(.138f, .196f, .238f);
+        private static readonly Color RealEquatorAmbient = new(.096f, .128f, .148f);
+
+        /// <summary>
+        /// Zero-shadow-cost, zero-GC distant sheet-lightning ambient pulse synced with monsoon thunder in Reality R.
+        /// Strictly suppressed under ReducedMotion, Layer B/M, or headless null GPU.
+        /// </summary>
+        public void TriggerMonsoonLightningPulse(float strength, bool reducedMotion)
+        {
+            if (reducedMotion || !currentIndirectLayerR || SystemInfo.graphicsDeviceType == GraphicsDeviceType.Null)
+                return;
+            monsoonLightningStrength = Mathf.Clamp(strength, 0.15f, 0.85f);
+            monsoonLightningTimer = 0.34f;
+        }
+
         private void ApplyIndirectLighting(bool layerB, bool layerM = false)
         {
+            currentIndirectLayerR = !layerB && !layerM;
+            monsoonLightningTimer = 0f;
+            monsoonLightningStrength = 0f;
             // Drive procedural skybox, horizon, wet monsoon surfaces, foliage & RenderGraph height-fog atomically!
             Shader.SetGlobalFloat("_CTCCLayerB", layerB ? 1f : 0f);
             Shader.SetGlobalFloat("_CTCCLayerM", layerM ? 1f : 0f);
@@ -1357,17 +1742,18 @@ namespace CTCC
             }
             else if (layerB)
             {
-                RenderSettings.ambientSkyColor = new Color(0.36f, 0.42f, 0.37f);
-                RenderSettings.ambientEquatorColor = new Color(0.25f, 0.30f, 0.26f);
-                RenderSettings.ambientGroundColor = new Color(0.13f, 0.14f, 0.12f);
-                RenderSettings.fogColor = new Color(0.18f, 0.25f, 0.22f);
-                RenderSettings.fogDensity = 0.0036f;
+                // Institutional 2005 Layer B trilight with warm plaster ground bounce (breaks flat monochrome green wash!)
+                RenderSettings.ambientSkyColor = new Color(0.35f, 0.41f, 0.37f);
+                RenderSettings.ambientEquatorColor = new Color(0.28f, 0.30f, 0.26f);
+                RenderSettings.ambientGroundColor = new Color(0.17f, 0.15f, 0.12f);
+                RenderSettings.fogColor = new Color(0.18f, 0.24f, 0.22f);
+                RenderSettings.fogDensity = 0.0034f;
             }
             else
             {
                 // Sculpted AAA horror chiaroscuro R (2012) moonlight ambient — balanced with RenderGraph height-fog (zero double-fog wash!)
-                RenderSettings.ambientSkyColor = new Color(.138f, .196f, .238f);
-                RenderSettings.ambientEquatorColor = new Color(.096f, .128f, .148f);
+                RenderSettings.ambientSkyColor = RealSkyAmbient;
+                RenderSettings.ambientEquatorColor = RealEquatorAmbient;
                 RenderSettings.ambientGroundColor = new Color(0.038f, 0.042f, 0.040f);
                 RenderSettings.fogColor = new Color(0.032f, 0.058f, 0.078f);
                 RenderSettings.fogDensity = 0.0022f;
@@ -1542,6 +1928,24 @@ namespace CTCC
 
         private void LateUpdate()
         {
+            if (monsoonLightningTimer > 0f && currentIndirectLayerR)
+            {
+                monsoonLightningTimer = Mathf.Max(0f, monsoonLightningTimer - Time.unscaledDeltaTime);
+                if (monsoonLightningTimer <= 0f)
+                {
+                    RenderSettings.ambientSkyColor = RealSkyAmbient;
+                    RenderSettings.ambientEquatorColor = RealEquatorAmbient;
+                }
+                else
+                {
+                    // Restrained distant cloud-to-cloud sheet lightning (soft double swell, never strobe!)
+                    float u = 1f - monsoonLightningTimer / 0.34f;
+                    float swell = Mathf.Sin(u * Mathf.PI) * (0.72f + 0.28f * Mathf.Sin(u * Mathf.PI * 2.5f));
+                    float boost = Mathf.Clamp01(swell) * monsoonLightningStrength;
+                    RenderSettings.ambientSkyColor = Color.Lerp(RealSkyAmbient, new Color(0.36f, 0.48f, 0.62f), boost);
+                    RenderSettings.ambientEquatorColor = Color.Lerp(RealEquatorAmbient, new Color(0.24f, 0.34f, 0.44f), boost * 0.85f);
+                }
+            }
             if (renderingProbe != null && renderingProbe.isActiveAndEnabled && !renderingProbe.IsFinishedRendering(reflectionRequest)) return;
             renderingProbe = null;
             if (renderingVersion != reflectionVersion)
@@ -1585,6 +1989,12 @@ namespace CTCC
         private void OnDestroy()
         {
             UnsubscribeRenderBudget();
+            if (openingBars != null) Destroy(openingBars);
+            if (bed2ChartWarmGuide != null) Destroy(bed2ChartWarmGuide.gameObject);
+            if (staffDeskMoonlightR != null) Destroy(staffDeskMoonlightR.gameObject);
+            if (wardMirrorRealMat != null) Destroy(wardMirrorRealMat);
+            if (wardMirrorReportMat != null) Destroy(wardMirrorReportMat);
+            if (wardMirrorFoxedTex != null) Destroy(wardMirrorFoxedTex);
             if (Instance == this) Instance = null;
             ReleasePortalNavLinks();
             if (navigation.valid) navigation.Remove();

@@ -92,6 +92,8 @@ namespace CTCC
             // 02: LOC01 Courtyard Canopy Approach (wet specular sodium trail straight into ENTRY!)
             Apply(casework.TakeMailboxPackage(scene.Pad("AP00").position, equipGateKey: true), "POV take mailbox");
             Apply(casework.OpenGate(scene.Pad("AP00").position, BackpackCatalog.GateKey), "POV open gate");
+            // Keep courtyard & B02 silhouette discovery shots 100% clean without transient quick-slot flash!
+            ui?.QuietQuickHud();
             yield return Pose(new Vector3(4.00f, 1.62f, -15.80f), new Vector3(4.00f, 1.68f, -7.80f), 66f, torch: false);
             yield return Snap("02_P1_CourtyardCanopy_R.png", 5);
 
@@ -317,7 +319,7 @@ namespace CTCC
                 lan.SetMicroExpression(browDown: 0.12f, eyeWide: 0.04f, eyeSquint: 0.14f);
                 lan.ForceOpenEyes();
                 for (int i = 0; i < 20; i++) yield return null;
-                // Sample exact mid-gesture peak (t=1.12s of 2.35s) right before snapping so non-looping clip doesn't finish to rest!
+                // Sample the held gesture before Lan begins to return the right hand to the desk.
                 lan.SetActionTime(1.12f);
                 yield return Snap("21_P5_Lan_BoardGesture_D05.png", 1);
 

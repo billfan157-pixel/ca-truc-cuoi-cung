@@ -11,7 +11,7 @@ Tài liệu nghiệm thu kỹ thuật và thiết kế cho bản tái cấu trú
 
 ## Kiểm kỹ thuật tuyến B01–B08
 
-DEC-CH01R-04 áp dụng walkthrough CH01 mốc trước v3.6.2 *(lưu trữ Git `345034c`: `docs/archive/ch01-history/walkthrough-gameplay-B01-B08-investigation-v1.md`; nguồn hiện hành đã hợp nhất vào [Core 04](../04_Level_Chapter_Design.docx) — CH01 / Walkthrough B01–B08)* cho tuyến hoàn chỉnh. Ứng viên Windows x64 Unity 6000.3.28f1 từ a4f5a3f qua CH01-WT-Q01/Q02 trên Module và Input. Đã chạy B01–B08, ba nhánh F101, hợp nhất giấy B→R, guard đồng hồ, seam, Pocket Note/echo và chuyển CH02. Xem [định danh](evidence/walkthrough-build-identity.txt), [module](evidence/walkthrough-qa-module.txt) và [input](evidence/walkthrough-qa-input.txt).
+DEC-CH01R-04 áp dụng walkthrough CH01 mốc trước v3.6.2 *(lưu trữ Git `345034c`: `docs/archive/ch01-history/walkthrough-gameplay-B01-B08-investigation-v1.md`; nguồn hiện hành đã hợp nhất vào [Core 04](../Core/04_Level_Chapter_Design.docx) — CH01 / Walkthrough B01–B08)* cho tuyến hoàn chỉnh. Ứng viên Windows x64 Unity 6000.3.28f1 từ a4f5a3f qua CH01-WT-Q01/Q02 trên Module và Input. Đã chạy B01–B08, ba nhánh F101, hợp nhất giấy B→R, guard đồng hồ, seam, Pocket Note/echo và chuyển CH02. Xem [định danh](evidence/walkthrough-build-identity.txt), [module](evidence/walkthrough-qa-module.txt) và [input](evidence/walkthrough-qa-input.txt).
 
 Thời lượng 20,5–30 phút của CH01 là mục tiêu thiết kế. M2 giữ tuyến rút gọn theo Roadmap. TASK010 và TASK026–028 còn mở. Các phần dưới ghi kết quả ở những mốc trước.
 
@@ -39,7 +39,7 @@ Thời lượng 20,5–30 phút của CH01 là mục tiêu thiết kế. M2 gi�
 ## 2. Kiến trúc & Những thay đổi chính của CH01-R
 
 ### 2.1. Tái cấu trúc F101 thành suy luận có căn cứ & Khung Chứng cứ (`DeductionFramework.cs`)
-Xem chi tiết đồ thị phụ thuộc và ma trận thẩm định mốc CH01-R tại lịch sử Git `345034c` (`docs/ch01r/puzzle-dependency-graph.md`); nguồn hợp đồng hiện hành nằm tại [Core 04](../04_Level_Chapter_Design.docx) & [Core 07](../07_Production_Database.xlsx) (`Puzzle specs`).
+Xem chi tiết đồ thị phụ thuộc và ma trận thẩm định mốc CH01-R tại lịch sử Git `345034c` (`docs/ch01r/puzzle-dependency-graph.md`); nguồn hợp đồng hiện hành nằm tại [Core 04](../Core/04_Level_Chapter_Design.docx) & [Core 07](../Core/07_Production_Database.xlsx) (`Puzzle specs`).
 
 - **Hợp đồng dữ liệu gọn nhẹ (`Prototype/Assets/CTCC/Runtime/DeductionFramework.cs`):**
   - Vòng đời `ObservationStage`: `Discovered → Examined → Interpreted → Corroborated`.

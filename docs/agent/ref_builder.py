@@ -2,7 +2,7 @@
 
 Deterministically compiles read-only Markdown reference views, Core 01–07 Markdown
 mirrors (for fast grep & readable git diffs), codebase/pipeline atlas, and the
-structured search index directly from Tier 1 SSoT (`docs/01…07` + runtime JSON).
+structured search index directly from Tier 1 SSoT (`docs/Core/01…07` + runtime JSON).
 
 Standard library only (Python 3.9+). Zero manual duplication: every generated
 artifact carries the Core SHA256SUMS fingerprint and is freshness-checked by
@@ -24,6 +24,7 @@ from zipfile import ZipFile
 
 DOCS = Path(__file__).resolve().parents[1]
 REPO = DOCS.parent
+CORE = DOCS / "Core"
 REF_DIR = DOCS / "reference"
 MIRROR_DIR = REF_DIR / "core-mirrors"
 
@@ -87,8 +88,8 @@ def iter_files_pruned(root: Path, suffix: str | None = None) -> list[Path]:
 
 
 def read_sha256sums() -> tuple[dict[str, str], str]:
-    """Read docs/SHA256SUMS.txt -> ({filename: sha256}, combined_digest)."""
-    sums_path = DOCS / "SHA256SUMS.txt"
+    """Read docs/Core/SHA256SUMS.txt -> ({filename: sha256}, combined_digest)."""
+    sums_path = CORE / "SHA256SUMS.txt"
     entries: dict[str, str] = {}
     raw = sums_path.read_text(encoding="utf-8")
     for line in raw.splitlines():
@@ -450,7 +451,7 @@ def _gen_header(title: str, sums_digest: str, source_note: str) -> str:
         f"<!-- SSoT: Core v3.6.2 · Campus V2.0 Sync (DEC-WORLD-02) | SHA256SUMS: {sums_digest[:16]} -->\n\n"
         f"# {title}\n\n"
         f"> **Tệp tra cứu sinh tự động (Read-Only Mirror)** — Biên dịch trực tiếp từ {source_note} "
-        f"(dấu vân tay gói Core: `{sums_digest[:12]}`). Mọi chỉnh sửa phải thực hiện trên **Tầng 1 (`docs/01…07`)** "
+        f"(dấu vân tay gói Core: `{sums_digest[:12]}`). Mọi chỉnh sửa phải thực hiện trên **Tầng 1 (`docs/Core/01…07`)** "
         f"rồi chạy `python docs/agent/project_docs.py build-reference`.\n\n"
     )
 
@@ -460,7 +461,7 @@ def render_executive_dashboard(metrics: dict[str, Any], sums_digest: str) -> str
     out = [_gen_header(
         "Bảng Điều Khiển Điều Hành · Ca trực cuối cùng",
         sums_digest,
-        "[Core 07 Production Database](../07_Production_Database.xlsx) & [Runtime JSON](../dialogue_silent_exploration_runtime.json)",
+        "[Core 07 Production Database](../Core/07_Production_Database.xlsx) & [Runtime JSON](../Core/dialogue_silent_exploration_runtime.json)",
     )]
 
     out.append("## 1. Định danh Phiên bản & Cổng Truy cập Nhanh\n")
@@ -479,7 +480,7 @@ def render_executive_dashboard(metrics: dict[str, Any], sums_digest: str) -> str
     for d in metrics["pending_decisions"]:
         out.append(f"| Quyết định thiết kế | `{d['ID']}` | {md_escape(d.get('Chapter',''))} | **Chờ duyệt** | {md_escape(d.get('Decision',''))} |")
     for t in metrics["pending_tasks"]:
-        kit = "[human-gates-and-errata.md](../operations/human-gates-and-errata.md)" if t["ID"] in {"TASK026", "TASK027", "TASK028"} else "[Core 07](../07_Production_Database.xlsx)"
+        kit = "[human-gates-and-errata.md](../operations/human-gates-and-errata.md)" if t["ID"] in {"TASK026", "TASK027", "TASK028"} else "[Core 07](../Core/07_Production_Database.xlsx)"
         out.append(f"| Thẩm định chuyên gia | `{t['ID']}` | {md_escape(t.get('Milestone',''))} | **Chờ duyệt (`0/3`)** | {kit} — {md_escape(t.get('Task',''))} |")
     out.append("| Playtest người chơi mù | `TASK010` | M2 | **Chưa làm (`0/6`)** | [human-gates-and-errata.md](../operations/human-gates-and-errata.md) — cần bridge runtime CH01 v3.6 + 6 người mới |")
     out.append("| Runtime JSON v3.6.2 | `TASK031-A/B` | M2 | **Chưa làm** | Loader + `DialoguePresenter` xác minh `VAL-V3-01` & `VO-SILENT-Q01` trên Unity |")
@@ -526,7 +527,7 @@ def render_active_decisions(wb: dict[str, dict[int, dict[str, str]]], sums_diges
     out = [_gen_header(
         "Sổ Quyết định Thiết kế Phân lớp (Decision Ledger)",
         sums_digest,
-        "[Core 07 / Decisions](../07_Production_Database.xlsx)",
+        "[Core 07 / Decisions](../Core/07_Production_Database.xlsx)",
     )]
     out.append(
         f"**Tổng số:** `{len(decisions)}` quyết định — "
@@ -574,7 +575,7 @@ def render_canon_quickref(wb: dict[str, dict[int, dict[str, str]]], runtime_json
     out = [_gen_header(
         "Sổ Tay Tra Nhanh Canon, Quy tắc & Voice Bible",
         sums_digest,
-        "[Core 07 Production Database](../07_Production_Database.xlsx) & [Runtime JSON](../dialogue_silent_exploration_runtime.json)",
+        "[Core 07 Production Database](../Core/07_Production_Database.xlsx) & [Runtime JSON](../Core/dialogue_silent_exploration_runtime.json)",
     )]
 
     def dump_sheet(title: str, sheet_name: str) -> None:
@@ -634,7 +635,7 @@ def render_chapter_atlas(wb: dict[str, dict[int, dict[str, str]]], runtime_json:
     out = [_gen_header(
         "Bản Đồ Sản Xuất 8 Chương (CH01–CH08 & POST)",
         sums_digest,
-        "[Core 04](../04_Level_Chapter_Design.docx), [Core 07](../07_Production_Database.xlsx) & [Runtime JSON](../dialogue_silent_exploration_runtime.json)",
+        "[Core 04](../Core/04_Level_Chapter_Design.docx), [Core 07](../Core/07_Production_Database.xlsx) & [Runtime JSON](../Core/dialogue_silent_exploration_runtime.json)",
     )]
 
     # Summary table
@@ -713,8 +714,8 @@ def render_codebase_map(codebase: dict[str, Any], sums_digest: str) -> str:
     out.append(
         "| Tệp trong `docs/` | Thành phần đọc/ghi trực tiếp | Vai trò |\n"
         "| --- | --- | --- |\n"
-        "| [docs/07_Production_Database.xlsx](../07_Production_Database.xlsx) | `tools/sync_production_data.py`, `docs/agent/project_docs.py` | Master dữ liệu 28 sheet, nguồn xuất `Dialogue.json` |\n"
-        "| [docs/dialogue_silent_exploration_runtime.json](../dialogue_silent_exploration_runtime.json) | `tools/sync_production_data.py` → `Prototype/Assets/CTCC/Art/Resources/CTCC/Dialogue.json` | Hợp đồng runtime 143 dòng thoại & `DEC-VO-01` |\n"
+        "| [docs/Core/07_Production_Database.xlsx](../Core/07_Production_Database.xlsx) | `tools/sync_production_data.py`, `docs/agent/project_docs.py` | Master dữ liệu 28 sheet, nguồn xuất `Dialogue.json` |\n"
+        "| [docs/Core/dialogue_silent_exploration_runtime.json](../Core/dialogue_silent_exploration_runtime.json) | `tools/sync_production_data.py` → `Prototype/Assets/CTCC/Art/Resources/CTCC/Dialogue.json` | Hợp đồng runtime 143 dòng thoại & `DEC-VO-01` |\n"
         "| [docs/prototype/layout.json](../prototype/layout.json) | `Prototype/Assets/CTCC/Editor/HospitalAuthoring.cs` | Tọa độ cốt lõi `LOC01–04` cho trình sinh scene Unity |\n"
         "| [docs/prototype/campus-layout-concept.json](../prototype/campus-layout-concept.json) | `tools/draw_campus_plans.py`, Campus V2 authoring | Quy hoạch tọa độ 6 khối `K-A..K-F`, `B1`, `UT-01..05` (`Campus-v2`) |\n"
         "| `docs/campus/` & `docs/campus/evidence/` | `tools/draw_campus_plans.py`, `tools/package_campus_evidence.py` | Bản vẽ 2D & ảnh/log nghiệm thu Campus V2.0 |\n"
@@ -750,7 +751,7 @@ def render_core07_summary_mirror(wb: dict[str, dict[int, dict[str, str]]], sums_
     out = [_gen_header(
         "Core 07 · Production Database (Bản chiếu Markdown Read-Only)",
         sums_digest,
-        "[07_Production_Database.xlsx](../../07_Production_Database.xlsx)",
+        "[07_Production_Database.xlsx](../../Core/07_Production_Database.xlsx)",
     )]
     out.append("Tệp này chiếu trực tiếp toàn bộ dữ liệu chính của 28 sheet trong `07_Production_Database.xlsx` sang Markdown UTF-8 để hỗ trợ tìm kiếm toàn văn (`grep`) và xem `git diff` từng dòng khi cập nhật cơ sở dữ liệu sản xuất.\n")
 
@@ -852,7 +853,7 @@ def render_project_handbook(
         _gen_header(
             "Sổ Tay Điều Hành, Quyết Định & Kiến Trúc Mã Nguồn (Project Handbook)",
             sums_digest,
-            "bộ nguồn Tầng 1 (`docs/01…07` + `dialogue_silent_exploration_runtime.json`) & cây mã nguồn thực tế",
+            "bộ nguồn Tầng 1 (`docs/Core/01…07` + `dialogue_silent_exploration_runtime.json`) & cây mã nguồn thực tế",
         )
         + "## Cách sử dụng Kho Tham chiếu (`docs/reference/`)\n\n"
         + "| Đối tượng | Điểm bắt đầu nhanh nhất | Công dụng |\n"
@@ -891,7 +892,7 @@ def render_design_reference(
         _gen_header(
             "Sổ Tay Thiết Kế: Canon, Voice Bible & Bản Đồ 8 Chương (Design Reference)",
             sums_digest,
-            "[Core 04](../04_Level_Chapter_Design.docx), [Core 07](../07_Production_Database.xlsx) & [Runtime JSON](../dialogue_silent_exploration_runtime.json)",
+            "[Core 04](../Core/04_Level_Chapter_Design.docx), [Core 07](../Core/07_Production_Database.xlsx) & [Runtime JSON](../Core/dialogue_silent_exploration_runtime.json)",
         )
         + "Tài liệu hợp nhất toàn bộ quy tắc Canon, Twist, Ending, PZ10, 12 Bệnh nhân, Voice Bible (`DEC-VO-01`) và Bản đồ Sản xuất 8 Chương (`CH01–CH08`) vào một sổ tay tra cứu duy nhất. Xem thêm bảng KPI & 77 Quyết định tại [PROJECT-HANDBOOK.md](PROJECT-HANDBOOK.md) hoặc mở [portal.html](portal.html).\n\n"
         + "---\n\n"
@@ -967,7 +968,7 @@ def build_search_index(
                 "title": f"{rid} ({sname})",
                 "id": rid,
                 "body": body[:1400],
-                "path": "docs/07_Production_Database.xlsx",
+                "path": "docs/Core/07_Production_Database.xlsx",
             })
 
     # 3. Runtime Dialogue (143 lines + 14 barks)
@@ -978,7 +979,7 @@ def build_search_index(
             "title": f"{l.get('id','')} [{l.get('speaker','')}]",
             "id": l.get("id", ""),
             "body": f"{l.get('runtimeCopy','')} | Context: {l.get('context','')} | Pocket: {l.get('pocketNoteText','')} | Stage: {l.get('stageDirection','')}",
-            "path": "docs/dialogue_silent_exploration_runtime.json",
+            "path": "docs/Core/dialogue_silent_exploration_runtime.json",
         })
     for b in runtime_json.get("ambientBarks", []):
         items.append({
@@ -987,7 +988,7 @@ def build_search_index(
             "title": f"{b.get('id','')} [{b.get('speaker','')}]",
             "id": b.get("id", ""),
             "body": f"{b.get('copy', b.get('runtimeCopy',''))} | Context: {b.get('context','')}",
-            "path": "docs/dialogue_silent_exploration_runtime.json",
+            "path": "docs/Core/dialogue_silent_exploration_runtime.json",
         })
 
     # 4. Operations & Tier 3 Markdown Reports (top-level summaries)
@@ -1016,13 +1017,13 @@ def build_all_references(wb: dict[str, dict[int, dict[str, str]]]) -> dict[str, 
     MIRROR_DIR.mkdir(parents=True, exist_ok=True)
 
     sums_map, sums_digest = read_sha256sums()
-    runtime_json = json.loads((DOCS / "dialogue_silent_exploration_runtime.json").read_text(encoding="utf-8-sig"))
+    runtime_json = json.loads((CORE / "dialogue_silent_exploration_runtime.json").read_text(encoding="utf-8-sig"))
 
     # 1. Extract all 6 Core DOCX documents
     docx_data: dict[str, dict[str, Any]] = {}
     generated_files: list[Path] = []
     for num, (fname, label) in CORE_DOCX.items():
-        d = extract_docx_markdown(DOCS / fname)
+        d = extract_docx_markdown(CORE / fname)
         docx_data[num] = d
         toc_lines = [
             f"{'  ' * (h['level'] - 1)}- [{h['text']}](#{h['slug']})"
@@ -1030,8 +1031,8 @@ def build_all_references(wb: dict[str, dict[int, dict[str, str]]]) -> dict[str, 
             if h["level"] <= 2
         ]
         mirror_md = (
-            _gen_header(label, sums_digest, f"[{fname}](../../{fname})")
-            + f"**Nguồn gốc:** `docs/{fname}` · **SHA-256:** `{sums_map.get(fname, '')[:16]}…` · "
+            _gen_header(label, sums_digest, f"[{fname}](../../Core/{fname})")
+            + f"**Nguồn gốc:** `docs/Core/{fname}` · **SHA-256:** `{sums_map.get(fname, '')[:16]}…` · "
             + f"**Headings:** `{len(d['headings'])}` · **Ảnh nhúng trong bản Word:** `{d['media_count']}`\n\n"
             + "## Mục lục nhanh\n\n"
             + "\n".join(toc_lines)

@@ -1,6 +1,6 @@
 {
   "roomType": "WC",
-  "itemCount": 10,
+  "itemCount": 12,
   "presetCount": 0,
   "recommendedPresets": [],
   "items": [
@@ -325,6 +325,45 @@
       "generatorScript": "tools/blender_assets/build_hospital_interior_details.py"
     },
     {
+      "libId": "LIB-HYGN-019",
+      "categoryCode": "LIB-HYGN",
+      "categoryFolder": "03_Hygiene_Sanitation",
+      "subFamilyCode": "03C",
+      "subFamilyFolder": "03C_Ward_WC_Water_And_Cleaning",
+      "subFamilyViName": "WC bệnh nhân, Nước uống & Vệ sinh",
+      "subFamilyEnName": "Ward WC, Drinking Water & Cleaning",
+      "viName": "Giá treo dụng cụ vệ sinh phân vùng 3 màu (Đỏ WC – Xanh HL – Vàng Buồng)",
+      "enName": "Color-Coded 3-Zone Hospital Mop Rack & Double Wringer Bucket",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_MainBlockInfra",
+      "subPart": "MopColorCodeRack",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_MainBlockInfra.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/03_Hygiene_Sanitation/03C_Ward_WC_Water_And_Cleaning/LIB-HYGN-019_MopColorCodeRack.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-HYGN-019.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "SluiceUtility",
+        "WC"
+      ],
+      "researchRefs": [
+        "R99"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Phân màu chống lây nhiễm chéo theo QĐ 3671/2012/QĐ-BYT.",
+      "measuredSizeMeters": [
+        0.76,
+        2.0,
+        0.437
+      ],
+      "triangleCount": 1226,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockInfra.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
+    },
+    {
       "libId": "LIB-MEP-018",
       "categoryCode": "LIB-MEP",
       "categoryFolder": "04_MEP_Signage_Safety",
@@ -409,6 +448,49 @@
       "triangleCount": 218,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_ArchMEP.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
+    },
+    {
+      "libId": "LIB-MEP-039",
+      "categoryCode": "LIB-MEP",
+      "categoryFolder": "04_MEP_Signage_Safety",
+      "subFamilyCode": "04B",
+      "subFamilyFolder": "04B_HVAC_Lighting_And_Plumbing",
+      "subFamilyViName": "Điều hòa, Chiếu sáng, Quạt & Bơm",
+      "subFamilyEnName": "HVAC, Lighting, Fans & Pumps",
+      "viName": "Quạt hút thông gió áp lực âm cho WC, Phòng Đồ bẩn & Nhà xác",
+      "enName": "Negative-Pressure Wall Exhaust Fan Box w/ Louvers",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_MainBlockInfra",
+      "subPart": "WallExhaustFanBox",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_MainBlockInfra.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04B_HVAC_Lighting_And_Plumbing/LIB-MEP-039_WallExhaustFanBox.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-MEP-039.png",
+      "mountType": "Wall",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "WC",
+        "SluiceUtility",
+        "InjectionRoom",
+        "B1_Morgue",
+        "B1_Tech"
+      ],
+      "researchRefs": [
+        "R95",
+        "R99"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Kiểm soát mùi & thông gió áp lực âm bắt buộc ở khu bẩn/WC theo TCVN 4470:2012.",
+      "measuredSizeMeters": [
+        0.36,
+        0.36,
+        0.105
+      ],
+      "triangleCount": 916,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockInfra.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
     }
   ]
 }

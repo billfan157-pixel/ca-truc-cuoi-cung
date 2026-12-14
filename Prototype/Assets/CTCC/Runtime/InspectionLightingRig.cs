@@ -12,7 +12,10 @@ namespace CTCC
     /// </summary>
     internal static class InspectionLightingRig
     {
-        public static float EstimateRoomLuminance(Vector3 worldPos)
+        private static Light[] cachedSceneLights;
+        private static float nextLightRefreshAt = -1f;
+
+        public static float EstimateRoomLuminance(Vector3 worldPos, Light ignoreA = null, Light ignoreB = null)
         {
             float lum = ColorLuminance(RenderSettings.ambientEquatorColor) * 0.45f
                       + ColorLuminance(RenderSettings.ambientSkyColor) * 0.35f
@@ -29,24 +32,62 @@ namespace CTCC
                 lum = Mathf.Max(lum, probeLum);
             }
 
+            // Account for nearby active realtime Point/Spot practicals (e.g. Mailbox warm rim R, desk lamps, barred rakes)
+            // so inspecting white paper beside a bright night lamp never blows out handwriting!
+            float now = Time.unscaledTime;
+            if (cachedSceneLights == null || now >= nextLightRefreshAt)
+            {
+                cachedSceneLights = Object.FindObjectsByType<Light>(FindObjectsSortMode.None);
+                nextLightRefreshAt = now + 0.35f;
+            }
+            float localPracticalLum = 0f;
+            for (int i = 0; i < cachedSceneLights.Length; i++)
+            {
+                var l = cachedSceneLights[i];
+                if (l == null || l == ignoreA || l == ignoreB || !l.isActiveAndEnabled || l.intensity <= 0.01f) continue;
+                if (l.type == LightType.Directional)
+                {
+                    localPracticalLum += ColorLuminance(l.color) * l.intensity * 0.35f;
+                    continue;
+                }
+                float range = Mathf.Max(0.1f, l.range);
+                Vector3 toStage = worldPos - l.transform.position;
+                float d2 = toStage.sqrMagnitude;
+                if (d2 >= range * range) continue;
+                float dist = Mathf.Sqrt(d2);
+                float norm = dist / range;
+                float window = Mathf.Max(0f, 1f - norm * norm);
+                float atten = (window * window) / Mathf.Max(0.18f, d2);
+                if (l.type == LightType.Spot && dist > 0.001f)
+                {
+                    float cosAngle = Vector3.Dot(l.transform.forward, toStage / dist);
+                    float outerCos = Mathf.Cos(l.spotAngle * 0.5f * Mathf.Deg2Rad);
+                    if (cosAngle <= outerCos) continue;
+                    float innerCos = Mathf.Cos(Mathf.Min(l.spotAngle * 0.5f - 1f, l.innerSpotAngle * 0.5f) * Mathf.Deg2Rad);
+                    atten *= Mathf.Clamp01((cosAngle - outerCos) / Mathf.Max(0.001f, innerCos - outerCos));
+                }
+                localPracticalLum += ColorLuminance(l.color) * l.intensity * atten * 0.14f;
+            }
+            lum += Mathf.Min(1.65f, localPracticalLum);
+
             return Mathf.Clamp(lum, 0.02f, 2.5f);
         }
 
         /// <summary>
-        /// Returns a multiplier in [0.34..1.48]: pitch-dark Layer R rooms (lum &lt; 0.14) receive an adaptive
+        /// Returns a multiplier in [0.22..1.24]: pitch-dark Layer R rooms (lum &lt; 0.14) receive an adaptive
         /// scotopic reading lift so aged paper ink, kraft envelopes, and oxidized 3D props read effortlessly
-        /// with crisp contrast; bright Layer B fluorescent rooms pull local lights down to prevent washout.
+        /// with crisp contrast; bright Layer B rooms or bright outdoor practicals pull local lights down to prevent washout.
         /// </summary>
-        public static float AmbientCompensation(Vector3 worldPos)
+        public static float AmbientCompensation(Vector3 worldPos, Light ignoreA = null, Light ignoreB = null)
         {
-            float lum = EstimateRoomLuminance(worldPos);
+            float lum = EstimateRoomLuminance(worldPos, ignoreA, ignoreB);
             if (lum < 0.16f)
             {
                 float darkT = 1f - Mathf.InverseLerp(0.03f, 0.16f, lum);
-                return Mathf.Lerp(1.04f, 1.26f, darkT);
+                return Mathf.Lerp(1.00f, 1.22f, darkT);
             }
-            float brightT = Mathf.InverseLerp(0.16f, 0.78f, lum);
-            return Mathf.Lerp(1.04f, 0.34f, brightT);
+            float brightT = Mathf.InverseLerp(0.16f, 0.92f, lum);
+            return Mathf.Lerp(1.00f, 0.22f, brightT);
         }
 
         public static void ApplyPointRig(
@@ -59,10 +100,10 @@ namespace CTCC
         {
             float clampedScale = Mathf.Clamp(stageScale, 0.22f, 1.35f);
             float invSqScale = clampedScale * clampedScale;
-            float ambientFactor = AmbientCompensation(stageWorldPos);
+            float ambientFactor = AmbientCompensation(stageWorldPos, keyLight, rimLight);
             float factor = invSqScale * ambientFactor;
             // Subtle cool-sky grazing rim boost in dark R cleanly separates dark props & paper edges from shadow!
-            float rimBoost = ambientFactor > 1.08f ? Mathf.Lerp(1.0f, 1.32f, (ambientFactor - 1.08f) / 0.40f) : 1.0f;
+            float rimBoost = ambientFactor > 1.06f ? Mathf.Lerp(1.0f, 1.28f, (ambientFactor - 1.06f) / 0.40f) : 1.0f;
 
             if (keyLight != null)
             {

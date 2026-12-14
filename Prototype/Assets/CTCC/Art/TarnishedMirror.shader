@@ -8,7 +8,7 @@ Shader "CTCC/TarnishedMirror"
         _CrackGlow ("Fracture Core Glow", Color) = (0.82, 0.92, 0.96, 1)
         _CrackLevel ("Crack Level (0..5)", Range(0, 5)) = 0
         _Distortion ("Firewall Distortion", Range(0, 1)) = 0.25
-        _ReflectionEcho ("Gatekeeper Silhouette Echo", Range(0, 1)) = 0.65
+        _ReflectionEcho ("Gatekeeper Silhouette Echo", Range(0, 1)) = 0.0
         _ReducedMotion ("Reduced Motion", Range(0, 1)) = 0
     }
 

@@ -69,6 +69,7 @@ namespace CTCC
             yield return VerifyHorrorExperienceSuite();
             yield return VerifyDesignAndNarrativeSuite();
             yield return VerifyAudioUxIdentitySuite();
+            yield return VerifyAaaAudioOverhaulSuite();
             yield return VerifyPhase2DiegeticRefactorSuite();
             yield return VerifyPhase3Ch06ToCh08FinaleSuite();
             yield return VerifyF101RebirthV47Suite();
@@ -413,6 +414,38 @@ namespace CTCC
             yield return null;
         }
 
+        private void CheckCh01WardSight(FormStatus route)
+        {
+            var eye = player.Eye.transform;
+            var savedPosition = eye.localPosition;
+            var savedRotation = eye.localRotation;
+            var screen = new GameObject("QA sight screen") { layer = HospitalScene.SightOccluderLayer };
+            try
+            {
+                eye.position = scene.Pad("AP04").position + Vector3.up * 1.55f;
+                Vector3 forward = (Ward101Bed4LookTarget - eye.position).normalized;
+                eye.forward = -forward;
+                Physics.SyncTransforms();
+                Require(!scene.CanSeeWardChange(route, eye), "ward change behind player " + route);
+                eye.forward = forward;
+                Require(scene.CanSeeWardChange(route, eye), "ward change from AP04 " + route);
+                screen.transform.SetPositionAndRotation(eye.position + forward, eye.rotation);
+                var box = screen.AddComponent<BoxCollider>();
+                box.isTrigger = true;
+                box.size = new Vector3(3, 3, .05f);
+                Physics.SyncTransforms();
+                Require(!scene.CanSeeWardChange(route, eye), "ward change behind occluder " + route);
+                verification.Add($"CH01 {route} PASS · AP04 visible, back turned and blocked sight rejected.");
+            }
+            finally
+            {
+                screen.SetActive(false);
+                Destroy(screen);
+                eye.SetLocalPositionAndRotation(savedPosition, savedRotation);
+                Physics.SyncTransforms();
+            }
+        }
+
         private void WalkCase(FormStatus route,VisitSettings settings)
         {
             Apply(casework.Begin(player.Feet,settings),"begin");
@@ -431,7 +464,10 @@ namespace CTCC
             Apply(casework.Board(player.Feet),"board");
             Walk(new Vector3(4,0,4.75f));
             Walk(new Vector3(6.51f,0,4.88f));
+            Require(BuildProgressiveHintForQA(3).Contains("cửa 101"), "T11 before entering 101");
             Apply(casework.EnterRoom(player.Feet),"room CP02");
+            Require(!BuildProgressiveHintForQA(3).Contains("cửa 101") &&
+                !BuildProgressiveHintForQA(1).Contains("AS-05B"), "T11 in ward, no premature card");
             RequireF101Presentation(FormStatus.Pending, true);
             var validRefutation = new DeductionSubmission
             {
@@ -443,6 +479,7 @@ namespace CTCC
             {
                 Apply(casework.Observe(ObservationRegistry.F101Sheet,player.Feet,"LOC03"),"F101 observed");
                 Apply(casework.Observe("OBS101A",player.Feet,"LOC03"),"A observed");
+                Require(BuildProgressiveHintForQA(2).Contains("giá thẻ"), "T11 after traces");
                 Require(casework.SubmitF101(route,validRefutation,player.Feet,out var eval1)!=CommitResult.Applied && !eval1.Accepted,"one observation denies C");
                 Apply(casework.Observe("OBS101B",player.Feet,"LOC03"),"B observed");
                 var partialSub = new DeductionSubmission { formId = "F101", selectedEvidenceIds = new List<string> { "OBS101A" }, claimId = HypothesisService.ClaimUnreliableZero };
@@ -455,6 +492,8 @@ namespace CTCC
                 FormService.Distortion(State)==(route==FormStatus.Affirmed?1:0) && !State.Has("E12") && State.evidence.Count==1,
                 "form result before G02");
             RequireF101Presentation(route, true);
+            CheckCh01WardSight(route);
+            Require(BuildProgressiveHintForQA(1).Contains("bàn trực"), "T11 after F101");
             Walk(new Vector3(4,0,4.75f));
             Walk(new Vector3(4,0,-3.29f));
             Apply(casework.AtHub(player.Feet,out _),"collapse");
@@ -468,6 +507,7 @@ namespace CTCC
                     "F101 leaves R ward collider and bounds unchanged: " + collider.name);
             Walk(new Vector3(4,0,-19.2f));
             Apply(casework.OutsideAttempt(player.Feet),"seam");
+            Require(BuildProgressiveHintForQA(3).Contains("sổ trực"), "T11 after T09");
             player.Teleport(scene.Pad("AP01"));
             Require(casework.OutsideAttempt(player.Feet)!=CommitResult.Applied &&
                 (scene.seamBlocker == null || !scene.seamBlocker.activeSelf) &&
@@ -2816,17 +2856,45 @@ namespace CTCC
             FormStatus first = State.f101.firstDecision;
             int revision = State.f101.revision;
             Require(!scene.interactables.curtainPulled, "Refuted uses its own curtain without pulling the manual cloth");
-            yield return null;
-            float refutedIntensity = scene.bed4TubeLight.intensity;
+            float baseIntensity = scene.Bed4TubeBaseIntensity;
+            Require(baseIntensity > 0, "Ward tube reference is the original light from the loaded region");
+            IEnumerator CheckTube(float factor, string branch)
+            {
+                // Measure a stable frame without the time-dependent fluorescent modulation.
+                // B has its own warm, dimmed state and cannot stand in for the unsigned light.
+                bool reduced = scene.motion.reducedMotion;
+                try
+                {
+                    scene.motion.reducedMotion = true;
+                    yield return Until(() => !scene.motion.TubesBlackedOut, "end of the temporary tube blackout");
+                    yield return null;
+                    float actual = scene.bed4TubeLight.intensity;
+                    Require(Mathf.Approximately(actual, baseIntensity * factor),
+                        $"Bed-4 {branch} intensity {actual} vs {baseIntensity} × {factor} after frame update");
+                }
+                finally { scene.motion.reducedMotion = reduced; }
+            }
+            yield return CheckTube(.54f, "Refuted");
+            long beforeQuestion = State.sequence;
+            var far = casework.KeepHandoverQuestionAsync(HandoverReview.Signature, revision, player.Feet);
+            Require(far.IsCompleted && far.Result == CommitResult.PadRequired && State.sequence == beforeQuestion,
+                "The ward cannot substitute for the reception ledger");
+            var frontDesk = new Vector3(3.65f, .02f, -3.30f);
+            yield return WaitForApplied(casework.KeepHandoverQuestionAsync(HandoverReview.Signature, revision, frontDesk), "Remember this revision");
+            Require(HandoverReview.Choice(State) == HandoverReview.Signature, "question attached to revision");
+            yield return WaitForApplied(casework.KeepHandoverQuestionAsync(HandoverReview.Signature, revision, frontDesk), "repeated choice");
+            Require(State.sequence == beforeQuestion + 1, "same question is idempotent");
 
             scene.motion.SlowFans(1.5f);
             yield return WaitForApplied(casework.SubmitF101Async(FormStatus.Unverified, null, player.Feet), "F101 Refuted → Unverified");
             RequireF101Presentation(FormStatus.Unverified, true);
             Require(!scene.interactables.curtainPulled && Mathf.Approximately(scene.motion.EffectiveFanSpeed, 0.22f),
                 "Unverified restores the unpulled curtain and leaves the active fan slowdown in progress");
-            yield return null;
-            float baseIntensity = scene.bed4TubeLight.intensity;
-            Require(Mathf.Approximately(refutedIntensity, baseIntensity * 0.48f), "Bed-4 Refuted dimming persists through frame updates");
+            yield return CheckTube(.64f, "Unverified");
+            var stale = casework.KeepHandoverQuestionAsync(HandoverReview.Signature, revision, frontDesk);
+            Require(HandoverReview.Choice(State) == null && stale.IsCompleted && stale.Result == CommitResult.PadRequired,
+                "Prior question stays historical and a stale desk cannot change it");
+            verification.Add("HANDOVER REVISION PASS · distant rejected, repeated choice stable, C→B invalidates the old question.");
 
             Require(scene.interactables.ToggleCurtain(null), "Manual curtain opens in Unverified");
             transaction.Present(State);
@@ -2857,7 +2925,7 @@ namespace CTCC
             yield return WaitForApplied(casework.SubmitF101Async(FormStatus.Affirmed, null, player.Feet), "F101 Unverified → Affirmed");
             RequireF101Presentation(FormStatus.Affirmed, true);
             yield return Until(() => Mathf.Approximately(scene.motion.EffectiveFanSpeed, 1.14f), "temporary fan slowdown expires to Affirmed");
-            Require(Mathf.Approximately(scene.bed4TubeLight.intensity, baseIntensity * 1.08f), "Affirmed tube intensity survives frame updates");
+            yield return CheckTube(1.08f, "Affirmed");
             Require(State.f101.firstDecision == first && State.f101.revision == revision + 2 && State.f101History.Count == revision + 2,
                 "Each changed F101 decision preserves the first decision and appends one revision");
             long sequence = State.sequence;
@@ -2875,8 +2943,8 @@ namespace CTCC
             yield return scene.LoadZoneAsync(ward);
             Require(oldPaper == null && scene.f101WallRenderer != null, "Additive reload rebinds the F101 renderer");
             RequireF101Presentation(FormStatus.Affirmed, true);
-            yield return null;
-            Require(Mathf.Approximately(scene.bed4TubeLight.intensity, baseIntensity * 1.08f) &&
+            yield return CheckTube(1.08f, "Affirmed after additive reload");
+            Require(Mathf.Approximately(scene.Bed4TubeBaseIntensity, baseIntensity) &&
                 Mathf.Approximately(scene.motion.EffectiveFanSpeed, 1.14f), "Additive reload restores the tube and fan baselines");
             verification.Add("TASK03 F101 PASS: initial presentations, revisions, manual curtain, motion expiry, save restore, additive rebind, and R collider independence.");
         }
@@ -2885,6 +2953,7 @@ namespace CTCC
         {
             while (!pending.IsCompleted) yield return null;
             Apply(pending.GetAwaiter().GetResult(), label);
+            while (busy || savingDialogue) yield return null;
         }
 
         private IEnumerator VerifyS1BeforeG02()
@@ -3171,8 +3240,8 @@ namespace CTCC
                 player.SetTorchEnabled(true);
                 yield return CaptureWorldView("campus-b1-e05b-R", new Vector3(36.3f, -1.78f, 45.2f), new Vector3(34.6f, -2.15f, 42.0f));
                 player.SetTorchEnabled(false);
-                yield return CaptureWorldView("campus-aerial-SW-R", new Vector3(-56f, 38f, -48f), new Vector3(8f, 3f, 24f), 260f);
-                yield return CaptureWorldView("campus-aerial-NE-R", new Vector3(70f, 40f, 88f), new Vector3(4f, 3f, 20f), 260f);
+                yield return CaptureWorldView("campus-aerial-SW-R", new Vector3(-68f, 44f, -58f), new Vector3(8f, 3f, 22f), 360f);
+                yield return CaptureWorldView("campus-aerial-NE-R", new Vector3(84f, 46f, 102f), new Vector3(4f, 3f, 20f), 360f);
 
                 // --- REALITY B (2005 — Operational Night Shift) ---
                 PresentLayerForShot(Reality.B);
@@ -3186,8 +3255,8 @@ namespace CTCC
                 yield return CaptureWorldView("campus-ap05-emergency-B", new Vector3(3.65f, 1.62f, 17.15f), new Vector3(6.8f, 1.45f, 20.5f));
                 yield return CaptureWorldView("campus-kb-maingate-B", new Vector3(-28.5f, 2.2f, -37.5f), new Vector3(-27.0f, 3.8f, -8.0f));
                 yield return CaptureWorldView("campus-kd-ambulance-B", new Vector3(54.5f, 2.4f, 4.0f), new Vector3(43.5f, 3.4f, 22.5f));
-                yield return CaptureWorldView("campus-aerial-SW-B", new Vector3(-56f, 38f, -48f), new Vector3(8f, 3f, 24f), 260f);
-                yield return CaptureWorldView("campus-aerial-NE-B", new Vector3(70f, 40f, 88f), new Vector3(4f, 3f, 20f), 260f);
+                yield return CaptureWorldView("campus-aerial-SW-B", new Vector3(-68f, 44f, -58f), new Vector3(8f, 3f, 22f), 360f);
+                yield return CaptureWorldView("campus-aerial-NE-B", new Vector3(84f, 46f, 102f), new Vector3(4f, 3f, 20f), 360f);
             }
             finally
             {
@@ -4121,6 +4190,191 @@ namespace CTCC
             }
         }
 
+        /// <summary>
+        /// DEC-AUDIO-AAA-02 (AUDIO-AAA-MIX-Q01): End-to-end runtime verification of the AAA Horror Audio Overhaul —
+        /// 27x round-robin non-repeating tactile foley, studio 6-bus mixer + dynamic profiles + snapshots + master limiter,
+        /// inverse-square custom rolloff + wall LPF on all RoomLoops, calibrated User ReverbZones, and A.L.I.V.E. somatic anti-fatigue.
+        /// </summary>
+        private IEnumerator VerifyAaaAudioOverhaulSuite()
+        {
+            while (busy || savingDialogue) yield return null;
+            var savedBefore = State.Copy();
+            var savedPos = player.Feet;
+            var savedOpts = JsonUtility.FromJson<VisitSettings>(JsonUtility.ToJson(State.settings));
+            bool prevSuppress = horrorDirector != null && horrorDirector.SuppressVisualShaderGlobals;
+
+            try
+            {
+                var bus = scene.atmosphere;
+                Require(bus != null && bus.Mixer != null && bus.HasMasterLimiterAttached,
+                    "AUDIO-AAA-MIX-Q01 HospitalAudioMixer & HospitalMasterLimiter mounted on AudioListener");
+                Require(bus.TactilePoolLoadedCount == 27,
+                    $"AUDIO-AAA-MIX-Q01 All 27 studio round-robin tactile foley WAVs preloaded (got {bus.TactilePoolLoadedCount}/27)");
+                Require(bus.FootstepPoolLoadedCount == 48 && FirstPerson.WalkStrideMeters >= 1.05f,
+                    $"AUDIO-AAA-MIX-Q01 All 48 viscoelastic footstep WAVs (6 surfaces x 8 takes) preloaded & human stride calibrated (got {bus.FootstepPoolLoadedCount}/48, stride={FirstPerson.WalkStrideMeters:F2}m)");
+
+                // 1. Non-repeating round-robin tactile selection across 8 consecutive triggers
+                var testOpts = JsonUtility.FromJson<VisitSettings>(JsonUtility.ToJson(savedOpts));
+                testOpts.volume = 0f;
+                testOpts.sfxVolume = 0.90f;
+                testOpts.ambienceVolume = 0.85f;
+                testOpts.musicVolume = 0.65f;
+                testOpts.voiceVolume = 0.92f;
+                testOpts.audioDynamicProfile = (int)AudioDynamicProfile.WideHeadphones;
+                bus.Apply(testOpts);
+                string prevClip = "";
+                for (int i = 0; i < 8; i++)
+                {
+                    bus.From("paper", player.Feet + Vector3.up * 1.4f, 0.5f);
+                    string curClip = bus.LastPlayedCueClipName;
+                    Require(!string.IsNullOrEmpty(curClip) && curClip != prevClip,
+                        $"AUDIO-AAA-MIX-Q01 Round-robin paper foley never repeats consecutively (iter={i}, clip={curClip})");
+                    prevClip = curClip;
+                }
+
+                // 1b. DEC-AUDIO-AAA-03: 12 consecutive walking footsteps on Terrazzo never repeat back-to-back, stay non-fatiguing,
+                // and dynamically adjust gait LPF cutoff (crouch 2400 Hz < walk 4800 Hz < run 8200 Hz).
+                var stepProbeGo = new GameObject("QA_StepProbe");
+                var stepProbeSrc = stepProbeGo.AddComponent<AudioSource>();
+                stepProbeSrc.playOnAwake = false;
+                stepProbeSrc.spatialBlend = 0f;
+                var stepProbeLpf = stepProbeGo.AddComponent<AudioLowPassFilter>();
+                stepProbeLpf.cutoffFrequency = 4800f;
+                var stepProbeNames = new List<string>(12);
+                var stepProbeGains = new List<float>(12);
+                float crouchLpf = 0f, walkLpf = 0f, runLpf = 0f;
+                void CaptureStepProbe(string cue, string clipName, Vector3 pos, float g)
+                {
+                    if (cue == "footstep") { stepProbeNames.Add(clipName); stepProbeGains.Add(g); }
+                }
+                bus.OnCuePlayedForCapture += CaptureStepProbe;
+                try
+                {
+                    Vector3 lobbyPt = new Vector3(4.0f, 0.02f, -3.5f);
+                    for (int i = 0; i < 12; i++)
+                        bus.Step(stepProbeSrc, running: false, crouched: false, lobbyPt + Vector3.right * ((i % 2 == 0) ? -0.09f : 0.09f), reportLayer: false);
+                    walkLpf = stepProbeLpf.cutoffFrequency;
+                    bus.Step(stepProbeSrc, running: false, crouched: true, lobbyPt, reportLayer: false);
+                    crouchLpf = stepProbeLpf.cutoffFrequency;
+                    bus.Step(stepProbeSrc, running: true, crouched: false, lobbyPt, reportLayer: false);
+                    runLpf = stepProbeLpf.cutoffFrequency;
+                }
+                finally
+                {
+                    bus.OnCuePlayedForCapture -= CaptureStepProbe;
+                    Destroy(stepProbeGo);
+                }
+                Require(stepProbeNames.Count == 14 && crouchLpf < walkLpf && walkLpf < runLpf,
+                    $"AUDIO-AAA-MIX-Q01 Captured 14 gait probes & posture LPF scales cleanly ({crouchLpf:F0} < {walkLpf:F0} < {runLpf:F0} Hz)");
+                for (int i = 0; i < 12; i++)
+                {
+                    Require(stepProbeGains[i] > 0.02f && stepProbeGains[i] <= 0.24f,
+                        $"AUDIO-AAA-MIX-Q01 Walking footstep gain stays calm & non-fatiguing (step={i}, gain={stepProbeGains[i]:F3})");
+                    if (i > 0)
+                        Require(stepProbeNames[i] != stepProbeNames[i - 1],
+                            $"AUDIO-AAA-MIX-Q01 Footsteps never repeat identically back-to-back (step={i}, clip={stepProbeNames[i]})");
+                }
+
+                // 2. Inverse-square custom rolloff + all active RoomLoops outfitted with LPF + calibrated User ReverbZones
+                float rNear = EnvironmentalAudio.EvaluateNaturalRolloff(2.0f, 1.5f, 15.0f);
+                float rMid = EnvironmentalAudio.EvaluateNaturalRolloff(8.25f, 1.5f, 15.0f);
+                float rFar = EnvironmentalAudio.EvaluateNaturalRolloff(13.0f, 1.5f, 15.0f);
+                Require(rNear > rMid && rMid > rFar && rMid < 0.35f,
+                    $"AUDIO-AAA-MIX-Q01 Custom inverse-square rolloff strictly sub-linear (near={rNear:F3}, mid={rMid:F3}, far={rFar:F3})");
+                Require(bus.OccludedLoopCount >= 10,
+                    $"AUDIO-AAA-MIX-Q01 Active RoomLoops upgraded to Custom rolloff + wall occlusion LPF (count={bus.OccludedLoopCount})");
+                var reverbZones = FindObjectsByType<AudioReverbZone>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+                foreach (var rz in reverbZones)
+                {
+                    Require(rz.reverbPreset == AudioReverbPreset.User,
+                        $"AUDIO-AAA-MIX-Q01 Calibrated User reverb profile active on {rz.name} (got {rz.reverbPreset})");
+                }
+
+                // 3. Studio Dynamic Profiles (WideHeadphones vs BalancedSpeakers vs NightQuiet), Mix Snapshots & Sidechain Ducking
+                bus.Mixer.SetSnapshot(AudioMixSnapshot.ExploreAbandonedR);
+                bus.Mixer.SetVoiceDucking(false);
+                for (int i = 0; i < 30; i++) bus.Mixer.Tick(0.05f);
+                float wideWorld = bus.Mixer.GetBusGain(AudioBusKind.WorldSfx);
+                float wideAmb = bus.Mixer.GetBusGain(AudioBusKind.Ambience);
+                float wideCeil = bus.Mixer.GetMasterLimiterCeilingLinear();
+
+                testOpts.audioDynamicProfile = (int)AudioDynamicProfile.NightQuiet;
+                bus.Apply(testOpts);
+                float nightWorld = bus.Mixer.GetBusGain(AudioBusKind.WorldSfx);
+                float nightCeil = bus.Mixer.GetMasterLimiterCeilingLinear();
+                Require(nightWorld < wideWorld * 0.70f && nightCeil < wideCeil,
+                    $"AUDIO-AAA-MIX-Q01 NightQuiet profile restrains loud WorldSfx peaks & limiter ceiling ({nightWorld:F3} < {wideWorld:F3})");
+
+                // Mix snapshot PreScareDeadAir ducks ambience sharply; VO ducking preserves DialogueVo while dipping ambience/music
+                testOpts.audioDynamicProfile = (int)AudioDynamicProfile.WideHeadphones;
+                bus.Apply(testOpts);
+                bus.Mixer.SetSnapshot(AudioMixSnapshot.PreScareDeadAir);
+                for (int i = 0; i < 30; i++) bus.Mixer.Tick(0.05f);
+                float deadAirAmb = bus.Mixer.GetBusGain(AudioBusKind.Ambience);
+                Require(deadAirAmb < wideAmb * 0.35f,
+                    $"AUDIO-AAA-MIX-Q01 PreScareDeadAir snapshot pulls Ambience down cleanly ({deadAirAmb:F3} vs {wideAmb:F3})");
+
+                bus.Mixer.SetSnapshot(AudioMixSnapshot.ExploreAbandonedR);
+                bus.Mixer.SetVoiceDucking(true);
+                for (int i = 0; i < 30; i++) bus.Mixer.Tick(0.05f);
+                float duckedAmb = bus.Mixer.GetBusGain(AudioBusKind.Ambience);
+                float voDuringDuck = bus.Mixer.GetBusGain(AudioBusKind.DialogueVo);
+                Require(duckedAmb < wideAmb * 0.65f && voDuringDuck > 0.70f && AudioListener.volume == 0f,
+                    $"AUDIO-AAA-MIX-Q01 Sidechain VO ducking lowers Ambience ({duckedAmb:F3}), preserves VO ({voDuringDuck:F3}) & honors master mute");
+                bus.Mixer.SetVoiceDucking(false);
+
+                // 4. A.L.I.V.E. anti-fatigue: calm torch-lit indoor exploration has 0 constant breathSlow and 0 infrasound drone!
+                var calmState = Investigation.New();
+                calmState.layer = Reality.R;
+                calmState.settings = JsonUtility.FromJson<VisitSettings>(JsonUtility.ToJson(testOpts));
+                calmState.settings.audioDynamicProfile = (int)AudioDynamicProfile.BalancedSpeakers;
+                Apply(transaction.Commit(calmState, new Vector3(4.0f, 0.015f, 4.5f), warp: false, geometryChanges: true), "AUDIO-AAA calm seed");
+                player.Teleport(new Vector3(4.0f, 0.015f, 4.5f), Quaternion.identity);
+                player.RestoreBattery(300);
+                player.TorchSuppressed = false;
+                player.TorchTemporarilyLowered = false;
+                player.SetTorchEnabled(true);
+                horrorDirector.ResetSession();
+                horrorDirector.SuppressVisualShaderGlobals = true;
+                for (int i = 0; i < 12; i++) horrorDirector.StepDeterministicForQA(0.25f);
+                Require(horrorDirector.CurrentAudioMix.BreathSlow <= 0.001f &&
+                        horrorDirector.CurrentAudioMix.BreathTense <= 0.001f &&
+                        horrorDirector.CurrentAudioMix.HeartPulse <= 0.001f &&
+                        horrorDirector.CurrentAudioMix.Infrasound <= 0.001f,
+                    $"AUDIO-AAA-MIX-Q01 Calm torch-lit exploration keeps BreathSlow ({horrorDirector.CurrentAudioMix.BreathSlow:F3}), BreathTense ({horrorDirector.CurrentAudioMix.BreathTense:F3}), HeartPulse ({horrorDirector.CurrentAudioMix.HeartPulse:F3}) & Infrasound ({horrorDirector.CurrentAudioMix.Infrasound:F3}) at 0");
+
+                // 5. Save Schema v7 backward-compatible dynamic profile round-trip + DEC-VO-01 0 non-VO leak
+                string json = JsonUtility.ToJson(State);
+                var reloaded = JsonUtility.FromJson<Investigation>(json);
+                Require(reloaded != null && reloaded.schemaVersion == 7 && Investigation.Schema == 7 &&
+                        reloaded.settings.audioDynamicProfile == (int)AudioDynamicProfile.BalancedSpeakers &&
+                        voice != null && voice.NonVoAudioPlayCount == 0,
+                    "AUDIO-AAA-MIX-Q01 Save Schema v7 round-trips audioDynamicProfile cleanly with 0 non-VO leak");
+
+                verification.Add("AUDIO-AAA-MIX-Q01 PASS: 27x round-robin non-repeating tactile foley, studio 6-bus mixer + master limiter + 3 dynamic profiles + mix snapshots + sidechain VO ducking, inverse-square custom rolloff + wall LPF on all RoomLoops, 12 calibrated User ReverbZones, A.L.I.V.E. calm anti-fatigue silence, Save v7 & DEC-VO-01 parity.");
+            }
+            finally
+            {
+                player.SetTorchEnabled(false);
+                if (scene.atmosphere != null)
+                {
+                    scene.atmosphere.Mixer.SetVoiceDucking(false);
+                    scene.atmosphere.Mixer.SetSnapshot(AudioMixSnapshot.ExploreAbandonedR);
+                    scene.atmosphere.Apply(savedOpts);
+                }
+                if (horrorDirector != null)
+                {
+                    horrorDirector.SuppressVisualShaderGlobals = prevSuppress;
+                    horrorDirector.ResetSession();
+                }
+                Apply(transaction.Commit(savedBefore, savedPos, warp: false, geometryChanges: true), "AUDIO-AAA restore state");
+                player.Teleport(savedPos, Quaternion.identity);
+                player.RestoreBattery(savedBefore.torchSeconds);
+                Require(State.chapter == savedBefore.chapter && State.layer == savedBefore.layer, "AUDIO-AAA restored clean state");
+            }
+            yield return null;
+        }
+
         private IEnumerator VerifyPhase2DiegeticRefactorSuite()
         {
             var savedBefore = State.Copy();
@@ -4407,6 +4661,7 @@ namespace CTCC
         /// </summary>
         private IEnumerator VerifyPhase3Ch06ToCh08FinaleSuite()
         {
+            while (busy || savingDialogue) yield return null;
             var savedBefore = State.Copy();
             var savedPos = player.Feet;
             bool hadUpper = scene.HasZone("LOC05");

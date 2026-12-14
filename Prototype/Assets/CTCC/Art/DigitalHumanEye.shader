@@ -3,16 +3,18 @@ Shader "CTCC/DigitalHumanEye"
     Properties
     {
         _BaseMap("Eye Iris & Sclera Atlas (sRGB)", 2D) = "white" {}
-        _BaseColor("Tint", Color) = (1, 1, 1, 1)
+        _BaseColor("Tint", Color) = (0.84, 0.79, 0.75, 1)
         _BumpMap("Iris Fiber Normal", 2D) = "bump" {}
         _BumpScale("Iris Normal Scale", Range(0.0, 2.0)) = 0.75
         _IrisRadius("Iris UV Radius", Range(0.05, 0.25)) = 0.122
         _RefractionDepth("Cornea IOR 1.376 Parallax Depth", Range(0.0, 0.04)) = 0.015
-        _CausticTint("Anterior Chamber Caustic Tint", Color) = (0.62, 0.34, 0.16, 1.0)
-        _CausticStrength("Iris Caustic Strength", Range(0.0, 2.5)) = 1.15
-        _CorneaRoughness("Cornea Wet Roughness", Range(0.01, 0.25)) = 0.028
-        _CorneaSpecIntensity("Cornea Catchlight Intensity", Range(0.2, 3.0)) = 1.45
-        _LimbalDarkening("Limbal Ring Depth", Range(0.0, 1.0)) = 0.38
+        _CausticTint("Anterior Chamber Caustic Tint", Color) = (0.34, 0.16, 0.06, 1.0)
+        _CausticStrength("Iris Caustic Strength", Range(0.0, 2.5)) = 0.46
+        _CorneaRoughness("Cornea Wet Roughness", Range(0.01, 0.25)) = 0.032
+        _CorneaSpecIntensity("Cornea Catchlight Intensity", Range(0.2, 3.0)) = 0.74
+        _LimbalDarkening("Limbal Ring Depth", Range(0.0, 1.0)) = 0.70
+        _LidOcclusion("Anatomical eye lighting", Range(0,1)) = 1
+        [HideInInspector] _LidPlane("Upper lid plane", Vector) = (0,0,0,0)
     }
 
     SubShader
@@ -38,6 +40,8 @@ Shader "CTCC/DigitalHumanEye"
             half _CorneaRoughness;
             half _CorneaSpecIntensity;
             half _LimbalDarkening;
+            half _LidOcclusion;
+            float4 _LidPlane;
         CBUFFER_END
         ENDHLSL
 
@@ -138,6 +142,11 @@ Shader "CTCC/DigitalHumanEye"
                 half specSharp = GGXEye(NdotH, corneaR) * fresnel * 0.38h * _CorneaSpecIntensity;
                 half specPinpoint = pow(NdotH, 240.0h) * irisMask * 1.45h * _CorneaSpecIntensity;
                 half spec = (specSharp + specPinpoint) * saturate(dot(N_cornea, L) * 4.5h + 0.25h);
+                // A punctual source needs a finite footprint at the few pixels occupied by the cornea, scaled by physical corneal Fresnel F0=0.032.
+                float highlightRoughness = clamp(.055 + .14 * length(fwidth(N_cornea)), .055, .125);
+                float power = 2.0 / (highlightRoughness * highlightRoughness) - 2.0;
+                half wet = pow(NdotH, power) * fresnel * 14.0h * _CorneaSpecIntensity * saturate(dot(N_cornea,L)*3.0h);
+                spec = lerp(spec, wet, _LidOcclusion);
 
                 return (diffColor + spec.xxx) * radiance;
             }
@@ -167,7 +176,10 @@ Shader "CTCC/DigitalHumanEye"
 
                 // Natural upper-eyelid ambient shadow grounding the top of the eyeball in the orbital socket
                 half upperLidShadow = lerp(1.0h, 0.56h, smoothstep(0.01h, 0.135h, (half)rel.y));
-                albedo *= upperLidShadow;
+                float lidHeight = dot(_LidPlane.xyz, input.positionWS) + _LidPlane.w;
+                half lid = dot(_LidPlane.xyz, _LidPlane.xyz) > .5
+                    ? smoothstep(-.0055, .001, lidHeight) : smoothstep(.12h, .64h, N_cornea.y);
+                albedo *= lerp(upperLidShadow, 1.0h - .48h * lid, _LidOcclusion);
 
                 half3 nIrisTS = UnpackNormalScale(SAMPLE_TEXTURE2D(_BumpMap, sampler_BumpMap, refractUV), _BumpScale * irisMask);
                 half3 N_iris = normalize(mul(nIrisTS, TBN));
@@ -211,7 +223,10 @@ Shader "CTCC/DigitalHumanEye"
                 #else
                     half3 envRefl = GlossyEnvironmentReflection(reflect(-V, N_cornea), _CorneaRoughness * 1.3h, 1.0h);
                 #endif
-                half envF = 0.042h + 0.66h * pow(1.0h - saturate(dot(N_cornea, V)), 3.5h);
+                half viewGrazing = 1.0h - saturate(dot(N_cornea, V));
+                half envF = 0.042h + 0.66h * pow(viewGrazing, 3.5h);
+                half corneaF = .025h + .975h * pow(viewGrazing, 5.0h);
+                envF = lerp(envF, .52h * corneaF, _LidOcclusion);
                 // Dual wet corneal catchlight + delicate lower-lid tear-meniscus glint so gaze direction reads unmistakably in chiaroscuro!
                 half3 L_catchMain = normalize(half3(0.38h, 0.54h, -0.75h));
                 half3 H_catchMain = normalize(L_catchMain + V);
@@ -224,9 +239,10 @@ Shader "CTCC/DigitalHumanEye"
                 half tearBand = smoothstep(-0.085h, -0.048h, (half)rel.y) * (1.0h - smoothstep(-0.042h, -0.018h, (half)rel.y));
                 half tearGlint = tearBand * pow(saturate(dot(N_cornea, V)), 1.6h) * 0.20h;
                 color += albedo * gi * 0.98h
-                       + envRefl * envF * 1.08h
-                       + half3(1.0h, 0.90h, 0.72h) * (eyeGlintMain * 0.72h + tearGlint)
-                       + half3(0.76h, 0.88h, 0.96h) * eyeGlintFill;
+                       + envRefl * envF * lerp(0.55h, 0.16h, irisMask)
+                       + (1.0h - _LidOcclusion) * (half3(1.0h, 0.90h, 0.72h) * (eyeGlintMain * 0.72h + tearGlint)
+                       + half3(0.76h, 0.88h, 0.96h) * eyeGlintFill);
+                color *= 1.0h - _LidOcclusion * .18h * lid;
 
                 color = MixFog(color, input.fogFactor);
                 return half4(color, 1.0h);

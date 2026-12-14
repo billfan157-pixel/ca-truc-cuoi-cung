@@ -27,7 +27,13 @@ namespace CTCC.Editor
                 {
                     s1Col.GetComponent<Renderer>().enabled = false;
                     // Unit-scale parent ensures sculpted 1987 double-leaf louvered timber door never inherits collider scale!
-                    PlaceBlenderModel("CTCC_LOC02_S1Door", s1Group, new Vector3(0.03f, 0f, 0f), 0f, pairRB: true, castShadows: true);
+                    // DEC-V48-AN01-AAA-01: Use articulated S1DoorWorking on LOC02 S1 so its north leaf can gently close 14->0 deg behind Lan!
+                    string s1Model = AssetDatabase.LoadAssetAtPath<GameObject>(Models + "CTCC_LOC02_S1DoorWorking.fbx") != null
+                        ? "CTCC_LOC02_S1DoorWorking" : "CTCC_LOC02_S1Door";
+                    var s1DoorGo = PlaceBlenderModel(s1Model, s1Group, new Vector3(0.03f, 0f, 0f), 0f, pairRB: true, castShadows: true);
+                    var northLeaf = FindDescendant(s1DoorGo.transform, "S1Door_NorthLeaf");
+                    if (northLeaf != null)
+                        zones["LOC02"].region.receptionBackDoorLeaf = northLeaf;
                 }
                 zones["LOC02"].region.upperConnectors = new[] { s1Group.gameObject };
                 // Hero sculpted 1987 double-leaf doors for S3 (Khu B timber stairwell door) & S2 (B1 industrial steel service door) — replaces solid flat cubes in LOC04!
@@ -62,6 +68,8 @@ namespace CTCC.Editor
             Deck(service, "S2 · Upper threshold", 0f, 5.65f, 8.35f, 21.65f, 22.75f);
             Flight(service, "S2 · Cấp cứu → Kỹ thuật", new(7, 0, 22.7f), new(7, BasementLevel, 30.89f), 2.7f);
             Deck(service, "S2 · Lower threshold", BasementLevel, 5.65f, 8.35f, 30.87f, 31.55f);
+            // DEC-WORLD-12: Enclose S2 subterranean stairwell shaft cleanly below & above grade (eliminates buried grass & exterior sky void!)
+            BuildS2SubterraneanStairwellEnclosure(service);
             Flight(upper, "S1 · Khu B → Kho", new(-3.5f, WardLevel, 34.35f), new(-13.5f, ArchiveLevel, 34.35f), 2.2f);
             Deck(upper, "S1 · Archive landing", ArchiveLevel, -16.2f, -13.5f, 33.25f, 38.15f, true);
             Deck(upper, "S1 · Archive bridge", ArchiveLevel, -13.5f, -3.5f, 35.45f, 38.15f, true);
@@ -651,10 +659,9 @@ namespace CTCC.Editor
             {
                 // Sculpted terrazzo-ironwood safety balustrades on ALL open bridge & gallery edges (zero raw drops!)
                 for (float bx = -10.0f; bx <= -4.4f; bx += 2.0f)
-                {
                     staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_StairBalustrade", enc, new Vector3(bx, WardLevel, 35.95f), 0f, pairRB: true, castShadows: false));
+                for (float bx = -12.5f; bx <= -4.5f; bx += 2.0f)
                     staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_StairBalustrade", enc, new Vector3(bx, ArchiveLevel, 35.50f), 0f, pairRB: true, castShadows: false));
-                }
                 // Structural drop-beam + pilaster corridor arches along S1 West Gallery & LOC06!
                 for (float gz = -1.0f; gz <= 31.0f; gz += 6.0f)
                     staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_UpperCorridorArch", enc, new Vector3(-12.35f, WardLevel, gz), 0f, pairRB: true,
@@ -665,6 +672,37 @@ namespace CTCC.Editor
                 // Warm-neutral navigation wall bulkheads inside enclosed S3 stairwell so stairs are clearly lit!
                 Lamp("S3 Stairwell Mid Bulkhead", LightType.Point, new Vector3(4.0f, 3.85f, 26.8f), 2.6f, 10f, new Color(0.82f, 0.88f, 0.84f), enc);
                 Lamp("S1 Archive Bridge Bulkhead", LightType.Point, new Vector3(-8.8f, ArchiveLevel + 2.65f, 36.8f), 2.8f, 11f, new Color(0.82f, 0.88f, 0.84f), enc);
+            }
+        }
+
+        /// <summary>
+        /// DEC-WORLD-12: Complete subterranean reinforced-concrete stairwell enclosure around S2 (1F -> B1),
+        /// with retaining walls, north bulkhead above LOC09 entry, overhead ceiling slab, and navigation bulkheads.
+        /// Strictly keeps S2 ramp (x=[5.65..8.35], z=[22.7..30.89]) and LOC09 portal (y=-3.40..-0.20) 100% open!
+        /// </summary>
+        private void BuildS2SubterraneanStairwellEnclosure(Transform service)
+        {
+            var enc = Group("DEC-WORLD-12 · S2 Subterranean Stairwell Enclosure", service);
+            // West retaining wall below S3 Shaft East Wall (x=5.50, y=[-3.55..0.08], z=[22.05..31.15])
+            Surface("S2 Subterranean Retaining W", new Vector3(5.50f, -1.735f, 26.60f), new Vector3(0.18f, 3.63f, 9.14f),
+                "PlasterR", "PlasterB", solid: true, tile: 2.0f, isStatic: true, parent: enc);
+            // East retaining wall below KA-108E1 West Wall (x=8.52, y=[-3.55..0.08], z=[22.05..31.15])
+            Surface("S2 Subterranean Retaining E", new Vector3(8.52f, -1.735f, 26.60f), new Vector3(0.18f, 3.63f, 9.14f),
+                "PlasterR", "PlasterB", solid: true, tile: 2.0f, isStatic: true, parent: enc);
+            // South underground retaining wall under LOC04 floor (z=22.02, y=[-3.55..0.02], x=[5.48..8.56])
+            Surface("S2 Subterranean Retaining S", new Vector3(7.02f, -1.765f, 22.02f), new Vector3(3.12f, 3.57f, 0.18f),
+                "PlasterR", "PlasterB", solid: true, tile: 2.0f, isStatic: true, parent: enc);
+            // North upper bulkhead closing wall ABOVE LOC09 B1 ceiling (-0.20m..+3.68m) — leaves full 3.20m B1 headroom open!
+            Surface("S2 North Upper Bulkhead", new Vector3(7.02f, 1.74f, 31.10f), new Vector3(3.12f, 3.88f, 0.18f),
+                "PlasterR", "PlasterB", solid: true, tile: 2.0f, isStatic: true, parent: enc);
+            // Continuous overhead stairwell ceiling slab at y=3.68m
+            Surface("S2 Stairwell Ceiling", new Vector3(7.02f, 3.68f, 26.58f), new Vector3(3.16f, 0.20f, 9.20f),
+                "PlasterR", "PlasterB", solid: true, tile: 2.0f, isStatic: true, parent: enc);
+
+            if (art)
+            {
+                Lamp("S2 Stairwell Upper Bulkhead", LightType.Point, new Vector3(7.0f, 2.55f, 25.0f), 2.2f, 9.5f, new Color(0.82f, 0.88f, 0.82f), enc);
+                Lamp("S2 Stairwell Lower Bulkhead", LightType.Point, new Vector3(7.0f, 0.25f, 29.3f), 2.0f, 9.0f, new Color(0.76f, 0.84f, 0.80f), enc);
             }
         }
 
@@ -749,6 +787,7 @@ namespace CTCC.Editor
             Vector3 horizontal = Vector3.ProjectOnPlane(end - start, Vector3.up);
             float run = horizontal.magnitude;
             float rise = end.y - start.y;
+            float diagLen = Mathf.Sqrt(run * run + rise * rise);
             var flight = Group(name, parent, start);
             flight.localRotation = Quaternion.LookRotation(horizontal);
             int steps = Mathf.CeilToInt(Mathf.Abs(rise) / .17f);
@@ -757,6 +796,10 @@ namespace CTCC.Editor
                 Mat("FloorR"), flight, solid: true);
             ramp.transform.localRotation = Quaternion.Euler(-Mathf.Atan2(rise, run) * Mathf.Rad2Deg, 0, 0);
             ramp.GetComponent<Renderer>().enabled = false;
+            // DEC-WORLD-12 (R101): Structural reinforced-concrete inclined waist slab underneath treads (eliminates floating thin treads!)
+            var waist = Surface("Concrete stair waist slab", new(0, rise / 2f - .20f, run / 2f),
+                new(width + .08f, .24f, diagLen + .14f), "BaseTrim", "PlasterB", solid: false, tile: 2.0f, isStatic: true, parent: flight);
+            waist.transform.localRotation = ramp.transform.localRotation;
             for (int i = 0; i < steps; i++)
             {
                 float progress = (i + .5f) / steps;
@@ -770,8 +813,19 @@ namespace CTCC.Editor
             foreach (float side in new[] { -.5f, .5f })
             {
                 var rail = Box("Stair guard", new(width * side, rise / 2f + .48f, run / 2f),
-                    new(.1f, 1.16f, Mathf.Sqrt(run * run + rise * rise)), Mat("MetalOld"), flight, solid: true);
+                    new(.1f, 1.16f, diagLen), Mat("MetalOld"), flight, solid: true);
                 rail.transform.localRotation = ramp.transform.localRotation;
+                if (art)
+                {
+                    // Replace raw rusted sheet-metal guard with plastered hospital cheek parapet + smooth ironwood handrail cap (keeps identical collider!)
+                    rail.GetComponent<Renderer>().enabled = false;
+                    var cheek = Surface("Stair concrete cheek wall", new(width * side, rise / 2f + .34f, run / 2f),
+                        new(.11f, .92f, diagLen + .04f), "DadoR", "DadoB", solid: false, tile: 1.8f, isStatic: true, parent: flight);
+                    cheek.transform.localRotation = ramp.transform.localRotation;
+                    var cap = Surface("Stair ironwood handrail cap", new(width * side, rise / 2f + .84f, run / 2f),
+                        new(.15f, .09f, diagLen + .08f), "WoodDoorR", "WoodDoorB", solid: false, tile: 1.6f, isStatic: true, parent: flight);
+                    cap.transform.localRotation = ramp.transform.localRotation;
+                }
             }
         }
 
@@ -784,9 +838,19 @@ namespace CTCC.Editor
             {
                 // The connecting edge remains open where stairs and bridges meet.
                 bool longitudinal = (z1 - z0) > (x1 - x0);
-                Box("Gallery exterior guard", longitudinal ? new(x0, y + .47f, (z0 + z1) / 2f) :
+                var guard = Box("Gallery exterior guard", longitudinal ? new(x0, y + .47f, (z0 + z1) / 2f) :
                     new((x0 + x1) / 2f, y + .47f, z0), longitudinal ? new(.12f, 1.05f, z1 - z0) :
                     new(x1 - x0, 1.05f, .12f), Mat("MetalOld"), parent, solid: true);
+                if (art)
+                {
+                    // Keep exact solid safety collider; swap rusted sheet-metal renderer for sculpted terrazzo-ironwood balustrades!
+                    guard.GetComponent<Renderer>().enabled = false;
+                    if (longitudinal && (z1 - z0) > 10f)
+                    {
+                        for (float bz = z0 + 1.0f; bz <= z1 - 0.9f; bz += 2.0f)
+                            staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_StairBalustrade", parent, new Vector3(x0 + 0.04f, y, bz), 90f, pairRB: true, castShadows: false));
+                    }
+                }
             }
         }
 
@@ -796,8 +860,8 @@ namespace CTCC.Editor
         {
             parent = Group(name, parent);
             Deck(parent, name + " · floor", y, x0, x1, z0, z1);
-            Box(name + " · slab", new((x0 + x1) / 2f, y + height + .1f, (z0 + z1) / 2f),
-                new(x1 - x0, .2f, z1 - z0), Mat("PlasterR"), parent, solid: true, tile: 2f, isStatic: true);
+            Surface(name + " · slab", new((x0 + x1) / 2f, y + height + .1f, (z0 + z1) / 2f),
+                new(x1 - x0, .2f, z1 - z0), "PlasterR", "PlasterB", solid: true, tile: 2f, isStatic: true, parent: parent);
             WallStrip(parent, "South", y, height, true, z0, x0, x1, southDoor);
             WallStrip(parent, "North", y, height, true, z1, x0, x1, northDoor);
             if (float.IsNaN(secondWestDoor))

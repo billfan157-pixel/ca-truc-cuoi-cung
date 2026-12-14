@@ -39,6 +39,11 @@ namespace CTCC
         private float walkBobPhase;
         private Vector3 lastEyeWorldPos;
         private bool hasEyeWorldPos;
+        // DEC-V48-MINH-HANDS-AAA-01: 2nd-order critically damped viewmodel inertia lag spring!
+        private Quaternion lastEyeRot = Quaternion.identity;
+        private bool hasEyeRot;
+        private Vector2 lagOffset;
+        private Vector2 lagVelocity;
 
         // Cached 3D tool templates for PhysicalInspector
         private GameObject gateKeyTemplate;
@@ -162,23 +167,23 @@ namespace CTCC
             if (isKey)
             {
                 fpHandPose = MinhHandPose.KeyPinch;
-                fpHandInstance.transform.localPosition = new Vector3(0.062f, -0.068f, -0.118f);
-                fpHandInstance.transform.localRotation = Quaternion.Euler(-12f, -18f, 42f) * Quaternion.Euler(0f, 180f, 0f);
-                fpHandInstance.transform.localScale = Vector3.one * 0.84f;
+                fpHandInstance.transform.localPosition = new Vector3(0.044f, -0.046f, -0.098f);
+                fpHandInstance.transform.localRotation = Quaternion.Euler(-14f, -20f, 38f) * Quaternion.Euler(0f, 180f, 0f);
+                fpHandInstance.transform.localScale = Vector3.one * 0.86f;
             }
             else if (isProp)
             {
                 fpHandPose = MinhHandPose.KeyPinch;
-                fpHandInstance.transform.localPosition = new Vector3(0.066f, -0.072f, -0.108f);
+                fpHandInstance.transform.localPosition = new Vector3(0.050f, -0.052f, -0.094f);
                 fpHandInstance.transform.localRotation = Quaternion.Euler(-10f, -22f, 36f) * Quaternion.Euler(0f, 180f, 0f);
-                fpHandInstance.transform.localScale = Vector3.one * 0.84f;
+                fpHandInstance.transform.localScale = Vector3.one * 0.86f;
             }
             else
             {
                 fpHandPose = MinhHandPose.PaperHold;
-                fpHandInstance.transform.localPosition = new Vector3(0.105f, -0.102f, -0.068f);
+                fpHandInstance.transform.localPosition = new Vector3(0.092f, -0.088f, -0.062f);
                 fpHandInstance.transform.localRotation = Quaternion.Euler(-18f, -28f, 52f) * Quaternion.Euler(0f, 180f, 0f);
-                fpHandInstance.transform.localScale = Vector3.one * 0.84f;
+                fpHandInstance.transform.localScale = Vector3.one * 0.86f;
             }
             fpHandRig.ApplyPose(fpHandPose, 0f);
         }
@@ -655,15 +660,17 @@ namespace CTCC
         private void Update()
         {
             if (handRoot == null || !handRoot.gameObject.activeSelf || activeHeldModel == null) return;
-            float dt = Time.unscaledDeltaTime;
-            equipBlend = Mathf.MoveTowards(equipBlend, 1f, dt * (reducedMotion ? 12f : 4.5f));
-            usePulse = Mathf.MoveTowards(usePulse, 0f, dt * 3.8f);
+            float dt = Mathf.Min(Time.unscaledDeltaTime, 0.05f);
+            equipBlend = Mathf.MoveTowards(equipBlend, 1f, dt * (reducedMotion ? 12f : 4.2f));
+            usePulse = Mathf.MoveTowards(usePulse, 0f, dt * 2.85f);
+            // Smooth ergonomic draw curve with slight settle overshoot
             float ease = 1f - Mathf.Pow(1f - equipBlend, 3f);
 
-            float swayX = 0f, swayY = 0f;
+            float swayX = 0f, swayY = 0f, swayZ = 0f;
+            float bankRoll = 0f;
             if (!reducedMotion)
             {
-                swayPhase += dt * 1.9f;
+                swayPhase += dt * 1.75f;
                 float moveSpeed = 0f;
                 if (eye != null)
                 {
@@ -676,25 +683,68 @@ namespace CTCC
                     }
                     lastEyeWorldPos = cur;
                     hasEyeWorldPos = true;
+
+                    // 2nd-order critically damped camera angular-velocity inertia lag (weighty AAA forearm feel!)
+                    Quaternion curRot = eye.transform.rotation;
+                    if (hasEyeRot && dt > 0.0001f)
+                    {
+                        Quaternion dq = Quaternion.Inverse(lastEyeRot) * curRot;
+                        Vector3 eul = dq.eulerAngles;
+                        float dyaw = Mathf.DeltaAngle(0f, eul.y);
+                        float dpitch = Mathf.DeltaAngle(0f, eul.x);
+                        Vector2 targetLag = new(
+                            Mathf.Clamp(-dyaw * 0.0042f, -0.026f, 0.026f),
+                            Mathf.Clamp(dpitch * 0.0036f, -0.020f, 0.020f));
+                        // Spring-damper (stiffness=135, damping=21 -> smooth critically damped follow)
+                        Vector2 accel = (targetLag - lagOffset) * 135f - lagVelocity * 21f;
+                        lagVelocity += accel * dt;
+                        lagOffset += lagVelocity * dt;
+                    }
+                    lastEyeRot = curRot;
+                    hasEyeRot = true;
                 }
+
                 float moveBlend = Mathf.Clamp01(moveSpeed / 2.6f);
-                walkBobPhase += dt * Mathf.Lerp(1.6f, 8.2f, moveBlend);
-                swayX = Mathf.Sin(swayPhase) * 0.0032f + Mathf.Cos(walkBobPhase * 0.5f) * 0.0055f * moveBlend;
-                swayY = Mathf.Cos(swayPhase * 1.7f) * 0.0024f + Mathf.Abs(Mathf.Sin(walkBobPhase * 0.5f)) * -0.0065f * moveBlend;
+                walkBobPhase += dt * Mathf.Lerp(1.5f, 8.0f, moveBlend);
+                // Asymmetric Lissajous figure-8 gait + subtle heel-strike downward dip!
+                float heelDip = Mathf.Pow(Mathf.Max(0f, -Mathf.Sin(walkBobPhase * 0.5f)), 2f);
+                float bobX = Mathf.Cos(walkBobPhase * 0.5f) * 0.0062f * moveBlend;
+                float bobY = (Mathf.Sin(walkBobPhase) * 0.0042f - heelDip * 0.0058f) * moveBlend;
+                float bobZ = Mathf.Sin(walkBobPhase * 0.5f) * 0.0038f * moveBlend;
+
+                swayX = Mathf.Sin(swayPhase) * 0.0028f + bobX + lagOffset.x;
+                swayY = Mathf.Cos(swayPhase * 1.65f) * 0.0022f + bobY + lagOffset.y;
+                swayZ = bobZ;
+                bankRoll = -lagOffset.x * 260f - bobX * 140f;
             }
             else
             {
                 hasEyeWorldPos = false;
+                hasEyeRot = false;
+                lagOffset = Vector2.zero;
+                lagVelocity = Vector2.zero;
             }
-            float thrust = Mathf.Sin(usePulse * Mathf.PI) * 0.065f;
-            Vector3 rest = new(0.24f + swayX, -0.20f + swayY, 0.44f + thrust);
-            Vector3 lowered = new(0.26f, -0.34f, 0.36f);
+
+            // 3-Stage Tactile Lock-Turn / Item-Use Kinematics:
+            //   1.0->0.70: forward insertion & firm pinch; 0.70->0.30: crisp -46 deg forearm pronation torque; 0.30->0.0: spring return!
+            float u = 1f - usePulse; // 0 at trigger -> 1 at end
+            float thrust = usePulse > 0.001f ? Mathf.Sin(u * Mathf.PI) * 0.068f : 0f;
+            float turnEnv = usePulse > 0.001f
+                ? Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((u - 0.18f) / 0.28f)) * (1f - Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((u - 0.66f) / 0.34f)))
+                : 0f;
+            float pronateDeg = -46f * turnEnv;
+            float pinchPulse = usePulse > 0.001f ? (0.35f + 0.55f * turnEnv) : (reducedMotion ? 0f : Mathf.Sin(swayPhase * 0.85f) * 0.06f);
+
+            Vector3 rest = new(0.21f + swayX, -0.155f + swayY, 0.43f + swayZ + thrust);
+            Vector3 lowered = new(0.25f, -0.32f, 0.35f);
             handRoot.localPosition = Vector3.Lerp(lowered, rest, ease);
-            // Natural wrist twist on key turn / item use + subtle living finger micro-flexion
-            float twistZ = Mathf.Sin(usePulse * Mathf.PI) * -28f;
-            handRoot.localRotation = Quaternion.Euler(swayY * 180f, swayX * -140f, twistZ);
+            handRoot.localRotation = Quaternion.Euler(swayY * 165f + (1f - ease) * 18f, swayX * -130f, bankRoll + pronateDeg * 0.45f);
+
             if (fpHandRig != null && fpHandRig.IsValid)
-                fpHandRig.ApplyPose(fpHandPose, usePulse * 0.45f);
+            {
+                float forearmTwistDeg = pronateDeg * 0.85f + bankRoll * 0.55f;
+                fpHandRig.ApplyPose(fpHandPose, pinchPulse, forearmTwistDeg, reducedMotion ? 0f : swayPhase);
+            }
         }
 
         private void OnDestroy()

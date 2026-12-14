@@ -24,15 +24,19 @@ namespace CTCC
         private CanvasGroup heldBadgeGroup;
         private CanvasGroup quickSlotGroup;
         private float quickHudVisibleUntil;
+        private string lastHeldItemLabel = "";
+        private int lastQuickSlotsHash;
         private readonly Image[] quickSlotBg = new Image[InventoryService.MaxQuickSlots];
         private readonly Image[] quickSlotBorder = new Image[InventoryService.MaxQuickSlots];
         private readonly Text[] quickSlotText = new Text[InventoryService.MaxQuickSlots];
 
         private void TickQuickHudFade()
         {
-            // P0-3: Fade quick-slot / held-item HUD completely to 0 when idle so no ghostly bars bleed over cinematics or portraits!
-            float target = UiNow < quickHudVisibleUntil ? 1f : 0f;
-            float step = UiDt * 1.8f;
+            // P0-3: Fade quick-slot / held-item HUD completely to 0 when idle or when subtitles are active
+            // so bottom-right bars never bleed over cinematics, portraits, or inner-thought captions!
+            bool captionActive = cueRoot != null && cueRoot.gameObject.activeInHierarchy;
+            float target = (!captionActive && UiNow < quickHudVisibleUntil) ? 1f : 0f;
+            float step = UiDt * (captionActive ? 4.2f : 1.8f);
             if (heldBadgeGroup != null)
                 heldBadgeGroup.alpha = Mathf.MoveTowards(heldBadgeGroup.alpha, target, step);
             if (quickSlotGroup != null)
@@ -49,6 +53,13 @@ namespace CTCC
             quickHudVisibleUntil = Mathf.Max(quickHudVisibleUntil, UiNow + seconds);
             if (heldBadgeGroup != null) heldBadgeGroup.alpha = 1f;
             if (quickSlotGroup != null) quickSlotGroup.alpha = 1f;
+        }
+
+        public void QuietQuickHud()
+        {
+            quickHudVisibleUntil = 0f;
+            if (heldBadgeGroup != null) heldBadgeGroup.alpha = 0f;
+            if (quickSlotGroup != null) quickSlotGroup.alpha = 0f;
         }
 
         private void EnsureWalkthroughHudElements()
@@ -113,13 +124,16 @@ namespace CTCC
         {
             EnsureWalkthroughHudElements();
             if (heldBadgeBacking == null) return;
-            bool has = !string.IsNullOrEmpty(itemLabel);
+            string normalized = itemLabel ?? "";
+            bool changed = !string.Equals(normalized, lastHeldItemLabel, StringComparison.Ordinal);
+            lastHeldItemLabel = normalized;
+            bool has = normalized.Length > 0;
             heldBadgeBacking.gameObject.SetActive(has);
             if (has)
             {
                 heldBadgeText.fontSize = Scaled(18);
-                heldBadgeText.text = $"Trên tay: {itemLabel}  ·  [H] Cất";
-                PulseQuickHud();
+                heldBadgeText.text = $"Trên tay: {normalized}  ·  [H] Cất";
+                if (changed) PulseQuickHud(2.8f);
             }
         }
 
@@ -129,12 +143,23 @@ namespace CTCC
             if (quickSlotBar == null) return;
             int count = slots != null ? Mathf.Min(slots.Count, InventoryService.MaxQuickSlots) : 0;
             quickSlotBar.SetActive(count > 0);
-            if (count > 0) PulseQuickHud(2.6f);
+            int hash = count;
+            for (int i = 0; i < count; i++)
+                hash = (hash * 397) ^ ((slots[i].label ?? "").GetHashCode()) ^ (slots[i].equipped ? 0x55AA : 0);
+            bool changed = hash != lastQuickSlotsHash;
+            lastQuickSlotsHash = hash;
+            if (count > 0 && changed) PulseQuickHud(2.4f);
+
+            const float slotW = 198f;
+            const float gap = 8f;
+            int rightShift = InventoryService.MaxQuickSlots - count;
             for (int i = 0; i < InventoryService.MaxQuickSlots; i++)
             {
                 bool active = i < count;
                 quickSlotBg[i].gameObject.SetActive(active);
                 if (!active) continue;
+                var slotRect = quickSlotBg[i].rectTransform;
+                slotRect.anchoredPosition = new Vector2((rightShift + i) * (slotW + gap), 0f);
                 var (label, equipped) = slots[i];
                 quickSlotBg[i].color = equipped
                     ? new Color(0.12f, 0.21f, 0.16f, 0.94f)

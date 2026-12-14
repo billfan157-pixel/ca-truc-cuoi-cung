@@ -201,7 +201,7 @@ namespace CTCC
                 new ActionChoice("Cất máy [Esc]", FinishPhone)
             };
             ui.ShowStandaloneOverlay(
-                "Bấm trực tiếp phím trên điện thoại (hoặc ↑↓ / Enter đọc · C gọi · Backspace quay lại · L chữ lớn · Esc cất máy)",
+                "Bấm phím trên máy hoặc ↑↓ chọn · Enter đọc · C gọi · Backspace quay lại · Cuộn chuột: lại gần / ra xa",
                 FinishPhone,
                 onClose: () => phone3D?.Close(),
                 microChips: chips,
@@ -303,7 +303,8 @@ namespace CTCC
         {
             if (phone3D == null || !phone3D.IsOpen || !ui.IsStandaloneOverlay) return;
             phone3D.ProjectHotspots(projectedHotspotsBuf);
-            ui.Update3DHotspotMarkers(projectedHotspotsBuf);
+            // DEC-V49-DIEGETIC-INTERACT-01: no idle rings over the keypad; only the hovered key gets a quiet label.
+            ui.Update3DHotspotMarkers(projectedHotspotsBuf, showIdleMarkers: false);
         }
 
         private void InteractGateMailbox(Transform source)

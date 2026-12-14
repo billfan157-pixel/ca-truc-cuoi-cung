@@ -738,6 +738,7 @@ namespace CTCC
                 Fire(state, DreadCatalog.B07GateRainHush, persistent: true, () =>
                 {
                     audioBus?.From("distantThunder", new Vector3(2.0f, 7.0f, -26.0f), 0.52f);
+                    scene?.TriggerMonsoonLightningPulse(0.55f, state.settings.reduceMotion);
                     onCaption?.Invoke("[Tiếng sấm rền rất xa ngoài cổng sắt, mưa lạnh quất rào rạt lên sân vắng.]");
                 });
                 return;

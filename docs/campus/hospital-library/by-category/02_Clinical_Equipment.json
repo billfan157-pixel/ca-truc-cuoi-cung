@@ -4,9 +4,9 @@
     "folder": "02_Clinical_Equipment",
     "viName": "Lâm sàng, Cấp cứu, X-Quang & Xét nghiệm",
     "enName": "Clinical, ER, Imaging & Lab Equipment",
-    "itemCount": 30,
+    "itemCount": 36,
     "subFamilyCount": 5,
-    "totalTriangles": 121824,
+    "totalTriangles": 132542,
     "unityPrefabDir": "Assets/CTCC/Art/Library/02_Clinical_Equipment",
     "subFamilies": [
       {
@@ -14,8 +14,8 @@
         "folder": "02A_Radiology_And_Darkroom",
         "viName": "Chẩn đoán hình ảnh & Buồng tối",
         "enName": "Radiology, X-Ray & Darkroom",
-        "itemCount": 4,
-        "totalTriangles": 10029,
+        "itemCount": 5,
+        "totalTriangles": 11329,
         "unityPrefabDir": "Assets/CTCC/Art/Library/02_Clinical_Equipment/02A_Radiology_And_Darkroom"
       },
       {
@@ -32,8 +32,8 @@
         "folder": "02C_Outpatient_And_Diagnostics",
         "viName": "Phòng khám ngoại trú & Chẩn đoán",
         "enName": "Outpatient Exam & Diagnostics",
-        "itemCount": 7,
-        "totalTriangles": 7664,
+        "itemCount": 8,
+        "totalTriangles": 8452,
         "unityPrefabDir": "Assets/CTCC/Art/Library/02_Clinical_Equipment/02C_Outpatient_And_Diagnostics"
       },
       {
@@ -41,8 +41,8 @@
         "folder": "02D_Treatment_And_Sterilization",
         "viName": "Tiêm truyền, Thủ thuật & Tiệt khuẩn",
         "enName": "Injection, Procedures & Sterilization",
-        "itemCount": 8,
-        "totalTriangles": 19405,
+        "itemCount": 10,
+        "totalTriangles": 21051,
         "unityPrefabDir": "Assets/CTCC/Art/Library/02_Clinical_Equipment/02D_Treatment_And_Sterilization"
       },
       {
@@ -50,8 +50,8 @@
         "folder": "02E_Laboratory_And_Pharmacy",
         "viName": "Xét nghiệm & Dược phẩm",
         "enName": "Clinical Laboratory & Pharmacy",
-        "itemCount": 5,
-        "totalTriangles": 63022,
+        "itemCount": 7,
+        "totalTriangles": 70006,
         "unityPrefabDir": "Assets/CTCC/Art/Library/02_Clinical_Equipment/02E_Laboratory_And_Pharmacy"
       }
     ]
@@ -1285,6 +1285,251 @@
       "triangleCount": 4615,
       "sourceBlend": "ArtSource/Blender/WorldRealism/CTCC_PROP_InstrumentTrolley.blend",
       "generatorScript": "tools/blender_assets/build_m2_props.py"
+    },
+    {
+      "libId": "LIB-CLIN-031",
+      "categoryCode": "LIB-CLIN",
+      "categoryFolder": "02_Clinical_Equipment",
+      "subFamilyCode": "02D",
+      "subFamilyFolder": "02D_Treatment_And_Sterilization",
+      "subFamilyViName": "Tiêm truyền, Thủ thuật & Tiệt khuẩn",
+      "subFamilyEnName": "Injection, Procedures & Sterilization",
+      "viName": "Bảng trung tâm gọi điều dưỡng 16 buồng (Nurse Call Master)",
+      "enName": "16-Ward Central Nurse Call Master Station Panel",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_MainBlockClinical",
+      "subPart": "NurseCallMasterPanel",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_MainBlockClinical.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/02_Clinical_Equipment/02D_Treatment_And_Sterilization/LIB-CLIN-031_NurseCallMasterPanel.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-CLIN-031.png",
+      "mountType": "Wall",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "NurseStation"
+      ],
+      "researchRefs": [
+        "R95",
+        "R98"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Đủ 16 đèn báo P.101–P.207, nút tắt chuông, đèn cấp cứu đỏ và loa intercom chuẩn TCVN 9213.",
+      "measuredSizeMeters": [
+        0.542,
+        0.785,
+        0.085
+      ],
+      "triangleCount": 602,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockClinical.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
+    },
+    {
+      "libId": "LIB-CLIN-032",
+      "categoryCode": "LIB-CLIN",
+      "categoryFolder": "02_Clinical_Equipment",
+      "subFamilyCode": "02E",
+      "subFamilyFolder": "02E_Laboratory_And_Pharmacy",
+      "subFamilyViName": "Xét nghiệm & Dược phẩm",
+      "subFamilyEnName": "Clinical Laboratory & Pharmacy",
+      "viName": "Tủ thuốc trực khoa 2 tầng kính kèm hộc khóa đôi Độc A–B / Hướng thần",
+      "enName": "Standing Ward Duty Medicine Cupboard w/ Double-Locked Poison A-B Box",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_MainBlockClinical",
+      "subPart": "WardMedicineCupboard",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_MainBlockClinical.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/02_Clinical_Equipment/02E_Laboratory_And_Pharmacy/LIB-CLIN-032_WardMedicineCupboard.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-CLIN-032.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "SolidBox",
+      "recommendedClearanceM": 0.8,
+      "roomTypes": [
+        "NurseStation",
+        "InjectionRoom",
+        "Surgery",
+        "Clinic"
+      ],
+      "researchRefs": [
+        "R96",
+        "R97"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Tuân thủ QĐ 1895/1997/QĐ-BYT: tầng trên kính xếp khay ống tiêm/dịch truyền, tầng dưới khoá đôi thuốc Độc A–B & hộp chống sốc.",
+      "measuredSizeMeters": [
+        1.0,
+        1.82,
+        0.465
+      ],
+      "triangleCount": 3788,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockClinical.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
+    },
+    {
+      "libId": "LIB-CLIN-033",
+      "categoryCode": "LIB-CLIN",
+      "categoryFolder": "02_Clinical_Equipment",
+      "subFamilyCode": "02D",
+      "subFamilyFolder": "02D_Treatment_And_Sterilization",
+      "subFamilyViName": "Tiêm truyền, Thủ thuật & Tiệt khuẩn",
+      "subFamilyEnName": "Injection, Procedures & Sterilization",
+      "viName": "Ghế tiêm – lấy máu tĩnh mạch có hai tay tỳ inox bọc simili",
+      "enName": "Phlebotomy & IV Injection Chair w/ Dual Armrests",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_MainBlockClinical",
+      "subPart": "PhlebotomyInjectionChair",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_MainBlockClinical.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/02_Clinical_Equipment/02D_Treatment_And_Sterilization/LIB-CLIN-033_PhlebotomyInjectionChair.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-CLIN-033.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "InjectionRoom",
+        "Clinic",
+        "Lab"
+      ],
+      "researchRefs": [
+        "R95",
+        "R96"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Trang bị tiêu chuẩn phòng tiêm – truyền – thay băng nội trú (TCVN 4470:2012).",
+      "measuredSizeMeters": [
+        0.77,
+        0.931,
+        0.675
+      ],
+      "triangleCount": 1044,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockClinical.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
+    },
+    {
+      "libId": "LIB-CLIN-034",
+      "categoryCode": "LIB-CLIN",
+      "categoryFolder": "02_Clinical_Equipment",
+      "subFamilyCode": "02A",
+      "subFamilyFolder": "02A_Radiology_And_Darkroom",
+      "subFamilyViName": "Chẩn đoán hình ảnh & Buồng tối",
+      "subFamilyEnName": "Radiology, X-Ray & Darkroom",
+      "viName": "Hộp đèn đọc phim X-Quang 4 khoang gắn tường phòng giao ban",
+      "enName": "4-Bay Wall-Mounted Clinical Briefing X-Ray Viewbox",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_MainBlockClinical",
+      "subPart": "FourBayXRayViewbox",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_MainBlockClinical.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/02_Clinical_Equipment/02A_Radiology_And_Darkroom/LIB-CLIN-034_FourBayXRayViewbox.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-CLIN-034.png",
+      "mountType": "Wall",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "BriefingHall",
+        "DoctorOffice",
+        "XRay"
+      ],
+      "researchRefs": [
+        "R96"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Kẹp 4 phim X-Quang phổi & chấn thương chiếu sáng nền phục vụ giao ban chuyên môn sáng.",
+      "measuredSizeMeters": [
+        1.54,
+        0.56,
+        0.138
+      ],
+      "triangleCount": 1300,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockClinical.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
+    },
+    {
+      "libId": "LIB-CLIN-035",
+      "categoryCode": "LIB-CLIN",
+      "categoryFolder": "02_Clinical_Equipment",
+      "subFamilyCode": "02C",
+      "subFamilyFolder": "02C_Outpatient_And_Diagnostics",
+      "subFamilyViName": "Phòng khám ngoại trú & Chẩn đoán",
+      "subFamilyEnName": "Outpatient Exam & Diagnostics",
+      "viName": "Ghế đôn tròn inox xoay phòng khám bác sĩ (chuẩn VN 2005)",
+      "enName": "Round Stainless Steel Doctor Examination Stool",
+      "era": "1995-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_VN2005ClinicalOffice",
+      "subPart": "StainlessDoctorStool",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_VN2005ClinicalOffice.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/02_Clinical_Equipment/02C_Outpatient_And_Diagnostics/LIB-CLIN-035_StainlessDoctorStool.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-CLIN-035.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Clinic",
+        "InjectionRoom",
+        "ER_Trauma",
+        "Lab"
+      ],
+      "researchRefs": [
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Ghế đôn mặt inox tròn 4 chân có vòng kê chân đặc trưng phòng khám và phòng tiêm Việt Nam.",
+      "measuredSizeMeters": [
+        0.334,
+        0.512,
+        0.336
+      ],
+      "triangleCount": 788,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005ClinicalOffice.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
+    },
+    {
+      "libId": "LIB-CLIN-036",
+      "categoryCode": "LIB-CLIN",
+      "categoryFolder": "02_Clinical_Equipment",
+      "subFamilyCode": "02E",
+      "subFamilyFolder": "02E_Laboratory_And_Pharmacy",
+      "subFamilyViName": "Xét nghiệm & Dược phẩm",
+      "subFamilyEnName": "Clinical Laboratory & Pharmacy",
+      "viName": "Tủ thuốc kính gỗ sơn xanh bạc hà kiểu bệnh viện Việt Nam 2005",
+      "enName": "Vietnamese Mint-Painted Wood & Glass Medicine Cabinet",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_VN2005ClinicalOffice",
+      "subPart": "VietnameseWoodMedicineCabinet",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_VN2005ClinicalOffice.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/02_Clinical_Equipment/02E_Laboratory_And_Pharmacy/LIB-CLIN-036_VietnameseWoodMedicineCabinet.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-CLIN-036.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "SolidBox",
+      "recommendedClearanceM": 0.8,
+      "roomTypes": [
+        "Clinic",
+        "NurseStation",
+        "Pharmacy",
+        "InjectionRoom",
+        "ER_Trauma"
+      ],
+      "researchRefs": [
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Tủ 2 tầng cánh kính chia ô trên, ngăn gỗ sơn bạc hà dưới xếp đầy chai lọ thuốc màu hổ phách.",
+      "measuredSizeMeters": [
+        0.9,
+        1.683,
+        0.446
+      ],
+      "triangleCount": 3196,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005ClinicalOffice.blend",
+      "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
     }
   ]
 }

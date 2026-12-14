@@ -33,6 +33,9 @@ namespace CTCC.Editor
             DressRealism_Basement_LOC09To12();
             DressRealism_CampusWings_KB_To_KF();
             DressRealism_MohStandardLibraryShowcase();
+            BuildMainBlockClinicalOverhaul();
+            BuildHospitalBuildingArchitectureUpgrade();
+            BuildVN2005HospitalAuthenticity();
         }
 
         /// <summary>
@@ -54,23 +57,83 @@ namespace CTCC.Editor
                 go.name = $"{entry.libId} · {entry.viName}";
                 return go;
             }
-            // Fallback before first Library asset bake (maps the 8 DEC-WORLD-07 MOH standard IDs directly)
-            string part = libId switch
+            // Fallback before first Library asset bake (maps DEC-WORLD-07 MOH & DEC-WORLD-11 MainBlock IDs directly)
+            (string fbx, string part, bool defReportOnly) fbSpec = libId switch
             {
-                "LIB-CLIN-013" => "InjectionCart",
-                "LIB-HYGN-004" => "WasteSortingQuad",
-                "LIB-CLIN-014" => "VerticalAutoclave",
-                "LIB-CLIN-015" => "GooseneckExamLamp",
-                "LIB-CLIN-016" => "DesktopECGCart",
-                "LIB-ADMN-017" => "SuggestionBoxWall",
-                "LIB-CLIN-017" => "DryHeatSterilizer",
-                "LIB-WARD-015" => "ChartBinderRack",
+                "LIB-CLIN-013" => ("CTCC_REAL_MedicalStandardKit", "InjectionCart", false),
+                "LIB-HYGN-004" => ("CTCC_REAL_MedicalStandardKit", "WasteSortingQuad", false),
+                "LIB-CLIN-014" => ("CTCC_REAL_MedicalStandardKit", "VerticalAutoclave", false),
+                "LIB-CLIN-015" => ("CTCC_REAL_MedicalStandardKit", "GooseneckExamLamp", false),
+                "LIB-CLIN-016" => ("CTCC_REAL_MedicalStandardKit", "DesktopECGCart", false),
+                "LIB-ADMN-017" => ("CTCC_REAL_MedicalStandardKit", "SuggestionBoxWall", false),
+                "LIB-CLIN-017" => ("CTCC_REAL_MedicalStandardKit", "DryHeatSterilizer", false),
+                "LIB-WARD-015" => ("CTCC_REAL_MedicalStandardKit", "ChartBinderRack", false),
+                // DEC-WORLD-11 MainBlockClinical (10 sub-assets)
+                "LIB-CLIN-031" => ("CTCC_REAL_MainBlockClinical", "NurseCallMasterPanel", false),
+                "LIB-MEP-033"  => ("CTCC_REAL_MainBlockClinical", "CorridorCallDomeLight", false),
+                "LIB-MEP-034"  => ("CTCC_REAL_MainBlockClinical", "MedGasZoneValveBox", false),
+                "LIB-HYGN-016" => ("CTCC_REAL_MainBlockClinical", "SluiceHopperUnit", false),
+                "LIB-HYGN-017" => ("CTCC_REAL_MainBlockClinical", "BedpanRackAndCloramin", false),
+                "LIB-CLIN-032" => ("CTCC_REAL_MainBlockClinical", "WardMedicineCupboard", false),
+                "LIB-CLIN-033" => ("CTCC_REAL_MainBlockClinical", "PhlebotomyInjectionChair", false),
+                "LIB-CLIN-034" => ("CTCC_REAL_MainBlockClinical", "FourBayXRayViewbox", false),
+                "LIB-SERV-019" => ("CTCC_REAL_MainBlockClinical", "CleanLinenRackFolded", false),
+                "LIB-ADMN-030" => ("CTCC_REAL_MainBlockClinical", "OnCallDutyBunkBed", false),
+                // DEC-WORLD-11 MainBlockInfra (12 sub-assets)
+                "LIB-MEP-035"  => ("CTCC_REAL_MainBlockInfra", "EmergencyTwinSpotLight", false),
+                "LIB-MEP-036"  => ("CTCC_REAL_MainBlockInfra", "CorridorConvexMirror", false),
+                "LIB-MEP-037"  => ("CTCC_REAL_MainBlockInfra", "FloorDistPanelBox", false),
+                "LIB-WARD-021" => ("CTCC_REAL_MainBlockInfra", "BedheadVitalsChartBoard", true),
+                "LIB-MEP-038"  => ("CTCC_REAL_MainBlockInfra", "OverheadMedGasPipeRun", false),
+                "LIB-MEP-039"  => ("CTCC_REAL_MainBlockInfra", "WallExhaustFanBox", false),
+                "LIB-ADMN-031" => ("CTCC_REAL_MainBlockInfra", "WardDutyRosterBoard", false),
+                "LIB-HYGN-018" => ("CTCC_REAL_MainBlockInfra", "WallSanitizerAndGloves", false),
+                "LIB-HYGN-019" => ("CTCC_REAL_MainBlockInfra", "MopColorCodeRack", false),
+                "LIB-MEP-040"  => ("CTCC_REAL_MainBlockInfra", "PosterAnaphylaxis", false),
+                "LIB-MEP-041"  => ("CTCC_REAL_MainBlockInfra", "PosterFloorEscape", false),
+                "LIB-MEP-042"  => ("CTCC_REAL_MainBlockInfra", "PosterLiftRules", false),
+                // DEC-WORLD-12 Hospital Building Architectural Integrity Kit (8 sub-assets + 2 entrance portals)
+                "LIB-ARCH-051" => ("CTCC_ENV_MainEntrancePortal_1987", null, false),
+                "LIB-ARCH-052" => ("CTCC_ENV_ClinicEntrancePortal_2002", null, false),
+                "LIB-ARCH-053" => ("CTCC_REAL_HospitalArchKit", "WheelchairRampAndSteps", false),
+                "LIB-ARCH-054" => ("CTCC_REAL_HospitalArchKit", "HospitalInteriorDoorSet", false),
+                "LIB-ARCH-055" => ("CTCC_REAL_HospitalArchKit", "RoofPenthouseMachineRoom", false),
+                "LIB-ARCH-056" => ("CTCC_REAL_HospitalArchKit", "FullHeightDownspoutRun", false),
+                "LIB-ARCH-057" => ("CTCC_REAL_HospitalArchKit", "StairWallHandrailBay", false),
+                "LIB-ARCH-058" => ("CTCC_REAL_HospitalArchKit", "DrainTrenchGrateBay", false),
+                "LIB-ARCH-059" => ("CTCC_REAL_HospitalArchKit", "ExteriorCorbelBracket", false),
+                "LIB-ARCH-060" => ("CTCC_REAL_HospitalArchKit", "RoofParapetScupper", false),
+                // DEC-WORLD-13 Vietnamese 2005 Hospital Identity Kits (24 sub-assets)
+                "LIB-WARD-022" => ("CTCC_REAL_VN2005WardLife", "MosquitoNetBedCanopy", true),
+                "LIB-WARD-023" => ("CTCC_REAL_VN2005WardLife", "SedgeMatAndBlanketSet", true),
+                "LIB-WARD-024" => ("CTCC_REAL_VN2005WardLife", "VietnameseThermosAndTiffin", true),
+                "LIB-WARD-025" => ("CTCC_REAL_VN2005WardLife", "PlasticStoolStackVN", true),
+                "LIB-WARD-026" => ("CTCC_REAL_VN2005WardLife", "FoldingCaregiverCot", true),
+                "LIB-MEP-043"  => ("CTCC_REAL_VN2005WardLife", "WallOscillatingFanVN", false),
+                "LIB-MEP-044"  => ("CTCC_REAL_VN2005WardLife", "CeilingFanRegulatorBox", false),
+                "LIB-WARD-027" => ("CTCC_REAL_VN2005WardLife", "BalconyClotheslineLaundry", true),
+                "LIB-ADMN-032" => ("CTCC_REAL_VN2005ClinicalOffice", "DesktopCRTComputer2005", false),
+                "LIB-ADMN-033" => ("CTCC_REAL_VN2005ClinicalOffice", "WallMountedCRTTV2005", false),
+                "LIB-ADMN-034" => ("CTCC_REAL_VN2005ClinicalOffice", "DoctorDeskGlassMatAndTea", true),
+                "LIB-CLIN-035" => ("CTCC_REAL_VN2005ClinicalOffice", "StainlessDoctorStool", false),
+                "LIB-CLIN-036" => ("CTCC_REAL_VN2005ClinicalOffice", "VietnameseWoodMedicineCabinet", false),
+                "LIB-HYGN-020" => ("CTCC_REAL_VN2005ClinicalOffice", "WaterFilterStand20L", false),
+                "LIB-MEP-045"  => ("CTCC_REAL_VN2005ClinicalOffice", "WallRedBlocCalendar2005", false),
+                "LIB-ADMN-035" => ("CTCC_REAL_VN2005ClinicalOffice", "CeramicTeaSetGuestTable", false),
+                "LIB-MEP-046"  => ("CTCC_REAL_VN2005ArchSignage", "RedSloganBannerLuongY", false),
+                "LIB-MEP-047"  => ("CTCC_REAL_VN2005ArchSignage", "RedSloganBannerSucKhoe", false),
+                "LIB-MEP-048"  => ("CTCC_REAL_VN2005ArchSignage", "TwelveMedicalEthicsBoard", false),
+                "LIB-MEP-049"  => ("CTCC_REAL_VN2005ArchSignage", "HospitalFeeTable2005Board", false),
+                "LIB-MEP-050"  => ("CTCC_REAL_VN2005ArchSignage", "HealthEducationPosterPair", false),
+                "LIB-EXT-051"  => ("CTCC_REAL_VN2005ArchSignage", "WhitewashedTreeTrunkCollar", false),
+                "LIB-EXT-052"  => ("CTCC_REAL_VN2005ArchSignage", "ParkingTicketBoothAndBikes", false),
+                "LIB-ARCH-061" => ("CTCC_REAL_VN2005ArchSignage", "AntiHeatRoofCanopyTruss", false),
                 _ => throw new InvalidOperationException($"Unknown Library ID '{libId}' (rebuild HospitalPropLibrary.asset first).")
             };
-            bool defPair = pairRBOverride ?? true;
+            bool defPair = pairRBOverride ?? !fbSpec.defReportOnly;
             bool defAged = forceAgedOverride ?? false;
-            var fb = PlaceBlenderPart("CTCC_REAL_MedicalStandardKit", part, parent, pos, yaw, pairRB: defPair, forceAged: defAged, scale: scale, castShadows: false);
-            fb.name = $"{libId} · {part}";
+            var fb = PlaceBlenderPart(fbSpec.fbx, fbSpec.part, parent, pos, yaw, pairRB: defPair, forceAged: defAged, scale: scale, castShadows: false);
+            fb.name = $"{libId} · {fbSpec.part}";
             return fb;
         }
 
@@ -265,7 +328,8 @@ namespace CTCC.Editor
 
             // --- LOC02 Reception Lobby lived-in details (zero blockage on AP02/S1/P102/HALL paths!) ---
             PlaceReal("ArchMEP", "FireHoseCabinet", perm, new Vector3(6.88f, 1.24f, -0.10f), 0f);
-            PlaceReal("ArchMEP", "ACIndoorUnit", perm, new Vector3(8.92f, 2.94f, -3.55f), 90f);
+            // DEC-WORLD-13: Authentic 2005 Vietnamese wall oscillating fan on 100% solid North-East wall above FireHose/SuggestionBox
+            PlaceLib("LIB-MEP-043", perm, new Vector3(6.42f, 2.74f, -0.08f), 0f);
             PlaceReal("WardLife", "CorkNoticeBoard", perm, new Vector3(8.94f, 1.66f, -0.82f), 90f);
             PlaceReal("WardLife", "PottedIndoorPalm", perm, new Vector3(-0.45f, 0f, -7.38f), 32f);
             GroundShadow(perm, "LOC02 Palm", new Vector3(-0.45f, 0f, -7.38f), 0.56f, 0.56f);
@@ -299,10 +363,10 @@ namespace CTCC.Editor
             PlaceReal("WardLife", "FamilyCareCluster", repB, new Vector3(10.85f, 0f, -7.32f), 170f, pairRB: false);
             PlaceReal("WardLife", "FamilyCareCluster", repB, new Vector3(15.68f, 0f, -5.22f), 85f, pairRB: false);
 
-            // Framed Vietnamese clinical posters, split AC, leaning crutches & stools on North wall
+            // Framed Vietnamese clinical posters, authentic 2005 wall oscillating fan (replaces split AC in general ward), leaning crutches & stools
             PlaceReal("ArchMEP", "WallPosterHandwash", perm, new Vector3(10.22f, 1.48f, 1.46f), 0f);
             PlaceReal("ArchMEP", "WallPosterRules", perm, new Vector3(13.45f, 1.56f, 1.46f), 0f);
-            PlaceReal("ArchMEP", "ACIndoorUnit", perm, new Vector3(13.45f, 2.96f, 1.45f), 0f);
+            PlaceLib("LIB-MEP-043", perm, new Vector3(13.45f, 2.66f, 1.45f), 0f);
             PlaceReal("WardLife", "CrutchesAndStools", perm, new Vector3(9.58f, 0f, 1.12f), 18f);
             PlaceReal("AdminArchive", "PedestalStandFan", repB, new Vector3(17.18f, 0f, 0.86f), 140f, pairRB: false);
 
@@ -340,7 +404,7 @@ namespace CTCC.Editor
             PlaceReal("ArchMEP", "WallPosterER", loc04Perm, new Vector3(-0.96f, 1.72f, 19.75f), -90f);
             PlaceReal("ArchMEP", "WallPosterHandwash", loc04Perm, new Vector3(-0.96f, 1.58f, 17.98f), -90f);
             PlaceReal("ArchMEP", "FireHoseCabinet", loc04Perm, new Vector3(1.55f, 1.24f, 21.92f), 0f);
-            PlaceReal("ArchMEP", "ACIndoorUnit", loc04Perm, new Vector3(8.92f, 2.94f, 19.20f), 90f);
+            PlaceLib("LIB-MEP-043", loc04Perm, new Vector3(8.92f, 2.68f, 19.20f), 90f);
             PlaceReal("ClinicalProps", "MayoInstrumentStand", loc04Perm, new Vector3(8.22f, 0f, 17.40f), 78f);
             PlaceReal("ClinicalProps", "WallSuctionSet", loc04Perm, new Vector3(8.32f, 0f, 18.88f), 90f);
             PlaceReal("WardLife", "WetFloorAndMopSet", loc04RepB, new Vector3(0.32f, 0f, 21.25f), -20f, pairRB: false);
@@ -522,7 +586,8 @@ namespace CTCC.Editor
             PlaceReal("WardLife", "CorkNoticeBoard", wingPerm, new Vector3(-37.66f, kbY1 + 1.62f, -1.6f), -90f);
             PlaceReal("ArchMEP", "WallPosterRules", wingPerm, new Vector3(-37.66f, kbY1 + 1.60f, 1.4f), -90f);
             PlaceReal("ArchMEP", "FireHoseCabinet", wingPerm, new Vector3(-22.38f, kbY1 + 1.24f, 1.65f), 90f);
-            PlaceReal("ArchMEP", "ACIndoorUnit", wingPerm, new Vector3(-25.2f, kbY1 + 2.95f, 3.88f), 0f);
+            // DEC-WORLD-13: Authentic 2005 wall oscillating fan in open outpatient waiting hall (clear of North slogan banner)
+            PlaceLib("LIB-MEP-043", wingPerm, new Vector3(-23.10f, kbY1 + 2.55f, 3.88f), 0f);
             PlaceReal("WardLife", "PottedIndoorPalm", wingPerm, new Vector3(-37.15f, kbY1, 3.35f), 35f);
             PlaceReal("WardLife", "PottedIndoorPalm", wingPerm, new Vector3(-22.95f, kbY1, 3.35f), -45f);
             PlaceReal("WardLife", "PottedIndoorPalm", wingPerm, new Vector3(-27.25f, kbY1, -7.15f), 110f);
@@ -551,7 +616,8 @@ namespace CTCC.Editor
                 // Snellen eye chart + Handwash poster + hanging doctor's white lab coat on partition walls!
                 PlaceReal("ArchMEP", "WallPosterSnellen", wingPerm, new Vector3(innerWallX, kbY1 + 1.62f, c.z - 0.85f), innerYaw);
                 PlaceReal("WardLife", "LabCoatRack", wingPerm, new Vector3(innerWallX, kbY1, c.z + 1.55f), innerYaw);
-                PlaceReal("ArchMEP", "ACIndoorUnit", wingPerm, new Vector3(c.x, kbY1 + 2.95f, c.z + 2.55f), 0f);
+                // DEC-WORLD-13: Authentic 2005 Vietnamese wall oscillating fan in outpatient clinics (replaces split AC)
+                PlaceLib("LIB-MEP-043", wingPerm, new Vector3(c.x, kbY1 + 2.64f, c.z + 2.55f), 0f);
                 GroundShadow(wingPerm, $"KB Clinic Desk {i}", c + new Vector3(0f, 0f, 1.45f), 1.55f, 0.95f);
                 GroundShadow(wingPerm, $"KB Clinic Couch {i}", c + new Vector3(westSide ? -1.4f : 1.4f, 0f, -1.1f), 1.15f, 2.25f);
             }

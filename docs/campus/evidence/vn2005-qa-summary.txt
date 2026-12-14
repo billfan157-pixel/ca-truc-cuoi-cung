@@ -1,0 +1,67 @@
+# DEC-WORLD-13 / TASK030-Q — Vietnamese 2005 Hospital Identity & Authenticity QA Summary
+Date: 2026-12-09
+Decision: DEC-WORLD-13 | Backlog: TASK030-Q | Research: R105–R110 | Asset: WORLD-VN2005-A01
+QA Cases: WORLD-VN2005-Q01, WORLD-VN2005-Q02, WORLD-VN2005-Q03, WORLD-VN2005-Q04
+Changelog Version: v3.6.2-VN2005-IDENTITY-V1
+
+## 1. Final Windows x64 Build Fingerprint (Pass-3 Verified)
+- Executable: CaTrucCuoiCung.exe (3,881,001,808 bytes total build, shipping=False)
+- SHA-256 (CaTrucCuoiCung.exe): FBD073CA59C4918EDBC6704F5393CF59021173AF11714C00DB4212C50117492B
+- SHA-256 (Assembly-CSharp.dll): 9FE870C323B0EF26C2E04EEDD1B3B5EC478F54F70020A7CBDA8E56E0151D7026 (9fe870c323b0)
+- Unity Version: 6000.3.28f1 | Graphics API: Direct3D 12 [level 12.2] | GPU: Intel(R) Arc(TM) Graphics
+- Scenes: 9 additive scenes (AnSinh_Bootstrap + 8 ZoneRegions), 6,843 paired finishes, 3,069 static objects
+- Dual-GI LightProbes: okR=True (134.5s, 649 probes) | okB=True (96.3s, 649 probes)
+- Multi-Scene Static Occlusion Culling: success=True (loadedScenes=9)
+- Audio Importers: CTCC_AUDIO_IMPORTERS checked=240 updated=0 (143/143 dialogue DEC-VO-01 untouched)
+- Calendar Canon Lock Verified: Layer B active shift = 17–18/11/2005 (Thứ Sáu 18/11/2005 = 17/10 năm Ất Dậu); Layer R abandoned = 17/11/2012
+- AR03 Purity: 100% original procedural 3D meshes, Cycles PBR maps, prints, and enamel signs (0 real brand names, 0 real hospital logos, 0 spoilers, Be Vietnam Pro SIL OFL 1.1 only)
+
+## 2. Automated Verification Gates (ALL PASS)
+- VerifyBlockout (Greybox + NavMesh + Routes + S1/S2/S3 + E05b):
+  CTCC_GREYBOX_PASS R, three B branches, LOC04 routes, upper and basement safe pads, 0.72 m stretcher, W-Q02 S1 independence, W-Q03 E05b exterior access & seal
+- VerifyHospitalDimensions (TCVN 4470:2012 & TCVN 9213:2012):
+  CTCC_HOSPITAL_DIMENSIONS passed=72 failed=0
+- VerifyBuildingArchitecture (12/12 Structural Checks):
+  CTCC_BUILDING_ARCH passed=12 failed=0 RESULT=PASS
+- VerifyVN2005HospitalAuthenticity (WORLD-VN2005-Q01 — 8/8 Vietnamese 2005 Authenticity Checks):
+  CTCC_VN2005_AUTH_SUMMARY passed=8 failed=0 total=8 status=PASS
+    1. VN2005_SLOGANS_AND_ETHICS          PASS (slogans=7, ethics12=8, feeTable2005=1, healthPosters=2)
+    2. VN2005_WARD_MOSQUITO_AND_SEDGE     PASS (mosquitoNets=51, sedgeMats=35)
+    3. VN2005_PATIENT_CARE_LIFE           PASS (thermosTiffin=17, plasticStools=19, foldingCots=15, balconyLaundry=7)
+    4. VN2005_FANS_AND_REGULATORS         PASS (wallOscFansVN=31, ceilingFanRegulators=29; general-ward & open-hall anachronistic Split ACs replaced)
+    5. VN2005_CRT_TECH_AND_DESKS          PASS (crtPCs=4, crtTVs=4, glassDeskMats=5, teaSets=3, blocCalendars=16)
+    6. VN2005_CLINIC_AND_WATER_CULTURE    PASS (stainlessStools=11, vnMedCabinets=13, waterFilter20L=8)
+    7. VN2005_COURTYARD_AND_ANTIHEAT_ROOFS PASS (whitewashedTrees=13/13, parkingBooths=2, antiHeatRoofs=5 + UT-05 5-point star flag)
+    8. VN2005_CANON_ROOM101_PURITY        PASS (0 VN2005 props in LOC03 Room 101; DEC-V361-CH01-01 Bed 4 alcove preserved 100%)
+- VerifyHospitalInteriorDetails:
+  CTCC_INTERIOR_CHECK PASS assets=15 fixed=47 B=32 solidColliders=17 (P.102 1.20m/2.80m sweeps & 18/18 threshold support R/B)
+- Standardized 3-Tier Hospital Prop Library (schema v2.4.0):
+  CTCC_PROP_LIBRARY_VERIFY PASS items=300/300 presets=14/14 subFolders=36 thumbs=314/314 missingMeshes=0 missingMaterials=0 invalidBounds=0
+  LIBRARY VALIDATE PASS: 300 items (300/300 3-tier Prefabs, 300/300 measured, 1,162,731 tris) | 14/14 room presets | 314/314 3D thumbnails | 227/227 FBX+.blend+.py 100% traced (0 orphans)
+- Windows x64 Automated Gameplay/Visual/Audio/Save QA (WORLD-VN2005-Q02):
+  verify_windows.ps1 D3D12 Medium 1920x1080 -> 49/49 PASS, RESULT=PASS (exit=0, 0 regressions)
+
+## 3. Forensic Visual Inspection (WORLD-VN2005-Q03 — 3 Passes x 1080p Captures)
+- Kit Bake Audit: Verified all 3 Cycles PBR 2048² Layer-B color atlases (`CAMPUS2_RealVN2005Ward/Office/Arch`) — fixed edge clipping on `vn2005_slogan_suc_khoe.png` via auto-fit font sizing before scene integration.
+- Pass 1 (20 shots): Confirmed unmistakable Vietnamese 2005 architecture, yellow limewash, 36 blue enamel plaques, anti-heat roofs, mosquito nets, sedge mats, CRT PCs/TVs, and tea/desk culture. Spotted 6 polish items: UT-05 flag star shape, P.102 overbed duplicate thermos, K-B 6 clinic Layer-B lights, K-B/K-C/K-E boards overlapping windows, K-A south roof canopy overhang, and whitewashed tree trunk collar proportions.
+- Pass 2 (20 shots): Verified all 6 Pass-1 fixes cleanly resolved; spotted 2 remaining boards straddling doorway openings (`LOC02` open HALL portal and `KA-2F` LightCourt archway).
+- Pass 3 (Final 32 captures): Repositioned `LOC02` 12 Điều Y Đức + bloc calendar onto solid NW pier (`x=1.48/2.24`) and wall fan onto solid NE wall (`x=6.42`), and moved `KA-2F` 12 Điều Y Đức onto solid South lounge wall (`z=0.56`). Visual inspection confirmed 100% open doorways, zero floating signage, zero clipping, crisp Vietnamese legibility.
+- Permanent Visual Evidence Boards:
+  - docs/campus/evidence/vn2005-exterior-courtyard-campus.jpg (6 exterior, anti-heat roof, enamel signage & courtyard panels)
+  - docs/campus/evidence/vn2005-wards-patient-life.jpg (6 inpatient ward life panels: mosquito nets, sedge mats, thermos/tiffin, folding cots)
+  - docs/campus/evidence/vn2005-clinics-signage-culture.jpg (8 clinic, slogan, BHYT fee schedule, CRT PC/TV, LOC02/LOC08 & briefing hall panels)
+
+## 4. 1080p Medium D3D12 Performance Benchmark (WORLD-VN2005-Q04)
+- Mode: 1920x1080, Quality=Medium, render_scale=1.0, VSync=0, D3D12, Dual-Probes, 5 boot zones, 828 LODGroups, 683 streaming textures
+- Result: passed=True, error="", frames=3,758
+- Frame Rate / Timing: mean_fps=64.6 FPS (median=63.0 FPS) | mean_ms=15.48 ms | p95_ms=19.16 ms | p99_ms=21.37 ms
+- GPU Frame Time: mean=15.22 ms | median=15.66 ms | p95=18.91 ms | p99=20.26 ms
+- Draw Calls & Triangles: draws med=782 / p95=1,972 / peak=3,986 | tris med=530,700 / p95=989,687 / peak=1,988,531
+- Memory Peak: System RAM=3,237 MiB | Unity Heap=426 MiB | Active Mips=1,223 MiB (1,282,453,411 bytes)
+- Key Zone FPS: LOC02-B 55.4 FPS | HALL-B 63.3 FPS | LOC03 Room 101 63.5–101.2 FPS | LOC04 Emergency 80.6 FPS
+
+## 5. Open Human Gates (Unchanged & Explicitly Preserved)
+- TASK010 blind playtest (0/6)
+- TASK026–028 independent expert reviews (0/3)
+- TASK009-B live studio VO recording
+- Pending design proposals: DEC-V36-CH01-02, DEC-CH01-F101-ROUND-01
