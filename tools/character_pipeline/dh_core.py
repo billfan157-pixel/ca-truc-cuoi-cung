@@ -773,7 +773,7 @@ def make_skinned_lod(src_obj, new_name, ratio, rig_obj, keep_shapekeys=False, pr
     return dup
 
 
-def export_character(fbx_path, rig_obj, all_meshes):
+def export_character(fbx_path, rig_obj, all_meshes, *, colors_type="SRGB"):
     """Export the selected character, its named LODs and the existing baked actions."""
     fbx_path = Path(fbx_path)
     fbx_path.parent.mkdir(parents=True, exist_ok=True)
@@ -798,6 +798,7 @@ def export_character(fbx_path, rig_obj, all_meshes):
         mesh_smooth_type="FACE",
         use_mesh_modifiers=False,
         use_tspace=True,
+        colors_type=colors_type,
         primary_bone_axis="Y",
         secondary_bone_axis="X",
         armature_nodetype="NULL",
@@ -814,7 +815,7 @@ def export_character(fbx_path, rig_obj, all_meshes):
     os.replace(tmp_fbx, fbx_path)
 
 
-def save_and_export_character(name, rig_obj, lod0_meshes, lod1_meshes=None, lod2_meshes=None):
+def save_and_export_character(name, rig_obj, lod0_meshes, lod1_meshes=None, lod2_meshes=None, *, colors_type="SRGB"):
     """Stage generated files for review. Hand-edited production sources are promoted separately."""
     stage = Path(os.environ.get("CTCC_CHARACTER_STAGE", ROOT / "output" / "characters-generated")).resolve()
     stage.mkdir(parents=True, exist_ok=True)
@@ -826,7 +827,7 @@ def save_and_export_character(name, rig_obj, lod0_meshes, lod1_meshes=None, lod2
         triangulate_ngons(mesh)
         normalize_skin_weights(mesh, rig_obj)
     bpy.ops.wm.save_as_mainfile(filepath=str(blend_path), relative_remap=True, copy=True)
-    export_character(fbx_path, rig_obj, all_meshes)
+    export_character(fbx_path, rig_obj, all_meshes, colors_type=colors_type)
 
     def count_tris(objs):
         return sum(sum(len(p.vertices) - 2 for p in o.data.polygons) for o in (objs or []))

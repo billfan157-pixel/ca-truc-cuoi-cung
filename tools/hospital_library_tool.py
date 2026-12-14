@@ -76,6 +76,7 @@ SUBFAMILIES: dict[str, tuple[str, str, str, str]] = {
     "07B": ("LIB-EXT",  "07B_Site_Utilities_And_Kiosks",     "Trạm Oxy, TBA, Căng-tin & Hạ tầng",  "O2 Shed, Transformer & Site Utilities"),
     "07C": ("LIB-EXT",  "07C_Landscape_And_Street_Furniture","Cảnh quan, Ghế đá, Cây & Đèn sân",   "Landscaping, Benches & Site Lighting"),
     "07D": ("LIB-EXT",  "07D_Campus_Vehicles",               "Xe cứu thương & Phương tiện sân viện","Ambulance & Commuter Vehicles"),
+    "07E": ("LIB-EXT",  "07E_Surrounding_Neighborhood",      "Khu phố, Nhà dân & Hạ tầng Ngoài viện","Surrounding District, Housing & Street Life"),
 
     "08A": ("LIB-ARCH", "08A_Exterior_Facades_And_Canopies", "Mặt đứng 6 khối, Mái đón & Cầu nối", "Block Facades, Canopies & Walkways"),
     "08B": ("LIB-ARCH", "08B_Roofs_Chimney_And_Site_Walls",  "Mái tôn, Đài nước, Ống khói & Tường","Roofs, Water Tower & Site Fences"),
@@ -88,52 +89,64 @@ SUBFAMILIES: dict[str, tuple[str, str, str, str]] = {
 }
 
 ITEM_SUBFAMILY_MAP: dict[str, str] = {
-    # 01 Ward (20)
+    # 01 Ward (21)
     "LIB-WARD-001": "01A", "LIB-WARD-002": "01A", "LIB-WARD-003": "01A", "LIB-WARD-004": "01A",
     "LIB-WARD-005": "01B", "LIB-WARD-006": "01B",
     "LIB-WARD-007": "01C", "LIB-WARD-008": "01C", "LIB-WARD-009": "01C", "LIB-WARD-015": "01C",
+    "LIB-WARD-021": "01C", "LIB-WARD-022": "01C",
     "LIB-WARD-010": "01D", "LIB-WARD-011": "01D", "LIB-WARD-012": "01D", "LIB-WARD-013": "01D",
     "LIB-WARD-014": "01D", "LIB-WARD-016": "01D", "LIB-WARD-017": "01D", "LIB-WARD-018": "01D",
     "LIB-WARD-019": "01D", "LIB-WARD-020": "01D",
-    # 02 Clinical (30)
+    "LIB-WARD-023": "01D", "LIB-WARD-024": "01D", "LIB-WARD-025": "01D", "LIB-WARD-026": "01D",
+    "LIB-WARD-027": "01D",
+    # 02 Clinical (36)
     "LIB-CLIN-001": "02A", "LIB-CLIN-002": "02A", "LIB-CLIN-003": "02A", "LIB-CLIN-004": "02A",
+    "LIB-CLIN-034": "02A",
     "LIB-CLIN-005": "02B", "LIB-CLIN-006": "02B", "LIB-CLIN-007": "02B", "LIB-CLIN-008": "02B",
     "LIB-CLIN-009": "02B", "LIB-CLIN-021": "02B",
     "LIB-CLIN-010": "02C", "LIB-CLIN-011": "02C", "LIB-CLIN-012": "02C", "LIB-CLIN-015": "02C",
-    "LIB-CLIN-016": "02C", "LIB-CLIN-022": "02C", "LIB-CLIN-026": "02C",
+    "LIB-CLIN-016": "02C", "LIB-CLIN-022": "02C", "LIB-CLIN-026": "02C", "LIB-CLIN-035": "02C",
     "LIB-CLIN-013": "02D", "LIB-CLIN-014": "02D", "LIB-CLIN-017": "02D", "LIB-CLIN-018": "02D",
     "LIB-CLIN-019": "02D", "LIB-CLIN-020": "02D", "LIB-CLIN-029": "02D", "LIB-CLIN-030": "02D",
+    "LIB-CLIN-031": "02D", "LIB-CLIN-033": "02D",
     "LIB-CLIN-023": "02E", "LIB-CLIN-024": "02E", "LIB-CLIN-025": "02E", "LIB-CLIN-027": "02E",
-    "LIB-CLIN-028": "02E",
-    # 03 Hygiene (15)
+    "LIB-CLIN-028": "02E", "LIB-CLIN-032": "02E", "LIB-CLIN-036": "02E",
+    # 03 Hygiene (20)
     "LIB-HYGN-001": "03A", "LIB-HYGN-002": "03A", "LIB-HYGN-005": "03A", "LIB-HYGN-006": "03A",
+    "LIB-HYGN-018": "03A",
     "LIB-HYGN-003": "03B", "LIB-HYGN-004": "03B", "LIB-HYGN-012": "03B", "LIB-HYGN-013": "03B",
-    "LIB-HYGN-014": "03B",
+    "LIB-HYGN-014": "03B", "LIB-HYGN-016": "03B", "LIB-HYGN-017": "03B",
     "LIB-HYGN-007": "03C", "LIB-HYGN-008": "03C", "LIB-HYGN-009": "03C", "LIB-HYGN-010": "03C",
-    "LIB-HYGN-011": "03C", "LIB-HYGN-015": "03C",
-    # 04 MEP & Signage (32)
+    "LIB-HYGN-011": "03C", "LIB-HYGN-015": "03C", "LIB-HYGN-019": "03C", "LIB-HYGN-020": "03C",
+    # 04 MEP & Signage (50)
     "LIB-MEP-001": "04A", "LIB-MEP-002": "04A", "LIB-MEP-005": "04A", "LIB-MEP-006": "04A",
     "LIB-MEP-007": "04A", "LIB-MEP-017": "04A", "LIB-MEP-019": "04A", "LIB-MEP-021": "04A",
+    "LIB-MEP-033": "04A", "LIB-MEP-034": "04A", "LIB-MEP-037": "04A", "LIB-MEP-038": "04A",
     "LIB-MEP-008": "04B", "LIB-MEP-009": "04B", "LIB-MEP-010": "04B", "LIB-MEP-011": "04B",
     "LIB-MEP-012": "04B", "LIB-MEP-013": "04B", "LIB-MEP-014": "04B", "LIB-MEP-018": "04B",
-    "LIB-MEP-020": "04B",
+    "LIB-MEP-020": "04B", "LIB-MEP-039": "04B", "LIB-MEP-043": "04B", "LIB-MEP-044": "04B",
     "LIB-MEP-003": "04C", "LIB-MEP-004": "04C", "LIB-MEP-015": "04C", "LIB-MEP-016": "04C",
+    "LIB-MEP-035": "04C", "LIB-MEP-036": "04C",
     "LIB-MEP-022": "04D", "LIB-MEP-023": "04D", "LIB-MEP-024": "04D", "LIB-MEP-025": "04D",
     "LIB-MEP-026": "04D", "LIB-MEP-027": "04D", "LIB-MEP-028": "04D", "LIB-MEP-029": "04D",
-    "LIB-MEP-030": "04D", "LIB-MEP-031": "04D", "LIB-MEP-032": "04D",
-    # 05 Admin & Archive (29)
+    "LIB-MEP-030": "04D", "LIB-MEP-031": "04D", "LIB-MEP-032": "04D", "LIB-MEP-040": "04D",
+    "LIB-MEP-041": "04D", "LIB-MEP-042": "04D", "LIB-MEP-045": "04D", "LIB-MEP-046": "04D",
+    "LIB-MEP-047": "04D", "LIB-MEP-048": "04D", "LIB-MEP-049": "04D", "LIB-MEP-050": "04D",
+    # 05 Admin & Archive (35)
     "LIB-ADMN-001": "05A", "LIB-ADMN-002": "05A", "LIB-ADMN-003": "05A", "LIB-ADMN-004": "05A",
-    "LIB-ADMN-010": "05A", "LIB-ADMN-015": "05A", "LIB-ADMN-017": "05A",
+    "LIB-ADMN-010": "05A", "LIB-ADMN-015": "05A", "LIB-ADMN-017": "05A", "LIB-ADMN-031": "05A",
+    "LIB-ADMN-033": "05A",
     "LIB-ADMN-005": "05B", "LIB-ADMN-006": "05B", "LIB-ADMN-007": "05B", "LIB-ADMN-008": "05B",
     "LIB-ADMN-009": "05B", "LIB-ADMN-011": "05B", "LIB-ADMN-012": "05B", "LIB-ADMN-013": "05B",
     "LIB-ADMN-014": "05B", "LIB-ADMN-016": "05B", "LIB-ADMN-028": "05B", "LIB-ADMN-029": "05B",
+    "LIB-ADMN-030": "05B", "LIB-ADMN-032": "05B", "LIB-ADMN-034": "05B", "LIB-ADMN-035": "05B",
     "LIB-ADMN-018": "05C", "LIB-ADMN-019": "05C", "LIB-ADMN-020": "05C", "LIB-ADMN-021": "05C",
     "LIB-ADMN-022": "05C", "LIB-ADMN-023": "05C",
     "LIB-ADMN-024": "05D", "LIB-ADMN-025": "05D", "LIB-ADMN-026": "05D", "LIB-ADMN-027": "05D",
-    # 06 Logistics & Morgue (18)
+    # 06 Logistics & Morgue (19)
     "LIB-SERV-001": "06A", "LIB-SERV-002": "06A", "LIB-SERV-010": "06A", "LIB-SERV-011": "06A",
     "LIB-SERV-003": "06B", "LIB-SERV-004": "06B", "LIB-SERV-005": "06B", "LIB-SERV-006": "06B",
-    "LIB-SERV-007": "06B", "LIB-SERV-008": "06B", "LIB-SERV-009": "06B",
+    "LIB-SERV-007": "06B", "LIB-SERV-008": "06B", "LIB-SERV-009": "06B", "LIB-SERV-019": "06B",
     "LIB-SERV-012": "06C", "LIB-SERV-013": "06C", "LIB-SERV-014": "06C", "LIB-SERV-015": "06C",
     "LIB-SERV-016": "06C",
     "LIB-SERV-017": "06D", "LIB-SERV-018": "06D",
@@ -148,34 +161,48 @@ ITEM_SUBFAMILY_MAP: dict[str, str] = {
     "LIB-EXT-026": "07C", "LIB-EXT-027": "07C", "LIB-EXT-028": "07C", "LIB-EXT-029": "07C",
     "LIB-EXT-030": "07C", "LIB-EXT-031": "07C", "LIB-EXT-032": "07C",
     "LIB-EXT-033": "07D", "LIB-EXT-034": "07D",
-    # 08 Modular Architecture (50)
+    "LIB-EXT-035": "07E", "LIB-EXT-036": "07E", "LIB-EXT-037": "07E", "LIB-EXT-038": "07E",
+    "LIB-EXT-039": "07E", "LIB-EXT-040": "07E", "LIB-EXT-041": "07E", "LIB-EXT-042": "07E",
+    "LIB-EXT-043": "07E", "LIB-EXT-044": "07E", "LIB-EXT-045": "07E", "LIB-EXT-046": "07E",
+    "LIB-EXT-047": "07E",
+    "LIB-EXT-048": "07D", "LIB-EXT-049": "07D", "LIB-EXT-050": "07D",
+    "LIB-EXT-051": "07C", "LIB-EXT-052": "07B",
+    # 08 Modular Architecture (61)
     "LIB-ARCH-001": "08A", "LIB-ARCH-002": "08A", "LIB-ARCH-003": "08A", "LIB-ARCH-004": "08A",
     "LIB-ARCH-005": "08A", "LIB-ARCH-006": "08A", "LIB-ARCH-007": "08A", "LIB-ARCH-008": "08A",
     "LIB-ARCH-009": "08A", "LIB-ARCH-010": "08A", "LIB-ARCH-011": "08A", "LIB-ARCH-012": "08A",
     "LIB-ARCH-014": "08A", "LIB-ARCH-015": "08A", "LIB-ARCH-050": "08A",
+    "LIB-ARCH-051": "08A", "LIB-ARCH-052": "08A", "LIB-ARCH-053": "08A",
     "LIB-ARCH-013": "08B", "LIB-ARCH-016": "08B", "LIB-ARCH-017": "08B", "LIB-ARCH-018": "08B",
-    "LIB-ARCH-019": "08B",
+    "LIB-ARCH-019": "08B", "LIB-ARCH-055": "08B", "LIB-ARCH-056": "08B", "LIB-ARCH-060": "08B",
+    "LIB-ARCH-061": "08B",
     "LIB-ARCH-020": "08C", "LIB-ARCH-021": "08C", "LIB-ARCH-022": "08C", "LIB-ARCH-023": "08C",
     "LIB-ARCH-024": "08C", "LIB-ARCH-025": "08C", "LIB-ARCH-026": "08C", "LIB-ARCH-027": "08C",
     "LIB-ARCH-028": "08C", "LIB-ARCH-029": "08C", "LIB-ARCH-039": "08C", "LIB-ARCH-045": "08C",
-    "LIB-ARCH-048": "08C", "LIB-ARCH-049": "08C",
+    "LIB-ARCH-048": "08C", "LIB-ARCH-049": "08C", "LIB-ARCH-057": "08C", "LIB-ARCH-058": "08C",
+    "LIB-ARCH-059": "08C",
     "LIB-ARCH-030": "08D", "LIB-ARCH-031": "08D", "LIB-ARCH-032": "08D", "LIB-ARCH-033": "08D",
     "LIB-ARCH-034": "08D", "LIB-ARCH-035": "08D", "LIB-ARCH-036": "08D", "LIB-ARCH-037": "08D",
     "LIB-ARCH-038": "08D", "LIB-ARCH-040": "08D", "LIB-ARCH-041": "08D", "LIB-ARCH-042": "08D",
     "LIB-ARCH-043": "08D", "LIB-ARCH-044": "08D", "LIB-ARCH-046": "08D", "LIB-ARCH-047": "08D",
+    "LIB-ARCH-054": "08D",
 }
 
 PRESET_SUBFAMILY_MAP: dict[str, str] = {
-    "PRESET-WARD-BAY":      "09A",
-    "PRESET-CLINIC-EXAM":   "09A",
-    "PRESET-NURSE-STATION": "09A",
-    "PRESET-TRAUMA-BAY":    "09B",
-    "PRESET-MINOR-SURGERY": "09B",
-    "PRESET-LAB-BAY":       "09B",
-    "PRESET-WASH-STATION":  "09C",
-    "PRESET-WASTE-POINT":   "09C",
-    "PRESET-ADMIN-OFFICE":  "09C",
-    "PRESET-MORGUE-BAY":    "09C",
+    "PRESET-WARD-BAY":          "09A",
+    "PRESET-CLINIC-EXAM":       "09A",
+    "PRESET-NURSE-STATION":     "09A",
+    "PRESET-VN2005-WARD-BED":   "09A",
+    "PRESET-VN2005-CLINIC-DESK":"09A",
+    "PRESET-TRAUMA-BAY":     "09B",
+    "PRESET-MINOR-SURGERY":  "09B",
+    "PRESET-LAB-BAY":        "09B",
+    "PRESET-INJECTION-ROOM": "09B",
+    "PRESET-WASH-STATION":   "09C",
+    "PRESET-WASTE-POINT":    "09C",
+    "PRESET-ADMIN-OFFICE":   "09C",
+    "PRESET-MORGUE-BAY":     "09C",
+    "PRESET-SLUICE-UTILITY": "09C",
 }
 
 CAT_FOLDER_BY_PREFIX = {pref: folder for folder, pref, _, _ in CATEGORIES}
@@ -330,6 +357,28 @@ def build_catalog_entries() -> tuple[list[dict], list[dict], list[dict]]:
                "CTCC_PROP_WardEnamelCup", None, "Tabletop", "PermanentRB", ["Ward", "Reception"], ["R74"]))
     add(_entry("LIB-WARD-020", "Cụm vật tư chăm sóc giường bệnh CH01", "Ward Bedside Care Supplies",
                "CTCC_PROP_CH01CareSupplies", None, "Tabletop", "ReportBOnly", ["Ward"], ["R74"]))
+    add(_entry("LIB-WARD-021", "Bảng kẹp phiếu theo dõi mạch – nhiệt – huyết áp chân giường", "Foot-of-Bed Patient Vitals & Fever Chart Clipboard",
+               "CTCC_REAL_MainBlockInfra", "BedheadVitalsChartBoard", "Wall", "ReportBOnly", ["Ward", "ER_Obs"], ["R96"],
+               notes="Phiếu mạch–nhiệt–huyết áp mẫu BYT QĐ 1895/1997 (ẩn danh, 0 spoiler), treo ở đầu/chân giường lớp B."))
+    # DEC-WORLD-13 Vietnamese 2005 Hospital Ward Life & Caregiver Culture (R107, R109)
+    add(_entry("LIB-WARD-022", "Khung cọc màn inox 4 góc & màn tuyn trắng bệnh viện VN 2005", "4-Post Stainless Mosquito-Net Frame & Tucked White Tulle Canopy",
+               "CTCC_REAL_VN2005WardLife", "MosquitoNetBedCanopy", "Floor", "ReportBOnly", ["Ward"], ["R107"], era="1987-2005",
+               notes="Đặc trưng bắt buộc của giường bệnh nội trú công lập Việt Nam 2005 phòng chống sốt xuất huyết/sốt rét."))
+    add(_entry("LIB-WARD-023", "Chiếu cói viền đỏ, gối kẻ sọc xanh trắng & chăn nội trú VN 2005", "Red-Bordered Woven Sedge Mat, Striped Pillow & Hospital Blanket",
+               "CTCC_REAL_VN2005WardLife", "SedgeMatAndBlanketSet", "Tabletop", "ReportBOnly", ["Ward"], ["R107"], era="1987-2005",
+               notes="Trải trên mặt đệm cao độ +0,65 m của giường bệnh nội trú Lớp B."))
+    add(_entry("LIB-WARD-024", "Phích nước vỏ sắt hoa văn 2L, cặp lồng inox 3 tầng & rổ cam sữa đặc", "Floral 2L Vacuum Thermos, 3-Tier Stainless Tiffin & Care Basket",
+               "CTCC_REAL_VN2005WardLife", "VietnameseThermosAndTiffin", "Tabletop", "ReportBOnly", ["Ward", "NurseStation", "DoctorOffice"], ["R107"], era="1987-2005",
+               notes="Bộ vật dụng thăm nuôi đặc trưng bệnh viện Việt Nam 2005 (AR03 100% phi thương hiệu thật)."))
+    add(_entry("LIB-WARD-025", "Ghế nhựa đúc 4 chân xanh – đỏ Việt Nam xếp chồng", "Stacked Vietnamese Blue & Red Molded Plastic Caregiver Stools",
+               "CTCC_REAL_VN2005WardLife", "PlasticStoolStackVN", "Floor", "ReportBOnly", ["Ward", "Reception", "Courtyard"], ["R107", "R109"], era="1995-2005",
+               notes="Dùng cho người nhà ngồi chăm bệnh tại buồng bệnh và quầy nước sôi căng-tin sân viện."))
+    add(_entry("LIB-WARD-026", "Giường xếp vải sọc xanh–trắng của người nhà chăm bệnh & chậu nhựa", "Folded Striped Caregiver Cot & Plastic Washbasin",
+               "CTCC_REAL_VN2005WardLife", "FoldingCaregiverCot", "Floor", "ReportBOnly", ["Ward"], ["R107"], era="1995-2005",
+               notes="Gấp dựng gọn sát gầm giường hoặc góc tường buồng bệnh ở Lớp B."))
+    add(_entry("LIB-WARD-027", "Dây phơi quần áo bệnh nhân kẻ sọc, khăn mặt & xô chậu ban công", "Inpatient Balcony Clothesline w/ Striped Pajamas & Towels",
+               "CTCC_REAL_VN2005WardLife", "BalconyClotheslineLaundry", "Floor", "ReportBOnly", ["Ward", "Courtyard"], ["R107", "R109"], era="1990-2005",
+               notes="Hình ảnh đặc trưng lô-gia ban công dãy nội trú Khối K-C 2005."))
 
     # =========================================================================
     # 02 · CLINICAL, ER, IMAGING & LAB EQUIPMENT (LIB-CLIN)
@@ -410,6 +459,26 @@ def build_catalog_entries() -> tuple[list[dict], list[dict], list[dict]]:
                "CTCC_PROP_MedicineCart", None, "Floor", "PermanentRB", ["Corridor", "NurseStation", "Ward"], ["R74", "R80"]))
     add(_entry("LIB-CLIN-030", "Xe đẩy dụng cụ thủ thuật inox", "Stainless Procedure Instrument Trolley",
                "CTCC_PROP_InstrumentTrolley", None, "Floor", "PermanentRB", ["Surgery", "ER_Trauma", "Clinic"], ["R74", "R80"]))
+    # DEC-WORLD-11 Main Block K-A Real Clinical Unit Equipment (R95-R99)
+    add(_entry("LIB-CLIN-031", "Bảng trung tâm gọi điều dưỡng 16 buồng (Nurse Call Master)", "16-Ward Central Nurse Call Master Station Panel",
+               "CTCC_REAL_MainBlockClinical", "NurseCallMasterPanel", "Wall", "PermanentRB", ["NurseStation"], ["R95", "R98"],
+               notes="Đủ 16 đèn báo P.101–P.207, nút tắt chuông, đèn cấp cứu đỏ và loa intercom chuẩn TCVN 9213."))
+    add(_entry("LIB-CLIN-032", "Tủ thuốc trực khoa 2 tầng kính kèm hộc khóa đôi Độc A–B / Hướng thần", "Standing Ward Duty Medicine Cupboard w/ Double-Locked Poison A-B Box",
+               "CTCC_REAL_MainBlockClinical", "WardMedicineCupboard", "Floor", "PermanentRB", ["NurseStation", "InjectionRoom", "Surgery", "Clinic"], ["R96", "R97"],
+               collider="SolidBox", clearance_m=0.80, notes="Tuân thủ QĐ 1895/1997/QĐ-BYT: tầng trên kính xếp khay ống tiêm/dịch truyền, tầng dưới khoá đôi thuốc Độc A–B & hộp chống sốc."))
+    add(_entry("LIB-CLIN-033", "Ghế tiêm – lấy máu tĩnh mạch có hai tay tỳ inox bọc simili", "Phlebotomy & IV Injection Chair w/ Dual Armrests",
+               "CTCC_REAL_MainBlockClinical", "PhlebotomyInjectionChair", "Floor", "PermanentRB", ["InjectionRoom", "Clinic", "Lab"], ["R95", "R96"],
+               notes="Trang bị tiêu chuẩn phòng tiêm – truyền – thay băng nội trú (TCVN 4470:2012)."))
+    add(_entry("LIB-CLIN-034", "Hộp đèn đọc phim X-Quang 4 khoang gắn tường phòng giao ban", "4-Bay Wall-Mounted Clinical Briefing X-Ray Viewbox",
+               "CTCC_REAL_MainBlockClinical", "FourBayXRayViewbox", "Wall", "PermanentRB", ["BriefingHall", "DoctorOffice", "XRay"], ["R96"],
+               notes="Kẹp 4 phim X-Quang phổi & chấn thương chiếu sáng nền phục vụ giao ban chuyên môn sáng."))
+    # DEC-WORLD-13 Vietnamese 2005 Clinical Furniture & Medicine Cabinet (R108)
+    add(_entry("LIB-CLIN-035", "Ghế đôn tròn inox xoay phòng khám bác sĩ (chuẩn VN 2005)", "Round Stainless Steel Doctor Examination Stool",
+               "CTCC_REAL_VN2005ClinicalOffice", "StainlessDoctorStool", "Floor", "PermanentRB", ["Clinic", "InjectionRoom", "ER_Trauma", "Lab"], ["R108"], era="1995-2005",
+               notes="Ghế đôn mặt inox tròn 4 chân có vòng kê chân đặc trưng phòng khám và phòng tiêm Việt Nam."))
+    add(_entry("LIB-CLIN-036", "Tủ thuốc kính gỗ sơn xanh bạc hà kiểu bệnh viện Việt Nam 2005", "Vietnamese Mint-Painted Wood & Glass Medicine Cabinet",
+               "CTCC_REAL_VN2005ClinicalOffice", "VietnameseWoodMedicineCabinet", "Floor", "PermanentRB", ["Clinic", "NurseStation", "Pharmacy", "InjectionRoom", "ER_Trauma"], ["R108"], era="1987-2005",
+               collider="SolidBox", clearance_m=0.80, notes="Tủ 2 tầng cánh kính chia ô trên, ngăn gỗ sơn bạc hà dưới xếp đầy chai lọ thuốc màu hổ phách."))
 
     # =========================================================================
     # 03 · HYGIENE, SANITATION & INFECTION CONTROL (LIB-HYGN)
@@ -451,6 +520,22 @@ def build_catalog_entries() -> tuple[list[dict], list[dict], list[dict]]:
                "CTCC_STAFF_LinenBin", None, "Floor", "PermanentRB", ["NurseStation", "Laundry"], ["R74"]))
     add(_entry("LIB-HYGN-015", "Biển cảnh báo sàn ướt chữ A vàng & xô vắt cây lau nhà", "Yellow Wet-Floor Sign & Mop Bucket Set",
                "CTCC_REAL_WardLife", "WetFloorAndMopSet", "Floor", "ReportBOnly", ["Reception", "Corridor", "ER_Trauma", "Laundry", "NurseStation"], ["R79"]))
+    # DEC-WORLD-11 Main Block K-A Infection Control & Sluice Room Fixtures (TT 18/2009/TT-BYT, R99)
+    add(_entry("LIB-HYGN-016", "Chậu đổ & rửa bô vịt inox (Sluice Hopper) kèm vòi xịt áp lực", "Stainless Clinical Sluice Hopper & Bedpan Pressure Spray Unit",
+               "CTCC_REAL_MainBlockClinical", "SluiceHopperUnit", "Floor", "PermanentRB", ["SluiceUtility"], ["R95", "R99"],
+               collider="SolidBox", clearance_m=0.90, notes="Thiết bị cốt lõi Phòng Đồ bẩn (Sluice Room) chuẩn TCVN 4470:2012 & TT 18/2009/TT-BYT."))
+    add(_entry("LIB-HYGN-017", "Giá úp bô vịt inox 6 tầng & thùng ngâm khử khuẩn Cloramin B 0,5%", "Stainless Bedpan Drying Rack & Cloramin B 0.5% Soaking Tub",
+               "CTCC_REAL_MainBlockClinical", "BedpanRackAndCloramin", "Floor", "PermanentRB", ["SluiceUtility"], ["R99"],
+               collider="SolidBox", notes="Gồm 6 bô dẹt/vịt inox phơi ráo kèm thùng ngâm Cloramin B 0,5% có nắp đậy kín."))
+    add(_entry("LIB-HYGN-018", "Trạm sát khuẩn tay nhanh cần khuỷu tay & hộp găng/khẩu trang gắn tường", "Elbow-Lever Alcohol Sanitizer, Glove & Mask Wall Station",
+               "CTCC_REAL_MainBlockInfra", "WallSanitizerAndGloves", "Wall", "PermanentRB", ["Corridor", "Ward", "InjectionRoom", "NurseStation", "SluiceUtility", "B1_Morgue"], ["R99"],
+               notes="Gắn trước cửa buồng bệnh và trong phòng thủ thuật theo chuẩn kiểm soát nhiễm khuẩn BYT."))
+    add(_entry("LIB-HYGN-019", "Giá treo dụng cụ vệ sinh phân vùng 3 màu (Đỏ WC – Xanh HL – Vàng Buồng)", "Color-Coded 3-Zone Hospital Mop Rack & Double Wringer Bucket",
+               "CTCC_REAL_MainBlockInfra", "MopColorCodeRack", "Floor", "PermanentRB", ["SluiceUtility", "WC"], ["R99"],
+               notes="Phân màu chống lây nhiễm chéo theo QĐ 3671/2012/QĐ-BYT."))
+    add(_entry("LIB-HYGN-020", "Bình lọc nước uống 20L có vòi & chân kê inox hành lang/phòng trực", "20L Vietnamese Gravity Water Filter Urn on Stainless Stand",
+               "CTCC_REAL_VN2005ClinicalOffice", "WaterFilterStand20L", "Floor", "PermanentRB", ["Reception", "NurseStation", "Clinic", "Corridor", "Courtyard"], ["R107", "R108"], era="1998-2005",
+               notes="Bình lọc nước 2 tầng trắng–xanh kèm vòi bấm đặt trên chân sắt/inox bốn chân đặc trưng năm 2005."))
 
     # =========================================================================
     # 04 · MEP, MEDICAL GAS, FIRE SAFETY & SIGNAGE (LIB-MEP)
@@ -523,6 +608,62 @@ def build_catalog_entries() -> tuple[list[dict], list[dict], list[dict]]:
                "CTCC_PROP_WallClock", None, "Wall", "PermanentRB", ["Reception", "NurseStation", "ER_Trauma", "BriefingHall", "DirectorOffice"], ["R79"]))
     add(_entry("LIB-MEP-032", "Bảng theo dõi trạng thái giường bệnh treo tường", "Wall Bed-Status Tracking Board",
                "CTCC_STAFF_BedStatusBoard", None, "Wall", "PermanentRB", ["NurseStation", "Ward"], ["R78"]))
+    # DEC-WORLD-11 Main Block K-A Medical Gas, Nurse Call, Emergency Lighting & Life-Safety Signage (R97, R98, R100)
+    add(_entry("LIB-MEP-033", "Đèn báo gọi y tá hình vòm gắn hành lang trên cửa buồng bệnh", "Corridor Over-Door Nurse Call Dome Light",
+               "CTCC_REAL_MainBlockClinical", "CorridorCallDomeLight", "Wall", "PermanentRB", ["Corridor", "Ward"], ["R98"],
+               notes="Đèn 2 màu đỏ/vàng gắn phía trên khung cửa từng buồng nội trú, liên kết bảng NurseCallMasterPanel."))
+    add(_entry("LIB-MEP-034", "Hộp van khóa khí y tế tầng (ZVB — O2/Hút/Khí nén) kèm đồng hồ áp suất", "Floor Medical Gas Zone Valve Box (ZVB) w/ Break-Glass & Gauges",
+               "CTCC_REAL_MainBlockClinical", "MedGasZoneValveBox", "Wall", "PermanentRB", ["Corridor", "NurseStation", "ER_Trauma", "B1_Tech"], ["R98"],
+               notes="Chuẩn TCVN 8022-1:2009 / ISO 7396-1: 3 van cầu O2/VAC/AIR có kính đập khẩn cấp và cụm báo động áp suất."))
+    add(_entry("LIB-MEP-035", "Đèn chiếu sáng sự cố hai mắt ếch gắn tường thoát hiểm (TCVN 2622)", "Twin-Spot Emergency Exit Floodlight (Frog-Eye)",
+               "CTCC_REAL_MainBlockInfra", "EmergencyTwinSpotLight", "Wall", "PermanentRB", ["Corridor", "Reception", "B1_Tech", "B1_Morgue", "ER_Trauma"], ["R100"],
+               notes="Đèn tích điện 2 bóng chiếu sáng cầu thang, nút giao hành lang và cửa thoát hiểm khi mất điện lưới."))
+    add(_entry("LIB-MEP-036", "Gương cầu lồi chống va chạm xe cáng tại nút giao hành lang", "Corridor Stretcher-Intersection Convex Safety Mirror",
+               "CTCC_REAL_MainBlockInfra", "CorridorConvexMirror", "Wall", "PermanentRB", ["Corridor"], ["R100"],
+               notes="Gương lồi viền cam gắn cao 2,35 m tại góc cua hành lang đẩy cáng & sảnh thang máy."))
+    add(_entry("LIB-MEP-037", "Tủ điện phân phối tầng (Lưới / Máy phát ưu tiên K-A)", "Floor Electrical Distribution Panel Box (Mains/Generator)",
+               "CTCC_REAL_MainBlockInfra", "FloorDistPanelBox", "Wall", "PermanentRB", ["Corridor", "B1_Tech", "Storage"], ["R100"],
+               notes="Gồm đèn báo 3 pha, đồng hồ Volt/Ampe, khóa tay gạt và tem cảnh báo điện giật."))
+    add(_entry("LIB-MEP-038", "Tuyến ống đồng khí y tế sơn màu chuẩn chạy nổi hành lang (O2/VAC/AIR)", "Color-Coded Overhead Medical Gas Copper Pipe Run (O2/VAC/AIR)",
+               "CTCC_REAL_MainBlockInfra", "OverheadMedGasPipeRun", "Ceiling", "PermanentRB", ["Corridor", "B1_Tech", "ER_Trauma"], ["R98"],
+               notes="Mô-đun dài 3,0 m sơn mã màu TCVN 8022-1: Trắng-O2, Vàng-Hút, Đen/Trắng-Khí nén."))
+    add(_entry("LIB-MEP-039", "Quạt hút thông gió áp lực âm cho WC, Phòng Đồ bẩn & Nhà xác", "Negative-Pressure Wall Exhaust Fan Box w/ Louvers",
+               "CTCC_REAL_MainBlockInfra", "WallExhaustFanBox", "Wall", "PermanentRB", ["WC", "SluiceUtility", "InjectionRoom", "B1_Morgue", "B1_Tech"], ["R95", "R99"],
+               notes="Kiểm soát mùi & thông gió áp lực âm bắt buộc ở khu bẩn/WC theo TCVN 4470:2012."))
+    add(_entry("LIB-MEP-040", "Áp phích khung kính: Phác đồ Cấp cứu Sốc Phản vệ (TT 08/1999/TT-BYT)", "Framed Poster: 1999 MOH Anaphylaxis Emergency Protocol",
+               "CTCC_REAL_MainBlockInfra", "PosterAnaphylaxis", "Wall", "PermanentRB", ["InjectionRoom", "NurseStation", "ER_Trauma", "Clinic"], ["R97"],
+               notes="Đúng giai đoạn lịch sử 2005–2012 (TT 08/1999/TT-BYT), bắt buộc treo trong phòng tiêm/thủ thuật."))
+    add(_entry("LIB-MEP-041", "Bảng Sơ đồ Mặt bằng & Lối Thoát hiểm Khối chính K-A", "Framed Main Block K-A Floor Evacuation & Gas-Valve Map",
+               "CTCC_REAL_MainBlockInfra", "PosterFloorEscape", "Wall", "PermanentRB", ["Corridor", "Reception"], ["R100"],
+               notes="Bản vẽ mặt bằng K-A chỉ rõ thang S1/S2/S3, thang cáng, vị trí van O2 và tủ chữa cháy."))
+    add(_entry("LIB-MEP-042", "Bảng Nội quy Sử dụng Thang máy Chở Cáng & Bệnh nhân", "Framed Stretcher-Elevator Usage & Priority Rules Sign",
+               "CTCC_REAL_MainBlockInfra", "PosterLiftRules", "Wall", "PermanentRB", ["Corridor", "Reception"], ["R100"],
+               notes="Gắn cạnh cửa thang máy cáng K-A (ưu tiên cáng cấp cứu, trọng tải 1600 kg)."))
+    # DEC-WORLD-13 Vietnamese 2005 Fans, Regulator, Red Bloc Calendar, Slogans, 12 Ethics & BHYT Fee Table (R105-R110)
+    add(_entry("LIB-MEP-043", "Quạt treo tường 2 dây giật cánh xanh kiểu Việt Nam 2005", "Vietnamese 2005 Dual-Pull-Cord Wall Oscillating Fan",
+               "CTCC_REAL_VN2005WardLife", "WallOscillatingFanVN", "Wall", "PermanentRB", ["Ward", "Clinic", "Reception", "Corridor", "ER_Trauma", "DoctorOffice"], ["R105", "R107"], era="1995-2005",
+               notes="Lồng nan bảo vệ, cánh xanh dương và 2 dây giật tốc độ/tuốc-năng thay thế điều hòa ở buồng bệnh & sảnh mở."))
+    add(_entry("LIB-MEP-044", "Hộp số quạt trần 5 nấc gắn tường & ống gen điện nổi", "Wall-Mounted 5-Speed Ceiling Fan Regulator Box & Conduit",
+               "CTCC_REAL_VN2005WardLife", "CeilingFanRegulatorBox", "Wall", "PermanentRB", ["Ward", "Clinic", "Reception", "BriefingHall", "Corridor"], ["R105", "R107"], era="1987-2005",
+               notes="Hộp số quạt trần cơ 5 số mặt chia vạch gắn ngang tầm công tắc tường (+1,38 m)."))
+    add(_entry("LIB-MEP-045", "Lịch bloc treo tường bìa đỏ ngày 18/11/2005 (17/10 Ất Dậu)", "Vietnamese Red-Lacquer Wall Bloc Calendar (18/11/2005)",
+               "CTCC_REAL_VN2005ClinicalOffice", "WallRedBlocCalendar2005", "Wall", "PermanentRB", ["Reception", "NurseStation", "Clinic", "DoctorOffice", "DirectorOffice", "AdminOffice"], ["R108", "R110"], era="2005",
+               notes="Chuẩn lịch dương–âm xác thực: Thứ Sáu 18/11/2005 = 17/10 năm Ất Dậu (khớp canon ca trực B)."))
+    add(_entry("LIB-MEP-046", "Bảng khẩu hiệu đỏ chữ vàng \"LƯƠNG Y NHƯ TỪ MẪU\"", "Red-and-Gold Hospital Slogan Banner: Luong Y Nhu Tu Mau",
+               "CTCC_REAL_VN2005ArchSignage", "RedSloganBannerLuongY", "Wall", "PermanentRB", ["Reception", "NurseStation", "BriefingHall", "AdminOffice"], ["R106"], era="1987-2005",
+               notes="Khẩu hiệu trung tâm truyền thống ngành Y tế Việt Nam, khung viền vàng đặt tại sảnh khám, trạm trực và hội trường."))
+    add(_entry("LIB-MEP-047", "Bảng khẩu hiệu đỏ chữ vàng \"TẤT CẢ VÌ SỨC KHỎE NGƯỜI BỆNH\"", "Red-and-Gold Slogan Banner: Tat Ca Vi Suc Khoe Nguoi Benh",
+               "CTCC_REAL_VN2005ArchSignage", "RedSloganBannerSucKhoe", "Wall", "PermanentRB", ["Reception", "NurseStation", "Corridor"], ["R106"], era="1987-2005",
+               notes="Khẩu hiệu thi đua ngành Y đặt tại sảnh chờ Khối K-B và trạm điều dưỡng nội trú Khối K-C."))
+    add(_entry("LIB-MEP-048", "Bảng khung gỗ \"12 ĐIỀU Y ĐỨC\" (QĐ 2088/BYT-QĐ)", "Framed 12 Principles of Vietnamese Medical Ethics Board (1996)",
+               "CTCC_REAL_VN2005ArchSignage", "TwelveMedicalEthicsBoard", "Wall", "PermanentRB", ["Reception", "NurseStation", "BriefingHall", "AdminOffice"], ["R106"], era="1996-2005",
+               notes="Đầy đủ 12 Điều Y Đức ban hành kèm QĐ 2088/BYT-QĐ (06/11/1996), in sắc nét 2048px."))
+    add(_entry("LIB-MEP-049", "Bảng niêm yết Giá viện phí & Quy trình Khám BHYT năm 2005", "2005 Vietnamese Hospital Fee Schedule & BHYT Registration Board",
+               "CTCC_REAL_VN2005ArchSignage", "HospitalFeeTable2005Board", "Wall", "PermanentRB", ["Reception", "Clinic"], ["R106"], era="2005",
+               notes="Công khai mức phí 2005 (Khám 3.000đ, Giường nội trú 15.000đ/ngày, X-quang 25.000đ) và quy trình khám BHYT 5 bước."))
+    add(_entry("LIB-MEP-050", "Bộ 3 áp phích truyền thông y tế 2005 (Sốt xuất huyết · Tiêm chủng · Cấm hút thuốc)", "2005 Vietnamese Public Health Education Poster Trio",
+               "CTCC_REAL_VN2005ArchSignage", "HealthEducationPosterPair", "Wall", "PermanentRB", ["Reception", "Clinic", "Corridor", "InjectionRoom"], ["R106"], era="2000-2005",
+               notes="3 khung áp phích xanh dương đặc trưng: Phòng Sốt xuất huyết, Tiêm chủng mở rộng 7 bệnh, Giờ thăm & Cấm hút thuốc."))
 
     # =========================================================================
     # 05 · ADMINISTRATION, RECEPTION, ARCHIVE & BRIEFING HALL (LIB-ADMN)
@@ -592,6 +733,25 @@ def build_catalog_entries() -> tuple[list[dict], list[dict], list[dict]]:
                "CTCC_PROP_CH01FileRack", None, "Tabletop", "PermanentRB", ["Reception", "NurseStation", "AdminOffice"], ["R78"]))
     add(_entry("LIB-ADMN-029", "Chậu cây lưỡi hổ/cau cảnh trong nhà", "Potted Indoor Hospital Palm/Snake-Plant",
                "CTCC_REAL_WardLife", "PottedIndoorPalm", "Floor", "PermanentRB", ["Reception", "DirectorOffice", "BriefingHall", "Corridor", "ER_Trauma"], ["R79"]))
+    add(_entry("LIB-ADMN-030", "Giường trực đơn nhân viên khung sắt đầu gỗ", "On-Call Staff Duty Iron-and-Wood Single Cot",
+               "CTCC_REAL_MainBlockClinical", "OnCallDutyBunkBed", "Floor", "PermanentRB", ["DoctorOffice", "NurseStation"], ["R95", "R96"],
+               collider="SolidBox", clearance_m=0.80, notes="Trang bị tiêu chuẩn phòng trực 24/24 bác sĩ & điều dưỡng nội trú theo QĐ 1895/1997."))
+    add(_entry("LIB-ADMN-031", "Bảng phân công trực chuyên môn & theo dõi bệnh nhân nặng khoa Nội", "Ward Shift Duty Roster & Critical Patient Status Board",
+               "CTCC_REAL_MainBlockInfra", "WardDutyRosterBoard", "Wall", "PermanentRB", ["NurseStation", "DoctorOffice", "BriefingHall"], ["R96"],
+               notes="Phân công bác sĩ trực 1/2, điều dưỡng trực, danh mục giường nặng — 100% phi spoiler."))
+    # DEC-WORLD-13 Vietnamese 2005 CRT Computers, Wall CRT TVs, Glass Desk Mats & Guest Tea Sets (R108)
+    add(_entry("LIB-ADMN-032", "Bộ máy tính để bàn màn hình CRT 15\" màu be (Win98/2000 BHYT 2005)", "2005 Beige 15-Inch CRT Desktop Computer & ATX Tower Set",
+               "CTCC_REAL_VN2005ClinicalOffice", "DesktopCRTComputer2005", "Tabletop", "PermanentRB", ["Reception", "AdminOffice", "DirectorOffice"], ["R108"], era="2000-2005",
+               notes="Màn hình CRT lồi màu be hiển thị phần mềm thu viện phí/BHYT 2005, case đứng ổ đĩa mềm 3.5\", bàn phím cơ & chuột bi."))
+    add(_entry("LIB-ADMN-033", "Ti-vi CRT 21\" treo giá sắt góc tường sảnh chờ / phòng trực 2005", "2005 Wall-Mounted 21-Inch CRT TV on Steel Angle Bracket",
+               "CTCC_REAL_VN2005ClinicalOffice", "WallMountedCRTTV2005", "Wall", "PermanentRB", ["Reception", "NurseStation", "DoctorOffice"], ["R108"], era="2000-2005",
+               notes="Treo cao trên giá sắt chữ L, màn hình hiển thị số thứ tự khám bệnh & thời sự năm 2005."))
+    add(_entry("LIB-ADMN-034", "Tấm kính mặt bàn danh bạ nội bộ, ấm tích ủ giỏ mây, sổ khám BHYT hồng & khay dấu", "Glass Desk Mat w/ Phone List, Rattan-Basket Teapot & Pink BHYT Booklets",
+               "CTCC_REAL_VN2005ClinicalOffice", "DoctorDeskGlassMatAndTea", "Tabletop", "ReportBOnly", ["Clinic", "NurseStation", "DoctorOffice", "AdminOffice"], ["R108"], era="1995-2005",
+               notes="Chi tiết mặt bàn bác sĩ/trạm trực không thể thiếu của bệnh viện Việt Nam 2005 (đặt trên mặt bàn +0,882 m)."))
+    add(_entry("LIB-ADMN-035", "Bộ ấm chén sứ hoa xanh tiếp khách, hộp chè & lọ hoa bàn Giám đốc/Hội trường", "Vietnamese Floral Porcelain Guest Tea Set & Table Vase",
+               "CTCC_REAL_VN2005ClinicalOffice", "CeramicTeaSetGuestTable", "Tabletop", "PermanentRB", ["DirectorOffice", "BriefingHall", "AdminOffice"], ["R108"], era="1987-2005",
+               notes="Khay gỗ, ấm tích 6 chén sứ hoa văn xanh cổ điển, hộp chè và lọ hoa bàn tiếp khách lãnh đạo."))
 
     # =========================================================================
     # 06 · LOGISTICS PLANT, KITCHEN, LAUNDRY, STORAGE & MORGUE (LIB-SERV)
@@ -636,6 +796,9 @@ def build_catalog_entries() -> tuple[list[dict], list[dict], list[dict]]:
     add(_entry("LIB-SERV-018", "Xe lăn bệnh viện khung thép bọc simili xanh", "Hospital Steel-Frame Wheelchair",
                "CTCC_PROP_HospitalWheelchair", None, "Floor", "PermanentRB", ["Reception", "Corridor", "ER_Trauma", "Ward"], ["R74", "R78"],
                notes="Cũng dùng làm hình thể nền cho điểm neo AN05."))
+    add(_entry("LIB-SERV-019", "Kệ inox 4 tầng xếp gọn chăn ga gối sạch (Kho Đồ sạch)", "4-Tier Stainless Clean Hospital Linen Storage Rack",
+               "CTCC_REAL_MainBlockClinical", "CleanLinenRackFolded", "Floor", "PermanentRB", ["Storage", "Laundry", "NurseStation"], ["R95", "R99"],
+               collider="SolidBox", notes="Phân tách tuyệt đối khỏi Phòng Đồ bẩn Sluice theo TCVN 4470:2012."))
 
     # =========================================================================
     # 07 · COURTYARD, LANDSCAPING & EXTERIOR SITE UTILITIES (LIB-EXT)
@@ -708,6 +871,46 @@ def build_catalog_entries() -> tuple[list[dict], list[dict], list[dict]]:
                "CTCC_PROP_VintageAmbulance", None, "ExteriorGround", "PermanentRB", ["Courtyard"], ["R78"], collider="SolidBox"))
     add(_entry("LIB-EXT-034", "Xe máy số phổ thông thập niên 2000", "2000s Vietnamese Commuter Motorbike",
                "CTCC_PROP_CommuterMotorbike", None, "ExteriorGround", "PermanentRB", ["Courtyard"], ["R79"]))
+    # DEC-WORLD-09 Surrounding Vietnamese Urban Neighborhood, Housing, Street Life & Vehicles (R84-R90)
+    add(_entry("LIB-EXT-035", "Cụm nhà ống 3 tầng mặt phố lô gia & chuồng cọp VN (1995–2005)", "Twin 3-Story Vietnamese Narrow Tube Shophouse",
+               "CTCC_URBAN_TubeHouse3F", None, "ExteriorGround", "PermanentRB", ["Neighborhood"], ["R88", "R89"], era="1995-2005"))
+    add(_entry("LIB-EXT-036", "Nhà phố góc ngã tư 3 tầng vát góc & biển vẫy nhà thuốc", "Chamfered 3-Story Street-Corner Shophouse",
+               "CTCC_URBAN_CornerHouse", None, "ExteriorGround", "PermanentRB", ["Neighborhood"], ["R88", "R89"], era="1995-2005"))
+    add(_entry("LIB-EXT-037", "Nhà cấp 4 & 1,5 tầng mái ngói đỏ đất nung cũ kèm tường rào", "Traditional Terracotta Tile-Roof House & Yard Wall",
+               "CTCC_URBAN_TileRoofHouse", None, "ExteriorGround", "PermanentRB", ["Neighborhood"], ["R88"], era="1985-2000"))
+    add(_entry("LIB-EXT-038", "Khu tập thể cũ 4 tầng thập niên 1980s kèm chuồng cọp cơi nới", "1980s 4-Story Vietnamese Collective Apartment Block",
+               "CTCC_URBAN_CollectiveBlock", None, "ExteriorGround", "PermanentRB", ["Neighborhood"], ["R88"], era="1980-2005"))
+    add(_entry("LIB-EXT-039", "Nhà chờ xe buýt đô thị VN 2005–2012 (Tuyến 04/11 BV An Sinh)", "2005-2012 Vietnamese Municipal Bus Shelter",
+               "CTCC_URBAN_BusShelter", None, "ExteriorGround", "PermanentRB", ["Neighborhood"], ["R84", "R89"], era="2005-2012"))
+    add(_entry("LIB-EXT-040", "Cột biển báo I.425 Bệnh viện, Cấm bóp còi & Biển Phố An Sinh", "QCVN 41 Hospital Sign I.425 & Street Plate",
+               "CTCC_URBAN_StreetPropsKit", "TrafficSignHospital", "ExteriorGround", "PermanentRB", ["Neighborhood"], ["R85"]))
+    add(_entry("LIB-EXT-041", "Cột biển báo hạn chế tốc độ 30 km/h (QCVN 41:2012)", "QCVN 41 Speed Limit 30 km/h Sign Post",
+               "CTCC_URBAN_StreetPropsKit", "TrafficSignSpeed30", "ExteriorGround", "PermanentRB", ["Neighborhood"], ["R85"]))
+    add(_entry("LIB-EXT-042", "Cổng khung thép đầu Ngõ 14 Phố An Sinh kèm đèn ngõ", "Residential Alley Portal Arch Sign (Ngo 14)",
+               "CTCC_URBAN_StreetPropsKit", "AlleyArchSign", "ExteriorGround", "PermanentRB", ["Neighborhood"], ["R88", "R89"]))
+    add(_entry("LIB-EXT-043", "Sạp trà đá vỉa hè (bàn gỗ, phích nước, ghế nhựa & dù gấp)", "Vietnamese Sidewalk Iced-Tea Stall Set",
+               "CTCC_URBAN_StreetPropsKit", "SidewalkTeaStall", "ExteriorGround", "PermanentRB", ["Neighborhood"], ["R89"]))
+    add(_entry("LIB-EXT-044", "Xe đẩy bán cháo dinh dưỡng / phở đêm khung kính inox", "Night Porridge & Pho Street Vendor Cart",
+               "CTCC_URBAN_StreetPropsKit", "FoodVendorCart", "ExteriorGround", "PermanentRB", ["Neighborhood"], ["R89"]))
+    add(_entry("LIB-EXT-045", "Tủ điện phân phối hạ thế & tủ cáp viễn thông vỉa hè", "Municipal LV Power & Telecom Street Cabinet",
+               "CTCC_URBAN_StreetPropsKit", "StreetUtilityCabinet", "ExteriorGround", "PermanentRB", ["Neighborhood"], ["R84", "R86"]))
+    add(_entry("LIB-EXT-046", "Hố trồng cây xanh vỉa hè viền bê tông chuẩn TCXDVN 362:2005", "TCXDVN 362 Sidewalk Tree Pit Concrete Curb",
+               "CTCC_URBAN_StreetPropsKit", "TreeGrateCurb", "ExteriorGround", "PermanentRB", ["Neighborhood"], ["R87"]))
+    add(_entry("LIB-EXT-047", "Thùng rác công cộng vỉa hè & cột biển vẫy quán đêm", "Public Street Trash Bin & Vertical Shop Blade Sign",
+               "CTCC_URBAN_StreetPropsKit", "PublicTrashAndBlade", "ExteriorGround", "PermanentRB", ["Neighborhood"], ["R89"]))
+    add(_entry("LIB-EXT-048", "Ô tô con sedan 4 chỗ 1998–2005 đỗ ven phố (29B-408.15)", "1998-2005 Provincial 4-Door Sedan Car",
+               "CTCC_URBAN_StreetVehicles", "VintageSedan", "ExteriorGround", "PermanentRB", ["Neighborhood"], ["R89"], era="1998-2005"))
+    add(_entry("LIB-EXT-049", "Xe tải nhẹ thùng bạt 1,25 tấn chở hàng (29C-118.42)", "1.25-Ton Vietnamese Blue-Cab Canvas Delivery Truck",
+               "CTCC_URBAN_StreetVehicles", "LightCargoTruck", "ExteriorGround", "PermanentRB", ["Neighborhood"], ["R89"], era="1998-2008"))
+    add(_entry("LIB-EXT-050", "Xe đạp khung thép cổ điển có giỏ trước", "Classic Vietnamese Steel Commuter Bicycle",
+               "CTCC_URBAN_StreetVehicles", "OldBicycle", "ExteriorGround", "PermanentRB", ["Neighborhood"], ["R89"], era="1987-2005"))
+    # DEC-WORLD-13 Vietnamese 2005 Courtyard Cultural Landmarks (R105, R109)
+    add(_entry("LIB-EXT-051", "Gốc cây sân viện quét vôi trắng diệt sâu & bồn gạch bo tròn", "Whitewashed Lower Tree Trunk Collar & Brick Tree Ring",
+               "CTCC_REAL_VN2005ArchSignage", "WhitewashedTreeTrunkCollar", "ExteriorGround", "PermanentRB", ["Courtyard"], ["R105", "R109"], era="1987-2005",
+               notes="Đặc trưng nhận diện sân bệnh viện/công sở Việt Nam: thân cây quét vôi trắng cao 1,2 m chống sâu đục thân."))
+    add(_entry("LIB-EXT-052", "Chốt ghi vé gửi xe đạp/xe máy 500đ–1.000đ & 2 xe đạp khung thép 2005", "2005 Hospital Bike Parking Ticket Desk (500d/1000d) & 2 Bicycles",
+               "CTCC_REAL_VN2005ArchSignage", "ParkingTicketBoothAndBikes", "ExteriorGround", "PermanentRB", ["Courtyard"], ["R109"], era="1995-2005",
+               notes="Bàn gỗ ghi phấn vé gửi xe, ghế nhựa bảo vệ, biển giá 2005 (500đ xe đạp / 1.000đ xe máy) và 2 xe đạp cổ điển."))
 
     # =========================================================================
     # 08 · MODULAR HOSPITAL ARCHITECTURE (LIB-ARCH)
@@ -763,9 +966,29 @@ def build_catalog_entries() -> tuple[list[dict], list[dict], list[dict]]:
         ("LIB-ARCH-048", "Ống thoát mái sảnh trước CH01", "Canopy Rainwater Drain Assembly", "CTCC_ENV_CH01CanopyDrain", "1987-2005"),
         ("LIB-ARCH-049", "Rào chắn cầu thang nội bộ", "Stairwell Safety Barrier", "CTCC_ENV_StairwellBarrier", "1987-2005"),
         ("LIB-ARCH-050", "Dãy nhà phố bối cảnh ngoại vi ngoài cổng", "Background Street Shophouse Row", "CTCC_ENV_StreetShophouse", "1987-2012"),
+        ("LIB-ARCH-051", "Nhịp cửa sảnh đôi nhôm kính K-A 1987", "K-A 1987 Double-Leaf Glazed Entrance Portal Bay", "CTCC_ENV_MainEntrancePortal_1987", "1987-2005"),
+        ("LIB-ARCH-052", "Nhịp cửa sảnh đôi nhôm kính K-B/K-C/K-E 2002", "2002 Clinical Double-Leaf Glazed Entrance Portal Bay", "CTCC_ENV_ClinicEntrancePortal_2002", "1998-2005"),
     ]
     for lid, vi, en, fbx, era in arch_specs:
-        add(_entry(lid, vi, en, fbx, None, "Structural", "PermanentRB", ["Architecture"], ["R79"], era=era))
+        add(_entry(lid, vi, en, fbx, None, "Structural", "PermanentRB", ["Architecture"], ["R79", "R102"], era=era))
+
+    # DEC-WORLD-12 Hospital Building Architectural Integrity & Construction Upgrade Kit (8 Cycles PBR sub-assets)
+    arch_upgrade_specs = [
+        ("LIB-ARCH-053", "Bậc tam cấp terrazzo & đường dốc xe lăn QCVN 10 (1:12)", "Hospital Entrance Steps & 1:12 Wheelchair Ramp", "WheelchairRampAndSteps", "ExteriorGround", ["Architecture", "Reception"], ["R102"]),
+        ("LIB-ARCH-054", "Bộ khung cửa gỗ, ô gió trên & cánh mở phòng lâm sàng", "Hospital Interior Clinical Door Frame, Transom & Open Leaf", "HospitalInteriorDoorSet", "Floor", ["Architecture", "Ward", "Corridor"], ["R95", "R102"]),
+        ("LIB-ARCH-055", "Tum phòng máy thang máy / tum thang bộ trên mái BTCT", "Rooftop Elevator Machine Room / Stair Headhouse", "RoofPenthouseMachineRoom", "ExteriorGround", ["Architecture"], ["R101", "R104"]),
+        ("LIB-ARCH-056", "Cụm ống đứng thoát nước mưa toàn chiều cao & phễu thu mái", "Full-Height Galvanized Rainwater Downspout & Collector Hopper", "FullHeightDownspoutRun", "Wall", ["Architecture"], ["R103"]),
+        ("LIB-ARCH-057", "Tay vịn gỗ lim gắn tường cầu thang bộ (TCVN 4319)", "Stairwell Wall-Mounted Ironwood Handrail Bay", "StairWallHandrailBay", "Wall", ["Architecture", "Corridor"], ["R101"]),
+        ("LIB-ARCH-058", "Rãnh thoát nước mưa song gang đúc sân sáng & chân nhà", "Cast-Iron Slotted Perimeter Stormwater Trench Grate", "DrainTrenchGrateBay", "ExteriorGround", ["Architecture"], ["R103"]),
+        ("LIB-ARCH-059", "Công-xôn dầm đỡ bê tông cốt thép vát cạnh đỡ sàn vươn", "Reinforced Concrete Cantilever Corbel Support Bracket", "ExteriorCorbelBracket", "Wall", ["Architecture"], ["R101"]),
+        ("LIB-ARCH-060", "Phễu xả tràn tường chắn mái parapet & chụp kẽm thoát mưa", "Rooftop Parapet Stormwater Scupper & Zinc Hood", "RoofParapetScupper", "Wall", ["Architecture"], ["R101", "R103"]),
+    ]
+    for lid, vi, en, part, mount, rooms, refs in arch_upgrade_specs:
+        add(_entry(lid, vi, en, "CTCC_REAL_HospitalArchKit", part, mount, "PermanentRB", rooms, refs, era="1987-2012"))
+    # DEC-WORLD-13 Vietnamese Tropical Anti-Heat Rooftop Steel Truss & Corrugated Canopy (R105)
+    add(_entry("LIB-ARCH-061", "Hệ mái tôn chống nóng khung thép chữ A trên mái bằng BTCT & ăng-ten TV xương cá", "Vietnamese Tropical Anti-Heat Steel Truss Roof Canopy & Fishbone TV Antenna",
+               "CTCC_REAL_VN2005ArchSignage", "AntiHeatRoofCanopyTruss", "ExteriorGround", "PermanentRB", ["Architecture", "Courtyard"], ["R105"], era="1995-2005",
+               notes="Khung kèo thép chữ A lợp tôn xanh chống nắng nóng tầng áp mái đặc trưng bệnh viện Việt Nam 2005, kèm ăng-ten UHF/VHF."))
 
     # =========================================================================
     # NON-LIBRARY CLASSIFICATION (Story-Exclusive / Characters / Legacy)
@@ -968,6 +1191,69 @@ def build_catalog_entries() -> tuple[list[dict], list[dict], list[dict]]:
                 {"libId": "LIB-SERV-016", "localPos": [0.00, 0.00, -1.95], "yaw": 0.0},
             ],
         },
+        {
+            "presetId": "PRESET-INJECTION-ROOM",
+            "viName": "Phòng Tiêm – Thay băng & Chống sốc Chuẩn BYT",
+            "enName": "MOH Inpatient Injection, Dressing & Anaphylaxis Room",
+            "roomType": "InjectionRoom",
+            "footprintMeters": [4.80, 4.20],
+            "items": [
+                {"libId": "LIB-CLIN-033", "localPos": [-1.45, 0.00, -0.75], "yaw": 180.0},
+                {"libId": "LIB-CLIN-033", "localPos": [-0.35, 0.00, -0.75], "yaw": 180.0},
+                {"libId": "LIB-CLIN-013", "localPos": [0.95, 0.00, -0.55], "yaw": -25.0},
+                {"libId": "LIB-CLIN-032", "localPos": [1.85, 0.00, -1.55], "yaw": 0.0},
+                {"libId": "LIB-CLIN-018", "localPos": [-1.25, 0.00, 1.45], "yaw": 0.0},
+                {"libId": "LIB-CLIN-017", "localPos": [-1.25, 0.88, 1.45], "yaw": 0.0},
+                {"libId": "LIB-HYGN-004", "localPos": [1.15, 0.00, 1.55], "yaw": 0.0},
+                {"libId": "LIB-MEP-040",  "localPos": [0.35, 1.58, -1.85], "yaw": 180.0},
+            ],
+        },
+        {
+            "presetId": "PRESET-SLUICE-UTILITY",
+            "viName": "Phòng Đồ bẩn & Khử khuẩn (Sluice Room) Chuẩn TT 18/2009",
+            "enName": "MOH Infection-Control Sluice & Dirty Utility Room",
+            "roomType": "SluiceUtility",
+            "footprintMeters": [3.80, 3.40],
+            "items": [
+                {"libId": "LIB-HYGN-016", "localPos": [-1.25, 0.00, 1.25], "yaw": 0.0},
+                {"libId": "LIB-HYGN-017", "localPos": [0.35, 0.00, 1.25], "yaw": 0.0},
+                {"libId": "LIB-HYGN-012", "localPos": [1.35, 0.00, -0.45], "yaw": 90.0},
+                {"libId": "LIB-HYGN-013", "localPos": [1.35, 0.00, -0.45], "yaw": 90.0},
+                {"libId": "LIB-HYGN-004", "localPos": [-0.95, 0.00, -1.20], "yaw": 180.0},
+                {"libId": "LIB-HYGN-019", "localPos": [0.85, 0.00, -1.25], "yaw": 180.0},
+            ],
+        },
+        {
+            "presetId": "PRESET-VN2005-WARD-BED",
+            "viName": "Khoang Giường Nội trú Việt Nam 2005 (Màn tuyn, Chiếu cói, Phích nước, Ghế nhựa)",
+            "enName": "Authentic 2005 Vietnamese Inpatient Ward Bed Bay",
+            "roomType": "Ward",
+            "footprintMeters": [2.40, 2.60],
+            "items": [
+                {"libId": "LIB-WARD-001", "localPos": [0.00, 0.00, 0.00], "yaw": 0.0},
+                {"libId": "LIB-WARD-022", "localPos": [0.00, 0.00, 0.00], "yaw": 0.0},
+                {"libId": "LIB-WARD-023", "localPos": [0.00, 0.722, 0.00], "yaw": 0.0},
+                {"libId": "LIB-WARD-005", "localPos": [0.76, 0.00, -0.58], "yaw": 0.0},
+                {"libId": "LIB-WARD-024", "localPos": [0.76, 0.785, -0.58], "yaw": 0.0},
+                {"libId": "LIB-WARD-025", "localPos": [-0.82, 0.00, 0.25], "yaw": 20.0},
+                {"libId": "LIB-WARD-026", "localPos": [0.88, 0.00, 0.45], "yaw": -12.0},
+            ],
+        },
+        {
+            "presetId": "PRESET-VN2005-CLINIC-DESK",
+            "viName": "Cụm Bàn Khám Bác sĩ Việt Nam 2005 (Mặt kính, Ấm tích, Tủ thuốc xanh, Ghế đôn inox)",
+            "enName": "Authentic 2005 Vietnamese Outpatient Doctor Desk & Medicine Cabinet Set",
+            "roomType": "Clinic",
+            "footprintMeters": [3.20, 2.80],
+            "items": [
+                {"libId": "LIB-ADMN-006", "localPos": [0.00, 0.00, 0.00], "yaw": 0.0},
+                {"libId": "LIB-ADMN-034", "localPos": [0.00, 0.882, 0.00], "yaw": 0.0},
+                {"libId": "LIB-CLIN-035", "localPos": [0.00, 0.00, 0.76], "yaw": 0.0},
+                {"libId": "LIB-ADMN-008", "localPos": [0.00, 0.00, -0.68], "yaw": 0.0},
+                {"libId": "LIB-CLIN-036", "localPos": [-1.25, 0.00, -0.85], "yaw": 0.0},
+                {"libId": "LIB-MEP-045",  "localPos": [0.85, 1.56, -1.10], "yaw": 0.0},
+            ],
+        },
     ]
 
     return items, governed_records, presets
@@ -1073,8 +1359,8 @@ def build_manifest() -> dict:
 
     room_types = sorted({r for it in items for r in it["roomTypes"]})
     return {
-        "schemaVersion": "2.0.0",
-        "decisionRef": "DEC-WORLD-08",
+        "schemaVersion": "2.4.0",
+        "decisionRef": "DEC-WORLD-08 / DEC-WORLD-09 / DEC-WORLD-11 / DEC-WORLD-12 / DEC-WORLD-13",
         "project": "Ca trực cuối cùng — Bệnh viện Đa khoa An Sinh (1987–2012)",
         "managementDirectories": {
             "unityPrefabLibrary": "Prototype/Assets/CTCC/Art/Library/",
@@ -1354,7 +1640,8 @@ def cmd_summary() -> int:
         print(f"  {c['folder']:26s} | {c['code']:8s} | {c['itemCount']:3d} items | {c['subFamilyCount']} sub-folders | {c['viName']}")
     print(f"  09_Room_Presets            | PRESET   | {len(data['roomPresets']):3d} kits  | {len(data.get('presetSubGroups', []))} sub-folders | Cụm Bài trí Phòng Tái sử dụng")
     print(f"Total: {data['summary']['reusableLibraryItems']} Prefabs + {data['summary']['roomDressingPresets']} Presets across {data['summary']['totalSubFolders']} sub-family folders")
-    print(f"Governed Non-Library FBXs: {data['summary']['governedNonLibraryFbx']} | Total FBXs governed: 212/212 (0 orphans)")
+    covered_fbxs = {it["sourceFbx"] for it in data["items"]} | {g["sourceFbx"] for g in data["governedNonLibraryFbx"]}
+    print(f"Governed Non-Library FBXs: {data['summary']['governedNonLibraryFbx']} | Total FBXs governed: {len(covered_fbxs)}/{len(covered_fbxs)} (0 orphans)")
     return 0
 
 

@@ -3,7 +3,7 @@
 Core v3.3.3–v3.6.2 (DEC-VO-01 / DEC-V34..V361) adds the presentation contract:
 `Presentation Mode`, `Needs VO`, `Runtime Display Copy (Silent Mode)` and
 `UI Style / Audio Rule`. The canonical runtime projection is shipped as
-`docs/dialogue_silent_exploration_runtime.json`; this script validates that
+`docs/Core/dialogue_silent_exploration_runtime.json`; this script validates that
 projection against the workbook and writes the compact Unity resource.
 """
 
@@ -17,7 +17,7 @@ sys.path.insert(0, str(ROOT / "docs" / "agent"))
 from project_docs import SOURCES, read_workbook, workbook_provenance
 
 EXPORTED_CHAPTERS = ("CH01", "CH02", "CH03", "CH04", "CH05")
-CANONICAL_RUNTIME = ROOT / "docs" / "dialogue_silent_exploration_runtime.json"
+CANONICAL_RUNTIME = ROOT / "docs" / "Core" / "dialogue_silent_exploration_runtime.json"
 DEST = ROOT / "Prototype/Assets/CTCC/Art/Resources/CTCC/Dialogue.json"
 
 
@@ -165,7 +165,7 @@ def run(rev: str | None = None) -> None:
         payload = {
             **payload_meta,
             "sourceRevision": source_rev,
-            "sourceFile": f"docs/{SOURCES['07']}",
+            "sourceFile": f"docs/Core/{SOURCES['07']}",
             "sourceSha256": source_sha256,
             "entries": entries,
             "conditions": conditions,
@@ -173,7 +173,7 @@ def run(rev: str | None = None) -> None:
     else:
         payload = {
             "sourceRevision": source_rev,
-            "sourceFile": f"docs/{SOURCES['07']}",
+            "sourceFile": f"docs/Core/{SOURCES['07']}",
             "sourceSha256": source_sha256,
             "entries": entries,
             "conditions": conditions,
@@ -198,7 +198,7 @@ def main() -> None:
     group.add_argument(
         "--working-tree",
         action="store_true",
-        help="Đọc trực tiếp docs/07_Production_Database.xlsx trên working tree (hành vi mặc định).",
+        help="Đọc trực tiếp docs/Core/07_Production_Database.xlsx trên working tree (hành vi mặc định).",
     )
     args = parser.parse_args()
     run(None if args.working_tree else args.rev)

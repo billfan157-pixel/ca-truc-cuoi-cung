@@ -1067,6 +1067,148 @@ def build_ch01_rebirth3_e10a_parts() -> None:
     scr.save(DEST / "Doc_PhoneScreen.png")
 
 
+def build_phone_hardware_atlas() -> None:
+    """AAA 2012 Vietnamese Feature-Phone Front Faceplate & Keycap Atlas (1024x2048).
+    Maps cleanly across Blender x in [-0.028, +0.028], z in [-0.060, +0.060] so sculpted
+    3D buttons, recessed screen frame, earpiece speaker mesh, and backlit T9 legends align sub-mm.
+    """
+    tw, th = 1024, 2048
+    hw, hh = 0.028, 0.060
+
+    def puv(x: float, z: float) -> tuple[float, float]:
+        u = (x + hw) / (2.0 * hw)
+        v = (z + hh) / (2.0 * hh)
+        return u * tw, (1.0 - v) * th
+
+    def box_px(cx: float, cz: float, sx: float, sz: float) -> tuple[int, int, int, int]:
+        x0, y1 = puv(cx - sx * 0.5, cz - sz * 0.5)
+        x1, y0 = puv(cx + sx * 0.5, cz + sz * 0.5)
+        return int(round(x0)), int(round(y0)), int(round(x1)), int(round(y1))
+
+    # Brushed dark-graphite polycarbonate base (lifted from crushed 0 black so rim & chamfer read cleanly)
+    grain = fbm_2d(tw, th, (12, 48, 180), seed=7901)
+    # Fine horizontal brush streaks across housing
+    brush = fbm_2d(tw // 4, th, (16, 64), seed=7907)
+    brush_up = np.asarray(Image.fromarray(brush, mode="F").resize((tw, th), Image.Resampling.BICUBIC), dtype=np.float32)
+
+    base = np.empty((th, tw, 3), dtype=np.float32)
+    base[..., 0] = (34.0 + grain * 10.0 + brush_up * 7.0) / 255.0
+    base[..., 1] = (40.0 + grain * 11.0 + brush_up * 7.0) / 255.0
+    base[..., 2] = (42.0 + grain * 11.0 + brush_up * 7.0) / 255.0
+
+    # Subtle outer metallic perimeter vignette frame (gunmetal accent)
+    xx = np.linspace(-1.0, 1.0, tw, dtype=np.float32)[None, :]
+    yy = np.linspace(-1.0, 1.0, th, dtype=np.float32)[:, None]
+    edge_band = np.clip((np.maximum(np.abs(xx), np.abs(yy)) - 0.89) / 0.11, 0.0, 1.0)
+    base = base * (1.0 - edge_band[..., None] * 0.35) + np.array([0.24, 0.27, 0.28], dtype=np.float32) * (edge_band[..., None] * 0.35)
+
+    albedo = Image.fromarray(np.uint8(np.clip(base * 255.0, 0, 255)), mode="RGB")
+    emissive = Image.new("RGB", (tw, th), (0, 0, 0))
+    da = ImageDraw.Draw(albedo)
+    de = ImageDraw.Draw(emissive)
+
+    # Outer bezel groove & dark piano-glass LCD surround window
+    bezel_rect = box_px(0.0, 0.002, 0.0505, 0.1105)
+    da.rounded_rectangle(bezel_rect, radius=32, outline=(96, 108, 110), width=4)
+
+    glass_rect = box_px(0.0, 0.0245, 0.0468, 0.0528)
+    da.rounded_rectangle(glass_rect, radius=20, fill=(14, 19, 21), outline=(88, 104, 106), width=3)
+    scr_inner = box_px(0.0, 0.0245, 0.0422, 0.0482)
+    da.rounded_rectangle(scr_inner, radius=6, fill=(12, 26, 26), outline=(56, 86, 84), width=2)
+
+    # Acoustic earpiece grille + subtle status LED + VN-MOBI silkscreen above screen
+    sp_rect = box_px(0.0, 0.0542, 0.0155, 0.0026)
+    da.rounded_rectangle(sp_rect, radius=10, fill=(18, 22, 24), outline=(112, 124, 126), width=2)
+    for gx in np.linspace(-0.006, 0.006, 9):
+        px0, py0 = puv(float(gx), 0.0542)
+        da.ellipse((px0 - 3, py0 - 3, px0 + 3, py0 + 3), fill=(8, 10, 11))
+
+    # Faint emerald notification LED at upper right of earpiece
+    led_x, led_y = puv(0.0155, 0.0542)
+    da.ellipse((led_x - 8, led_y - 8, led_x + 8, led_y + 8), fill=(26, 76, 56), outline=(92, 118, 108), width=2)
+    de.ellipse((led_x - 6, led_y - 6, led_x + 6, led_y + 6), fill=(72, 232, 160))
+
+    wm_x, wm_y = puv(0.0, 0.0498)
+    da.text((wm_x, wm_y), "VN-MOBI", font=font(20, True), fill=(176, 192, 190), anchor="mm")
+
+    # Helper to paint padded keycap skirt + top bevel + backlit symbol so chamfered 3D edges never bleed seams
+    def paint_key(cx: float, cz: float, sx: float, sz: float, fill_rgb, border_rgb, pad: float = 0.0007, radius: int = 14):
+        r_pad = box_px(cx, cz, sx + pad * 2.0, sz + pad * 2.0)
+        da.rounded_rectangle(r_pad, radius=radius + 4, fill=fill_rgb)
+        r_cap = box_px(cx, cz, sx, sz)
+        da.rounded_rectangle(r_cap, radius=radius, fill=fill_rgb, outline=border_rgb, width=3)
+        return puv(cx, cz)
+
+    # Control cluster above T9 keypad: SoftL / Back / Up / OK / Down / Call / End (strictly non-overlapping!)
+    sl_x, sl_y = paint_key(-0.0182, -0.0052, 0.0124, 0.0044, (44, 52, 55), (124, 138, 140), radius=10)
+    da.line((sl_x - 24, sl_y, sl_x + 24, sl_y), fill=(214, 236, 226), width=5)
+    de.line((sl_x - 22, sl_y, sl_x + 22, sl_y), fill=(140, 210, 192), width=4)
+
+    bk_x, bk_y = paint_key(0.0182, -0.0052, 0.0124, 0.0044, (44, 52, 55), (124, 138, 140), radius=10)
+    for draw_tgt, col in ((da, (214, 236, 226)), (de, (140, 210, 192))):
+        draw_tgt.line((bk_x - 22, bk_y, bk_x + 22, bk_y), fill=col, width=5)
+
+    ok_x, ok_y = paint_key(0.0, -0.0114, 0.0112, 0.0064, (28, 34, 36), (168, 184, 184), pad=0.0006, radius=16)
+    da.text((ok_x, ok_y), "OK", font=font(24, True), fill=(232, 244, 236), anchor="mm")
+    de.text((ok_x, ok_y), "OK", font=font(24, True), fill=(168, 232, 214), anchor="mm")
+
+    up_x, up_y = paint_key(0.0, -0.0045, 0.0150, 0.0042, (62, 72, 74), (156, 170, 172), pad=0.0006, radius=11)
+    da.polygon([(up_x, up_y - 10), (up_x - 16, up_y + 8), (up_x + 16, up_y + 8)], fill=(224, 240, 234))
+    de.polygon([(up_x, up_y - 9), (up_x - 15, up_y + 7), (up_x + 15, up_y + 7)], fill=(150, 224, 206))
+
+    dn_x, dn_y = paint_key(0.0, -0.0183, 0.0150, 0.0042, (62, 72, 74), (156, 170, 172), pad=0.0006, radius=11)
+    da.polygon([(dn_x, dn_y + 10), (dn_x - 16, dn_y - 8), (dn_x + 16, dn_y - 8)], fill=(224, 240, 234))
+    de.polygon([(dn_x, dn_y + 9), (dn_x - 15, dn_y - 7), (dn_x + 15, dn_y - 7)], fill=(150, 224, 206))
+
+    # Iconic Green Call handset (left) & Red End handset (right)
+    cl_x, cl_y = paint_key(-0.0182, -0.0144, 0.0124, 0.0078, (26, 86, 56), (92, 186, 128), pad=0.0010, radius=14)
+    for draw_tgt, col in ((da, (148, 255, 188)), (de, (112, 246, 160))):
+        pts = [(cl_x - 24, cl_y + 10), (cl_x - 14, cl_y - 6), (cl_x + 14, cl_y - 6), (cl_x + 24, cl_y + 10)]
+        draw_tgt.line(pts, fill=col, width=7, joint="curve")
+        draw_tgt.rounded_rectangle((cl_x - 29, cl_y + 4, cl_x - 16, cl_y + 16), 4, fill=col)
+        draw_tgt.rounded_rectangle((cl_x + 16, cl_y + 4, cl_x + 29, cl_y + 16), 4, fill=col)
+
+    ed_x, ed_y = paint_key(0.0182, -0.0144, 0.0124, 0.0078, (104, 34, 36), (204, 102, 98), pad=0.0010, radius=14)
+    for draw_tgt, col in ((da, (255, 168, 160)), (de, (238, 106, 98))):
+        pts = [(ed_x - 24, ed_y + 8), (ed_x - 12, ed_y - 3), (ed_x + 12, ed_y - 3), (ed_x + 24, ed_y + 8)]
+        draw_tgt.line(pts, fill=col, width=7, joint="curve")
+        draw_tgt.rounded_rectangle((ed_x - 29, ed_y + 2, ed_x - 16, ed_y + 13), 4, fill=col)
+        draw_tgt.rounded_rectangle((ed_x + 16, ed_y + 2, ed_x + 29, ed_y + 13), 4, fill=col)
+
+    # 4x3 T9 Numeric Keypad Grid (digits + sub-legends)
+    t9_rows = [
+        [("1", ".,!"), ("2", "ABC"), ("3", "DEF")],
+        [("4", "GHI"), ("5", "JKL"), ("6", "MNO")],
+        [("7", "PQRS"), ("8", "TUV"), ("9", "WXYZ")],
+        [("*", "+"), ("0", "SPACE_ICON"), ("#", "SHIFT_ICON")],
+    ]
+    row_z = (-0.0268, -0.0348, -0.0428, -0.0508)
+    col_x = (-0.0155, 0.0, 0.0155)
+    for r_idx, kz in enumerate(row_z):
+        for c_idx, kx in enumerate(col_x):
+            digit, sub = t9_rows[r_idx][c_idx]
+            px, py = paint_key(kx, kz, 0.0132, 0.0062, (40, 47, 50), (108, 120, 122), pad=0.0008, radius=12)
+            # Gloss subtle top chamfer glint line inside keycap
+            tx0, ty0, tx1, _ = box_px(kx, kz, 0.0110, 0.0046)
+            da.line((tx0 + 8, ty0 + 4, tx1 - 8, ty0 + 4), fill=(92, 104, 108), width=2)
+            # Large main digit on left + crisp sub-legend/vector icon on right
+            da.text((px - 34, py), digit, font=font(34, True), fill=(232, 240, 236), anchor="mm")
+            de.text((px - 34, py), digit, font=font(34, True), fill=(116, 178, 166), anchor="mm")
+            if sub == "SPACE_ICON":
+                for draw_tgt, col in ((da, (176, 198, 192)), (de, (86, 138, 128))):
+                    draw_tgt.line([(px + 12, py - 2), (px + 12, py + 7), (px + 42, py + 7), (px + 42, py - 2)], fill=col, width=3)
+            elif sub == "SHIFT_ICON":
+                for draw_tgt, col in ((da, (176, 198, 192)), (de, (86, 138, 128))):
+                    draw_tgt.polygon([(px + 26, py - 10), (px + 16, py + 2), (px + 22, py + 2), (px + 22, py + 10),
+                                      (px + 30, py + 10), (px + 30, py + 2), (px + 36, py + 2)], fill=col)
+            else:
+                da.text((px + 26, py + 2), sub, font=font(17, True), fill=(176, 198, 192), anchor="mm")
+                de.text((px + 26, py + 2), sub, font=font(17, True), fill=(86, 138, 128), anchor="mm")
+
+    albedo.save(DEST / "Doc_PhoneFaceplate.png")
+    emissive.save(DEST / "Doc_PhoneFaceplate_Emission.png")
+
+
 def build_signs_and_pr01() -> None:
     """Enamel plaque for the Nursing Alcove + subtle non-exportable CH01-PR01 crayon corner."""
     # Nursing Alcove Plaque
@@ -1188,7 +1330,13 @@ def build_raking_indentation_maps() -> None:
 
 
 def main() -> None:
+    import sys
+
     DEST.mkdir(parents=True, exist_ok=True)
+    if "--only-phone" in sys.argv:
+        build_phone_hardware_atlas()
+        print(f"Phone hardware atlas generated cleanly in {DEST}")
+        return
     build_f101_suite()
     build_obs101b_bed4_card()
     build_bed2_completed_transfer()
@@ -1197,6 +1345,7 @@ def main() -> None:
     build_bay_envelope_and_letter()
     build_ch01_rebirth3_e10a_parts()
     build_signs_and_pr01()
+    build_phone_hardware_atlas()
     build_raking_indentation_maps()
     print(f"CH01-R documents + raking indentation maps generated cleanly in {DEST}")
 

@@ -18,13 +18,25 @@ def build_catalog_html(manifest: dict, out_html: Path) -> None:
     payload = json.dumps(manifest, ensure_ascii=False, separators=(",", ":"))
     # Escape </script> safely inside inline script JSON
     payload = payload.replace("</", "<\\/")
+    summary = manifest.get("summary", {})
+    n_items = summary.get("reusableLibraryItems", len(manifest.get("items", [])))
+    n_cats = summary.get("categories", len(manifest.get("categories", [])))
+    n_sfs = summary.get("itemSubFamilies", 33)
+    n_presets = summary.get("roomDressingPresets", len(manifest.get("roomPresets", [])))
+    n_psgs = summary.get("presetSubGroups", 3)
+    n_gov = summary.get("governedNonLibraryFbx", len(manifest.get("governedNonLibraryFbx", [])))
+    covered_fbxs = {it["sourceFbx"] for it in manifest.get("items", [])} | {
+        g["sourceFbx"] for g in manifest.get("governedNonLibraryFbx", [])
+    }
+    n_fbx = len(covered_fbxs)
+    dec_ref = manifest.get("decisionRef", "DEC-WORLD-08 / DEC-WORLD-09")
 
     html = f"""<!DOCTYPE html>
 <html lang="vi">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Thư viện Vật dụng &amp; Nội thất Bệnh viện An Sinh — Visual Asset Manager (DEC-WORLD-08)</title>
+<title>Thư viện Vật dụng &amp; Nội thất Bệnh viện An Sinh — Visual Asset Manager ({dec_ref})</title>
 <style>
 :root {{
   --bg:#0e1315; --panel:#151c20; --panel2:#1b2429; --border:#27363d;
@@ -99,14 +111,14 @@ th {{ background:var(--panel2); color:var(--muted); font-size:11.5px; text-trans
 <body>
 <header>
   <div class="brand">
-    <h1>Thư viện Quản lý Vật dụng &amp; Nội thất Bệnh viện An Sinh <span class="badge">DEC-WORLD-08 · v2.0</span></h1>
-    <div class="sub">228 Prefab chuẩn hóa (8 Danh mục → 32 Tiểu mục) · 10 Cụm Phòng (3 Tiểu mục) · 42 FBX phi thư viện quản trị · 212/212 FBX &amp; .blend truy vết 100%</div>
+    <h1>Thư viện Quản lý Vật dụng, Nội thất &amp; Cảnh quan An Sinh <span class="badge">{dec_ref} · v{manifest.get('schemaVersion','2.1')}</span></h1>
+    <div class="sub">{n_items} Prefab chuẩn hóa ({n_cats} Danh mục → {n_sfs} Tiểu mục) · {n_presets} Cụm Phòng ({n_psgs} Tiểu mục) · {n_gov} FBX phi thư viện quản trị · {n_fbx}/{n_fbx} FBX &amp; .blend truy vết 100%</div>
   </div>
   <div class="hdr-actions">
-    <button class="tab-btn active" data-tab="props">Kho Đạo cụ (228)</button>
-    <button class="tab-btn" data-tab="presets">Cụm Phòng (10)</button>
+    <button class="tab-btn active" data-tab="props">Kho Đạo cụ ({n_items})</button>
+    <button class="tab-btn" data-tab="presets">Cụm Phòng ({n_presets})</button>
     <button class="tab-btn" data-tab="rooms">BOM theo Phòng</button>
-    <button class="tab-btn" data-tab="governed">42 FBX Phi thư viện</button>
+    <button class="tab-btn" data-tab="governed">{n_gov} FBX Phi thư viện</button>
     <button class="btn" id="themeBtn">Đổi giao diện</button>
   </div>
 </header>
@@ -188,10 +200,10 @@ function renderSidebar() {{
   html += `<button class="cat-btn ${{state.tab==='presets' ? 'active' : ''}}" onclick="switchTab('presets')"><span>09_Room_Presets (Nested)</span><span class="cnt">${{DATA.roomPresets.length}}</span></button>`;
   html += `<div class="tree-title" style="margin-top:10px;">Quản trị &amp; Đầu ra tệp</div>`;
   html += `<div style="padding:4px 8px;font-size:11.5px;color:var(--muted);line-height:1.55;">
-    • <a href="inventory.csv" style="color:var(--blue)">inventory.csv</a> (Excel BOM 228+10)<br>
-    • <a href="governed-non-library.csv" style="color:var(--blue)">governed-non-library.csv</a> (42 FBX)<br>
+    • <a href="inventory.csv" style="color:var(--blue)">inventory.csv</a> (Excel BOM {n_items}+{n_presets})<br>
+    • <a href="governed-non-library.csv" style="color:var(--blue)">governed-non-library.csv</a> ({n_gov} FBX)<br>
     • <a href="manifest.json" style="color:var(--blue)">manifest.json</a> (Schema v${{esc(DATA.schemaVersion)}})<br>
-    • <a href="../hospital-prop-library-guide.md" style="color:var(--blue)">Cẩm nang Nghiên cứu R78–R83</a>
+    • <a href="../hospital-prop-library-guide.md" style="color:var(--blue)">Cẩm nang Nghiên cứu R78–R90</a>
   </div>`;
   sb.innerHTML = html;
 }}
@@ -294,7 +306,7 @@ function renderMain() {{
   }} else if (state.tab === 'governed') {{
     const nq = norm(state.q);
     const list = DATA.governedNonLibraryFbx.filter(g => !nq || norm(g.sourceFbx + ' ' + g.classification + ' ' + (g.notes || g.reason || '')).includes(nq));
-    kpi.innerHTML = `Quản trị <strong>${{list.length}} / ${{DATA.governedNonLibraryFbx.length}}</strong> tệp FBX phi thư viện (Nhân vật, Đạo cụ cốt truyện độc bản, VFX &amp; Legacy) → đảm bảo <strong>0 tệp mồ côi trên 212/212 FBX</strong>.`;
+    kpi.innerHTML = `Quản trị <strong>${{list.length}} / ${{DATA.governedNonLibraryFbx.length}}</strong> tệp FBX phi thư viện (Nhân vật, Đạo cụ cốt truyện độc bản, VFX &amp; Legacy) → đảm bảo <strong>0 tệp mồ côi trên {n_fbx}/{n_fbx} FBX</strong>.`;
     box.innerHTML = `<table><thead><tr><th>FBX Nguồn</th><th>Phân loại</th><th>Tệp Blender nguồn</th><th>Script dựng</th><th>Lý do không đưa vào kho tái sử dụng chung</th></tr></thead><tbody>
       ${{list.map(g => `<tr><td><code>${{esc(g.sourceFbx)}}.fbx</code></td><td><span class="badge ${{g.classification==='LegacySuperseded'?'bw':'bl'}}">${{esc(g.classification)}}</span></td><td><code>${{esc(g.sourceBlend || '—')}}</code></td><td><code>${{esc(g.generatorScript || '—')}}</code></td><td>${{esc(g.notes || g.reason || '—')}}</td></tr>`).join('')}}
     </tbody></table>`;

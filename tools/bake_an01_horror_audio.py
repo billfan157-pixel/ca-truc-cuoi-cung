@@ -490,9 +490,145 @@ def synth_ch02_overture_resonance() -> np.ndarray:
     return hospital_reverb(y, rt60=1.75, wet=0.62, seed=78) + bed
 
 
+def synth_ledger_pickup_damp() -> np.ndarray:
+    """2.40s: Heavy damp cloth-bound ledger peeling off dusty terrazzo counter + thick archival pages shifting."""
+    dur = 2.40
+    n = int(SR * dur)
+    t = np.arange(n, dtype=np.float64) / SR
+    rng = np.random.default_rng(148)
+    y = np.zeros(n)
+
+    # 1) Subtle cloth sleeve brush + fingertip contact onto damp cloth binding (0.08..0.48s)
+    touch_env = np.clip((t - 0.08) / 0.14, 0.0, 1.0) * np.clip((0.52 - t) / 0.16, 0.0, 1.0)
+    y += fft_bandpass(rng.standard_normal(n), 420.0, 2200.0, order=2) * touch_env * 0.28
+
+    # 2) Damp cover peeling slightly off gritty ceramic/terrazzo counter (0.38..0.98s)
+    peel_env = np.clip((t - 0.36) / 0.18, 0.0, 1.0) * np.clip((1.02 - t) / 0.24, 0.0, 1.0)
+    grit_mod = 0.55 + 0.45 * np.sin(2.0 * np.pi * (17.0 * t + 1.1 * np.sin(2.0 * np.pi * 3.8 * t)))
+    peel = (
+        fft_bandpass(rng.standard_normal(n), 280.0, 1450.0, order=2) * 0.48
+        + fft_bandpass(rng.standard_normal(n), 1600.0, 5200.0, order=2) * 0.22
+    ) * peel_env * grit_mod
+    y += peel
+
+    # 3) Heavy spine creak + thick damp paper settling as Minh tilts book up to read (0.95..2.05s)
+    creak_env = np.clip((t - 0.90) / 0.22, 0.0, 1.0) * np.clip((1.95 - t) / 0.42, 0.0, 1.0)
+    spine = (
+        0.16 * np.sin(2.0 * np.pi * (210.0 + 35.0 * np.sin(2.0 * np.pi * 2.2 * t)) * t)
+        + 0.42 * fft_bandpass(rng.standard_normal(n), 780.0, 3900.0, order=2)
+    ) * creak_env * (0.60 + 0.40 * np.sin(2.0 * np.pi * 6.5 * t))
+    y += spine
+    return hospital_reverb(y, rt60=0.62, wet=0.22, seed=149)
+
+
+def synth_as05_firewall_onset() -> np.ndarray:
+    """5.40s: Restrained clinical AS-05 neurological firewall onset (SFX-EEG 64 Hz + 4.5 Hz theta pulse + ear vacuum, 0 jumpscare)."""
+    dur = 5.40
+    n = int(SR * dur)
+    t = np.arange(n, dtype=np.float64) / SR
+    rng = np.random.default_rng(152)
+
+    # Smooth exponential pressure climb from 0.0s to peak at 4.85s, cleanly clipped as eyelids shut!
+    rise = np.clip(t / 4.65, 0.0, 1.0) ** 1.45
+    tail_cut = np.clip((dur - t) / 0.22, 0.0, 1.0)
+    env = rise * tail_cut
+
+    # Sub-cranial 64 Hz EEG hum + slow 4.5 Hz theta interference beating (non-harsh, warm-dark low end)
+    theta_pulse = 0.72 + 0.28 * np.sin(2.0 * np.pi * (3.6 + 1.8 * rise) * t)
+    f_core = 62.0 + 7.5 * (rise ** 1.3)
+    ph_core = 2.0 * np.pi * np.cumsum(f_core) / SR
+    ph_detune = 2.0 * np.pi * np.cumsum(f_core + 4.5) / SR
+    eeg_sub = (0.58 * np.sin(ph_core) + 0.34 * np.sin(ph_detune) + 0.16 * np.sin(2.0 * ph_core)) * env * theta_pulse
+
+    # Distant clinical EEG/cathode monitor harmonic (1020 Hz, very soft & smooth — AU04 ear-safe!)
+    mon_env = np.clip((t - 0.85) / 2.8, 0.0, 1.0) ** 1.4 * tail_cut
+    mon_f = 1018.0 + 16.0 * np.sin(2.0 * np.pi * 0.45 * t) - 24.0 * (rise ** 2)
+    mon = 0.068 * np.sin(2.0 * np.pi * np.cumsum(mon_f) / SR) * mon_env
+
+    # Muffled inner-ear blood-pressure vacuum rush (narrow low-mid band)
+    vacuum = fft_bandpass(rng.standard_normal(n), 95.0, 420.0, order=3) * (0.28 * env * theta_pulse)
+
+    # Subtle cold condensation shimmer tail around 2.4..4.4s (when mist/handprint glints on glass periphery)
+    mist_env = np.clip((t - 2.30) / 0.55, 0.0, 1.0) * np.clip((4.55 - t) / 0.75, 0.0, 1.0)
+    mist = fft_bandpass(rng.standard_normal(n), 1400.0, 4600.0, order=2) * (0.095 * mist_env)
+
+    return eeg_sub * 0.78 + mon + vacuum + hospital_reverb(mist, rt60=0.90, wet=0.35, seed=153)
+
+
+def synth_ledger_drop_counter_brace() -> np.ndarray:
+    """2.10s: Dropped ledger heavy thud + two desperate palms slapping/bracing counter edge + non-verbal ragged gasp."""
+    dur = 2.10
+    n = int(SR * dur)
+    t = np.arange(n, dtype=np.float64) / SR
+    rng = np.random.default_rng(160)
+    y = np.zeros(n)
+
+    # 1) Ledger slips and drops flat onto counter at t = 0.12s (low woody/paper thump + page slap)
+    i0 = int(0.12 * SR)
+    l0 = min(int(0.42 * SR), n - i0)
+    lt0 = np.arange(l0, dtype=np.float64) / SR
+    book_thud = (
+        0.78 * np.sin(2.0 * np.pi * (118.0 * np.exp(-lt0 * 14.0) + 54.0) * lt0) * np.exp(-lt0 * 12.0)
+        + 0.45 * fft_bandpass(rng.standard_normal(l0), 220.0, 2600.0, order=2) * np.exp(-lt0 * 32.0)
+        + 0.22 * fft_bandpass(rng.standard_normal(l0), 1800.0, 5800.0, order=2) * np.exp(-lt0 * 48.0)
+    )
+    y[i0 : i0 + l0] += book_thud
+
+    # 2) Two palms slap/brace counter edge tightly at t = 0.36s (left) & t = 0.42s (right) + jacket cloth shift
+    for pt, amp, pitch_f in ((0.36, 0.72, 146.0), (0.42, 0.64, 134.0)):
+        ip = int(pt * SR)
+        lp = min(int(0.28 * SR), n - ip)
+        lt = np.arange(lp, dtype=np.float64) / SR
+        palm = (
+            0.70 * np.sin(2.0 * np.pi * (pitch_f * np.exp(-lt * 20.0) + 62.0) * lt) * np.exp(-lt * 19.0)
+            + 0.55 * fft_bandpass(rng.standard_normal(lp), 180.0, 1850.0, order=2) * np.exp(-lt * 44.0)
+            + 0.18 * fft_bandpass(rng.standard_normal(lp), 1600.0, 4200.0, order=2) * np.exp(-lt * 70.0)
+        ) * amp
+        y[ip : ip + lp] += palm
+
+    # 3) Non-verbal shaky breath catch / sharp inhale + heavy exhale as Minh steadies himself (0.58..1.85s)
+    inhale_env = np.clip((t - 0.56) / 0.14, 0.0, 1.0) * np.clip((1.06 - t) / 0.18, 0.0, 1.0)
+    exhale_env = np.clip((t - 1.18) / 0.16, 0.0, 1.0) * np.clip((1.92 - t) / 0.34, 0.0, 1.0)
+    inhale = fft_bandpass(rng.standard_normal(n), 680.0, 2900.0, order=2) * inhale_env * 0.24
+    exhale = (
+        fft_bandpass(rng.standard_normal(n), 380.0, 1750.0, order=2) * 0.20
+        + fft_bandpass(rng.standard_normal(n), 180.0, 520.0, order=2) * 0.14
+    ) * exhale_env
+    # Close muffled chest heartbeat thump right as eyelids close
+    hb = np.zeros(n)
+    for ht, ha in ((0.78, 0.42), (1.12, 0.34)):
+        ih = int(ht * SR)
+        lh = min(int(0.24 * SR), n - ih)
+        lth = np.arange(lh, dtype=np.float64) / SR
+        hb[ih : ih + lh] += ha * np.sin(2.0 * np.pi * (56.0 * np.exp(-lth * 10.0) + 34.0) * lth) * np.exp(-lth * 13.0)
+
+    return hospital_reverb(y, rt60=0.72, wet=0.25, seed=161) + inhale + exhale + hb
+
+
+def synth_pen_set_quiet() -> np.ndarray:
+    """0.85s: Lan calmly setting her ballpoint pen down onto the open duty ledger (deliberate, quiet, non-violent)."""
+    dur = 0.85
+    n = int(SR * dur)
+    rng = np.random.default_rng(170)
+    y = np.zeros(n)
+    # Soft initial barrel touch on paper (0.14s) + tiny gentle settle tick (0.24s)
+    for t0, amp, f0 in ((0.14, 0.82, 1680.0), (0.24, 0.38, 1840.0), (0.31, 0.14, 1960.0)):
+        i0 = int(t0 * SR)
+        bl = min(int(0.11 * SR), n - i0)
+        lt = np.arange(bl, dtype=np.float64) / SR
+        click = (
+            0.52 * np.sin(2.0 * np.pi * f0 * lt) * np.exp(-lt * 115.0)
+            + 0.36 * np.sin(2.0 * np.pi * (f0 * 1.92) * lt) * np.exp(-lt * 150.0)
+            + 0.45 * fft_bandpass(rng.standard_normal(bl), 900.0, 5800.0, order=2) * np.exp(-lt * 130.0)
+            + 0.25 * np.sin(2.0 * np.pi * 240.0 * lt) * np.exp(-lt * 45.0)
+        ) * amp
+        y[i0 : i0 + bl] += click
+    return hospital_reverb(y, rt60=0.58, wet=0.26, seed=171)
+
+
 def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    print("Synthesizing 10 AN01 Director's Cut v3.0 48 kHz horror audio stems...")
+    print("Synthesizing 14 AN01 AAA 48 kHz horror audio stems (v3.0 + DEC-V48-AN01-AAA-01)...")
     write_wav("AN01_HorrorDreadRiser.wav", synth_dread_riser(), peak_db=-4.0)
     write_wav("AN01_ImpossiblePhoneRing.wav", synth_impossible_phone_ring(), peak_db=-3.4)
     write_wav("AN01_ClockReverseSnap.wav", synth_clock_reverse_snap(), peak_db=-3.4)
@@ -503,7 +639,11 @@ def main() -> None:
     write_wav("AN01_PenDropDesk.wav", synth_pen_drop_desk(), peak_db=-3.6)
     write_wav("AN01_OuterGateSlamLock.wav", synth_outer_gate_slam_lock(), peak_db=-3.3)
     write_wav("AN01_PhantomNibScratch.wav", synth_phantom_nib_scratch(), peak_db=-3.5)
-    print("Done: 10/10 48 kHz stems generated cleanly.")
+    write_wav("AN01_LedgerPickupDamp.wav", synth_ledger_pickup_damp(), peak_db=-4.0)
+    write_wav("AN01_As05FirewallOnset.wav", synth_as05_firewall_onset(), peak_db=-4.2)
+    write_wav("AN01_LedgerDropCounterBrace.wav", synth_ledger_drop_counter_brace(), peak_db=-3.6)
+    write_wav("AN01_PenSetQuiet.wav", synth_pen_set_quiet(), peak_db=-4.4)
+    print("Done: 14/14 48 kHz stems generated cleanly.")
 
 
 if __name__ == "__main__":

@@ -529,6 +529,13 @@ def synth_thunder_roll(variant: int) -> np.ndarray:
 
 
 def main() -> None:
+    """Delegate directly to the calibrated ITU-R BS.1770-4 physical-modeling audio engine (DEC-AUDIO-AAA-02)."""
+    import master_aaa_audio_overhaul
+
+    master_aaa_audio_overhaul.main()
+
+
+def _legacy_main_disabled() -> None:
     # A. Upgrade ALL legacy <48 kHz WAVs across Art/Audio and Resources/CTCC!
     upgraded = 0
     for folder in (AUDIO_DIR, RES_DIR):

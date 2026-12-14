@@ -31,6 +31,16 @@ OUT_SRC_DIR = ROOT / "ArtSource" / "Animation" / "LipSync"
 EVIDENCE_DIR = ROOT / "output" / "m2c"
 
 FPS = 30.0
+# Vowel nuclei (seconds) in the three recorded AN01 takes. A replacement WAV
+# falls back to acoustic alignment until its own performance is authored.
+RECEPTION_NUCLEI = {
+    "ec645b2ffa3c0f84fc705f7ccaac4a8efbf74e57b434a8b8bb8022105a4b6cdd":
+        ((.06, .31, .53, .81),),
+    "aad8169c8a94574b1fd4db61b81e6f3e3af2ef054aa5f11970507e270f89628d":
+        ((.06, .31, .53, .70, .95, 1.15, 1.39, 1.56, 1.83), (2.68, 2.84, 3.08, 3.37)),
+    "3ab9e17cf7f2608ad103cfc14a7f3f4bb8c32530de4e91096a6ab7b33c72b028":
+        ((.28, .55, .75, .97, 1.12), (1.68, 1.87, 2.09, 2.34)),
+}
 VISEME_KEYS = ["PP", "FF", "TH", "CH", "AA", "EE", "IH", "OH", "OO", "UH", "MM"]
 
 # Vietnamese vowel base map (preserving vowel quality while stripping the 6 lexical tones)
@@ -291,6 +301,8 @@ def align_line(line_id: str, speaker: str, text: str, wav_path: Path):
     """Align Vietnamese phrase & syllable visemes to actual acoustic energy spans in WAV."""
     sig, sr = read_wav_mono(wav_path)
     segs, rms_s, _zcr, dur = extract_speech_segments(sig, sr)
+    audio_hash = hashlib.sha256(wav_path.read_bytes()).hexdigest()
+    nuclei = RECEPTION_NUCLEI.get(audio_hash)
     loud_reference = max(0.03, float(np.percentile(rms_s, 80)))
 
     expanded = expand_numbers(text)
@@ -331,6 +343,14 @@ def align_line(line_id: str, speaker: str, text: str, wav_path: Path):
     breath = np.zeros(n_out, dtype=np.float32)
 
     aligned_debug = []
+    if nuclei:
+        words = [w for clause in clause_words for w in clause]
+        if sum(map(len, nuclei)) != len(words) or len(nuclei) != len(segs):
+            raise ValueError(f"{line_id}: spoken syllables or breath groups changed")
+        pairs = []
+        for segment, centers in zip(segs, nuclei):
+            pairs.append((segment, words[:len(centers)]))
+            words = words[len(centers):]
 
     for seg_idx, ((t0, t1), words) in enumerate(pairs):
         # Pre-phrase gentle inhale breath 0.22s before clause starts
@@ -359,6 +379,10 @@ def align_line(line_id: str, speaker: str, text: str, wav_path: Path):
         for wi, w in enumerate(words):
             st0 = float(np.interp(w_cdf[wi], cdf, times_slice))
             st1 = float(np.interp(w_cdf[wi + 1], cdf, times_slice))
+            if nuclei:
+                centers = nuclei[seg_idx]
+                st0 = t0 if wi == 0 else .5 * (centers[wi-1] + centers[wi])
+                st1 = t1 if wi+1 == len(centers) else .5 * (centers[wi] + centers[wi+1])
             if st1 <= st0 + 0.02:
                 st1 = min(dur, st0 + 0.04)
             events, emph = syllable_to_events(w)
@@ -386,6 +410,8 @@ def align_line(line_id: str, speaker: str, text: str, wav_path: Path):
                 f_start = max(0, int((et0 - lead) * FPS))
                 f_end = min(n_out, int((et1 + tail) * FPS) + 1)
                 center = 0.5 * (et0 + et1)
+                if nuclei and ev["v"] in ("OH", "OO", "FF"):
+                    center -= .027  # lip protrusion/contact can precede the acoustic peak
                 half_w = max(0.032, 0.55 * (et1 - et0) + 0.025)
                 for fi in range(f_start, f_end):
                     ft = fi / FPS
@@ -409,7 +435,8 @@ def align_line(line_id: str, speaker: str, text: str, wav_path: Path):
     smooth_k = np.array([0.16, 0.24, 0.30, 0.20, 0.10], dtype=np.float32)
     smooth_k /= smooth_k.sum()
     for k in VISEME_KEYS:
-        vis[k] = np.clip(np.convolve(vis[k], smooth_k, mode="same"), 0.0, 1.0)
+        kernel = [.15, .70, .15] if nuclei and k in ("PP", "FF", "MM") else smooth_k
+        vis[k] = np.clip(np.convolve(vis[k], kernel, mode="same"), 0.0, 1.0)
     jaw = np.clip(np.convolve(jaw, smooth_k, mode="same"), 0.0, 0.85)
     # Re-enforce crisp bilabial closures (PP suppresses jaw & open vowels!)
     pp_mask = np.clip((np.maximum(vis["PP"], vis["MM"]) - 0.28) * 1.8, 0.0, 1.0)
@@ -456,8 +483,8 @@ def align_line(line_id: str, speaker: str, text: str, wav_path: Path):
         "text": text,
         "duration": round(dur, 3),
         "fps": int(FPS),
-        "method": "vietnamese_g2p_acoustic_envelope_heuristic",
-        "audioSha256": hashlib.sha256(wav_path.read_bytes()).hexdigest(),
+        "method": "authored_vowel_nuclei_acoustic_g2p" if nuclei else "vietnamese_g2p_acoustic_envelope_heuristic",
+        "audioSha256": audio_hash,
         "frames": frames,
     }
     return track, sig, sr, aligned_debug
@@ -534,7 +561,10 @@ def main(evidence_dir=EVIDENCE_DIR, lines=None):
     raw = json.loads(DIALOGUE_JSON.read_text(encoding="utf-8"))
     entries = {e["id"]: e for e in raw["entries"]}
     def clean_quote(eid, n=1):
-        txt = entries[eid]["copy"]
+        entry = entries[eid]
+        if entry.get("runtimeCopy"):
+            return entry["runtimeCopy"].strip()
+        txt = entry["copy"]
         m = re.findall(r"“([^”]+)”", txt)
         return m[n - 1].strip() if (m and n <= len(m)) else txt.strip()
 

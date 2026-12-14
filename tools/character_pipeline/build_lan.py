@@ -23,6 +23,7 @@ from mathutils.bvhtree import BVHTree
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import dh_core as DH
+import lan_reception_surface
 import retarget_cmu as RC
 
 from bl_ext.blender_org.mpfb.services.assetservice import AssetService
@@ -1476,7 +1477,8 @@ def build_lan():
     build_lan_animations(rig)
 
     # 11. Save editable .blend source & export Unity FBX
-    DH.save_and_export_character("CTCC_CHR_Lan", rig, lod0_meshes, lod1_meshes, lod2_meshes)
+    lan_reception_surface.apply_surface()
+    DH.save_and_export_character("CTCC_CHR_Lan", rig, lod0_meshes, lod1_meshes, lod2_meshes, colors_type="LINEAR")
 
 
 if __name__ == "__main__":
