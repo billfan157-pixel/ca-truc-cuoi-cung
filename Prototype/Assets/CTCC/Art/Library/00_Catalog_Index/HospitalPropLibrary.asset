@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dddf984278f751e46bbd8a549f6cc32a, type: 3}
   m_Name: HospitalPropLibrary
   m_EditorClassIdentifier: Assembly-CSharp::CTCC.HospitalPropLibraryAsset
-  schemaVersion: 2.0.0
-  decisionRef: DEC-WORLD-08
+  schemaVersion: 2.4.0
+  decisionRef: DEC-WORLD-08 / DEC-WORLD-09 / DEC-WORLD-11 / DEC-WORLD-12 / DEC-WORLD-13
   entries:
   - libId: LIB-WARD-001
     categoryCode: LIB-WARD
@@ -635,6 +635,228 @@ MonoBehaviour:
     - R74
     license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
     notes: 
+  - libId: LIB-WARD-021
+    categoryCode: LIB-WARD
+    categoryFolder: 01_Ward_Furniture
+    subFamilyCode: 01C
+    subFamilyFolder: 01C_IV_Curtains_And_Charts
+    subFamilyViName: "Truy\u1EC1n d\u1ECBch, R\xE8m & Gi\xE1 b\u1EC7nh \xE1n"
+    viName: "B\u1EA3ng k\u1EB9p phi\u1EBFu theo d\xF5i m\u1EA1ch \u2013 nhi\u1EC7t
+      \u2013 huy\u1EBFt \xE1p ch\xE2n gi\u01B0\u1EDDng"
+    enName: Foot-of-Bed Patient Vitals & Fever Chart Clipboard
+    era: 1987-2005
+    sourceFbx: CTCC_REAL_MainBlockInfra
+    subPart: BedheadVitalsChartBoard
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockInfra.blend
+    generatorScript: tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py
+    prefabPath: Assets/CTCC/Art/Library/01_Ward_Furniture/01C_IV_Curtains_And_Charts/LIB-WARD-021_BedheadVitalsChartBoard.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-WARD-021.png
+    prefab: {fileID: 8695074064875364341, guid: 8f700422ed33b5b41940b6b348c867f8, type: 3}
+    mountType: 1
+    defaultLayer: 1
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.28, y: 0.3845767, z: 0.08800004}
+    triangleCount: 402
+    roomTypes:
+    - Ward
+    - ER_Obs
+    researchRefs:
+    - R96
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "Phi\u1EBFu m\u1EA1ch\u2013nhi\u1EC7t\u2013huy\u1EBFt \xE1p m\u1EABu BYT
+      Q\u0110 1895/1997 (\u1EA9n danh, 0 spoiler), treo \u1EDF \u0111\u1EA7u/ch\xE2n
+      gi\u01B0\u1EDDng l\u1EDBp B."
+  - libId: LIB-WARD-022
+    categoryCode: LIB-WARD
+    categoryFolder: 01_Ward_Furniture
+    subFamilyCode: 01C
+    subFamilyFolder: 01C_IV_Curtains_And_Charts
+    subFamilyViName: "Truy\u1EC1n d\u1ECBch, R\xE8m & Gi\xE1 b\u1EC7nh \xE1n"
+    viName: "Khung c\u1ECDc m\xE0n inox 4 g\xF3c & m\xE0n tuyn tr\u1EAFng b\u1EC7nh
+      vi\u1EC7n VN 2005"
+    enName: 4-Post Stainless Mosquito-Net Frame & Tucked White Tulle Canopy
+    era: 1987-2005
+    sourceFbx: CTCC_REAL_VN2005WardLife
+    subPart: MosquitoNetBedCanopy
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_VN2005WardLife.blend
+    generatorScript: tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py
+    prefabPath: Assets/CTCC/Art/Library/01_Ward_Furniture/01C_IV_Curtains_And_Charts/LIB-WARD-022_MosquitoNetBedCanopy.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-WARD-022.png
+    prefab: {fileID: 2840416260803487193, guid: ee83e8c02dc621b4a8d6a7e36a0a8685, type: 3}
+    mountType: 0
+    defaultLayer: 1
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 1.0038755, y: 1.564, z: 2.066}
+    triangleCount: 2028
+    roomTypes:
+    - Ward
+    researchRefs:
+    - R107
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "\u0110\u1EB7c tr\u01B0ng b\u1EAFt bu\u1ED9c c\u1EE7a gi\u01B0\u1EDDng
+      b\u1EC7nh n\u1ED9i tr\xFA c\xF4ng l\u1EADp Vi\u1EC7t Nam 2005 ph\xF2ng ch\u1ED1ng
+      s\u1ED1t xu\u1EA5t huy\u1EBFt/s\u1ED1t r\xE9t."
+  - libId: LIB-WARD-023
+    categoryCode: LIB-WARD
+    categoryFolder: 01_Ward_Furniture
+    subFamilyCode: 01D
+    subFamilyFolder: 01D_Patient_Life_And_Care
+    subFamilyViName: "\u0110\u1EDDi s\u1ED1ng b\u1EC7nh nh\xE2n & Th\u0103m nu\xF4i"
+    viName: "Chi\u1EBFu c\xF3i vi\u1EC1n \u0111\u1ECF, g\u1ED1i k\u1EBB s\u1ECDc
+      xanh tr\u1EAFng & ch\u0103n n\u1ED9i tr\xFA VN 2005"
+    enName: Red-Bordered Woven Sedge Mat, Striped Pillow & Hospital Blanket
+    era: 1987-2005
+    sourceFbx: CTCC_REAL_VN2005WardLife
+    subPart: SedgeMatAndBlanketSet
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_VN2005WardLife.blend
+    generatorScript: tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py
+    prefabPath: Assets/CTCC/Art/Library/01_Ward_Furniture/01D_Patient_Life_And_Care/LIB-WARD-023_SedgeMatAndBlanketSet.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-WARD-023.png
+    prefab: {fileID: 6552081996364620123, guid: f25375d7c858be849a2db5e9346ca935, type: 3}
+    mountType: 3
+    defaultLayer: 1
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.83, y: 0.13400021, z: 1.8399999}
+    triangleCount: 514
+    roomTypes:
+    - Ward
+    researchRefs:
+    - R107
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "Tr\u1EA3i tr\xEAn m\u1EB7t \u0111\u1EC7m cao \u0111\u1ED9 +0,65 m c\u1EE7a
+      gi\u01B0\u1EDDng b\u1EC7nh n\u1ED9i tr\xFA L\u1EDBp B."
+  - libId: LIB-WARD-024
+    categoryCode: LIB-WARD
+    categoryFolder: 01_Ward_Furniture
+    subFamilyCode: 01D
+    subFamilyFolder: 01D_Patient_Life_And_Care
+    subFamilyViName: "\u0110\u1EDDi s\u1ED1ng b\u1EC7nh nh\xE2n & Th\u0103m nu\xF4i"
+    viName: "Ph\xEDch n\u01B0\u1EDBc v\u1ECF s\u1EAFt hoa v\u0103n 2L, c\u1EB7p l\u1ED3ng
+      inox 3 t\u1EA7ng & r\u1ED5 cam s\u1EEFa \u0111\u1EB7c"
+    enName: Floral 2L Vacuum Thermos, 3-Tier Stainless Tiffin & Care Basket
+    era: 1987-2005
+    sourceFbx: CTCC_REAL_VN2005WardLife
+    subPart: VietnameseThermosAndTiffin
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_VN2005WardLife.blend
+    generatorScript: tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py
+    prefabPath: Assets/CTCC/Art/Library/01_Ward_Furniture/01D_Patient_Life_And_Care/LIB-WARD-024_VietnameseThermosAndTiffin.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-WARD-024.png
+    prefab: {fileID: 3290655022398555753, guid: 11126ef5f56ccae4fb79eb4698726df6, type: 3}
+    mountType: 3
+    defaultLayer: 1
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.4895, y: 0.374, z: 0.297}
+    triangleCount: 2122
+    roomTypes:
+    - Ward
+    - NurseStation
+    - DoctorOffice
+    researchRefs:
+    - R107
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "B\u1ED9 v\u1EADt d\u1EE5ng th\u0103m nu\xF4i \u0111\u1EB7c tr\u01B0ng
+      b\u1EC7nh vi\u1EC7n Vi\u1EC7t Nam 2005 (AR03 100% phi th\u01B0\u01A1ng hi\u1EC7u
+      th\u1EADt)."
+  - libId: LIB-WARD-025
+    categoryCode: LIB-WARD
+    categoryFolder: 01_Ward_Furniture
+    subFamilyCode: 01D
+    subFamilyFolder: 01D_Patient_Life_And_Care
+    subFamilyViName: "\u0110\u1EDDi s\u1ED1ng b\u1EC7nh nh\xE2n & Th\u0103m nu\xF4i"
+    viName: "Gh\u1EBF nh\u1EF1a \u0111\xFAc 4 ch\xE2n xanh \u2013 \u0111\u1ECF Vi\u1EC7t
+      Nam x\u1EBFp ch\u1ED3ng"
+    enName: Stacked Vietnamese Blue & Red Molded Plastic Caregiver Stools
+    era: 1995-2005
+    sourceFbx: CTCC_REAL_VN2005WardLife
+    subPart: PlasticStoolStackVN
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_VN2005WardLife.blend
+    generatorScript: tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py
+    prefabPath: Assets/CTCC/Art/Library/01_Ward_Furniture/01D_Patient_Life_And_Care/LIB-WARD-025_PlasticStoolStackVN.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-WARD-025.png
+    prefab: {fileID: 999538970811771974, guid: f42c580a4b532d84daac0f8daa869c0f, type: 3}
+    mountType: 0
+    defaultLayer: 1
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.7017727, y: 0.57268745, z: 0.37177274}
+    triangleCount: 2280
+    roomTypes:
+    - Ward
+    - Reception
+    - Courtyard
+    researchRefs:
+    - R107
+    - R109
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "D\xF9ng cho ng\u01B0\u1EDDi nh\xE0 ng\u1ED3i ch\u0103m b\u1EC7nh t\u1EA1i
+      bu\u1ED3ng b\u1EC7nh v\xE0 qu\u1EA7y n\u01B0\u1EDBc s\xF4i c\u0103ng-tin s\xE2n
+      vi\u1EC7n."
+  - libId: LIB-WARD-026
+    categoryCode: LIB-WARD
+    categoryFolder: 01_Ward_Furniture
+    subFamilyCode: 01D
+    subFamilyFolder: 01D_Patient_Life_And_Care
+    subFamilyViName: "\u0110\u1EDDi s\u1ED1ng b\u1EC7nh nh\xE2n & Th\u0103m nu\xF4i"
+    viName: "Gi\u01B0\u1EDDng x\u1EBFp v\u1EA3i s\u1ECDc xanh\u2013tr\u1EAFng c\u1EE7a
+      ng\u01B0\u1EDDi nh\xE0 ch\u0103m b\u1EC7nh & ch\u1EADu nh\u1EF1a"
+    enName: Folded Striped Caregiver Cot & Plastic Washbasin
+    era: 1995-2005
+    sourceFbx: CTCC_REAL_VN2005WardLife
+    subPart: FoldingCaregiverCot
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_VN2005WardLife.blend
+    generatorScript: tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py
+    prefabPath: Assets/CTCC/Art/Library/01_Ward_Furniture/01D_Patient_Life_And_Care/LIB-WARD-026_FoldingCaregiverCot.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-WARD-026.png
+    prefab: {fileID: 2702461301303827116, guid: d9500f4ef59d5284192aaa39cde64e4e, type: 3}
+    mountType: 0
+    defaultLayer: 1
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 1.1193148, y: 1.0416679, z: 0.43713078}
+    triangleCount: 816
+    roomTypes:
+    - Ward
+    researchRefs:
+    - R107
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "G\u1EA5p d\u1EF1ng g\u1ECDn s\xE1t g\u1EA7m gi\u01B0\u1EDDng ho\u1EB7c
+      g\xF3c t\u01B0\u1EDDng bu\u1ED3ng b\u1EC7nh \u1EDF L\u1EDBp B."
+  - libId: LIB-WARD-027
+    categoryCode: LIB-WARD
+    categoryFolder: 01_Ward_Furniture
+    subFamilyCode: 01D
+    subFamilyFolder: 01D_Patient_Life_And_Care
+    subFamilyViName: "\u0110\u1EDDi s\u1ED1ng b\u1EC7nh nh\xE2n & Th\u0103m nu\xF4i"
+    viName: "D\xE2y ph\u01A1i qu\u1EA7n \xE1o b\u1EC7nh nh\xE2n k\u1EBB s\u1ECDc,
+      kh\u0103n m\u1EB7t & x\xF4 ch\u1EADu ban c\xF4ng"
+    enName: Inpatient Balcony Clothesline w/ Striped Pajamas & Towels
+    era: 1990-2005
+    sourceFbx: CTCC_REAL_VN2005WardLife
+    subPart: BalconyClotheslineLaundry
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_VN2005WardLife.blend
+    generatorScript: tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py
+    prefabPath: Assets/CTCC/Art/Library/01_Ward_Furniture/01D_Patient_Life_And_Care/LIB-WARD-027_BalconyClotheslineLaundry.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-WARD-027.png
+    prefab: {fileID: 2247129605661420440, guid: c8c76673d81eea74aab81410749a9fcd, type: 3}
+    mountType: 0
+    defaultLayer: 1
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 2.7266297, y: 1.5599998, z: 0.38604483}
+    triangleCount: 2084
+    roomTypes:
+    - Ward
+    - Courtyard
+    researchRefs:
+    - R107
+    - R109
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "H\xECnh \u1EA3nh \u0111\u1EB7c tr\u01B0ng l\xF4-gia ban c\xF4ng d\xE3y
+      n\u1ED9i tr\xFA Kh\u1ED1i K-C 2005."
   - libId: LIB-CLIN-001
     categoryCode: LIB-CLIN
     categoryFolder: 02_Clinical_Equipment
@@ -1596,6 +1818,208 @@ MonoBehaviour:
     - R80
     license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
     notes: 
+  - libId: LIB-CLIN-031
+    categoryCode: LIB-CLIN
+    categoryFolder: 02_Clinical_Equipment
+    subFamilyCode: 02D
+    subFamilyFolder: 02D_Treatment_And_Sterilization
+    subFamilyViName: "Ti\xEAm truy\u1EC1n, Th\u1EE7 thu\u1EADt & Ti\u1EC7t khu\u1EA9n"
+    viName: "B\u1EA3ng trung t\xE2m g\u1ECDi \u0111i\u1EC1u d\u01B0\u1EE1ng 16 bu\u1ED3ng
+      (Nurse Call Master)"
+    enName: 16-Ward Central Nurse Call Master Station Panel
+    era: 1987-2005
+    sourceFbx: CTCC_REAL_MainBlockClinical
+    subPart: NurseCallMasterPanel
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockClinical.blend
+    generatorScript: tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py
+    prefabPath: Assets/CTCC/Art/Library/02_Clinical_Equipment/02D_Treatment_And_Sterilization/LIB-CLIN-031_NurseCallMasterPanel.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-CLIN-031.png
+    prefab: {fileID: 8375882325188380116, guid: f926eef49f0531a448d3150831598924, type: 3}
+    mountType: 1
+    defaultLayer: 0
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.54229796, y: 0.7849009, z: 0.0850001}
+    triangleCount: 602
+    roomTypes:
+    - NurseStation
+    researchRefs:
+    - R95
+    - R98
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "\u0110\u1EE7 16 \u0111\xE8n b\xE1o P.101\u2013P.207, n\xFAt t\u1EAFt
+      chu\xF4ng, \u0111\xE8n c\u1EA5p c\u1EE9u \u0111\u1ECF v\xE0 loa intercom chu\u1EA9n
+      TCVN 9213."
+  - libId: LIB-CLIN-032
+    categoryCode: LIB-CLIN
+    categoryFolder: 02_Clinical_Equipment
+    subFamilyCode: 02E
+    subFamilyFolder: 02E_Laboratory_And_Pharmacy
+    subFamilyViName: "X\xE9t nghi\u1EC7m & D\u01B0\u1EE3c ph\u1EA9m"
+    viName: "T\u1EE7 thu\u1ED1c tr\u1EF1c khoa 2 t\u1EA7ng k\xEDnh k\xE8m h\u1ED9c
+      kh\xF3a \u0111\xF4i \u0110\u1ED9c A\u2013B / H\u01B0\u1EDBng th\u1EA7n"
+    enName: Standing Ward Duty Medicine Cupboard w/ Double-Locked Poison A-B Box
+    era: 1987-2005
+    sourceFbx: CTCC_REAL_MainBlockClinical
+    subPart: WardMedicineCupboard
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockClinical.blend
+    generatorScript: tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py
+    prefabPath: Assets/CTCC/Art/Library/02_Clinical_Equipment/02E_Laboratory_And_Pharmacy/LIB-CLIN-032_WardMedicineCupboard.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-CLIN-032.png
+    prefab: {fileID: 4761047344456089158, guid: ddfc25fb9ef00a546ae6ec6ec29e6386, type: 3}
+    mountType: 0
+    defaultLayer: 0
+    colliderPolicy: SolidBox
+    recommendedClearanceM: 0.8
+    measuredSizeMeters: {x: 1, y: 1.8199999, z: 0.4650002}
+    triangleCount: 3788
+    roomTypes:
+    - NurseStation
+    - InjectionRoom
+    - Surgery
+    - Clinic
+    researchRefs:
+    - R96
+    - R97
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "Tu\xE2n th\u1EE7 Q\u0110 1895/1997/Q\u0110-BYT: t\u1EA7ng tr\xEAn k\xEDnh
+      x\u1EBFp khay \u1ED1ng ti\xEAm/d\u1ECBch truy\u1EC1n, t\u1EA7ng d\u01B0\u1EDBi
+      kho\xE1 \u0111\xF4i thu\u1ED1c \u0110\u1ED9c A\u2013B & h\u1ED9p ch\u1ED1ng
+      s\u1ED1c."
+  - libId: LIB-CLIN-033
+    categoryCode: LIB-CLIN
+    categoryFolder: 02_Clinical_Equipment
+    subFamilyCode: 02D
+    subFamilyFolder: 02D_Treatment_And_Sterilization
+    subFamilyViName: "Ti\xEAm truy\u1EC1n, Th\u1EE7 thu\u1EADt & Ti\u1EC7t khu\u1EA9n"
+    viName: "Gh\u1EBF ti\xEAm \u2013 l\u1EA5y m\xE1u t\u0129nh m\u1EA1ch c\xF3 hai
+      tay t\u1EF3 inox b\u1ECDc simili"
+    enName: Phlebotomy & IV Injection Chair w/ Dual Armrests
+    era: 1987-2005
+    sourceFbx: CTCC_REAL_MainBlockClinical
+    subPart: PhlebotomyInjectionChair
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockClinical.blend
+    generatorScript: tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py
+    prefabPath: Assets/CTCC/Art/Library/02_Clinical_Equipment/02D_Treatment_And_Sterilization/LIB-CLIN-033_PhlebotomyInjectionChair.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-CLIN-033.png
+    prefab: {fileID: 7178761296013239432, guid: 5872c634e15e66446b41f4e3d7dd4347, type: 3}
+    mountType: 0
+    defaultLayer: 0
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.7699999, y: 0.93104756, z: 0.6751995}
+    triangleCount: 1044
+    roomTypes:
+    - InjectionRoom
+    - Clinic
+    - Lab
+    researchRefs:
+    - R95
+    - R96
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "Trang b\u1ECB ti\xEAu chu\u1EA9n ph\xF2ng ti\xEAm \u2013 truy\u1EC1n
+      \u2013 thay b\u0103ng n\u1ED9i tr\xFA (TCVN 4470:2012)."
+  - libId: LIB-CLIN-034
+    categoryCode: LIB-CLIN
+    categoryFolder: 02_Clinical_Equipment
+    subFamilyCode: 02A
+    subFamilyFolder: 02A_Radiology_And_Darkroom
+    subFamilyViName: "Ch\u1EA9n \u0111o\xE1n h\xECnh \u1EA3nh & Bu\u1ED3ng t\u1ED1i"
+    viName: "H\u1ED9p \u0111\xE8n \u0111\u1ECDc phim X-Quang 4 khoang g\u1EAFn t\u01B0\u1EDDng
+      ph\xF2ng giao ban"
+    enName: 4-Bay Wall-Mounted Clinical Briefing X-Ray Viewbox
+    era: 1987-2005
+    sourceFbx: CTCC_REAL_MainBlockClinical
+    subPart: FourBayXRayViewbox
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockClinical.blend
+    generatorScript: tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py
+    prefabPath: Assets/CTCC/Art/Library/02_Clinical_Equipment/02A_Radiology_And_Darkroom/LIB-CLIN-034_FourBayXRayViewbox.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-CLIN-034.png
+    prefab: {fileID: 4308323954187736757, guid: 2cd2b2ea7ea0f2246b0ebf5a9ddb74f9, type: 3}
+    mountType: 1
+    defaultLayer: 0
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 1.54, y: 0.55999994, z: 0.13800004}
+    triangleCount: 1300
+    roomTypes:
+    - BriefingHall
+    - DoctorOffice
+    - XRay
+    researchRefs:
+    - R96
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "K\u1EB9p 4 phim X-Quang ph\u1ED5i & ch\u1EA5n th\u01B0\u01A1ng chi\u1EBFu
+      s\xE1ng n\u1EC1n ph\u1EE5c v\u1EE5 giao ban chuy\xEAn m\xF4n s\xE1ng."
+  - libId: LIB-CLIN-035
+    categoryCode: LIB-CLIN
+    categoryFolder: 02_Clinical_Equipment
+    subFamilyCode: 02C
+    subFamilyFolder: 02C_Outpatient_And_Diagnostics
+    subFamilyViName: "Ph\xF2ng kh\xE1m ngo\u1EA1i tr\xFA & Ch\u1EA9n \u0111o\xE1n"
+    viName: "Gh\u1EBF \u0111\xF4n tr\xF2n inox xoay ph\xF2ng kh\xE1m b\xE1c s\u0129
+      (chu\u1EA9n VN 2005)"
+    enName: Round Stainless Steel Doctor Examination Stool
+    era: 1995-2005
+    sourceFbx: CTCC_REAL_VN2005ClinicalOffice
+    subPart: StainlessDoctorStool
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_VN2005ClinicalOffice.blend
+    generatorScript: tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py
+    prefabPath: Assets/CTCC/Art/Library/02_Clinical_Equipment/02C_Outpatient_And_Diagnostics/LIB-CLIN-035_StainlessDoctorStool.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-CLIN-035.png
+    prefab: {fileID: 5871712675361027364, guid: 3ada3a4065855d443a0b362df5344868, type: 3}
+    mountType: 0
+    defaultLayer: 0
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.33388922, y: 0.512, z: 0.33600003}
+    triangleCount: 788
+    roomTypes:
+    - Clinic
+    - InjectionRoom
+    - ER_Trauma
+    - Lab
+    researchRefs:
+    - R108
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "Gh\u1EBF \u0111\xF4n m\u1EB7t inox tr\xF2n 4 ch\xE2n c\xF3 v\xF2ng k\xEA
+      ch\xE2n \u0111\u1EB7c tr\u01B0ng ph\xF2ng kh\xE1m v\xE0 ph\xF2ng ti\xEAm Vi\u1EC7t
+      Nam."
+  - libId: LIB-CLIN-036
+    categoryCode: LIB-CLIN
+    categoryFolder: 02_Clinical_Equipment
+    subFamilyCode: 02E
+    subFamilyFolder: 02E_Laboratory_And_Pharmacy
+    subFamilyViName: "X\xE9t nghi\u1EC7m & D\u01B0\u1EE3c ph\u1EA9m"
+    viName: "T\u1EE7 thu\u1ED1c k\xEDnh g\u1ED7 s\u01A1n xanh b\u1EA1c h\xE0 ki\u1EC3u
+      b\u1EC7nh vi\u1EC7n Vi\u1EC7t Nam 2005"
+    enName: Vietnamese Mint-Painted Wood & Glass Medicine Cabinet
+    era: 1987-2005
+    sourceFbx: CTCC_REAL_VN2005ClinicalOffice
+    subPart: VietnameseWoodMedicineCabinet
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_VN2005ClinicalOffice.blend
+    generatorScript: tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py
+    prefabPath: Assets/CTCC/Art/Library/02_Clinical_Equipment/02E_Laboratory_And_Pharmacy/LIB-CLIN-036_VietnameseWoodMedicineCabinet.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-CLIN-036.png
+    prefab: {fileID: 4082388493949641342, guid: dd81e6b0d86d7bd4a9bf6c620d9c9e89, type: 3}
+    mountType: 0
+    defaultLayer: 0
+    colliderPolicy: SolidBox
+    recommendedClearanceM: 0.8
+    measuredSizeMeters: {x: 0.9, y: 1.6824999, z: 0.44600016}
+    triangleCount: 3196
+    roomTypes:
+    - Clinic
+    - NurseStation
+    - Pharmacy
+    - InjectionRoom
+    - ER_Trauma
+    researchRefs:
+    - R108
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "T\u1EE7 2 t\u1EA7ng c\xE1nh k\xEDnh chia \xF4 tr\xEAn, ng\u0103n g\u1ED7
+      s\u01A1n b\u1EA1c h\xE0 d\u01B0\u1EDBi x\u1EBFp \u0111\u1EA7y chai l\u1ECD
+      thu\u1ED1c m\xE0u h\u1ED5 ph\xE1ch."
   - libId: LIB-HYGN-001
     categoryCode: LIB-HYGN
     categoryFolder: 03_Hygiene_Sanitation
@@ -2073,6 +2497,171 @@ MonoBehaviour:
     - R79
     license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
     notes: 
+  - libId: LIB-HYGN-016
+    categoryCode: LIB-HYGN
+    categoryFolder: 03_Hygiene_Sanitation
+    subFamilyCode: 03B
+    subFamilyFolder: 03B_Medical_Waste_And_Linen
+    subFamilyViName: "Ph\xE2n lo\u1EA1i r\xE1c y t\u1EBF & \u0110\u1ED3 v\u1EA3i
+      b\u1EA9n"
+    viName: "Ch\u1EADu \u0111\u1ED5 & r\u1EEDa b\xF4 v\u1ECBt inox (Sluice Hopper)
+      k\xE8m v\xF2i x\u1ECBt \xE1p l\u1EF1c"
+    enName: Stainless Clinical Sluice Hopper & Bedpan Pressure Spray Unit
+    era: 1987-2005
+    sourceFbx: CTCC_REAL_MainBlockClinical
+    subPart: SluiceHopperUnit
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockClinical.blend
+    generatorScript: tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py
+    prefabPath: Assets/CTCC/Art/Library/03_Hygiene_Sanitation/03B_Medical_Waste_And_Linen/LIB-HYGN-016_SluiceHopperUnit.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-HYGN-016.png
+    prefab: {fileID: 599652235532546742, guid: f344a68599d54ee4db2e18d00d892574, type: 3}
+    mountType: 0
+    defaultLayer: 0
+    colliderPolicy: SolidBox
+    recommendedClearanceM: 0.9
+    measuredSizeMeters: {x: 0.64, y: 1.7199999, z: 0.5600001}
+    triangleCount: 1186
+    roomTypes:
+    - SluiceUtility
+    researchRefs:
+    - R95
+    - R99
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "Thi\u1EBFt b\u1ECB c\u1ED1t l\xF5i Ph\xF2ng \u0110\u1ED3 b\u1EA9n (Sluice
+      Room) chu\u1EA9n TCVN 4470:2012 & TT 18/2009/TT-BYT."
+  - libId: LIB-HYGN-017
+    categoryCode: LIB-HYGN
+    categoryFolder: 03_Hygiene_Sanitation
+    subFamilyCode: 03B
+    subFamilyFolder: 03B_Medical_Waste_And_Linen
+    subFamilyViName: "Ph\xE2n lo\u1EA1i r\xE1c y t\u1EBF & \u0110\u1ED3 v\u1EA3i
+      b\u1EA9n"
+    viName: "Gi\xE1 \xFAp b\xF4 v\u1ECBt inox 6 t\u1EA7ng & th\xF9ng ng\xE2m kh\u1EED
+      khu\u1EA9n Cloramin B 0,5%"
+    enName: Stainless Bedpan Drying Rack & Cloramin B 0.5% Soaking Tub
+    era: 1987-2005
+    sourceFbx: CTCC_REAL_MainBlockClinical
+    subPart: BedpanRackAndCloramin
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockClinical.blend
+    generatorScript: tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py
+    prefabPath: Assets/CTCC/Art/Library/03_Hygiene_Sanitation/03B_Medical_Waste_And_Linen/LIB-HYGN-017_BedpanRackAndCloramin.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-HYGN-017.png
+    prefab: {fileID: 1321769304873811978, guid: ef0eed76c102f614ca9e12f1c306cd93, type: 3}
+    mountType: 0
+    defaultLayer: 0
+    colliderPolicy: SolidBox
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 1.078253, y: 1.2399999, z: 0.41000015}
+    triangleCount: 1154
+    roomTypes:
+    - SluiceUtility
+    researchRefs:
+    - R99
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "G\u1ED3m 6 b\xF4 d\u1EB9t/v\u1ECBt inox ph\u01A1i r\xE1o k\xE8m th\xF9ng
+      ng\xE2m Cloramin B 0,5% c\xF3 n\u1EAFp \u0111\u1EADy k\xEDn."
+  - libId: LIB-HYGN-018
+    categoryCode: LIB-HYGN
+    categoryFolder: 03_Hygiene_Sanitation
+    subFamilyCode: 03A
+    subFamilyFolder: 03A_Handwash_And_Scrub
+    subFamilyViName: "B\u1ED3n r\u1EEDa tay & S\xE1t khu\u1EA9n tay"
+    viName: "Tr\u1EA1m s\xE1t khu\u1EA9n tay nhanh c\u1EA7n khu\u1EF7u tay & h\u1ED9p
+      g\u0103ng/kh\u1EA9u trang g\u1EAFn t\u01B0\u1EDDng"
+    enName: Elbow-Lever Alcohol Sanitizer, Glove & Mask Wall Station
+    era: 1987-2005
+    sourceFbx: CTCC_REAL_MainBlockInfra
+    subPart: WallSanitizerAndGloves
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockInfra.blend
+    generatorScript: tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py
+    prefabPath: Assets/CTCC/Art/Library/03_Hygiene_Sanitation/03A_Handwash_And_Scrub/LIB-HYGN-018_WallSanitizerAndGloves.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-HYGN-018.png
+    prefab: {fileID: 4247834698290404429, guid: 08b915defa6d79a41b23aff91e681dfc, type: 3}
+    mountType: 1
+    defaultLayer: 0
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.5, y: 0.38, z: 0.15500003}
+    triangleCount: 654
+    roomTypes:
+    - Corridor
+    - Ward
+    - InjectionRoom
+    - NurseStation
+    - SluiceUtility
+    - B1_Morgue
+    researchRefs:
+    - R99
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "G\u1EAFn tr\u01B0\u1EDBc c\u1EEDa bu\u1ED3ng b\u1EC7nh v\xE0 trong ph\xF2ng
+      th\u1EE7 thu\u1EADt theo chu\u1EA9n ki\u1EC3m so\xE1t nhi\u1EC5m khu\u1EA9n
+      BYT."
+  - libId: LIB-HYGN-019
+    categoryCode: LIB-HYGN
+    categoryFolder: 03_Hygiene_Sanitation
+    subFamilyCode: 03C
+    subFamilyFolder: 03C_Ward_WC_Water_And_Cleaning
+    subFamilyViName: "WC b\u1EC7nh nh\xE2n, N\u01B0\u1EDBc u\u1ED1ng & V\u1EC7 sinh"
+    viName: "Gi\xE1 treo d\u1EE5ng c\u1EE5 v\u1EC7 sinh ph\xE2n v\xF9ng 3 m\xE0u
+      (\u0110\u1ECF WC \u2013 Xanh HL \u2013 V\xE0ng Bu\u1ED3ng)"
+    enName: Color-Coded 3-Zone Hospital Mop Rack & Double Wringer Bucket
+    era: 1987-2005
+    sourceFbx: CTCC_REAL_MainBlockInfra
+    subPart: MopColorCodeRack
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockInfra.blend
+    generatorScript: tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py
+    prefabPath: Assets/CTCC/Art/Library/03_Hygiene_Sanitation/03C_Ward_WC_Water_And_Cleaning/LIB-HYGN-019_MopColorCodeRack.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-HYGN-019.png
+    prefab: {fileID: 3674511389416748624, guid: 65fd006a753e4114c97f1e4096b6829f, type: 3}
+    mountType: 0
+    defaultLayer: 0
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.76, y: 1.9999999, z: 0.43700022}
+    triangleCount: 1226
+    roomTypes:
+    - SluiceUtility
+    - WC
+    researchRefs:
+    - R99
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "Ph\xE2n m\xE0u ch\u1ED1ng l\xE2y nhi\u1EC5m ch\xE9o theo Q\u0110 3671/2012/Q\u0110-BYT."
+  - libId: LIB-HYGN-020
+    categoryCode: LIB-HYGN
+    categoryFolder: 03_Hygiene_Sanitation
+    subFamilyCode: 03C
+    subFamilyFolder: 03C_Ward_WC_Water_And_Cleaning
+    subFamilyViName: "WC b\u1EC7nh nh\xE2n, N\u01B0\u1EDBc u\u1ED1ng & V\u1EC7 sinh"
+    viName: "B\xECnh l\u1ECDc n\u01B0\u1EDBc u\u1ED1ng 20L c\xF3 v\xF2i & ch\xE2n
+      k\xEA inox h\xE0nh lang/ph\xF2ng tr\u1EF1c"
+    enName: 20L Vietnamese Gravity Water Filter Urn on Stainless Stand
+    era: 1998-2005
+    sourceFbx: CTCC_REAL_VN2005ClinicalOffice
+    subPart: WaterFilterStand20L
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_VN2005ClinicalOffice.blend
+    generatorScript: tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py
+    prefabPath: Assets/CTCC/Art/Library/03_Hygiene_Sanitation/03C_Ward_WC_Water_And_Cleaning/LIB-HYGN-020_WaterFilterStand20L.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-HYGN-020.png
+    prefab: {fileID: 2082320729173067734, guid: 003dca117e8f51e4a8f250956ee920aa, type: 3}
+    mountType: 0
+    defaultLayer: 0
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.37399998, y: 1.2699999, z: 0.38300014}
+    triangleCount: 1284
+    roomTypes:
+    - Reception
+    - NurseStation
+    - Clinic
+    - Corridor
+    - Courtyard
+    researchRefs:
+    - R107
+    - R108
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "B\xECnh l\u1ECDc n\u01B0\u1EDBc 2 t\u1EA7ng tr\u1EAFng\u2013xanh k\xE8m
+      v\xF2i b\u1EA5m \u0111\u1EB7t tr\xEAn ch\xE2n s\u1EAFt/inox b\u1ED1n ch\xE2n
+      \u0111\u1EB7c tr\u01B0ng n\u0103m 2005."
   - libId: LIB-MEP-001
     categoryCode: LIB-MEP
     categoryFolder: 04_MEP_Signage_Safety
@@ -3080,6 +3669,605 @@ MonoBehaviour:
     - R78
     license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
     notes: 
+  - libId: LIB-MEP-033
+    categoryCode: LIB-MEP
+    categoryFolder: 04_MEP_Signage_Safety
+    subFamilyCode: 04A
+    subFamilyFolder: 04A_Medical_Gas_And_Power
+    subFamilyViName: "Kh\xED y t\u1EBF, \u0110i\u1EC7n ngu\u1ED3n & M\xE1ng c\xE1p"
+    viName: "\u0110\xE8n b\xE1o g\u1ECDi y t\xE1 h\xECnh v\xF2m g\u1EAFn h\xE0nh
+      lang tr\xEAn c\u1EEDa bu\u1ED3ng b\u1EC7nh"
+    enName: Corridor Over-Door Nurse Call Dome Light
+    era: 1987-2005
+    sourceFbx: CTCC_REAL_MainBlockClinical
+    subPart: CorridorCallDomeLight
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockClinical.blend
+    generatorScript: tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py
+    prefabPath: Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04A_Medical_Gas_And_Power/LIB-MEP-033_CorridorCallDomeLight.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-MEP-033.png
+    prefab: {fileID: 5374349730215270839, guid: 0d3e413aa38ad8a44aaf3be3aa297352, type: 3}
+    mountType: 1
+    defaultLayer: 0
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.14, y: 0.14, z: 0.09000001}
+    triangleCount: 792
+    roomTypes:
+    - Corridor
+    - Ward
+    researchRefs:
+    - R98
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "\u0110\xE8n 2 m\xE0u \u0111\u1ECF/v\xE0ng g\u1EAFn ph\xEDa tr\xEAn khung
+      c\u1EEDa t\u1EEBng bu\u1ED3ng n\u1ED9i tr\xFA, li\xEAn k\u1EBFt b\u1EA3ng NurseCallMasterPanel."
+  - libId: LIB-MEP-034
+    categoryCode: LIB-MEP
+    categoryFolder: 04_MEP_Signage_Safety
+    subFamilyCode: 04A
+    subFamilyFolder: 04A_Medical_Gas_And_Power
+    subFamilyViName: "Kh\xED y t\u1EBF, \u0110i\u1EC7n ngu\u1ED3n & M\xE1ng c\xE1p"
+    viName: "H\u1ED9p van kh\xF3a kh\xED y t\u1EBF t\u1EA7ng (ZVB \u2014 O2/H\xFAt/Kh\xED
+      n\xE9n) k\xE8m \u0111\u1ED3ng h\u1ED3 \xE1p su\u1EA5t"
+    enName: Floor Medical Gas Zone Valve Box (ZVB) w/ Break-Glass & Gauges
+    era: 1987-2005
+    sourceFbx: CTCC_REAL_MainBlockClinical
+    subPart: MedGasZoneValveBox
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockClinical.blend
+    generatorScript: tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py
+    prefabPath: Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04A_Medical_Gas_And_Power/LIB-MEP-034_MedGasZoneValveBox.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-MEP-034.png
+    prefab: {fileID: 6502562217725998404, guid: b08c4908438a01f4b8aab3a18db3b2ea, type: 3}
+    mountType: 1
+    defaultLayer: 0
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.56, y: 0.8999999, z: 0.17000009}
+    triangleCount: 2464
+    roomTypes:
+    - Corridor
+    - NurseStation
+    - ER_Trauma
+    - B1_Tech
+    researchRefs:
+    - R98
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "Chu\u1EA9n TCVN 8022-1:2009 / ISO 7396-1: 3 van c\u1EA7u O2/VAC/AIR c\xF3
+      k\xEDnh \u0111\u1EADp kh\u1EA9n c\u1EA5p v\xE0 c\u1EE5m b\xE1o \u0111\u1ED9ng
+      \xE1p su\u1EA5t."
+  - libId: LIB-MEP-035
+    categoryCode: LIB-MEP
+    categoryFolder: 04_MEP_Signage_Safety
+    subFamilyCode: 04C
+    subFamilyFolder: 04C_Fire_Safety_And_PA
+    subFamilyViName: "PCCC, Tho\xE1t hi\u1EC3m & Loa ph\xE1t thanh"
+    viName: "\u0110\xE8n chi\u1EBFu s\xE1ng s\u1EF1 c\u1ED1 hai m\u1EAFt \u1EBFch
+      g\u1EAFn t\u01B0\u1EDDng tho\xE1t hi\u1EC3m (TCVN 2622)"
+    enName: Twin-Spot Emergency Exit Floodlight (Frog-Eye)
+    era: 1987-2005
+    sourceFbx: CTCC_REAL_MainBlockInfra
+    subPart: EmergencyTwinSpotLight
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockInfra.blend
+    generatorScript: tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py
+    prefabPath: Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04C_Fire_Safety_And_PA/LIB-MEP-035_EmergencyTwinSpotLight.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-MEP-035.png
+    prefab: {fileID: 957815256955074375, guid: 9c000ec922cde4e40ad63b24890cad60, type: 3}
+    mountType: 1
+    defaultLayer: 0
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.31317872, y: 0.30723843, z: 0.11890561}
+    triangleCount: 584
+    roomTypes:
+    - Corridor
+    - Reception
+    - B1_Tech
+    - B1_Morgue
+    - ER_Trauma
+    researchRefs:
+    - R100
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "\u0110\xE8n t\xEDch \u0111i\u1EC7n 2 b\xF3ng chi\u1EBFu s\xE1ng c\u1EA7u
+      thang, n\xFAt giao h\xE0nh lang v\xE0 c\u1EEDa tho\xE1t hi\u1EC3m khi m\u1EA5t
+      \u0111i\u1EC7n l\u01B0\u1EDBi."
+  - libId: LIB-MEP-036
+    categoryCode: LIB-MEP
+    categoryFolder: 04_MEP_Signage_Safety
+    subFamilyCode: 04C
+    subFamilyFolder: 04C_Fire_Safety_And_PA
+    subFamilyViName: "PCCC, Tho\xE1t hi\u1EC3m & Loa ph\xE1t thanh"
+    viName: "G\u01B0\u01A1ng c\u1EA7u l\u1ED3i ch\u1ED1ng va ch\u1EA1m xe c\xE1ng
+      t\u1EA1i n\xFAt giao h\xE0nh lang"
+    enName: Corridor Stretcher-Intersection Convex Safety Mirror
+    era: 1987-2005
+    sourceFbx: CTCC_REAL_MainBlockInfra
+    subPart: CorridorConvexMirror
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockInfra.blend
+    generatorScript: tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py
+    prefabPath: Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04C_Fire_Safety_And_PA/LIB-MEP-036_CorridorConvexMirror.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-MEP-036.png
+    prefab: {fileID: 7710210180914629056, guid: 487afaacafae89f4691ab9a0daae287b, type: 3}
+    mountType: 1
+    defaultLayer: 0
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.47, y: 0.43383193, z: 0.37753028}
+    triangleCount: 788
+    roomTypes:
+    - Corridor
+    researchRefs:
+    - R100
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "G\u01B0\u01A1ng l\u1ED3i vi\u1EC1n cam g\u1EAFn cao 2,35 m t\u1EA1i g\xF3c
+      cua h\xE0nh lang \u0111\u1EA9y c\xE1ng & s\u1EA3nh thang m\xE1y."
+  - libId: LIB-MEP-037
+    categoryCode: LIB-MEP
+    categoryFolder: 04_MEP_Signage_Safety
+    subFamilyCode: 04A
+    subFamilyFolder: 04A_Medical_Gas_And_Power
+    subFamilyViName: "Kh\xED y t\u1EBF, \u0110i\u1EC7n ngu\u1ED3n & M\xE1ng c\xE1p"
+    viName: "T\u1EE7 \u0111i\u1EC7n ph\xE2n ph\u1ED1i t\u1EA7ng (L\u01B0\u1EDBi /
+      M\xE1y ph\xE1t \u01B0u ti\xEAn K-A)"
+    enName: Floor Electrical Distribution Panel Box (Mains/Generator)
+    era: 1987-2005
+    sourceFbx: CTCC_REAL_MainBlockInfra
+    subPart: FloorDistPanelBox
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockInfra.blend
+    generatorScript: tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py
+    prefabPath: Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04A_Medical_Gas_And_Power/LIB-MEP-037_FloorDistPanelBox.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-MEP-037.png
+    prefab: {fileID: 6117404923440861949, guid: 9ee12629bf4573445b3d971820cbaf77, type: 3}
+    mountType: 1
+    defaultLayer: 0
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.56, y: 1.4099998, z: 0.21000016}
+    triangleCount: 578
+    roomTypes:
+    - Corridor
+    - B1_Tech
+    - Storage
+    researchRefs:
+    - R100
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "G\u1ED3m \u0111\xE8n b\xE1o 3 pha, \u0111\u1ED3ng h\u1ED3 Volt/Ampe,
+      kh\xF3a tay g\u1EA1t v\xE0 tem c\u1EA3nh b\xE1o \u0111i\u1EC7n gi\u1EADt."
+  - libId: LIB-MEP-038
+    categoryCode: LIB-MEP
+    categoryFolder: 04_MEP_Signage_Safety
+    subFamilyCode: 04A
+    subFamilyFolder: 04A_Medical_Gas_And_Power
+    subFamilyViName: "Kh\xED y t\u1EBF, \u0110i\u1EC7n ngu\u1ED3n & M\xE1ng c\xE1p"
+    viName: "Tuy\u1EBFn \u1ED1ng \u0111\u1ED3ng kh\xED y t\u1EBF s\u01A1n m\xE0u
+      chu\u1EA9n ch\u1EA1y n\u1ED5i h\xE0nh lang (O2/VAC/AIR)"
+    enName: Color-Coded Overhead Medical Gas Copper Pipe Run (O2/VAC/AIR)
+    era: 1987-2005
+    sourceFbx: CTCC_REAL_MainBlockInfra
+    subPart: OverheadMedGasPipeRun
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockInfra.blend
+    generatorScript: tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py
+    prefabPath: Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04A_Medical_Gas_And_Power/LIB-MEP-038_OverheadMedGasPipeRun.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-MEP-038.png
+    prefab: {fileID: 3427167372030616891, guid: 0f56893486e2cd54689e62aa6a0f98e4, type: 3}
+    mountType: 2
+    defaultLayer: 0
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 3.6, y: 0.24000002, z: 0.28}
+    triangleCount: 1022
+    roomTypes:
+    - Corridor
+    - B1_Tech
+    - ER_Trauma
+    researchRefs:
+    - R98
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "M\xF4-\u0111un d\xE0i 3,0 m s\u01A1n m\xE3 m\xE0u TCVN 8022-1: Tr\u1EAFng-O2,
+      V\xE0ng-H\xFAt, \u0110en/Tr\u1EAFng-Kh\xED n\xE9n."
+  - libId: LIB-MEP-039
+    categoryCode: LIB-MEP
+    categoryFolder: 04_MEP_Signage_Safety
+    subFamilyCode: 04B
+    subFamilyFolder: 04B_HVAC_Lighting_And_Plumbing
+    subFamilyViName: "\u0110i\u1EC1u h\xF2a, Chi\u1EBFu s\xE1ng, Qu\u1EA1t & B\u01A1m"
+    viName: "Qu\u1EA1t h\xFAt th\xF4ng gi\xF3 \xE1p l\u1EF1c \xE2m cho WC, Ph\xF2ng
+      \u0110\u1ED3 b\u1EA9n & Nh\xE0 x\xE1c"
+    enName: Negative-Pressure Wall Exhaust Fan Box w/ Louvers
+    era: 1987-2005
+    sourceFbx: CTCC_REAL_MainBlockInfra
+    subPart: WallExhaustFanBox
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockInfra.blend
+    generatorScript: tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py
+    prefabPath: Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04B_HVAC_Lighting_And_Plumbing/LIB-MEP-039_WallExhaustFanBox.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-MEP-039.png
+    prefab: {fileID: 1547481109069597975, guid: d3a56388ce7cba149b51dda0caab82b2, type: 3}
+    mountType: 1
+    defaultLayer: 0
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.36, y: 0.35999998, z: 0.10502642}
+    triangleCount: 916
+    roomTypes:
+    - WC
+    - SluiceUtility
+    - InjectionRoom
+    - B1_Morgue
+    - B1_Tech
+    researchRefs:
+    - R95
+    - R99
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "Ki\u1EC3m so\xE1t m\xF9i & th\xF4ng gi\xF3 \xE1p l\u1EF1c \xE2m b\u1EAFt
+      bu\u1ED9c \u1EDF khu b\u1EA9n/WC theo TCVN 4470:2012."
+  - libId: LIB-MEP-040
+    categoryCode: LIB-MEP
+    categoryFolder: 04_MEP_Signage_Safety
+    subFamilyCode: 04D
+    subFamilyFolder: 04D_Signage_Posters_And_Clocks
+    subFamilyViName: "\xC1p ph\xEDch BYT, Bi\u1EC3n hi\u1EC7u & \u0110\u1ED3ng h\u1ED3"
+    viName: "\xC1p ph\xEDch khung k\xEDnh: Ph\xE1c \u0111\u1ED3 C\u1EA5p c\u1EE9u
+      S\u1ED1c Ph\u1EA3n v\u1EC7 (TT 08/1999/TT-BYT)"
+    enName: 'Framed Poster: 1999 MOH Anaphylaxis Emergency Protocol'
+    era: 1987-2005
+    sourceFbx: CTCC_REAL_MainBlockInfra
+    subPart: PosterAnaphylaxis
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockInfra.blend
+    generatorScript: tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py
+    prefabPath: Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04D_Signage_Posters_And_Clocks/LIB-MEP-040_PosterAnaphylaxis.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-MEP-040.png
+    prefab: {fileID: 6489183393041669163, guid: 0d4bba10ed1de314f96ec7101e53e021, type: 3}
+    mountType: 1
+    defaultLayer: 0
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.508, y: 0.6679999, z: 0.02800008}
+    triangleCount: 218
+    roomTypes:
+    - InjectionRoom
+    - NurseStation
+    - ER_Trauma
+    - Clinic
+    researchRefs:
+    - R97
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "\u0110\xFAng giai \u0111o\u1EA1n l\u1ECBch s\u1EED 2005\u20132012 (TT
+      08/1999/TT-BYT), b\u1EAFt bu\u1ED9c treo trong ph\xF2ng ti\xEAm/th\u1EE7 thu\u1EADt."
+  - libId: LIB-MEP-041
+    categoryCode: LIB-MEP
+    categoryFolder: 04_MEP_Signage_Safety
+    subFamilyCode: 04D
+    subFamilyFolder: 04D_Signage_Posters_And_Clocks
+    subFamilyViName: "\xC1p ph\xEDch BYT, Bi\u1EC3n hi\u1EC7u & \u0110\u1ED3ng h\u1ED3"
+    viName: "B\u1EA3ng S\u01A1 \u0111\u1ED3 M\u1EB7t b\u1EB1ng & L\u1ED1i Tho\xE1t
+      hi\u1EC3m Kh\u1ED1i ch\xEDnh K-A"
+    enName: Framed Main Block K-A Floor Evacuation & Gas-Valve Map
+    era: 1987-2005
+    sourceFbx: CTCC_REAL_MainBlockInfra
+    subPart: PosterFloorEscape
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockInfra.blend
+    generatorScript: tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py
+    prefabPath: Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04D_Signage_Posters_And_Clocks/LIB-MEP-041_PosterFloorEscape.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-MEP-041.png
+    prefab: {fileID: 3296072926058863161, guid: 12e81b113a0c91c4ab3271cbc06ad538, type: 3}
+    mountType: 1
+    defaultLayer: 0
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.688, y: 0.52799994, z: 0.028000062}
+    triangleCount: 218
+    roomTypes:
+    - Corridor
+    - Reception
+    researchRefs:
+    - R100
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "B\u1EA3n v\u1EBD m\u1EB7t b\u1EB1ng K-A ch\u1EC9 r\xF5 thang S1/S2/S3,
+      thang c\xE1ng, v\u1ECB tr\xED van O2 v\xE0 t\u1EE7 ch\u1EEFa ch\xE1y."
+  - libId: LIB-MEP-042
+    categoryCode: LIB-MEP
+    categoryFolder: 04_MEP_Signage_Safety
+    subFamilyCode: 04D
+    subFamilyFolder: 04D_Signage_Posters_And_Clocks
+    subFamilyViName: "\xC1p ph\xEDch BYT, Bi\u1EC3n hi\u1EC7u & \u0110\u1ED3ng h\u1ED3"
+    viName: "B\u1EA3ng N\u1ED9i quy S\u1EED d\u1EE5ng Thang m\xE1y Ch\u1EDF C\xE1ng
+      & B\u1EC7nh nh\xE2n"
+    enName: Framed Stretcher-Elevator Usage & Priority Rules Sign
+    era: 1987-2005
+    sourceFbx: CTCC_REAL_MainBlockInfra
+    subPart: PosterLiftRules
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockInfra.blend
+    generatorScript: tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py
+    prefabPath: Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04D_Signage_Posters_And_Clocks/LIB-MEP-042_PosterLiftRules.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-MEP-042.png
+    prefab: {fileID: 5737270480998526189, guid: 65a84914970cfba4980178d6cb60a1d6, type: 3}
+    mountType: 1
+    defaultLayer: 0
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.508, y: 0.6679999, z: 0.02800008}
+    triangleCount: 218
+    roomTypes:
+    - Corridor
+    - Reception
+    researchRefs:
+    - R100
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "G\u1EAFn c\u1EA1nh c\u1EEDa thang m\xE1y c\xE1ng K-A (\u01B0u ti\xEAn
+      c\xE1ng c\u1EA5p c\u1EE9u, tr\u1ECDng t\u1EA3i 1600 kg)."
+  - libId: LIB-MEP-043
+    categoryCode: LIB-MEP
+    categoryFolder: 04_MEP_Signage_Safety
+    subFamilyCode: 04B
+    subFamilyFolder: 04B_HVAC_Lighting_And_Plumbing
+    subFamilyViName: "\u0110i\u1EC1u h\xF2a, Chi\u1EBFu s\xE1ng, Qu\u1EA1t & B\u01A1m"
+    viName: "Qu\u1EA1t treo t\u01B0\u1EDDng 2 d\xE2y gi\u1EADt c\xE1nh xanh ki\u1EC3u
+      Vi\u1EC7t Nam 2005"
+    enName: Vietnamese 2005 Dual-Pull-Cord Wall Oscillating Fan
+    era: 1995-2005
+    sourceFbx: CTCC_REAL_VN2005WardLife
+    subPart: WallOscillatingFanVN
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_VN2005WardLife.blend
+    generatorScript: tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py
+    prefabPath: Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04B_HVAC_Lighting_And_Plumbing/LIB-MEP-043_WallOscillatingFanVN.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-MEP-043.png
+    prefab: {fileID: 5042113257046744063, guid: 2dbbb322377a1b045b58ee95536c5565, type: 3}
+    mountType: 1
+    defaultLayer: 0
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.44755322, y: 0.8608, z: 0.33700007}
+    triangleCount: 2284
+    roomTypes:
+    - Ward
+    - Clinic
+    - Reception
+    - Corridor
+    - ER_Trauma
+    - DoctorOffice
+    researchRefs:
+    - R105
+    - R107
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "L\u1ED3ng nan b\u1EA3o v\u1EC7, c\xE1nh xanh d\u01B0\u01A1ng v\xE0 2
+      d\xE2y gi\u1EADt t\u1ED1c \u0111\u1ED9/tu\u1ED1c-n\u0103ng thay th\u1EBF \u0111i\u1EC1u
+      h\xF2a \u1EDF bu\u1ED3ng b\u1EC7nh & s\u1EA3nh m\u1EDF."
+  - libId: LIB-MEP-044
+    categoryCode: LIB-MEP
+    categoryFolder: 04_MEP_Signage_Safety
+    subFamilyCode: 04B
+    subFamilyFolder: 04B_HVAC_Lighting_And_Plumbing
+    subFamilyViName: "\u0110i\u1EC1u h\xF2a, Chi\u1EBFu s\xE1ng, Qu\u1EA1t & B\u01A1m"
+    viName: "H\u1ED9p s\u1ED1 qu\u1EA1t tr\u1EA7n 5 n\u1EA5c g\u1EAFn t\u01B0\u1EDDng
+      & \u1ED1ng gen \u0111i\u1EC7n n\u1ED5i"
+    enName: Wall-Mounted 5-Speed Ceiling Fan Regulator Box & Conduit
+    era: 1987-2005
+    sourceFbx: CTCC_REAL_VN2005WardLife
+    subPart: CeilingFanRegulatorBox
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_VN2005WardLife.blend
+    generatorScript: tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py
+    prefabPath: Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04B_HVAC_Lighting_And_Plumbing/LIB-MEP-044_CeilingFanRegulatorBox.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-MEP-044.png
+    prefab: {fileID: 3518664238442962321, guid: 998e0fb68e41ed048adc21aa9f3b7b50, type: 3}
+    mountType: 1
+    defaultLayer: 0
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.3625, y: 1.1324998, z: 0.102000125}
+    triangleCount: 1062
+    roomTypes:
+    - Ward
+    - Clinic
+    - Reception
+    - BriefingHall
+    - Corridor
+    researchRefs:
+    - R105
+    - R107
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "H\u1ED9p s\u1ED1 qu\u1EA1t tr\u1EA7n c\u01A1 5 s\u1ED1 m\u1EB7t chia
+      v\u1EA1ch g\u1EAFn ngang t\u1EA7m c\xF4ng t\u1EAFc t\u01B0\u1EDDng (+1,38 m)."
+  - libId: LIB-MEP-045
+    categoryCode: LIB-MEP
+    categoryFolder: 04_MEP_Signage_Safety
+    subFamilyCode: 04D
+    subFamilyFolder: 04D_Signage_Posters_And_Clocks
+    subFamilyViName: "\xC1p ph\xEDch BYT, Bi\u1EC3n hi\u1EC7u & \u0110\u1ED3ng h\u1ED3"
+    viName: "L\u1ECBch bloc treo t\u01B0\u1EDDng b\xECa \u0111\u1ECF ng\xE0y 18/11/2005
+      (17/10 \u1EA4t D\u1EADu)"
+    enName: Vietnamese Red-Lacquer Wall Bloc Calendar (18/11/2005)
+    era: 2005
+    sourceFbx: CTCC_REAL_VN2005ClinicalOffice
+    subPart: WallRedBlocCalendar2005
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_VN2005ClinicalOffice.blend
+    generatorScript: tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py
+    prefabPath: Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04D_Signage_Posters_And_Clocks/LIB-MEP-045_WallRedBlocCalendar2005.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-MEP-045.png
+    prefab: {fileID: 5459310182239110809, guid: 38e203445a84f72438105e3be25d1043, type: 3}
+    mountType: 1
+    defaultLayer: 0
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.31, y: 0.49999997, z: 0.044000056}
+    triangleCount: 218
+    roomTypes:
+    - Reception
+    - NurseStation
+    - Clinic
+    - DoctorOffice
+    - DirectorOffice
+    - AdminOffice
+    researchRefs:
+    - R108
+    - R110
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "Chu\u1EA9n l\u1ECBch d\u01B0\u01A1ng\u2013\xE2m x\xE1c th\u1EF1c: Th\u1EE9
+      S\xE1u 18/11/2005 = 17/10 n\u0103m \u1EA4t D\u1EADu (kh\u1EDBp canon ca tr\u1EF1c
+      B)."
+  - libId: LIB-MEP-046
+    categoryCode: LIB-MEP
+    categoryFolder: 04_MEP_Signage_Safety
+    subFamilyCode: 04D
+    subFamilyFolder: 04D_Signage_Posters_And_Clocks
+    subFamilyViName: "\xC1p ph\xEDch BYT, Bi\u1EC3n hi\u1EC7u & \u0110\u1ED3ng h\u1ED3"
+    viName: "B\u1EA3ng kh\u1EA9u hi\u1EC7u \u0111\u1ECF ch\u1EEF v\xE0ng \"L\u01AF\u01A0NG
+      Y NH\u01AF T\u1EEA M\u1EAAU\""
+    enName: 'Red-and-Gold Hospital Slogan Banner: Luong Y Nhu Tu Mau'
+    era: 1987-2005
+    sourceFbx: CTCC_REAL_VN2005ArchSignage
+    subPart: RedSloganBannerLuongY
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_VN2005ArchSignage.blend
+    generatorScript: tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py
+    prefabPath: Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04D_Signage_Posters_And_Clocks/LIB-MEP-046_RedSloganBannerLuongY.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-MEP-046.png
+    prefab: {fileID: 3282598171093001986, guid: 44d4a16b1af1e074da628c461423f8c3, type: 3}
+    mountType: 1
+    defaultLayer: 0
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 2.75, y: 0.65999997, z: 0.059000075}
+    triangleCount: 542
+    roomTypes:
+    - Reception
+    - NurseStation
+    - BriefingHall
+    - AdminOffice
+    researchRefs:
+    - R106
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "Kh\u1EA9u hi\u1EC7u trung t\xE2m truy\u1EC1n th\u1ED1ng ng\xE0nh Y t\u1EBF
+      Vi\u1EC7t Nam, khung vi\u1EC1n v\xE0ng \u0111\u1EB7t t\u1EA1i s\u1EA3nh kh\xE1m,
+      tr\u1EA1m tr\u1EF1c v\xE0 h\u1ED9i tr\u01B0\u1EDDng."
+  - libId: LIB-MEP-047
+    categoryCode: LIB-MEP
+    categoryFolder: 04_MEP_Signage_Safety
+    subFamilyCode: 04D
+    subFamilyFolder: 04D_Signage_Posters_And_Clocks
+    subFamilyViName: "\xC1p ph\xEDch BYT, Bi\u1EC3n hi\u1EC7u & \u0110\u1ED3ng h\u1ED3"
+    viName: "B\u1EA3ng kh\u1EA9u hi\u1EC7u \u0111\u1ECF ch\u1EEF v\xE0ng \"T\u1EA4T
+      C\u1EA2 V\xCC S\u1EE8C KH\u1ECEE NG\u01AF\u1EDCI B\u1EC6NH\""
+    enName: 'Red-and-Gold Slogan Banner: Tat Ca Vi Suc Khoe Nguoi Benh'
+    era: 1987-2005
+    sourceFbx: CTCC_REAL_VN2005ArchSignage
+    subPart: RedSloganBannerSucKhoe
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_VN2005ArchSignage.blend
+    generatorScript: tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py
+    prefabPath: Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04D_Signage_Posters_And_Clocks/LIB-MEP-047_RedSloganBannerSucKhoe.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-MEP-047.png
+    prefab: {fileID: 8400903605667588714, guid: 1445dcc7a58997a4cb291f30a5ece861, type: 3}
+    mountType: 1
+    defaultLayer: 0
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 2.6000001, y: 0.61999995, z: 0.05900007}
+    triangleCount: 542
+    roomTypes:
+    - Reception
+    - NurseStation
+    - Corridor
+    researchRefs:
+    - R106
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "Kh\u1EA9u hi\u1EC7u thi \u0111ua ng\xE0nh Y \u0111\u1EB7t t\u1EA1i s\u1EA3nh
+      ch\u1EDD Kh\u1ED1i K-B v\xE0 tr\u1EA1m \u0111i\u1EC1u d\u01B0\u1EE1ng n\u1ED9i
+      tr\xFA Kh\u1ED1i K-C."
+  - libId: LIB-MEP-048
+    categoryCode: LIB-MEP
+    categoryFolder: 04_MEP_Signage_Safety
+    subFamilyCode: 04D
+    subFamilyFolder: 04D_Signage_Posters_And_Clocks
+    subFamilyViName: "\xC1p ph\xEDch BYT, Bi\u1EC3n hi\u1EC7u & \u0110\u1ED3ng h\u1ED3"
+    viName: "B\u1EA3ng khung g\u1ED7 \"12 \u0110I\u1EC0U Y \u0110\u1EE8C\" (Q\u0110
+      2088/BYT-Q\u0110)"
+    enName: Framed 12 Principles of Vietnamese Medical Ethics Board (1996)
+    era: 1996-2005
+    sourceFbx: CTCC_REAL_VN2005ArchSignage
+    subPart: TwelveMedicalEthicsBoard
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_VN2005ArchSignage.blend
+    generatorScript: tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py
+    prefabPath: Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04D_Signage_Posters_And_Clocks/LIB-MEP-048_TwelveMedicalEthicsBoard.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-MEP-048.png
+    prefab: {fileID: 1606463625293948228, guid: 9cb3c5b559b4c5d40aead69d160e7408, type: 3}
+    mountType: 1
+    defaultLayer: 0
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 1.02, y: 1.3399999, z: 0.05600016}
+    triangleCount: 542
+    roomTypes:
+    - Reception
+    - NurseStation
+    - BriefingHall
+    - AdminOffice
+    researchRefs:
+    - R106
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "\u0110\u1EA7y \u0111\u1EE7 12 \u0110i\u1EC1u Y \u0110\u1EE9c ban h\xE0nh
+      k\xE8m Q\u0110 2088/BYT-Q\u0110 (06/11/1996), in s\u1EAFc n\xE9t 2048px."
+  - libId: LIB-MEP-049
+    categoryCode: LIB-MEP
+    categoryFolder: 04_MEP_Signage_Safety
+    subFamilyCode: 04D
+    subFamilyFolder: 04D_Signage_Posters_And_Clocks
+    subFamilyViName: "\xC1p ph\xEDch BYT, Bi\u1EC3n hi\u1EC7u & \u0110\u1ED3ng h\u1ED3"
+    viName: "B\u1EA3ng ni\xEAm y\u1EBFt Gi\xE1 vi\u1EC7n ph\xED & Quy tr\xECnh Kh\xE1m
+      BHYT n\u0103m 2005"
+    enName: 2005 Vietnamese Hospital Fee Schedule & BHYT Registration Board
+    era: 2005
+    sourceFbx: CTCC_REAL_VN2005ArchSignage
+    subPart: HospitalFeeTable2005Board
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_VN2005ArchSignage.blend
+    generatorScript: tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py
+    prefabPath: Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04D_Signage_Posters_And_Clocks/LIB-MEP-049_HospitalFeeTable2005Board.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-MEP-049.png
+    prefab: {fileID: 503131656435157303, guid: f84e1ace2e9f0684ab4af369fac63cf4, type: 3}
+    mountType: 1
+    defaultLayer: 0
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 1.6800001, y: 1.1199999, z: 0.056000132}
+    triangleCount: 542
+    roomTypes:
+    - Reception
+    - Clinic
+    researchRefs:
+    - R106
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "C\xF4ng khai m\u1EE9c ph\xED 2005 (Kh\xE1m 3.000\u0111, Gi\u01B0\u1EDDng
+      n\u1ED9i tr\xFA 15.000\u0111/ng\xE0y, X-quang 25.000\u0111) v\xE0 quy tr\xECnh
+      kh\xE1m BHYT 5 b\u01B0\u1EDBc."
+  - libId: LIB-MEP-050
+    categoryCode: LIB-MEP
+    categoryFolder: 04_MEP_Signage_Safety
+    subFamilyCode: 04D
+    subFamilyFolder: 04D_Signage_Posters_And_Clocks
+    subFamilyViName: "\xC1p ph\xEDch BYT, Bi\u1EC3n hi\u1EC7u & \u0110\u1ED3ng h\u1ED3"
+    viName: "B\u1ED9 3 \xE1p ph\xEDch truy\u1EC1n th\xF4ng y t\u1EBF 2005 (S\u1ED1t
+      xu\u1EA5t huy\u1EBFt \xB7 Ti\xEAm ch\u1EE7ng \xB7 C\u1EA5m h\xFAt thu\u1ED1c)"
+    enName: 2005 Vietnamese Public Health Education Poster Trio
+    era: 2000-2005
+    sourceFbx: CTCC_REAL_VN2005ArchSignage
+    subPart: HealthEducationPosterPair
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_VN2005ArchSignage.blend
+    generatorScript: tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py
+    prefabPath: Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04D_Signage_Posters_And_Clocks/LIB-MEP-050_HealthEducationPosterPair.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-MEP-050.png
+    prefab: {fileID: 5583723042721847181, guid: be2a127c1386dd044bf1afae959e3085, type: 3}
+    mountType: 1
+    defaultLayer: 0
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 1.9000001, y: 0.7799999, z: 0.03400009}
+    triangleCount: 330
+    roomTypes:
+    - Reception
+    - Clinic
+    - Corridor
+    - InjectionRoom
+    researchRefs:
+    - R106
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "3 khung \xE1p ph\xEDch xanh d\u01B0\u01A1ng \u0111\u1EB7c tr\u01B0ng:
+      Ph\xF2ng S\u1ED1t xu\u1EA5t huy\u1EBFt, Ti\xEAm ch\u1EE7ng m\u1EDF r\u1ED9ng
+      7 b\u1EC7nh, Gi\u1EDD th\u0103m & C\u1EA5m h\xFAt thu\u1ED1c."
   - libId: LIB-ADMN-001
     categoryCode: LIB-ADMN
     categoryFolder: 05_Admin_Archive_Office
@@ -3968,6 +5156,205 @@ MonoBehaviour:
     - R79
     license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
     notes: 
+  - libId: LIB-ADMN-030
+    categoryCode: LIB-ADMN
+    categoryFolder: 05_Admin_Archive_Office
+    subFamilyCode: 05B
+    subFamilyFolder: 05B_Desks_Seating_And_Offices
+    subFamilyViName: "B\xE0n gh\u1EBF l\xE0m vi\u1EC7c & V\u0103n ph\xF2ng"
+    viName: "Gi\u01B0\u1EDDng tr\u1EF1c \u0111\u01A1n nh\xE2n vi\xEAn khung s\u1EAFt
+      \u0111\u1EA7u g\u1ED7"
+    enName: On-Call Staff Duty Iron-and-Wood Single Cot
+    era: 1987-2005
+    sourceFbx: CTCC_REAL_MainBlockClinical
+    subPart: OnCallDutyBunkBed
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockClinical.blend
+    generatorScript: tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py
+    prefabPath: Assets/CTCC/Art/Library/05_Admin_Archive_Office/05B_Desks_Seating_And_Offices/LIB-ADMN-030_OnCallDutyBunkBed.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-ADMN-030.png
+    prefab: {fileID: 5552109167256755414, guid: 345c84a19cfa930419188c82992cc49c, type: 3}
+    mountType: 0
+    defaultLayer: 0
+    colliderPolicy: SolidBox
+    recommendedClearanceM: 0.8
+    measuredSizeMeters: {x: 0.94000006, y: 0.8800002, z: 1.966}
+    triangleCount: 792
+    roomTypes:
+    - DoctorOffice
+    - NurseStation
+    researchRefs:
+    - R95
+    - R96
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "Trang b\u1ECB ti\xEAu chu\u1EA9n ph\xF2ng tr\u1EF1c 24/24 b\xE1c s\u0129
+      & \u0111i\u1EC1u d\u01B0\u1EE1ng n\u1ED9i tr\xFA theo Q\u0110 1895/1997."
+  - libId: LIB-ADMN-031
+    categoryCode: LIB-ADMN
+    categoryFolder: 05_Admin_Archive_Office
+    subFamilyCode: 05A
+    subFamilyFolder: 05A_Reception_And_Information
+    subFamilyViName: "Qu\u1EA7y ti\u1EBFp \u0111\xF3n, Gh\u1EBF ch\u1EDD & Th\xF4ng
+      tin"
+    viName: "B\u1EA3ng ph\xE2n c\xF4ng tr\u1EF1c chuy\xEAn m\xF4n & theo d\xF5i b\u1EC7nh
+      nh\xE2n n\u1EB7ng khoa N\u1ED9i"
+    enName: Ward Shift Duty Roster & Critical Patient Status Board
+    era: 1987-2005
+    sourceFbx: CTCC_REAL_MainBlockInfra
+    subPart: WardDutyRosterBoard
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockInfra.blend
+    generatorScript: tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py
+    prefabPath: Assets/CTCC/Art/Library/05_Admin_Archive_Office/05A_Reception_And_Information/LIB-ADMN-031_WardDutyRosterBoard.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-ADMN-031.png
+    prefab: {fileID: 7050460337943729163, guid: 9a098f21c248a6b43861d30d4b214bc2, type: 3}
+    mountType: 1
+    defaultLayer: 0
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.9, y: 0.7189999, z: 0.07000008}
+    triangleCount: 274
+    roomTypes:
+    - NurseStation
+    - DoctorOffice
+    - BriefingHall
+    researchRefs:
+    - R96
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "Ph\xE2n c\xF4ng b\xE1c s\u0129 tr\u1EF1c 1/2, \u0111i\u1EC1u d\u01B0\u1EE1ng
+      tr\u1EF1c, danh m\u1EE5c gi\u01B0\u1EDDng n\u1EB7ng \u2014 100% phi spoiler."
+  - libId: LIB-ADMN-032
+    categoryCode: LIB-ADMN
+    categoryFolder: 05_Admin_Archive_Office
+    subFamilyCode: 05B
+    subFamilyFolder: 05B_Desks_Seating_And_Offices
+    subFamilyViName: "B\xE0n gh\u1EBF l\xE0m vi\u1EC7c & V\u0103n ph\xF2ng"
+    viName: "B\u1ED9 m\xE1y t\xEDnh \u0111\u1EC3 b\xE0n m\xE0n h\xECnh CRT 15\" m\xE0u
+      be (Win98/2000 BHYT 2005)"
+    enName: 2005 Beige 15-Inch CRT Desktop Computer & ATX Tower Set
+    era: 2000-2005
+    sourceFbx: CTCC_REAL_VN2005ClinicalOffice
+    subPart: DesktopCRTComputer2005
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_VN2005ClinicalOffice.blend
+    generatorScript: tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py
+    prefabPath: Assets/CTCC/Art/Library/05_Admin_Archive_Office/05B_Desks_Seating_And_Offices/LIB-ADMN-032_DesktopCRTComputer2005.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-ADMN-032.png
+    prefab: {fileID: 5658665017808092195, guid: 90ba5ac4d7b075241966629a7362638a, type: 3}
+    mountType: 3
+    defaultLayer: 0
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.695, y: 0.43288618, z: 0.56999993}
+    triangleCount: 1462
+    roomTypes:
+    - Reception
+    - AdminOffice
+    - DirectorOffice
+    researchRefs:
+    - R108
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "M\xE0n h\xECnh CRT l\u1ED3i m\xE0u be hi\u1EC3n th\u1ECB ph\u1EA7n m\u1EC1m
+      thu vi\u1EC7n ph\xED/BHYT 2005, case \u0111\u1EE9ng \u1ED5 \u0111\u0129a m\u1EC1m
+      3.5\", b\xE0n ph\xEDm c\u01A1 & chu\u1ED9t bi."
+  - libId: LIB-ADMN-033
+    categoryCode: LIB-ADMN
+    categoryFolder: 05_Admin_Archive_Office
+    subFamilyCode: 05A
+    subFamilyFolder: 05A_Reception_And_Information
+    subFamilyViName: "Qu\u1EA7y ti\u1EBFp \u0111\xF3n, Gh\u1EBF ch\u1EDD & Th\xF4ng
+      tin"
+    viName: "Ti-vi CRT 21\" treo gi\xE1 s\u1EAFt g\xF3c t\u01B0\u1EDDng s\u1EA3nh
+      ch\u1EDD / ph\xF2ng tr\u1EF1c 2005"
+    enName: 2005 Wall-Mounted 21-Inch CRT TV on Steel Angle Bracket
+    era: 2000-2005
+    sourceFbx: CTCC_REAL_VN2005ClinicalOffice
+    subPart: WallMountedCRTTV2005
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_VN2005ClinicalOffice.blend
+    generatorScript: tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py
+    prefabPath: Assets/CTCC/Art/Library/05_Admin_Archive_Office/05A_Reception_And_Information/LIB-ADMN-033_WallMountedCRTTV2005.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-ADMN-033.png
+    prefab: {fileID: 7974148617057647083, guid: 45bb2933944bf6043a086730dffa4374, type: 3}
+    mountType: 1
+    defaultLayer: 0
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.5799999, y: 1.152724, z: 0.47283506}
+    triangleCount: 1086
+    roomTypes:
+    - Reception
+    - NurseStation
+    - DoctorOffice
+    researchRefs:
+    - R108
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "Treo cao tr\xEAn gi\xE1 s\u1EAFt ch\u1EEF L, m\xE0n h\xECnh hi\u1EC3n
+      th\u1ECB s\u1ED1 th\u1EE9 t\u1EF1 kh\xE1m b\u1EC7nh & th\u1EDDi s\u1EF1 n\u0103m
+      2005."
+  - libId: LIB-ADMN-034
+    categoryCode: LIB-ADMN
+    categoryFolder: 05_Admin_Archive_Office
+    subFamilyCode: 05B
+    subFamilyFolder: 05B_Desks_Seating_And_Offices
+    subFamilyViName: "B\xE0n gh\u1EBF l\xE0m vi\u1EC7c & V\u0103n ph\xF2ng"
+    viName: "T\u1EA5m k\xEDnh m\u1EB7t b\xE0n danh b\u1EA1 n\u1ED9i b\u1ED9, \u1EA5m
+      t\xEDch \u1EE7 gi\u1ECF m\xE2y, s\u1ED5 kh\xE1m BHYT h\u1ED3ng & khay d\u1EA5u"
+    enName: Glass Desk Mat w/ Phone List, Rattan-Basket Teapot & Pink BHYT Booklets
+    era: 1995-2005
+    sourceFbx: CTCC_REAL_VN2005ClinicalOffice
+    subPart: DoctorDeskGlassMatAndTea
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_VN2005ClinicalOffice.blend
+    generatorScript: tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py
+    prefabPath: Assets/CTCC/Art/Library/05_Admin_Archive_Office/05B_Desks_Seating_And_Offices/LIB-ADMN-034_DoctorDeskGlassMatAndTea.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-ADMN-034.png
+    prefab: {fileID: 330643890016047232, guid: 4750a1628c8c3e541a12c89f3924e104, type: 3}
+    mountType: 3
+    defaultLayer: 1
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.90000004, y: 0.23800005, z: 0.46499997}
+    triangleCount: 800
+    roomTypes:
+    - Clinic
+    - NurseStation
+    - DoctorOffice
+    - AdminOffice
+    researchRefs:
+    - R108
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "Chi ti\u1EBFt m\u1EB7t b\xE0n b\xE1c s\u0129/tr\u1EA1m tr\u1EF1c kh\xF4ng
+      th\u1EC3 thi\u1EBFu c\u1EE7a b\u1EC7nh vi\u1EC7n Vi\u1EC7t Nam 2005 (\u0111\u1EB7t
+      tr\xEAn m\u1EB7t b\xE0n +0,882 m)."
+  - libId: LIB-ADMN-035
+    categoryCode: LIB-ADMN
+    categoryFolder: 05_Admin_Archive_Office
+    subFamilyCode: 05B
+    subFamilyFolder: 05B_Desks_Seating_And_Offices
+    subFamilyViName: "B\xE0n gh\u1EBF l\xE0m vi\u1EC7c & V\u0103n ph\xF2ng"
+    viName: "B\u1ED9 \u1EA5m ch\xE9n s\u1EE9 hoa xanh ti\u1EBFp kh\xE1ch, h\u1ED9p
+      ch\xE8 & l\u1ECD hoa b\xE0n Gi\xE1m \u0111\u1ED1c/H\u1ED9i tr\u01B0\u1EDDng"
+    enName: Vietnamese Floral Porcelain Guest Tea Set & Table Vase
+    era: 1987-2005
+    sourceFbx: CTCC_REAL_VN2005ClinicalOffice
+    subPart: CeramicTeaSetGuestTable
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_VN2005ClinicalOffice.blend
+    generatorScript: tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py
+    prefabPath: Assets/CTCC/Art/Library/05_Admin_Archive_Office/05B_Desks_Seating_And_Offices/LIB-ADMN-035_CeramicTeaSetGuestTable.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-ADMN-035.png
+    prefab: {fileID: 7250014188191607596, guid: 3c40ef129a572d342a80f59d522417d5, type: 3}
+    mountType: 3
+    defaultLayer: 0
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.5, y: 0.255, z: 0.322}
+    triangleCount: 1444
+    roomTypes:
+    - DirectorOffice
+    - BriefingHall
+    - AdminOffice
+    researchRefs:
+    - R108
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "Khay g\u1ED7, \u1EA5m t\xEDch 6 ch\xE9n s\u1EE9 hoa v\u0103n xanh c\u1ED5
+      \u0111i\u1EC3n, h\u1ED9p ch\xE8 v\xE0 l\u1ECD hoa b\xE0n ti\u1EBFp kh\xE1ch
+      l\xE3nh \u0111\u1EA1o."
   - libId: LIB-SERV-001
     categoryCode: LIB-SERV
     categoryFolder: 06_Logistics_Morgue_B1
@@ -4518,6 +5905,39 @@ MonoBehaviour:
     license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
     notes: "C\u0169ng d\xF9ng l\xE0m h\xECnh th\u1EC3 n\u1EC1n cho \u0111i\u1EC3m
       neo AN05."
+  - libId: LIB-SERV-019
+    categoryCode: LIB-SERV
+    categoryFolder: 06_Logistics_Morgue_B1
+    subFamilyCode: 06B
+    subFamilyFolder: 06B_Kitchen_Laundry_And_Stores
+    subFamilyViName: "B\u1EBFp \u0103n, Nh\xE0 gi\u1EB7t & Kho v\u1EADt t\u01B0"
+    viName: "K\u1EC7 inox 4 t\u1EA7ng x\u1EBFp g\u1ECDn ch\u0103n ga g\u1ED1i s\u1EA1ch
+      (Kho \u0110\u1ED3 s\u1EA1ch)"
+    enName: 4-Tier Stainless Clean Hospital Linen Storage Rack
+    era: 1987-2005
+    sourceFbx: CTCC_REAL_MainBlockClinical
+    subPart: CleanLinenRackFolded
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockClinical.blend
+    generatorScript: tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py
+    prefabPath: Assets/CTCC/Art/Library/06_Logistics_Morgue_B1/06B_Kitchen_Laundry_And_Stores/LIB-SERV-019_CleanLinenRackFolded.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-SERV-019.png
+    prefab: {fileID: 6451121420363481378, guid: 9a2c8b62c81294744b76130c6da17976, type: 3}
+    mountType: 0
+    defaultLayer: 0
+    colliderPolicy: SolidBox
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 1.14, y: 1.7699999, z: 0.4400002}
+    triangleCount: 3496
+    roomTypes:
+    - Storage
+    - Laundry
+    - NurseStation
+    researchRefs:
+    - R95
+    - R99
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "Ph\xE2n t\xE1ch tuy\u1EC7t \u0111\u1ED1i kh\u1ECFi Ph\xF2ng \u0110\u1ED3
+      b\u1EA9n Sluice theo TCVN 4470:2012."
   - libId: LIB-EXT-001
     categoryCode: LIB-EXT
     categoryFolder: 07_Courtyard_Exterior
@@ -5487,6 +6907,541 @@ MonoBehaviour:
     - R79
     license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
     notes: 
+  - libId: LIB-EXT-035
+    categoryCode: LIB-EXT
+    categoryFolder: 07_Courtyard_Exterior
+    subFamilyCode: 07E
+    subFamilyFolder: 07E_Surrounding_Neighborhood
+    subFamilyViName: "Khu ph\u1ED1, Nh\xE0 d\xE2n & H\u1EA1 t\u1EA7ng Ngo\xE0i vi\u1EC7n"
+    viName: "C\u1EE5m nh\xE0 \u1ED1ng 3 t\u1EA7ng m\u1EB7t ph\u1ED1 l\xF4 gia & chu\u1ED3ng
+      c\u1ECDp VN (1995\u20132005)"
+    enName: Twin 3-Story Vietnamese Narrow Tube Shophouse
+    era: 1995-2005
+    sourceFbx: CTCC_URBAN_TubeHouse3F
+    subPart: 
+    sourceBlend: ArtSource/Blender/Neighborhood/CTCC_URBAN_TubeHouse3F.blend
+    generatorScript: tools/blender_assets/neighborhood/build_neighborhood_kits.py
+    prefabPath: Assets/CTCC/Art/Library/07_Courtyard_Exterior/07E_Surrounding_Neighborhood/LIB-EXT-035_URBAN_TubeHouse3F.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-EXT-035.png
+    prefab: {fileID: 8114584975162084597, guid: b330811b49628f4499d0963cff2b9a80, type: 3}
+    mountType: 4
+    defaultLayer: 0
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 10.04, y: 13.5, z: 8.336951}
+    triangleCount: 13686
+    roomTypes:
+    - Neighborhood
+    researchRefs:
+    - R88
+    - R89
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: 
+  - libId: LIB-EXT-036
+    categoryCode: LIB-EXT
+    categoryFolder: 07_Courtyard_Exterior
+    subFamilyCode: 07E
+    subFamilyFolder: 07E_Surrounding_Neighborhood
+    subFamilyViName: "Khu ph\u1ED1, Nh\xE0 d\xE2n & H\u1EA1 t\u1EA7ng Ngo\xE0i vi\u1EC7n"
+    viName: "Nh\xE0 ph\u1ED1 g\xF3c ng\xE3 t\u01B0 3 t\u1EA7ng v\xE1t g\xF3c & bi\u1EC3n
+      v\u1EABy nh\xE0 thu\u1ED1c"
+    enName: Chamfered 3-Story Street-Corner Shophouse
+    era: 1995-2005
+    sourceFbx: CTCC_URBAN_CornerHouse
+    subPart: 
+    sourceBlend: ArtSource/Blender/Neighborhood/CTCC_URBAN_CornerHouse.blend
+    generatorScript: tools/blender_assets/neighborhood/build_neighborhood_kits.py
+    prefabPath: Assets/CTCC/Art/Library/07_Courtyard_Exterior/07E_Surrounding_Neighborhood/LIB-EXT-036_URBAN_CornerHouse.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-EXT-036.png
+    prefab: {fileID: 6754482920029033457, guid: 5dc932735f076264eababd8b95b58759, type: 3}
+    mountType: 4
+    defaultLayer: 0
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 10.4385, y: 12.09, z: 10.438501}
+    triangleCount: 9238
+    roomTypes:
+    - Neighborhood
+    researchRefs:
+    - R88
+    - R89
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: 
+  - libId: LIB-EXT-037
+    categoryCode: LIB-EXT
+    categoryFolder: 07_Courtyard_Exterior
+    subFamilyCode: 07E
+    subFamilyFolder: 07E_Surrounding_Neighborhood
+    subFamilyViName: "Khu ph\u1ED1, Nh\xE0 d\xE2n & H\u1EA1 t\u1EA7ng Ngo\xE0i vi\u1EC7n"
+    viName: "Nh\xE0 c\u1EA5p 4 & 1,5 t\u1EA7ng m\xE1i ng\xF3i \u0111\u1ECF \u0111\u1EA5t
+      nung c\u0169 k\xE8m t\u01B0\u1EDDng r\xE0o"
+    enName: Traditional Terracotta Tile-Roof House & Yard Wall
+    era: 1985-2000
+    sourceFbx: CTCC_URBAN_TileRoofHouse
+    subPart: 
+    sourceBlend: ArtSource/Blender/Neighborhood/CTCC_URBAN_TileRoofHouse.blend
+    generatorScript: tools/blender_assets/neighborhood/build_neighborhood_kits.py
+    prefabPath: Assets/CTCC/Art/Library/07_Courtyard_Exterior/07E_Surrounding_Neighborhood/LIB-EXT-037_URBAN_TileRoofHouse.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-EXT-037.png
+    prefab: {fileID: 3609838453228552983, guid: dd968e149e37bd54997f6444ba9a03ac, type: 3}
+    mountType: 4
+    defaultLayer: 0
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 9.610001, y: 5.7900004, z: 7.909645}
+    triangleCount: 5846
+    roomTypes:
+    - Neighborhood
+    researchRefs:
+    - R88
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: 
+  - libId: LIB-EXT-038
+    categoryCode: LIB-EXT
+    categoryFolder: 07_Courtyard_Exterior
+    subFamilyCode: 07E
+    subFamilyFolder: 07E_Surrounding_Neighborhood
+    subFamilyViName: "Khu ph\u1ED1, Nh\xE0 d\xE2n & H\u1EA1 t\u1EA7ng Ngo\xE0i vi\u1EC7n"
+    viName: "Khu t\u1EADp th\u1EC3 c\u0169 4 t\u1EA7ng th\u1EADp ni\xEAn 1980s k\xE8m
+      chu\u1ED3ng c\u1ECDp c\u01A1i n\u1EDBi"
+    enName: 1980s 4-Story Vietnamese Collective Apartment Block
+    era: 1980-2005
+    sourceFbx: CTCC_URBAN_CollectiveBlock
+    subPart: 
+    sourceBlend: ArtSource/Blender/Neighborhood/CTCC_URBAN_CollectiveBlock.blend
+    generatorScript: tools/blender_assets/neighborhood/build_neighborhood_kits.py
+    prefabPath: Assets/CTCC/Art/Library/07_Courtyard_Exterior/07E_Surrounding_Neighborhood/LIB-EXT-038_URBAN_CollectiveBlock.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-EXT-038.png
+    prefab: {fileID: 7609873222309401521, guid: acb9c798ca2735b43888c4fdb89f85fe, type: 3}
+    mountType: 4
+    defaultLayer: 0
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 22.2, y: 15.15, z: 10.250401}
+    triangleCount: 31592
+    roomTypes:
+    - Neighborhood
+    researchRefs:
+    - R88
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: 
+  - libId: LIB-EXT-039
+    categoryCode: LIB-EXT
+    categoryFolder: 07_Courtyard_Exterior
+    subFamilyCode: 07E
+    subFamilyFolder: 07E_Surrounding_Neighborhood
+    subFamilyViName: "Khu ph\u1ED1, Nh\xE0 d\xE2n & H\u1EA1 t\u1EA7ng Ngo\xE0i vi\u1EC7n"
+    viName: "Nh\xE0 ch\u1EDD xe bu\xFDt \u0111\xF4 th\u1ECB VN 2005\u20132012 (Tuy\u1EBFn
+      04/11 BV An Sinh)"
+    enName: 2005-2012 Vietnamese Municipal Bus Shelter
+    era: 2005-2012
+    sourceFbx: CTCC_URBAN_BusShelter
+    subPart: 
+    sourceBlend: ArtSource/Blender/Neighborhood/CTCC_URBAN_BusShelter.blend
+    generatorScript: tools/blender_assets/neighborhood/build_neighborhood_kits.py
+    prefabPath: Assets/CTCC/Art/Library/07_Courtyard_Exterior/07E_Surrounding_Neighborhood/LIB-EXT-039_URBAN_BusShelter.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-EXT-039.png
+    prefab: {fileID: 4217941262459410789, guid: 0c6d59c347761b64fb2cf70cc81fe927, type: 3}
+    mountType: 4
+    defaultLayer: 0
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 4.9, y: 2.7599998, z: 1.8050003}
+    triangleCount: 2072
+    roomTypes:
+    - Neighborhood
+    researchRefs:
+    - R84
+    - R89
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: 
+  - libId: LIB-EXT-040
+    categoryCode: LIB-EXT
+    categoryFolder: 07_Courtyard_Exterior
+    subFamilyCode: 07E
+    subFamilyFolder: 07E_Surrounding_Neighborhood
+    subFamilyViName: "Khu ph\u1ED1, Nh\xE0 d\xE2n & H\u1EA1 t\u1EA7ng Ngo\xE0i vi\u1EC7n"
+    viName: "C\u1ED9t bi\u1EC3n b\xE1o I.425 B\u1EC7nh vi\u1EC7n, C\u1EA5m b\xF3p
+      c\xF2i & Bi\u1EC3n Ph\u1ED1 An Sinh"
+    enName: QCVN 41 Hospital Sign I.425 & Street Plate
+    era: 1987-2005
+    sourceFbx: CTCC_URBAN_StreetPropsKit
+    subPart: TrafficSignHospital
+    sourceBlend: ArtSource/Blender/Neighborhood/CTCC_URBAN_StreetPropsKit.blend
+    generatorScript: tools/blender_assets/neighborhood/build_neighborhood_kits.py
+    prefabPath: Assets/CTCC/Art/Library/07_Courtyard_Exterior/07E_Surrounding_Neighborhood/LIB-EXT-040_TrafficSignHospital.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-EXT-040.png
+    prefab: {fileID: 5455650081348630958, guid: 088bd623cafde804ca2953ef3e948e39, type: 3}
+    mountType: 4
+    defaultLayer: 0
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.97999996, y: 3.4099998, z: 0.24000038}
+    triangleCount: 414
+    roomTypes:
+    - Neighborhood
+    researchRefs:
+    - R85
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: 
+  - libId: LIB-EXT-041
+    categoryCode: LIB-EXT
+    categoryFolder: 07_Courtyard_Exterior
+    subFamilyCode: 07E
+    subFamilyFolder: 07E_Surrounding_Neighborhood
+    subFamilyViName: "Khu ph\u1ED1, Nh\xE0 d\xE2n & H\u1EA1 t\u1EA7ng Ngo\xE0i vi\u1EC7n"
+    viName: "C\u1ED9t bi\u1EC3n b\xE1o h\u1EA1n ch\u1EBF t\u1ED1c \u0111\u1ED9 30
+      km/h (QCVN 41:2012)"
+    enName: QCVN 41 Speed Limit 30 km/h Sign Post
+    era: 1987-2005
+    sourceFbx: CTCC_URBAN_StreetPropsKit
+    subPart: TrafficSignSpeed30
+    sourceBlend: ArtSource/Blender/Neighborhood/CTCC_URBAN_StreetPropsKit.blend
+    generatorScript: tools/blender_assets/neighborhood/build_neighborhood_kits.py
+    prefabPath: Assets/CTCC/Art/Library/07_Courtyard_Exterior/07E_Surrounding_Neighborhood/LIB-EXT-041_TrafficSignSpeed30.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-EXT-041.png
+    prefab: {fileID: 1649769464717836806, guid: d6ed40d0276822e4bacec99e149c0519, type: 3}
+    mountType: 4
+    defaultLayer: 0
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.64, y: 2.9799998, z: 0.22000034}
+    triangleCount: 160
+    roomTypes:
+    - Neighborhood
+    researchRefs:
+    - R85
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: 
+  - libId: LIB-EXT-042
+    categoryCode: LIB-EXT
+    categoryFolder: 07_Courtyard_Exterior
+    subFamilyCode: 07E
+    subFamilyFolder: 07E_Surrounding_Neighborhood
+    subFamilyViName: "Khu ph\u1ED1, Nh\xE0 d\xE2n & H\u1EA1 t\u1EA7ng Ngo\xE0i vi\u1EC7n"
+    viName: "C\u1ED5ng khung th\xE9p \u0111\u1EA7u Ng\xF5 14 Ph\u1ED1 An Sinh k\xE8m
+      \u0111\xE8n ng\xF5"
+    enName: Residential Alley Portal Arch Sign (Ngo 14)
+    era: 1987-2005
+    sourceFbx: CTCC_URBAN_StreetPropsKit
+    subPart: AlleyArchSign
+    sourceBlend: ArtSource/Blender/Neighborhood/CTCC_URBAN_StreetPropsKit.blend
+    generatorScript: tools/blender_assets/neighborhood/build_neighborhood_kits.py
+    prefabPath: Assets/CTCC/Art/Library/07_Courtyard_Exterior/07E_Surrounding_Neighborhood/LIB-EXT-042_AlleyArchSign.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-EXT-042.png
+    prefab: {fileID: 1803608813614514713, guid: e1fe88044f0731d4b99472ad1cc95cef, type: 3}
+    mountType: 4
+    defaultLayer: 0
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 5.44, y: 4.639999, z: 0.34000054}
+    triangleCount: 1436
+    roomTypes:
+    - Neighborhood
+    researchRefs:
+    - R88
+    - R89
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: 
+  - libId: LIB-EXT-043
+    categoryCode: LIB-EXT
+    categoryFolder: 07_Courtyard_Exterior
+    subFamilyCode: 07E
+    subFamilyFolder: 07E_Surrounding_Neighborhood
+    subFamilyViName: "Khu ph\u1ED1, Nh\xE0 d\xE2n & H\u1EA1 t\u1EA7ng Ngo\xE0i vi\u1EC7n"
+    viName: "S\u1EA1p tr\xE0 \u0111\xE1 v\u1EC9a h\xE8 (b\xE0n g\u1ED7, ph\xEDch
+      n\u01B0\u1EDBc, gh\u1EBF nh\u1EF1a & d\xF9 g\u1EA5p)"
+    enName: Vietnamese Sidewalk Iced-Tea Stall Set
+    era: 1987-2005
+    sourceFbx: CTCC_URBAN_StreetPropsKit
+    subPart: SidewalkTeaStall
+    sourceBlend: ArtSource/Blender/Neighborhood/CTCC_URBAN_StreetPropsKit.blend
+    generatorScript: tools/blender_assets/neighborhood/build_neighborhood_kits.py
+    prefabPath: Assets/CTCC/Art/Library/07_Courtyard_Exterior/07E_Surrounding_Neighborhood/LIB-EXT-043_SidewalkTeaStall.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-EXT-043.png
+    prefab: {fileID: 3554245255878284105, guid: 2296f1edb88732743ab15860dbe864bf, type: 3}
+    mountType: 4
+    defaultLayer: 0
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 1.4549079, y: 2.0522444, z: 1.2300001}
+    triangleCount: 1696
+    roomTypes:
+    - Neighborhood
+    researchRefs:
+    - R89
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: 
+  - libId: LIB-EXT-044
+    categoryCode: LIB-EXT
+    categoryFolder: 07_Courtyard_Exterior
+    subFamilyCode: 07E
+    subFamilyFolder: 07E_Surrounding_Neighborhood
+    subFamilyViName: "Khu ph\u1ED1, Nh\xE0 d\xE2n & H\u1EA1 t\u1EA7ng Ngo\xE0i vi\u1EC7n"
+    viName: "Xe \u0111\u1EA9y b\xE1n ch\xE1o dinh d\u01B0\u1EE1ng / ph\u1EDF \u0111\xEAm
+      khung k\xEDnh inox"
+    enName: Night Porridge & Pho Street Vendor Cart
+    era: 1987-2005
+    sourceFbx: CTCC_URBAN_StreetPropsKit
+    subPart: FoodVendorCart
+    sourceBlend: ArtSource/Blender/Neighborhood/CTCC_URBAN_StreetPropsKit.blend
+    generatorScript: tools/blender_assets/neighborhood/build_neighborhood_kits.py
+    prefabPath: Assets/CTCC/Art/Library/07_Courtyard_Exterior/07E_Surrounding_Neighborhood/LIB-EXT-044_FoodVendorCart.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-EXT-044.png
+    prefab: {fileID: 4728127613673869153, guid: 52f3831e93476144f95f8c3e8e934d5b, type: 3}
+    mountType: 4
+    defaultLayer: 0
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 1.72, y: 2.1079535, z: 1.1193001}
+    triangleCount: 862
+    roomTypes:
+    - Neighborhood
+    researchRefs:
+    - R89
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: 
+  - libId: LIB-EXT-045
+    categoryCode: LIB-EXT
+    categoryFolder: 07_Courtyard_Exterior
+    subFamilyCode: 07E
+    subFamilyFolder: 07E_Surrounding_Neighborhood
+    subFamilyViName: "Khu ph\u1ED1, Nh\xE0 d\xE2n & H\u1EA1 t\u1EA7ng Ngo\xE0i vi\u1EC7n"
+    viName: "T\u1EE7 \u0111i\u1EC7n ph\xE2n ph\u1ED1i h\u1EA1 th\u1EBF & t\u1EE7
+      c\xE1p vi\u1EC5n th\xF4ng v\u1EC9a h\xE8"
+    enName: Municipal LV Power & Telecom Street Cabinet
+    era: 1987-2005
+    sourceFbx: CTCC_URBAN_StreetPropsKit
+    subPart: StreetUtilityCabinet
+    sourceBlend: ArtSource/Blender/Neighborhood/CTCC_URBAN_StreetPropsKit.blend
+    generatorScript: tools/blender_assets/neighborhood/build_neighborhood_kits.py
+    prefabPath: Assets/CTCC/Art/Library/07_Courtyard_Exterior/07E_Surrounding_Neighborhood/LIB-EXT-045_StreetUtilityCabinet.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-EXT-045.png
+    prefab: {fileID: 666721657901024498, guid: 6306b9aceb0e6fb4f92fd4b2c5c786ba, type: 3}
+    mountType: 4
+    defaultLayer: 0
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 1.28, y: 1.625, z: 0.6800001}
+    triangleCount: 540
+    roomTypes:
+    - Neighborhood
+    researchRefs:
+    - R84
+    - R86
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: 
+  - libId: LIB-EXT-046
+    categoryCode: LIB-EXT
+    categoryFolder: 07_Courtyard_Exterior
+    subFamilyCode: 07E
+    subFamilyFolder: 07E_Surrounding_Neighborhood
+    subFamilyViName: "Khu ph\u1ED1, Nh\xE0 d\xE2n & H\u1EA1 t\u1EA7ng Ngo\xE0i vi\u1EC7n"
+    viName: "H\u1ED1 tr\u1ED3ng c\xE2y xanh v\u1EC9a h\xE8 vi\u1EC1n b\xEA t\xF4ng
+      chu\u1EA9n TCXDVN 362:2005"
+    enName: TCXDVN 362 Sidewalk Tree Pit Concrete Curb
+    era: 1987-2005
+    sourceFbx: CTCC_URBAN_StreetPropsKit
+    subPart: TreeGrateCurb
+    sourceBlend: ArtSource/Blender/Neighborhood/CTCC_URBAN_StreetPropsKit.blend
+    generatorScript: tools/blender_assets/neighborhood/build_neighborhood_kits.py
+    prefabPath: Assets/CTCC/Art/Library/07_Courtyard_Exterior/07E_Surrounding_Neighborhood/LIB-EXT-046_TreeGrateCurb.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-EXT-046.png
+    prefab: {fileID: 8884226062935290880, guid: 32f92586e63b87243b5ba508c29faf49, type: 3}
+    mountType: 4
+    defaultLayer: 0
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 1.4, y: 0.120000154, z: 1.3999997}
+    triangleCount: 540
+    roomTypes:
+    - Neighborhood
+    researchRefs:
+    - R87
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: 
+  - libId: LIB-EXT-047
+    categoryCode: LIB-EXT
+    categoryFolder: 07_Courtyard_Exterior
+    subFamilyCode: 07E
+    subFamilyFolder: 07E_Surrounding_Neighborhood
+    subFamilyViName: "Khu ph\u1ED1, Nh\xE0 d\xE2n & H\u1EA1 t\u1EA7ng Ngo\xE0i vi\u1EC7n"
+    viName: "Th\xF9ng r\xE1c c\xF4ng c\u1ED9ng v\u1EC9a h\xE8 & c\u1ED9t bi\u1EC3n
+      v\u1EABy qu\xE1n \u0111\xEAm"
+    enName: Public Street Trash Bin & Vertical Shop Blade Sign
+    era: 1987-2005
+    sourceFbx: CTCC_URBAN_StreetPropsKit
+    subPart: PublicTrashAndBlade
+    sourceBlend: ArtSource/Blender/Neighborhood/CTCC_URBAN_StreetPropsKit.blend
+    generatorScript: tools/blender_assets/neighborhood/build_neighborhood_kits.py
+    prefabPath: Assets/CTCC/Art/Library/07_Courtyard_Exterior/07E_Surrounding_Neighborhood/LIB-EXT-047_PublicTrashAndBlade.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-EXT-047.png
+    prefab: {fileID: 9146336512194693182, guid: 37d81a2c5887b25418aa2abadc385452, type: 3}
+    mountType: 4
+    defaultLayer: 0
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 1.55, y: 1.6199998, z: 0.44000015}
+    triangleCount: 544
+    roomTypes:
+    - Neighborhood
+    researchRefs:
+    - R89
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: 
+  - libId: LIB-EXT-048
+    categoryCode: LIB-EXT
+    categoryFolder: 07_Courtyard_Exterior
+    subFamilyCode: 07D
+    subFamilyFolder: 07D_Campus_Vehicles
+    subFamilyViName: "Xe c\u1EE9u th\u01B0\u01A1ng & Ph\u01B0\u01A1ng ti\u1EC7n s\xE2n
+      vi\u1EC7n"
+    viName: "\xD4 t\xF4 con sedan 4 ch\u1ED7 1998\u20132005 \u0111\u1ED7 ven ph\u1ED1
+      (29B-408.15)"
+    enName: 1998-2005 Provincial 4-Door Sedan Car
+    era: 1998-2005
+    sourceFbx: CTCC_URBAN_StreetVehicles
+    subPart: VintageSedan
+    sourceBlend: ArtSource/Blender/Neighborhood/CTCC_URBAN_StreetVehicles.blend
+    generatorScript: tools/blender_assets/neighborhood/build_neighborhood_kits.py
+    prefabPath: Assets/CTCC/Art/Library/07_Courtyard_Exterior/07D_Campus_Vehicles/LIB-EXT-048_VintageSedan.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-EXT-048.png
+    prefab: {fileID: 3122752705076160810, guid: 9cbf66d1f74e8d246b3c294181d0da5f, type: 3}
+    mountType: 4
+    defaultLayer: 0
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 1.86, y: 1.3700004, z: 4.4399996}
+    triangleCount: 2636
+    roomTypes:
+    - Neighborhood
+    researchRefs:
+    - R89
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: 
+  - libId: LIB-EXT-049
+    categoryCode: LIB-EXT
+    categoryFolder: 07_Courtyard_Exterior
+    subFamilyCode: 07D
+    subFamilyFolder: 07D_Campus_Vehicles
+    subFamilyViName: "Xe c\u1EE9u th\u01B0\u01A1ng & Ph\u01B0\u01A1ng ti\u1EC7n s\xE2n
+      vi\u1EC7n"
+    viName: "Xe t\u1EA3i nh\u1EB9 th\xF9ng b\u1EA1t 1,25 t\u1EA5n ch\u1EDF h\xE0ng
+      (29C-118.42)"
+    enName: 1.25-Ton Vietnamese Blue-Cab Canvas Delivery Truck
+    era: 1998-2008
+    sourceFbx: CTCC_URBAN_StreetVehicles
+    subPart: LightCargoTruck
+    sourceBlend: ArtSource/Blender/Neighborhood/CTCC_URBAN_StreetVehicles.blend
+    generatorScript: tools/blender_assets/neighborhood/build_neighborhood_kits.py
+    prefabPath: Assets/CTCC/Art/Library/07_Courtyard_Exterior/07D_Campus_Vehicles/LIB-EXT-049_LightCargoTruck.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-EXT-049.png
+    prefab: {fileID: 7813874480180690739, guid: 8b035a34a56b6ae4db363369878f496c, type: 3}
+    mountType: 4
+    defaultLayer: 0
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 1.8688002, y: 2.3700001, z: 4.875}
+    triangleCount: 1544
+    roomTypes:
+    - Neighborhood
+    researchRefs:
+    - R89
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: 
+  - libId: LIB-EXT-050
+    categoryCode: LIB-EXT
+    categoryFolder: 07_Courtyard_Exterior
+    subFamilyCode: 07D
+    subFamilyFolder: 07D_Campus_Vehicles
+    subFamilyViName: "Xe c\u1EE9u th\u01B0\u01A1ng & Ph\u01B0\u01A1ng ti\u1EC7n s\xE2n
+      vi\u1EC7n"
+    viName: "Xe \u0111\u1EA1p khung th\xE9p c\u1ED5 \u0111i\u1EC3n c\xF3 gi\u1ECF
+      tr\u01B0\u1EDBc"
+    enName: Classic Vietnamese Steel Commuter Bicycle
+    era: 1987-2005
+    sourceFbx: CTCC_URBAN_StreetVehicles
+    subPart: OldBicycle
+    sourceBlend: ArtSource/Blender/Neighborhood/CTCC_URBAN_StreetVehicles.blend
+    generatorScript: tools/blender_assets/neighborhood/build_neighborhood_kits.py
+    prefabPath: Assets/CTCC/Art/Library/07_Courtyard_Exterior/07D_Campus_Vehicles/LIB-EXT-050_OldBicycle.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-EXT-050.png
+    prefab: {fileID: 7507101654803483895, guid: 2c885979487a2f140b3312360b08d3c8, type: 3}
+    mountType: 4
+    defaultLayer: 0
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.56, y: 0.9540001, z: 1.72}
+    triangleCount: 716
+    roomTypes:
+    - Neighborhood
+    researchRefs:
+    - R89
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: 
+  - libId: LIB-EXT-051
+    categoryCode: LIB-EXT
+    categoryFolder: 07_Courtyard_Exterior
+    subFamilyCode: 07C
+    subFamilyFolder: 07C_Landscape_And_Street_Furniture
+    subFamilyViName: "C\u1EA3nh quan, Gh\u1EBF \u0111\xE1, C\xE2y & \u0110\xE8n s\xE2n"
+    viName: "G\u1ED1c c\xE2y s\xE2n vi\u1EC7n qu\xE9t v\xF4i tr\u1EAFng di\u1EC7t
+      s\xE2u & b\u1ED3n g\u1EA1ch bo tr\xF2n"
+    enName: Whitewashed Lower Tree Trunk Collar & Brick Tree Ring
+    era: 1987-2005
+    sourceFbx: CTCC_REAL_VN2005ArchSignage
+    subPart: WhitewashedTreeTrunkCollar
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_VN2005ArchSignage.blend
+    generatorScript: tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py
+    prefabPath: Assets/CTCC/Art/Library/07_Courtyard_Exterior/07C_Landscape_And_Street_Furniture/LIB-EXT-051_WhitewashedTreeTrunkCollar.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-EXT-051.png
+    prefab: {fileID: 2473799879445516798, guid: c4205ce9594b4a94ca1d61663b8ff9ab, type: 3}
+    mountType: 4
+    defaultLayer: 0
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 1.3, y: 1.2, z: 1.3}
+    triangleCount: 500
+    roomTypes:
+    - Courtyard
+    researchRefs:
+    - R105
+    - R109
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "\u0110\u1EB7c tr\u01B0ng nh\u1EADn di\u1EC7n s\xE2n b\u1EC7nh vi\u1EC7n/c\xF4ng
+      s\u1EDF Vi\u1EC7t Nam: th\xE2n c\xE2y qu\xE9t v\xF4i tr\u1EAFng cao 1,2 m ch\u1ED1ng
+      s\xE2u \u0111\u1EE5c th\xE2n."
+  - libId: LIB-EXT-052
+    categoryCode: LIB-EXT
+    categoryFolder: 07_Courtyard_Exterior
+    subFamilyCode: 07B
+    subFamilyFolder: 07B_Site_Utilities_And_Kiosks
+    subFamilyViName: "Tr\u1EA1m Oxy, TBA, C\u0103ng-tin & H\u1EA1 t\u1EA7ng"
+    viName: "Ch\u1ED1t ghi v\xE9 g\u1EEDi xe \u0111\u1EA1p/xe m\xE1y 500\u0111\u20131.000\u0111
+      & 2 xe \u0111\u1EA1p khung th\xE9p 2005"
+    enName: 2005 Hospital Bike Parking Ticket Desk (500d/1000d) & 2 Bicycles
+    era: 1995-2005
+    sourceFbx: CTCC_REAL_VN2005ArchSignage
+    subPart: ParkingTicketBoothAndBikes
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_VN2005ArchSignage.blend
+    generatorScript: tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py
+    prefabPath: Assets/CTCC/Art/Library/07_Courtyard_Exterior/07B_Site_Utilities_And_Kiosks/LIB-EXT-052_ParkingTicketBoothAndBikes.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-EXT-052.png
+    prefab: {fileID: 2075289487942448340, guid: 314002ab8cb3ff8438bfc1ccebda2bbc, type: 3}
+    mountType: 4
+    defaultLayer: 0
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 2.846381, y: 1.8920001, z: 1.7606226}
+    triangleCount: 3614
+    roomTypes:
+    - Courtyard
+    researchRefs:
+    - R109
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "B\xE0n g\u1ED7 ghi ph\u1EA5n v\xE9 g\u1EEDi xe, gh\u1EBF nh\u1EF1a b\u1EA3o
+      v\u1EC7, bi\u1EC3n gi\xE1 2005 (500\u0111 xe \u0111\u1EA1p / 1.000\u0111 xe
+      m\xE1y) v\xE0 2 xe \u0111\u1EA1p c\u1ED5 \u0111i\u1EC3n."
   - libId: LIB-ARCH-001
     categoryCode: LIB-ARCH
     categoryFolder: 08_Modular_Architecture
@@ -5514,6 +7469,7 @@ MonoBehaviour:
     - Architecture
     researchRefs:
     - R79
+    - R102
     license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
     notes: 
   - libId: LIB-ARCH-002
@@ -5543,6 +7499,7 @@ MonoBehaviour:
     - Architecture
     researchRefs:
     - R79
+    - R102
     license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
     notes: 
   - libId: LIB-ARCH-003
@@ -5572,6 +7529,7 @@ MonoBehaviour:
     - Architecture
     researchRefs:
     - R79
+    - R102
     license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
     notes: 
   - libId: LIB-ARCH-004
@@ -5601,6 +7559,7 @@ MonoBehaviour:
     - Architecture
     researchRefs:
     - R79
+    - R102
     license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
     notes: 
   - libId: LIB-ARCH-005
@@ -5630,6 +7589,7 @@ MonoBehaviour:
     - Architecture
     researchRefs:
     - R79
+    - R102
     license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
     notes: 
   - libId: LIB-ARCH-006
@@ -5659,6 +7619,7 @@ MonoBehaviour:
     - Architecture
     researchRefs:
     - R79
+    - R102
     license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
     notes: 
   - libId: LIB-ARCH-007
@@ -5688,6 +7649,7 @@ MonoBehaviour:
     - Architecture
     researchRefs:
     - R79
+    - R102
     license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
     notes: 
   - libId: LIB-ARCH-008
@@ -5717,6 +7679,7 @@ MonoBehaviour:
     - Architecture
     researchRefs:
     - R79
+    - R102
     license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
     notes: 
   - libId: LIB-ARCH-009
@@ -5746,6 +7709,7 @@ MonoBehaviour:
     - Architecture
     researchRefs:
     - R79
+    - R102
     license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
     notes: 
   - libId: LIB-ARCH-010
@@ -5775,6 +7739,7 @@ MonoBehaviour:
     - Architecture
     researchRefs:
     - R79
+    - R102
     license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
     notes: 
   - libId: LIB-ARCH-011
@@ -5805,6 +7770,7 @@ MonoBehaviour:
     - Architecture
     researchRefs:
     - R79
+    - R102
     license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
     notes: 
   - libId: LIB-ARCH-012
@@ -5834,6 +7800,7 @@ MonoBehaviour:
     - Architecture
     researchRefs:
     - R79
+    - R102
     license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
     notes: 
   - libId: LIB-ARCH-013
@@ -5863,6 +7830,7 @@ MonoBehaviour:
     - Architecture
     researchRefs:
     - R79
+    - R102
     license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
     notes: 
   - libId: LIB-ARCH-014
@@ -5892,6 +7860,7 @@ MonoBehaviour:
     - Architecture
     researchRefs:
     - R79
+    - R102
     license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
     notes: 
   - libId: LIB-ARCH-015
@@ -5921,6 +7890,7 @@ MonoBehaviour:
     - Architecture
     researchRefs:
     - R79
+    - R102
     license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
     notes: 
   - libId: LIB-ARCH-016
@@ -5950,6 +7920,7 @@ MonoBehaviour:
     - Architecture
     researchRefs:
     - R79
+    - R102
     license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
     notes: 
   - libId: LIB-ARCH-017
@@ -5979,6 +7950,7 @@ MonoBehaviour:
     - Architecture
     researchRefs:
     - R79
+    - R102
     license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
     notes: 
   - libId: LIB-ARCH-018
@@ -6008,6 +7980,7 @@ MonoBehaviour:
     - Architecture
     researchRefs:
     - R79
+    - R102
     license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
     notes: 
   - libId: LIB-ARCH-019
@@ -6037,6 +8010,7 @@ MonoBehaviour:
     - Architecture
     researchRefs:
     - R79
+    - R102
     license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
     notes: 
   - libId: LIB-ARCH-020
@@ -6065,6 +8039,7 @@ MonoBehaviour:
     - Architecture
     researchRefs:
     - R79
+    - R102
     license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
     notes: 
   - libId: LIB-ARCH-021
@@ -6093,6 +8068,7 @@ MonoBehaviour:
     - Architecture
     researchRefs:
     - R79
+    - R102
     license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
     notes: 
   - libId: LIB-ARCH-022
@@ -6121,6 +8097,7 @@ MonoBehaviour:
     - Architecture
     researchRefs:
     - R79
+    - R102
     license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
     notes: 
   - libId: LIB-ARCH-023
@@ -6149,6 +8126,7 @@ MonoBehaviour:
     - Architecture
     researchRefs:
     - R79
+    - R102
     license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
     notes: 
   - libId: LIB-ARCH-024
@@ -6177,6 +8155,7 @@ MonoBehaviour:
     - Architecture
     researchRefs:
     - R79
+    - R102
     license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
     notes: 
   - libId: LIB-ARCH-025
@@ -6205,6 +8184,7 @@ MonoBehaviour:
     - Architecture
     researchRefs:
     - R79
+    - R102
     license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
     notes: 
   - libId: LIB-ARCH-026
@@ -6233,6 +8213,7 @@ MonoBehaviour:
     - Architecture
     researchRefs:
     - R79
+    - R102
     license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
     notes: 
   - libId: LIB-ARCH-027
@@ -6262,6 +8243,7 @@ MonoBehaviour:
     - Architecture
     researchRefs:
     - R79
+    - R102
     license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
     notes: 
   - libId: LIB-ARCH-028
@@ -6290,6 +8272,7 @@ MonoBehaviour:
     - Architecture
     researchRefs:
     - R79
+    - R102
     license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
     notes: 
   - libId: LIB-ARCH-029
@@ -6318,6 +8301,7 @@ MonoBehaviour:
     - Architecture
     researchRefs:
     - R79
+    - R102
     license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
     notes: 
   - libId: LIB-ARCH-030
@@ -6347,6 +8331,7 @@ MonoBehaviour:
     - Architecture
     researchRefs:
     - R79
+    - R102
     license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
     notes: 
   - libId: LIB-ARCH-031
@@ -6376,6 +8361,7 @@ MonoBehaviour:
     - Architecture
     researchRefs:
     - R79
+    - R102
     license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
     notes: 
   - libId: LIB-ARCH-032
@@ -6405,6 +8391,7 @@ MonoBehaviour:
     - Architecture
     researchRefs:
     - R79
+    - R102
     license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
     notes: 
   - libId: LIB-ARCH-033
@@ -6434,6 +8421,7 @@ MonoBehaviour:
     - Architecture
     researchRefs:
     - R79
+    - R102
     license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
     notes: 
   - libId: LIB-ARCH-034
@@ -6463,6 +8451,7 @@ MonoBehaviour:
     - Architecture
     researchRefs:
     - R79
+    - R102
     license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
     notes: 
   - libId: LIB-ARCH-035
@@ -6493,6 +8482,7 @@ MonoBehaviour:
     - Architecture
     researchRefs:
     - R79
+    - R102
     license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
     notes: 
   - libId: LIB-ARCH-036
@@ -6522,6 +8512,7 @@ MonoBehaviour:
     - Architecture
     researchRefs:
     - R79
+    - R102
     license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
     notes: 
   - libId: LIB-ARCH-037
@@ -6551,6 +8542,7 @@ MonoBehaviour:
     - Architecture
     researchRefs:
     - R79
+    - R102
     license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
     notes: 
   - libId: LIB-ARCH-038
@@ -6581,6 +8573,7 @@ MonoBehaviour:
     - Architecture
     researchRefs:
     - R79
+    - R102
     license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
     notes: 
   - libId: LIB-ARCH-039
@@ -6610,6 +8603,7 @@ MonoBehaviour:
     - Architecture
     researchRefs:
     - R79
+    - R102
     license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
     notes: 
   - libId: LIB-ARCH-040
@@ -6639,6 +8633,7 @@ MonoBehaviour:
     - Architecture
     researchRefs:
     - R79
+    - R102
     license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
     notes: 
   - libId: LIB-ARCH-041
@@ -6668,6 +8663,7 @@ MonoBehaviour:
     - Architecture
     researchRefs:
     - R79
+    - R102
     license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
     notes: 
   - libId: LIB-ARCH-042
@@ -6697,6 +8693,7 @@ MonoBehaviour:
     - Architecture
     researchRefs:
     - R79
+    - R102
     license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
     notes: 
   - libId: LIB-ARCH-043
@@ -6726,6 +8723,7 @@ MonoBehaviour:
     - Architecture
     researchRefs:
     - R79
+    - R102
     license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
     notes: 
   - libId: LIB-ARCH-044
@@ -6755,6 +8753,7 @@ MonoBehaviour:
     - Architecture
     researchRefs:
     - R79
+    - R102
     license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
     notes: 
   - libId: LIB-ARCH-045
@@ -6783,6 +8782,7 @@ MonoBehaviour:
     - Architecture
     researchRefs:
     - R79
+    - R102
     license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
     notes: 
   - libId: LIB-ARCH-046
@@ -6812,6 +8812,7 @@ MonoBehaviour:
     - Architecture
     researchRefs:
     - R79
+    - R102
     license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
     notes: 
   - libId: LIB-ARCH-047
@@ -6841,6 +8842,7 @@ MonoBehaviour:
     - Architecture
     researchRefs:
     - R79
+    - R102
     license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
     notes: 
   - libId: LIB-ARCH-048
@@ -6869,6 +8871,7 @@ MonoBehaviour:
     - Architecture
     researchRefs:
     - R79
+    - R102
     license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
     notes: 
   - libId: LIB-ARCH-049
@@ -6897,6 +8900,7 @@ MonoBehaviour:
     - Architecture
     researchRefs:
     - R79
+    - R102
     license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
     notes: 
   - libId: LIB-ARCH-050
@@ -6926,8 +8930,347 @@ MonoBehaviour:
     - Architecture
     researchRefs:
     - R79
+    - R102
     license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
     notes: 
+  - libId: LIB-ARCH-051
+    categoryCode: LIB-ARCH
+    categoryFolder: 08_Modular_Architecture
+    subFamilyCode: 08A
+    subFamilyFolder: 08A_Exterior_Facades_And_Canopies
+    subFamilyViName: "M\u1EB7t \u0111\u1EE9ng 6 kh\u1ED1i, M\xE1i \u0111\xF3n & C\u1EA7u
+      n\u1ED1i"
+    viName: "Nh\u1ECBp c\u1EEDa s\u1EA3nh \u0111\xF4i nh\xF4m k\xEDnh K-A 1987"
+    enName: K-A 1987 Double-Leaf Glazed Entrance Portal Bay
+    era: 1987-2005
+    sourceFbx: CTCC_ENV_MainEntrancePortal_1987
+    subPart: 
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_ENV_MainEntrancePortal_1987.blend
+    generatorScript: tools/blender_assets/campus_v2/build_hospital_arch_upgrade_kit.py
+    prefabPath: Assets/CTCC/Art/Library/08_Modular_Architecture/08A_Exterior_Facades_And_Canopies/LIB-ARCH-051_ENV_MainEntrancePortal_1987.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-ARCH-051.png
+    prefab: {fileID: 661299817308014631, guid: 2efc41e5189467b4a990c267270a0037, type: 3}
+    mountType: 5
+    defaultLayer: 0
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 4.12, y: 3.9999998, z: 0.91210204}
+    triangleCount: 4636
+    roomTypes:
+    - Architecture
+    researchRefs:
+    - R79
+    - R102
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: 
+  - libId: LIB-ARCH-052
+    categoryCode: LIB-ARCH
+    categoryFolder: 08_Modular_Architecture
+    subFamilyCode: 08A
+    subFamilyFolder: 08A_Exterior_Facades_And_Canopies
+    subFamilyViName: "M\u1EB7t \u0111\u1EE9ng 6 kh\u1ED1i, M\xE1i \u0111\xF3n & C\u1EA7u
+      n\u1ED1i"
+    viName: "Nh\u1ECBp c\u1EEDa s\u1EA3nh \u0111\xF4i nh\xF4m k\xEDnh K-B/K-C/K-E
+      2002"
+    enName: 2002 Clinical Double-Leaf Glazed Entrance Portal Bay
+    era: 1998-2005
+    sourceFbx: CTCC_ENV_ClinicEntrancePortal_2002
+    subPart: 
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_ENV_ClinicEntrancePortal_2002.blend
+    generatorScript: tools/blender_assets/campus_v2/build_hospital_arch_upgrade_kit.py
+    prefabPath: Assets/CTCC/Art/Library/08_Modular_Architecture/08A_Exterior_Facades_And_Canopies/LIB-ARCH-052_ENV_ClinicEntrancePortal_2002.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-ARCH-052.png
+    prefab: {fileID: 166335107869363654, guid: e99bd86f2fd59404482e6d6644a7b365, type: 3}
+    mountType: 5
+    defaultLayer: 0
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 4.1, y: 3.9999998, z: 0.91000044}
+    triangleCount: 4676
+    roomTypes:
+    - Architecture
+    researchRefs:
+    - R79
+    - R102
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: 
+  - libId: LIB-ARCH-053
+    categoryCode: LIB-ARCH
+    categoryFolder: 08_Modular_Architecture
+    subFamilyCode: 08A
+    subFamilyFolder: 08A_Exterior_Facades_And_Canopies
+    subFamilyViName: "M\u1EB7t \u0111\u1EE9ng 6 kh\u1ED1i, M\xE1i \u0111\xF3n & C\u1EA7u
+      n\u1ED1i"
+    viName: "B\u1EADc tam c\u1EA5p terrazzo & \u0111\u01B0\u1EDDng d\u1ED1c xe l\u0103n
+      QCVN 10 (1:12)"
+    enName: Hospital Entrance Steps & 1:12 Wheelchair Ramp
+    era: 1987-2012
+    sourceFbx: CTCC_REAL_HospitalArchKit
+    subPart: WheelchairRampAndSteps
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_HospitalArchKit.blend
+    generatorScript: tools/blender_assets/campus_v2/build_hospital_arch_upgrade_kit.py
+    prefabPath: Assets/CTCC/Art/Library/08_Modular_Architecture/08A_Exterior_Facades_And_Canopies/LIB-ARCH-053_WheelchairRampAndSteps.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-ARCH-053.png
+    prefab: {fileID: 4935920426154970768, guid: 9faecc7335138264da5c3fe981b1ad83, type: 3}
+    mountType: 4
+    defaultLayer: 0
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 4.2799997, y: 1.3377808, z: 2.3899999}
+    triangleCount: 1656
+    roomTypes:
+    - Architecture
+    - Reception
+    researchRefs:
+    - R102
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: 
+  - libId: LIB-ARCH-054
+    categoryCode: LIB-ARCH
+    categoryFolder: 08_Modular_Architecture
+    subFamilyCode: 08D
+    subFamilyFolder: 08D_Doors_Windows_And_Thresholds
+    subFamilyViName: "C\u1EEDa b\u1EC7nh vi\u1EC7n, C\u1EEDa s\u1ED5 & Ng\u01B0\u1EE1ng
+      c\u1EEDa"
+    viName: "B\u1ED9 khung c\u1EEDa g\u1ED7, \xF4 gi\xF3 tr\xEAn & c\xE1nh m\u1EDF
+      ph\xF2ng l\xE2m s\xE0ng"
+    enName: Hospital Interior Clinical Door Frame, Transom & Open Leaf
+    era: 1987-2012
+    sourceFbx: CTCC_REAL_HospitalArchKit
+    subPart: HospitalInteriorDoorSet
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_HospitalArchKit.blend
+    generatorScript: tools/blender_assets/campus_v2/build_hospital_arch_upgrade_kit.py
+    prefabPath: Assets/CTCC/Art/Library/08_Modular_Architecture/08D_Doors_Windows_And_Thresholds/LIB-ARCH-054_HospitalInteriorDoorSet.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-ARCH-054.png
+    prefab: {fileID: 8418431224029915768, guid: e4f3e333d4b78044292191d28d39d4d5, type: 3}
+    mountType: 0
+    defaultLayer: 0
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 1.54, y: 2.685, z: 1.0950003}
+    triangleCount: 2636
+    roomTypes:
+    - Architecture
+    - Ward
+    - Corridor
+    researchRefs:
+    - R95
+    - R102
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: 
+  - libId: LIB-ARCH-055
+    categoryCode: LIB-ARCH
+    categoryFolder: 08_Modular_Architecture
+    subFamilyCode: 08B
+    subFamilyFolder: 08B_Roofs_Chimney_And_Site_Walls
+    subFamilyViName: "M\xE1i t\xF4n, \u0110\xE0i n\u01B0\u1EDBc, \u1ED0ng kh\xF3i
+      & T\u01B0\u1EDDng"
+    viName: "Tum ph\xF2ng m\xE1y thang m\xE1y / tum thang b\u1ED9 tr\xEAn m\xE1i
+      BTCT"
+    enName: Rooftop Elevator Machine Room / Stair Headhouse
+    era: 1987-2012
+    sourceFbx: CTCC_REAL_HospitalArchKit
+    subPart: RoofPenthouseMachineRoom
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_HospitalArchKit.blend
+    generatorScript: tools/blender_assets/campus_v2/build_hospital_arch_upgrade_kit.py
+    prefabPath: Assets/CTCC/Art/Library/08_Modular_Architecture/08B_Roofs_Chimney_And_Site_Walls/LIB-ARCH-055_RoofPenthouseMachineRoom.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-ARCH-055.png
+    prefab: {fileID: 6564615275637446969, guid: 211cc219987999041804ef2a550cd1b6, type: 3}
+    mountType: 4
+    defaultLayer: 0
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 3.44, y: 5.85, z: 3.8600004}
+    triangleCount: 2872
+    roomTypes:
+    - Architecture
+    researchRefs:
+    - R101
+    - R104
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: 
+  - libId: LIB-ARCH-056
+    categoryCode: LIB-ARCH
+    categoryFolder: 08_Modular_Architecture
+    subFamilyCode: 08B
+    subFamilyFolder: 08B_Roofs_Chimney_And_Site_Walls
+    subFamilyViName: "M\xE1i t\xF4n, \u0110\xE0i n\u01B0\u1EDBc, \u1ED0ng kh\xF3i
+      & T\u01B0\u1EDDng"
+    viName: "C\u1EE5m \u1ED1ng \u0111\u1EE9ng tho\xE1t n\u01B0\u1EDBc m\u01B0a to\xE0n
+      chi\u1EC1u cao & ph\u1EC5u thu m\xE1i"
+    enName: Full-Height Galvanized Rainwater Downspout & Collector Hopper
+    era: 1987-2012
+    sourceFbx: CTCC_REAL_HospitalArchKit
+    subPart: FullHeightDownspoutRun
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_HospitalArchKit.blend
+    generatorScript: tools/blender_assets/campus_v2/build_hospital_arch_upgrade_kit.py
+    prefabPath: Assets/CTCC/Art/Library/08_Modular_Architecture/08B_Roofs_Chimney_And_Site_Walls/LIB-ARCH-056_FullHeightDownspoutRun.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-ARCH-056.png
+    prefab: {fileID: 2199138539461424415, guid: 29054d7388001394da88f67e2a32c442, type: 3}
+    mountType: 1
+    defaultLayer: 0
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.3, y: 3.9868517, z: 0.26000044}
+    triangleCount: 704
+    roomTypes:
+    - Architecture
+    researchRefs:
+    - R103
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: 
+  - libId: LIB-ARCH-057
+    categoryCode: LIB-ARCH
+    categoryFolder: 08_Modular_Architecture
+    subFamilyCode: 08C
+    subFamilyFolder: 08C_Structural_Beams_Arches_And_Rails
+    subFamilyViName: "D\u1EA7m tr\u1EA7n, V\xF2m, Tay v\u1ECBn & Lan can"
+    viName: "Tay v\u1ECBn g\u1ED7 lim g\u1EAFn t\u01B0\u1EDDng c\u1EA7u thang b\u1ED9
+      (TCVN 4319)"
+    enName: Stairwell Wall-Mounted Ironwood Handrail Bay
+    era: 1987-2012
+    sourceFbx: CTCC_REAL_HospitalArchKit
+    subPart: StairWallHandrailBay
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_HospitalArchKit.blend
+    generatorScript: tools/blender_assets/campus_v2/build_hospital_arch_upgrade_kit.py
+    prefabPath: Assets/CTCC/Art/Library/08_Modular_Architecture/08C_Structural_Beams_Arches_And_Rails/LIB-ARCH-057_StairWallHandrailBay.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-ARCH-057.png
+    prefab: {fileID: 5232971764517239993, guid: 10b1624cf25904e4fb16c9445da7d6bf, type: 3}
+    mountType: 1
+    defaultLayer: 0
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 3.2056508, y: 0.1630001, z: 0.123000085}
+    triangleCount: 608
+    roomTypes:
+    - Architecture
+    - Corridor
+    researchRefs:
+    - R101
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: 
+  - libId: LIB-ARCH-058
+    categoryCode: LIB-ARCH
+    categoryFolder: 08_Modular_Architecture
+    subFamilyCode: 08C
+    subFamilyFolder: 08C_Structural_Beams_Arches_And_Rails
+    subFamilyViName: "D\u1EA7m tr\u1EA7n, V\xF2m, Tay v\u1ECBn & Lan can"
+    viName: "R\xE3nh tho\xE1t n\u01B0\u1EDBc m\u01B0a song gang \u0111\xFAc s\xE2n
+      s\xE1ng & ch\xE2n nh\xE0"
+    enName: Cast-Iron Slotted Perimeter Stormwater Trench Grate
+    era: 1987-2012
+    sourceFbx: CTCC_REAL_HospitalArchKit
+    subPart: DrainTrenchGrateBay
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_HospitalArchKit.blend
+    generatorScript: tools/blender_assets/campus_v2/build_hospital_arch_upgrade_kit.py
+    prefabPath: Assets/CTCC/Art/Library/08_Modular_Architecture/08C_Structural_Beams_Arches_And_Rails/LIB-ARCH-058_DrainTrenchGrateBay.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-ARCH-058.png
+    prefab: {fileID: 1769415891883448050, guid: 44c308d7f25ae4a4a97f45b33a0f8135, type: 3}
+    mountType: 4
+    defaultLayer: 0
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 2, y: 0.05600004, z: 0.33999997}
+    triangleCount: 3144
+    roomTypes:
+    - Architecture
+    researchRefs:
+    - R103
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: 
+  - libId: LIB-ARCH-059
+    categoryCode: LIB-ARCH
+    categoryFolder: 08_Modular_Architecture
+    subFamilyCode: 08C
+    subFamilyFolder: 08C_Structural_Beams_Arches_And_Rails
+    subFamilyViName: "D\u1EA7m tr\u1EA7n, V\xF2m, Tay v\u1ECBn & Lan can"
+    viName: "C\xF4ng-x\xF4n d\u1EA7m \u0111\u1EE1 b\xEA t\xF4ng c\u1ED1t th\xE9p
+      v\xE1t c\u1EA1nh \u0111\u1EE1 s\xE0n v\u01B0\u01A1n"
+    enName: Reinforced Concrete Cantilever Corbel Support Bracket
+    era: 1987-2012
+    sourceFbx: CTCC_REAL_HospitalArchKit
+    subPart: ExteriorCorbelBracket
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_HospitalArchKit.blend
+    generatorScript: tools/blender_assets/campus_v2/build_hospital_arch_upgrade_kit.py
+    prefabPath: Assets/CTCC/Art/Library/08_Modular_Architecture/08C_Structural_Beams_Arches_And_Rails/LIB-ARCH-059_ExteriorCorbelBracket.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-ARCH-059.png
+    prefab: {fileID: 5037408829777940650, guid: ec38e2f3513ed804aa55586f846330ab, type: 3}
+    mountType: 1
+    defaultLayer: 0
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.4, y: 0.9539497, z: 1.85}
+    triangleCount: 324
+    roomTypes:
+    - Architecture
+    researchRefs:
+    - R101
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: 
+  - libId: LIB-ARCH-060
+    categoryCode: LIB-ARCH
+    categoryFolder: 08_Modular_Architecture
+    subFamilyCode: 08B
+    subFamilyFolder: 08B_Roofs_Chimney_And_Site_Walls
+    subFamilyViName: "M\xE1i t\xF4n, \u0110\xE0i n\u01B0\u1EDBc, \u1ED0ng kh\xF3i
+      & T\u01B0\u1EDDng"
+    viName: "Ph\u1EC5u x\u1EA3 tr\xE0n t\u01B0\u1EDDng ch\u1EAFn m\xE1i parapet &
+      ch\u1EE5p k\u1EBDm tho\xE1t m\u01B0a"
+    enName: Rooftop Parapet Stormwater Scupper & Zinc Hood
+    era: 1987-2012
+    sourceFbx: CTCC_REAL_HospitalArchKit
+    subPart: RoofParapetScupper
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_HospitalArchKit.blend
+    generatorScript: tools/blender_assets/campus_v2/build_hospital_arch_upgrade_kit.py
+    prefabPath: Assets/CTCC/Art/Library/08_Modular_Architecture/08B_Roofs_Chimney_And_Site_Walls/LIB-ARCH-060_RoofParapetScupper.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-ARCH-060.png
+    prefab: {fileID: 1336643227329531269, guid: 63c63cfb97a84e0428952a8ed586c240, type: 3}
+    mountType: 1
+    defaultLayer: 0
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.58, y: 0.44, z: 0.35272548}
+    triangleCount: 432
+    roomTypes:
+    - Architecture
+    researchRefs:
+    - R101
+    - R103
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: 
+  - libId: LIB-ARCH-061
+    categoryCode: LIB-ARCH
+    categoryFolder: 08_Modular_Architecture
+    subFamilyCode: 08B
+    subFamilyFolder: 08B_Roofs_Chimney_And_Site_Walls
+    subFamilyViName: "M\xE1i t\xF4n, \u0110\xE0i n\u01B0\u1EDBc, \u1ED0ng kh\xF3i
+      & T\u01B0\u1EDDng"
+    viName: "H\u1EC7 m\xE1i t\xF4n ch\u1ED1ng n\xF3ng khung th\xE9p ch\u1EEF A tr\xEAn
+      m\xE1i b\u1EB1ng BTCT & \u0103ng-ten TV x\u01B0\u01A1ng c\xE1"
+    enName: Vietnamese Tropical Anti-Heat Steel Truss Roof Canopy & Fishbone TV Antenna
+    era: 1995-2005
+    sourceFbx: CTCC_REAL_VN2005ArchSignage
+    subPart: AntiHeatRoofCanopyTruss
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_VN2005ArchSignage.blend
+    generatorScript: tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py
+    prefabPath: Assets/CTCC/Art/Library/08_Modular_Architecture/08B_Roofs_Chimney_And_Site_Walls/LIB-ARCH-061_AntiHeatRoofCanopyTruss.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-ARCH-061.png
+    prefab: {fileID: 6078278506135216968, guid: 148534acf72a19043b2e71a3bcdbb09b, type: 3}
+    mountType: 4
+    defaultLayer: 0
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 8.333, y: 4.3300004, z: 6.1043224}
+    triangleCount: 3120
+    roomTypes:
+    - Architecture
+    - Courtyard
+    researchRefs:
+    - R105
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "Khung k\xE8o th\xE9p ch\u1EEF A l\u1EE3p t\xF4n xanh ch\u1ED1ng n\u1EAFng
+      n\xF3ng t\u1EA7ng \xE1p m\xE1i \u0111\u1EB7c tr\u01B0ng b\u1EC7nh vi\u1EC7n
+      Vi\u1EC7t Nam 2005, k\xE8m \u0103ng-ten UHF/VHF."
   roomPresets:
   - presetId: PRESET-WARD-BAY
     subFamilyCode: 09A
@@ -7214,4 +9557,139 @@ MonoBehaviour:
       yawDeg: -90
     - libId: LIB-SERV-016
       localPosition: {x: 0, y: 0, z: -1.95}
+      yawDeg: 0
+  - presetId: PRESET-INJECTION-ROOM
+    subFamilyCode: 09B
+    subFamilyFolder: 09B_Emergency_Surgery_And_Lab
+    subFamilyViName: "C\u1EE5m C\u1EA5p c\u1EE9u, Ti\u1EC3u ph\u1EABu & X\xE9t nghi\u1EC7m"
+    viName: "Ph\xF2ng Ti\xEAm \u2013 Thay b\u0103ng & Ch\u1ED1ng s\u1ED1c Chu\u1EA9n
+      BYT"
+    enName: MOH Inpatient Injection, Dressing & Anaphylaxis Room
+    roomType: InjectionRoom
+    footprintMeters: {x: 4.8, y: 4.2}
+    prefabPath: Assets/CTCC/Art/Library/09_Room_Presets/09B_Emergency_Surgery_And_Lab/PRESET-INJECTION-ROOM.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/PRESET-INJECTION-ROOM.png
+    prefab: {fileID: 5040187244890776060, guid: 3f3d9fa007a9f7343bb5d0f2b173a7fe, type: 3}
+    items:
+    - libId: LIB-CLIN-033
+      localPosition: {x: -1.45, y: 0, z: -0.75}
+      yawDeg: 180
+    - libId: LIB-CLIN-033
+      localPosition: {x: -0.35, y: 0, z: -0.75}
+      yawDeg: 180
+    - libId: LIB-CLIN-013
+      localPosition: {x: 0.95, y: 0, z: -0.55}
+      yawDeg: -25
+    - libId: LIB-CLIN-032
+      localPosition: {x: 1.85, y: 0, z: -1.55}
+      yawDeg: 0
+    - libId: LIB-CLIN-018
+      localPosition: {x: -1.25, y: 0, z: 1.45}
+      yawDeg: 0
+    - libId: LIB-CLIN-017
+      localPosition: {x: -1.25, y: 0.88, z: 1.45}
+      yawDeg: 0
+    - libId: LIB-HYGN-004
+      localPosition: {x: 1.15, y: 0, z: 1.55}
+      yawDeg: 0
+    - libId: LIB-MEP-040
+      localPosition: {x: 0.35, y: 1.58, z: -1.85}
+      yawDeg: 180
+  - presetId: PRESET-SLUICE-UTILITY
+    subFamilyCode: 09C
+    subFamilyFolder: 09C_Hygiene_Admin_And_Morgue
+    subFamilyViName: "C\u1EE5m V\u1EC7 sinh, R\xE1c, H\xE0nh ch\xEDnh & Nh\xE0 x\xE1c"
+    viName: "Ph\xF2ng \u0110\u1ED3 b\u1EA9n & Kh\u1EED khu\u1EA9n (Sluice Room) Chu\u1EA9n
+      TT 18/2009"
+    enName: MOH Infection-Control Sluice & Dirty Utility Room
+    roomType: SluiceUtility
+    footprintMeters: {x: 3.8, y: 3.4}
+    prefabPath: Assets/CTCC/Art/Library/09_Room_Presets/09C_Hygiene_Admin_And_Morgue/PRESET-SLUICE-UTILITY.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/PRESET-SLUICE-UTILITY.png
+    prefab: {fileID: 5001049464178685199, guid: 1d3f38c9b84ed864d8177c730c974c7a, type: 3}
+    items:
+    - libId: LIB-HYGN-016
+      localPosition: {x: -1.25, y: 0, z: 1.25}
+      yawDeg: 0
+    - libId: LIB-HYGN-017
+      localPosition: {x: 0.35, y: 0, z: 1.25}
+      yawDeg: 0
+    - libId: LIB-HYGN-012
+      localPosition: {x: 1.35, y: 0, z: -0.45}
+      yawDeg: 90
+    - libId: LIB-HYGN-013
+      localPosition: {x: 1.35, y: 0, z: -0.45}
+      yawDeg: 90
+    - libId: LIB-HYGN-004
+      localPosition: {x: -0.95, y: 0, z: -1.2}
+      yawDeg: 180
+    - libId: LIB-HYGN-019
+      localPosition: {x: 0.85, y: 0, z: -1.25}
+      yawDeg: 180
+  - presetId: PRESET-VN2005-WARD-BED
+    subFamilyCode: 09A
+    subFamilyFolder: 09A_Inpatient_And_Outpatient
+    subFamilyViName: "C\u1EE5m N\u1ED9i tr\xFA, Ph\xF2ng kh\xE1m & \u0110i\u1EC1u
+      d\u01B0\u1EE1ng"
+    viName: "Khoang Gi\u01B0\u1EDDng N\u1ED9i tr\xFA Vi\u1EC7t Nam 2005 (M\xE0n tuyn,
+      Chi\u1EBFu c\xF3i, Ph\xEDch n\u01B0\u1EDBc, Gh\u1EBF nh\u1EF1a)"
+    enName: Authentic 2005 Vietnamese Inpatient Ward Bed Bay
+    roomType: Ward
+    footprintMeters: {x: 2.4, y: 2.6}
+    prefabPath: Assets/CTCC/Art/Library/09_Room_Presets/09A_Inpatient_And_Outpatient/PRESET-VN2005-WARD-BED.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/PRESET-VN2005-WARD-BED.png
+    prefab: {fileID: 2540102014357704199, guid: 12f22d4ed97df7d448788d429c17cb0a, type: 3}
+    items:
+    - libId: LIB-WARD-001
+      localPosition: {x: 0, y: 0, z: 0}
+      yawDeg: 0
+    - libId: LIB-WARD-022
+      localPosition: {x: 0, y: 0, z: 0}
+      yawDeg: 0
+    - libId: LIB-WARD-023
+      localPosition: {x: 0, y: 0.722, z: 0}
+      yawDeg: 0
+    - libId: LIB-WARD-005
+      localPosition: {x: 0.76, y: 0, z: -0.58}
+      yawDeg: 0
+    - libId: LIB-WARD-024
+      localPosition: {x: 0.76, y: 0.785, z: -0.58}
+      yawDeg: 0
+    - libId: LIB-WARD-025
+      localPosition: {x: -0.82, y: 0, z: 0.25}
+      yawDeg: 20
+    - libId: LIB-WARD-026
+      localPosition: {x: 0.88, y: 0, z: 0.45}
+      yawDeg: -12
+  - presetId: PRESET-VN2005-CLINIC-DESK
+    subFamilyCode: 09A
+    subFamilyFolder: 09A_Inpatient_And_Outpatient
+    subFamilyViName: "C\u1EE5m N\u1ED9i tr\xFA, Ph\xF2ng kh\xE1m & \u0110i\u1EC1u
+      d\u01B0\u1EE1ng"
+    viName: "C\u1EE5m B\xE0n Kh\xE1m B\xE1c s\u0129 Vi\u1EC7t Nam 2005 (M\u1EB7t
+      k\xEDnh, \u1EA4m t\xEDch, T\u1EE7 thu\u1ED1c xanh, Gh\u1EBF \u0111\xF4n inox)"
+    enName: Authentic 2005 Vietnamese Outpatient Doctor Desk & Medicine Cabinet Set
+    roomType: Clinic
+    footprintMeters: {x: 3.2, y: 2.8}
+    prefabPath: Assets/CTCC/Art/Library/09_Room_Presets/09A_Inpatient_And_Outpatient/PRESET-VN2005-CLINIC-DESK.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/PRESET-VN2005-CLINIC-DESK.png
+    prefab: {fileID: 989183151936848768, guid: 23cbcf0cb47718945bdd9f37af43ebc2, type: 3}
+    items:
+    - libId: LIB-ADMN-006
+      localPosition: {x: 0, y: 0, z: 0}
+      yawDeg: 0
+    - libId: LIB-ADMN-034
+      localPosition: {x: 0, y: 0.882, z: 0}
+      yawDeg: 0
+    - libId: LIB-CLIN-035
+      localPosition: {x: 0, y: 0, z: 0.76}
+      yawDeg: 0
+    - libId: LIB-ADMN-008
+      localPosition: {x: 0, y: 0, z: -0.68}
+      yawDeg: 0
+    - libId: LIB-CLIN-036
+      localPosition: {x: -1.25, y: 0, z: -0.85}
+      yawDeg: 0
+    - libId: LIB-MEP-045
+      localPosition: {x: 0.85, y: 1.56, z: -1.1}
       yawDeg: 0
