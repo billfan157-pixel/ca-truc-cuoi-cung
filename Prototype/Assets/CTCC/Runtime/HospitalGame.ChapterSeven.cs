@@ -189,7 +189,7 @@ namespace CTCC
                     title = "KÝ ỨC M · ĐOẠN 3/3 (07:40 SÁNG 18/11/2005)";
                     subtitle = "Phòng Giám đốc — Bản ký AS-05-00";
                     body =
-                        "Ánh đèn huỳnh quang lạnh trên bàn Giám đốc. BS. Hoàng Quang Vĩnh đẩy tờ phiếu E01 và phụ lục AS-05B sang phía Minh.\n\n" +
+                        "Ánh đèn huỳnh quang lạnh trên bàn Giám đốc. BS. Phạm Đức Vĩnh đẩy tờ phiếu E01 và phụ lục AS-05B sang phía Minh.\n\n" +
                         "• BS. Vĩnh (CH07-D18): “Ký đi. Sổ giao chìa ghi tên cậu, cậu rời cửa hai lần. Nếu cậu làm ầm lên, sáu bệnh nhân cậu cứu cũng không đủ giữ cậu khỏi vành móng ngựa.”\n" +
                         "• BS. Vĩnh (CH07-D19): “Phác đồ AS-05 sẽ giúp cậu ngủ yên. Mọi chuyện khép lại bằng con số 0.”\n" +
                         "• Minh 2005 (CH07-D20): Bàn tay run đặt bút ký vào cả hai mặt tờ giấy lúc 07:40.\n\n" +
