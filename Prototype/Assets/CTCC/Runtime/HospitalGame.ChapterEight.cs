@@ -296,7 +296,7 @@ namespace CTCC
                     "Toàn bộ giấy tờ gốc đã nằm trên bàn tiếp nhận — cả mặt sau AS-05B và liên 02:50. Chỉ thiếu một chữ ký nhận lỗi của riêng tôi.");
                 ui.Show("END03 · BẢN TƯỜNG TRÌNH KHUYẾT", "Nộp đủ hồ sơ vật lý (kèm E01-B & PROP-XK12) — Không ký tự khai",
                     "• (CH08-D20): Gói chứng cứ vật lý đầy đủ đã mở lại cuộc điều tra về vụ cháy An Sinh và thi thể thế thân N-04.\n" +
-                    $"• (CH08-D21 · Bia tưởng niệm): Tấm bia nhỏ dựng cạnh khu đất cũ khắc tên điều dưỡng Trần Thị Lan cùng {verifiedNames}/11 bệnh nhân đã xác minh danh tính (các ca còn lại ghi «Chưa xác định»; mã C12 không nằm trong danh sách tử vong).\n" +
+                    $"• (CH08-D21 · Bia tưởng niệm): Tấm bia nhỏ dựng cạnh khu đất cũ khắc tên điều dưỡng Trần Ngọc Lan cùng {verifiedNames}/11 bệnh nhân đã xác minh danh tính (các ca còn lại ghi «Chưa xác định»; mã C12 không nằm trong danh sách tử vong).\n" +
                     "• Phần lý do cánh cửa Khu C không được mở lúc 03:25 vẫn bị bỏ trống vì thiếu bản tự khai.\n\n" +
                     "• " + bayCoda + "\n\n" +
                     "(Cảnh sau credit Cơ sở 02 KHÔNG phát ở kết cục này.)",
@@ -371,7 +371,7 @@ namespace CTCC
             {
                 voice?.Speak("POST-D03", "Băng ghi âm BS. Vĩnh (lưu trữ)",
                     "An Sinh chỉ là bước thử nghiệm đầu tiên. Một mẫu đáp ứng đủ sạch đã được chuyển đi trước khi lửa bén hành lang — mã tiếp nhận S-12.");
-                ui.Show("CẢNH SAU CREDIT 2/3 · BĂNG LƯU TRỮ", "Giọng BS. Hoàng Quang Vĩnh (ghi âm trước khi An Sinh đóng cửa)",
+                ui.Show("CẢNH SAU CREDIT 2/3 · BĂNG LƯU TRỮ", "Giọng BS. Phạm Đức Vĩnh (ghi âm trước khi An Sinh đóng cửa)",
                     "• (POST-D03): “An Sinh chỉ là điểm thử ban đầu. Trước 02:58, mẫu đáp ứng sạch nhất đã rời khỏi tầng hầm.”\n" +
                     "• (POST-D04): “Ghi nhận tiếp nhận tuyến trên dưới mã S-12 — không mang theo hồ sơ dân sự.”\n" +
                     "• (POST-D05 / D06): “Đừng lo chuyện bàn giao. Ở nơi mới, không ai còn giữ chùm chìa khóa cũ nữa.”\n\n" +
