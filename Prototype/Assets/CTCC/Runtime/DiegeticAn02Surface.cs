@@ -57,7 +57,7 @@ namespace CTCC
         public readonly float SignProgress;      // 0..1 manual drag/hold cursive ink progress
         public readonly bool SignComplete;
         public readonly float StampHoldProgress; // 0..1 manual 0.55s wooden stamp compression
-        public readonly float Phantom0740Alpha;  // 0..1 fleeting 0.4s 07:40/AS-05-00 ink bleed on Branch A
+        public readonly float Phantom0740Alpha;  // 0..1 brief non-text ink echo on Branch A
         public readonly bool RefuteAvailableInCh06;
         public readonly List<An02ClipDocItem> AvailableClipDocs;
 
@@ -213,7 +213,7 @@ namespace CTCC
         private DiegeticInkGraphic f101SignInk;
         internal bool HasVisibleSignature => f101SignInk != null && f101SignInk.gameObject.activeInHierarchy &&
             f101SignInk.RevealProgress > .005f;
-        private Text f101Phantom0740Text;
+        private CanvasGroup f101PhantomInk;
         private GameObject f101ScarBadge;
         private Text f101ScarText;
         private DiegeticInkGraphic f101ScarCrossInk;
@@ -1071,10 +1071,17 @@ namespace CTCC
             f101SignGuideBg = signGuide.gameObject;
             f101SignPromptText = MakeText(signGuide.rectTransform, "", 18, new Color(0.12f, 0.24f, 0.54f, 0.90f), TextAnchor.MiddleCenter, bold: true);
 
-            // Fleeting 0.4s Phantom "07:40 · AS-05-00" watermark bleed inside paper grain on Branch A!
-            f101Phantom0740Text = MakeText(RectOf(root, "Phantom0740", new Vector2(0.105f, 0.212f), new Vector2(0.535f, 0.276f)),
-                "07:40  ·  AS-05-00", 28, new Color(0.26f, 0.12f, 0.10f, 0f), TextAnchor.MiddleCenter, bold: true);
-            f101Phantom0740Text.fontStyle = FontStyle.Italic;
+            // REV-09: brief non-text ink echo on the signed line. No readable time or code.
+            var phantomRt = RectOf(root, "PhantomInk", new Vector2(0.110f, 0.212f), new Vector2(0.530f, 0.271f));
+            var phantomInk = phantomRt.gameObject.AddComponent<DiegeticInkGraphic>();
+            phantomInk.raycastTarget = false;
+            foreach (var st in DiegeticInkGraphic.CursiveMinhSignature)
+                phantomInk.AddPath(st.pts, 7.0f, new Color32(74, 30, 33, 145), st.sT, st.eT);
+            phantomInk.RevealProgress = 1f;
+            f101PhantomInk = phantomRt.gameObject.AddComponent<CanvasGroup>();
+            f101PhantomInk.alpha = 0f;
+            f101PhantomInk.interactable = false;
+            f101PhantomInk.blocksRaycasts = false;
 
             var signInkRt = RectOf(root, "LiveCursiveMinh", new Vector2(0.105f, 0.214f), new Vector2(0.525f, 0.273f));
             f101SignInk = signInkRt.gameObject.AddComponent<DiegeticInkGraphic>();
@@ -1357,7 +1364,7 @@ namespace CTCC
                 };
             }
 
-            // 5. Real Signature Line ("N. H. Minh") + Fleeting 0.4s Phantom "07:40 · AS-05-00" Bleed
+            // 5. Real Signature Line ("N. H. Minh") + brief non-text ink echo
             bool canSign = !s.SignComplete && (deskMode ? signingHand.HeldTool == SigningTool.BluePen : s.DraftDecision != FormStatus.Pending);
             f101SignGuideBg.SetActive(canSign && !deskMode);
             if (canSign)
@@ -1377,11 +1384,8 @@ namespace CTCC
             if (showInk)
                 f101SignInk.RevealProgress = (s.SignComplete || (s.CommittedRevision > 0 && s.DraftDecision == FormStatus.Pending)) ? 1f : s.SignProgress;
 
-            if (f101Phantom0740Text != null)
-            {
-                float pa = reducedMotionMode ? 0f : Mathf.Clamp01(s.Phantom0740Alpha);
-                f101Phantom0740Text.color = new Color(0.32f, 0.10f, 0.08f, pa * 0.48f);
-            }
+            if (f101PhantomInk != null)
+                f101PhantomInk.alpha = reducedMotionMode ? 0f : Mathf.Clamp01(s.Phantom0740Alpha) * 0.48f;
 
             // 6. Stamp Target & Distressed Rubber Stamp Seal
             bool stampArmed = !freshlyPrinted && s.DraftDecision != FormStatus.Pending && s.SignComplete && (!deskMode || PadInked);
