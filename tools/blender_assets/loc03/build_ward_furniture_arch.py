@@ -37,11 +37,13 @@ def build_bedside_cabinet():
     objs = []
     w, d = 0.49, 0.43
 
-    # 4 Tubular legs with black rubber ferrules
+    # 4 Welded tubular steel legs with corner mounting gusset plates & flush-fitted vulcanized rubber ferrules (seated cleanly at z=0!)
     for sx in (-0.21, 0.21):
         for sy in (-0.18, 0.18):
-            objs.append(H.cyl(f"FootRubber_{sx:.2f}_{sy:.2f}", (sx, sy, 0.0), (sx, sy, 0.032), 0.017, "rubber", seg=12))
-            objs.append(H.cyl(f"LegTube_{sx:.2f}_{sy:.2f}", (sx, sy, 0.030), (sx, sy, 0.115), 0.014, "cab_cream_mint", seg=12))
+            objs.append(H.box(f"LegGusset_{sx:.2f}_{sy:.2f}", (sx, sy, 0.104), (0.046, 0.046, 0.012), "cab_cream_mint", bevel=0.002))
+            objs.append(H.cyl(f"LegTube_{sx:.2f}_{sy:.2f}", (sx, sy, 0.024), (sx, sy, 0.108), 0.0155, "cab_cream_mint", seg=14))
+            objs.append(H.cyl(f"FootCollar_{sx:.2f}_{sy:.2f}", (sx, sy, 0.022), (sx, sy, 0.032), 0.0168, "satin_inox", seg=14))
+            objs.append(H.cyl(f"FootRubber_{sx:.2f}_{sy:.2f}", (sx, sy, 0.0), (sx, sy, 0.024), 0.0165, "rubber", seg=14, bevel=0.002))
 
     # Welded steel cabinet carcass (back, bottom, divider, inner shelf, sides)
     objs.append(H.box("BodyBack", (0, d * 0.5 - 0.012, 0.425), (w, 0.024, 0.64), "cab_cream_mint", bevel=0.005))
@@ -152,7 +154,7 @@ def build_medical_cabinet():
 
     for sx in (-0.17, 0.17):
         for sy in (-0.56, 0.56):
-            _caster_wheel(objs, f"CabCaster_{sx:.2f}_{sy:.2f}", sx, sy, wheel_r=0.042, z_top=base_z + 0.01)
+            _caster_wheel(objs, f"CabCaster_{sx:.2f}_{sy:.2f}", sx, sy, wheel_r=0.042, z_top=base_z + 0.006, mount_plate=True)
 
     # Outer enameled cabinet carcass (pale cream-mint 1987 hospital finish — NO garish red splats!)
     objs.append(H.box("CabBack", (d * 0.5 - 0.014, 0, (base_z + h) * 0.5), (0.028, w, h - base_z), "cab_cream_mint", bevel=0.005))
@@ -254,17 +256,20 @@ def build_ward_sink():
     Physically grounds the existing 'Broken capillary line from Ward 101 basin' decal at (13.64, 0.44, 6.57)!"""
     objs = []
 
-    # 1. Individual glazed tiles on a recessed mortar bed. The joints catch
-    # light at oblique angles, including through the existing wall mirror.
-    objs.append(H.box("SplashbackMortarBed", (0, -0.007, 1.20), (1.06, 0.014, 0.96), "plaster", bevel=0.001))
+    # 1. Individual flat-faced glazed ceramic tiles on a recessed matte mortar bed.
+    #    Sharp 1-segment 0.7mm chamfer + flat face normals (smooth_angle=18°) prevent puffy/pillowy specular blobs!
+    objs.append(H.box("SplashbackMortarBed", (0, -0.006, 1.20), (1.06, 0.012, 0.96), "plaster", bevel=0.001))
     for row in range(6):
         for column in range(7):
             x = (column - 3) * 0.151
             z = 0.8 + row * 0.16
-            offset = ((column * 11 + row * 5) % 6 - 2) * 0.00035
-            objs.append(H.box(f"GlazedTile_{row}_{column}", (x, -0.016 + offset, z),
-                              (0.147, 0.010, 0.156), "ceramic", bevel=0.0014, seg=2))
-    objs.append(H.box("TileCapTop", (0.0, -0.016, 1.686), (1.08, 0.028, 0.022), "ceramic", bevel=0.004))
+            offset = ((column * 11 + row * 5) % 6 - 2) * 0.00020
+            # Crisp 90-degree glazed wall tile edges (bevel=0.0 prevents Unity's 60-deg FBX normal smoothing from pillowing flat faces!)
+            tile = H.box(f"GlazedTile_{row}_{column}", (x, -0.014 + offset, z),
+                         (0.1475, 0.008, 0.1565), "ceramic", bevel=0.0)
+            C.set_smooth_by_angle(tile, 15.0)
+            objs.append(tile)
+    objs.append(H.box("TileCapTop", (0.0, -0.015, 1.686), (1.08, 0.024, 0.020), "ceramic", bevel=0.0025, seg=1))
 
     # 2. Wall-hung vitreous china hospital basin (0.56w x 0.44d, rim at Z=0.84m!) on twin painted iron wall brackets
     for bx in (-0.20, 0.20):

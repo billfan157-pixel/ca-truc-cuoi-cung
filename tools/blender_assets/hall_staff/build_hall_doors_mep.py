@@ -35,13 +35,15 @@ import hall_staff_lib as HS  # noqa: E402
 
 
 # --------------------------------------------------------------------------------------
-# 1. CTCC_ENV_StaffCrossDoorFrame (Wraps x=[1.18..2.42], z=[6.98..8.02], height 2.22m!)
-#    Placed at (1.80, 0, 7.50), yaw=0: passage runs along X (-0.62 STAFF to +0.62 HALL),
-#    clear opening width along Y in [-0.485..+0.485] (0.97m clear inside jamb liners).
+# 1. CTCC_ENV_StaffCrossDoorFrame (Wraps FULL 1.40m spine x=[1.10 STAFF .. 2.50 HALL], z=[6.98..8.02], H=2.22m!)
+#    Placed at (1.80, 0, 7.50), yaw=0: passage runs along X (-0.70 STAFF face to +0.70 HALL face),
+#    architraves & terrazzo plinths sit PROUD on both STAFF (x=1.086) and HALL (x=2.514) wall faces!
+#    Clear opening width along Y in [-0.484..+0.484] (0.968m clear inside jamb liners).
 # --------------------------------------------------------------------------------------
 def build_staff_cross_door_frame():
     objs = []
-    depth = 1.24   # wraps full 1.20m service spine pier + 2cm proud each side
+    # Exact spine thickness: STAFF wall face x=1.10 (-0.70) to HALL wall face x=2.50 (+0.70) -> 1.40m + 1.2cm proud!
+    depth = 1.424
     half_d = depth * 0.5
     open_w = 1.04
     h = 2.22
@@ -51,38 +53,60 @@ def build_staff_cross_door_frame():
     for sy in (-1, 1):
         jy = sy * (open_w * 0.5 - jamb_t * 0.5)
         objs.append(H.box(f"PassageJamb_{sy}", (0.0, jy, h * 0.5), (depth, jamb_t, h), "wood", bevel=0.004, grain="Z"))
-        # Stainless lower jamb kick-guards inside passage
+        # Stainless lower jamb kick-guards inside passage (clean horizontal brushing!)
         objs.append(H.box(f"PassageGuard_{sy}", (0.0, jy - sy * (jamb_t * 0.5 + 0.003), 0.16),
-                          (depth - 0.02, 0.006, 0.30), "satin_inox", bevel=0.0015))
+                          (depth - 0.04, 0.006, 0.30), "satin_inox", bevel=0.0015, grain="X"))
     objs.append(H.box("PassageHeader", (0.0, 0.0, h - 0.018), (depth, open_w, 0.036), "wood", bevel=0.004, grain="Y"))
 
-    # Door stop rabbet strip at HALL side (local X = +0.545 -> world x = 2.345, right behind hinge x=2.36!)
+    # Door stop rabbet strip at HALL side (local X = +0.525 -> world x = 2.325, cleanly behind door leaf at x = 2.36!)
+    # Plus continuous black EPDM rubber perimeter acoustic/draft door stop gasket seated along the stop edge!
     for sy in (-1, 1):
-        objs.append(H.box(f"StopStrip_{sy}", (0.528, sy * (open_w * 0.5 - jamb_t - 0.009), h * 0.5),
-                          (0.026, 0.018, h - 0.03), "wood_light", bevel=0.002, grain="Z"))
-    objs.append(H.box("StopTop", (0.528, 0.0, h - 0.044), (0.026, open_w - jamb_t * 2, 0.018), "wood_light", bevel=0.002, grain="Y"))
+        stop_y = sy * (open_w * 0.5 - jamb_t - 0.009)
+        objs.append(H.box(f"StopStrip_{sy}", (0.524, stop_y, h * 0.5),
+                          (0.028, 0.018, h - 0.032), "wood_light", bevel=0.002, grain="Z"))
+        objs.append(H.box(f"StopGasket_{sy}", (0.539, stop_y, h * 0.5),
+                          (0.007, 0.010, h - 0.042), "rubber", bevel=0.0015))
+    objs.append(H.box("StopTop", (0.524, 0.0, h - 0.045), (0.028, open_w - jamb_t * 2, 0.018), "wood_light", bevel=0.002, grain="Y"))
+    objs.append(H.box("StopGasketTop", (0.539, 0.0, h - 0.045), (0.007, open_w - jamb_t * 2 - 0.02, 0.010), "rubber", bevel=0.0015))
 
-    # Molded stepped outer architrave casings on BOTH HALL (+X) and STAFF (-X) wall faces!
+    # Molded stepped outer architrave casings + grounded terrazzo plinths sitting PROUD on BOTH HALL (x=2.514) & STAFF (x=1.086)!
     for sx, tag in ((-1, "STAFF"), (1, "HALL")):
-        ax = sx * (half_d - 0.004)
+        ax = sx * (half_d + 0.002)
         for sy in (-1, 1):
-            objs.append(H.box(f"ArchSide_{tag}_{sy}", (ax, sy * (open_w * 0.5 + 0.036), (h + 0.095) * 0.5),
-                              (0.028, 0.092, h + 0.095), "wood_light", bevel=0.006, grain="Z"))
-            objs.append(H.box(f"ArchPlinth_{tag}_{sy}", (ax + sx * 0.004, sy * (open_w * 0.5 + 0.036), 0.065),
-                              (0.034, 0.098, 0.13), "terrazzo_dark", bevel=0.005))
-        objs.append(H.box(f"ArchTop_{tag}", (ax, 0.0, h + 0.052), (0.032, open_w + 0.184, 0.098), "wood_light", bevel=0.006, grain="Y"))
-        objs.append(H.box(f"ArchCrown_{tag}", (ax + sx * 0.008, 0.0, h + 0.106), (0.046, open_w + 0.215, 0.022), "wood", bevel=0.004, grain="Y"))
+            # Terrazzo plinth block at floor (z = 0..0.145) cleanly grounding architrave to floor tiles!
+            objs.append(H.box(f"ArchPlinth_{tag}_{sy}", (ax + sx * 0.004, sy * (open_w * 0.5 + 0.040), 0.0725),
+                              (0.038, 0.104, 0.145), "terrazzo_dark", bevel=0.005))
+            # Molded vertical architrave leg resting cleanly atop terrazzo plinth (z = 0.145..2.22)
+            objs.append(H.box(f"ArchSide_{tag}_{sy}", (ax, sy * (open_w * 0.5 + 0.038), 0.145 + (h - 0.145) * 0.5),
+                              (0.032, 0.094, h - 0.145), "wood_light", bevel=0.005, grain="Z"))
+            # Inner ogee step bead framing the passage corner cleanly
+            objs.append(H.box(f"ArchStep_{tag}_{sy}", (ax + sx * 0.008, sy * (open_w * 0.5 + 0.006), 0.145 + (h - 0.145) * 0.5),
+                              (0.022, 0.024, h - 0.145), "wood", bevel=0.003, grain="Z"))
+        # Header lintel architrave + stepped cap crown
+        objs.append(H.box(f"ArchTop_{tag}", (ax, 0.0, h + 0.052), (0.034, open_w + 0.190, 0.104), "wood_light", bevel=0.005, grain="Y"))
+        objs.append(H.box(f"ArchCrown_{tag}", (ax + sx * 0.010, 0.0, h + 0.112), (0.050, open_w + 0.224, 0.024), "wood", bevel=0.004, grain="Y"))
 
-    # Ribbed brushed-stainless threshold plate across HALL doorway lip + recessed floor transition
-    objs.append(H.box("StaffDoorThreshold", (0.555, 0.0, 0.007), (0.14, open_w - 0.04, 0.014), "satin_inox", bevel=0.005))
-    for rx in (-0.036, -0.012, 0.012, 0.036):
-        objs.append(H.box(f"ThreshRib_{rx:.3f}", (0.555 + rx, 0.0, 0.015), (0.007, open_w - 0.07, 0.003), "steel_dark", bevel=0.001))
-    # Subtle brass threshold strip on STAFF entry side too
-    objs.append(H.box("StaffEntryBrassStrip", (-0.585, 0.0, 0.004), (0.065, open_w - 0.04, 0.008), "brass", bevel=0.002))
+    # Unified beveled brushed-stainless saddle threshold at HALL doorway edge (local X = +0.54..+0.72 -> world x = 2.34..2.52!)
+    # Replaces duplicate overlapping CH01DoorSill; spans cleanly beneath door sweep & out flush with HALL tile edge!
+    objs.append(H.box("StaffDoorThreshold", (0.625, 0.0, 0.006), (0.200, open_w - 0.030, 0.012), "satin_inox", bevel=0.0045, grain="Y"))
+    for rx in (-0.064, -0.022, 0.022, 0.064):
+        objs.append(H.box(f"ThreshRib_{rx:.3f}", (0.625 + rx, 0.0, 0.013), (0.008, open_w - 0.070, 0.003), "rubber", bevel=0.0008))
+    # Flush beveled brass threshold transition strip cleanly at STAFF wall face (local X = -0.695 -> world x = 1.105!)
+    objs.append(H.box("StaffEntryBrassStrip", (-0.695, 0.0, 0.0045), (0.085, open_w - 0.030, 0.009), "brass", bevel=0.003, grain="Y"))
 
-    # 3 Brass hinge knuckles mounted on HALL South jamb (matching hinge at world 2.36, 7.03 -> local +0.56, -0.47)
+    # 3 Articulated heavy brass butt hinges mounted visibly on HALL South jamb reveal (local X = +0.562, Y = -0.474 -> world 2.362, 7.026!)
     for k, hz in enumerate((0.28, 1.08, 1.88)):
-        objs.append(H.cyl(f"StaffFrameHinge_{k}", (0.565, -0.472, hz - 0.055), (0.565, -0.472, hz + 0.055), 0.011, "brass", seg=12))
+        # Jamb mounting mortise plate + 3 recessed screw heads
+        objs.append(H.box(f"StaffHingePlate_{k}", (0.585, -0.482, hz), (0.048, 0.006, 0.112), "brass", bevel=0.0015))
+        for sz in (-0.036, 0.0, 0.036):
+            objs.append(H.cyl(f"StaffHingeScrew_{k}_{sz:.3f}", (0.588, -0.483, hz + sz), (0.588, -0.477, hz + sz), 0.0042, "steel_dark", seg=8))
+        # Cylindrical hinge barrel + top/bottom finials
+        objs.append(H.cyl(f"StaffFrameHinge_{k}", (0.564, -0.472, hz - 0.056), (0.564, -0.472, hz + 0.056), 0.0105, "brass", seg=14))
+        objs.append(H.cyl(f"StaffHingeCapT_{k}", (0.564, -0.472, hz + 0.055), (0.564, -0.472, hz + 0.066), 0.0125, "brass", seg=14))
+        objs.append(H.cyl(f"StaffHingeCapB_{k}", (0.564, -0.472, hz - 0.066), (0.564, -0.472, hz - 0.055), 0.0125, "brass", seg=14))
+    # Brass mortise strike plate inset cleanly on North HALL latch jamb (Y = +0.482, Z = 1.02)
+    objs.append(H.box("StaffStrikePlate", (0.562, 0.481, 1.02), (0.032, 0.006, 0.155), "brass", bevel=0.0015))
+    objs.append(H.box("StaffStrikeSlot", (0.562, 0.480, 1.04), (0.016, 0.009, 0.032), "plastic_black", bevel=0.0))
 
     return objs
 
@@ -98,33 +122,43 @@ def build_staff_cross_door():
     stile = 0.112
     inner_w = w - stile * 2
 
-    # Molded ironwood stiles & rails
+    # Molded ironwood stiles & rails (latch stile uses localized hand-touch wear shader around lever height!)
     opaque.append(H.box("SCD_HingeStile", (stile * 0.5, 0.0, h * 0.5), (stile, t, h), "wood", bevel=0.004, grain="Z"))
-    opaque.append(H.box("SCD_LatchStile", (w - stile * 0.5, 0.0, h * 0.5), (stile, t, h), "wood", bevel=0.004, grain="Z"))
-    opaque.append(H.box("SCD_BotRail", (w * 0.5, 0.0, 0.14), (inner_w + 0.01, t, 0.28), "wood", bevel=0.004, grain="X"))
-    opaque.append(H.box("SCD_MidRail", (w * 0.5, 0.0, 1.05), (inner_w + 0.01, t, 0.16), "wood", bevel=0.004, grain="X"))
+    opaque.append(H.box("SCD_LatchStile", (w - stile * 0.5, 0.0, h * 0.5), (stile, t, h), "door_wood_touch", bevel=0.004, grain="Z"))
+    opaque.append(H.box("SCD_BotRail", (w * 0.5, 0.0, 0.150), (inner_w + 0.01, t, 0.26), "wood", bevel=0.004, grain="X"))
+    opaque.append(H.box("SCD_MidRail", (w * 0.5, 0.0, 1.05), (inner_w + 0.01, t, 0.16), "door_wood_touch", bevel=0.004, grain="X"))
     opaque.append(H.box("SCD_TopRail", (w * 0.5, 0.0, h - 0.085), (inner_w + 0.01, t, 0.17), "wood", bevel=0.004, grain="X"))
+
+    # Bottom anodized aluminum carrier & EPDM vulcanized rubber acoustic sweep seal (closes floor-threshold gap cleanly!)
+    opaque.append(H.box("SCD_SweepCarrier", (w * 0.5, 0.0, 0.024), (w - 0.004, t + 0.004, 0.022), "anodized_alu", bevel=0.002, grain="X"))
+    opaque.append(H.box("SCD_SweepRubber", (w * 0.5, 0.0, 0.010), (w - 0.008, 0.012, 0.014), "rubber", bevel=0.001))
 
     # Lower recessed & raised beveled timber panel (z = 0.28..0.97)
     opaque.append(H.box("SCD_LowPanelBack", (w * 0.5, 0.0, 0.625), (inner_w - 0.01, t * 0.44, 0.69), "wood_light", bevel=0.003, grain="Z"))
-    opaque.append(H.box("SCD_LowPanelRaise", (w * 0.5, 0.0, 0.625), (inner_w - 0.09, t * 0.78, 0.58), "wood", bevel=0.010, seg=2, grain="Z"))
+    opaque.append(H.box("SCD_LowPanelRaise", (w * 0.5, 0.0, 0.625), (inner_w - 0.09, t * 0.78, 0.58), "wood", bevel=0.008, seg=2, grain="Z"))
 
-    # Upper recessed frosted wired-glass observation pane (z = 1.13..2.01) + wooden glazing beads & cross muntins
+    # Upper recessed frosted wired-glass observation pane (z = 1.13..2.01) + wooden glazing beads, rubber seals & cross muntins
     glass.append(H.box("SCD_Glass", (w * 0.5, 0.0, 1.57), (inner_w - 0.02, 0.010, 0.88), "FrostedGlass", bevel=0.0))
     opaque.append(H.box("SCD_MuntinH", (w * 0.5, 0.0, 1.57), (inner_w, 0.030, 0.028), "wood", bevel=0.003, grain="X"))
     opaque.append(H.box("SCD_MuntinV", (w * 0.5, 0.0, 1.57), (0.028, 0.024, 0.88), "wood", bevel=0.003, grain="Z"))
     for s in (-1, 1):
         opaque.append(H.box(f"SCD_BeadTop_{s}", (w * 0.5, s * 0.014, 2.00), (inner_w, 0.014, 0.020), "wood_light", bevel=0.002, grain="X"))
         opaque.append(H.box(f"SCD_BeadBot_{s}", (w * 0.5, s * 0.014, 1.14), (inner_w, 0.014, 0.020), "wood_light", bevel=0.002, grain="X"))
+        opaque.append(H.box(f"SCD_GlassSealBot_{s}", (w * 0.5, s * 0.007, 1.150), (inner_w - 0.01, 0.005, 0.008), "rubber", bevel=0.0005))
+        opaque.append(H.box(f"SCD_GlassSealTop_{s}", (w * 0.5, s * 0.007, 1.990), (inner_w - 0.01, 0.005, 0.008), "rubber", bevel=0.0005))
 
-    # Brushed satin-inox stretcher kickplates, push escutcheons, brass cylinder & curved anti-snag levers (both sides)
+    # Brushed satin-inox stretcher kickplates (horizontal grain="X", seated cleanly above sweep!), push escutcheons, brass cylinder & curved anti-snag levers
     hx, hz = w - 0.088, 1.02
     opaque.append(H.box("SCD_LatchPlate", (w + 0.001, 0.0, hz), (0.004, 0.024, 0.175), "satin_inox", bevel=0.001))
     opaque.append(H.box("SCD_LatchBolt", (w + 0.008, 0.0, hz + 0.022), (0.014, 0.014, 0.024), "brass", bevel=0.002))
     for s in (-1, 1):
         ey = s * (t * 0.5 + 0.004)
-        opaque.append(H.box(f"SCD_Kick_{s}", (w * 0.5, ey, 0.165), (w - 0.05, 0.005, 0.29), "satin_inox", bevel=0.0015))
-        opaque.append(H.box(f"SCD_Esc_{s}", (hx, ey, hz - 0.022), (0.048, 0.008, 0.215), "satin_inox", bevel=0.003))
+        opaque.append(H.box(f"SCD_Kick_{s}", (w * 0.5, ey, 0.180), (w - 0.044, 0.005, 0.28), "satin_inox", bevel=0.0015, grain="X"))
+        for rx in (0.06, w * 0.5, w - 0.06):
+            for rz in (0.065, 0.295):
+                opaque.append(H.cyl(f"SCD_KickScrew_{s}_{rx:.2f}_{rz:.2f}",
+                                    (rx, ey, rz), (rx, ey + s * 0.004, rz), 0.0035, "steel_dark", seg=8))
+        opaque.append(H.box(f"SCD_Esc_{s}", (hx, ey, hz - 0.022), (0.048, 0.008, 0.215), "satin_inox", bevel=0.003, grain="Z"))
         opaque.append(H.cyl(f"SCD_Cyl_{s}", (hx, ey, hz - 0.082), (hx, ey + s * 0.007, hz - 0.082), 0.012, "brass", seg=14))
         opaque.append(H.pipe(f"SCD_Lever_{s}", [
             (hx, ey, hz), (hx, ey + s * 0.056, hz), (hx - 0.128, ey + s * 0.056, hz), (hx - 0.128, ey + s * 0.016, hz)
@@ -136,7 +170,8 @@ def build_staff_cross_door():
         (0.18, -t * 0.5 - 0.030, h - 0.052), (0.30, -t * 0.5 - 0.145, h + 0.008), (0.38, -t * 0.5 - 0.020, h + 0.028)
     ], 0.0075, "steel_dark", res=3))
     for k, hz_p in enumerate((0.28, 1.08, 1.88)):
-        opaque.append(H.box(f"SCD_HingeLeaf_{k}", (0.026, -t * 0.5 - 0.002, hz_p), (0.048, 0.005, 0.10), "brass", bevel=0.001))
+        opaque.append(H.box(f"SCD_HingeLeaf_{k}", (0.026, -t * 0.5 - 0.002, hz_p), (0.048, 0.005, 0.105), "brass", bevel=0.001))
+        opaque.append(H.box(f"SCD_HingeEdge_{k}", (-0.002, 0.0, hz_p), (0.006, t - 0.008, 0.105), "brass", bevel=0.001))
 
     return {"LeafBody": opaque, "LeafGlass": glass}
 
@@ -545,6 +580,11 @@ def run_all():
         "CTCC_ENV_StaffCrossDoorFrame", build_staff_cross_door_frame,
         {"HALL_StaffDoorFrame": {"res": 1024, "bake_r": True}},
         make_lods=True, cam_dir=(1.85, -1.35, 0.45), ao_samples=10,
+    )
+    HS.export_hs_asset(
+        "CTCC_ENV_StaffCrossDoor", build_staff_cross_door,
+        {"HALL_StaffDoorLeaf": {"res": 1024, "bake_r": True, "parts": ["LeafBody"]}},
+        make_lods=True, cam_dir=(1.05, -2.05, 0.42), ao_samples=10,
     )
     HS.export_hs_asset(
         "CTCC_ENV_EmergencyDoorFrame", build_emergency_door_frame,

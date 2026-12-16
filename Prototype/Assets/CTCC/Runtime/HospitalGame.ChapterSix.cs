@@ -194,7 +194,6 @@ namespace CTCC
         private void TriggerE01BInterferencePulse()
         {
             scene?.atmosphere?.From("shadowWhisperRoom", player.Feet + Vector3.up * 1.6f, 0.72f);
-            ui.Caption("[Nhiễu điện não EEG · CH06-D12] Mặt sau E01-B mang mã đối tượng AS-05-00 với chính chữ ký Nguyễn Hoàng Minh lúc 07:40.", 6.0f, true);
             if (e01bInterferenceRoutine != null) StopCoroutine(e01bInterferenceRoutine);
             e01bInterferenceRoutine = StartCoroutine(PlayE01BInterferenceRoutine());
         }
@@ -383,7 +382,7 @@ namespace CTCC
                 scene?.atmosphere?.From("paClick", player.Feet + Vector3.up * 2.4f, 0.85f);
                 voice?.Speak("CH06-PA01", "Loa hành lang (PA)",
                     "Thông báo nội bộ: đối tượng AS-05-00 đã mở hồ sơ niêm phong tại Phòng Hành chính. Yêu cầu giữ chốt hành lang tầng 3 và tầng hầm B1.");
-                ui.Caption("CH06-D06 / CH06-D18: Tiếng chùm chìa khóa vang dội ngoài hành lang tầng 3 — chạy xuống tiền sảnh Khu C tầng hầm B1 (LOC11 / AP12)!", 6.5f, true);
+                ui.Caption("Chạy xuống tiền sảnh Khu C tầng hầm B1!", 5.5f, true);
                 orderlyAi?.SyncState(State);
             });
         }

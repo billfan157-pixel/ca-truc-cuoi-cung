@@ -240,7 +240,6 @@ namespace CTCC
             scene.atmosphere?.From("phoneRingNoAnswer", player.Eye.transform.position + player.Eye.transform.forward * 0.26f, 0.72f);
             SaveCheckpoint(() => casework.RecordPhoneCallBayAsync(), () =>
             {
-                ui.Caption("[Chuông đổ hai hồi dài rồi im lặng — không ai bắt máy]", 4.0f, true, aboveModal: true);
                 phone3D?.SyncFlags(
                     State.Happened(E10aParts.PostponementSms),
                     State.Happened(E10aParts.SmsAppointmentViewed),

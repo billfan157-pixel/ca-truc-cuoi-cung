@@ -87,8 +87,7 @@ namespace CTCC
                 if (Options.sfxCaptions)
                     ui.Caption("[Tiếng mưa tắt hẳn — chuông báo cháy vang đều dọc hành lang Khu B.]", 4.6f, false);
                 if (!State.Happened(ChapterFive.EvPair1))
-                    voice?.Speak("CH05-D01", "Đồng nghiệp", Line("CH05-D01"),
-                        directionalPrefix: "[Chuông báo cháy]");
+                    voice?.Speak("CH05-D01", "Đồng nghiệp", Line("CH05-D01"));
             });
         }
 
@@ -143,8 +142,7 @@ namespace CTCC
                     voice?.RecordTranscriptOnly("CH05-D01", "Đồng nghiệp", Line("CH05-D01"));
                     voice?.RecordTranscriptOnly("CH05-D02", "Bệnh nhân", Line("CH05-D02"));
                     voice?.RecordTranscriptOnly("CH05-D03", "Minh", Line("CH05-D03"));
-                    voice?.Speak("CH05-D07", "Loa hành lang · Giọng Vĩnh (M)", Line("CH05-D07"),
-                        directionalPrefix: "[Loa hành lang Khu B · Cảnh báo trong ký ức M]");
+                    voice?.Speak("CH05-D07", "Loa hành lang · Giọng Vĩnh (M)", Line("CH05-D07"));
                     ui.Toast("NHÓM 1 HOÀN TẤT · 2/6 BỆNH NHÂN",
                         "Minh đã mở lối và phối hợp đồng nghiệp đưa 2 bệnh nhân đầu sang hành lang S1. Tiếp tục tới điểm Nhóm 2 phía nam hành lang Tây.", 6.2f);
                 });
@@ -285,7 +283,7 @@ namespace CTCC
         {
             if (State.chapter != "CH05" || State.layer != Reality.M || !State.Happened(ChapterFive.EvPair3)) return;
             string vinhLine = LineAtBeat("CH05-D04", 1, "B05");
-            voice?.Speak("CH05-D04", "Giám đốc Vĩnh", vinhLine, directionalPrefix: "[Điểm tập kết sân ngoài]", beat: "B05");
+            voice?.Speak("CH05-D04", "Giám đốc Vĩnh", vinhLine, beat: "B05");
 
             ui.Show("ĐIỂM TẬP KẾT SÂN NGOÀI · ĐÊM 18/11/2005", "6/6 bệnh nhân Khu B đã ra tới sân",
                 "• Cả sáu bệnh nhân thuộc Khu B đều đã qua cầu thang S1 an toàn ra sân trước.\n" +

@@ -176,6 +176,78 @@ def _k_b1_soot_brick(b, A, P, gv, rnd, edge, cav):
     return base, rough_b, m_b, h_b, s_b
 
 
+def _k_e05b_clay_brick(b, A, P, gv, rnd, edge, cav):
+    """Single kiln-fired Vietnamese clay brick shader (NO nested multi-brick grid! Per-brick color variation,
+    porous mineral clay grain, rising capillary damp near Z<0.65m and subtle basement soot near top)."""
+    pz = b.sep(P)[2]
+    grain = b.noise(P, 62.0, 4, 0.65)
+    pores = b.noise(P, 180.0, 3, 0.60)
+    mottle = b.noise(P, 9.5, 4, 0.58)
+    # Per-brick kiln firing variation via Object Info Random (terracotta red <-> burnt ochre <-> kiln brown)
+    clay_a = H.srgb(0.47, 0.20, 0.13)
+    clay_b = H.srgb(0.35, 0.15, 0.10)
+    clay_c = H.srgb(0.54, 0.25, 0.15)
+    base = b.mix(clay_a, clay_b, b.mapr(rnd, 0.0, 0.65))
+    base = b.mix(base, clay_c, b.mapr(rnd, 0.55, 1.0))
+    base = b.mix(base, H.srgb(0.26, 0.11, 0.08), b.math("MULTIPLY", b.mapr(mottle, 0.38, 0.78), 0.45))
+    # Subtle dusty mortar residue clinging to brick edges & aged R darkening
+    base = b.mix(base, H.srgb(0.46, 0.45, 0.41), b.math("MULTIPLY", edge, 0.24))
+    base = b.mix(base, H.srgb(0.24, 0.13, 0.09), b.math("MULTIPLY", A, 0.32))
+    # Rising capillary dampness from B1 cellar threshold (Z < 0.68m)
+    damp_h = b.mapr(b.math("SUBTRACT", 0.68, b.math("ADD", pz, b.math("MULTIPLY", mottle, 0.22))), 0.0, 0.62)
+    damp_mask = b.math("MULTIPLY", damp_h, b.mixf(0.42, 0.92, A), clamp=True)
+    base = b.mix(base, H.srgb(0.11, 0.085, 0.075), b.math("MULTIPLY", damp_mask, 0.62))
+    # Subtle upper basement soot darkening near lintel
+    soot = b.math("MULTIPLY", b.mapr(pz, 1.55, 2.45), b.mapr(b.noise(P, 3.8, 4, 0.65), 0.35, 0.78))
+    base = b.mix(base, H.srgb(0.12, 0.11, 0.10), b.math("MULTIPLY", soot, b.mixf(0.16, 0.52, A)))
+    base = b.mix(base, H.srgb(0.08, 0.06, 0.05), b.math("MULTIPLY", cav, 0.48))
+    rough = b.mixf(0.86, 0.60, damp_mask)
+    h = b.math("ADD", b.math("MULTIPLY", grain, 0.62), b.math("MULTIPLY", pores, 0.38))
+    return base, rough, 0.0, h, 0.36
+
+
+def _k_e05b_mortar_bed(b, A, P, gv, rnd, edge, cav):
+    """Hand-mixed 2004 rough Portland cement mortar bed, perimeter caulk seam & feathered trowel smears."""
+    pz = b.sep(P)[2]
+    sand = b.noise(P, 140.0, 4, 0.68)
+    trowel = b.noise(b.vmath("MULTIPLY", P, (3.5, 16.0, 14.0)), 1.6, 4, 0.62)
+    mottle = b.noise(P, 5.2, 4, 0.60)
+    col_b = b.mix(H.srgb(0.44, 0.44, 0.40), H.srgb(0.55, 0.54, 0.49), b.mapr(trowel, 0.25, 0.78))
+    col_r = b.mix(H.srgb(0.32, 0.33, 0.29), H.srgb(0.42, 0.41, 0.37), b.mapr(trowel, 0.25, 0.78))
+    base = b.mix(col_b, col_r, A)
+    # Capillary rising damp + mineral efflorescence near threshold (Z < 0.72m)
+    damp_h = b.mapr(b.math("SUBTRACT", 0.72, b.math("ADD", pz, b.math("MULTIPLY", mottle, 0.24))), 0.0, 0.65)
+    damp_mask = b.math("MULTIPLY", damp_h, b.mixf(0.45, 0.95, A), clamp=True)
+    base = b.mix(base, H.srgb(0.13, 0.145, 0.125), b.math("MULTIPLY", damp_mask, 0.66))
+    # Pale lime efflorescence tide-mark right at the top of the capillary damp zone (Z ~ 0.45-0.70m)
+    effl = b.math("MULTIPLY", b.mapr(damp_h, 0.10, 0.45), b.mapr(b.math("SUBTRACT", 0.55, damp_h), 0.0, 0.45))
+    base = b.mix(base, H.srgb(0.62, 0.62, 0.56), b.math("MULTIPLY", effl, b.math("MULTIPLY", b.mapr(sand, 0.4, 0.8), 0.55)))
+    base = b.mix(base, H.srgb(0.11, 0.11, 0.10), b.math("MULTIPLY", cav, 0.52))
+    rough = b.mixf(0.90, 0.58, damp_mask)
+    h = b.math("ADD", b.math("MULTIPLY", sand, 0.58), b.math("MULTIPLY", trowel, 0.42))
+    return base, rough, 0.0, h, 0.38
+
+
+def _k_e05b_damp_concrete(b, A, P, gv, rnd, edge, cav):
+    """1987 B1 cellar concrete jamb/lintel/threshold with strong capillary rising damp & moss seepage at base."""
+    pz = b.sep(P)[2]
+    coarse = b.noise(P, 8.5, 4, 0.62)
+    grit = b.noise(P, 95.0, 4, 0.65)
+    streak = b.noise(L._streak_coord(b, P, 4.5, 4.5, 0.6), 3.4, 4, 0.64)
+    col_b = b.mix(H.srgb(0.45, 0.46, 0.43), H.srgb(0.56, 0.57, 0.53), b.mapr(coarse, 0.25, 0.78))
+    col_r = b.mix(H.srgb(0.32, 0.33, 0.30), H.srgb(0.42, 0.43, 0.39), b.mapr(coarse, 0.25, 0.78))
+    base = b.mix(col_b, col_r, A)
+    base = b.mix(base, H.srgb(0.20, 0.22, 0.18), b.math("MULTIPLY", b.mapr(streak, 0.45, 0.80), b.mixf(0.22, 0.55, A)))
+    # Saturated dark capillary dampness across threshold & lower jambs (Z < 0.62m)
+    damp_h = b.mapr(b.math("SUBTRACT", 0.62, b.math("ADD", pz, b.math("MULTIPLY", coarse, 0.20))), 0.0, 0.58)
+    damp_mask = b.math("MULTIPLY", damp_h, b.mixf(0.45, 0.96, A), clamp=True)
+    base = b.mix(base, H.srgb(0.11, 0.13, 0.105), b.math("MULTIPLY", damp_mask, 0.68))
+    base = b.mix(base, H.srgb(0.10, 0.10, 0.09), b.math("MULTIPLY", cav, 0.48))
+    rough = b.mixf(0.86, 0.48, damp_mask)
+    h = b.math("ADD", b.math("MULTIPLY", coarse, 0.48), b.math("MULTIPLY", grit, 0.52))
+    return base, rough, 0.0, h, 0.32
+
+
 def _k_b1_corroded_steel(b, A, P, gv, rnd, edge, cav):
     """1987 dark institutional steel door/frame/boiler with damp basement rust scaling."""
     rust = b.mapr(b.noise(L._streak_coord(b, P, 4.5, 4.5, 0.7), 3.8, 5, 0.68), 0.46, 0.78)
@@ -375,6 +447,9 @@ def register_campus_v2_kinds():
         "hazard_stripes":      _k_hazard_stripes,
         "red_white_boom":      _k_red_white_boom,
         "b1_soot_brick":       _k_b1_soot_brick,
+        "e05b_clay_brick":     _k_e05b_clay_brick,
+        "e05b_mortar_bed":     _k_e05b_mortar_bed,
+        "e05b_damp_concrete":  _k_e05b_damp_concrete,
         "b1_corroded_steel":   _k_b1_corroded_steel,
         "shutter_corrugated":  _k_shutter_corrugated,
         "zinc_sheet_corrugated": _k_zinc_sheet_corrugated,

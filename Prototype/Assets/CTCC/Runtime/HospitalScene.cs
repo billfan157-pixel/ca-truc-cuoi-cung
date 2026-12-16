@@ -779,7 +779,7 @@ namespace CTCC
                 interactables.ConfigureDoor(null, 0f);
             if (interactables != null && interactables.curtainCloth == region.curtainCloth)
                 interactables.curtainCloth = null;
-            if (region.zoneId == "LOC02") receptionLedgerTarget = null;
+            if (region.zoneId == "LOC02") { receptionLedgerTarget = null; SigningDesk = null; }
             if (region.zoneId == "LOC03") clipboardTarget = null;
             if (PedalBin == region.pedalBin) PedalBin = null;
             if (SpareBatteryProp == region.spareBatteryProp) SpareBatteryProp = null;
@@ -948,6 +948,24 @@ namespace CTCC
                     if (point.id == "F101") clipboardTarget = point;
                 }
             var models = region.GetComponentsInChildren<Transform>(true);
+            if (region.zoneId == "LOC02")
+            {
+                // The north end is beyond the glazed partition. Keep the ledger, T05 sheet,
+                // teapot and battery at their authored locations on the other end.
+                foreach (var model in models)
+                {
+                    if (model.name != "Wide counter top") continue;
+                    // The authored top is a unit cube scaled to the slab. Its visual renderer
+                    // is disabled under the FBX. The apron alone owns the solid collider.
+                    Vector3 corner = model.TransformPoint(Vector3.one * .5f);
+                    Vector3 origin = corner + new Vector3(-.294f, .008f, -.397f);
+                    SigningDesk = AddTarget(region.transform, RealityTransaction.SigningDesk,
+                        "Phiếu bàn giao 101", origin, new Vector3(.64f, .085f, .49f));
+                    SigningDesk.focusPriority = 2;
+                    SigningDesk.reachOverride = 1.78f;
+                    break;
+                }
+            }
             if (region.zoneId is "LOC01" or "LOC03")
                 foreach (var model in models)
                     if (model.name == ShallowWaterPatch.SurfaceName && !model.TryGetComponent<ShallowWaterPatch>(out _))
@@ -1004,6 +1022,7 @@ namespace CTCC
         private SceneTarget receptionLedgerTarget, clipboardTarget;
         internal Ch01PedalBin PedalBin { get; private set; }
 
+        internal SceneTarget SigningDesk { get; private set; }
         internal SceneTarget ReceptionLedger => WorkSurface(false);
 
         private SceneTarget WorkSurface(bool clipboard)
@@ -1022,9 +1041,11 @@ namespace CTCC
 
         internal bool CanReachWorkSurface(Vector3 feet, string id)
         {
-            var target = WorkSurface(id == RealityTransaction.WardClipboard);
+            var target = id == RealityTransaction.SigningDesk ? SigningDesk : WorkSurface(id == RealityTransaction.WardClipboard);
             if (target == null || !target.isActiveAndEnabled) return false;
             Vector3 pointOnPaper = target.Contact;
+            if (id == RealityTransaction.SigningDesk &&
+                (feet.x <= pointOnPaper.x || Mathf.Abs(feet.z - pointOnPaper.z) > .96f)) return false;
             Vector3 hand = feet + Vector3.up * 1.24f;
             Vector3 eye = feet + Vector3.up * 1.58f;
             float reach = target.EffectiveReach;

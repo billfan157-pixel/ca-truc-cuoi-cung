@@ -71,6 +71,10 @@ namespace CTCC
         private Vector3 headUpLocal;
         private bool receptionPenBarrelFacesBack;
         private bool receptionPenAxisChecked;
+        private readonly Quaternion[,] deskTipRest = new Quaternion[2, 5];
+#if !CTCC_SHIPPING_BUILD
+        internal Vector3 WritingGripErrors { get; private set; }
+#endif
         private static readonly int LidPlaneId = Shader.PropertyToID("_LidPlane");
         private static readonly int LidOcclusionId = Shader.PropertyToID("_LidOcclusion");
         private static readonly int CausticTintId = Shader.PropertyToID("_CausticTint");
@@ -154,6 +158,7 @@ namespace CTCC
         private float apparitionAlpha = 1f;
         private static readonly int AlphaId = Shader.PropertyToID("_Alpha");
 
+        private bool fadingFromWriting;
         public string ActiveActionName { get; private set; } = "";
         public float ApparitionAlpha => apparitionAlpha;
         internal string ActiveLineId => activeLineId;
@@ -279,6 +284,11 @@ namespace CTCC
             faceBindings.Clear();
             if (receptionPen != null && headBone != null)
             {
+                for (int f = 0; f < 5; f++)
+                {
+                    if (leftHandChains[f, 2]) deskTipRest[0, f] = leftHandChains[f, 2].localRotation;
+                    if (rightHandChains[f, 2]) deskTipRest[1, f] = rightHandChains[f, 2].localRotation;
+                }
                 headUpLocal = headBone.InverseTransformDirection(transform.up);
                 eyeProperties = new MaterialPropertyBlock();
             }
@@ -368,7 +378,9 @@ namespace CTCC
             if (animator == null) animator = animRoot.gameObject.AddComponent<Animator>();
             rigAnimator = animator;
             animator.applyRootMotion = false;
-            animator.cullingMode = AnimatorCullingMode.CullUpdateTransforms;
+            // The desk actor is disabled outside the scene. While active, the wrists
+            // still need fresh clip poses when the camera points down at the paper.
+            animator.cullingMode = receptionPen ? AnimatorCullingMode.AlwaysAnimate : AnimatorCullingMode.CullUpdateTransforms;
 
             if (clips == null || clips.Length == 0) return;
 
@@ -538,6 +550,7 @@ namespace CTCC
             if (found < 0) return;
             if (found == activeSlot && !restart) return;
 
+            fadingFromWriting = ActiveActionName.IndexOf("ReceptionWrite", StringComparison.OrdinalIgnoreCase) >= 0;
             previousSlot = activeSlot;
             activeSlot = found;
             ActiveActionName = actionName;
@@ -642,13 +655,20 @@ namespace CTCC
         {
             long before = MeasureAnimationAllocations ? GC.GetAllocatedBytesForCurrentThread() : 0;
             using (FaceMarker.Auto()) ApplyFaceWeights();
-            if (HasVisibleSkin())
+            bool reception = receptionPen && !string.IsNullOrEmpty(ActiveActionName) &&
+                ActiveActionName.StartsWith("Lan_Reception", StringComparison.Ordinal);
+            bool faceVisible = HasVisibleSkin();
+            if (faceVisible || reception)
             {
                 using (GazeMarker.Auto())
                 {
-                    ApplyGazeAndJaw();
-                    UpdateLidShadow();
-                    ApplyReceptionDeskHandRefinement();
+                    if (faceVisible)
+                    {
+                        ApplyGazeAndJaw();
+                        UpdateLidShadow();
+                    }
+                    // The camera can frame the book and wrists while the face is culled.
+                    if (reception) ApplyReceptionDeskHandRefinement();
                     ApplyCharacterPropIK(AnimationDelta);
                 }
             }
@@ -809,96 +829,150 @@ namespace CTCC
                 foreach (var r in receptionPen.GetComponentsInChildren<Renderer>(true))
                 {
                     if (r == null) continue;
-                    float lz = receptionPen.transform.InverseTransformPoint(r.bounds.center).z;
+                    float lz = receptionPen.transform.InverseTransformPoint(r.transform.TransformPoint(r.localBounds.center)).z;
                     if (Mathf.Abs(lz) > Mathf.Abs(farthestZ)) farthestZ = lz;
                 }
                 receptionPenBarrelFacesBack = farthestZ < 0f;
             }
 
             bool isWrite = ActiveActionName.IndexOf("Write", StringComparison.OrdinalIgnoreCase) >= 0;
+#if !CTCC_SHIPPING_BUILD
+            WritingGripErrors = Vector3.positiveInfinity;
+#endif
             bool isBoard = ActiveActionName.IndexOf("Board", StringComparison.OrdinalIgnoreCase) >= 0;
             Transform rigRoot = rigAnimator != null ? rigAnimator.transform : transform;
             Vector3 up = transform.up;
             Vector3 right = transform.right;
             Vector3 fwd = transform.forward;
-            float deskSurfaceWorldY = rigRoot.TransformPoint(new Vector3(0f, 1.158f, 0f)).y;
-
-            // 1. Left hand: rest wrist heel on left ledger page & drape fingers along gentle shallow surface arc
-            if (leftArm != null && leftForeArm != null && leftHand != null && leftHandChains[2, 0] != null)
+            // LOC02 B book base at 1.129 m, arched pages up to 25 mm higher.
+            const float paper = 1.154f;
+            Vector3 page = rigRoot.TransformPoint(0f, paper, 0f);
+            Vector3 AtHeight(Vector3 p, float h) => p + up * (h - Vector3.Dot(p - page, up));
+            // The clip also curls the terminal joints. Mixing that curl into an
+            // already solved finger can fold the tip back under the page.
+            for (int f = 0; f < 5; f++)
             {
-                Vector3 goalL = leftHand.position;
-                goalL.y = deskSurfaceWorldY + 0.008f;
-                goalL += fwd * 0.010f - right * 0.010f;
-                Vector3 poleL = leftArm.position - up * 0.22f - right * 0.24f - fwd * 0.08f;
-                SolveTwoBoneArmIK(leftArm, leftForeArm, leftHand, goalL, poleL, 0.92f);
-
-                Vector3 palmFwdL = (fwd - right * 0.14f - up * 0.05f).normalized;
-                Vector3 palmUpL = (up + right * 0.14f).normalized;
-                OrientHandWorld(leftHand, leftHandChains, isRightHand: false, palmFwdL, palmUpL);
-                PoseDeskFingersWorld(leftHandChains, isRightHand: false, palmFwdL, palmUpL, tripodGrip: false, blend: 0.88f);
+                if (leftHandChains[f, 2]) leftHandChains[f, 2].localRotation = deskTipRest[0, f];
+                if (rightHandChains[f, 2]) rightHandChains[f, 2].localRotation = deskTipRest[1, f];
             }
 
-            // 2. Right hand: tripod pen grip when writing, calm flat-arched rest when listening, smooth release when gesturing to BOARD
-            if (rightArm != null && rightForeArm != null && rightHand != null && rightHandChains[2, 0] != null)
+            // The supporting hand keeps the authored shoulder and chest movement.
+            // Align the pads to the page, never force the wrist down to paper height.
+            if (leftArm && leftForeArm && leftHand && leftHandChains[2, 0])
             {
-                float localWristY = rigRoot.InverseTransformPoint(rightHand.position).y;
-                float gestureLift01 = isBoard ? Mathf.InverseLerp(1.195f, 1.255f, localWristY) : 0f;
-                float deskContact = 1f - gestureLift01;
+                var goal = AtHeight(leftHand.position, .028f);
+                HandKinematics.Arm(leftArm, leftForeArm, leftHand, goal,
+                    leftArm.position - up * .125f - right * .23f - fwd * .105f, 1f);
+                var direction = (fwd - right * .14f - up * .04f).normalized;
+                OrientHandWorld(leftHand, leftHandChains, false, direction, up);
+                PoseDeskFingersWorld(leftHandChains, false, direction, up, false, .95f);
+                DeskPads(leftHandChains, page, up, fwd, -right, 1);
+            }
+            if (!rightArm || !rightForeArm || !rightHand || !rightHandChains[2, 0]) return;
 
-                if (deskContact > 0.01f)
-                {
-                    Vector3 goalR = rightHand.position;
-                    goalR.y = Mathf.Lerp(goalR.y, deskSurfaceWorldY + (isWrite ? 0.014f : 0.009f), deskContact);
-                    goalR += (fwd * (isWrite ? 0.006f : 0.010f) + right * 0.012f) * deskContact;
-                    Vector3 poleR = rightArm.position - up * 0.22f + right * 0.25f - fwd * 0.08f;
-                    SolveTwoBoneArmIK(rightArm, rightForeArm, rightHand, goalR, poleR, 0.92f * deskContact);
+            // Use the same mixer weight as the body so the pen settles during the
+            // Write -> Listen transition. Its FBX pivot is the nib, not the grip.
+            float writing = isWrite ? 1 : 0;
+            if (previousSlot >= 0 && previousSlot != activeSlot)
+            {
+                if (isWrite) writing = mixer.GetInputWeight(activeSlot);
+                else if (fadingFromWriting)
+                    writing = mixer.GetInputWeight(previousSlot);
+            }
+            float lift = isBoard ? HandKinematics.Reach(Mathf.InverseLerp(1.207f, 1.272f,
+                rigRoot.InverseTransformPoint(rightHand.position).y)) : 0;
+            float contact = 1 - lift;
+            float stroke = WritingStrokeActivity;
+            float raise = .013f * (1 - HandKinematics.Reach(stroke));
+            var wrist = rightHand.position;
+            var point = AtHeight(wrist - right * .052f + fwd * .126f, raise);
+            // Match the arched page profile from build_workstation.build_duty_book.
+            Vector3 sample = rigRoot.InverseTransformPoint(point);
+            float across = Mathf.Clamp01(Mathf.Abs(.99027f * sample.x + .13917f * (sample.z - .435f)) / .155f);
+            float arch = .007f * Mathf.Sin(Mathf.PI * across) + .003f * (1 - Mathf.Exp(-7 * across));
+            point += up * (arch - .010f);
+            var parked = rigRoot.TransformPoint(.112f, paper + .0046f, .446f);
+            Vector3 nib = Vector3.Lerp(parked, point, writing);
+            Vector3 shaft = Vector3.Slerp((right * .90f - fwd * .44f).normalized,
+                (up * .83f - fwd * .48f + right * .24f).normalized, writing);
+            if (receptionPen.activeSelf)
+            {
+                var axis = receptionPenBarrelFacesBack ? -shaft : shaft;
+                receptionPen.transform.SetPositionAndRotation(nib, Quaternion.LookRotation(axis, up));
+            }
+            if (contact > 0f)
+            {
+                var goal = AtHeight(wrist - fwd * (.007f * writing), Mathf.Lerp(.028f, .046f + raise, writing));
+                HandKinematics.Arm(rightArm, rightForeArm, rightHand, goal,
+                    rightArm.position - up * .12f + right * .25f - fwd * .105f, contact);
+                var direction = (fwd - right * (.07f + .13f * writing) - up * (.035f + .045f * writing)).normalized;
+                var dorsal = (up + right * (.06f + .20f * writing)).normalized;
+                Quaternion original = rightHand.rotation;
+                OrientHandWorld(rightHand, rightHandChains, true, direction, dorsal);
+                rightHand.rotation = Quaternion.Slerp(original, rightHand.rotation, contact);
+                PoseDeskFingersWorld(rightHandChains, true, direction, dorsal, true, .94f * contact, writing);
+                DeskPads(rightHandChains, page, up, fwd, right, contact, writing);
+                var grip = nib + shaft * .037f;
+                var side = Vector3.Cross(shaft, fwd).normalized;
+                var near = Vector3.Cross(side, shaft).normalized;
+                float pinch = contact * HandKinematics.Reach((writing - .28f) / .72f);
+                var thumb = grip - side * .010f - near * .010f + shaft * .012f;
+                var index = grip + near * .011f - side * .008f;
+                var middle = grip + side * .012f - shaft * .014f;
+                SeatDigit(rightHandChains, 0, thumb, -right + up * .4f, pinch);
+                SeatDigit(rightHandChains, 1, index, fwd + up * .62f - right * .20f, pinch);
+                SeatDigit(rightHandChains, 2, middle, fwd + up * .55f + right * .18f, pinch);
+#if !CTCC_SHIPPING_BUILD
+                if (pinch > .999f)
+                    WritingGripErrors = new Vector3(Vector3.Distance(DigitPad(rightHandChains, 0), thumb),
+                        Vector3.Distance(DigitPad(rightHandChains, 1), index),
+                        Vector3.Distance(DigitPad(rightHandChains, 2), middle));
+#endif
+            }
+            if (lift > 0)
+            {
+                var aim = (fwd * .72f + right * .64f - up * .16f).normalized;
+                Vector3 current = rightHandChains[2, 0].position - rightHand.position;
+                if (current.sqrMagnitude > 1e-5f) aim = Vector3.Slerp(current.normalized, aim, .55f).normalized;
+                var dorsal = (-up * .28f + right * .86f + fwd * .42f).normalized;
+                var before = rightHand.rotation;
+                OrientHandWorld(rightHand, rightHandChains, true, aim, dorsal);
+                rightHand.rotation = Quaternion.Slerp(before, rightHand.rotation, lift * .88f);
+                PoseOpenBoardHandWorld(rightHandChains, true, aim, dorsal, lift);
+            }
+        }
 
-                    Vector3 palmFwdR = isWrite
-                        ? (fwd - right * 0.24f - up * 0.04f).normalized
-                        : (fwd + right * 0.12f - up * 0.05f).normalized;
-                    Vector3 palmUpR = isWrite
-                        ? (up - right * 0.42f).normalized
-                        : (up - right * 0.14f).normalized;
+        private static Vector3 DigitPad(Transform[,] bones, int digit)
+        {
+            Vector3 end = bones[digit, 2].position;
+            return end + (end - bones[digit, 1].position).normalized * (digit == 0 ? .017f : .012f);
+        }
 
-                    Quaternion origHandR = rightHand.rotation;
-                    OrientHandWorld(rightHand, rightHandChains, isRightHand: true, palmFwdR, palmUpR);
-                    if (deskContact < 0.999f)
-                        rightHand.rotation = Quaternion.Slerp(origHandR, rightHand.rotation, deskContact);
+        private static void SeatDigit(Transform[,] bones, int digit, Vector3 goal, Vector3 pole, float weight)
+        {
+            Transform baseJoint = bones[digit,0], pip = bones[digit,1], dip = bones[digit,2];
+            if (!baseJoint || !pip || !dip || weight <= 0) return;
+            HandKinematics.Pad(baseJoint, pip, DigitPad(bones, digit), goal, pole, weight, 84f);
+        }
 
-                    PoseDeskFingersWorld(rightHandChains, isRightHand: true, palmFwdR, palmUpR,
-                        tripodGrip: isWrite, blend: 0.90f * deskContact);
-                }
-
-                // Graceful open-palm invitation when Lan lifts her right hand toward the F101 BOARD (replaces raw FBX claw curl!)
-                if (isBoard && gestureLift01 > 0.01f)
-                {
-                    float liftBlend = gestureLift01 * 0.88f;
-                    Vector3 curFwd = (rightHandChains[2, 0].position - rightHand.position);
-                    Vector3 aimFwd = curFwd.sqrMagnitude > 1e-5f
-                        ? Vector3.Slerp(curFwd.normalized, (fwd * 0.72f + right * 0.64f - up * 0.16f).normalized, 0.55f).normalized
-                        : (fwd * 0.72f + right * 0.64f - up * 0.16f).normalized;
-                    // Supinate dorsal normal outward/down-right so Lan's open palm faces gently inward-upward toward Minh & the F101 board!
-                    Vector3 aimUp = (-up * 0.28f + right * 0.86f + fwd * 0.42f).normalized;
-
-                    Quaternion origHandR = rightHand.rotation;
-                    OrientHandWorld(rightHand, rightHandChains, isRightHand: true, aimFwd, aimUp);
-                    rightHand.rotation = Quaternion.Slerp(origHandR, rightHand.rotation, liftBlend);
-                    PoseOpenBoardHandWorld(rightHandChains, isRightHand: true, aimFwd, aimUp, liftBlend);
-                }
-
-                // Seat ballpoint pen nib cleanly between index/thumb pads with barrel rising UP out of the hand!
-                if (isWrite && receptionPen.activeSelf && rightHandChains[1, 2] != null && rightHandChains[0, 2] != null)
-                {
-                    Transform idx2 = rightHandChains[1, 1] != null ? rightHandChains[1, 1] : rightHandChains[1, 0];
-                    Transform idx3 = rightHandChains[1, 2];
-                    Transform thm3 = rightHandChains[0, 2];
-                    Vector3 idxTip = idx3.position + (idx3.position - idx2.position) * 0.65f;
-                    Vector3 nibWorld = Vector3.Lerp(idxTip, thm3.position, 0.42f) - up * 0.005f + fwd * 0.005f;
-                    nibWorld.y = Mathf.Max(deskSurfaceWorldY + 0.002f, nibWorld.y);
-                    Vector3 barrelUpDir = (up * 0.76f - fwd * 0.44f + right * 0.46f).normalized;
-                    Vector3 lookDir = receptionPenBarrelFacesBack ? -barrelUpDir : barrelUpDir;
-                    receptionPen.transform.SetPositionAndRotation(nibWorld, Quaternion.LookRotation(lookDir, up));
-                }
+        private static void DeskPads(Transform[,] bones, Vector3 plane, Vector3 up,
+            Vector3 forward, Vector3 outside, float weight, float writing = 0)
+        {
+            for (int i = 0; i <= 4; ++i)
+            {
+                var origin = bones[i, 0];
+                if (!origin || !bones[i,1] || !bones[i,2]) continue;
+                if (i < 3 && writing >= .999f) continue;
+                float length = Vector3.Distance(origin.position, bones[i,1].position)
+                    + Vector3.Distance(bones[i,1].position, bones[i,2].position) + .012f;
+                float clearance = i == 0 ? .011f : .010f;
+                float height = Vector3.Dot(origin.position - plane, up) - clearance;
+                float run = Mathf.Sqrt(Mathf.Max(.00015f, .95f * length * length - height * height));
+                var along = i == 0 ? forward * .054f - outside * .027f :
+                    forward * run + outside * ((i - 2) * .003f);
+                var goal = origin.position + along;
+                goal += up * (clearance - Vector3.Dot(goal - plane, up));
+                SeatDigit(bones, i, goal, i == 0 ? up - outside : up, i < 3 ? weight * (1 - writing) : weight);
             }
         }
 
@@ -925,7 +999,7 @@ namespace CTCC
         }
 
         private static void PoseDeskFingersWorld(Transform[,] chains, bool isRightHand, Vector3 palmFwd, Vector3 palmUp,
-            bool tripodGrip, float blend)
+            bool tripodGrip, float blend, float writing = 0)
         {
             if (blend <= 0.001f) return;
             // outward points from Index toward Pinky
@@ -947,6 +1021,9 @@ namespace CTCC
                     // Index extends gently onto pen barrel; Middle/Ring/Pinky tuck softly in increasing cascade
                     d1 = f == 1 ? 0.24f : (0.32f + (f - 2) * 0.10f);
                     d2 = f == 1 ? 0.44f : (0.58f + (f - 2) * 0.12f);
+                    // Pre-flex the middle finger below the barrel before seating
+                    // it, so the final solve stays inside the PIP correction limit.
+                    if (f == 2) d2 = Mathf.Lerp(d2, 1.36f, writing);
                 }
                 else
                 {
@@ -994,7 +1071,7 @@ namespace CTCC
         private void ApplyCharacterPropIK(float dt)
         {
             bool handoverActive = heldClipboard != null && heldClipboard.activeSelf &&
-                ActiveActionName.IndexOf("Handover", StringComparison.OrdinalIgnoreCase) >= 0;
+                !string.IsNullOrEmpty(ActiveActionName) && ActiveActionName.IndexOf("Handover", StringComparison.OrdinalIgnoreCase) >= 0;
             float targetIk = handoverActive ? 1f : 0f;
             propIkWeight = Mathf.MoveTowards(propIkWeight, targetIk, dt * 4.5f);
             if (propIkWeight <= 0.001f || rightArm == null || rightForeArm == null || rightHand == null)
@@ -1006,60 +1083,13 @@ namespace CTCC
             Vector3 up = transform.up;
             Vector3 rGoal = transform.position + up * 1.11f + fwd * 0.37f + right * 0.09f;
             Vector3 rElbowHint = transform.position + up * 0.92f - fwd * 0.06f + right * 0.28f;
-            SolveTwoBoneArmIK(rightArm, rightForeArm, rightHand, rGoal, rElbowHint, propIkWeight * 0.60f);
+            HandKinematics.Arm(rightArm, rightForeArm, rightHand, rGoal, rElbowHint, propIkWeight * 0.60f);
 
             if (leftArm != null && leftForeArm != null && leftHand != null)
             {
                 Vector3 lGoal = transform.position + up * 1.095f + fwd * 0.37f - right * 0.085f;
                 Vector3 lElbowHint = transform.position + up * 0.92f - fwd * 0.04f - right * 0.28f;
-                SolveTwoBoneArmIK(leftArm, leftForeArm, leftHand, lGoal, lElbowHint, propIkWeight * 0.52f);
-            }
-        }
-
-        private static void SolveTwoBoneArmIK(Transform upper, Transform lower, Transform hand,
-            Vector3 targetPos, Vector3 elbowPole, float weight)
-        {
-            if (weight <= 0.001f) return;
-            Quaternion uOrig = upper.rotation;
-            Quaternion lOrig = lower.rotation;
-
-            Vector3 pA = upper.position;
-            Vector3 pB = lower.position;
-            Vector3 pC = hand.position;
-            float lenAB = Vector3.Distance(pA, pB);
-            float lenBC = Vector3.Distance(pB, pC);
-            if (lenAB < 0.01f || lenBC < 0.01f) return;
-
-            Vector3 toTarget = targetPos - pA;
-            float dist = Mathf.Clamp(toTarget.magnitude, Mathf.Abs(lenAB - lenBC) + 0.01f, (lenAB + lenBC) * 0.995f);
-            Vector3 dirAT = toTarget.sqrMagnitude > 1e-6f ? toTarget.normalized : Vector3.forward;
-
-            // Law of cosines in the (shoulder -> target, elbowPole) plane; pick bend direction closest to elbowPole
-            float cosA = Mathf.Clamp((lenAB * lenAB + dist * dist - lenBC * lenBC) / (2f * lenAB * dist), -1f, 1f);
-            float angleA = Mathf.Acos(cosA) * Mathf.Rad2Deg;
-            Vector3 poleVec = elbowPole - pA;
-            Vector3 bendAxis = Vector3.Cross(dirAT, poleVec);
-            if (bendAxis.sqrMagnitude < 1e-5f) bendAxis = Vector3.right;
-            else bendAxis.Normalize();
-
-            Vector3 candPos = pA + Quaternion.AngleAxis(angleA, bendAxis) * dirAT * lenAB;
-            Vector3 candNeg = pA + Quaternion.AngleAxis(-angleA, bendAxis) * dirAT * lenAB;
-            Vector3 desiredB = (candPos - elbowPole).sqrMagnitude <= (candNeg - elbowPole).sqrMagnitude ? candPos : candNeg;
-
-            Vector3 curAB = (lower.position - pA).normalized;
-            Vector3 desAB = (desiredB - pA).normalized;
-            if (curAB.sqrMagnitude > 1e-6f && desAB.sqrMagnitude > 1e-6f)
-                upper.rotation = Quaternion.FromToRotation(curAB, desAB) * upper.rotation;
-
-            Vector3 curBC = (hand.position - lower.position).normalized;
-            Vector3 desBC = (targetPos - lower.position).normalized;
-            if (curBC.sqrMagnitude > 1e-6f && desBC.sqrMagnitude > 1e-6f)
-                lower.rotation = Quaternion.FromToRotation(curBC, desBC) * lower.rotation;
-
-            if (weight < 0.999f)
-            {
-                upper.rotation = Quaternion.Slerp(uOrig, upper.rotation, weight);
-                lower.rotation = Quaternion.Slerp(lOrig, lower.rotation, weight);
+                HandKinematics.Arm(leftArm, leftForeArm, leftHand, lGoal, lElbowHint, propIkWeight * 0.52f);
             }
         }
 

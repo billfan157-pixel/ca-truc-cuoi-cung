@@ -37,13 +37,13 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _BumpScale: 0.48
+    - _BumpScale: 0.36
     - _CeilingGrime: 0
-    - _FloorWear: 0.17
+    - _FloorWear: 0.12
     - _MacroScale: 0.29
-    - _MacroStrength: 0.21
-    - _MicroGrain: 0.02
-    - _OcclusionStrength: 0.72
+    - _MacroStrength: 0.19
+    - _MicroGrain: 0.015
+    - _OcclusionStrength: 0.7
     - _RisingDamp: 0
     - _Smoothness: 1
     - _TileCells: 8

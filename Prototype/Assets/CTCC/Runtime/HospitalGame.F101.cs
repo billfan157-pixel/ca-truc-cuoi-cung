@@ -19,7 +19,7 @@ namespace CTCC
         private void Form()
         {
             if (!casework.CanRevise) { CloseModal(); return; }
-            // DEC-V47-F101-REBIRTH-01: Unify BOTH CH01 and CH02 F101 revisions through the live 3D handheld F101 clipboard
+            // DEC-V47-F101-REBIRTH-01: Unify BOTH CH01 and CH02 F101 revisions through the reception counter
             // (preserving Revision 1 firstDecision ink scar cleanly across CH01 -> CH02!).
             if (State.chapter is ("CH01" or "CH02"))
             {
@@ -269,7 +269,7 @@ namespace CTCC
         private IEnumerator SignF101(FormStatus choice, DeductionSubmission submission)
         {
             if (busy || formPage != FormPage.Seal) yield break;
-            if (!casework.CanRevise || !transaction.AtRequiredPlace(player.Feet, RealityTransaction.WardClipboard))
+            if (!casework.CanRevise || !transaction.AtRequiredPlace(player.Feet, RealityTransaction.SigningDesk))
             {
                 formFeedback = "Mình cần đứng cạnh bảng kẹp để ký.";
                 Form();
@@ -308,11 +308,9 @@ namespace CTCC
                         dreadDirector?.NotifyF101Signing();
                         voice?.StopCurrent();
                         scene.atmosphere?.From("signaturePen", paperPosition);
-                        ui.Caption("[Tiếng ngòi bút trên giấy]", .6f, aboveModal: true);
                         yield return ui.RevealF101Ink(Options.reduceMotion);
                         scene.atmosphere?.From("stamp", paperPosition);
                         scene.atmosphere?.LeaveSilenceAfterStamp(1.25f);
-                        ui.Caption("[Dấu cao su chạm giấy]", 1.1f, aboveModal: true);
                         yield return ui.RevealF101Seal(Options.reduceMotion);
                         StartCoroutine(PlayF101Signature(State.f101.current, State.f101.revision));
                     }

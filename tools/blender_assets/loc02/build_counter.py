@@ -24,58 +24,76 @@ def build_counter():
     body_parts = []
 
     # =========================================================================
-    # 1. MAIN COUNTER TOP SLAB (z = 1.032 .. 1.1275, x in [-0.74, +0.74], y in [-2.10, +2.00])
-    #    South end extended cleanly to -2.10 so it overhangs the built-in DRAWER-DESK column flush!
+    # 1. MAIN COUNTER TOP SLAB (z = 1.032 .. 1.1275, x in [-0.746, +0.746], y in [-2.10, +2.00])
+    #    Zero-overlap architectural joinery:
+    #      - Honed terrazzo core spans x in [-0.690, +0.690], y in [-2.046, +1.946] (top z = 1.1275)
+    #      - Flush inlaid satin-brass divider reveal sits cleanly in x in [0.690..0.700] & ends
+    #      - Mitered ironwood bullnose edge-banding wraps cleanly OUTSIDE x = ±0.700 / y = -2.056 / +1.956
     # =========================================================================
-    # Cast terrazzo slab core (top surface exact z = 1.1275)
-    top_parts.append(H.box("CounterTerrazzoSlab", (0.0, -0.05, 1.0875), (1.44, 4.06, 0.080), "terrazzo", bevel=0.004, seg=2))
-    # Molded dark ironwood bullnose perimeter edge-banding framing the terrazzo top flush at z=1.1275
+    # Cast terrazzo slab core (top surface exact z = 1.1275, cleanly inset from wood bullnose!)
+    top_parts.append(H.box("CounterTerrazzoSlab", (0.0, -0.050, 1.0875), (1.380, 3.992, 0.080), "terrazzo", bevel=0.0025, seg=2))
+    # Dark 2mm recessed shadow-groove binder channel along stone-brass-wood perimeter (eliminates flat z-shimmer!)
+    top_parts.append(H.box("TopRevealGrooveE", (0.695, -0.050, 1.1242), (0.012, 4.008, 0.004), "terrazzo_dark", bevel=0.0))
+    top_parts.append(H.box("TopRevealGrooveW", (-0.695, -0.050, 1.1242), (0.012, 4.008, 0.004), "terrazzo_dark", bevel=0.0))
+    top_parts.append(H.box("TopRevealGrooveN", (0.0, 1.951, 1.1242), (1.390, 0.012, 0.004), "terrazzo_dark", bevel=0.0))
+    top_parts.append(H.box("TopRevealGrooveS", (0.0, -2.051, 1.1242), (1.390, 0.012, 0.004), "terrazzo_dark", bevel=0.0))
+    # Flush satin-brass architectural divider T-strips seated cleanly inside the 10mm reveal (z = 1.1270, 0.5mm sub-flush!)
+    top_parts.append(H.box("TopBrassInlayE", (0.695, -0.050, 1.1255), (0.007, 4.002, 0.003), "brass", bevel=0.0008, grain="Y"))
+    top_parts.append(H.box("TopBrassInlayW", (-0.695, -0.050, 1.1255), (0.007, 4.002, 0.003), "brass", bevel=0.0008, grain="Y"))
+    top_parts.append(H.box("TopBrassInlayN", (0.0, 1.951, 1.1255), (1.396, 0.007, 0.003), "brass", bevel=0.0008, grain="X"))
+    top_parts.append(H.box("TopBrassInlayS", (0.0, -2.051, 1.1255), (1.396, 0.007, 0.003), "brass", bevel=0.0008, grain="X"))
+    # Molded dark ironwood bullnose perimeter edge-banding cleanly outside x = ±0.700 (ZERO overlap with terrazzo!)
+    # Profile u=0 starts at x=0.700 (inner rabbet edge), extends outward to +0.044 (x=0.744)
     bullnose_prof = [
-        (-0.022, -0.044), (0.016, -0.044), (0.024, -0.036),
-        (0.028, -0.014), (0.028, 0.018), (0.022, 0.034), (0.012, 0.040),
-        (-0.022, 0.040),
+        (0.000, -0.043), (0.032, -0.043), (0.040, -0.034),
+        (0.044, -0.012), (0.044, 0.018), (0.038, 0.033), (0.026, 0.040),
+        (0.000, 0.040),
     ]
-    top_parts.append(H.sweep("TopTrimEast", bullnose_prof, [(0.715, -2.10, 1.0875), (0.715, 2.00, 1.0875)],
-                             "wood", grain="Y", smooth=45.0))
+    top_parts.append(H.sweep("TopTrimEast", bullnose_prof, [(0.700, -2.056, 1.0875), (0.700, 1.956, 1.0875)],
+                             "wood", grain="Y", smooth=38.0))
     top_parts.append(H.sweep("TopTrimWest", [(-u, v) for u, v in bullnose_prof[::-1]],
-                             [(-0.715, -2.10, 1.0875), (-0.715, 2.00, 1.0875)], "wood", grain="Y", smooth=45.0))
-    for sy in (1.982, -2.082):
-        top_parts.append(H.box(f"TopTrimEnd_{sy:.2f}", (0.0, sy, 1.0875), (1.486, 0.042, 0.084), "wood", bevel=0.008, seg=3, grain="X"))
-    # Recessed brass inlay reveal strip along east & north top margin
-    top_parts.append(H.box("TopBrassInlayE", (0.700, -0.05, 1.1265), (0.010, 4.02, 0.004), "brass", bevel=0.001, grain="Y"))
-    top_parts.append(H.box("TopBrassInlayN", (0.0, 1.964, 1.1265), (1.40, 0.010, 0.004), "brass", bevel=0.001, grain="X"))
+                             [(-0.700, -2.056, 1.0875), (-0.700, 1.956, 1.0875)], "wood", grain="Y", smooth=38.0))
+    # Matching North & South full-width mitered return bullnose rails (clean butt joint at y = +1.956 / -2.056!)
+    top_parts.append(H.sweep("TopTrimNorth", [(-u, v) for u, v in bullnose_prof[::-1]],
+                             [(-0.744, 1.956, 1.0875), (0.744, 1.956, 1.0875)], "wood", grain="X", smooth=38.0))
+    top_parts.append(H.sweep("TopTrimSouth", bullnose_prof,
+                             [(-0.744, -2.056, 1.0875), (0.744, -2.056, 1.0875)], "wood", grain="X", smooth=38.0))
     # Recessed underside shadow-gap cove molding beneath the overhanging counter lip
-    top_parts.append(H.box("UnderLipCoveE", (0.655, -0.05, 1.036), (0.065, 4.02, 0.024), "wood", bevel=0.004, grain="Y"))
-    top_parts.append(H.box("UnderLipCoveN", (0.0, 1.930, 1.036), (1.34, 0.065, 0.024), "wood", bevel=0.004, grain="X"))
-    top_parts.append(H.box("UnderLipCoveS", (0.0, -2.045, 1.036), (1.34, 0.065, 0.024), "wood", bevel=0.004, grain="X"))
+    top_parts.append(H.box("UnderLipCoveE", (0.655, -0.050, 1.036), (0.062, 4.00, 0.024), "wood", bevel=0.004, grain="Y"))
+    top_parts.append(H.box("UnderLipCoveN", (0.0, 1.930, 1.036), (1.32, 0.062, 0.024), "wood", bevel=0.004, grain="X"))
+    top_parts.append(H.box("UnderLipCoveS", (0.0, -2.045, 1.036), (1.32, 0.062, 0.024), "wood", bevel=0.004, grain="X"))
     # Sleek satin-brass L-corner protectors flush on the 2 exposed visitor corners (NE & SE)
-    for sy in (1.998, -2.098):
+    for sy in (1.999, -2.099):
         sgn = 1.0 if sy > 0 else -1.0
-        top_parts.append(H.box(f"TopCornerBrassA_{sy:.2f}", (0.742, sy - sgn * 0.036, 1.0875),
-                               (0.010, 0.072, 0.080), "brass", bevel=0.002))
-        top_parts.append(H.box(f"TopCornerBrassB_{sy:.2f}", (0.708, sy, 1.0875),
-                               (0.072, 0.010, 0.080), "brass", bevel=0.002))
+        top_parts.append(H.box(f"TopCornerBrassA_{sy:.2f}", (0.746, sy - sgn * 0.036, 1.0875),
+                               (0.007, 0.072, 0.078), "brass", bevel=0.0018))
+        top_parts.append(H.box(f"TopCornerBrassB_{sy:.2f}", (0.710, sy, 1.0875),
+                               (0.072, 0.007, 0.078), "brass", bevel=0.0018))
 
     # =========================================================================
     # 2. LOWER ACCESSIBLE COUNTER WING TOP (local (0.05, -2.32, 0), exact top z = 0.815)
+    #    Clean zero-overlap terrazzo + brass divider + wooden perimeter trim
     # =========================================================================
     lx0, ly0 = 0.05, -2.32
-    top_parts.append(H.box("LowerTerrazzoSlab", (lx0, ly0, 0.7825), (1.21, 0.67, 0.065), "terrazzo", bevel=0.004, seg=2))
-    top_parts.append(H.box("LowerTrimE", (lx0 + 0.612, ly0, 0.7825), (0.036, 0.715, 0.070), "wood", bevel=0.007, seg=3, grain="Y"))
-    top_parts.append(H.box("LowerTrimW", (lx0 - 0.612, ly0, 0.7825), (0.036, 0.715, 0.070), "wood", bevel=0.007, seg=3, grain="Y"))
-    top_parts.append(H.box("LowerTrimS", (lx0, ly0 - 0.342, 0.7825), (1.255, 0.036, 0.070), "wood", bevel=0.007, seg=3, grain="X"))
-    top_parts.append(H.box("LowerBrassInlayE", (lx0 + 0.596, ly0, 0.814), (0.008, 0.65, 0.004), "brass", bevel=0.001, grain="Y"))
-    top_parts.append(H.box("LowerCornerBrassSE_A", (lx0 + 0.630, ly0 - 0.326, 0.7825), (0.010, 0.056, 0.068), "brass", bevel=0.002))
-    top_parts.append(H.box("LowerCornerBrassSE_B", (lx0 + 0.606, ly0 - 0.358, 0.7825), (0.056, 0.010, 0.068), "brass", bevel=0.002))
+    top_parts.append(H.box("LowerTerrazzoSlab", (lx0, ly0 + 0.012, 0.7825), (1.160, 0.620, 0.065), "terrazzo", bevel=0.0025, seg=2))
+    top_parts.append(H.box("LowerBrassInlayE", (lx0 + 0.585, ly0 + 0.012, 0.8135), (0.007, 0.626, 0.003), "brass", bevel=0.0008, grain="Y"))
+    top_parts.append(H.box("LowerBrassInlayS", (lx0, ly0 - 0.303, 0.8135), (1.174, 0.007, 0.003), "brass", bevel=0.0008, grain="X"))
+    top_parts.append(H.box("LowerTrimE", (lx0 + 0.610, ly0 + 0.005, 0.7825), (0.040, 0.655, 0.068), "wood", bevel=0.006, seg=2, grain="Y"))
+    top_parts.append(H.box("LowerTrimW", (lx0 - 0.610, ly0 + 0.005, 0.7825), (0.040, 0.655, 0.068), "wood", bevel=0.006, seg=2, grain="Y"))
+    top_parts.append(H.box("LowerTrimS", (lx0, ly0 - 0.330, 0.7825), (1.260, 0.042, 0.068), "wood", bevel=0.006, seg=2, grain="X"))
+    top_parts.append(H.box("LowerCornerBrassSE_A", (lx0 + 0.632, ly0 - 0.322, 0.7825), (0.007, 0.054, 0.066), "brass", bevel=0.0018))
+    top_parts.append(H.box("LowerCornerBrassSE_B", (lx0 + 0.606, ly0 - 0.352, 0.7825), (0.054, 0.007, 0.066), "brass", bevel=0.0018))
 
     # =========================================================================
     # 3. GROUNDED TERRAZZO PLINTH & BRUSHED STEEL KICKPLATE (z = 0.0 .. 0.115)
     # =========================================================================
-    # Main plinth recessed 5cm inside apron for authentic toe-kick
-    body_parts.append(H.box("MainPlinthCore", (0.04, -0.02, 0.058), (1.16, 3.92, 0.116), "terrazzo_dark", bevel=0.005, seg=2))
-    # Brushed stainless floor scuff strip along visitor east & north toe-kick
-    body_parts.append(H.box("KickPlateEast", (0.623, -0.02, 0.052), (0.008, 3.88, 0.092), "steel", bevel=0.002, grain="Y"))
-    body_parts.append(H.box("KickPlateNorth", (0.04, 1.943, 0.052), (1.14, 0.008, 0.092), "steel", bevel=0.002, grain="X"))
+    # Main plinth recessed 5cm inside apron for authentic toe-kick + rubber floor cove gasket
+    body_parts.append(H.box("MainPlinthCore", (0.04, -0.02, 0.058), (1.16, 3.92, 0.116), "terrazzo_dark", bevel=0.004, seg=2))
+    body_parts.append(H.box("PlinthFloorGasketE", (0.625, -0.02, 0.008), (0.012, 3.92, 0.016), "rubber", bevel=0.002, grain="Y"))
+    body_parts.append(H.box("PlinthFloorGasketN", (0.04, 1.945, 0.008), (1.16, 0.012, 0.016), "rubber", bevel=0.002, grain="X"))
+    # Brushed stainless floor scuff strip along visitor east & north toe-kick (seated cleanly above 14mm rubber cove!)
+    body_parts.append(H.box("KickPlateEast", (0.623, -0.02, 0.060), (0.007, 3.88, 0.088), "steel", bevel=0.0015, grain="Y"))
+    body_parts.append(H.box("KickPlateNorth", (0.04, 1.943, 0.060), (1.14, 0.007, 0.088), "steel", bevel=0.0015, grain="X"))
     # Brass scuff bolts along kickplate
     for by in (-1.75, -1.10, -0.45, 0.20, 0.85, 1.50):
         body_parts.append(H.cyl(f"KickRivet_{by:.2f}", (0.625, by, 0.052), (0.631, by, 0.052), 0.0045, "brass", seg=10))

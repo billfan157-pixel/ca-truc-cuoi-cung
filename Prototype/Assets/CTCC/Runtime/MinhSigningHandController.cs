@@ -14,7 +14,13 @@ namespace CTCC
         CounterBrace,
         RelaxedLower,
         // DEC-V49-DIEGETIC-INTERACT-01: bar-phone held in the right palm, fingers wrapped round the left edge, thumb free over the keypad.
-        PhoneHold
+        PhoneHold,
+        PaperBrace,
+        // Biomechanical grasp extensions for held tools & close-range world interactions
+        CassetteCradle,
+        DoorLeverWrap,
+        IndexPoint,
+        KnuckleKnock
     }
 
     /// <summary>
@@ -46,7 +52,116 @@ namespace CTCC
         public readonly Quaternion[] RingRest = new Quaternion[3];
         public readonly Quaternion[] PinkyRest = new Quaternion[3];
 
-        public bool IsValid => Hand != null && Index[0] != null && Thumb[0] != null;
+        private readonly Vector3[] distal = new Vector3[5];
+        private readonly Vector3[] palmarLocal = new Vector3[5];
+        private static readonly float[] BasePadRadius = { 0.0102f, 0.0062f, 0.0066f, 0.0058f, 0.0052f };
+
+        // Live post-wrist chirality-invariant anatomical palm basis (updated every ApplyBlendedPose, 0 allocs).
+        internal Vector3 PalmFwd { get; private set; }
+        internal Vector3 PalmUp { get; private set; }
+        internal Vector3 RadialDir { get; private set; }
+        internal Vector3 FlexAxis { get; private set; }
+        internal Vector3 SplayAxis { get; private set; }
+        internal Vector3 ThumbPronateAxis { get; private set; }
+
+        public bool IsValid => Hand && Complete(Thumb) && Complete(Index) && Complete(Middle) && Complete(Ring) && Complete(Pinky);
+        private static bool Complete(Transform[] chain) => chain[0] && chain[1] && chain[2];
+
+        // MPFB hand, metres at unit scale. Sampled centres of the five distal pads
+        // in the bind pose, stored in bone space so the DIP rotation is not lost.
+        private void BindPad(int digit, Vector3 offset, Vector3 palmarRootDir)
+        {
+            if (IsLeftHand)
+            {
+                offset.x = -offset.x;
+                palmarRootDir.x = -palmarRootDir.x;
+            }
+            var end = Chain(digit)[2];
+            distal[digit] = end.InverseTransformVector(Root.TransformVector(offset));
+            palmarLocal[digit] = end.InverseTransformDirection(Root.TransformDirection(palmarRootDir.normalized)).normalized;
+        }
+
+        internal Transform[] Chain(int digit) => digit switch
+        {
+            0 => Thumb, 1 => Index, 2 => Middle, 3 => Ring, _ => Pinky
+        };
+
+        internal Quaternion[] Rest(int digit) => digit switch
+        {
+            0 => ThumbRest, 1 => IndexRest, 2 => MiddleRest, 3 => RingRest, _ => PinkyRest
+        };
+
+        internal Vector3 Pad(int digit) => Chain(digit)[2].TransformPoint(distal[digit]);
+
+        internal Vector3 PalmarDir(int digit) => Chain(digit)[2].TransformDirection(palmarLocal[digit]).normalized;
+
+        internal float PadRadius(int digit) =>
+            BasePadRadius[Mathf.Clamp(digit, 0, 4)] * (Root != null ? Root.lossyScale.x : 1f);
+
+        internal Vector3 PurlicueWorld =>
+            Vector3.Lerp(Thumb[1].position, Index[0].position, 0.48f) - PalmUp * (0.006f * (Root != null ? Root.lossyScale.x : 1f));
+
+        internal Vector3 PalmCenterWorld =>
+            Vector3.Lerp(Hand.position, (Index[0].position + Middle[0].position + Ring[0].position + Pinky[0].position) * 0.25f, 0.58f)
+            - PalmUp * (0.012f * (Root != null ? Root.lossyScale.x : 1f));
+
+        internal void Contact(int digit, Vector3 target, Vector3 hint, float weight = 1, float limit = 65)
+        {
+            var chain = Chain(digit);
+            HandKinematics.Pad(chain[0], chain[1], Pad(digit), target, hint, weight, limit);
+        }
+
+        internal void Wrap(int digit, Vector3 targetPad, Vector3 surfaceOutwardNormal,
+            float weight = 1f, float maxSplayDeg = 16f, float padPitchBiasDeg = 0f)
+        {
+            HandKinematics.WrapFinger(this, digit, targetPad, surfaceOutwardNormal, weight, maxSplayDeg, padPitchBiasDeg);
+        }
+
+        // The planar wrap respects the finger hinges. Correct its remaining lateral
+        // error about the existing knuckle arch, keeping the authored distal curl.
+        internal void SeatFinger(int digit, Vector3 target, Vector3 outward, float weight, float pitch = 0)
+        {
+            if (weight <= .0001f) return;
+            Wrap(digit, target, outward, weight, 17f, pitch);
+            var chain = Chain(digit);
+            if ((Pad(digit) - target).sqrMagnitude < .00035f * .00035f) return;
+            Vector3 ray = target - chain[0].position;
+            Vector3 arch = Vector3.ProjectOnPlane(chain[1].position - chain[0].position, ray);
+            Contact(digit, target, arch.sqrMagnitude > .000001f ? arch : outward, weight, 30);
+        }
+
+        // Thumb opposition can exhaust the CMC rotation budget in a strongly
+        // curled starting pose. Finish on the same side of the arch, without
+        // changing link lengths or snapping a partially open thumb into place.
+        internal void SeatThumb(Vector3 goal, Vector3 outward, Vector3 pole, float weight, float curl)
+        {
+            if (weight <= 0) return;
+            WrapThumb(goal, outward, pole, weight, curl, 104);
+            if ((Pad(0) - goal).sqrMagnitude > .0003f * .0003f)
+                Contact(0, goal, pole, weight, 54);
+        }
+
+        internal void WrapThumb(Vector3 targetPad, Vector3 surfaceOutwardNormal, Vector3 archPoleHint,
+            float weight = 1f, float ipCurlDeg = 22f, float limitDeg = 92f)
+        {
+            HandKinematics.WrapThumb(this, targetPad, surfaceOutwardNormal, archPoleHint, weight, ipCurlDeg, limitDeg);
+        }
+
+        internal void Plant(Vector3 plane, Vector3 normal, float weight)
+        {
+            if (weight <= 0f) return;
+            for (int i = 0; i < 5; ++i)
+            {
+                Vector3 pad = Pad(i);
+                float clearance = (i == 0 ? .0110f : i == 4 ? .0076f : .0092f) * Root.lossyScale.x;
+                float lift = clearance - Vector3.Dot(pad - plane, normal);
+                Vector3 target = pad + normal * lift;
+                if (i == 0)
+                    WrapThumb(target, normal, normal + (Thumb[0].position - Index[0].position).normalized * 0.6f, weight, ipCurlDeg: 14f, limitDeg: 58f);
+                else
+                    Wrap(i, target, normal, weight, maxSplayDeg: 14f, padPitchBiasDeg: -10f);
+            }
+        }
 
         public static MinhHandRig Bind(Transform root, bool isLeftHand = false)
         {
@@ -78,7 +193,35 @@ namespace CTCC
                     case "Minh_StampSocket": rig.StampSocket = t; break;
                 }
             }
+            if (rig.IsValid)
+            {
+                rig.BindPad(0, new Vector3(.010f, -.011f, -.020f), new Vector3(-.60f, -.78f, -.16f));
+                rig.BindPad(1, new Vector3(.002f, -.010f, -.018f), new Vector3(0f, -.94f, -.34f));
+                rig.BindPad(2, new Vector3(-.001f, -.007f, -.015f), new Vector3(0f, -.94f, -.34f));
+                rig.BindPad(3, new Vector3(-.005f, -.009f, -.016f), new Vector3(0f, -.94f, -.34f));
+                rig.BindPad(4, new Vector3(-.005f, -.009f, -.014f), new Vector3(0f, -.94f, -.34f));
+                rig.RefreshLivePalmFrame();
+            }
             return rig;
+        }
+
+        internal void RefreshLivePalmFrame()
+        {
+            if (!IsValid) return;
+            Vector3 fwd = (Middle[0].position - Hand.position).normalized;
+            if (fwd.sqrMagnitude < 0.25f) fwd = -Root.forward;
+            Vector3 rad = (Index[0].position - Pinky[0].position).normalized;
+            if (rad.sqrMagnitude < 0.25f) rad = IsLeftHand ? -Root.right : Root.right;
+            Vector3 up = Vector3.Cross(fwd, -rad).normalized;
+            if (Vector3.Dot(up, Root.up) < 0f) up = -up;
+            rad = Vector3.Cross(up, fwd).normalized;
+            if (Vector3.Dot(rad, Index[0].position - Pinky[0].position) < 0f) rad = -rad;
+            PalmFwd = fwd;
+            PalmUp = up;
+            RadialDir = rad;
+            FlexAxis = Vector3.Cross(fwd, -up).normalized;
+            SplayAxis = Vector3.Cross(rad, fwd).normalized;
+            ThumbPronateAxis = Vector3.Cross(up, rad).normalized;
         }
 
         private struct PoseAngles
@@ -96,48 +239,106 @@ namespace CTCC
             switch (pose)
             {
                 case MinhHandPose.TripodPen:
-                    // Natural dynamic tripod pen grip: thumb opposes gently into the pen barrel (using rotated thumb IP axis!)
+                    // Authentic dynamic tripod grasp: thumb & index arch around barrel, middle cradles beneath,
+                    // ring & pinky tuck naturally as the ulnar glide base on paper!
                     return new PoseAngles
                     {
-                        WristPitch = -8f + flexPulse * 4.5f, WristYaw = -5f,
-                        ThFlex1 = 18f + flexPulse * 3.5f, ThAdd1 = 28f, ThPro1 = 36f, ThFlex2 = 12f + flexPulse * 2.5f, ThFlex3 = 10f,
-                        IdxMcp = 42f + flexPulse * 9f, IdxPip = 46f + flexPulse * 7f, IdxDip = 26f, IdxSplay = -6f,
-                        MidMcp = 54f + flexPulse * 5f, MidPip = 56f, MidDip = 30f, MidSplay = 1f,
-                        RngMcp = 66f, RngPip = 70f, RngDip = 42f, RngSplay = 5f,
-                        PnkMcp = 74f, PnkPip = 76f, PnkDip = 46f, PnkSplay = 8f
+                        WristPitch = -6f + flexPulse * 3.8f, WristYaw = -4f,
+                        ThFlex1 = 22f + flexPulse * 3.5f, ThAdd1 = 34f, ThPro1 = 44f, ThFlex2 = 16f + flexPulse * 2.5f, ThFlex3 = 18f,
+                        IdxMcp = 38f + flexPulse * 7f, IdxPip = 48f + flexPulse * 6f, IdxDip = 28f, IdxSplay = -5f,
+                        MidMcp = 52f + flexPulse * 4f, MidPip = 60f, MidDip = 36f, MidSplay = 1f,
+                        RngMcp = 66f, RngPip = 76f, RngDip = 46f, RngSplay = 4f,
+                        PnkMcp = 74f, PnkPip = 82f, PnkDip = 50f, PnkSplay = 6f
                     };
                 case MinhHandPose.RubberStamp:
-                    // Thumb & 4 fingers firmly wrapped around the turned wooden hospital stamp knob!
+                    // 5-finger spherical/bulb envelopment around the turned wooden hospital stamp knob & narrow waist!
                     return new PoseAngles
                     {
-                        WristPitch = -11f, WristYaw = 4f,
-                        ThFlex1 = 22f, ThAdd1 = 34f, ThPro1 = 40f, ThFlex2 = 16f, ThFlex3 = 14f,
-                        IdxMcp = 48f + flexPulse * 8f, IdxPip = 54f, IdxDip = 34f, IdxSplay = -7f,
-                        MidMcp = 52f + flexPulse * 6f, MidPip = 58f, MidDip = 36f, MidSplay = 0f,
-                        RngMcp = 58f, RngPip = 62f, RngDip = 38f, RngSplay = 6f,
-                        PnkMcp = 64f, PnkPip = 66f, PnkDip = 40f, PnkSplay = 10f
+                        WristPitch = -10f - flexPulse * 3f, WristYaw = 3f,
+                        ThFlex1 = 26f + flexPulse * 3f, ThAdd1 = 36f, ThPro1 = 46f, ThFlex2 = 20f, ThFlex3 = 22f,
+                        IdxMcp = 44f + flexPulse * 6f, IdxPip = 58f + flexPulse * 4f, IdxDip = 42f, IdxSplay = -8f,
+                        MidMcp = 48f + flexPulse * 5f, MidPip = 64f + flexPulse * 4f, MidDip = 44f, MidSplay = 0f,
+                        RngMcp = 58f + flexPulse * 4f, RngPip = 74f, RngDip = 50f, RngSplay = 4f,
+                        PnkMcp = 66f + flexPulse * 4f, PnkPip = 80f, PnkDip = 54f, PnkSplay = 6f
                     };
                 case MinhHandPose.KeyPinch:
-                    // Firm lateral key-pinch: thumb pad pressing brass key bow solidly against curled index side!
+                    // True Feix #16 lateral key pinch: thumb pad clamps bow down onto curled radial side of index finger,
+                    // while middle/ring/pinky close solidly into a compact supporting fist beneath!
                     return new PoseAngles
                     {
-                        WristPitch = -6f + flexPulse * 3f, WristYaw = -3f,
-                        ThFlex1 = 18f + flexPulse * 4f, ThAdd1 = 32f + flexPulse * 3f, ThPro1 = 36f, ThFlex2 = 12f + flexPulse * 3f, ThFlex3 = 10f,
-                        IdxMcp = 56f + flexPulse * 7f, IdxPip = 68f + flexPulse * 5f, IdxDip = 40f, IdxSplay = -4f,
-                        MidMcp = 66f + flexPulse * 4f, MidPip = 72f, MidDip = 44f, MidSplay = 2f,
-                        RngMcp = 72f, RngPip = 76f, RngDip = 46f, RngSplay = 5f,
-                        PnkMcp = 76f, PnkPip = 78f, PnkDip = 48f, PnkSplay = 8f
+                        WristPitch = -4f + flexPulse * 2.5f, WristYaw = -2f,
+                        ThFlex1 = 22f + flexPulse * 4f, ThAdd1 = 38f + flexPulse * 4f, ThPro1 = 44f, ThFlex2 = 16f + flexPulse * 4f, ThFlex3 = 22f + flexPulse * 4f,
+                        IdxMcp = 58f + flexPulse * 5f, IdxPip = 82f + flexPulse * 5f, IdxDip = 52f, IdxSplay = -3f,
+                        MidMcp = 70f + flexPulse * 4f, MidPip = 88f, MidDip = 56f, MidSplay = 1f,
+                        RngMcp = 76f + flexPulse * 3f, RngPip = 92f, RngDip = 58f, RngSplay = 3f,
+                        PnkMcp = 80f + flexPulse * 3f, PnkPip = 94f, PnkDip = 60f, PnkSplay = 5f
+                    };
+                case MinhHandPose.CassetteCradle:
+                    // 5-finger precision-edge cradle for 100x64x14mm cassette: thumb front-right, index wraps top edge,
+                    // middle/ring brace rear shell, pinky cups lower-right corner!
+                    return new PoseAngles
+                    {
+                        WristPitch = -6f + flexPulse * 2f, WristYaw = -2f,
+                        ThFlex1 = 18f + flexPulse * 3f, ThAdd1 = 26f, ThPro1 = 34f, ThFlex2 = 12f, ThFlex3 = 16f,
+                        IdxMcp = 36f + flexPulse * 4f, IdxPip = 72f, IdxDip = 48f, IdxSplay = -10f,
+                        MidMcp = 32f + flexPulse * 3f, MidPip = 46f, MidDip = 30f, MidSplay = -1f,
+                        RngMcp = 38f, RngPip = 52f, RngDip = 34f, RngSplay = 3f,
+                        PnkMcp = 46f, PnkPip = 68f, PnkDip = 44f, PnkSplay = 8f
+                    };
+                case MinhHandPose.DoorLeverWrap:
+                    // Full cylindrical power-hook wrap around a 20mm hospital door lever / rail bar!
+                    return new PoseAngles
+                    {
+                        WristPitch = -8f + flexPulse * 5f, WristYaw = 0f,
+                        ThFlex1 = 24f + flexPulse * 4f, ThAdd1 = 36f, ThPro1 = 44f, ThFlex2 = 18f, ThFlex3 = 24f,
+                        IdxMcp = 48f + flexPulse * 6f, IdxPip = 84f + flexPulse * 4f, IdxDip = 52f, IdxSplay = -4f,
+                        MidMcp = 52f + flexPulse * 6f, MidPip = 88f + flexPulse * 4f, MidDip = 54f, MidSplay = 0f,
+                        RngMcp = 56f + flexPulse * 5f, RngPip = 90f, RngDip = 56f, RngSplay = 3f,
+                        PnkMcp = 60f + flexPulse * 5f, PnkPip = 92f, PnkDip = 56f, PnkSplay = 6f
+                    };
+                case MinhHandPose.IndexPoint:
+                    // Crisp tactile index finger press for 1987 Bakelite light switches & fan regulators!
+                    return new PoseAngles
+                    {
+                        WristPitch = -6f + flexPulse * 4f, WristYaw = 0f,
+                        ThFlex1 = 24f, ThAdd1 = 34f, ThPro1 = 40f, ThFlex2 = 18f, ThFlex3 = 18f,
+                        IdxMcp = 8f + flexPulse * 8f, IdxPip = 14f + flexPulse * 6f, IdxDip = 10f, IdxSplay = -2f,
+                        MidMcp = 68f, MidPip = 86f, MidDip = 54f, MidSplay = 2f,
+                        RngMcp = 74f, RngPip = 90f, RngDip = 56f, RngSplay = 4f,
+                        PnkMcp = 78f, PnkPip = 92f, PnkDip = 58f, PnkSplay = 6f
+                    };
+                case MinhHandPose.KnuckleKnock:
+                    // Natural relaxed fist with prominent dorsal index/middle PIP knuckles for knocking on reception glass!
+                    return new PoseAngles
+                    {
+                        WristPitch = -14f + flexPulse * 12f, WristYaw = 4f,
+                        ThFlex1 = 22f, ThAdd1 = 32f, ThPro1 = 38f, ThFlex2 = 22f, ThFlex3 = 24f,
+                        IdxMcp = 74f, IdxPip = 94f, IdxDip = 60f, IdxSplay = -2f,
+                        MidMcp = 78f, MidPip = 96f, MidDip = 62f, MidSplay = 0f,
+                        RngMcp = 80f, RngPip = 96f, RngDip = 62f, RngSplay = 2f,
+                        PnkMcp = 82f, PnkPip = 96f, PnkDip = 62f, PnkSplay = 4f
                     };
                 case MinhHandPose.LedgerGrip:
-                    // Thumb pad rests smoothly over the open ledger paper margin; 4 fingers curl underneath cradling the rigid cover!
+                    // Thumb pad anchors smoothly over the open ledger paper margin; 4 fingers curl solidly underneath cover!
                     return new PoseAngles
                     {
-                        WristPitch = -9f + flexPulse * 3.0f, WristYaw = -4f,
-                        ThFlex1 = 8f + flexPulse * 3.5f, ThAdd1 = 16f + flexPulse * 2.5f, ThPro1 = 16f, ThFlex2 = 8f + flexPulse * 2.5f, ThFlex3 = 6f,
-                        IdxMcp = 34f + flexPulse * 6f, IdxPip = 40f + flexPulse * 5f, IdxDip = 24f, IdxSplay = -5f,
-                        MidMcp = 39f + flexPulse * 5f, MidPip = 45f + flexPulse * 4f, MidDip = 26f, MidSplay = -1f,
-                        RngMcp = 43f + flexPulse * 5f, RngPip = 48f + flexPulse * 4f, RngDip = 28f, RngSplay = 4f,
-                        PnkMcp = 48f + flexPulse * 4f, PnkPip = 52f + flexPulse * 3f, PnkDip = 30f, PnkSplay = 8f
+                        WristPitch = -8f + flexPulse * 3.0f, WristYaw = -3f,
+                        ThFlex1 = 12f + flexPulse * 3.5f, ThAdd1 = 22f + flexPulse * 2.5f, ThPro1 = 28f, ThFlex2 = 12f + flexPulse * 2.5f, ThFlex3 = 16f,
+                        IdxMcp = 38f + flexPulse * 6f, IdxPip = 52f + flexPulse * 5f, IdxDip = 32f, IdxSplay = -5f,
+                        MidMcp = 44f + flexPulse * 5f, MidPip = 58f + flexPulse * 4f, MidDip = 36f, MidSplay = -1f,
+                        RngMcp = 48f + flexPulse * 5f, RngPip = 62f + flexPulse * 4f, RngDip = 38f, RngSplay = 3f,
+                        PnkMcp = 52f + flexPulse * 4f, PnkPip = 66f + flexPulse * 3f, PnkDip = 40f, PnkSplay = 6f
+                    };
+                case MinhHandPose.PaperBrace:
+                    // Natural relaxed arched hand steadying clipboard margin (zero stiff mannequin splay!)
+                    return new PoseAngles
+                    {
+                        WristPitch = -14f, WristYaw = 3f,
+                        ThFlex1 = 4f, ThAdd1 = 4f, ThPro1 = 16f, ThFlex2 = 10f, ThFlex3 = 14f,
+                        IdxMcp = 22f, IdxPip = 26f + 4f * flexPulse, IdxDip = 16f, IdxSplay = -5f,
+                        MidMcp = 26f, MidPip = 30f + 4f * flexPulse, MidDip = 18f, MidSplay = -1f,
+                        RngMcp = 30f, RngPip = 34f + 3f * flexPulse, RngDip = 20f, RngSplay = 3f,
+                        PnkMcp = 34f, PnkPip = 38f + 3f * flexPulse, PnkDip = 22f, PnkSplay = 6f
                     };
                 case MinhHandPose.CounterBrace:
                     // Weight-bearing palm-heel brace on glazed ceramic counter lip:
@@ -145,45 +346,43 @@ namespace CTCC
                     return new PoseAngles
                     {
                         WristPitch = -34f - flexPulse * 4.5f, WristYaw = 5f,
-                        ThFlex1 = 8f + flexPulse * 4.0f, ThAdd1 = 6f, ThPro1 = 12f, ThFlex2 = 12f + flexPulse * 3.5f, ThFlex3 = 10f,
-                        IdxMcp = 14f + flexPulse * 6f, IdxPip = 20f + flexPulse * 5f, IdxDip = 14f, IdxSplay = -11f,
-                        MidMcp = 16f + flexPulse * 6f, MidPip = 22f + flexPulse * 5f, MidDip = 16f, MidSplay = -2f,
-                        RngMcp = 18f + flexPulse * 5f, RngPip = 24f + flexPulse * 4f, RngDip = 16f, RngSplay = 6f,
-                        PnkMcp = 21f + flexPulse * 5f, PnkPip = 26f + flexPulse * 4f, PnkDip = 18f, PnkSplay = 13f
+                        ThFlex1 = 8f + flexPulse * 4.0f, ThAdd1 = 6f, ThPro1 = 14f, ThFlex2 = 12f + flexPulse * 3.5f, ThFlex3 = 12f,
+                        IdxMcp = 4f, IdxPip = 10f + flexPulse * 4f, IdxDip = 8f, IdxSplay = -7f,
+                        MidMcp = 6f, MidPip = 12f + flexPulse * 4f, MidDip = 9f, MidSplay = -1f,
+                        RngMcp = 8f, RngPip = 14f + flexPulse * 4f, RngDip = 10f, RngSplay = 4f,
+                        PnkMcp = 10f, PnkPip = 16f + flexPulse * 4f, PnkDip = 11f, PnkSplay = 8f
                     };
                 case MinhHandPose.RelaxedLower:
                     return new PoseAngles
                     {
                         WristPitch = -6f, WristYaw = 0f,
-                        ThFlex1 = 8f, ThAdd1 = 8f, ThPro1 = 8f, ThFlex2 = 8f, ThFlex3 = 6f,
-                        IdxMcp = 20f, IdxPip = 22f, IdxDip = 12f, IdxSplay = -3f,
-                        MidMcp = 25f, MidPip = 27f, MidDip = 15f, MidSplay = 0f,
-                        RngMcp = 30f, RngPip = 32f, RngDip = 18f, RngSplay = 3f,
-                        PnkMcp = 35f, PnkPip = 37f, PnkDip = 20f, PnkSplay = 6f
+                        ThFlex1 = 10f, ThAdd1 = 12f, ThPro1 = 14f, ThFlex2 = 10f, ThFlex3 = 10f,
+                        IdxMcp = 22f, IdxPip = 26f, IdxDip = 14f, IdxSplay = -3f,
+                        MidMcp = 28f, MidPip = 32f, MidDip = 18f, MidSplay = 0f,
+                        RngMcp = 34f, RngPip = 38f, RngDip = 22f, RngSplay = 3f,
+                        PnkMcp = 40f, PnkPip = 44f, PnkDip = 24f, PnkSplay = 6f
                     };
                 case MinhHandPose.PhoneHold:
-                    // Natural one-handed grip for a 52x116mm bar phone held horizontally across the rear chassis:
-                    // Proximal phalanges stay flat behind the phone back (+Z) until clearing the outer left bezel,
-                    // then distal tips wrap softly around the left edge (0% LCD/keypad piercing!).
-                    // Thumb naturally opposes inward/forward over the front right bezel ready for ReachThumb() CCD.
+                    // True one-handed bar-phone wrap: palm cradles right rear chassis, 3 fingers span back & wrap snugly
+                    // around left bezel (PIP ~76-84 deg, DIP ~40-46 deg), pinky cups bottom chin, thumb arches freely over keypad!
                     return new PoseAngles
                     {
-                        WristPitch = -4f, WristYaw = 4f,
-                        ThFlex1 = 22f + flexPulse * 5f, ThAdd1 = 26f, ThPro1 = 36f, ThFlex2 = 14f + flexPulse * 7f, ThFlex3 = 10f + flexPulse * 6f,
-                        IdxMcp = 2f, IdxPip = 16f, IdxDip = 12f, IdxSplay = -3f,
-                        MidMcp = 10f, MidPip = 34f, MidDip = 26f, MidSplay = 0f,
-                        RngMcp = 14f, RngPip = 38f, RngDip = 28f, RngSplay = 3f,
-                        PnkMcp = 18f, PnkPip = 40f, PnkDip = 28f, PnkSplay = 7f
+                        WristPitch = -6f, WristYaw = 3f,
+                        ThFlex1 = 22f + flexPulse * 4f, ThAdd1 = 30f, ThPro1 = 42f, ThFlex2 = 16f + flexPulse * 6f, ThFlex3 = 24f + flexPulse * 8f,
+                        IdxMcp = 14f, IdxPip = 74f, IdxDip = 42f, IdxSplay = -6f,
+                        MidMcp = 16f, MidPip = 80f, MidDip = 44f, MidSplay = 0f,
+                        RngMcp = 20f, RngPip = 82f, RngDip = 46f, RngSplay = 3f,
+                        PnkMcp = 34f, PnkPip = 82f, PnkDip = 46f, PnkSplay = 9f
                     };
                 default: // PaperHold
                     return new PoseAngles
                     {
-                        WristPitch = -4f, WristYaw = -2f,
-                        ThFlex1 = 8f + flexPulse * 3f, ThAdd1 = 18f, ThPro1 = 16f, ThFlex2 = 10f + flexPulse * 2f, ThFlex3 = 6f,
-                        IdxMcp = 24f + flexPulse * 4f, IdxPip = 28f, IdxDip = 18f, IdxSplay = -5f,
-                        MidMcp = 32f, MidPip = 36f, MidDip = 22f, MidSplay = 0f,
-                        RngMcp = 44f, RngPip = 48f, RngDip = 28f, RngSplay = 4f,
-                        PnkMcp = 52f, PnkPip = 54f, PnkDip = 32f, PnkSplay = 7f
+                        WristPitch = -6f, WristYaw = -3f,
+                        ThFlex1 = 14f + flexPulse * 3f, ThAdd1 = 26f, ThPro1 = 34f, ThFlex2 = 12f + flexPulse * 2f, ThFlex3 = 12f,
+                        IdxMcp = 30f + flexPulse * 4f, IdxPip = 36f, IdxDip = 22f, IdxSplay = -5f,
+                        MidMcp = 36f + flexPulse * 3f, MidPip = 42f, MidDip = 26f, MidSplay = 0f,
+                        RngMcp = 48f, RngPip = 56f, RngDip = 34f, RngSplay = 4f,
+                        PnkMcp = 58f, PnkPip = 66f, PnkDip = 40f, PnkSplay = 7f
                     };
             }
         }
@@ -239,6 +438,7 @@ namespace CTCC
             if (Forearm != null) Forearm.localRotation = ForearmRest;
             if (ForearmTwist != null) ForearmTwist.localRotation = ForearmTwistRest;
             Hand.localRotation = HandRest;
+            var restPalm = Hand.rotation;
 
             // Self-calibrating chirality-invariant anatomical axes measured directly from live MPFB2 bones:
             //   palmFwd:           wrist -> middle MCP (points along fingers!)
@@ -271,7 +471,18 @@ namespace CTCC
                 Quaternion.AngleAxis(p.WristPitch, flexAxis) *
                 Quaternion.AngleAxis(p.WristYaw, pinkySplayAxis));
 
-            // Subtle living per-finger physiological cascade (zero lockstep robotic fingers!)
+            // Rotate the finger axes with the wrist. Splay at the MCP also rotates
+            // the hinge of the following joints, especially when the palm is planted.
+            Quaternion wristDelta = Hand.rotation * Quaternion.Inverse(restPalm);
+            PalmFwd = (wristDelta * palmFwd).normalized;
+            PalmUp = (wristDelta * palmUp).normalized;
+            RadialDir = (wristDelta * radialDir).normalized;
+            flexAxis = (wristDelta * flexAxis).normalized;
+            pinkySplayAxis = (wristDelta * pinkySplayAxis).normalized;
+            thumbPronateAxis = (wristDelta * thumbPronateAxis).normalized;
+            FlexAxis = flexAxis;
+            SplayAxis = pinkySplayAxis;
+            ThumbPronateAxis = thumbPronateAxis;
             float stgAmp = fingerStaggerPhase > 0.0001f ? 1.85f : 0f;
             float stgTh = stgAmp * 0.65f * Mathf.Sin(fingerStaggerPhase * 1.35f);
             float stgId = stgAmp * Mathf.Sin(fingerStaggerPhase * 1.70f);
@@ -288,53 +499,20 @@ namespace CTCC
         }
 
         /// <summary>
-        /// DEC-V49-DIEGETIC-INTERACT-01 — damped CCD thumb reach. Call AFTER ApplyPose/ApplyBlendedPose each frame.
-        /// Bends Thumb1..3 so the thumb pad lands on <paramref name="worldTarget"/>; every joint is clamped to an
-        /// anatomical swing budget around the pose it was in, then blended with <paramref name="weight"/>.
-        /// Returns the achieved pad-to-target distance in metres (world space) so callers can gate press feedback.
+        /// Oppose the thumb after posing the palm. Returns the actual residual in metres.
         /// </summary>
-        public float ReachThumb(Vector3 worldTarget, float weight, int iterations = 7)
+        public float ReachThumb(Vector3 worldTarget, float weight)
         {
             Transform t1 = Thumb[0], t2 = Thumb[1], t3 = Thumb[2];
             if (!IsValid || t1 == null || t2 == null || t3 == null) return float.MaxValue;
             weight = Mathf.Clamp01(weight);
             if (weight <= 0.001f) return float.MaxValue;
 
-            Quaternion pre1 = t1.localRotation, pre2 = t2.localRotation, pre3 = t3.localRotation;
-            Vector3 seg = t3.position - t2.position;
-            Vector3 tipLocal = t3.InverseTransformPoint(t3.position + seg * 0.78f);
-            Vector3 Tip() => t3.TransformPoint(tipLocal);
-
-            // Max swing (deg) each joint may deviate from its posed rotation: CMC, MCP, IP.
-            const float limit1 = 38f, limit2 = 52f, limit3 = 46f;
-            for (int it = 0; it < iterations; it++)
-            {
-                RotateTowardTarget(t3, pre3, limit3, Tip(), worldTarget);
-                RotateTowardTarget(t2, pre2, limit2, Tip(), worldTarget);
-                RotateTowardTarget(t1, pre1, limit1, Tip(), worldTarget);
-            }
-
-            float residual = Vector3.Distance(Tip(), worldTarget);
-            if (weight < 0.999f)
-            {
-                t1.localRotation = Quaternion.Slerp(pre1, t1.localRotation, weight);
-                t2.localRotation = Quaternion.Slerp(pre2, t2.localRotation, weight);
-                t3.localRotation = Quaternion.Slerp(pre3, t3.localRotation, weight);
-            }
-            return residual;
-        }
-
-        private static void RotateTowardTarget(Transform bone, Quaternion posedLocal, float limitDeg, Vector3 tip, Vector3 target)
-        {
-            Vector3 toTip = tip - bone.position;
-            Vector3 toTarget = target - bone.position;
-            if (toTip.sqrMagnitude < 1e-8f || toTarget.sqrMagnitude < 1e-8f) return;
-            Quaternion delta = Quaternion.FromToRotation(toTip, toTarget);
-            // soften each CCD step (stable, no popping) before the anatomical clamp
-            delta = Quaternion.Slerp(Quaternion.identity, delta, 0.65f);
-            Quaternion p = bone.parent != null ? bone.parent.rotation : Quaternion.identity;
-            Quaternion desiredLocal = Quaternion.Inverse(p) * delta * p * bone.localRotation;
-            bone.localRotation = Quaternion.RotateTowards(posedLocal, desiredLocal, limitDeg);
+            // Use a stable bend plane on the thumb side, including near full extension.
+            Vector3 pole = (t1.position - Hand.position).normalized +
+                (Index[0].position - Pinky[0].position).normalized * .45f;
+            WrapThumb(worldTarget, Vector3.zero, pole, weight, ipCurlDeg: 22f, limitDeg: 84f);
+            return Vector3.Distance(Pad(0), worldTarget);
         }
 
         private void PoseThumb(Vector3 flexAxis, Vector3 pinkySplayAxis, Vector3 thumbPronateAxis,
@@ -358,11 +536,15 @@ namespace CTCC
         {
             if (chain[0] != null)
                 ApplyWorldDelta(chain[0], rest[0], Quaternion.AngleAxis(splayYaw, pinkySplayAxis) * Quaternion.AngleAxis(mcpFlex, flexAxis));
+            flexAxis = Quaternion.AngleAxis(splayYaw, pinkySplayAxis) * flexAxis;
             if (chain[1] != null)
                 ApplyWorldDelta(chain[1], rest[1], Quaternion.AngleAxis(pipFlex, flexAxis));
             if (chain[2] != null)
                 ApplyWorldDelta(chain[2], rest[2], Quaternion.AngleAxis(dipFlex, flexAxis));
         }
+
+        internal static void ApplyWorldDeltaDirect(Transform bone, Quaternion restLocal, Quaternion worldDelta) =>
+            ApplyWorldDelta(bone, restLocal, worldDelta);
 
         private static void ApplyWorldDelta(Transform bone, Quaternion restLocal, Quaternion worldDelta)
         {
@@ -391,7 +573,7 @@ namespace CTCC
     /// - Somatic AS-05 firewall hand tremor when refuting "0" (100% zeroed in ReducedMotion)
     /// - Smooth peek lowering during [RMB]/[V] live Room 101 glance & post-stamp consequence witnessing
     /// </summary>
-    public sealed class MinhSigningHandController : MonoBehaviour
+    public sealed partial class MinhSigningHandController : MonoBehaviour
     {
         public enum ActionMode
         {
@@ -515,20 +697,21 @@ namespace CTCC
             foreach (var col in stampInstance.GetComponentsInChildren<Collider>(true)) Destroy(col);
             stampRenderers = stampInstance.GetComponentsInChildren<Renderer>(true);
 
-            // Default calm standby near lower-right edge of clipped sheet (keeps ALL 5 wooden tool tray slots 100% clear!)
+            // Initial pose for the CH06 comparison. SetDeskMode positions both hands at reception.
             currentContactLocal = new Vector3(0.185f, -0.025f, -0.002f);
             targetContactLocal = currentContactLocal;
             ApplyToolAppearance(SigningTool.BluePen);
             ApplyRigPoseNow(flexPulse: 0f);
-            ContinueJacketToElbow(handInstance, handRig, new Vector3(.30f, -.46f, -.84f), ref jacketExtension);
+            ContinueJacketToElbow(handInstance, handRig, surfaceRoot.TransformDirection(.30f, -.46f, -.84f), ref jacketExtension);
             if (leftHandInstance != null && leftHandRig != null && leftHandRig.IsValid)
-                ContinueJacketToElbow(leftHandInstance, leftHandRig, new Vector3(-.30f, -.46f, -.84f), ref leftJacketExtension);
+                ContinueJacketToElbow(leftHandInstance, leftHandRig, surfaceRoot.TransformDirection(-.30f, -.46f, -.84f), ref leftJacketExtension);
         }
 
         // The imported FP mesh ends at the elbow. When the pen follows the top
         // of a page the cut edge can enter the frame. Match its actual cloth
         // ring once, then turn the upper sleeve back towards the shoulder.
-        private void ContinueJacketToElbow(GameObject instance, MinhHandRig rig, Vector3 shoulderDirLocal, ref Mesh outMesh)
+        internal static void ContinueJacketToElbow(GameObject instance, MinhHandRig rig, Vector3 shoulderWorld, ref Mesh outMesh,
+            float length = .62f)
         {
             if (instance == null || rig?.Forearm == null || rig.Hand == null || outMesh != null) return;
             Transform root = instance.transform;
@@ -575,12 +758,12 @@ namespace CTCC
                 var uv = new Vector2[points.Length];
                 var triangles = new int[bands * rim.Count * 6];
                 int t = 0;
-                Vector3 shoulder = root.InverseTransformDirection(surfaceRoot.TransformDirection(shoulderDirLocal)).normalized;
+                Vector3 shoulder = root.InverseTransformDirection(shoulderWorld).normalized;
                 for (int row = 0; row <= bands; ++row)
                 {
                     float s = row / (float)bands;
                     Vector3 tangent = Vector3.Lerp(axis, shoulder, s).normalized;
-                    Vector3 mid = center + .62f * (axis * s + .5f * s * s * (shoulder - axis));
+                    Vector3 mid = center + length * (axis * s + .5f * s * s * (shoulder - axis));
                     Quaternion bend = Quaternion.FromToRotation(axis, tangent);
                     float bulge = 1f + .17f * Mathf.SmoothStep(0f, 1f, s * 3f) + .045f * Mathf.Sin(row * 2.4f);
                     for (int j = 0; j < stride; ++j)
@@ -617,7 +800,7 @@ namespace CTCC
 
         public void SetTool(SigningTool tool)
         {
-            if (activeTool == tool) return;
+            if (atDesk || activeTool == tool) return;
             activeTool = tool;
             ApplyToolAppearance(tool);
             if (!captureLocked && mode is (ActionMode.HoverPen or ActionMode.HoverStamp))
@@ -714,11 +897,17 @@ namespace CTCC
             if (!IsMounted || captureLocked) return;
             activeZoneUv = signZoneUv;
             activeOnSlip = false;
+            if (mode != ActionMode.ManualSign)
+            {
+                DiegeticInkGraphic.SampleSignatureAt(progress01, out var first, out _);
+                prevContactLocal = UvToSurfaceLocal(signZoneUv.min + Vector2.Scale(first, signZoneUv.size), false);
+                smoothedStrokePronation = 0f;
+            }
             manualSignProgress = Mathf.Clamp01(progress01);
             manualSignPressing = pressing;
             mode = ActionMode.ManualSign;
             stampSwapBlend = 0f;
-            if (activeTool != SigningTool.BluePen)
+            if (!atDesk && activeTool != SigningTool.BluePen)
             {
                 activeTool = SigningTool.BluePen;
                 ApplyToolAppearance(activeTool);
@@ -728,6 +917,7 @@ namespace CTCC
                 signatureInkProgress = manualSignProgress;
                 signatureInkDirty = true;
             }
+            if (atDesk) TickCounter(0);
             UpdateToolVisibility();
         }
 
@@ -875,6 +1065,7 @@ namespace CTCC
         public void Tick(float dt)
         {
             if (!IsMounted || surfaceRoot == null || !surfaceRoot.gameObject.activeInHierarchy) return;
+            if (atDesk) { TickCounter(dt); return; }
             if (captureLocked)
             {
                 EvaluateActionFrame(captureProgress, immediate: true);
@@ -956,7 +1147,7 @@ namespace CTCC
             {
                 case ActionMode.CircleZero:
                 {
-                    var oval = DiegeticInkGraphic.BuildHandDrawnOval(28);
+                    var oval = OvalPath;
                     Vector2 uvLocal = DiegeticInkGraphic.SamplePolyline(oval, prog);
                     Vector2 uv = new(activeZoneUv.x + uvLocal.x * activeZoneUv.width, activeZoneUv.y + uvLocal.y * activeZoneUv.height);
                     currentContactLocal = UvToSurfaceLocal(uv, onSlip: false);
@@ -980,7 +1171,7 @@ namespace CTCC
                 }
                 case ActionMode.BoxMark:
                 {
-                    Vector2 uvLocal = DiegeticInkGraphic.SamplePolyline(DiegeticInkGraphic.BuildHandDrawnBox(), prog);
+                    Vector2 uvLocal = DiegeticInkGraphic.SamplePolyline(BoxPath, prog);
                     Vector2 uv = new(activeZoneUv.x + uvLocal.x * activeZoneUv.width, activeZoneUv.y + uvLocal.y * activeZoneUv.height);
                     currentContactLocal = UvToSurfaceLocal(uv, activeOnSlip);
                     float edgeLift = prog < 0.08f ? (1f - prog / 0.08f) : (prog > 0.92f ? (prog - 0.92f) / 0.08f : 0f);
@@ -1041,12 +1232,13 @@ namespace CTCC
         {
             Transform q = onSlip && slipQuad != null ? slipQuad : f101Quad;
             if (q == null || surfaceRoot == null) return Vector3.zero;
-            Vector3 worldPt = q.TransformPoint(new Vector3(uv.x - 0.5f, uv.y - 0.5f, -0.0015f));
+            Vector3 worldPt = q.TransformPoint(new Vector3(uv.x - .5f, uv.y - .5f, atDesk ? 0f : -.0015f));
             return surfaceRoot.InverseTransformPoint(worldPt);
         }
 
         private void UpdateToolVisibility()
         {
+            if (atDesk) return;
             bool useStamp = stampSwapBlend > 0.5f;
             if (penInstance != null && penInstance.activeSelf == useStamp)
                 penInstance.SetActive(!useStamp);
@@ -1057,6 +1249,8 @@ namespace CTCC
         private void ApplyRigPoseNow(float flexPulse)
         {
             if (!IsMounted || surfaceRoot == null) return;
+
+            if (atDesk) { PoseDeskTool(currentContactLocal + Vector3.back * currentLift, PenRotation, flexPulse); return; }
 
             // Paper outward normal toward Minh's eyes is -surfaceRoot.forward (-Z local on worldRoot!).
             Vector3 localOut = Vector3.back; // -Z local points toward Minh's eyes
@@ -1082,8 +1276,9 @@ namespace CTCC
             // Velocity-coupled forearm pronation during cursive strokes / circling / stamping!
             Vector3 delta = currentContactLocal - prevContactLocal;
             prevContactLocal = currentContactLocal;
-            float targetPron = reducedMotion || captureLocked ? 0f : Mathf.Clamp(-delta.x * 1650f, -13f, 13f);
-            smoothedStrokePronation = Mathf.Lerp(smoothedStrokePronation, targetPron, 0.28f);
+            float targetPron = reducedMotion || captureLocked ? 0f : Mathf.Clamp(-delta.x * 27.5f / Mathf.Max(Time.deltaTime, .001f), -13f, 13f);
+            smoothedStrokePronation = reducedMotion || captureLocked ? 0f :
+                Mathf.Lerp(smoothedStrokePronation, targetPron, 1f - Mathf.Exp(-19.7f * Time.deltaTime));
             float stagger = reducedMotion || captureLocked ? 0f : idlePhase;
 
             bool useStamp = stampSwapBlend > 0.5f;
@@ -1106,7 +1301,7 @@ namespace CTCC
                 handInstance.transform.localPosition = wristLocal;
                 handInstance.transform.localRotation = handBasis * Quaternion.Euler(0f, 180f, 0f);
                 handRig.ApplyPose(MinhHandPose.TripodPen, flexPulse, smoothedStrokePronation, stagger);
-                SeatWritingGrip(gripPt);
+                SeatWritingGrip(gripPt, barrelDir);
             }
             else
             {
@@ -1150,29 +1345,25 @@ namespace CTCC
                 leftHandInstance.transform.localPosition = leftWrist;
                 leftHandInstance.transform.localRotation = leftRot;
                 float leftPulse = (reducedMotion || captureLocked ? 0f : Mathf.Sin(idlePhase * 2.1f + 0.7f) * 0.08f) + somaticTremor01 * 0.35f;
-                leftHandRig.ApplyPose(MinhHandPose.LedgerGrip, leftPulse, -8f - somaticTremor01 * 4f, stagger + 0.35f);
+                leftHandRig.ApplyPose(MinhHandPose.LedgerGrip, leftPulse, -8f - somaticTremor01 * 4f, reducedMotion || captureLocked ? 0 : stagger + 0.35f);
             }
         }
 
         // Pose first, then locate the barrel between the moving finger pads. A fixed
         // wrist offset let the nib part company with the grip during pronation.
-        private void SeatWritingGrip(Vector3 gripLocal)
+        private void SeatWritingGrip(Vector3 gripLocal, Vector3 barrelDir)
         {
-            var index = handRig.Index;
-            var thumb = handRig.Thumb;
-            if (!index[1] || !index[2] || !thumb[0] || !thumb[2]) return;
-            Vector3 pad = index[2].position + (index[2].position - index[1].position) * .48f;
-            Vector3 across = surfaceRoot.TransformDirection(new Vector3(.50f, -.79f, -.34f).normalized);
-            Vector3 pinch = pad + across * .0095f;
-            Vector3 desired = pinch + across * .0105f;
-            Vector3 thumbAxis = thumb[2].position - thumb[0].position;
-            Vector3 delta = desired - thumb[0].position;
-            if (thumbAxis.sqrMagnitude > .00001f && delta.sqrMagnitude > .00001f)
-            {
-                var opposition = Quaternion.FromToRotation(thumbAxis, delta);
-                thumb[0].rotation = Quaternion.RotateTowards(Quaternion.identity, opposition, 42f) * thumb[0].rotation;
-            }
-            handInstance.transform.position += surfaceRoot.TransformPoint(gripLocal) - pinch;
+            if (!handRig.IsValid) return;
+            var center = surfaceRoot.TransformPoint(gripLocal);
+            var shaft = surfaceRoot.TransformDirection(barrelDir);
+            var across = Vector3.ProjectOnPlane(surfaceRoot.TransformDirection(.50f, -.79f, -.34f), shaft).normalized;
+            var support = Vector3.Cross(shaft, across).normalized;
+            if (Vector3.Dot(support, handRig.Middle[0].position - center) < 0) support = -support;
+            Vector3 indexGoal = center - across * .0095f;
+            handRig.Root.position += indexGoal - handRig.Pad(1);
+            handRig.Wrap(1, indexGoal, -across, 1f, 16f, padPitchBiasDeg: 8f);
+            handRig.WrapThumb(center + across * .0095f + shaft * .006f, across, -surfaceRoot.up + across * 0.4f, 1f, ipCurlDeg: 22f, limitDeg: 92f);
+            handRig.Wrap(2, center + support * .011f + shaft * .010f, support, 1f, 14f, padPitchBiasDeg: 6f);
         }
 
         private void OnDestroy()

@@ -1439,13 +1439,13 @@ namespace CTCC
                     return "Phía sau rèm có dấu vết một vị trí giường thứ tư từng được dùng. Giấy tờ bàn giao của vị trí này ở đâu?";
                 if (hasB)
                     return "Thẻ AS-05B của giường 4 còn trống ô ký nhận. Hiện trường sau rèm có dấu vết gì khớp với tấm thẻ này không?";
-                return "Lan nhờ kiểm tra phòng 101 trước khi ký con số 0 trên phiếu bàn giao F101.";
+                return "Lan nhờ kiểm phòng 101. Phiếu bàn giao ở đầu quầy trực, cạnh hộp mực đỏ.";
             }
 
             if (!state.Happened("CH01-T08"))
             {
                 string decisionLine = DecisionReflectionLine(state.f101.current);
-                return decisionLine + "\nChữ ký vừa làm không gian phòng 101 đổi khác. Cần quay lại quầy tiếp nhận kiểm tra.";
+                return decisionLine + "\nTìm Lan cạnh cuốn sổ dưới ô kính. Có thể trở lại phòng 101 xem điều gì đã đổi.";
             }
 
             if (!state.Happened("CH01-T09"))

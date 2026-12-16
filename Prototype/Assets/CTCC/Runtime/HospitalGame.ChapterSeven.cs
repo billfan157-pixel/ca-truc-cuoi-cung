@@ -393,7 +393,6 @@ namespace CTCC
             SaveCheckpoint(() => ChapterSeven.PickupSymbolicKeyAndOpenG07Async(transaction, player.Feet), () =>
             {
                 scene?.atmosphere?.From("doorLatch", new Vector3(14.5f, -2.1f, 42.0f), 0.95f);
-                ui.Caption("CH07-D31 (im lặng): Chốt sắt cánh cửa Khu C hạ xuống. Lối vào phòng 12 giường LOC12 đã mở rộng.", 6.0f, true);
                 ui.Toast("CỔNG G07 ĐÃ MỞ · KHU C (LOC12)",
                     "Cánh cửa cách ly Khu C đã mở vật lý. Bước vào bên trong để bắt đầu Chương 08.", 6.5f);
                 CloseModal();

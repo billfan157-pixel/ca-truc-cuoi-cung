@@ -27,8 +27,8 @@ namespace CTCC.Editor
             // Authentic Vietnamese smooth-troweled limewash & oil-painted wainscot upgraded to world-space CTCC/HospitalSurface!
             HospitalSurf("PlasterR", "PlasterR", bump: 0.34f, ao: 0.84f, macro: 0.28f, macroScale: 0.24f, risingDamp: 0.18f, ceilGrime: 0.30f, floorWear: 0f, microGrain: 0.13f);
             HospitalSurf("PlasterB", "PlasterB", bump: 0.24f, ao: 0.72f, macro: 0.15f, macroScale: 0.22f, risingDamp: 0.09f, ceilGrime: 0.12f, floorWear: 0f, microGrain: 0.09f);
-            HospitalSurf("DadoR", "DadoR", bump: 0.34f, ao: 0.82f, macro: 0.26f, macroScale: 0.26f, risingDamp: 0.38f, ceilGrime: 0.10f, floorWear: 0f, microGrain: 0.10f);
-            HospitalSurf("DadoB", "DadoB", bump: 0.22f, ao: 0.70f, macro: 0.13f, macroScale: 0.24f, risingDamp: 0.11f, ceilGrime: 0.04f, floorWear: 0f, microGrain: 0.07f);
+            HospitalSurf("DadoR", "DadoR", bump: 0.22f, ao: 0.80f, macro: 0.24f, macroScale: 0.26f, risingDamp: 0.36f, ceilGrime: 0.10f, floorWear: 0f, microGrain: 0.05f);
+            HospitalSurf("DadoB", "DadoB", bump: 0.16f, ao: 0.68f, macro: 0.12f, macroScale: 0.24f, risingDamp: 0.10f, ceilGrime: 0.04f, floorWear: 0f, microGrain: 0.04f);
             HospitalSurf("FloorR", "FloorR", bump: 0.72f, ao: 0.88f, macro: 0.24f, macroScale: 0.28f, risingDamp: 0f, ceilGrime: 0f, floorWear: 0.24f, microGrain: 0.09f, tileCells: 8f);
             HospitalSurf("FloorB", "FloorB", bump: 0.56f, ao: 0.78f, macro: 0.14f, macroScale: 0.26f, risingDamp: 0f, ceilGrime: 0f, floorWear: 0.17f, microGrain: 0.06f, tileCells: 8f);
             if (art && multiScene) PrepareChapterOneDetailMaterials();
@@ -49,6 +49,7 @@ namespace CTCC.Editor
 
             Lit("Steel", 1f, 1f, 1f, maps: "Steel", bump: 0.42f, ao: 0.75f);
             Lit("Brass", 0.76f, 0.61f, 0.34f, maps: "Steel", tint: true, bump: 0.35f, ao: 0.72f);
+            Lit("InlaidBrass", 0.72f, 0.59f, 0.34f, metal: 0.54f, smooth: 0.40f);
             Lit("Rubber", 0.085f, 0.090f, 0.085f, smooth: 0.28f);
 
             Lit("Cotton", 1f, 1f, 1f, maps: "Cotton", bump: 0.58f, ao: 0.82f);
@@ -96,7 +97,8 @@ namespace CTCC.Editor
             Lit("TerrazzoBench", 1f, 1f, 1f, maps: "TerrazzoBench", bump: 0.38f, ao: 0.76f);
             Lit("MotorbikePaint", 0.24f, 0.055f, 0.068f, metal: 0.48f, smooth: 0.78f);
             Lit("AmbulanceWhite", 0.84f, 0.85f, 0.82f, metal: 0.14f, smooth: 0.62f);
-            Lit("HazardYellow", 0.85f, 0.68f, 0.14f, metal: 0.08f, smooth: 0.48f);
+            // Weathered matte concrete safety paint (kills glossy plastic specular on K-D canopy crash bases & curbs!)
+            Lit("HazardYellow", 0.78f, 0.60f, 0.15f, maps: "ExteriorConcreteR", tint: true, bump: 0.34f, ao: 0.78f);
 
             // Campus Exterior Window Backing (R 2012 dark moonlit reflective glass <-> B 2005 operational warm-green fluorescent glow!)
             Lit("WindowDarkR", 0.055f, 0.085f, 0.105f, metal: 0.18f, smooth: 0.82f);
@@ -259,6 +261,15 @@ namespace CTCC.Editor
             CloseUpHeroAtlasMat("LOC02_CounterBody", hasR: true, microProfile: 0, microStrength: 0.40f, microScale: 62f, bump: 0.84f, ao: 0.94f);
             CloseUpHeroAtlasMat("LOC02_Partition", hasR: true, microProfile: 0, microStrength: 0.38f, microScale: 64f, bump: 0.82f, ao: 0.92f);
             CloseUpHeroAtlasMat("LOC02_Notices", hasR: true, microProfile: 4, microStrength: 0.28f, microScale: 84f, bump: 0.30f, ao: 0.72f, inkSpec: 0.16f);
+            // Warm aged bond tint prevents direct close-range flashlight from clipping notice lettering to flat white
+            foreach (string nk in new[] { "LOC02_NoticesB", "LOC02_NoticesR" })
+            {
+                if (materials.TryGetValue(nk, out var nm) && nm != null)
+                {
+                    nm.SetColor("_BaseColor", nk.EndsWith("R") ? new Color(0.82f, 0.80f, 0.75f, 1f) : new Color(0.86f, 0.84f, 0.79f, 1f));
+                    EditorUtility.SetDirty(nm);
+                }
+            }
             CloseUpHeroAtlasMat("LOC02_DeskProps", hasR: true, microProfile: 2, microStrength: 0.34f, microScale: 78f, bump: 0.76f, ao: 0.92f);
             CloseUpHeroAtlasMat("LOC02_DutyChair", hasR: true, microProfile: 0, microStrength: 0.34f, microScale: 60f, bump: 0.80f, ao: 0.90f);
             HeroAtlasMat("LOC02_FileRack", hasR: true, bump: 0.78f, ao: 0.92f);
@@ -960,6 +971,81 @@ namespace CTCC.Editor
                     EditorUtility.SetDirty(inspectLit);
                     world.inspectPaperTemplate = inspectLit;
                 }
+
+                // Upgraded Real-Life 3D Envelope & Contained Objects CloseUpHeroPBR Materials (CTCC_PROP_EnvelopeInteractive & CTCC_PROP_WingCKey)
+                void EnvHeroMat(string key, string baseTex, string normTex, string maskTex, Color tint,
+                    int profile = 4, float metal = 0f, float smooth = 0.08f, float bump = 0.58f, float inkSpec = 0.18f, float microStr = 0.30f)
+                {
+                    var sh = closeUpShader ?? Shader.Find("Universal Render Pipeline/Lit");
+                    var m = MaterialAsset(key, sh);
+                    m.SetColor("_BaseColor", tint);
+                    if (!string.IsNullOrEmpty(baseTex)) m.SetTexture("_BaseMap", Tex(baseTex));
+                    if (!string.IsNullOrEmpty(normTex) && File.Exists(Maps + normTex + ".png"))
+                    {
+                        m.SetTexture("_BumpMap", Tex(normTex));
+                        m.SetFloat("_BumpScale", bump);
+                        m.EnableKeyword("_NORMALMAP");
+                    }
+                    else
+                    {
+                        m.SetFloat("_BumpScale", 0f);
+                    }
+                    bool hasMask = !string.IsNullOrEmpty(maskTex) && File.Exists(Maps + maskTex + ".png");
+                    if (hasMask)
+                    {
+                        m.SetTexture("_MetallicGlossMap", Tex(maskTex));
+                        m.SetFloat("_Metallic", 1.0f);
+                        m.SetFloat("_Smoothness", 1.0f);
+                        m.SetFloat("_OcclusionStrength", 0.82f);
+                    }
+                    else
+                    {
+                        m.SetFloat("_Metallic", metal);
+                        m.SetFloat("_Smoothness", smooth);
+                        m.SetFloat("_OcclusionStrength", 0.65f);
+                    }
+                    m.SetFloat("_Cull", 2f);
+                    if (sh == closeUpShader)
+                    {
+                        m.SetFloat("_MicroProfile", profile);
+                        m.SetFloat("_MicroStrength", microStr);
+                        m.SetFloat("_MicroScale", profile == 3 ? 72f : 90f);
+                        m.SetFloat("_MicroFadeStart", 0.90f);
+                        m.SetFloat("_MicroFadeEnd", 2.20f);
+                        m.SetFloat("_CavityStrength", 0.12f);
+                        m.SetFloat("_InkSpecBoost", inkSpec);
+                    }
+                    EditorUtility.SetDirty(m);
+                }
+
+                EnvHeroMat("EnvKraftFront", "Doc_BayEnvelopeFront", "Doc_BayEnvelopeFront_Normal", "Doc_BayEnvelopeFront_Mask",
+                    new Color(0.88f, 0.87f, 0.84f, 1f), profile: 4, bump: 0.62f, inkSpec: 0.20f, microStr: 0.34f);
+                EnvHeroMat("EnvKraftBack", "Doc_BayEnvelopeBack", "Doc_BayEnvelopeBack_Normal", "Doc_BayEnvelopeBack_Mask",
+                    new Color(0.88f, 0.87f, 0.84f, 1f), profile: 4, bump: 0.66f, inkSpec: 0.14f, microStr: 0.34f);
+                EnvHeroMat("EnvKraftFlapOuter", "Doc_BayEnvelopeFlap", "Doc_BayEnvelopeFlap_Normal", "Doc_BayEnvelopeFlap_Mask",
+                    new Color(0.88f, 0.87f, 0.84f, 1f), profile: 4, bump: 0.62f, inkSpec: 0.12f, microStr: 0.34f);
+                EnvHeroMat("EnvKraftFlapInner", "Doc_BayEnvelopeFlapInner", "Doc_BayEnvelopeFlapInner_Normal", "Doc_BayEnvelopeFlapInner_Mask",
+                    new Color(0.90f, 0.89f, 0.85f, 1f), profile: 4, bump: 0.56f, inkSpec: 0.18f, microStr: 0.32f);
+                EnvHeroMat("EnvKraftInterior", null, null, null,
+                    new Color(0.32f, 0.25f, 0.18f, 1f), profile: 4, metal: 0f, smooth: 0.05f, bump: 0f, inkSpec: 0f, microStr: 0.28f);
+                EnvHeroMat("EnvClaspButton", null, null, null,
+                    new Color(0.46f, 0.13f, 0.12f, 1f), profile: 4, metal: 0f, smooth: 0.14f, bump: 0f, inkSpec: 0f, microStr: 0.34f);
+                EnvHeroMat("EnvBrassHardware", null, null, null,
+                    new Color(0.76f, 0.61f, 0.32f, 1f), profile: 3, metal: 0.86f, smooth: 0.58f, bump: 0f, inkSpec: 0f, microStr: 0.26f);
+                EnvHeroMat("EnvClaspTwine", null, null, null,
+                    new Color(0.84f, 0.79f, 0.68f, 1f), profile: 4, metal: 0f, smooth: 0.06f, bump: 0f, inkSpec: 0f, microStr: 0.36f);
+                EnvHeroMat("EnvIronKey", null, "MetalOld_Normal", null,
+                    new Color(0.30f, 0.31f, 0.33f, 1f), profile: 3, metal: 0.88f, smooth: 0.46f, bump: 0.44f, inkSpec: 0f, microStr: 0.32f);
+                EnvHeroMat("EnvDocBayNote", "Doc_BayNote", "Doc_BayNote_Normal", null,
+                    new Color(0.84f, 0.83f, 0.79f, 1f), profile: 4, metal: 0f, smooth: 0.06f, bump: 0.52f, inkSpec: 0.20f, microStr: 0.28f);
+                EnvHeroMat("EnvDocLanLetter", "Doc_LanLetter2005", "Doc_LanLetter2005_Normal", null,
+                    new Color(0.84f, 0.83f, 0.79f, 1f), profile: 4, metal: 0f, smooth: 0.06f, bump: 0.52f, inkSpec: 0.20f, microStr: 0.28f);
+                EnvHeroMat("EnvDocNewspaper", "Doc_Newspaper2005", "Doc_Newspaper2005_Normal", null,
+                    new Color(0.82f, 0.80f, 0.75f, 1f), profile: 4, metal: 0f, smooth: 0.04f, bump: 0.56f, inkSpec: 0.12f, microStr: 0.34f);
+                EnvHeroMat("EnvDocKeyCTagFront", "Doc_KeyCTag", "Doc_KeyCTag_Normal", "Doc_KeyCTag_Mask",
+                    new Color(0.88f, 0.86f, 0.81f, 1f), profile: 4, bump: 0.52f, inkSpec: 0.20f, microStr: 0.30f);
+                EnvHeroMat("EnvDocKeyCTagBack", "Doc_KeyCTag_Back", "Doc_KeyCTag_Normal", null,
+                    new Color(0.86f, 0.84f, 0.79f, 1f), profile: 4, metal: 0f, smooth: 0.08f, bump: 0.42f, inkSpec: 0.12f, microStr: 0.30f);
             }
         }
 
@@ -1055,7 +1141,7 @@ namespace CTCC.Editor
                                           fileName.StartsWith("CH01_WetEntryTracks", StringComparison.Ordinal) ||
                                           fileName.StartsWith("CH01_RustBracketDrip", StringComparison.Ordinal) ||
                                           fileName.StartsWith("CH01_CeilingLeakStain", StringComparison.Ordinal);
-                bool clampedAtlas = leafOrHairAlpha || textBearing || family is "Interior" or "LanSkin" or "AnSkin" or "GatekeeperSkin" or "MinhHandSkin" or "MinhSleeve"
+                bool clampedAtlas = leafOrHairAlpha || textBearing || family is "Doc" or "Interior" or "LanSkin" or "AnSkin" or "GatekeeperSkin" or "MinhHandSkin" or "MinhSleeve"
                     or "LanEye" or "GatekeeperEye" or "LanTeeth" or "LanTongue" or "LanBadge" or "LanHair" or "AnHair"
                     or "GatekeeperHair" or "HairCards" or "LanEyebrow" or "LanEyelash" or "ObscuredFace"
                     or "ObsCard" or "F101" or "LOC01" or "LOC02" or "LOC03" or "LOC04" or "LOC08" or "HALL" or "STAFF" or "CAMPUS"
@@ -1063,7 +1149,7 @@ namespace CTCC.Editor
                     or "FallenLeaves" or "MossDamp" or "RainSplashParticle" or "RoadCrosswalkMark" or "PlasterPeel" or "FloorScuffGrime"
                     or "B1FireSoot" or "DrainStain" || chapterDetailDecal;
                 bool heroAtlas = family is "LOC01" or "LOC02" or "LOC03" or "LOC04" or "LOC08" or "HALL" or "STAFF" or "CAMPUS" or "CAMPUS2" or "B1" or "UPPER";
-                bool noStreamCloseupHero = textBearing || path.Contains("LOC01_Mailbox") || path.Contains("LOC01_Gatehouse")
+                bool noStreamCloseupHero = textBearing || path.Contains("Doc_") || path.Contains("LOC01_Mailbox") || path.Contains("LOC01_Gatehouse")
                     || path.Contains("LOC01_GateArch")
                     || path.Contains("LOC01_Motorbike") || path.Contains("LOC01_KAGroundPrints")
                     || path.Contains("LOC01_TerrazzoBench") || path.Contains("LOC01_UtilityPole")
@@ -1349,6 +1435,7 @@ namespace CTCC.Editor
             mat.SetFloat("_MacroBreakup", macro);
             mat.SetFloat("_RippleStrength", ripple);
             mat.SetVector("_CanopyDryBox", new Vector4(1.65f, 6.35f, -10.95f, -7.80f));
+            mat.SetVector("_CanopyDryBox2", new Vector4(43.0f, 49.45f, 16.05f, 28.95f));
             EditorUtility.SetDirty(mat);
             return mat;
         }
@@ -2031,8 +2118,10 @@ namespace CTCC.Editor
                         if (bed.id == "1")
                         {
                             // Active 2005 operational IV stand & fresh sterile care tray appear ONLY in Layer B (cleared in abandoned 2012 R!)
-                            var iv1 = PlaceBlenderModel("CTCC_PROP_IVStand", report, p + new Vector3(-0.68f, 0f, 0.35f), 25f, pairRB: false);
+                            var iv1Pos = p + new Vector3(-0.68f, 0f, 0.35f);
+                            var iv1 = PlaceBlenderModel("CTCC_PROP_IVStand", report, iv1Pos, 25f, pairRB: false);
                             staticArchitecture.Add(iv1);
+                            Decal("IVStand1_AO", "BedContact", iv1Pos + new Vector3(0f, 0.01f, 0f), Vector3.up, 0.66f, 0.66f, 0.16f, report, 0.58f);
                             var mat1 = PlaceBlenderModel("CTCC_PROP_WashbasinAndMat", permanent, p + new Vector3(0.05f, 0f, -0.15f), 12f, pairRB: true, castShadows: false);
                             staticArchitecture.Add(mat1);
                             PlaceBlenderModel("CTCC_PROP_CH01CareSupplies", ResolveParent(report, cabPos),
@@ -2046,8 +2135,10 @@ namespace CTCC.Editor
                             // Vacuum thermos flask (phích nước vỏ sắt) + blue-rimmed enamel mug + towel on Bed 2 cabinet!
                             PlaceBlenderModel("CTCC_PROP_ThermosAndMug", cabinetRoot, new Vector3(0f, 0.758f, 0f), 18f, pairRB: true, castShadows: false);
                             // Second rolling IV stand beside Bed 2 head
-                            var iv2 = PlaceBlenderModel("CTCC_PROP_IVStand", permanent, p + new Vector3(-0.66f, 0f, 0.48f), -42f, pairRB: true);
+                            var iv2Pos = p + new Vector3(-0.66f, 0f, 0.48f);
+                            var iv2 = PlaceBlenderModel("CTCC_PROP_IVStand", permanent, iv2Pos, -42f, pairRB: true);
                             staticArchitecture.Add(iv2);
+                            Decal("IVStand2_AO", "BedContact", iv2Pos + new Vector3(0f, 0.01f, 0f), Vector3.up, 0.66f, 0.66f, 0.16f, permanent, 0.60f);
                             // Iconic yellow Vietnamese honeycomb slippers (dép tổ ong) resting naturally beside Bed 2!
                             PlaceBlenderModel("CTCC_PROP_HoneycombSlippers", permanent, p + new Vector3(0.66f, 0f, -0.08f), -18f, pairRB: true, castShadows: false);
                             // Second hospital attendant stool tucked neatly under north narrow window east of Bed 2 cabinet
@@ -2111,7 +2202,7 @@ namespace CTCC.Editor
             {
                 cabCollider.GetComponent<Renderer>().enabled = false;
                 PlaceBlenderModel("CTCC_PROP_MedicalCabinet", cupboard, Vector3.zero, 0f, pairRB: true);
-                Decal("MedicalCabAO", "BedContact", new Vector3(0, 0.01f, 0), Vector3.up, 0.72f, 1.60f, 0.24f, cupboard, 0.85f);
+                Decal("MedicalCabAO", "BedContact", new Vector3(0, 0.01f, 0), Vector3.up, 0.60f, 1.48f, 0.18f, cupboard, 0.54f);
                 Sign("Store", "Store", new Vector3(13.69f, 2.94f, 3.62f), Vector3.left, new Vector2(0.72f, 0.27f));
             }
             world.interactables.ConfigureCabinet(cupboard, cabClosed);
@@ -2597,8 +2688,13 @@ namespace CTCC.Editor
                 "Doc_Bed3Meds", "Doc_Bed3Meds_Back",
                 "Doc_ShiftGuide", "Doc_ShiftGuide_Back",
                 "Doc_WardOverflow", "Doc_DutyRoster", "Calendar2005",
-                "Doc_BayEnvelopeFront", "Doc_BayLetter", "Doc_BayLetter_Back",
-                "Doc_BayNote", "Doc_LanLetter2005", "Doc_LanLetter2005_Back", "Doc_Newspaper2005", "Doc_KeyCTag", "Doc_PhoneScreen",
+                "Doc_BayEnvelopeFront", "Doc_BayEnvelopeBack", "Doc_BayEnvelopeFlap", "Doc_BayEnvelopeFlapInner",
+                "Doc_BayLetter", "Doc_BayLetter_Back",
+                "Doc_BayNote", "Doc_BayNote_Back", "Doc_BayNote_Normal",
+                "Doc_LanLetter2005", "Doc_LanLetter2005_Back", "Doc_LanLetter2005_Normal",
+                "Doc_Newspaper2005", "Doc_Newspaper2005_Back", "Doc_Newspaper2005_Normal",
+                "Doc_KeyCTag", "Doc_KeyCTag_Back", "Doc_KeyCTag_Normal", "Doc_KeyCTag_Mask",
+                "Doc_PhoneScreen",
                 "Doc_Ch05_PostedMap2005", "Doc_Ch05_AsBuilt2004_E05",
                 "BedList", "Transfer", "Drawing",
                 "DrawingPiece1", "DrawingPiece2", "DrawingPiece3"
@@ -2716,6 +2812,7 @@ namespace CTCC.Editor
             // CH01-R Grounded Bed 4 Chart Holder (hidden cleanly behind deniedBay on F101 Affirmed per D5!), Bed 4 Blanket/Slippers trace, & Bed 2 Transfer Comparison Chart!
             var loc03RepRoot = ResolveParent(report, new Vector3(11.35f, 0f, 4.48f));
             var bed4Holder = PlaceBlenderModel("CTCC_PROP_Bed4ChartHolder", loc03RepRoot, new Vector3(11.35f, 0f, 4.48f), 145f, pairRB: false);
+            Decal("Bed4ChartHolderAO", "BedContact", new Vector3(0f, 0.01f, 0f), Vector3.up, 0.56f, 0.56f, 0.14f, bed4Holder.transform, 0.58f);
             if (multiScene) zones["LOC03"].region.bed4ChartHolder = bed4Holder;
             else world.bed4ChartHolder = bed4Holder;
             PlaceBlenderModel("CTCC_PROP_Bed4BlanketTrace", loc03RepRoot, new Vector3(11.08f, 0f, 3.16f), -22f, pairRB: false, castShadows: false);
@@ -2816,9 +2913,9 @@ namespace CTCC.Editor
             // Real 3D Curled Blender Wristband C01 on dry shelf in Store!
             PlaceBlenderModel("CTCC_PROP_WristbandC01", store, new Vector3(15.71f, 0.865f, 2.76f), 32f, pairRB: false);
 
-            // Flush inlaid tarnished brass threshold anchor strips (vạch đồng AP04 & AP02) embedded cleanly into floor tile!
-            Box("Pad · brass threshold marker", new Vector3(6.52f, 0.002f, 4.95f), new Vector3(0.94f, 0.004f, 0.064f), Mat("Brass"), isStatic: true);
-            Box("Pad · brass reception marker", new Vector3(3.78f, 0.002f, -3.28f), new Vector3(0.064f, 0.004f, 1.12f), Mat("Brass"), isStatic: true);
+            // Flush inlaid tarnished brass threshold divider strips (vạch đồng AP04 & AP02) seated cleanly at floor level
+            Box("Pad · brass threshold marker", new Vector3(6.52f, 0.0008f, 4.95f), new Vector3(0.94f, 0.0018f, 0.022f), Mat("InlaidBrass"), isStatic: true);
+            Box("Pad · brass reception marker", new Vector3(3.78f, 0.0008f, -3.28f), new Vector3(0.022f, 0.0018f, 1.12f), Mat("InlaidBrass"), isStatic: true);
             Box("ER ledger side counter", new Vector3(2.15f, 0.91f, 21.02f), new Vector3(1.17f, 0.10f, 0.72f), Mat("Ceramic"), solid: true, isStatic: true);
             Box("Ledger", new Vector3(2.15f, 0.973f, 20.85f), new Vector3(0.41f, 0.03f, 0.27f), Mat("Paper"), isStatic: true);
         }

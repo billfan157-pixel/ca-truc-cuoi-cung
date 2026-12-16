@@ -568,6 +568,12 @@ namespace CTCC.Editor
                 // HERO AMBULANCE PORTE-COCHÈRE (Mái đón xe cấp cứu: x=[43..49.5], z=[16..29], yaw=-90 projects East!)
                 var canopy = PlaceBlenderModel("CTCC_ENV_AmbulanceCanopy", g, new Vector3(43.0f, 0f, 22.5f), -90f, pairRB: true, castShadows: false);
                 staticArchitecture.Add(canopy);
+                // Grounded contact AO under all 4 K-D canopy plinths + mineral drain-runoff stains at the 2 downspout catch basins (R)
+                foreach (float cz in new[] { 16.90f, 20.60f, 24.40f, 28.10f })
+                    Decal($"KD_ColBaseAO_{cz:F1}", "BedContact", new Vector3(48.85f, 0.012f, cz), Vector3.up, 1.05f, 1.05f, 0.18f, perm, 0.62f, drawDistance: 34f);
+                Decal("KD_CanopyDrainRunoff_S", "Interior_DrainDeposit", new Vector3(48.35f, 0.013f, 16.90f), Vector3.up, 1.20f, 1.35f, 0.14f, realRoot, 0.80f, 12f, drawDistance: 34f);
+                Decal("KD_CanopyDrainRunoff_N", "Interior_DrainDeposit", new Vector3(48.35f, 0.013f, 28.10f), Vector3.up, 1.20f, 1.35f, 0.14f, realRoot, 0.80f, -14f, drawDistance: 34f);
+                Decal("KD_CanopyEaveDripSplash_R", "DampFloor", new Vector3(49.75f, 0.014f, 22.50f), Vector3.up, 1.15f, 12.8f, 0.12f, realRoot, 0.68f, 0f, drawDistance: 38f);
 
                 // Illuminated Crimson 'CẤP CỨU · EMERGENCY' signs (East facing Ambulance Road AND South facing LOC01 Courtyard!)
                 Sign("KD Emergency Roof Sign E", "Sign_KD_Emergency", new Vector3(49.54f, 5.52f, 22.5f), Vector3.right, new Vector2(5.4f, 1.38f), g, metalBacking: false);

@@ -17,6 +17,7 @@ Shader "CTCC/WetMonsoonSurface"
         _MacroBreakup("World Macro Breakup", Range(0.0, 0.6)) = 0.24
         _RippleStrength("Raindrop Ripple Strength", Range(0.0, 1.0)) = 0.58
         _CanopyDryBox("Dry Portico Box (xMin, xMax, zMin, zMax)", Vector) = (1.65, 6.35, -10.95, -7.80)
+        _CanopyDryBox2("Secondary Canopy Dry Box (xMin, xMax, zMin, zMax)", Vector) = (43.0, 49.45, 16.05, 28.95)
     }
 
     SubShader
@@ -45,6 +46,7 @@ Shader "CTCC/WetMonsoonSurface"
             half _MacroBreakup;
             half _RippleStrength;
             float4 _CanopyDryBox;
+            float4 _CanopyDryBox2;
         CBUFFER_END
         ENDHLSL
 
@@ -179,12 +181,25 @@ Shader "CTCC/WetMonsoonSurface"
                 float macroB = Fbm3(posWS.xz * 0.42 + float2(7.3, -4.1));
                 half macroShade = 1.0h + (half)((macroA - 0.5) * _MacroBreakup + (macroB - 0.5) * (_MacroBreakup * 0.55));
 
-                // Dry portico mask under Entry Canopy so covered porch concrete stays realistic dry!
+                // Dry portico mask under LOC01 Entry Canopy & K-D Emergency Porte-Cochère with organic wind-blown rain-mist edge!
+                float windMist = (Fbm3(posWS.xz * 0.68 + float2(3.1, -5.7)) - 0.5) * 0.44;
                 float inCanopyX = smoothstep(_CanopyDryBox.x - 0.45, _CanopyDryBox.x + 0.20, posWS.x)
                                 * (1.0 - smoothstep(_CanopyDryBox.y - 0.20, _CanopyDryBox.y + 0.45, posWS.x));
                 float inCanopyZ = smoothstep(_CanopyDryBox.z - 0.45, _CanopyDryBox.z + 0.25, posWS.z)
                                 * (1.0 - smoothstep(_CanopyDryBox.w - 0.20, _CanopyDryBox.w + 0.35, posWS.z));
-                float canopyShelter = inCanopyX * inCanopyZ;
+                float canopyShelter1 = inCanopyX * inCanopyZ;
+
+                float inCanopy2X = smoothstep(_CanopyDryBox2.x - 0.15, _CanopyDryBox2.x + 0.25, posWS.x)
+                                 * (1.0 - smoothstep(_CanopyDryBox2.y - 0.62 + windMist, _CanopyDryBox2.y + 0.28 + windMist, posWS.x));
+                float inCanopy2Z = smoothstep(_CanopyDryBox2.z - 0.25 + windMist, _CanopyDryBox2.z + 0.62 + windMist, posWS.z)
+                                 * (1.0 - smoothstep(_CanopyDryBox2.w - 0.62 + windMist, _CanopyDryBox2.w + 0.25 + windMist, posWS.z));
+                float canopyShelter2 = inCanopy2X * inCanopy2Z;
+                float canopyShelter = max(canopyShelter1, canopyShelter2);
+
+                // Subtle extra drip-line dampness right outside the K-D canopy eaves (x ~ 49.65m)
+                float kdEaveBand = exp(-pow(posWS.x - (_CanopyDryBox2.y + 0.22), 2.0) * 5.2)
+                                 * smoothstep(_CanopyDryBox2.z - 0.6, _CanopyDryBox2.z + 0.4, posWS.z)
+                                 * (1.0 - smoothstep(_CanopyDryBox2.w - 0.4, _CanopyDryBox2.w + 0.6, posWS.z));
 
                 // Only upward-facing surfaces accumulate puddles; global _CTCCMonsoonWetness = 1 in R, 0 in B!
                 float upMask = saturate((Ngeom.y - 0.65) * 3.0);
@@ -192,7 +207,8 @@ Shader "CTCC/WetMonsoonSurface"
 
                 // Organic drainage puddle field (slightly deeper along road gutters & courtyard edges)
                 float puddleField = Fbm3(posWS.xz * 0.23 + float2(2.7, 5.1)) * 0.72 + macroB * 0.28;
-                float drainBias = (exp(-pow(posWS.x - 1.95, 2.0) * 0.45) + exp(-pow(posWS.x - 6.05, 2.0) * 0.45)) * 0.16 * step(posWS.z, -10.5);
+                float drainBias = (exp(-pow(posWS.x - 1.95, 2.0) * 0.45) + exp(-pow(posWS.x - 6.05, 2.0) * 0.45)) * 0.16 * step(posWS.z, -10.5)
+                                + kdEaveBand * 0.20;
                 float puddleThresh = 1.0 - _PuddleCoverage;
                 float dampMask = smoothstep(puddleThresh - 0.22, puddleThresh + 0.04, puddleField + drainBias) * globalWet * upMask;
                 float puddleMask = smoothstep(puddleThresh + 0.02, puddleThresh + 0.22, puddleField + drainBias) * globalWet * upMask;

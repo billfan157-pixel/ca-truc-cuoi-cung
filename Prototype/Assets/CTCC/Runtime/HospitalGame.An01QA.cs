@@ -150,7 +150,7 @@ namespace CTCC
             yield return WaitForApplied(casework.AcquireItemAsync(BackpackCatalog.PaperObs101B, "LOC03"), "AN01-Q02 acq 101B");
             yield return WaitForApplied(casework.PlaceItemAtAnchorAsync(BackpackCatalog.PaperObs101B, WorldAnchors.An02CompareClip), "AN01-Q02 place AN02");
             var refSub = PrepareSpatialCh01RefutationSubmission();
-            Apply(casework.SubmitF101(FormStatus.Refuted, refSub, player.Feet, out var evalC), "AN01-Q02 F101 Refuted");
+            Apply(casework.SubmitF101(FormStatus.Refuted, refSub, DeskTestFeet, out var evalC), "AN01-Q02 F101 Refuted");
             Require(evalC.Accepted && GateService.G01(State), "AN01-Q02 F101 Refuted accepted");
             player.Teleport(scene.Pad("AP02").position, Quaternion.LookRotation(new Vector3(1.61f, 0f, -3.40f) - scene.Pad("AP02").position));
 

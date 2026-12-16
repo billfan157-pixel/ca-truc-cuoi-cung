@@ -972,9 +972,7 @@ namespace CTCC
                     : choice == FormStatus.Unverified ? "CH01-D11" : "CH01-D12";
                 Vector3 paPosition = scene.PaSpeakerAnchor != null ? scene.PaSpeakerAnchor.transform.position : new Vector3(5.5f, 2.6f, 3.35f);
                 scene.atmosphere?.From("paStatic", paPosition, choice == FormStatus.Affirmed ? 0.20f : 0.46f);
-                string direction = scene.atmosphere?.DirectionTo(paPosition) ?? "ngoài cửa phòng 101";
                 voice?.Speak(paId, "Loa hành lang", Line(paId), scene.PaSpeakerAnchor,
-                    directionalPrefix: $"[{direction}]",
                     onComplete: completed =>
                     {
                         if (completed && SameSignature()) PresentLine(reactionId);
@@ -1219,15 +1217,14 @@ namespace CTCC
             TransitionAsync(() => casework.SwitchMemoryVignetteAn03Async(player.Feet), true, () =>
             {
                 bool named = State.PatientIdentityVerified("C02");
-                string caption = named ? Line("CH03-D03") : "[Tiếng kim đan. Chiếc khăn len đỏ vẫn vắt trên ghế cạnh cửa sổ.]";
+                string caption = named ? Line("CH03-D03") : "Chiếc khăn len đỏ vẫn vắt trên ghế cạnh cửa sổ.";
                 ui.Show("KÝ ỨC · KHO HỒ SƠ (LỚP M)", named ? "C02 — Bà Lành" : "Chiếc ghế cạnh cửa sổ",
                     caption + "\n\n(Lớp ký ức không tạo vật chứng có thể mang ra khỏi hiện trường.)",
                     new[] { new ActionChoice("Trở về kho hồ sơ", EndKnittingMemory) }, EndKnittingMemory);
-                if (named) voice?.Speak("CH03-D03", "Bà Lành", caption, directionalPrefix: "[Tiếng kim đan]");
+                if (named) voice?.Speak("CH03-D03", "Bà Lành", caption);
                 else
                 {
                     scene.atmosphere?.From("curtainSlide", scene.Pad("AN03").position, .4f);
-                    if (Options.captions) ui.Caption("[Tiếng kim đan lách cách · cạnh ghế bên cửa sổ]", 3.8f);
                 }
             });
         }
@@ -1375,15 +1372,13 @@ namespace CTCC
             if (qaFolder == null && Time.unscaledTime - lastRadioDistractionAt < 12f)
             {
                 int rem = Mathf.CeilToInt(12f - (Time.unscaledTime - lastRadioDistractionAt));
-                ui.Caption($"[Đài cassette đang phát nhiễu — có thể kích hoạt lại sau {rem} giây.]", 2.8f, false);
+                ui.Caption($"Đài cassette chưa sẵn sàng — thử lại sau {rem} giây.", 2.8f, false);
                 return;
             }
             lastRadioDistractionAt = Time.unscaledTime;
             Vector3 radioPos = scene.Ch03RadioPoint != null ? scene.Ch03RadioPoint.position : new Vector3(-1.85f, 0.85f, 35.85f);
             scene.atmosphere?.From("paStatic", radioPos, 0.92f);
             orderlyAi?.TriggerDistraction(radioPos, HunterOrderlyAI.NoiseDistractionRadius);
-            if (Options.captions)
-                ui.Caption("[Tiếng băng cassette rè vang từ góc phòng họp tầng 3 — kéo sự chú ý dọc dãy kệ]", 4.5f);
             ui.Toast("ĐÃ BẬT ĐÀI CASSETTE · ĐÁNH LẠC HƯỚNG", "Tiếng băng rè trong phòng họp nhỏ vang sang dãy kệ tầng 3 (hồi 12 giây).", 5f);
         }
 

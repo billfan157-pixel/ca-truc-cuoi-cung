@@ -76,15 +76,15 @@ def _k_er_door_sage(b, A, P, gv, rnd, edge, cav):
 
 
 def _k_er_kick_inox(b, A, P, gv, rnd, edge, cav):
-    """Bright brushed satin stainless kickplate & crashbar finish for ER doors (reads cleanly under low north corridor bounce)."""
-    base, rough, _, h0, _ = H._k_steel(b, A, P, gv, rnd, edge, cav, tone=H.srgb(0.86, 0.88, 0.87))
-    return base, b.mixf(0.30, 0.50, A), b.mixf(0.46, 0.34, A), h0, 0.10
+    """True brushed satin stainless kickplate & crashbar finish (clearly metallic vs painted doors!)."""
+    base, rough, _, h0, _ = H._k_steel(b, A, P, gv, rnd, edge, cav, tone=H.srgb(0.84, 0.86, 0.85))
+    return base, b.mixf(0.36, 0.54, A), b.mixf(0.88, 0.72, A), h0, 0.10
 
 
 def _k_anodized_alu(b, A, P, gv, rnd, edge, cav):
     """Weathered extruded anodized aluminum for hanging lightboxes, signage frames & vent grilles."""
     base, rough, _, h0, _ = H._k_steel(b, A, P, gv, rnd, edge, cav, tone=H.srgb(0.76, 0.78, 0.76))
-    return base, b.mixf(0.32, 0.54, A), b.mixf(0.58, 0.42, A), h0, 0.12
+    return base, b.mixf(0.38, 0.56, A), b.mixf(0.82, 0.64, A), h0, 0.12
 
 
 def _k_breaker_grey(b, A, P, gv, rnd, edge, cav):
@@ -166,20 +166,34 @@ def _k_fan_blade_teal(b, A, P, gv, rnd, edge, cav):
     return base, b.mixf(0.24, 0.58, A), 0.0, b.math("MULTIPLY", b.noise(P, 120.0, 2), 0.08), 0.08
 
 
+def _k_door_wood_touched(b, A, P, gv, rnd, edge, cav):
+    """Varnished ironwood door stile with realistic hand-touch wear localized around latch/lever zone
+    (X in [0.68..0.93], Z in [0.82..1.28]) — skin-oil darkening + rubbed satin sheen, NOT uniform dirt."""
+    base, rough, metal, h0, s0 = H._k_wood(b, A, P, gv, rnd, edge, cav, light=False)
+    px, _, pz = b.sep(P)
+    wx = b.math("MULTIPLY", b.mapr(px, 0.64, 0.78), b.mapr(px, 0.96, 0.86))
+    wz = b.math("MULTIPLY", b.mapr(pz, 0.78, 0.94), b.mapr(pz, 1.32, 1.12))
+    touch = b.math("MULTIPLY", wx, wz)
+    base = b.mix(base, H.srgb(0.26, 0.17, 0.095), b.math("MULTIPLY", touch, 0.42))
+    rough = b.mixf(rough, 0.36, b.math("MULTIPLY", touch, 0.55))
+    return base, rough, metal, h0, s0
+
+
 def register_hall_staff_kinds():
     W.register_ward_kinds()
     H.KINDS.update({
-        "pccc_red":        _k_pccc_red,
-        "er_door_sage":    _k_er_door_sage,
-        "er_kick_inox":    _k_er_kick_inox,
-        "anodized_alu":    _k_anodized_alu,
-        "breaker_grey":    _k_breaker_grey,
-        "pa_cream":        _k_pa_enamel_cream,
-        "cork_board":      _k_cork_board,
-        "acoustic_cloth":  _k_acoustic_cloth,
-        "rubber_ribbed":   _k_rubber_ribbed,
-        "wood_worn_desk":  _k_wood_worn_desk,
-        "fan_blade_teal":  _k_fan_blade_teal,
+        "pccc_red":         _k_pccc_red,
+        "er_door_sage":     _k_er_door_sage,
+        "er_kick_inox":     _k_er_kick_inox,
+        "anodized_alu":     _k_anodized_alu,
+        "breaker_grey":     _k_breaker_grey,
+        "pa_cream":         _k_pa_enamel_cream,
+        "cork_board":       _k_cork_board,
+        "acoustic_cloth":   _k_acoustic_cloth,
+        "rubber_ribbed":    _k_rubber_ribbed,
+        "wood_worn_desk":   _k_wood_worn_desk,
+        "door_wood_touch":  _k_door_wood_touched,
+        "fan_blade_teal":   _k_fan_blade_teal,
     })
 
 

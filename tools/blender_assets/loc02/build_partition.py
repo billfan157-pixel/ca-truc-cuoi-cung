@@ -24,12 +24,12 @@ def _tray_stainless(b, age, position, grain, seed, _edge, cavity):
     direction = H._stretch(b, position, grain, seed, stretch=0.021)
     brushing = b.noise(direction, 180.0, 2)
     wear = b.mapr(b.noise(direction, 38.0, 2), 0.46, 0.69)
-    residue = b.math("MULTIPLY", age, b.math("MULTIPLY", cavity, 0.58))
-    base = b.mix(H.srgb(0.62, 0.65, 0.64), H.srgb(0.40, 0.43, 0.40), residue)
+    residue = b.math("MULTIPLY", age, b.math("MULTIPLY", cavity, 0.52))
+    base = b.mix(H.srgb(0.72, 0.74, 0.73), H.srgb(0.48, 0.50, 0.48), residue)
     rate = b.math("SUBTRACT", brushing, 0.5)
-    roughness = b.math("ADD", b.mixf(0.44, 0.64, age), b.math("MULTIPLY", rate, 0.22))
-    roughness = b.mixf(roughness, 0.37, b.math("MULTIPLY", wear, 0.45))
-    return base, roughness, b.mixf(0.89, 0.45, residue), brushing, 0.12
+    roughness = b.math("ADD", b.mixf(0.38, 0.58, age), b.math("MULTIPLY", rate, 0.18))
+    roughness = b.mixf(roughness, 0.34, b.math("MULTIPLY", wear, 0.35))
+    return base, roughness, b.mixf(0.92, 0.52, residue), brushing, 0.10
 
 
 def build_partition():
@@ -38,19 +38,28 @@ def build_partition():
     glass = []
 
     # =========================================================================
-    # 1. MOLDED TIMBER BASE SILL RAIL (z = 0.0 .. 0.062)
+    # 1. MOLDED TIMBER BASE SILL RAIL — SPLIT CLEANLY AROUND CENTER PASS-THROUGH!
+    #    South bay sill y in [-1.28, -0.392], North bay sill y in [+0.392, +1.28],
+    #    leaving the center service window y in [-0.388, +0.388] 100% OPEN so the
+    #    stainless document tray seats directly onto the terrazzo slab with ZERO clipping!
     # =========================================================================
     sill_prof = [
-        (-0.056, 0.000), (0.056, 0.000), (0.056, 0.022), (0.046, 0.032),
-        (0.044, 0.056), (0.036, 0.062), (-0.036, 0.062), (-0.044, 0.056),
-        (-0.046, 0.032), (-0.056, 0.022),
+        (-0.054, 0.000), (0.054, 0.000), (0.054, 0.020), (0.044, 0.030),
+        (0.042, 0.054), (0.034, 0.060), (-0.034, 0.060), (-0.042, 0.054),
+        (-0.044, 0.030), (-0.054, 0.020),
     ]
-    frame.append(H.sweep("RP_SillMolded", sill_prof, [(0.0, -1.28, 0.0), (0.0, 1.28, 0.0)],
-                         "wood", grain="Y", smooth=38.0))
-    # Brass base anchor angle brackets on inside (-X) of sill
+    frame.append(H.sweep("RP_SillSouth", sill_prof, [(0.0, -1.28, 0.0), (0.0, -0.392, 0.0)],
+                         "wood", grain="Y", smooth=32.0))
+    frame.append(H.sweep("RP_SillNorth", sill_prof, [(0.0, 0.392, 0.0), (0.0, 1.28, 0.0)],
+                         "wood", grain="Y", smooth=32.0))
+    # Continuous vulcanized black rubber base-gasket strips bedding both sills onto terrazzo (z=0..0.004)
+    for tag, y0, y1 in (("S", -1.28, -0.392), ("N", 0.392, 1.28)):
+        ym, yl = 0.5 * (y0 + y1), (y1 - y0)
+        frame.append(H.box(f"RP_SillGasket_{tag}", (0.0, ym, 0.002), (0.112, yl, 0.004), "rubber", bevel=0.0005))
+    # Brass base anchor angle brackets on inside (-X) of both sills + mullions
     for by in (-1.20, -0.44, 0.44, 1.20):
-        frame.append(H.box(f"RP_BaseBracket_{by:.2f}", (-0.054, by, 0.026), (0.026, 0.036, 0.046), "brass", bevel=0.002))
-        frame.append(H.cyl(f"RP_BaseScrew_{by:.2f}", (-0.064, by, 0.032), (-0.070, by, 0.032), 0.004, "brass", seg=10))
+        frame.append(H.box(f"RP_BaseBracket_{by:.2f}", (-0.052, by, 0.026), (0.026, 0.036, 0.046), "brass", bevel=0.002))
+        frame.append(H.cyl(f"RP_BaseScrew_{by:.2f}", (-0.062, by, 0.032), (-0.068, by, 0.032), 0.004, "brass", seg=10))
 
     # =========================================================================
     # 2. STEPPED 3-TIER CORNICE HEADER CROWN (z = 1.07 .. 1.195)
@@ -95,8 +104,9 @@ def build_partition():
         frame.append(H.box(f"RP_Transom_{tag}", (0.0, ym, 0.845), (0.048, yw + 0.008, 0.036), "wood", bevel=0.004, grain="Y"))
         # Mitered inner glazing stop beads clamping the glass on both east & west sides
         for sx in (-0.016, 0.016):
-            # Lower sub-pane beads (z = 0.062..0.827)
-            frame.append(H.box(f"RP_BeadB_{tag}_{sx:.3f}", (sx, ym, 0.070), (0.012, yw, 0.014), "wood_light", bevel=0.002, grain="Y"))
+            # Lower sub-pane beads (z = 0.060..0.827) + black glazing rubber gasket strip gripping the glass!
+            frame.append(H.box(f"RP_BeadB_{tag}_{sx:.3f}", (sx, ym, 0.068), (0.012, yw, 0.014), "wood_light", bevel=0.002, grain="Y"))
+            frame.append(H.box(f"RP_GasketB_{tag}_{sx:.3f}", (sx * 0.45, ym, 0.075), (0.006, yw - 0.010, 0.008), "rubber", bevel=0.001))
             frame.append(H.box(f"RP_BeadMT_{tag}_{sx:.3f}", (sx, ym, 0.819), (0.012, yw, 0.014), "wood_light", bevel=0.002, grain="Y"))
             frame.append(H.box(f"RP_BeadL_{tag}_{sx:.3f}", (sx, y0 + 0.008, 0.445), (0.012, 0.014, 0.76), "wood_light", bevel=0.002, grain="Z"))
             frame.append(H.box(f"RP_BeadR_{tag}_{sx:.3f}", (sx, y1 - 0.008, 0.445), (0.012, 0.014, 0.76), "wood_light", bevel=0.002, grain="Z"))
@@ -130,39 +140,43 @@ def build_partition():
 
     # =========================================================================
     # 6. RECESSED CONTOURED STAINLESS DOCUMENT / COIN PASS-THROUGH SCOOP TRAY
-    #    Spans x in [-0.10, +0.14] (world x in [1.92, 2.16]) — ZERO clip with AN01!
+    #    Now seated cleanly in the OPEN pass-through gap (y in [-0.388, +0.388]) with
+    #    ZERO wood sill clipping! Kept south of y=+0.20 so ZERO contact with F101 BOARD!
     # =========================================================================
-    # Rolled outer flange resting cleanly over the sill cut-out (kept south of y=+0.21 so ZERO contact with F101 BOARD at z=-2.90!)
+    # Low flush hardwood spacer blocks cleanly joining center mullions to tray sides (y in [-0.388..-0.285] & [+0.205..+0.388])
+    frame.append(H.box("RP_PassApronS", (0.0, -0.336, 0.008), (0.088, 0.104, 0.016), "wood", bevel=0.002, grain="Y"))
+    frame.append(H.box("RP_PassApronN", (0.0, 0.296, 0.008), (0.088, 0.184, 0.016), "wood", bevel=0.002, grain="Y"))
     tray_x0, tray_x1 = -0.100, 0.115
-    tray_y0, tray_y1 = -0.28, 0.20
+    tray_y0, tray_y1 = -0.280, 0.200
     tray_xm = 0.5 * (tray_x0 + tray_x1)
     tray_ym = 0.5 * (tray_y0 + tray_y1)
     tray_w = tray_x1 - tray_x0
     tray_len = tray_y1 - tray_y0
-    # Outer bezel lip + beveled stepped surround
+    # Continuous perimeter EPDM rubber bedding gasket seated directly on the terrazzo top (z = 0.002..0.006)
     for sy in (tray_y0, tray_y1):
-        frame.append(H.box("RP_TraySealEnd", (tray_xm, sy, 0.006), (tray_w + 0.005, 0.006, 0.004),
+        frame.append(H.box("RP_TraySealEnd", (tray_xm, sy, 0.004), (tray_w + 0.008, 0.008, 0.005),
                            "rubber", bevel=0.001))
     for sx in (tray_x0, tray_x1):
-        frame.append(H.box("RP_TraySealSide", (sx, tray_ym, 0.006), (0.006, tray_len, 0.004),
+        frame.append(H.box("RP_TraySealSide", (sx, tray_ym, 0.004), (0.008, tray_len + 0.004, 0.005),
                            "rubber", bevel=0.001))
-    frame.append(H.box("RP_TrayLipN", (tray_xm, tray_y1 - 0.015, 0.015), (tray_w, 0.030, 0.014), "tray_stainless", bevel=0.004, grain="X"))
-    frame.append(H.box("RP_TrayLipS", (tray_xm, tray_y0 + 0.015, 0.015), (tray_w, 0.030, 0.014), "tray_stainless", bevel=0.004, grain="X"))
-    frame.append(H.box("RP_TrayLipE", (tray_x1 - 0.015, tray_ym, 0.015), (0.030, tray_len, 0.014), "tray_stainless", bevel=0.004, grain="Y"))
-    frame.append(H.box("RP_TrayLipW", (tray_x0 + 0.015, tray_ym, 0.015), (0.030, tray_len, 0.014), "tray_stainless", bevel=0.004, grain="Y"))
-    # Concave brushed stainless scoop deck recessed inside the lip
+    # Brushed stainless flange surround lip cleanly framing the concave dish (z = 0.006..0.016)
+    frame.append(H.box("RP_TrayLipN", (tray_xm, tray_y1 - 0.015, 0.011), (tray_w, 0.030, 0.010), "tray_stainless", bevel=0.003, grain="X"))
+    frame.append(H.box("RP_TrayLipS", (tray_xm, tray_y0 + 0.015, 0.011), (tray_w, 0.030, 0.010), "tray_stainless", bevel=0.003, grain="X"))
+    frame.append(H.box("RP_TrayLipE", (tray_x1 - 0.015, tray_ym, 0.011), (0.030, tray_len - 0.056, 0.010), "tray_stainless", bevel=0.003, grain="Y"))
+    frame.append(H.box("RP_TrayLipW", (tray_x0 + 0.015, tray_ym, 0.011), (0.030, tray_len - 0.056, 0.010), "tray_stainless", bevel=0.003, grain="Y"))
+    # Concave brushed stainless scoop deck recessed cleanly inside the lip (z = 0.014 dipping to 0.005)
     def scoop_fn(u, v):
-        x = (tray_x0 + 0.020) + u * (tray_w - 0.040)
-        y = (tray_y0 + 0.020) + v * (tray_len - 0.040)
+        x = (tray_x0 + 0.022) + u * (tray_w - 0.044)
+        y = (tray_y0 + 0.022) + v * (tray_len - 0.044)
         dip = math.sin(u * math.pi) * math.sin(v * math.pi)
-        z = 0.015 - 0.009 * (dip ** 0.7)
+        z = 0.014 - 0.008 * (dip ** 0.72)
         return (x, y, z)
-    frame.append(H.sculpted_grid("RP_TrayScoopWell", 12, 16, scoop_fn, "tray_stainless", thickness=0.004, grain="Y"))
+    frame.append(H.sculpted_grid("RP_TrayScoopWell", 12, 16, scoop_fn, "tray_stainless", thickness=0.0035, grain="Y"))
     # 4 recessed countersunk brass screws at tray flange corners
     for sx in (tray_x0 + 0.014, tray_x1 - 0.014):
         for sy in (tray_y0 + 0.014, tray_y1 - 0.014):
-            frame.append(H.cyl(f"RP_TrayScrew_{sx:.3f}_{sy:.3f}", (sx, sy, 0.019), (sx, sy, 0.0225), 0.004, "brass", seg=12))
-            frame.append(H.box("RP_TrayScrewSlot", (sx, sy, 0.02255), (0.0058, 0.0011, 0.0005),
+            frame.append(H.cyl(f"RP_TrayScrew_{sx:.3f}_{sy:.3f}", (sx, sy, 0.015), (sx, sy, 0.0175), 0.004, "brass", seg=12))
+            frame.append(H.box("RP_TrayScrewSlot", (sx, sy, 0.0176), (0.0058, 0.0011, 0.0005),
                                "steel_dark", bevel=0, rot=(0, 0, sx * 3.2 + sy * 5.0)))
 
     # =========================================================================

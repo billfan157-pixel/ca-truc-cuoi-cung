@@ -94,7 +94,7 @@ namespace CTCC
             Require(obsBTarget != null && obsATarget != null && scene.bed4ChartHolder != null && scene.bed4ChartHolder.activeInHierarchy,
                 "D5: Bed4ChartHolder and OBS101A/B are active before F101 Affirmed");
 
-            Apply(casework.SubmitF101(FormStatus.Affirmed, null, player.Feet, out var evalA), "P2 F101 A at 0 OBS");
+            Apply(casework.SubmitF101(FormStatus.Affirmed, null, DeskTestFeet, out var evalA), "P2 F101 A at 0 OBS");
             Require(evalA.Accepted && GateService.G01(State) && FormService.Distortion(State) == 1 &&
                     State.f101.firstDecision == FormStatus.Affirmed && State.f101.revision == 1 &&
                     scene.deniedBay.activeInHierarchy &&
@@ -103,7 +103,7 @@ namespace CTCC
                 "D5 / V36-CH01-Q05: F101 Affirmed at 0 OBS seals alcove (deniedBay), hides Bed4ChartHolder, and blocks OBS101A/B");
 
             // Revise A -> B: MUST reopen alcove & restore Bed4ChartHolder/OBS101B with ZERO auto-granted observations!
-            Apply(casework.SubmitF101(FormStatus.Unverified, null, player.Feet, out var evalB), "P2 F101 revision A->B");
+            Apply(casework.SubmitF101(FormStatus.Unverified, null, DeskTestFeet, out var evalB), "P2 F101 revision A->B");
             Require(evalB.Accepted && FormService.Distortion(State) == 0 &&
                     State.f101.firstDecision == FormStatus.Affirmed && State.f101.current == FormStatus.Unverified &&
                     State.f101.revision == 2 &&
@@ -128,7 +128,7 @@ namespace CTCC
                 claimId = HypothesisService.ClaimUnreliableZero,
                 annotationVersion = 0
             };
-            Require(casework.SubmitF101(FormStatus.Refuted, zeroVerSub, player.Feet, out var zeroVerEval) == CommitResult.PadRequired &&
+            Require(casework.SubmitF101(FormStatus.Refuted, zeroVerSub, DeskTestFeet, out var zeroVerEval) == CommitResult.PadRequired &&
                     !zeroVerEval.Accepted,
                 "V36-CH01-Q02: CH01 live commit blocks annotationVersion==0 bypass");
 
@@ -195,13 +195,13 @@ namespace CTCC
                 annotationVersion = F101Annotations.Version,
                 annotations = State.f101Annotations.Clone()
             };
-            Apply(casework.SubmitF101(FormStatus.Refuted, validCSub, player.Feet, out var evalC), "P2 F101 revision B->C");
+            Apply(casework.SubmitF101(FormStatus.Refuted, validCSub, DeskTestFeet, out var evalC), "P2 F101 revision B->C");
             Require(evalC.Accepted && State.f101.firstDecision == FormStatus.Affirmed &&
                     State.f101.current == FormStatus.Refuted && State.f101.revision == 3 &&
                     FormService.Distortion(State) == 0 && !State.Has("E12") && State.evidence.Count == 1,
                 "V36-CH01-Q05: A->B->C commits cleanly (first=A, current=C, rev=3, D=0, no E11/E12)");
             long seqAtRev3 = State.sequence;
-            Apply(casework.SubmitF101(FormStatus.Refuted, validCSub, player.Feet, out _), "P2 duplicate C submit");
+            Apply(casework.SubmitF101(FormStatus.Refuted, validCSub, DeskTestFeet, out _), "P2 duplicate C submit");
             Require(State.f101.revision == 3 && State.sequence == seqAtRev3,
                 "V36-CH01-Q05: duplicate C submission writes no revision or save");
 
@@ -253,6 +253,7 @@ namespace CTCC
             // --- 5) V36-CH01-Q06: 100% Zero-Journal Lock in CH01 + 3D AN02 Clipboard Esc Draft Preservation + CH02 Restore ---
             Require(!IsJournalAllowedOnAn01 && !IsJournalAllowedInBackpack,
                 "V36-CH01-Q06: Journal is 100% locked across CH01 B04-B05");
+            StandAtDesk();
             OpenAn02Clipboard3D();
             Require(IsAn02Clipboard3DActive && ui.IsModal, "V36-CH01-Q06: 3D AN02 clipboard opens cleanly with camera control");
             reportDraft.Decision = FormStatus.Unverified;

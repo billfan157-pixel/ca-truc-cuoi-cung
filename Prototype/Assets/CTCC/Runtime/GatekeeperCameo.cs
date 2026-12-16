@@ -105,8 +105,6 @@ namespace CTCC
             horrorDirector?.TriggerPreScareDeadAir(1.65f);
             horrorDirector?.TriggerFlashlightEmiSag(0.55f, 0.90f);
             scene.atmosphere?.From("keyJingle", keysPosition);
-            string direction = scene.atmosphere?.DirectionTo(keysPosition) ?? "hành lang";
-            ui?.Caption($"[Tiếng chùm chìa khóa kim loại lạch cạch · {direction}]", 4.0f, true);
 
             for (float t = 0f; t < 2.0f; t += Time.unscaledDeltaTime)
             {
@@ -128,9 +126,7 @@ namespace CTCC
                 lineText = "Phòng này không có bệnh nhân. Yêu cầu rời khỏi khu vực.";
             void Warn()
             {
-                string voiceDirection = scene.atmosphere?.DirectionTo(gk.transform.position) ?? "hành lang";
-                voice?.Speak("CH02-D05", "Người giữ cửa", lineText, scene.GatekeeperVoiceAnchor, gk,
-                    $"[Giọng trầm · {voiceDirection}]");
+                voice?.Speak("CH02-D05", "Người giữ cửa", lineText, scene.GatekeeperVoiceAnchor, gk);
             }
             Warn();
 

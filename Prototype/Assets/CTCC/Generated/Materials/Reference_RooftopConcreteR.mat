@@ -50,5 +50,6 @@ Material:
     m_Colors:
     - _BaseColor: {r: 0.95, g: 0.97, b: 0.96, a: 1}
     - _CanopyDryBox: {r: 1.65, g: 6.35, b: -10.95, a: -7.8}
+    - _CanopyDryBox2: {r: 43, g: 49.45, b: 16.05, a: 28.95}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

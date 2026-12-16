@@ -697,7 +697,7 @@ namespace CTCC
 
                     // Phase 2.5 Diegetic Direct-Surface 3D AN02 Clipboard (0 sidebar default!) + Free HH:MM EX01 + Spatial Provenance C!
                     yield return WalkWithInput(new Vector3(7.36f, 0f, 4.98f));
-                    yield return AimAndUseHere("F101");
+                    yield return OpenFormInput();
                     yield return Until(() => !busy && IsAn02DirectSurfaceActive && ui.IsStandaloneOverlay, "Diegetic Direct-Surface AN02 3D opens with 0 sidebar");
                     Require(!transaction.OnPad(player.Feet, "AP04"), "F101 is reachable from a free stance outside AP04");
                     yield return new WaitForSecondsRealtime(0.24f);
@@ -715,6 +715,7 @@ namespace CTCC
                     Require(CorroborationService.CanCorroborate0317(State) && !CorroborationService.IsCorroborated(State),
                         "EX01 stays unsolved until player explicitly enters 03:17 on F101 graphite margin");
                     Require(an02Surface.TriggerZoneById("EX01_MARGIN"), "Activate graphite pencil on F101 EX01 margin");
+                    yield return WaitForDesk();
                     yield return Tap(Key.Digit0);
                     yield return Tap(Key.Digit3);
                     yield return Tap(Key.Digit1);
@@ -722,6 +723,7 @@ namespace CTCC
                     yield return Until(() => !busy, "EX01 03:16 settle");
                     Require(!CorroborationService.IsCorroborated(State), "EX01 rejects wrong player-entered time 03:16");
                     HandleAn02SurfaceZoneClick("EX01_RESET");
+                    yield return WaitForDesk();
                     yield return Tap(Key.Digit0);
                     yield return Tap(Key.Digit3);
                     yield return Tap(Key.Digit1);
@@ -746,27 +748,37 @@ namespace CTCC
                     Require(an02Surface.TriggerZoneById("MARK_ZERO"), "Click F101_ZERO on 3D paper");
                     yield return Until(() => !busy && State.f101Annotations.MarkedHotspot(ObservationRegistry.F101Sheet) == F101Annotations.Zero,
                         "AN02 3D surface marks F101 zero line");
-                    Require(an02Surface.TriggerZoneById("TOOL_STAMP_B"), "Pick Stamp B on wooden tool tray");
+                    Require(an02Surface.TriggerZoneById("TOOL_STAMP_B"), "Pick Stamp B beside the ink pad");
                     yield return Tap(Key.Escape);
                     yield return Until(() => !IsAn02Clipboard3DActive && !ui.IsModal && reportDraft.Decision == FormStatus.Unverified,
                         "Esc exits 3D AN02 surface while preserving F101Draft");
-                    yield return AimAndUseHere("F101");
-                    yield return Until(() => !busy && IsAn02DirectSurfaceActive && ui.IsStandaloneOverlay, "3D AN02 surface reopens with draft preserved");
+                    yield return OpenFormInput();
+                    yield return WaitForDesk();
 
                     // Paper-to-paper Branch C audit (DEC-V47-F101-REBIRTH-01): real AS-05B clipped + red contradiction bridge + 2-slot clinical note!
-                    Require(an02Surface.TriggerZoneById("TOOL_RED_PENCIL"), "Pick Red Audit Pencil on tool tray");
+                    Require(an02Surface.TriggerZoneById("TOOL_RED_PENCIL"), "Pick Red Audit Pencil on the counter");
+                    yield return WaitForDesk();
                     Require(an02Surface.TriggerZoneById("CLIP_" + ObservationRegistry.Bed3Meds), "Clip irrelevant Bed3 meds");
                     Require(an02Surface.TriggerZoneById("TEST_CLIP_CONTRADICTION"), "Test contradiction on irrelevant Bed3 meds");
                     Require(an02Surface.TriggerZoneById("CLIP_" + ObservationRegistry.Bed4Card), "Clip real AS-05B beside F101");
-                    Require(an02Surface.TriggerZoneById("LINK_CONTRADICTION") && An02ContradictionBridged,
+                    Require(an02Surface.TriggerZoneById("LINK_CONTRADICTION"), "Link stroke");
+                    yield return WaitForDesk();
+                    Require(An02ContradictionBridged,
                         "Draw red discrepancy bridge F101 <-> AS-05B with SpatialFieldVerified");
                     // Test overclaim (Scope=2 PatientPresent) rejected when attempting Stamp C -> switch to disciplined (Scope=1, Verdict=1)!
-                    Require(an02Surface.TriggerZoneById("NOTE_SCOPE") && an02Surface.TriggerZoneById("NOTE_SCOPE"), "Cycle Scope to PatientPresent overclaim");
+                    Require(an02Surface.TriggerZoneById("NOTE_SCOPE"), "Scope stroke");
+                    yield return WaitForDesk();
+                    Require(an02Surface.TriggerZoneById("NOTE_SCOPE"), "Cycle Scope to PatientPresent overclaim");
+                    yield return WaitForDesk();
                     Require(an02Surface.TriggerZoneById("NOTE_VERDICT"), "Set Verdict=1");
+                    yield return WaitForDesk();
                     Require(an02Surface.TriggerZoneById("TOOL_STAMP_C"), "Attempt Stamp C with overclaim");
                     Require(an02View == An02View.Clipboard, "unsupported overclaim rejected on 3D AN02 surface");
                     // Cycle Scope back to 1 (factual) -> Stamp C arms Preview!
-                    Require(an02Surface.TriggerZoneById("NOTE_SCOPE") && an02Surface.TriggerZoneById("NOTE_SCOPE"), "Cycle Scope back to factual (1)");
+                    Require(an02Surface.TriggerZoneById("NOTE_SCOPE"), "Scope stroke");
+                    yield return WaitForDesk();
+                    Require(an02Surface.TriggerZoneById("NOTE_SCOPE"), "Cycle Scope back to factual (1)");
+                    yield return WaitForDesk();
 
                     var annotationSaves = new AtomicSaves(Argument("-ctcc-save"));
                     Require(annotationSaves.Read(SaveSlot.Auto, out var annotated) == SaveRead.Valid &&
@@ -777,14 +789,18 @@ namespace CTCC
 
                     // Tactile Sign N. H. Minh -> cancel -> re-sign -> hold-to-stamp directly on the 3D F101 paper!
                     Require(an02Surface.TriggerZoneById("TOOL_STAMP_C") && an02View == An02View.Preview, "AN02 3D Stamp C Preview armed");
+                    yield return PickDeskPen();
                     AdvanceManualSignature(1.0f, true);
                     Require(an02SignComplete && an02View == An02View.Confirm, "AN02 3D manual cursive Sign N. H. Minh completed");
+                    yield return WaitForDesk();
                     HandleAn02SurfaceZoneClick("SIGN_CANCEL");
+                    yield return WaitForDesk();
                     Require(an02View == An02View.Clipboard && State.f101.revision == 0 && !GateService.G01(State),
                         "cancel after signing leaves history and G01 untouched");
                     Require(an02Surface.TriggerZoneById("TOOL_STAMP_C") && an02View == An02View.Preview, "Re-arm Stamp C");
+                    yield return PickDeskPen();
                     AdvanceManualSignature(1.0f, true);
-                    CompleteManualStampNow();
+                    yield return PressDeskStamp();
                     yield return Until(() => !busy && !ui.IsModal && !IsAn02Clipboard3DActive && State.f101.revision == 1,
                         "F101 Refuted committed via DEC-V47-F101-REBIRTH-01 3D Clipboard with SpatialFieldVerified provenance");
                     Require(State.f101.firstDecision == FormStatus.Refuted && State.f101.revision == 1 &&
@@ -793,7 +809,7 @@ namespace CTCC
                         State.f101History[0].annotations.SupportsRefutation(State) &&
                         F101Annotations.ResolveLinkProvenance(State) == F101LinkProvenance.SpatialFieldVerified &&
                         scene.refutedBay != null && scene.refutedBay.activeInHierarchy, "Refuted visual, 3D AN02 & spatial provenance verified");
-                    verification.Add("CH01 REBIRTH III PHASE 2.5 + F101 V2 INPUT PASS: 0 Journal in CH01, 3/4 Live Ward F101 Clipboard, Wooden Tool Tray, Paper-to-Paper AS-05B Bridge, 2-Slot Clinical Note, EX01 Graphite Margin & Manual Sign+Stamp.");
+                    verification.Add("CH01 REBIRTH III PHASE 2.5 + F101 V2 INPUT PASS: 0 Journal in CH01, LOC02 F101 counter, loose tools and separate pickups, Paper-to-Paper AS-05B Bridge, 2-Slot Clinical Note, EX01 Graphite Margin & Manual Sign+Stamp.");
                     yield return LookForWardConsequence(branch);
                     File.Copy(saves.SlotPath(SaveSlot.Auto), Path.Combine(Argument("-ctcc-input-qa"), "after-sign.json"), true);
                     if (captureExpansion) yield return new WaitForSecondsRealtime(0.75f);
@@ -974,7 +990,8 @@ namespace CTCC
             yield return Tap(Key.Z);
             Require(!an02Surface.ReadingClose && !an02PeekToggled, "AN02 ward framing restored");
                 Require(an02Surface.TriggerZoneById(branch == FormStatus.Affirmed ? "TOOL_STAMP_A" : "TOOL_STAMP_B") && an02View == An02View.Preview,
-                    $"Pick wooden stamp {branch} from tool tray");
+                    $"Pick wooden stamp {branch} beside the ink pad");
+            yield return PickDeskPen();
             yield return Hold(Key.Space, 2.2f);
             Require(!GateService.G01(State) && State.f101.revision == 0 && an02StampHoldProgress == 0,
                 "One uninterrupted hold cannot sign and stamp");
@@ -988,7 +1005,7 @@ namespace CTCC
                     using (var slotLock = new FileStream(autosave + ".lock", FileMode.Open,
                         FileAccess.ReadWrite, FileShare.None))
                     {
-                        CompleteManualStampNow();
+                        yield return PressDeskStamp();
                         yield return Until(() => !busy && !string.IsNullOrEmpty(formFeedback) && formFeedback.Contains("Chưa ghi được bản lưu"), "UI retries a blocked atomic save");
                         Require(State.sequence == sequence && State.f101.revision == 0 && !GateService.G01(State) &&
                             an02View == An02View.Confirm,
@@ -1000,7 +1017,7 @@ namespace CTCC
                     }
                     verification.Add("REBIRTH II SAVE FAILURE PASS: locked autosave leaves the same draft and revision, with the gate closed.");
                 }
-                CompleteManualStampNow();
+                yield return PressDeskStamp();
                 yield return Until(() => !busy && !IsAn02Clipboard3DActive && GateService.G01(State), $"F101 {branch} confirmation");
                 Require(State.f101.firstDecision == branch && State.f101.revision == 1 &&
                     FormService.Distortion(State) == (branch == FormStatus.Affirmed ? 1 : 0), $"F101 {branch} state");
@@ -1024,11 +1041,12 @@ namespace CTCC
                     int historyCount = State.f101History.Count;
                     yield return OpenFormInput();
                 Require(an02Surface.TriggerZoneById("TOOL_STAMP_B") && an02View == An02View.Preview,
-                    "Duplicate B stamp selected on the tray");
+                    "Duplicate B stamp selected beside the ink pad");
+                yield return PickDeskPen();
                 AdvanceManualSignature(1f, true);
                 Require(an02SignComplete && an02View == An02View.Confirm, "Duplicate B signed on 3D paper");
                     long sequence = State.sequence;
-                CompleteManualStampNow();
+                yield return PressDeskStamp();
                     yield return Until(() => !busy && !ui.IsModal, "duplicate F101 submission closes");
                     Require(!voice.IsSpeaking && !SignatureCuePlaying() && State.sequence == sequence &&
                         State.f101.revision == 1 && State.f101History.Count == historyCount,
@@ -1586,6 +1604,9 @@ namespace CTCC
             player.SetViewRotation(Quaternion.LookRotation(Vector3.left));
             yield return new WaitForSecondsRealtime(.28f);
             Require(!State.f101History[0].consequenceObserved, "filing alone does not mark the room as observed");
+            yield return WalkWithInput(new Vector3(4f, 0, -1.65f));
+            yield return WalkWithInput(new Vector3(4f, 0, 4.80f));
+            yield return WalkWithInput(new Vector3(7.24f, 0, 4.93f));
             yield return WalkWithInput(new Vector3(9.82f, 0f, 4.93f));
             Vector3 cue = branch switch
             {
@@ -1733,11 +1754,14 @@ namespace CTCC
         private IEnumerator OpenFormInput()
         {
             yield return Until(() => State.Happened("CH01-T06"), "room checkpoint");
-            yield return AimAndUseHere("F101");
-            if (State.chapter == "CH01")
-                yield return Until(() => !busy && IsAn02Clipboard3DActive && ui.IsModal, "3D AN02 clipboard ready");
-            else
-                yield return Choose("Đặt giấy lên bảng kẹp");
+            if (player.Feet.z > 1f)
+            {
+                yield return WalkWithInput(new Vector3(4, 0, 4.80f));
+                yield return WalkWithInput(new Vector3(4, 0, -1.65f));
+                yield return WalkWithInput(DeskTestFeet);
+            }
+            yield return AimAndUseHere(RealityTransaction.SigningDesk);
+            yield return Until(() => !busy && IsAn02Clipboard3DActive && ui.IsModal, "LOC02 signing counter ready");
         }
 
         private IEnumerator ResumeHandoverQA()

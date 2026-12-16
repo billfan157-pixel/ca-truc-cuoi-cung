@@ -86,7 +86,7 @@ namespace CTCC
 
             // Commit F101 (Refuted with full spatial provenance) -> return to AP02 for B06 collapse
             var refSub = PrepareSpatialCh01RefutationSubmission();
-            Apply(casework.SubmitF101(FormStatus.Refuted, refSub, player.Feet, out var evalC), "P3 Q04 F101 Refuted");
+            Apply(casework.SubmitF101(FormStatus.Refuted, refSub, DeskTestFeet, out var evalC), "P3 Q04 F101 Refuted");
             Require(evalC.Accepted && GateService.G01(State), "V36-CH01-Q04 F101 C accepted opening G01");
 
             player.Teleport(scene.Pad("AP02"));

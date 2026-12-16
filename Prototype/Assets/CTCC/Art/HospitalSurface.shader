@@ -147,7 +147,17 @@ Shader "CTCC/HospitalSurface"
             {
                 half4 baseTex = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, input.uv);
                 half4 maskTex = SAMPLE_TEXTURE2D(_MetallicGlossMap, sampler_MetallicGlossMap, input.uv);
-                half3 normalTS = UnpackNormalScale(SAMPLE_TEXTURE2D(_BumpMap, sampler_BumpMap, input.uv), _BumpScale);
+                // Distance/grazing normal filtering on cement tiles prevents sub-pixel grout shimmer while moving
+                half effBumpScale = _BumpScale;
+                float tileCovMax = 0.0;
+                if (_TileCells > 0.0)
+                {
+                    float2 tileGrad = fwidth(input.uv * _TileCells);
+                    tileCovMax = max(tileGrad.x, tileGrad.y);
+                    float groutMipFade = 1.0 - smoothstep(0.09, 0.38, tileCovMax);
+                    effBumpScale *= (half)lerp(0.28, 1.0, groutMipFade);
+                }
+                half3 normalTS = UnpackNormalScale(SAMPLE_TEXTURE2D(_BumpMap, sampler_BumpMap, input.uv), effBumpScale);
 
                 float3 posWS = input.positionWS;
                 float3 Ngeom = normalize(input.normalWS);
@@ -188,53 +198,62 @@ Shader "CTCC/HospitalSurface"
                 half smoothness = saturate(maskTex.a * _Smoothness);
                 if (_TileCells > 0.0)
                 {
-                    // The cement motif repeats in UV space, while the batch colour and sheen
-                    // vary between laid tiles. Fade the discontinuity as the joints become subpixel.
+                    // Restrained batch variation + selective world-space patina breakup (eliminates repetitive checkerboard
+                    // rhythm and prevents grazing grout shimmer as joints approach subpixel density).
                     float2 tileUv = input.uv * _TileCells;
                     float paintBatch = Hash21(floor(tileUv) + float2(19.0, 11.0)) - 0.5;
-                    float2 coverage = fwidth(tileUv);
-                    half variation = (half)((1.0 - smoothstep(0.08, 0.46, max(coverage.x, coverage.y))) * isFloor);
-                    albedo *= 1.0h + (half)paintBatch * variation * 0.12h;
-                    smoothness = saturate(smoothness + (half)paintBatch * variation * 0.16h * smoothstep(0.13h, 0.26h, maskTex.a));
+                    half variation = (half)((1.0 - smoothstep(0.08, 0.42, tileCovMax)) * isFloor);
+                    albedo *= 1.0h + (half)paintBatch * variation * 0.052h;
+                    smoothness = saturate(smoothness + (half)paintBatch * variation * 0.060h * smoothstep(0.11h, 0.24h, maskTex.a));
+
+                    // Selective world-space grout/wear rhythm breakup (broad swept paths vs dustier edges)
+                    float tilePath = Fbm2(posWS.xz * 0.42 + float2(7.3, -3.1));
+                    float groutMask = saturate((0.20 - (float)maskTex.a) * 6.0);
+                    albedo *= (half)(1.0 + (tilePath - 0.5) * 0.075 * isFloor - groutMask * (0.5 - tilePath) * 0.06 * isFloor);
                 }
                 // Slight glossy film on damp wall streaks + mottled wear variation on floors
-                smoothness = saturate(smoothness + (half)(risingDamp * 0.16) - (half)(ceilGrime * 0.10));
+                smoothness = saturate(smoothness + (half)(risingDamp * 0.14) - (half)(ceilGrime * 0.10));
                 if (_FloorWear > 0.001h)
                 {
                     float wearNoise = Fbm2(posWS.xz * 0.34 + float2(-2.9, 6.1));
                     float trafficPolish = smoothstep(0.30, 0.74, wearNoise) * 2.0 - 1.0;
-                    // Damp sheen pools on R floors, subtle wax polish tracks on B floors
+                    // Subtle damp sheen variation on R floors, gentle wax wear tracks on B floors
                     smoothness = saturate(smoothness + (half)(trafficPolish * _FloorWear * isFloor));
                     // Subtle darker dust buildup where smoothness drops
-                    albedo *= lerp(1.0h, 0.87h, saturate((half)(-trafficPolish * _FloorWear * isFloor * 1.45)));
+                    albedo *= lerp(1.0h, 0.89h, saturate((half)(-trafficPolish * _FloorWear * isFloor * 1.35)));
                 }
 
-                // Grazing Fresnel humid sheen on 2012 R terrazzo corridors & doorway sills (catches red ER & torch streaks!)
+                // Restrained grazing humid sheen on 2012 R corridors (reads wet-air humidity without blowing out under torch)
                 float3 viewDirWS = GetWorldSpaceNormalizeViewDir(posWS);
                 float ndotvGeom = saturate(dot(Ngeom, viewDirWS));
                 float rDampLayer = 1.0 - saturate(_CTCCLayerB);
-                float floorGrazing = pow(1.0 - ndotvGeom, 3.2) * isFloor * rDampLayer;
-                smoothness = saturate(smoothness + (half)(floorGrazing * 0.14 * saturate(_FloorWear * 4.0 + 0.35)));
+                float floorGrazing = pow(1.0 - ndotvGeom, 3.6) * isFloor * rDampLayer;
+                smoothness = saturate(smoothness + (half)(floorGrazing * 0.055 * saturate(_FloorWear * 3.5 + 0.30)));
+                // Pressed cement tiles remain fundamentally semi-matte even at grazing torch angles
+                if (_TileCells > 0.0 && isFloor > 0.5)
+                    smoothness = min(smoothness, 0.48h);
 
                 // Normal-derived micro-cavity darkening (enhances grout joints, flaking plaster & bevel crevices cleanly!)
-                float normalSteep = saturate(length(normalTS.xy) * 1.45);
-                half microCavity = (half)lerp(1.0, 0.84, normalSteep * saturate(_BumpScale));
+                float normalSteep = saturate(length(normalTS.xy) * 1.35);
+                half microCavity = (half)lerp(1.0, 0.86, normalSteep * saturate(effBumpScale));
 
-                // Close-range dual-octave procedural micro-grain normal (crisp limewash/terrazzo texture under flashlight < 4.0m)
+                // Close-range rotated dual-octave micro-grain (fine limewash/paint tooth without blocky square noise)
                 float camDist = length(_WorldSpaceCameraPos - posWS);
-                float microFade = saturate(1.0 - (camDist - 1.8) / 3.4) * _MicroGrain;
+                float microFade = saturate(1.0 - (camDist - 1.6) / 3.0) * _MicroGrain;
                 if (microFade > 0.005)
                 {
-                    float2 gp = worldProj * 38.0;
+                    float2 gp = worldProj * 56.0;
                     float g0 = Noise2(gp);
-                    float gx = Noise2(gp + float2(0.18, 0.0)) - g0;
-                    float gy = Noise2(gp + float2(0.0, 0.18)) - g0;
-                    float2 gp2 = worldProj * 112.0 + float2(5.3, -2.7);
+                    float gx = Noise2(gp + float2(0.16, 0.0)) - g0;
+                    float gy = Noise2(gp + float2(0.0, 0.16)) - g0;
+                    // Rotated second octave breaks axis-aligned grid artifacts under close flashlight
+                    float2 rotProj = float2(worldProj.x * 0.819 - worldProj.y * 0.574, worldProj.x * 0.574 + worldProj.y * 0.819);
+                    float2 gp2 = rotProj * 154.0 + float2(5.3, -2.7);
                     float f0 = Noise2(gp2);
-                    float fx = Noise2(gp2 + float2(0.24, 0.0)) - f0;
-                    float fy = Noise2(gp2 + float2(0.0, 0.24)) - f0;
-                    float nearBoost = saturate(1.0 - (camDist - 0.6) / 2.2);
-                    normalTS.xy += half2(gx, gy) * (half)(microFade * 2.4) + half2(fx, fy) * (half)(microFade * nearBoost * 1.45);
+                    float fx = Noise2(gp2 + float2(0.22, 0.0)) - f0;
+                    float fy = Noise2(gp2 + float2(0.0, 0.22)) - f0;
+                    float nearBoost = saturate(1.0 - (camDist - 0.5) / 2.0);
+                    normalTS.xy += half2(gx, gy) * (half)(microFade * 1.45) + half2(fx, fy) * (half)(microFade * nearBoost * 0.88);
                     normalTS = normalize(normalTS);
                 }
 

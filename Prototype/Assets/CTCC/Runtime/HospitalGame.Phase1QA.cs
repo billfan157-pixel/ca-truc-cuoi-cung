@@ -361,7 +361,7 @@ namespace CTCC
                 "Ch01JournalPolicy Phase 2: Journal is 100% locked across ALL of CH01 including B04-B05 (3D AN02 replaces notebook)");
             player.Teleport(scene.Pad("AP04"));
             Apply(casework.EnterRoom(player.Feet), "P1 JP enter 101");
-            Apply(casework.SubmitF101(FormStatus.Unverified, null, player.Feet, out _), "P1 JP F101 B");
+            Apply(casework.SubmitF101(FormStatus.Unverified, null, DeskTestFeet, out _), "P1 JP F101 B");
             player.Teleport(scene.Pad("AP02"));
             Apply(casework.AtHub(player.Feet, out _), "P1 JP B->R (T08)");
             Require(!IsJournalAllowedOnAn01 && !IsJournalAllowedInBackpack,

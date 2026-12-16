@@ -1,3 +1,39 @@
+# 16/12/2026 · Minh nhận và giữ đồ vật · DEC-GRIP-01
+
+- TASK007-B, TASK009-A/C · Cập nhật Core 05–07, R140–145 và GRIP-Q01–05. Bổ sung nhịp chuyển vật giữa hai tay, điểm tì từng ngón và cách giữ vật khi sử dụng. Tái dùng mẫu tay, tạo dải vòng có lòng rỗng. Giữ nguyên save v7, 143 thoại và điều kiện tiến trình.
+- Windows x64 f2ba09adb7b3, Unity 6000.3.28f1 từ cảnh có sẵn. Các bài hands, f101-desk, f101-motion, f101-v47 và Module đạt. Thử trực tiếp đầu vào cửa sổ ẩn dừng vì thiếu tiêu điểm hoặc khóa trỏ. Bài bổ sung với khóa trỏ mô phỏng đạt. Chưa nghiệm thu trên thiết bị thật.
+
+[Phim chuyển vật](../ch01r/evidence/grip-transfer.mp4) · [Phim ký và đóng dấu](../ch01r/evidence/grip-desk.mp4) · [Kết quả và giới hạn](../ch01r/evidence/grip-run.json)
+
+# 15/12/2026 · Cử động tay của Minh và Lan · DEC-HANDS-01
+
+- TASK007-B · TASK009-A/C · [Core 05](05_Art_Audio_Bible.docx), [06](06_Technical_Design_Document.docx) và [07](07_Production_Database.xlsx). Thêm nguồn R134–R139 và HANDS-Q01–Q05. Dùng lại các bộ xương, vật và vật liệu trong dự án. Giữ thoại, mốc sự kiện, cách quyết định F101 và dữ liệu lưu v7.
+- Điều chỉnh hướng khuỷu, xoay cẳng tay, khép và mở ngón. Khớp tay vào vật đang kéo, thân bút, dấu, phím và bìa sổ. Sửa việc chìa bị cất trước động tác vặn. Giữ ngòi bút của Lan ổn định khi chuyển tư thế.
+- Unity 6000.3.28f1 dựng Windows x64 từ cảnh sẵn có, mã thư viện fea65eb69fac. Kiểm tra tự động về cầm vật, bàn ký, đối chiếu F101, cảnh AN01 và Module đạt. Chờ duyệt bằng mắt và thử trên thiết bị thật.
+
+[Phim nhấc sổ và chỉ bảng](../ch01r/evidence/hands-an01.mp4) · [Phim ký và đóng dấu](../ch01r/evidence/hands-f101.mp4) · [Hồ sơ chạy thử](../ch01r/evidence/hands-run.json)
+
+# 15/12/2026 · F101 trên mặt quầy trực · DEC-F101-DESK-01
+
+- TASK007-B · TASK009-A/C. [Core 01](01_Game_Design_Document.docx), [03](03_World_Architecture_Bible.docx), [04](04_Level_Chapter_Design.docx), [05](05_Art_Audio_Bible.docx) và [06](06_Technical_Design_Document.docx) cập nhật vị trí ký, cách cầm từng vật, nhịp ký và điều kiện in dấu. [Core 07](07_Production_Database.xlsx) ghi quyết định thay phần dàn dựng cũ, sự kiện, câu đố, địa điểm, tài sản và F101-DESK-Q01–Q04.
+- Giữ điều tra tại AN02, điều kiện A/B/C và bản ký đầu. Tách ghế trống và gấp sổ khỏi lúc ký. Giữ dữ liệu 143 thoại, schema v7 và cảnh đối chiếu CH06.
+- Windows D3D11, thư viện trò chơi bf54734168f0, dùng lại cảnh và dữ liệu của bản thử có sẵn. Các bài tự động về bàn ký, đối chiếu F101 và hồi quy Module đạt. Chờ bản dựng sạch từ Unity Editor, thử với người chơi mới và duyệt chuyển động. [Phim thao tác](../ch01r/evidence/f101-desk-motion.mp4) · [Hồ sơ kiểm tra](../ch01r/evidence/f101-desk-run.json)
+
+# 14/12/2026 · Cảnh mở đầu CH01 · DEC-CH01-INTRO-01 · Chờ duyệt
+
+- [Core 04](04_Level_Chapter_Design.docx) bổ sung phần thiết kế **Tiếng gõ thứ ba** cho TASK007-A, gồm phân cảnh, giới hạn tiết lộ, đối chiếu sáu trò chơi kinh dị, hình minh họa và cách trả quyền tại AP00.
+- [Core 07](07_Production_Database.xlsx) ghi đề xuất ở Decisions, mười nguồn ở Research và INTRO-Q01–Q06 ở QA với trạng thái Chưa test. Chưa thay đổi mã game, vật chứng, thoại, Save v7 hay trạng thái nghiệm thu.
+
+---
+
+# 14/12/2026 · CH01–CH08 · DEC-UI-NO-EFFECT-ANNOTATIONS-01
+
+- Xóa sạch các dòng chữ chú thích hiệu ứng âm thanh/hình ảnh hiển thị mặc định (Nhóm A), tiền tố `directionalPrefix` gắn trước thoại và các nhãn mã thiết kế bị rò (`CH06-D12`, `CH07-D31`, `POST-D08`) trên 16 tệp mã nguồn runtime C# (`Ch01InteractiveFixtures.cs`, `HospitalGame.cs`, `HospitalGame.World.cs`, `HospitalGame.F101.cs`, `HospitalGame.An02Clipboard.cs`, `HospitalGame.Phone.cs`, `HospitalGame.Pages.cs`, `HospitalGame.ChapterFive.cs`, `HospitalGame.ChapterSix.cs`, `HospitalGame.ChapterSeven.cs`, `HospitalGame.ChapterEight.cs`, `GatekeeperCameo.cs`, `AnApparitionDirector.cs`, `HorrorExperienceDirector.cs`, `HunterOrderlyAI.cs`, `WorldStorytellingSystem.cs`). Giữ nguyên lời thoại nhân vật, suy nghĩ nội tâm `INNER_SUB_SILENT`, phản hồi WR05 (`"Tìm lối ra."`), `143/143` ID thoại `dialogue_silent_exploration_runtime.json`, `Save Schema v7` và hệ thống phụ đề trợ năng khiếm thính Nhóm B đặt sau cờ `VisitSettings.sfxCaptions` (mặc định `false`).
+- Ban hành rule workspace cấm đưa chú thích hiệu ứng hoặc `stageDirection` từ tài liệu thành văn bản HUD mặc định tại [.agents/rules/no-doc-effect-annotations-in-game.md](../../.agents/rules/no-doc-effect-annotations-in-game.md), `.cursor/rules/no-doc-effect-annotations-in-game.mdc` và [AGENTS.md](../../AGENTS.md); mở whitelist `.agents/rules/*.md` trong `docs/agent/project_docs.py`.
+- Đồng bộ Core `06–07` (`DEC-UI-NO-EFFECT-ANNOTATIONS-01`, `UI-CLEANUP-Q01`, `v3.6.2-UI-NO-EFFECT-ANNOTATIONS`), `RELEASE-NOTES.md`, `CHANGELOG.md`, `SHA256SUMS.txt` (`11/11`) và `docs/reference/`. Bản biên dịch Windows x64 D3D11 High `0ab9ad524380` (dùng lại cảnh/asset) đạt `CSC EXIT=0` và `53/53` Module QA `RESULT=PASS` (Input QA chưa chạy do yêu cầu tiêu điểm cửa sổ Windows).
+
+---
+
 # 13/12/2026 · CH01 · DEC-CH01-AAA-POLISH-01
 
 - Nâng cấp toàn diện Chương 1 Pass 1–2 (19 tệp mã nguồn C# & HLSL: `HospitalScene`, `CharacterActor`, `AnchorCinematicDirector`, `DiegeticPhone3D`, `MinhSigningHandController`, `DiegeticAn02Surface`, `BackpackStage3D`, `InspectionLightingRig`, `PhysicalInspector`, `B08EchoController`, `AmbientDreadDirector`, `HorrorExperienceDirector`, `Casework`, `HospitalUI.Backpack`, `HospitalGame.PovCapture`, `HospitalGame.World`, `EnvironmentalAudio`, `TarnishedMirror.shader`, `DigitalHumanEye.shader`): khử lỗi bóng CH07 trên gương Phòng 101 bằng PBR bạc thủy ngân; sửa triệt để tay xuyên màn hình & lỗi trắng bàn phím trên điện thoại 2012 `B01` sang thế cầm ngang lưng máy (`0 mm` chạm viền LCD) + bàn phím T9 đèn nền `512×384` trên `Sprites/Default`; nâng cấp mắt nâu trầm, tay tựa sổ cầm bút và cử chỉ mở lòng bàn tay `BOARD` của Y tá Lan; gắn tay trái 3D giữ bảng kẹp `F101` + khay gỗ 3D 5 đạo cụ không đè nhãn; hiển thị giấy nhắn chú Bảy trên phong bì 3D & khử lóa thư Lan 2005; tách 3 dấu ấn ánh sáng A/B/C tại `AP04`; tăng độ sâu mực sắt ướt theo nhánh của dư ảnh `B08`; bổ sung chớp gió mùa không tốn shadow đồng bộ sấm `B01`/`B07`, thang bất an điều tra Phòng 101 & kẹt cổng `WR05`, sảnh `B02` sạch HUD và sửa cướp kênh foley xúc giác.

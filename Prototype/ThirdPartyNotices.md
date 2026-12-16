@@ -1,5 +1,9 @@
 # Nguồn tài nguyên của bản dựng M2 Vertical Slice (kế thừa M0-R / M1-P)
 
+## CH01–02 · Bàn ký F101 · 15/12/2026
+
+AR-F101-DESK dùng lại các mẫu tay và tay áo của Minh, bút bi, con dấu gỗ, ảnh giấy và âm thanh đã kê khai. Dự án tự dựng hai bút chì lục giác, hộp mực, nỉ, chốt và vòng nhận biết trên cán dấu bằng mã khi chạy. Thớ nỉ và viền mực do dự án tạo. Không thêm nguồn bên ngoài.
+
 ## CH01 · 12/12/2026 · AR03
 
 Phần ánh hắt qua song cửa dùng mặt nạ 128 × 128 do mã của dự án tạo khi chạy. Phần nối tay áo ở AN02 dùng đường biên và vật liệu của mẫu tay Minh đã kê khai bên dưới. Chữ bên lề F101 dùng phông hiện có và nội dung của dự án. Đợt này không thêm phông, mẫu âm thanh, ảnh hay mô hình của bên thứ ba.

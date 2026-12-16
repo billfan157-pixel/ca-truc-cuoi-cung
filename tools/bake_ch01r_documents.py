@@ -117,17 +117,42 @@ def make_paper_base(
     return img
 
 
-def handwriting_font(size: int) -> ImageFont.FreeTypeFont:
-    """Authentic calligraphic Vietnamese-capable italic font (100% stacked diacritic coverage)."""
-    for candidate in (
-        r"C:\Windows\Fonts\palai.ttf",
-        r"C:\Windows\Fonts\SitkaVF-Italic.ttf",
-        r"C:\Windows\Fonts\cambriai.ttf",
-        r"C:\Windows\Fonts\timesi.ttf",
-    ):
+def handwriting_font(size: int, style: str = "lan") -> ImageFont.FreeTypeFont:
+    """Authentic Vietnamese-capable handwritten fonts differentiated per character (verified 0 .notdef tofu glyphs)."""
+    candidates = (
+        (
+            r"C:\Windows\Fonts\cambriai.ttf",
+            r"C:\Windows\Fonts\SitkaVF-Italic.ttf",
+            r"C:\Windows\Fonts\timesi.ttf",
+        )
+        if style == "bay"
+        else (
+            r"C:\Windows\Fonts\palai.ttf",
+            r"C:\Windows\Fonts\SitkaVF-Italic.ttf",
+            r"C:\Windows\Fonts\cambriai.ttf",
+            r"C:\Windows\Fonts\timesi.ttf",
+        )
+    )
+    for candidate in candidates:
         if Path(candidate).exists():
             return ImageFont.truetype(candidate, size)
     return font(size, bold=False)
+
+
+def serif_font(size: int, bold: bool = False, italic: bool = False) -> ImageFont.FreeTypeFont:
+    """Authentic 2005 Vietnamese newspaper serif typography (Times New Roman / Georgia)."""
+    if bold and italic:
+        cands = (r"C:\Windows\Fonts\timesbi.ttf", r"C:\Windows\Fonts\georgiaz.ttf")
+    elif bold:
+        cands = (r"C:\Windows\Fonts\timesbd.ttf", r"C:\Windows\Fonts\georgiab.ttf")
+    elif italic:
+        cands = (r"C:\Windows\Fonts\timesi.ttf", r"C:\Windows\Fonts\georgiai.ttf")
+    else:
+        cands = (r"C:\Windows\Fonts\times.ttf", r"C:\Windows\Fonts\georgia.ttf")
+    for c in cands:
+        if Path(c).exists():
+            return ImageFont.truetype(c, size)
+    return font(size, bold=bold)
 
 
 def draw_vietnamese_handwriting(
@@ -141,12 +166,13 @@ def draw_vietnamese_handwriting(
     alpha: int = 224,
     seed: int = 7700,
     centered: bool = False,
+    style: str = "lan",
 ) -> None:
     """Render authentic late-20th-century Vietnamese fountain/ballpoint pen handwriting
     with word-level organic baseline/angle variation, paper fiber ink absorption, and gentle ink bleed."""
     if not text or not text.strip():
         return
-    f = handwriting_font(size)
+    f = handwriting_font(size, style=style)
     rng = np.random.default_rng(seed)
     words = text.split(" ")
 
@@ -202,19 +228,24 @@ def draw_circular_postmark(
     color: tuple[int, int, int] = (78, 74, 68),
     seed: int = 7810,
 ) -> None:
-    """Authentic faded late-20th-century Vietnamese circular archival/postal ink stamp."""
-    sz = radius * 2 + 24
+    """Authentic faded late-20th-century Vietnamese circular archival/postal ink stamp (radius-scaled)."""
+    scale = max(0.6, radius / 80.0)
+    sz = radius * 2 + int(round(32 * scale))
     st = Image.new("RGBA", (sz, sz), (0, 0, 0, 0))
     ds = ImageDraw.Draw(st)
-    c = (*color, 178)
+    c = (*color, 184)
     cx = cy = sz // 2
-    ds.ellipse((cx - radius, cy - radius, cx + radius, cy + radius), outline=c, width=3)
-    ds.ellipse((cx - radius + 12, cy - radius + 12, cx + radius - 12, cy + radius - 12), outline=c, width=1)
-    ds.line((cx - radius + 16, cy - 16, cx + radius - 16, cy - 16), fill=c, width=2)
-    ds.line((cx - radius + 16, cy + 18, cx + radius - 16, cy + 18), fill=c, width=2)
-    ds.text((cx, cy - 36), top_label, font=font(14, True), fill=c, anchor="mm")
-    ds.text((cx, cy + 1), date_label, font=font(18, True), fill=c, anchor="mm")
-    ds.text((cx, cy + 36), "VIỆT NAM", font=font(13, True), fill=c, anchor="mm")
+    ds.ellipse((cx - radius, cy - radius, cx + radius, cy + radius), outline=c, width=max(2, int(round(3.5 * scale))))
+    inner_off = int(round(12 * scale))
+    ds.ellipse((cx - radius + inner_off, cy - radius + inner_off, cx + radius - inner_off, cy + radius - inner_off), outline=c, width=max(1, int(round(1.6 * scale))))
+    bar_in = int(round(16 * scale))
+    bar_y1 = int(round(17 * scale))
+    bar_y2 = int(round(19 * scale))
+    ds.line((cx - radius + bar_in, cy - bar_y1, cx + radius - bar_in, cy - bar_y1), fill=c, width=max(2, int(round(2.2 * scale))))
+    ds.line((cx - radius + bar_in, cy + bar_y2, cx + radius - bar_in, cy + bar_y2), fill=c, width=max(2, int(round(2.2 * scale))))
+    ds.text((cx, cy - int(round(37 * scale))), top_label, font=font(int(round(14 * scale)), True), fill=c, anchor="mm")
+    ds.text((cx, cy + int(round(1 * scale))), date_label, font=font(int(round(18 * scale)), True), fill=c, anchor="mm")
+    ds.text((cx, cy + int(round(37 * scale))), "VIỆT NAM", font=font(int(round(13 * scale)), True), fill=c, anchor="mm")
     arr = np.asarray(st, dtype=np.float32)
     noise = fbm_2d(sz, sz, (10, 28, 64), seed=seed)
     arr[..., 3] *= np.clip((noise - 0.18) * 1.75, 0.18, 0.92)
@@ -807,55 +838,366 @@ def build_nursing_alcove_and_reception_docs() -> None:
     dr.save(DEST / "Doc_DutyRoster.png")
 
 
+def make_kraft_surface(
+    w: int,
+    h: int,
+    base_rgb: tuple[int, int, int] = (176, 146, 108),
+    seed: int = 7601,
+    age: float = 0.65,
+    damp_corner_side: str = "br",
+    rib_strength: float = 0.022,
+) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+    """Generate authentic Vietnamese waxed/waterproof recycled kraft envelope pulp:
+    returns (rgb_float01, height_float01, ao_float01, smoothness_float01)."""
+    macro = fbm_2d(w, h, (4, 9, 20), seed=seed)
+    mid = fbm_2d(w, h, (28, 64, 128), seed=seed + 11)
+    fine = fbm_2d(w, h, (96, 220), seed=seed + 23)
+    # Directional recycled cellulose fiber streaks (fine smooth horizontal kraft paper machine grain)
+    streak_raw = fbm_2d(max(24, w // 4), h, (24, 72, 180), seed=seed + 37)
+    streaks = np.asarray(
+        Image.fromarray(streak_raw, mode="F").resize((w, h), Image.Resampling.BICUBIC),
+        dtype=np.float32,
+    )
+    # Fine isotropic recycled kraft cellulose pulp fibers & subtle aged mottling (zero blocky streaks!)
+    pulp_fine = fbm_2d(w, h, (40, 110, 260), seed=seed + 53)
+    flecks = np.clip((pulp_fine - 0.66) * 2.4, 0.0, 1.0)
+    # Subtle fine ribbed laid kraft lines
+    yy_n = np.linspace(0.0, 1.0, h, dtype=np.float32)[:, None]
+    ribs = np.sin(yy_n * math.tau * 78.0) * (rib_strength * 0.35)
+
+    arr = np.empty((h, w, 3), dtype=np.float32)
+    arr[..., 0] = base_rgb[0] / 255.0
+    arr[..., 1] = base_rgb[1] / 255.0
+    arr[..., 2] = base_rgb[2] / 255.0
+
+    grain_mod = 0.91 + 0.11 * macro + 0.065 * (mid - 0.5) + 0.038 * (streaks - 0.5) + 0.045 * (fine - 0.5) + ribs
+    arr *= grain_mod[..., None]
+    # Delicate natural unbleached wood-pulp mottling
+    arr *= (1.0 - flecks[..., None] * 0.10)
+
+    # Perimeter edge wear, handling oils & soft crease darkening
+    yy_e, xx_e = np.mgrid[0:h, 0:w].astype(np.float32)
+    ex = xx_e / max(1, w - 1) * 2.0 - 1.0
+    ey = yy_e / max(1, h - 1) * 2.0 - 1.0
+    edge_px = np.minimum(np.minimum(xx_e, w - 1 - xx_e), np.minimum(yy_e, h - 1 - yy_e))
+    edge_band = np.clip(1.0 - edge_px / (min(w, h) * 0.055), 0.0, 1.0)
+    corner_wear = np.clip((ex**2 * 0.52 + ey**2 * 0.52 - 0.28) * 1.15, 0.0, 1.0)
+    fox = np.array([0.42, 0.31, 0.19], dtype=np.float32)
+    arr = arr * (1.0 - corner_wear[..., None] * age * 0.24) + fox * (corner_wear[..., None] * age * 0.24)
+    arr -= edge_band[..., None] * np.array([0.11, 0.095, 0.08], dtype=np.float32)
+
+    height = 0.50 + (macro - 0.5) * 0.18 + (mid - 0.5) * 0.16 + (streaks - 0.5) * 0.12 + (fine - 0.5) * 0.08 + ribs * 1.2 - flecks * 0.08
+    ao = np.clip(0.95 - edge_band * 0.18 - flecks * 0.10 - (0.5 - mid) * 0.08, 0.45, 1.0)
+    # Dry waxed kraft has low matte roughness (~0.13-0.19 smoothness) with slight wax sheen variation
+    smooth = np.clip(0.14 + macro * 0.06 + streaks * 0.04, 0.08, 0.32)
+
+    # Consistent monsoon damp water-seepage stain (bottom-right on front, mirrored bottom-left on back!)
+    if damp_corner_side in ("br", "bl"):
+        cx = 0.80 if damp_corner_side == "br" else -0.80
+        cy = 0.80
+        dist = np.sqrt(((ex - cx) * 1.12) ** 2 + ((ey - cy) * 1.18) ** 2) + (macro - 0.5) * 0.14
+        wet_zone = np.clip(1.0 - dist * 1.55, 0.0, 1.0)
+        tide_ring = np.exp(-((dist - 0.56) * 20.0) ** 2) * (0.55 + 0.45 * mid)
+        stain = np.array([0.36, 0.28, 0.19], dtype=np.float32)
+        arr = arr * (1.0 - wet_zone[..., None] * 0.26) + stain * (wet_zone[..., None] * 0.26)
+        arr -= tide_ring[..., None] * 0.11
+        # Damp paper buckles subtly and gains faint humid sheen
+        height += np.sin(dist * 24.0 + macro * 5.0) * wet_zone * 0.045
+        smooth = np.clip(smooth + wet_zone * 0.14 + tide_ring * 0.05, 0.08, 0.46)
+        ao = np.clip(ao - tide_ring * 0.08, 0.42, 1.0)
+
+    return np.clip(arr, 0.0, 1.0), np.clip(height, 0.0, 1.0), np.clip(ao, 0.0, 1.0), np.clip(smooth, 0.0, 1.0)
+
+
+def save_pbr_mask_and_normal(prefix: str, height: np.ndarray, ao: np.ndarray, smooth: np.ndarray,
+                             normal_strength: float = 4.2, downscale: int = 2) -> None:
+    """Save Unity CloseUpHeroPBR Mask (R=Metal, G=AO, B=0, A=Smoothness) and OpenGL tangent-space Normal."""
+    nh, nw = height.shape
+    tw, th = max(256, nw // downscale), max(256, nh // downscale)
+    h_small = np.asarray(Image.fromarray(height, mode="F").resize((tw, th), Image.Resampling.BICUBIC), dtype=np.float32)
+    ao_small = np.asarray(Image.fromarray(ao, mode="F").resize((tw, th), Image.Resampling.BICUBIC), dtype=np.float32)
+    sm_small = np.asarray(Image.fromarray(smooth, mode="F").resize((tw, th), Image.Resampling.BICUBIC), dtype=np.float32)
+
+    normal_from_height_doc(h_small, strength=normal_strength).save(DEST / f"{prefix}_Normal.png")
+    mask = np.zeros((th, tw, 4), dtype=np.uint8)
+    mask[..., 0] = 0
+    mask[..., 1] = np.uint8(np.clip(ao_small * 255.0, 0, 255))
+    mask[..., 2] = 0
+    mask[..., 3] = np.uint8(np.clip(sm_small * 255.0, 0, 255))
+    Image.fromarray(mask, mode="RGBA").save(DEST / f"{prefix}_Mask.png")
+
+
+def draw_perforated_archive_stamp(img: Image.Image, box: tuple[int, int, int, int], seed: int = 7604) -> None:
+    """Authentic perforated Vietnamese archival gummed label/stamp with scalloped teeth and contact shadow."""
+    x0, y0, x1, y1 = box
+    sw, sh = x1 - x0, y1 - y0
+    pad = 24
+    canvas = Image.new("RGBA", (sw + pad * 2, sh + pad * 2), (0, 0, 0, 0))
+    mask = Image.new("L", (sw + pad * 2, sh + pad * 2), 0)
+    dm = ImageDraw.Draw(mask)
+    dm.rectangle((pad, pad, pad + sw, pad + sh), fill=255)
+    # Scalloped postage perforations around all 4 edges
+    pitch = 18
+    r = 6
+    for px in range(pad + 9, pad + sw - 5, pitch):
+        dm.ellipse((px - r, pad - r, px + r, pad + r), fill=0)
+        dm.ellipse((px - r, pad + sh - r, px + r, pad + sh + r), fill=0)
+    for py in range(pad + 9, pad + sh - 5, pitch):
+        dm.ellipse((pad - r, py - r, pad + r, py + r), fill=0)
+        dm.ellipse((pad + sw - r, py - r, pad + sw + r, py + r), fill=0)
+
+    # Soft paper thickness shadow on kraft envelope beneath stamp
+    shadow = Image.new("RGBA", canvas.size, (32, 22, 14, 0))
+    shadow.putalpha(mask.point(lambda v: int(v * 0.36)).filter(ImageFilter.GaussianBlur(4.0)))
+    img.paste(shadow, (x0 - pad + 4, y0 - pad + 5), shadow)
+
+    # Cream paper body + vintage green archival engraving inside stamp
+    stamp_rgb = make_paper_base(sw + pad * 2, sh + pad * 2, base_rgb=(218, 210, 186), seed=seed, age=0.45, punch_holes=False, fold_y=0.0)
+    ds = ImageDraw.Draw(stamp_rgb)
+    ix0, iy0, ix1, iy1 = pad + 14, pad + 14, pad + sw - 14, pad + sh - 14
+    ds.rectangle((ix0, iy0, ix1, iy1), fill=(58, 86, 62), outline=(42, 62, 46), width=3)
+    ds.rectangle((ix0 + 8, iy0 + 8, ix1 - 8, iy1 - 8), outline=(212, 204, 174), width=2)
+    cx = (ix0 + ix1) // 2
+    ds.text((cx, iy0 + 36), "BỆNH VIỆN", font=font(17, True), fill=(214, 208, 178), anchor="mm")
+    ds.text((cx, iy0 + 70), "AN SINH", font=font(28, True), fill=(236, 228, 198), anchor="mm")
+    ds.line((ix0 + 20, iy0 + 102, ix1 - 20, iy0 + 102), fill=(196, 190, 162), width=2)
+    ds.text((cx, iy0 + 136), "LƯU KHO", font=font(25, True), fill=(234, 226, 194), anchor="mm")
+    ds.text((cx, iy0 + 174), "HỒ SƠ · 2012", font=font(18, True), fill=(216, 208, 176), anchor="mm")
+    # Gentle aged ink wear across stamp engraving
+    s_arr = np.asarray(stamp_rgb, dtype=np.float32)
+    wear = fbm_2d(stamp_rgb.width, stamp_rgb.height, (12, 36), seed=seed + 9)
+    s_arr = np.clip(s_arr * (0.88 + 0.20 * wear[..., None]), 0, 255)
+    stamp_rgba = Image.fromarray(np.uint8(s_arr), mode="RGB").convert("RGBA")
+    stamp_rgba.putalpha(mask)
+    rot = stamp_rgba.rotate(-1.6, resample=Image.Resampling.BICUBIC, expand=False)
+    img.paste(rot, (x0 - pad, y0 - pad), rot)
+
+
+def draw_halftone_gate_photo(img: Image.Image, box: tuple[int, int, int, int], seed: int = 7658) -> None:
+    """Authentic grainy 2005 Vietnamese B&W halftone newsprint photo of rain-soaked An Sinh gate behind tape."""
+    x0, y0, x1, y1 = box
+    pw, ph = x1 - x0, y1 - y0
+    yy, xx = np.mgrid[0:ph, 0:pw].astype(np.float32)
+    u = xx / max(1, pw - 1)
+    v = yy / max(1, ph - 1)
+
+    # Stormy overcast dawn sky gradient + distant hospital silhouette + wet iron gate bars
+    n_sky = fbm_2d(pw, ph, (4, 12, 32), seed=seed)
+    luma = np.clip(0.56 - v * 0.24 + (n_sky - 0.5) * 0.22, 0.08, 0.85)
+    # Hospital facade silhouette in background (middle band)
+    bldg = (v > 0.30) & (v < 0.72) & (u > 0.14) & (u < 0.86)
+    luma = np.where(bldg, luma * 0.44 + 0.10, luma)
+    # Faint lit lobby glow behind gate
+    lobby_glow = np.exp(-(((u - 0.48) / 0.14) ** 2 + ((v - 0.56) / 0.12) ** 2))
+    luma = np.clip(luma + lobby_glow * 0.36, 0.05, 0.92)
+    # Wet courtyard reflection below
+    ground = v >= 0.70
+    luma = np.where(ground, 0.18 + lobby_glow * 0.28 + (n_sky - 0.5) * 0.12, luma)
+    # Gate pillars left/right + iron vertical bars + top crossbar
+    pillars = (u < 0.13) | (u > 0.87)
+    bars = ((np.mod(u * 14.0, 1.0) < 0.18) & (v > 0.20) & (v < 0.84)) | ((np.abs(v - 0.24) < 0.025) | (np.abs(v - 0.76) < 0.025))
+    luma = np.where(pillars, 0.14 + (n_sky - 0.5) * 0.08, luma)
+    luma = np.where(bars & (~pillars), luma * 0.22, luma)
+    # Diagonal police cordon tape across lower third
+    tape = np.abs(v - (0.64 + (u - 0.5) * 0.16)) < 0.024
+    tape_stripe = np.mod(u * 16.0 + v * 6.0, 1.0) > 0.48
+    luma = np.where(tape, np.where(tape_stripe, 0.82, 0.24), luma)
+
+    # Classic angled 45-deg halftone dot screen (newsprint ink on aged newsprint paper)
+    ang = math.radians(38.0)
+    rx = xx * math.cos(ang) - yy * math.sin(ang)
+    ry = xx * math.sin(ang) + yy * math.cos(ang)
+    screen = 0.5 + 0.5 * np.sin(rx * 1.12) * np.sin(ry * 1.12)
+    ink = np.clip((screen - luma) * 3.2 + 0.5, 0.0, 1.0)
+    grain = fbm_2d(pw, ph, (32, 96), seed=seed + 7)
+    ink = np.clip(ink * (0.86 + 0.24 * grain), 0.0, 1.0)
+
+    paper_col = np.array([194.0, 184.0, 160.0], dtype=np.float32)
+    ink_col = np.array([34.0, 32.0, 28.0], dtype=np.float32)
+    photo = paper_col * (1.0 - ink[..., None]) + ink_col * ink[..., None]
+    photo_img = Image.fromarray(np.uint8(np.clip(photo, 0, 255)), mode="RGB")
+    img.paste(photo_img, (x0, y0))
+    d = ImageDraw.Draw(img)
+    d.rectangle((x0, y0, x1, y1), outline=(58, 54, 46), width=3)
+
+
+def draw_brass_grommet(img: Image.Image, center: tuple[int, int], outer_r: int, hole_r: int) -> None:
+    """4x supersampled anti-aliased reinforced fiber ring + metallic aged brass eyelet grommet for archival key tag."""
+    cx, cy = center
+    wr = int(outer_r * 1.50)
+    ss = 4
+    sz = (wr + 8) * 2
+    hi = Image.new("RGBA", (sz * ss, sz * ss), (0, 0, 0, 0))
+    dh = ImageDraw.Draw(hi)
+    mc = (sz * ss) // 2
+    # Soft contact shadow beneath reinforcement ring
+    dh.ellipse((mc - (wr + 3) * ss, mc - (wr + 1) * ss, mc + (wr + 5) * ss, mc + (wr + 6) * ss), fill=(36, 26, 16, 72))
+    # Dark brown pressed-fiber reinforcing washer
+    dh.ellipse((mc - wr * ss, mc - wr * ss, mc + wr * ss, mc + wr * ss), fill=(116, 86, 54, 255), outline=(70, 50, 32, 255), width=3 * ss)
+    # Aged brass metal grommet collar with realistic upper-left metallic catchlight & lower-right bevel shadow
+    dh.ellipse((mc - outer_r * ss, mc - outer_r * ss, mc + outer_r * ss, mc + outer_r * ss), fill=(154, 124, 66, 255), outline=(74, 56, 28, 255), width=3 * ss)
+    in_r = outer_r - 5
+    dh.arc((mc - in_r * ss, mc - in_r * ss, mc + in_r * ss, mc + in_r * ss), 205, 345, fill=(224, 198, 128, 255), width=5 * ss)
+    dh.arc((mc - in_r * ss, mc - in_r * ss, mc + in_r * ss, mc + in_r * ss), 20, 165, fill=(88, 68, 34, 255), width=4 * ss)
+    # Inner punched shadow hole
+    dh.ellipse((mc - hole_r * ss, mc - hole_r * ss, mc + hole_r * ss, mc + hole_r * ss), fill=(26, 22, 18, 255), outline=(54, 42, 24, 255), width=3 * ss)
+    lo = hi.resize((sz, sz), Image.Resampling.LANCZOS)
+    img.paste(lo, (cx - sz // 2, cy - sz // 2), lo)
+
+
 def build_bay_envelope_and_letter() -> None:
-    """Authentic late-20th-century Vietnamese envelope & archival paper design (inspired by genuine 1970s–2000s Vietnamese stationery)."""
-    # 1. Vintage Vietnamese Envelope Front (1024 x 660 landscape — faded warm beige-cream paper, thin blue address lines,
-    #    circular ink postmark, vintage corner floral print, and natural Vietnamese blue-indigo ink handwriting!)
-    ew, eh = 1024, 660
-    env = make_paper_base(ew, eh, base_rgb=(206, 188, 164), seed=7601, age=0.66, punch_holes=False, fold_y=0.0, damp_corner=True)
-    # Soft worn dark patina along perimeter & fold edge (matches genuine aged Vietnamese envelope edges)
-    e_arr = np.asarray(env, dtype=np.float32) / 255.0
+    """AAA Real-Life 2012 Vietnamese Waterproof Archival Kraft Envelope (Front, Back, Flap Outer/Inner + PBR Normal/Mask)."""
+    # ------------------------------------------------------------------
+    # 1A. ENVELOPE FRONT FACE (2048 x 1320) + _Normal + _Mask
+    #     Authentic real-world Vietnamese brown kraft document envelope (túi đựng hồ sơ giấy xi măng chống ẩm)
+    #     hand-delivered by Uncle Bảy into the gate mailbox — ZERO postage stamps, ZERO fake postmarks!
+    #     Only subtle commercial kraft dotted guide lines + Uncle Bảy's hurried dark ballpoint handwriting,
+    #     handling creases, and monsoon damp tide-marks!
+    # ------------------------------------------------------------------
+    ew, eh = 2048, 1320
+    e_rgb, e_h, e_ao, e_sm = make_kraft_surface(ew, eh, base_rgb=(174, 143, 105), seed=7601, age=0.70, damp_corner_side="br")
+    # Subtle soft internal bulge shading + gentle diagonal handling creases (envelope has been carried in rain!)
     yy_e, xx_e = np.mgrid[0:eh, 0:ew].astype(np.float32)
-    edge_d = np.minimum(np.minimum(xx_e / 34.0, (ew - xx_e) / 34.0), np.minimum(yy_e / 28.0, (eh - yy_e) / 36.0))
-    edge_wear = np.clip(1.0 - edge_d, 0.0, 1.0)
-    e_arr -= edge_wear[..., None] * np.array([0.16, 0.15, 0.14], dtype=np.float32)
-    # Subtle warm rosy-beige age blush toward upper half
-    blush = np.exp(-(((xx_e / ew - 0.36) ** 2) / 0.18 + ((yy_e / eh - 0.30) ** 2) / 0.22))
-    e_arr += blush[..., None] * np.array([0.045, 0.012, 0.008], dtype=np.float32)
-    env = Image.fromarray(np.uint8(np.clip(e_arr, 0.0, 1.0) * 255.0), mode="RGB")
+    u = xx_e / max(1, ew - 1)
+    v = yy_e / max(1, eh - 1)
+    bulge = np.exp(-(((u - 0.52) / 0.42) ** 2 + ((v - 0.50) / 0.38) ** 2))
+    # Faint diagonal thumb-handling crease across upper-right & lower-left corner wear
+    crease_ur = np.exp(-((((u - 0.78) * 0.72 + (v - 0.18) * 0.69) * 32.0) ** 2)) * np.clip(1.0 - np.hypot(u - 0.80, v - 0.18) * 3.8, 0.0, 1.0)
+    e_rgb -= crease_ur[..., None] * 0.055
+    e_h = np.clip(e_h + bulge * 0.08 - crease_ur * 0.12, 0.0, 1.0)
+    # Subtle wear & faint dark pressure impression near bottom-left where the steel paperclip clamps Uncle Bảy's note
+    clip_shade = np.exp(-(((u - 0.23) / 0.16) ** 2 + ((v - 0.73) / 0.15) ** 2))
+    e_rgb *= (1.0 - clip_shade[..., None] * 0.045)
+    e_ao = np.clip(e_ao - clip_shade * 0.08 - crease_ur * 0.10, 0.40, 1.0)
 
-    # Subtle vintage printed floral motif at bottom-left
-    draw_vintage_envelope_sprig(env, 32, 275, seed=7605)
-
+    env = Image.fromarray(np.uint8(np.clip(e_rgb * 255.0, 0, 255)), mode="RGB")
     de = ImageDraw.Draw(env)
-    guide_blue = (102, 134, 158)
-    ink_indigo = (32, 48, 86)
 
-    # Top-left: 3 classic thin blue printed sender lines + handwritten sender
-    for ly in (156, 204, 252):
-        de.line((68, ly, 392, ly), fill=guide_blue, width=2)
-    draw_vietnamese_handwriting(env, (74, 114), "Ông Bảy — Bảo vệ", size=30, color=ink_indigo, slant=-0.16, base_angle=-0.4, alpha=216, seed=7610)
-    draw_vietnamese_handwriting(env, (78, 162), "Bệnh viện An Sinh", size=28, color=ink_indigo, slant=-0.15, base_angle=-0.2, alpha=210, seed=7611)
-    draw_vietnamese_handwriting(env, (80, 210), "Chốt cổng phụ", size=27, color=ink_indigo, slant=-0.15, base_angle=0.1, alpha=206, seed=7612)
+    # Minimal authentic commercial Vietnamese kraft document envelope pre-print:
+    # just faint thin dotted writing lines in dark sepia-gray (no postage stamp, no post office cancellation!)
+    dot_col = (104, 88, 68)
+    ink_bay = (22, 34, 62)
 
-    # Top-right: vintage archive/hospital stamp seal + circular ink postmark (matches reference layout!)
-    de.rectangle((866, 38, 976, 178), fill=(192, 186, 162), outline=(126, 120, 102), width=2)
-    de.rectangle((876, 48, 966, 168), fill=(72, 102, 74), outline=(188, 182, 154), width=2)
-    de.text((921, 70), "AN SINH", font=font(15, True), fill=(224, 218, 188), anchor="mm")
-    de.text((921, 108), "LƯU KHO", font=font(16, True), fill=(232, 224, 194), anchor="mm")
-    de.text((921, 146), "2012", font=font(16, True), fill=(220, 214, 182), anchor="mm")
-    draw_circular_postmark(env, (568, 226), 80, "AN SINH · CỔNG PHỤ", "17 · 11 · 12", color=(88, 84, 76), seed=7602)
-    draw_circular_postmark(env, (866, 146), 76, "GIAO TẬN TAY", "17 · 11 · 12", color=(74, 70, 64), seed=7603)
+    def draw_dotted_line(x0: int, x1: int, y_line: int) -> None:
+        for dx in range(x0, x1, 14):
+            de.ellipse((dx, y_line - 1, dx + 4, y_line + 2), fill=dot_col)
 
-    # Bottom-right: 3 classic thin blue printed recipient lines + handwritten address
-    for ly in (428, 488, 548):
-        de.line((454, ly, 946, ly), fill=guide_blue, width=2)
-    draw_vietnamese_handwriting(env, (458, 382), "Kính gửi:  Anh Nguyễn Hoàng Minh", size=34, color=(26, 44, 82), slant=-0.17, base_angle=-0.45, alpha=224, seed=7615)
-    draw_vietnamese_handwriting(env, (466, 442), "Đ/c:  Cổng phụ Bệnh viện An Sinh", size=30, color=(32, 50, 88), slant=-0.15, base_angle=-0.2, alpha=216, seed=7616)
-    draw_vietnamese_handwriting(env, (520, 502), "Đêm 17-11-2012  (Chống ẩm)", size=28, color=(38, 54, 86), slant=-0.14, base_angle=0.1, alpha=208, seed=7617)
+    # Top-left: hurried handwritten sender by Uncle Bảy (ordinary blue-black Thiên Long ballpoint pen)
+    de.text((134, 186), "Người gửi:", font=font(24, False), fill=(86, 72, 54))
+    draw_dotted_line(268, 860, 218)
+    draw_dotted_line(134, 860, 294)
+    draw_dotted_line(134, 860, 370)
+    draw_vietnamese_handwriting(env, (278, 162), "Ông Bảy (Bảo vệ)", size=46, color=ink_bay, slant=-0.10, base_angle=-0.35, alpha=228, seed=7610, style="bay")
+    draw_vietnamese_handwriting(env, (152, 238), "Chốt cổng phụ — BV An Sinh", size=42, color=ink_bay, slant=-0.09, base_angle=-0.2, alpha=216, seed=7611, style="bay")
+    draw_vietnamese_handwriting(env, (154, 314), "Đêm 17/11/2012", size=40, color=(36, 48, 74), slant=-0.09, base_angle=0.15, alpha=208, seed=7612, style="bay")
+
+    # Center-right: clear deliberate handwritten recipient address (positioned right of x=900 so clipped note at bottom-left never overlaps!)
+    de.text((906, 610), "Kính gửi:", font=font(28, False), fill=(82, 68, 50))
+    draw_dotted_line(1044, 1900, 648)
+    draw_dotted_line(906, 1900, 760)
+    draw_dotted_line(906, 1900, 872)
+    draw_vietnamese_handwriting(env, (1062, 580), "Anh Nguyễn Hoàng Minh", size=58, color=(18, 32, 64), slant=-0.11, base_angle=-0.4, alpha=236, seed=7615, style="bay")
+    draw_vietnamese_handwriting(env, (928, 694), "Để lại tại hộp thư cổng phụ", size=45, color=(26, 40, 72), slant=-0.10, base_angle=-0.15, alpha=222, seed=7616, style="bay")
+    draw_vietnamese_handwriting(env, (932, 808), "(Giấy tờ cũ năm 2005 — giữ khô)", size=42, color=(34, 46, 72), slant=-0.09, base_angle=0.1, alpha=212, seed=7617, style="bay")
+
+    # Subtle small commercial envelope size spec in very faint gray ink near bottom-right corner
+    de.text((1896, 1214), "C5 · 162×229 mm", font=font(19, False), fill=(112, 96, 74), anchor="ra")
+
     env.save(DEST / "Doc_BayEnvelopeFront.png")
+    save_pbr_mask_and_normal("Doc_BayEnvelopeFront", e_h, e_ao, e_sm, normal_strength=4.6, downscale=2)
 
-    # 2. Legacy combined sheet (cleaned to 100% canon dates — no 2012 time-travel paradox or bracketed stage notes!)
+    # ------------------------------------------------------------------
+    # 1B. ENVELOPE BACK FACE (2048 x 1320) + _Normal + _Mask
+    #     True real-world back construction: diagonal folded side-wings + overlapping bottom trapezoid
+    #     with glued seam shadows, subtle amber animal-glue sheen along seam, & string-clasp wear ring!
+    # ------------------------------------------------------------------
+    b_rgb, b_h, b_ao, b_sm = make_kraft_surface(ew, eh, base_rgb=(172, 142, 104), seed=7671, age=0.70, damp_corner_side="bl")
+
+    # Construct authentic overlapping envelope back panel seam geometry in pixel space!
+    # In image coords: y=0 is TOP (mouth opening), y=eh is BOTTOM fold.
+    # Side wings fold inward to x=0.14..0.86; bottom trapezoid panel folds UP from y=eh to y=0.22*eh, tapering inward!
+    # Bottom panel boundary: top horizontal edge at v=0.23 for u in [0.16, 0.84], diagonal side edges down to (0.02, 0.96) and (0.98, 0.96)
+    diag_l = 0.23 + np.maximum(0.0, (0.16 - u) / 0.14) * 0.74
+    diag_r = 0.23 + np.maximum(0.0, (u - 0.84) / 0.14) * 0.74
+    bot_edge_v = np.maximum(0.23, np.maximum(diag_l, diag_r))
+    in_bottom_flap = v >= bot_edge_v
+
+    # Side wing seams visible in upper corners above bottom flap
+    left_wing_edge = u <= (0.155 - np.clip(v, 0.0, 0.30) * 0.08)
+    right_wing_edge = u >= (0.845 + np.clip(v, 0.0, 0.30) * 0.08)
+
+    # Signed distance to bottom flap overlap seam (for crisp paper step shadow + glue sheen + normal ridge!)
+    dist_seam = v - bot_edge_v
+    seam_shadow = np.exp(-((dist_seam + 0.006) * 95.0) ** 2) * (dist_seam < 0.004)
+    seam_highlight = np.exp(-((dist_seam - 0.003) * 160.0) ** 2) * (dist_seam >= 0.0)
+    glue_sheen = np.exp(-((dist_seam + 0.004) * 55.0) ** 2) * (dist_seam < 0.002)
+
+    # Slight tone difference between side flaps and bottom overlapping panel (realistic multi-layer kraft!)
+    b_rgb = np.where(in_bottom_flap[..., None], b_rgb * 1.015, b_rgb * 0.955)
+    b_rgb = np.where((left_wing_edge | right_wing_edge)[..., None] & (~in_bottom_flap[..., None]), b_rgb * 0.985, b_rgb)
+    # Dark contact shadow along overlap seam + tiny sunlit bevel lip
+    b_rgb -= seam_shadow[..., None] * np.array([0.16, 0.14, 0.12], dtype=np.float32)
+    b_rgb += seam_highlight[..., None] * np.array([0.045, 0.040, 0.030], dtype=np.float32)
+    # Subtle glossy dried glue trace along glued overlap
+    b_rgb -= glue_sheen[..., None] * np.array([0.04, 0.045, 0.055], dtype=np.float32)
+    b_h += in_bottom_flap.astype(np.float32) * 0.14 + seam_highlight * 0.04
+    b_ao = np.clip(b_ao - seam_shadow * 0.34, 0.32, 1.0)
+    b_sm = np.clip(b_sm + glue_sheen * 0.24, 0.08, 0.56)
+
+    # Darkened string-rub ring around lower red clasp button at (u=0.50, v=0.53)
+    btn_dist = np.sqrt(((u - 0.50) * (ew / eh)) ** 2 + (v - 0.53) ** 2)
+    rub_ring = np.exp(-((btn_dist - 0.072) * 26.0) ** 2)
+    btn_shadow = np.exp(-((btn_dist) * 18.0) ** 2)
+    b_rgb -= (rub_ring * 0.065 + btn_shadow * 0.09)[..., None]
+    b_ao = np.clip(b_ao - btn_shadow * 0.28 - rub_ring * 0.10, 0.30, 1.0)
+    # Subtle darkened crease shadow right along top mouth edge (v < 0.05) where flap folds over
+    top_mouth = np.clip(1.0 - v / 0.045, 0.0, 1.0)
+    b_rgb -= top_mouth[..., None] * 0.09
+    b_ao = np.clip(b_ao - top_mouth * 0.20, 0.30, 1.0)
+
+    back_env = Image.fromarray(np.uint8(np.clip(b_rgb * 255.0, 0, 255)), mode="RGB")
+    db = ImageDraw.Draw(back_env)
+    # Subtle understated commercial kraft envelope factory spec near very bottom fold (like real Vietnamese VPP envelopes)
+    db.text((ew // 2, eh - 68), "Giấy Kraft chống ẩm · C5 (162 × 229 mm)", font=font(18, False), fill=(110, 92, 70), anchor="mm")
+    back_env.save(DEST / "Doc_BayEnvelopeBack.png")
+    save_pbr_mask_and_normal("Doc_BayEnvelopeBack", b_h, b_ao, b_sm, normal_strength=5.0, downscale=2)
+
+    # ------------------------------------------------------------------
+    # 1C. ENVELOPE FLAP OUTER & INNER (2048 x 768) + _Normal + _Mask
+    #     Outer flap: creased hinge line + red-button wear ring.
+    #     Inner flap: lighter unbleached kraft + translucent glossy dried mucilage adhesive strip!
+    # ------------------------------------------------------------------
+    fw, fh = 2048, 768
+    fo_rgb, fo_h, fo_ao, fo_sm = make_kraft_surface(fw, fh, base_rgb=(174, 144, 106), seed=7681, age=0.66, damp_corner_side="none")
+    yy_f, xx_f = np.mgrid[0:fh, 0:fw].astype(np.float32)
+    uf = xx_f / max(1, fw - 1)
+    vf = yy_f / max(1, fh - 1)  # 0=hinge top, 1=flap tip bottom
+    hinge_crease = np.exp(-((vf - 0.05) * 42.0) ** 2)
+    fo_rgb -= hinge_crease[..., None] * 0.085
+    fo_h -= hinge_crease * 0.14
+    fo_ao = np.clip(fo_ao - hinge_crease * 0.20, 0.35, 1.0)
+    # Button wear halo near flap tip (u=0.50, v=0.72)
+    fbtn_d = np.sqrt(((uf - 0.50) * (fw / fh)) ** 2 + (vf - 0.72) ** 2)
+    fbtn_sh = np.exp(-(fbtn_d * 11.5) ** 2)
+    fo_rgb -= fbtn_sh[..., None] * 0.085
+    fo_ao = np.clip(fo_ao - fbtn_sh * 0.24, 0.35, 1.0)
+    Image.fromarray(np.uint8(np.clip(fo_rgb * 255.0, 0, 255)), mode="RGB").save(DEST / "Doc_BayEnvelopeFlap.png")
+    save_pbr_mask_and_normal("Doc_BayEnvelopeFlap", fo_h, fo_ao, fo_sm, normal_strength=4.5, downscale=2)
+
+    # Inner flap underside: slightly paler dry raw kraft + dried amber mucilage gum band near tip edge (v in 0.72..0.93)
+    fi_rgb, fi_h, fi_ao, fi_sm = make_kraft_surface(fw, fh, base_rgb=(194, 168, 130), seed=7685, age=0.48, damp_corner_side="none", rib_strength=0.012)
+    gum_noise = fbm_2d(fw, fh, (16, 48), seed=7689)
+    gum_band = np.clip(1.0 - np.abs(vf - 0.82) / 0.12, 0.0, 1.0) * np.clip(1.0 - np.abs(uf - 0.5) / 0.42, 0.0, 1.0)
+    gum_band = np.clip(gum_band * 2.6 * (0.75 + 0.5 * gum_noise), 0.0, 1.0)
+    gum_tint = np.array([0.66, 0.52, 0.30], dtype=np.float32)
+    fi_rgb = fi_rgb * (1.0 - gum_band[..., None] * 0.36) + gum_tint * (gum_band[..., None] * 0.36)
+    # Dried envelope mucilage catches subtle glossy specular sheen under raking light!
+    fi_sm = np.clip(fi_sm + gum_band * 0.48, 0.10, 0.68)
+    fi_h += gum_band * 0.045 - hinge_crease * 0.12
+    Image.fromarray(np.uint8(np.clip(fi_rgb * 255.0, 0, 255)), mode="RGB").save(DEST / "Doc_BayEnvelopeFlapInner.png")
+    save_pbr_mask_and_normal("Doc_BayEnvelopeFlapInner", fi_h, fi_ao, fi_sm, normal_strength=4.0, downscale=2)
+
+    # 2. Legacy combined sheet (cleaned to 100% canon dates — preserved for backwards references)
     lt = make_paper_base(seed=7611, base_rgb=(218, 206, 174), age=0.68, punch_holes=False, fold_y=0.52, damp_corner=True)
     dl = ImageDraw.Draw(lt)
     dl.rectangle((54, 48, W - 54, 620), outline=(136, 122, 92), width=2)
@@ -897,143 +1239,368 @@ def build_bay_envelope_and_letter() -> None:
 
 
 def build_ch01_rebirth3_e10a_parts() -> None:
-    """Core v3.6.2 (DEC-V36-CH01-01) separated E10a physical artifacts + clean 2012 phone LCD fallback.
-    100% diegetic — ZERO artist/material descriptions, ZERO PC keybinds, ZERO 2006/2012 newspaper time-travel paradoxes!"""
-    # 1. External Appointment Note outside envelope (Doc_BayNote.png — concise canon Core 07 Evidence Specs!14)
-    nw, nh = 1024, 760
-    note = make_paper_base(nw, nh, base_rgb=(228, 220, 198), seed=7631, age=0.40, punch_holes=False, fold_y=0.48, damp_corner=True)
+    """Core v3.6.2 (DEC-V36-CH01-01) High-Craft E10a Physical Artifacts (Front + Back + Crease Normal Maps):
+    1) Uncle Bảy's folded ruled notepad slip (Doc_BayNote + _Back + _Normal)
+    2) Lan's quarter-folded 2005 letter (Doc_LanLetter2005 + _Back + _Normal)
+    3) 19/11/2005 2-column torn newsprint clipping with halftone photo (Doc_Newspaper2005 + _Back + _Normal)
+    4) Wing-C oxidized key manila warehouse tag with brass grommet (Doc_KeyCTag + _Back + _Normal)
+    100% verbatim canon — ZERO spoilers, ZERO artist notes, ZERO PC keybinds!"""
+
+    # ==================================================================
+    # 1. EXTERNAL NOTE FROM UNCLE BẢY (1536 x 1140 — Front + Back + Normal)
+    #    Authentic Vietnamese ruled tear-off pad paper (pale cyan lines + crimson left margin + center fold!)
+    # ==================================================================
+    nw, nh = 1536, 1140
+    note = make_paper_base(nw, nh, base_rgb=(232, 224, 202), seed=7631, age=0.42, punch_holes=False, fold_y=0.50, damp_corner=True)
+    n_arr = np.asarray(note, dtype=np.float32) / 255.0
+    yy_n, xx_n = np.mgrid[0:nh, 0:nw].astype(np.float32)
+    # Subtle fibrous tear-off deckle darkening along the top edge (torn from a pad!)
+    top_tear_wave = 18.0 + 9.0 * np.sin(xx_n * 0.028) + 5.0 * np.cos(xx_n * 0.087)
+    top_edge_fade = np.clip(1.0 - np.maximum(0.0, yy_n - top_tear_wave * 0.35) / 38.0, 0.0, 1.0)
+    n_arr -= top_edge_fade[..., None] * 0.075
+    note = Image.fromarray(np.uint8(np.clip(n_arr * 255.0, 0, 255)), mode="RGB")
+
     dn = ImageDraw.Draw(note)
-    for gy in range(132, nh - 70, 62):
-        dn.line((56, gy, nw - 56, gy), fill=(192, 188, 174), width=1)
-    draw_vietnamese_handwriting(note, (nw // 2, 72), "Cổng phụ An Sinh, đêm 17-11-2012", size=28, color=(52, 54, 58), slant=-0.12, base_angle=-0.3, alpha=208, seed=7630, centered=True)
-    draw_vietnamese_handwriting(note, (96, 152), "Minh à,", size=38, color=(28, 34, 48), slant=-0.14, base_angle=-0.4, alpha=224, seed=7631)
-    draw_vietnamese_handwriting(note, (96, 232), "Nếu chưa thấy tôi, vào quầy trực chờ.", size=40, color=(22, 30, 46), slant=-0.14, base_angle=-0.2, alpha=232, seed=7632)
-    draw_vietnamese_handwriting(note, (96, 326), "Chìa cổng phụ tôi buộc sẵn bên ngoài bì chống ẩm.", size=31, color=(34, 42, 56), slant=-0.12, base_angle=0.1, alpha=216, seed=7633)
-    draw_vietnamese_handwriting(note, (96, 396), "Thư cũ của cô Lan và giấy tờ liên quan nằm bên trong.", size=31, color=(34, 42, 56), slant=-0.12, base_angle=-0.2, alpha=216, seed=7634)
-    draw_vietnamese_handwriting(note, (710, 526), "Chú Bảy", size=40, color=(26, 34, 52), slant=-0.16, base_angle=-0.8, alpha=226, seed=7635, centered=True)
-    draw_signature_flourish(dn, 665, 586, seed=7632, color=(34, 44, 64), scale=0.86)
+    # Authentic Vietnamese notebook pale-cyan ruling & faint pink left vertical margin line
+    dn.line((118, 42, 118, nh - 36), fill=(198, 146, 146), width=2)
+    dn.line((124, 42, 124, nh - 36), fill=(214, 174, 172), width=1)
+    for gy in range(202, nh - 84, 92):
+        dn.line((54, gy, nw - 54, gy), fill=(168, 184, 194), width=2)
+
+    ink_bay_note = (22, 34, 62)
+    draw_vietnamese_handwriting(note, (nw // 2 + 24, 94), "Cổng phụ An Sinh, đêm 17-11-2012", size=40, color=(48, 54, 66), slant=-0.08, base_angle=-0.25, alpha=216, seed=7630, centered=True, style="bay")
+    draw_vietnamese_handwriting(note, (154, 214), "Minh à,", size=54, color=ink_bay_note, slant=-0.10, base_angle=-0.35, alpha=232, seed=7631, style="bay")
+    draw_vietnamese_handwriting(note, (154, 316), "Nếu chưa thấy tôi, vào quầy trực chờ.", size=56, color=(18, 28, 54), slant=-0.10, base_angle=-0.2, alpha=238, seed=7632, style="bay")
+    draw_vietnamese_handwriting(note, (154, 474), "Chìa cổng phụ tôi buộc sẵn bên ngoài bì chống ẩm.", size=42, color=(28, 38, 62), slant=-0.09, base_angle=0.1, alpha=224, seed=7633, style="bay")
+    draw_vietnamese_handwriting(note, (154, 576), "Thư cũ của cô Lan và giấy tờ liên quan nằm bên trong.", size=42, color=(28, 38, 62), slant=-0.09, base_angle=-0.15, alpha=224, seed=7634, style="bay")
+    draw_vietnamese_handwriting(note, (1086, 774), "Chú Bảy", size=56, color=ink_bay_note, slant=-0.12, base_angle=-0.7, alpha=232, seed=7635, centered=True, style="bay")
+    draw_signature_flourish(dn, 1004, 868, seed=7632, color=(28, 40, 68), scale=1.28)
     note.save(DEST / "Doc_BayNote.png")
 
-    # 2. Authentic Late-20th-Century Vietnamese Handwritten Letter (Doc_LanLetter2005.png + _Back.png)
-    #    Modeled closely on authentic Vietnamese personal letter composition: warm aged cream paper, faint subtle lines,
-    #    quarter-fold creases, centered date & salutation, flowing faded blue-indigo pen handwriting, 2-line centered closing.
-    #    100% verbatim Core 07 Evidence Specs!14 text — ZERO spoilers, ZERO printed boxes, ZERO artist notes!
-    lan = make_paper_base(seed=7641, base_rgb=(224, 214, 192), age=0.66, punch_holes=False, fold_y=0.50, damp_corner=True)
-    # Add gentle vertical center fold crease (classic folded-in-quarters letter tucked inside an envelope)
+    # Back of Uncle Bảy's note: real thin notepad reverse with mirrored margin rule & subtle ink bleed-through!
+    note_back = make_paper_base(nw, nh, base_rgb=(228, 220, 198), seed=7636, age=0.44, punch_holes=False, fold_y=0.50, damp_corner=False)
+    mirrored_note = note.transpose(Image.Transpose.FLIP_LEFT_RIGHT).filter(ImageFilter.GaussianBlur(1.8))
+    nb_arr = np.asarray(note_back, dtype=np.float32)
+    mn_arr = np.asarray(mirrored_note, dtype=np.float32)
+    nb_arr = np.clip(nb_arr - np.clip((214.0 - mn_arr) / 214.0, 0.0, 1.0) * 16.0, 0.0, 255.0)
+    # Mirror the damp raindrop stain on bottom-left of reverse side for physical continuity!
+    ex_n = np.linspace(-1.0, 1.0, nw, dtype=np.float32)[None, :]
+    ey_n = np.linspace(-1.0, 1.0, nh, dtype=np.float32)[:, None]
+    d_n = np.sqrt(((ex_n + 0.78) * 1.2) ** 2 + ((ey_n - 0.82) * 1.2) ** 2)
+    ring_n = np.clip(1.0 - d_n * 1.65, 0.0, 1.0)
+    nb_arr = nb_arr * (1.0 - ring_n[..., None] * 0.20) + np.array([116.0, 100.0, 74.0], dtype=np.float32) * (ring_n[..., None] * 0.20)
+    note_back = Image.fromarray(np.uint8(np.clip(nb_arr, 0, 255)), mode="RGB")
+    dnb = ImageDraw.Draw(note_back)
+    dnb.line((nw - 118, 42, nw - 118, nh - 36), fill=(214, 184, 180), width=1)
+    for gy in range(202, nh - 84, 92):
+        dnb.line((54, gy, nw - 54, gy), fill=(196, 202, 200), width=1)
+    note_back.save(DEST / "Doc_BayNote_Back.png")
+
+    # Crease & cellulose fiber normal map for BayNote (horizontal center fold at v=0.50!)
+    nf_h = 0.50 + (fbm_2d(nw // 2, nh // 2, (24, 64, 160), seed=7638) - 0.5) * 0.14
+    yv_n = np.linspace(0.0, 1.0, nh // 2, dtype=np.float32)[:, None]
+    nf_h -= np.exp(-((yv_n - 0.50) * 90.0) ** 2) * 0.28
+    nf_h += np.exp(-((yv_n - 0.508) * 115.0) ** 2) * 0.10
+    normal_from_height_doc(np.clip(nf_h, 0.0, 1.0), strength=5.8).save(DEST / "Doc_BayNote_Normal.png")
+
+    # ==================================================================
+    # 2. LAN'S 2005 HANDWRITTEN LETTER (1536 x 2048 — Front + Back + Quarter-Fold Normal)
+    #    100% verbatim Core 07 Evidence Specs!14 text — quarter-folded cream stationery aged 7 years!
+    # ==================================================================
+    lw, lh = 1536, 2048
+    lan = make_paper_base(lw, lh, base_rgb=(224, 214, 190), seed=7641, age=0.68, punch_holes=False, fold_y=0.50, damp_corner=True)
     l_arr = np.asarray(lan, dtype=np.float32) / 255.0
-    xx_l = np.linspace(0.0, 1.0, W, dtype=np.float32)[None, :]
-    v_dark = np.exp(-((xx_l - 0.50) * 135.0) ** 2)
-    v_hi = np.exp(-((xx_l - 0.504) * 175.0) ** 2)
-    l_arr -= v_dark[..., None] * 0.048
-    l_arr += v_hi[..., None] * 0.018
-    lan = Image.fromarray(np.uint8(np.clip(l_arr, 0.0, 1.0) * 255.0), mode="RGB")
+    xx_l = np.linspace(0.0, 1.0, lw, dtype=np.float32)[None, :]
+    yy_l = np.linspace(0.0, 1.0, lh, dtype=np.float32)[:, None]
+    # Pronounced authentic quarter-fold creases (vertical at x=0.50, horizontal at y=0.50) matching 3D unfold hinges!
+    v_dark = np.exp(-((xx_l - 0.50) * 125.0) ** 2)
+    v_hi = np.exp(-((xx_l - 0.505) * 165.0) ** 2)
+    h_dark = np.exp(-((yy_l - 0.50) * 125.0) ** 2)
+    h_hi = np.exp(-((yy_l - 0.505) * 165.0) ** 2)
+    l_arr -= (v_dark * 0.062 + h_dark * 0.036)[..., None]
+    l_arr += (v_hi * 0.024 + h_hi * 0.018)[..., None]
+    # Subtle 7-year storage foxing slightly stronger along outer folded quadrant edges
+    edge_fox = np.clip((np.abs(xx_l - 0.5) * 2.0) ** 3 * 0.06 + (np.abs(yy_l - 0.5) * 2.0) ** 3 * 0.06, 0.0, 0.12)
+    l_arr -= edge_fox[..., None] * np.array([0.45, 0.62, 0.92], dtype=np.float32)
+    lan = Image.fromarray(np.uint8(np.clip(l_arr * 255.0, 0, 255)), mode="RGB")
 
     dl = ImageDraw.Draw(lan)
-    # Very faint vintage notebook horizontal ruling lines (subtle, never overpowering the handwriting)
-    for gy in range(214, H - 150, 68):
-        dl.line((76, gy, W - 76, gy), fill=(196, 190, 172), width=1)
+    for gy in range(324, lh - 220, 102):
+        dl.line((112, gy, lw - 112, gy), fill=(192, 186, 168), width=2)
 
-    ink_lan = (34, 54, 96)
-    # Centered traditional Vietnamese date header & salutation (inspired by reference letter)
-    draw_vietnamese_handwriting(lan, (W // 2, 118), "An Sinh, ngày 17 tháng 11 năm 2005", size=34, color=ink_lan, slant=-0.16, base_angle=-0.4, alpha=214, seed=7640, centered=True)
-    # Subtle handwritten pen underline under day/month digits
-    dl.line((454, 162, 488, 161), fill=(*ink_lan,), width=2)
-    dl.line((586, 161, 616, 160), fill=(*ink_lan,), width=2)
-    draw_vietnamese_handwriting(lan, (W // 2, 194), "Anh Minh,", size=40, color=(28, 48, 92), slant=-0.17, base_angle=-0.5, alpha=224, seed=7641, centered=True)
+    ink_lan = (30, 50, 96)
+    draw_vietnamese_handwriting(lan, (lw // 2, 178), "An Sinh, ngày 17 tháng 11 năm 2005", size=50, color=ink_lan, slant=-0.16, base_angle=-0.4, alpha=216, seed=7640, centered=True, style="lan")
+    dl.line((682, 242, 732, 240), fill=ink_lan, width=3)
+    dl.line((878, 240, 924, 239), fill=ink_lan, width=3)
+    draw_vietnamese_handwriting(lan, (lw // 2, 294), "Anh Minh,", size=60, color=(24, 44, 92), slant=-0.17, base_angle=-0.5, alpha=228, seed=7641, centered=True, style="lan")
 
-    # Natural indented paragraphs in flowing blue-indigo handwriting (100% Core 07 canon!)
     lan_paragraphs = [
-        (168, 304, "Em cần nói với anh một chuyện ở bệnh viện."),
-        (118, 392, "Anh có thể đến gặp em sau ca trực không?"),
-        (118, 480, "Em không muốn để chuyện này qua thêm một ngày nữa."),
+        (244, 462, "Em cần nói với anh một chuyện ở bệnh viện."),
+        (174, 594, "Anh có thể đến gặp em sau ca trực không?"),
+        (174, 726, "Em không muốn để chuyện này qua thêm một ngày nữa."),
     ]
     for idx, (lx, ly, line_txt) in enumerate(lan_paragraphs):
         draw_vietnamese_handwriting(
             lan,
             (lx, ly),
             line_txt,
-            size=38,
+            size=56,
             color=ink_lan,
             slant=-0.17,
             base_angle=-0.35 + (idx % 2) * 0.25,
-            alpha=218,
+            alpha=222,
             seed=7642 + idx * 17,
             centered=False,
+            style="lan",
         )
 
-    # Classic 2-line centered-right closing signature ("Em / Lan") matching late-20th-century Vietnamese letter style
-    draw_vietnamese_handwriting(lan, (648, 690), "Em", size=38, color=ink_lan, slant=-0.18, base_angle=-0.6, alpha=214, seed=7650, centered=True)
-    draw_vietnamese_handwriting(lan, (654, 764), "Lan", size=50, color=(26, 46, 90), slant=-0.19, base_angle=-1.0, alpha=226, seed=7651, centered=True)
-    draw_ink_smudge(lan, (790, 920), radius=38, color=(54, 72, 108), seed=7644)
+    draw_vietnamese_handwriting(lan, (972, 1044), "Em", size=56, color=ink_lan, slant=-0.18, base_angle=-0.6, alpha=218, seed=7650, centered=True, style="lan")
+    draw_vietnamese_handwriting(lan, (982, 1152), "Lan", size=76, color=(22, 42, 88), slant=-0.19, base_angle=-1.0, alpha=232, seed=7651, centered=True, style="lan")
+    draw_ink_smudge(lan, (1186, 1388), radius=54, color=(52, 70, 106), seed=7644)
     lan.save(DEST / "Doc_LanLetter2005.png")
 
-    # Back of Lan's letter: subtle ink bleed-through + ONLY Bảy's brief pencil note at bottom (ZERO material/fold/artist notes!)
-    lan_back = make_paper_base(seed=7645, base_rgb=(222, 212, 190), age=0.66, punch_holes=False, fold_y=0.50, damp_corner=True)
-    mirrored_lan = lan.transpose(Image.Transpose.FLIP_LEFT_RIGHT).filter(ImageFilter.GaussianBlur(1.5))
+    # Back of Lan's letter: subtle ink bleed-through + matching quarter folds + Uncle Bảy's graphite pencil note
+    lan_back = make_paper_base(lw, lh, base_rgb=(222, 212, 188), seed=7645, age=0.68, punch_holes=False, fold_y=0.50, damp_corner=False)
+    mirrored_lan = lan.transpose(Image.Transpose.FLIP_LEFT_RIGHT).filter(ImageFilter.GaussianBlur(2.0))
     lb_arr = np.asarray(lan_back, dtype=np.float32)
     ml_arr = np.asarray(mirrored_lan, dtype=np.float32)
-    lb_arr = np.clip(lb_arr - np.clip((210.0 - ml_arr) / 210.0, 0.0, 1.0) * 14.0, 0.0, 255.0)
-    lan_back = Image.fromarray(np.uint8(lb_arr), mode="RGB")
-    draw_vietnamese_handwriting(lan_back, (132, 990), "Tìm thấy kẹp sau ngăn kéo tủ lưu trữ khi dọn kho.", size=28, color=INK_PENCIL, slant=-0.14, base_angle=-0.5, alpha=184, seed=7646)
-    draw_vietnamese_handwriting(lan_back, (670, 1054), "16-11-2012 — Bảy", size=27, color=INK_PENCIL, slant=-0.14, base_angle=-0.3, alpha=176, seed=7647, centered=True)
+    lb_arr = np.clip(lb_arr - np.clip((210.0 - ml_arr) / 210.0, 0.0, 1.0) * 16.0, 0.0, 255.0)
+    # Matching vertical fold + mirrored damp corner on bottom-left
+    lb_arr -= (v_dark * 12.0)[..., None]
+    ex_l = np.linspace(-1.0, 1.0, lw, dtype=np.float32)[None, :]
+    ey_l = np.linspace(-1.0, 1.0, lh, dtype=np.float32)[:, None]
+    d_l = np.sqrt(((ex_l + 0.78) * 1.2) ** 2 + ((ey_l - 0.82) * 1.2) ** 2)
+    ring_l = np.clip(1.0 - d_l * 1.65, 0.0, 1.0)
+    lb_arr = lb_arr * (1.0 - ring_l[..., None] * 0.22) + np.array([116.0, 98.0, 70.0], dtype=np.float32) * (ring_l[..., None] * 0.22)
+    lan_back = Image.fromarray(np.uint8(np.clip(lb_arr, 0, 255)), mode="RGB")
+    draw_vietnamese_handwriting(lan_back, (196, 1480), "Tìm thấy kẹp sau ngăn kéo tủ lưu trữ khi dọn kho.", size=40, color=INK_PENCIL, slant=-0.10, base_angle=-0.4, alpha=192, seed=7646, style="bay")
+    draw_vietnamese_handwriting(lan_back, (1014, 1582), "16-11-2012 — Bảy", size=39, color=INK_PENCIL, slant=-0.10, base_angle=-0.25, alpha=186, seed=7647, centered=True, style="bay")
     lan_back.save(DEST / "Doc_LanLetter2005_Back.png")
 
-    # 3. Torn 19/11/2005 Newspaper Clipping (Doc_Newspaper2005.png — strictly 19/11/2005 facts per Core 07, ZERO 2006/demolition/wrong-name paradox!)
-    pw, ph = 1024, 1180
-    news = make_paper_base(pw, ph, base_rgb=(196, 188, 166), seed=7651, age=0.80, punch_holes=False, fold_y=0.52, damp_corner=True)
-    dnw = ImageDraw.Draw(news)
-    dnw.rectangle((40, 40, pw - 40, ph - 40), outline=(72, 68, 58), width=3)
-    dnw.text((70, 62), "BÁO ĐỊA PHƯƠNG  ·  SỐ RA NGÀY 19/11/2005  ·  TIN THỜI SỰ", font=font(20, True), fill=(62, 58, 50))
-    dnw.line((64, 102, pw - 64, 102), fill=(48, 46, 40), width=4)
-    dnw.line((64, 112, pw - 64, 112), fill=(82, 78, 68), width=1)
-    dnw.text((pw // 2, 176), "HỎA HOẠN RẠNG SÁNG TẠI", font=font(40, True), fill=(32, 30, 26), anchor="mm")
-    dnw.text((pw // 2, 232), "BỆNH VIỆN TỪ THIỆN AN SINH:", font=font(42, True), fill=(32, 30, 26), anchor="mm")
-    dnw.text((pw // 2, 290), "13 NGƯỜI TỬ VONG", font=font(46, True), fill=(116, 36, 30), anchor="mm")
-    dnw.line((90, 336, pw - 90, 336), fill=(92, 88, 76), width=2)
+    # Quarter-fold & rag-fiber normal map for Lan's letter (aligned with 3D unfold hinges!)
+    lf_h = 0.50 + (fbm_2d(lw // 2, lh // 2, (20, 56, 150), seed=7648) - 0.5) * 0.14
+    xv_l = np.linspace(0.0, 1.0, lw // 2, dtype=np.float32)[None, :]
+    yv_l = np.linspace(0.0, 1.0, lh // 2, dtype=np.float32)[:, None]
+    lf_h -= np.exp(-((xv_l - 0.50) * 95.0) ** 2) * 0.26
+    lf_h += np.exp(-((xv_l - 0.508) * 120.0) ** 2) * 0.10
+    lf_h -= np.exp(-((yv_l - 0.50) * 95.0) ** 2) * 0.28
+    lf_h += np.exp(-((yv_l - 0.508) * 120.0) ** 2) * 0.11
+    normal_from_height_doc(np.clip(lf_h, 0.0, 1.0), strength=6.2).save(DEST / "Doc_LanLetter2005_Normal.png")
 
-    col_lines = [
-        "Rạng sáng ngày 18/11/2005, một vụ hỏa hoạn nghiêm trọng bùng phát",
-        "tại Bệnh viện từ thiện An Sinh trong cơn mưa lớn. Ngọn lửa lan nhanh",
-        "từ khu kỹ thuật sang khu lưu bệnh tạm thời thuộc diện bảo trợ nhân",
-        "đạo, khiến công tác tiếp cận gặp nhiều trở ngại.",
-        "",
-        "Theo thông cáo sơ bộ của cơ quan chức năng trong sáng cùng ngày,",
-        "vụ cháy đã cướp đi sinh mạng của 13 người, trong đó có 01 nữ điều",
-        "dưỡng đang trực ca đêm. Nguyên nhân ban đầu được xác định là sự cố",
-        "chập điện hệ thống dây dẫn khu kỹ thuật.",
-        "",
-        "Cơ sở đã tạm đình chỉ tiếp nhận bệnh nhân để cơ quan công an phong",
-        "tỏa, khám nghiệm hiện trường và tiếp tục xác minh danh tính đầy đủ",
-        "các nạn nhân theo quy định.",
+    # ==================================================================
+    # 3. TORN 19/11/2005 LOCAL NEWSPAPER CLIPPING (1536 x 1770 — Front + Back + Normal)
+    #    Authentic 2005 Vietnamese 2-column serif newsprint + B&W halftone gate photo + real reverse columns!
+    #    100% strictly 19/11/2005 canon facts — ZERO spoilers!
+    # ==================================================================
+    pw, ph = 1536, 1770
+    news = make_paper_base(pw, ph, base_rgb=(194, 184, 158), seed=7651, age=0.84, punch_holes=False, fold_y=0.50, damp_corner=True)
+    # Organic coarse recycled newsprint pulp grain & yellowed aged perimeter
+    nw_arr = np.asarray(news, dtype=np.float32) / 255.0
+    pulp_n = fbm_2d(pw, ph, (48, 128, 256), seed=7652)
+    nw_arr *= (0.94 + 0.11 * pulp_n[..., None])
+    # Subtle fibrous tear edge shading along top & bottom edges (pairs with torn 3D silhouette!)
+    yy_p, xx_p = np.mgrid[0:ph, 0:pw].astype(np.float32)
+    tear_edge = np.clip(1.0 - np.minimum(yy_p, ph - 1 - yy_p) / 48.0, 0.0, 1.0)
+    nw_arr -= tear_edge[..., None] * np.array([0.07, 0.065, 0.055], dtype=np.float32)
+    news = Image.fromarray(np.uint8(np.clip(nw_arr * 255.0, 0, 255)), mode="RGB")
+
+    dnw = ImageDraw.Draw(news)
+    # Authentic 2005 Vietnamese newspaper top running header
+    dnw.line((76, 80, pw - 76, 80), fill=(46, 44, 38), width=5)
+    dnw.text((82, 96), "BÁO ĐỊA PHƯƠNG", font=serif_font(30, bold=True), fill=(36, 34, 28))
+    dnw.text((pw // 2, 112), "SỐ 323  ·  THỨ BẢY, 19/11/2005", font=serif_font(25, bold=True), fill=(62, 58, 48), anchor="mm")
+    dnw.text((pw - 82, 98), "TIN THỜI SỰ · TRANG 1", font=serif_font(24, bold=True), fill=(62, 58, 48), anchor="ra")
+    dnw.line((76, 144, pw - 76, 144), fill=(46, 44, 38), width=4)
+    dnw.line((76, 154, pw - 76, 154), fill=(82, 78, 66), width=2)
+
+    # Classic bold serif Vietnamese newspaper banner headline
+    dnw.text((pw // 2, 232), "HỎA HOẠN RẠNG SÁNG TẠI", font=serif_font(62, bold=True), fill=(28, 26, 22), anchor="mm")
+    dnw.text((pw // 2, 308), "BỆNH VIỆN TỪ THIỆN AN SINH:", font=serif_font(64, bold=True), fill=(28, 26, 22), anchor="mm")
+    dnw.text((pw // 2, 392), "13 NGƯỜI TỬ VONG", font=serif_font(74, bold=True), fill=(112, 32, 26), anchor="mm")
+    dnw.line((108, 448, pw - 108, 448), fill=(76, 72, 62), width=3)
+    dnw.text((pw // 2, 476), "Sơ bộ xác định chập điện khu kỹ thuật lan sang khu lưu bệnh tạm thời trong cơn mưa lớn",
+             font=serif_font(26, italic=True), fill=(60, 56, 46), anchor="mm")
+    dnw.line((76, 506, pw - 76, 506), fill=(104, 98, 84), width=2)
+
+    # Authentic 2-column layout with vertical column rule & grainy B&W halftone photo inset at top-right!
+    mid_x = pw // 2
+    dnw.line((mid_x, 530, mid_x, 1408), fill=(116, 110, 94), width=2)
+
+    left_col = [
+        ("TP. — Rạng sáng ngày 18/11/2005,", True),
+        ("một vụ hỏa hoạn nghiêm trọng bùng", False),
+        ("phát tại Bệnh viện từ thiện An Sinh", False),
+        ("trong cơn mưa lớn kéo dài.", False),
+        ("", False),
+        ("Ngọn lửa bùng lên từ khu kỹ thuật", False),
+        ("rồi lan nhanh sang khu lưu bệnh tạm", False),
+        ("thời thuộc diện bảo trợ nhân đạo,", False),
+        ("khiến công tác tiếp cận hiện trường", False),
+        ("gặp nhiều trở ngại.", False),
+        ("", False),
+        ("Theo thông cáo sơ bộ của cơ quan", False),
+        ("chức năng trong sáng cùng ngày, vụ", False),
+        ("cháy đã cướp đi sinh mạng của 13", False),
+        ("người, trong đó có 01 nữ điều dưỡng", False),
+        ("đang làm nhiệm vụ trực ca đêm.", False),
     ]
-    y_cur = 374
-    for ln in col_lines:
-        if ln:
-            dnw.text((76, y_cur), ln, font=font(24, False), fill=(44, 42, 36))
-        y_cur += 40
-    dnw.line((76, y_cur + 16, pw - 76, y_cur + 16), fill=(112, 108, 94), width=2)
-    dnw.text((76, y_cur + 38), "THÔNG TIN TIẾP THEO (TRANG 4):", font=font(20, True), fill=(58, 54, 46))
-    # Authentic faint water-smeared newsprint lines instead of bracketed "[Mép báo rách...]" text!
-    dnw.text((76, y_cur + 76), "Danh sách sơ bộ các nạn nhân và thân nhân liên hệ bàn tiếp...", font=font(21, False), fill=(76, 72, 62))
-    dnw.text((76, y_cur + 112), "1. Nữ điều dưỡng trực đêm khoa Nội trú · 2. Bệnh nhân lưu...", font=font(20, False), fill=(118, 110, 96))
-    # Heavy authentic damp/torn crease obscuring lower-right column
-    draw_ink_smudge(news, (640, y_cur + 108), radius=105, color=(138, 128, 106), seed=7655)
-    draw_ink_smudge(news, (790, y_cur + 122), radius=118, color=(98, 88, 70), seed=7659)
+    y_l = 542
+    for txt, is_lead in left_col:
+        if txt:
+            dnw.text((88, y_l), txt, font=serif_font(33, bold=is_lead), fill=(36, 34, 28))
+        y_l += 50 if txt else 26
+
+    # Top-right B&W Halftone Press Photo + italic caption
+    draw_halftone_gate_photo(news, (mid_x + 34, 544, pw - 86, 926), seed=7658)
+    dnw.text(((mid_x + 34 + pw - 86) // 2, 950), "Cổng Bệnh viện An Sinh được phong tỏa sáng 18/11/2005.",
+             font=serif_font(23, italic=True), fill=(62, 58, 48), anchor="mm")
+    dnw.line((mid_x + 34, 976, pw - 86, 976), fill=(120, 114, 98), width=1)
+
+    right_col = [
+        "Nguyên nhân ban đầu được xác định",
+        "là sự cố chập điện hệ thống dây dẫn",
+        "khu kỹ thuật trong điều kiện mưa ẩm.",
+        "",
+        "Cơ sở đã tạm đình chỉ tiếp nhận bệnh",
+        "nhân để cơ quan công an phong tỏa,",
+        "khám nghiệm hiện trường và tiếp tục",
+        "xác minh danh tính đầy đủ các nạn",
+        "nhân theo quy định.",
+    ]
+    y_r = 998
+    for txt in right_col:
+        if txt:
+            dnw.text((mid_x + 36, y_r), txt, font=serif_font(33, bold=False), fill=(36, 34, 28))
+        y_r += 48 if txt else 22
+
+    # Bottom continuation strip (faded & rain-smudged near torn lower-right edge)
+    dnw.line((76, 1432, pw - 76, 1432), fill=(78, 74, 62), width=3)
+    dnw.text((88, 1456), "THÔNG TIN TIẾP THEO (TRANG 4):", font=serif_font(28, bold=True), fill=(52, 48, 40))
+    dnw.text((88, 1506), "Danh sách sơ bộ các nạn nhân và hướng dẫn thân nhân liên hệ bàn tiếp nhận...", font=serif_font(28, False), fill=(72, 68, 56))
+    dnw.text((88, 1554), "1. Nữ điều dưỡng trực đêm khoa Nội trú  ·  2. Bệnh nhân lưu bệnh tạm...", font=serif_font(27, False), fill=(112, 104, 88))
+    draw_ink_smudge(news, (960, 1544), radius=150, color=(132, 120, 98), seed=7655)
+    draw_ink_smudge(news, (1188, 1570), radius=165, color=(94, 84, 66), seed=7659)
     news.save(DEST / "Doc_Newspaper2005.png")
 
-    # 4. Wing-C Key Manila Tag (Doc_KeyCTag.png — 1024 x 620)
-    tw, th = 1024, 620
-    tag = make_paper_base(tw, th, base_rgb=(210, 192, 148), seed=7661, age=0.62, punch_holes=False, fold_y=0.0, damp_corner=False)
+    # Back of Newspaper Clipping: Real reverse-printed cropped 2005 local newsprint + front headline bleed-through!
+    news_back = make_paper_base(pw, ph, base_rgb=(190, 180, 154), seed=7654, age=0.84, punch_holes=False, fold_y=0.50, damp_corner=False)
+    mirrored_news = news.transpose(Image.Transpose.FLIP_LEFT_RIGHT).filter(ImageFilter.GaussianBlur(1.7))
+    nwb_arr = np.asarray(news_back, dtype=np.float32)
+    mnw_arr = np.asarray(mirrored_news, dtype=np.float32)
+    # Thin newsprint shows noticeable dark ink bleed-through from the front page!
+    nwb_arr = np.clip(nwb_arr - np.clip((188.0 - mnw_arr) / 188.0, 0.0, 1.0) * 24.0, 0.0, 255.0)
+    # Mirror damp stain on bottom-left
+    ex_p = np.linspace(-1.0, 1.0, pw, dtype=np.float32)[None, :]
+    ey_p = np.linspace(-1.0, 1.0, ph, dtype=np.float32)[:, None]
+    d_p = np.sqrt(((ex_p + 0.78) * 1.2) ** 2 + ((ey_p - 0.82) * 1.2) ** 2)
+    ring_p = np.clip(1.0 - d_p * 1.65, 0.0, 1.0)
+    nwb_arr = nwb_arr * (1.0 - ring_p[..., None] * 0.24) + np.array([106.0, 94.0, 68.0], dtype=np.float32) * (ring_p[..., None] * 0.24)
+    news_back = Image.fromarray(np.uint8(np.clip(nwb_arr, 0, 255)), mode="RGB")
+    dnbw = ImageDraw.Draw(news_back)
+    dnbw.line((76, 86, pw - 76, 86), fill=(72, 68, 56), width=3)
+    dnbw.text((82, 102), "TRANG 2  ·  ĐỜI SỐNG & THÔNG BÁO ĐỊA PHƯƠNG", font=serif_font(24, bold=True), fill=(68, 64, 52))
+    dnbw.line((76, 144, pw - 76, 144), fill=(92, 86, 72), width=2)
+    dnbw.line((mid_x, 168, mid_x, ph - 120), fill=(116, 110, 94), width=2)
+    dnbw.text((88, 190), "DỰ BÁO THỜI TIẾT ĐÊM 19/11", font=serif_font(34, bold=True), fill=(52, 48, 40))
+    back_l = [
+        "Do ảnh hưởng của không khí lạnh kết",
+        "hợp nhiễu động gió đông, khu vực tiếp",
+        "tục có mưa vừa đến mưa to rải rác về",
+        "đêm và sáng sớm. Nhiệt độ thấp nhất",
+        "từ 18 đến 20 độ C, độ ẩm trên 90%.",
+        "",
+        "Cảnh báo ngập úng cục bộ tại các tuyến",
+        "đường trũng thấp ven nội ô và khu vực",
+        "chợ đầu mối cũ...",
+    ]
+    yl_b = 256
+    for ln in back_l:
+        if ln:
+            dnbw.text((88, yl_b), ln, font=serif_font(30, False), fill=(64, 60, 48))
+        yl_b += 46 if ln else 24
+    dnbw.rectangle((88, 820, mid_x - 36, 1180), outline=(78, 74, 62), width=3)
+    dnbw.text(((88 + mid_x - 36) // 2, 872), "THÔNG BÁO ĐIỆN LỰC", font=serif_font(28, bold=True), fill=(54, 50, 42), anchor="mm")
+    dnbw.text((114, 926), "Kiểm tra, bảo trì trạm biến áp khu", font=serif_font(27, False), fill=(66, 62, 50))
+    dnbw.text((114, 972), "phố 4 từ 08g00 đến 11g30 ngày", font=serif_font(27, False), fill=(66, 62, 50))
+    dnbw.text((114, 1018), "21/11/2005 để khắc phục sau mưa", font=serif_font(27, False), fill=(66, 62, 50))
+    dnbw.text((114, 1064), "lớn kéo dài cuối tuần qua.", font=serif_font(27, False), fill=(66, 62, 50))
+
+    dnbw.text((mid_x + 36, 190), "RAO VẶT — NHẮN TIN", font=serif_font(34, bold=True), fill=(52, 48, 40))
+    back_r = [
+        "• Cần sang lại quầy tạp hóa nhỏ gần",
+        "  ngã tư bến xe cũ, giá thỏa thuận.",
+        "",
+        "• Sửa chữa máy bơm, tủ lạnh, quạt",
+        "  điện tận nhà. Liên hệ tổ dân phố 2.",
+        "",
+        "• Tìm giấy tờ xe máy mang tên N. V.",
+        "  Hùng đánh rơi tối 17/11 gần đường",
+        "  quốc lộ cũ...",
+    ]
+    yr_b = 256
+    for ln in back_r:
+        if ln:
+            dnbw.text((mid_x + 36, yr_b), ln, font=serif_font(29, False), fill=(68, 64, 52))
+        yr_b += 46 if ln else 22
+    news_back.save(DEST / "Doc_Newspaper2005_Back.png")
+
+    # Coarse newsprint pulp + deep center fold normal map
+    nwf_h = 0.50 + (fbm_2d(pw // 2, ph // 2, (28, 72, 180), seed=7657) - 0.5) * 0.22
+    yv_p = np.linspace(0.0, 1.0, ph // 2, dtype=np.float32)[:, None]
+    nwf_h -= np.exp(-((yv_p - 0.50) * 85.0) ** 2) * 0.30
+    nwf_h += np.exp(-((yv_p - 0.508) * 115.0) ** 2) * 0.11
+    normal_from_height_doc(np.clip(nwf_h, 0.0, 1.0), strength=6.6).save(DEST / "Doc_Newspaper2005_Normal.png")
+
+    # ==================================================================
+    # 4. WING-C KEY MANILA ARCHIVAL TAG (1280 x 768 — Front + Back + Normal)
+    #    Authentic plain heavy buff cardstock key tag with brass grommet & REAL HANDWRITING ONLY!
+    #    (NO unrealistic custom rubber stamps on a 5cm key tag: original dark marker/pen label from 2005,
+    #     2006 red ballpoint pen annotation + underline, and Uncle Bảy's 2012 pencil/pen note!)
+    # ==================================================================
+    tw, th = 1280, 768
+    t_rgb, t_h, t_ao, t_sm = make_kraft_surface(tw, th, base_rgb=(210, 190, 144), seed=7661, age=0.62, damp_corner_side="none", rib_strength=0.008)
+    # Authentic finger-oil handling smudges along right end of key tag (where guards pinch the tag!)
+    yy_t, xx_t = np.mgrid[0:th, 0:tw].astype(np.float32)
+    pinch_wear = np.exp(-(((xx_t / tw - 0.86) / 0.16) ** 2 + ((yy_t / th - 0.52) / 0.34) ** 2))
+    t_rgb *= (1.0 - pinch_wear[..., None] * 0.08)
+    tag = Image.fromarray(np.uint8(np.clip(t_rgb * 255.0, 0, 255)), mode="RGB")
     dt = ImageDraw.Draw(tag)
-    dt.rectangle((34, 34, tw - 34, th - 34), outline=(98, 84, 58), width=4)
-    dt.ellipse((78, th // 2 - 36, 150, th // 2 + 36), fill=(130, 102, 66), outline=(74, 58, 38), width=5)
-    dt.ellipse((96, th // 2 - 18, 132, th // 2 + 18), fill=(42, 38, 32))
-    dt.text((220, 130), "THẺ CHÌA KHÓA KHO THANH LÝ", font=font(26, True), fill=INK_SUB)
-    dt.line((220, 174, tw - 80, 174), fill=(116, 98, 68), width=2)
-    draw_handwritten(tag, (226, 224), "KHU C  —  CỬA SAU CŨ", size=46, color=INK_PRINT, slant=-0.10)
-    draw_handwritten(tag, (226, 328), "ĐÃ THAY KHÓA (2006)", size=44, color=INK_STAMP_RED, slant=-0.12, angle_deg=-1.2)
-    draw_handwritten(tag, (226, 434), "Thu hồi từ kho lưu trữ · không dùng cho cổng phụ. — Bảy", size=25, color=INK_SUB, slant=-0.08)
+    # Minimal utilitarian single-line tag frame & simple pre-printed label lines (real Vietnamese warehouse key tag!)
+    dt.rectangle((36, 36, tw - 36, th - 36), outline=(112, 96, 68), width=3)
+    draw_brass_grommet(tag, (146, th // 2), outer_r=44, hole_r=22)
+
+    dt.text((254, 114), "THẺ CHÌA KHÓA", font=font(26, True), fill=(78, 68, 52))
+    dt.line((254, 158, tw - 84, 158), fill=(122, 106, 78), width=2)
+    # Faint utility writing lines on tag
+    for ly in (306, 444, 598):
+        dt.line((254, ly, tw - 84, ly), fill=(154, 138, 108), width=1)
+
+    # Layer 1: Original dark felt-tip / black ballpoint warehouse label ("KHU C — CỬA SAU CŨ")
+    draw_vietnamese_handwriting(tag, (268, 226), "KHU C  —  CỬA SAU CŨ", size=58, color=(28, 30, 32), slant=-0.08, base_angle=-0.45, alpha=232, seed=7662, style="bay")
+    # Layer 2: Handwritten red ballpoint pen update when lock was replaced in 2006 (NO fake custom rubber stamp!)
+    draw_vietnamese_handwriting(tag, (274, 362), "Đã thay khóa (2006)", size=54, color=(136, 30, 26), slant=-0.12, base_angle=-1.4, alpha=224, seed=7663, style="bay")
+    # Hand-drawn quick red pen underline beneath "Đã thay khóa (2006)"
+    dt.line([(274, 434), (540, 428), (824, 424)], fill=(136, 30, 26), width=4, joint="curve")
+    # Layer 3: Uncle Bảy's hurried dark-blue ballpoint note from Nov 2012
+    draw_vietnamese_handwriting(tag, (264, 536), "Thu hồi từ kho lưu trữ · không dùng cho cổng phụ. — Bảy", size=31, color=(34, 46, 72), slant=-0.09, base_angle=0.2, alpha=214, seed=7664, style="bay")
     tag.save(DEST / "Doc_KeyCTag.png")
+
+    # Back of Manila Key Tag: plain worn buff cardboard reverse + mirrored grommet + tiny faint penciled storage code (ZERO fake stamps!)
+    tb_rgb, tb_h, tb_ao, tb_sm = make_kraft_surface(tw, th, base_rgb=(204, 184, 138), seed=7665, age=0.66, damp_corner_side="none", rib_strength=0.008)
+    pinch_b = np.exp(-(((xx_t / tw - 0.14) / 0.16) ** 2 + ((yy_t / th - 0.52) / 0.34) ** 2))
+    tb_rgb *= (1.0 - pinch_b[..., None] * 0.08)
+    tag_back = Image.fromarray(np.uint8(np.clip(tb_rgb * 255.0, 0, 255)), mode="RGB")
+    dtb = ImageDraw.Draw(tag_back)
+    draw_brass_grommet(tag_back, (tw - 146, th // 2), outer_r=44, hole_r=22)
+    draw_vietnamese_handwriting(tag_back, (132, 236), "Kho lưu trữ — kệ C", size=36, color=(86, 80, 68), slant=-0.10, base_angle=-0.6, alpha=158, seed=7666, style="bay")
+    draw_vietnamese_handwriting(tag_back, (136, 488), "Đã gỡ khỏi chùm trực đêm — Bảy", size=35, color=INK_PENCIL, slant=-0.10, base_angle=-0.3, alpha=172, seed=7667, style="bay")
+    tag_back.save(DEST / "Doc_KeyCTag_Back.png")
+
+    # Embossed grommet + heavy cardstock fiber normal map for Key C Tag
+    gd = np.sqrt((xx_t - 146.0) ** 2 + (yy_t - th * 0.5) ** 2)
+    grommet_bump = np.exp(-((gd - 34.0) / 14.0) ** 2) * 0.38 - (gd < 22.0).astype(np.float32) * 0.25
+    t_h = np.clip(t_h + grommet_bump, 0.0, 1.0)
+    save_pbr_mask_and_normal("Doc_KeyCTag", t_h, t_ao, t_sm, normal_strength=5.2, downscale=2)
 
     # 5. Minh's 2012 Mobile Phone LCD Screen (Doc_PhoneScreen.png — 512 x 680 — authentic 2012 softkeys, ZERO PC keybinds!)
     sw, sh = 512, 680
@@ -1336,6 +1903,11 @@ def main() -> None:
     if "--only-phone" in sys.argv:
         build_phone_hardware_atlas()
         print(f"Phone hardware atlas generated cleanly in {DEST}")
+        return
+    if "--only-envelope" in sys.argv:
+        build_bay_envelope_and_letter()
+        build_ch01_rebirth3_e10a_parts()
+        print(f"Envelope + E10a physical artifacts + PBR maps generated cleanly in {DEST}")
         return
     build_f101_suite()
     build_obs101b_bed4_card()

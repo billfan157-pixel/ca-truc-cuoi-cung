@@ -8,7 +8,16 @@ the existing CC0 PaintedPlaster017 scans used by bake_surfaces.py.
 
 import numpy as np
 
-from bake_surfaces import SIZE, ao_from_height, center, fbm, luma, map_set, normal_from_height, rng, save, source
+from bake_surfaces import RAW, SIZE, ao_from_height, center, fbm, luma, map_set, normal_from_height, rng, save, source
+
+
+def _plaster_scan_or_procedural(channel: str, seed: int) -> np.ndarray:
+    """Use staged CC0 PaintedPlaster017 scan when present; otherwise deterministic fine plaster relief."""
+    if (RAW / "PaintedPlaster017.zip").exists():
+        return center(luma(source("PaintedPlaster017", channel)))
+    if channel == "Displacement":
+        return center(fbm(SIZE, [12, 24, 48, 96, 192, 384], seed=seed, persistence=0.54)) * 0.55
+    return center(fbm(SIZE, [18, 36, 72, 144, 288], seed=seed + 17, persistence=0.56)) * 0.48
 
 
 def bake_floor() -> None:
@@ -23,49 +32,50 @@ def bake_floor() -> None:
     def per_tile(low: float, high: float):
         return distribution.uniform(low, high, (tile_count, tile_count)).astype(np.float32)[tile_row, tile_column]
 
-    tone = per_tile(-0.036, 0.036)
-    polish = per_tile(-0.085, 0.073)
-    pressure = per_tile(0.72, 1.15)
-    tilt = (u - 0.5) * per_tile(-0.027, 0.027) + (v - 0.5) * per_tile(-0.023, 0.023)
+    # Calibrated subtle batch variation (eliminates loud checkerboard contrast under oblique torch)
+    tone = per_tile(-0.019, 0.019)
+    polish = per_tile(-0.042, 0.038)
+    pressure = per_tile(0.82, 1.06)
+    tilt = (u - 0.5) * per_tile(-0.016, 0.016) + (v - 0.5) * per_tile(-0.014, 0.014)
 
-    scan_height = center(luma(source("PaintedPlaster017", "Displacement")))
-    scan_roughness = center(luma(source("PaintedPlaster017", "Roughness")))
+    scan_height = _plaster_scan_or_procedural("Displacement", 1711)
+    scan_roughness = _plaster_scan_or_procedural("Roughness", 1723)
     mortar_noise = center(fbm(SIZE, [29, 58, 116, 232], seed=208))
     abrasion = fbm(SIZE, [7, 14, 28, 56], seed=226)
     grain = center(fbm(SIZE, [96, 192, 384], seed=203))
 
     edge = np.minimum.reduce([u, v, 1 - u, 1 - v])
-    edge += mortar_noise * 0.010
-    grout = np.clip(1 - edge / 0.0085, 0, 1)
-    bevel = np.clip(1 - edge / 0.020, 0, 1)
-    chips = np.clip((abrasion + mortar_noise * 0.30 - 0.63) * 6.5, 0, 1) * bevel
+    edge += mortar_noise * 0.0085
+    grout = np.clip(1 - edge / 0.0082, 0, 1)
+    bevel = np.clip(1 - edge / 0.019, 0, 1)
+    chips = np.clip((abrasion + mortar_noise * 0.28 - 0.65) * 6.0, 0, 1) * bevel
 
     # A hand-pressed octagonal border and four corner accents. There is no
     # normal or roughness discontinuity at the coloured cement inlay.
     du, dv = np.abs(u - 0.5), np.abs(v - 0.5)
     octagon = np.maximum(np.maximum(du, dv), (du + dv) * 0.69)
-    border = np.clip(1 - np.abs(octagon - 0.354) / 0.014, 0, 1)
-    corners = np.clip(1 - ((0.5 - du) ** 2 + (0.5 - dv) ** 2) / 0.016, 0, 1)
-    inlay = np.clip((border * 0.83 + corners * 0.58) * pressure, 0, 1)
+    border = np.clip(1 - np.abs(octagon - 0.354) / 0.0135, 0, 1)
+    corners = np.clip(1 - ((0.5 - du) ** 2 + (0.5 - dv) ** 2) / 0.0155, 0, 1)
+    inlay = np.clip((border * 0.78 + corners * 0.52) * pressure, 0, 1)
 
-    for suffix, base, pigment, mortar, age, smoothness in (
-        ("B", (0.58, 0.58, 0.52), (0.43, 0.49, 0.42), (0.38, 0.39, 0.35), 0.20, 0.39),
-        ("R", (0.49, 0.50, 0.46), (0.34, 0.39, 0.35), (0.28, 0.29, 0.26), 1.00, 0.29),
+    for suffix, base, pigment, mortar, age, smoothness, max_smooth in (
+        ("B", (0.57, 0.57, 0.51), (0.44, 0.49, 0.43), (0.39, 0.40, 0.36), 0.20, 0.28, 0.42),
+        ("R", (0.48, 0.49, 0.45), (0.35, 0.40, 0.36), (0.29, 0.30, 0.27), 1.00, 0.21, 0.36),
     ):
-        paste = tone + scan_height * 0.056 + grain * 0.042
-        wear = np.clip((abrasion - 0.31) * 1.8, 0, 1) * age
+        paste = tone + scan_height * 0.044 + grain * 0.036
+        wear = np.clip((abrasion - 0.31) * 1.75, 0, 1) * age
         colour = np.array(base, dtype=np.float32) + paste[..., None]
-        print_amount = inlay * (0.73 - wear * 0.41)
+        print_amount = inlay * (0.56 - wear * 0.34)
         colour += (np.array(pigment, dtype=np.float32) - colour) * print_amount[..., None]
-        joint = np.maximum(grout * 0.93, chips * age * 0.57)
+        joint = np.maximum(grout * 0.90, chips * age * 0.52)
         colour += (np.array(mortar, dtype=np.float32) - colour) * joint[..., None]
-        colour -= (wear * 0.047)[..., None]
+        colour -= (wear * 0.042)[..., None]
 
-        height = 0.76 + tilt + scan_height * 0.058 + grain * 0.035 - bevel * 0.12 - grout * 0.28 - chips * age * 0.19
-        normal = normal_from_height(height, 3.4)
-        matte = smoothness + polish - scan_roughness * 0.15 - wear * 0.095
-        matte = np.clip(matte * (1 - joint) + joint * 0.09, 0.05, 0.64)
-        occlusion = ao_from_height(height, radius=5, strength=0.48)
+        height = 0.76 + tilt + scan_height * 0.046 + grain * 0.028 - bevel * 0.085 - grout * 0.20 - chips * age * 0.14
+        normal = normal_from_height(height, 2.55)
+        matte = smoothness + polish - scan_roughness * 0.11 - wear * 0.075
+        matte = np.clip(matte * (1 - joint) + joint * 0.08, 0.05, max_smooth)
+        occlusion = ao_from_height(height, radius=5, strength=0.44)
         map_set("CH01_CementTile" + suffix, colour, normal, matte, occlusion)
 
 

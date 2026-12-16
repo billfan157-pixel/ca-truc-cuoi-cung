@@ -1,0 +1,270 @@
+{
+  "id": "DEC-HANDS-01",
+  "dateLocal": "2026-12-15",
+  "build": {
+    "revision": "bc96a49b77b53fb7ac557f5e53154036ea44fd55",
+    "development": "False",
+    "shipping": "False",
+    "unity": "6000.3.28f1",
+    "assembly_sha256": "fea65eb69facf223c3faa24bd9390e6817a6238085a56b3d87a683c0df517cd3",
+    "scene_AnSinh_Bootstrap_sha256": "05b8d6830c9b589d59a8336adfc27cd0515b82784b01cf19248681424975a76b",
+    "scene_Campus_Grounds_sha256": "d86343e47deeaa98694c61e41887957da575be6ea9e1726ec84615e0624bbf78",
+    "scene_Campus_Interiors_sha256": "0d860e8ee3fa0085f9df00bdd12c9b42dc655ae089e0cb64982b7b0e4283bab8",
+    "scene_LOC01_Exterior_sha256": "864ea5176d4d64c5275692ad10f766e8f467a526a985e85e71398e777a318cb2",
+    "scene_LOC02_Reception_sha256": "cdf3c49ebc9e59163c4065922e592223c25209a66ab71100b71c45eaad957570",
+    "scene_LOC03_Ward101_sha256": "2e1e1b488f3cc006d8469cda690d879808d4188339d1f0a75b7d14d12f1988f6",
+    "scene_LOC04_Emergency_sha256": "e0792883b20c47fef10068ceabf8f8d4bfdb94c6f56bcdfe47d415578928dd79",
+    "scene_LOC05_ArchiveWing_sha256": "c179f13403fe33dd46f0e9ecdecbac2bcc887856cb8787cd95462e250f316630",
+    "scene_LOC09_ServiceWing_sha256": "e909c604ddaf9ecffcec9d2e4a5caeb04881a3214a15b3aa9a0de1e7ee654f45",
+    "exe_sha256": "fbd073ca59c4918edbc6704f5393cf59021173af11714c00db4212c50117492b",
+    "build_identity_sha256": "8fe087139559994bd5956e59364e3d67dfcb2b045971e9b73d828855f43d5e8c",
+    "build_log_sha256": "062459467549de6577794c477fda955e072104aa8b3f1d58d793de8559082095",
+    "command": "tools/build_m2.ps1 -SkipGenerate -Output output/hands-20261215/final-win",
+    "buildScope": "Local Unity Editor Windows x64. Existing authored scenes, warm Library, non-shipping, dirty main checkout with earlier staged changes. No publish or regeneration."
+  },
+  "runtimeFilesSHA256": {
+    "AnchorCinematicDirector.cs": "ac2e95e883abe84cafa5049363dc7db76507b7d5558211cd1b7fd771aca3de5e",
+    "CharacterActor.cs": "ecb51010eb0e664f772bb5540e3bf5bd875643eaeb69215b5e44f0765d953a13",
+    "DiegeticPhone3D.cs": "9dfaf468bc75ed68d08ac3baf50d131d8f0eae13ae33f113d1a0e6718db17711",
+    "HandItemPresenter.cs": "c47b7973f52737ca650bbe9aefc2731e9720eba26eb99b9f3e68865f825b4042",
+    "HandKinematics.cs": "4a88792890c8f9da6b70ed63a68cba572bc9b538277d23343a063dd5ec46e0d3",
+    "HospitalGame.An01Capture.cs": "538ad3f2886c1ce1a48a2bf60b5a338ad89015fde1666e84f308a7cc3e895342",
+    "HospitalGame.DeskQA.cs": "b0fd0085b7d7db1f28b1dfc9c9aad8997784584f69a42a406f3176dce708d26c",
+    "HospitalGame.HandQA.cs": "69ec05beac77edcecb92ca9dcbd4ca95dfe0c582af42c894894a672d9256e049",
+    "HospitalGame.QA.cs": "f2fe35b69f4971b5d0380a24757dcd0d4d63e907c242e9abd48d0726aef5f698",
+    "HospitalGame.World.cs": "0f5b1da85e8cd9971c7bd68f4c9e7ea57539c83e7e3a64222ddebb5d63bcb65d",
+    "InteractableRig.cs": "907c341baa8840f0b2372793ed3461c4097a57fb6b8380afa38972886eaaa04a",
+    "MinhCutsceneHandsController.cs": "203847c786c340c988935dcf17c60f43af51967e12760001d6c6bb043b5c645a",
+    "MinhSigningHandController.cs": "d15d8e3e23c05d8c7d245e2fbdaca62daffb98381bb20f9e1a2378f87eccc8a9",
+    "MinhSigningHandController.Counter.cs": "9e347e3648e2d6aa3dd78698de544b62b6af5595cab853eedf0adca212da2126"
+  },
+  "environment": "Windows D3D11 High 1440x900 Intel Arc. Hidden standalone players. Isolated save directories.",
+  "checks": {
+    "hands": {
+      "probe": "hands",
+      "source": "gameplay.txt",
+      "sha256": "ee72ae81ef9f90e86698235b47afc0eb57e769cfb941c1990f776f2450c38008",
+      "playerLogSHA256": "407aedc0f87b3b5c3d9a895df9d8ea69cb87208791dbcff1b44f717a303e1660",
+      "report": [
+        "KEY_WING_C · max pad error 0,59 mm",
+        "CH04_TAPE · max pad error 0,00 mm",
+        "CH02_WRISTBAND · max pad error 0,00 mm",
+        "PAPER_OBS101B · max pad error 0,00 mm",
+        "KEY_GATE · max pad error 0,59 mm",
+        "T02 · stow, turn, reduced motion · max grip error 1,22 mm",
+        "Down · thumb error at 83 ms 0,15 mm",
+        "Ok · thumb error at 83 ms 0,16 mm",
+        "Back · thumb error at 83 ms 0,16 mm",
+        "SoftLeft · thumb error at 83 ms 0,17 mm",
+        "Up · thumb error at 83 ms 0,16 mm",
+        "Call · thumb error at 83 ms 0,16 mm",
+        "End · thumb error at 83 ms 0,15 mm",
+        "STAFF · travel 47,3 mm, relative pad drift 0,30 mm",
+        "ledger (1.6100, 1.1452, -3.4242) extents (0.2580, 0.0194, 0.2137)",
+        "Lan Write · pen (0.0576, 1.1534, 0.4629), stroke 1,00",
+        "Lan Write · tripod residual (0.00, 0.00, 0.00) mm",
+        "Lan Lift · pen (0.0480, 1.1655, 0.4427), stroke 0,00",
+        "Lan Lift · tripod residual (0.00, 0.00, 0.00) mm",
+        "Lan Write · 45 poses over 4.5 s · worst residual 0,00 mm",
+        "Lan Listen · pen (0.1120, 1.1586, 0.4460), stroke 0,00",
+        "Lan Board · pen (0.1120, 1.1586, 0.4460), stroke 0,00",
+        "RESULT=PASS"
+      ]
+    },
+    "desk": {
+      "probe": "f101-desk",
+      "source": "gameplay.txt",
+      "sha256": "aa9e8b4f11fbaa7dab80f61f532b014326a858748381b0b09876e792309307ae",
+      "playerLogSHA256": "b4758b70476ebc5b94576a54e2a9e0f3cba1ce14a4a5fec618f70c9ebf5e43c2",
+      "report": [
+        "Hands · 6 tools × 30 (reduced), 60, 120 Hz · max pad radius error 0,966 mm · peak wrist speed 2,55 m/s · queued switch and reset.",
+        "F101-DESK PASS · T06, ward blocked, LOC02 focus, world plane, read zoom. Six real object rays, no tray, empty hand rejected. Synthetic mouse and keyboard: graphite, red pencil, blue ballpoint, partial signature, separate pickup B, dry stamp blocked, ink and early release. Locked autosave unchanged, retry saved one B, G01 without G02.",
+        "RESULT=PASS"
+      ]
+    },
+    "compare": {
+      "probe": "f101-v47",
+      "source": "gameplay.txt",
+      "sha256": "53e510cd8fb329219c1513dcdc9ae302e83f6c7180e38c0da649326a1fb4fff7",
+      "playerLogSHA256": "5b76021f3c522081b53681be16efade82e01780fc2b4cbab02b480a94d7909db",
+      "report": [
+        "F101 REBIRTH V47 SUITE PASS: LOC02 desk + look up + ink pad + loose tools and separate pickups (0 A/B/C quiz) + Paper-to-Paper AS-05B red bridge + 2-slot clinical note (5/5 claims) + Manual Sign/Stamp + Phantom 07:40 bleed + AS-05 tremor + EX01 graphite margin + CH02 ink-scar & CH06 E01-B mirror.",
+        "RESULT=PASS"
+      ]
+    },
+    "module": {
+      "probe": "default Module",
+      "source": "gameplay.txt",
+      "sha256": "1b3e98f006ad6470fb6698b0cc199860fc12493f14fe00003662ff20c34a4cf7",
+      "playerLogSHA256": "f369c19c37fd4476e02c8f1a2a71dad536130e14e09ab759fa052aec59d4d029",
+      "report": [
+        "CH01 Affirmed PASS · AP04 visible, back turned and blocked sight rejected.",
+        "TASK025-A PASS Affirmed: actual controller/collision path and runtime modules; F101 r3, D=0, G01/G02, CP04, E12/E11 and slots.",
+        "CH01 Unverified PASS · AP04 visible, back turned and blocked sight rejected.",
+        "TASK025-A PASS Unverified: actual controller/collision path and runtime modules; F101 r1, D=0, G01/G02, CP04, E12/E11 and slots.",
+        "CH01 Refuted PASS · AP04 visible, back turned and blocked sight rejected.",
+        "TASK025-A PASS Refuted: actual controller/collision path and runtime modules; F101 r1, D=0, G01/G02, CP04, E12/E11 and slots.",
+        "TASK025-B / T02 / T03 PASS: 30 denied doorway attempts, 30 valid swaps, forced rollback and 10 reloads in the same build.",
+        "T08 PASS: fault after durable temp write retains previous commit; damaged primary recovers verified backup.",
+        "V22-Q03 partial PASS: CH04 lines blocked before CH04.",
+        "T08 deferred PASS: 10 main-loop frames while the worker was held after flush; previous state retained; failed publication returns SaveUnavailable.",
+        "M2-ADDITIVE PASS: 4 boot gameplay zones + CAMPUS_EXT; duplicate zone/pad rejected; LOC04 released, rejected unloaded restore, then rebound and restored AP05.",
+        "V22-Q03 runtime PASS: text/VO/transcript blocked in slice; CH04 B06 condition admits both guarded IDs only with both prerequisites.",
+        "M2A-DIALOGUE PASS: interruption settles once, allowed transcript persists through the snapshot and restore.",
+        "CHAR-Q01/Q04/Q07/Q08 PASS: named anatomy and face curves on all built LODs (incl. GK Teeth/Tongue), stride/sole slip Lan=0,008/0,008 m/s GK=0,007/0,007 m/s, required clips/sockets, skin bindings, shaders and audio tracks.",
+        "M2 dual GI PASS: R=649, B=649.",
+        "CH02-Q05 PASS: both escape thresholds, outside rejected, failed publication keeps cameo live, retry durably commits T06/CP04 once.",
+        "AU01 spatial PASS: relative captions, overlapping anchors, collider low-pass, mono falloff, hot stereo switch and master mute.",
+        "T06 keyboard subtest PASS: Tab focus within modal, Enter action, Esc dismiss, alternate binding and 130% font settings kept.",
+        "TASK04–05 STAFF PASS: reverse discovery order, Large Print, Lan and reading guards, scene cancellation, autosave and once-only reactions.",
+        "HANDOVER REVISION PASS · distant rejected, repeated choice stable, C→B invalidates the old question.",
+        "TASK03 F101 PASS: initial presentations, revisions, manual curtain, motion expiry, save restore, additive rebind, and R collider independence.",
+        "CH01-R ADVERSARIAL PASS: Lan VO and old transcripts, LOG06-Q01 card content, 03:17 inspection and answer validation, D19 guard, F101 reaction at exhausted ambient budget, once-only cues after reload, and independent Reality.R progression.",
+        "CH01-PROP-Q01/Q02/Q03 PASS: swept obstruction and actor collision, reversal, foley idle, analog cancel, save fault and reload.",
+        "CH01-PROP-Q04 PASS: reachable gate play capped, early release without T09, single-press T09 once, gate latched after seam.",
+        "CH01 WALKTHROUGH & PROPOSAL V1.1 100% PASS: 3D BackpackStage3D 50-cycle stress, 4 Quick-Slots, all 4 comparison surfaces (AN02/STAFF/RECEPTION/WARD101) + zone reload + remote recovery, CH02/03/04 rollout + MemoryOnly + E06a tape resolver, and complete B01-B08 reconciliation.",
+        "CH01 REBIRTH III PHASE 1 HARDENED PASS: VAL-V3-01 (143 rows / 0 forbidden WAVs / 17 CH01 VO), VO-SILENT-Q01 (WCAG AA scrim + scale + CUT_TO_JOURNAL + real v36-vo-leak probe), V36-CH01-Q01 (4.2 bypass block + 4.3 Casework.OpenGate 5-case service guard + real v36-t02-wrong-key probe + 4.4 two-way D01 sight guard + 4.5 two-source signedAppointment), D3 (6 synthetic + real historical CH01/CH04/CH05 Save v7 round-trips), Ch01JournalPolicy, D4 East-pillar mailbox, and real G08 predicate.",
+        "CH01 REBIRTH III PHASE 2 PASS: DEC-V361-CH01-01 (0 wheel marks in B / Socket1..4 R-only / FS22 EEG hum / CHỜ KIỂM TRA), D5 (OBS101B hidden behind deniedBay + A->B restore 0 auto-OBS), V36-CH01-Q02/Q05 (4-state F101LinkProvenance + real v36-f101-unverified-link probe + A->B->C + legacy save & CH02 compat), V36-CH01-Q03 (free HH:MM EX01 + real v36-ex01-autosolve probe), and V36-CH01-Q06 (3D AN02 clipboard + 100% CH01 zero-Journal lock).",
+        "CH01 REBIRTH III PHASE 2.5 PASS: A–I verified (LOC01 2.62m gate/2.88m pillars/1.62m eye; Minimal HUD 0-banner; Physical Inspector 2.0 1.0x renderScale + far-only Gaussian DoF + Trilinear/aniso16 + 0°/32°/raking; Inventory 2.0 + decoupled Sổ tay nhỏ; 3D Envelope 0/4 flap + v36-p25-envelope-autoread guard; 3D Phone live LCD + keypad; Diegetic Direct-Surface AN02 3D; Text hygiene + 100-cycle 5-system stress = 0 leaks).",
+        "TASK007 / CH01-Q04–Q14 PASS: alcove safety, depleted battery + mute + reduced motion to CP04, [K] prompt, premature LOC04/stairs gate, E10a skip fallback, and CH01 spoiler boundary.",
+        "TASK008 / CH02-Q01–Q06 & V30-Q01 PASS: each missing E11 part blocks G02, duplicate evidence idempotence, Story Mode + mute + reduced motion cameo hold & text warning, and E11/CH02-D08 boundary.",
+        "TASK009-C ACCESSIBILITY & TOGGLE PASS: single-press E/K toggle alternative verified on all 7 draggable world rigs without mouse drag, 130% Large-Print, mute, reduced motion, and Story Mode.",
+        "CHAR-Q05/Q06/Q08 PASS: three forced Lan face LODs + automatic distance LOD0->1->2 transitions in motion across Lan/An/GK, 150 steady-state + live speech updates at 0 managed bytes, pause/resume, interrupted voice and 12 reactivations.",
+        "TASK011-A/B/C/E & CH03-Q03 PASS: LOS/partition, floor-isolated hearing & door noise, 3 invalid paths in 3 queries (0 raw move), radio 1,78 m, full 6-state FSM, Story Mode & safe-pad breakoff.",
+        "TASK011-D/E & GAP-NAV-01/02 PASS: Orderly 3-stop + Route B + no-chase + gentle reset, Unrecorded max-2-loop apparition (!=C12), zero cross-doorway role teleport, dynamic morgueLock & multi-zone NavMesh stitching, and unload cleanup.",
+        "CH04-Q01 PZ04 DUAL-ROUTE PASS: Route A timing (no record edits), falsification & missing-slip rejection + 2-strike hint, Route B factual cross-check + Orderly reroute + corridor arrow flip.",
+        "CH03-Q01–Q05 and CH04-Q01–Q06 module PASS. PZ04 Route A+B, C02/C12, M restore, legacy schemas 1–6, local forms, 16-mask power, symmetric E04/E07 H05/guard, AN05 handoff, reloaded region save.",
+        "CH05-Q01–Q05 & ADVERSARIAL MODULE PASS: 3c0b955 provenance, legacy CH04 save, 3x save-lock atomic rollbacks, 3-pair 6/6 invariant + skip parity (0/2/4->6), mid-evac M reload & early R return, zero M export, dual PZ07+E05b H03/G05 guard, DEC-V32-03 valve, impenetrable E05b/G06 walls, additive unload/reload, CH05 B1+L3 Hunter AI, a11y Q04, narrative/boundary Q05, and CH05-CP03 handoff.",
+        "CH01 REBIRTH III PHASE 3 PASS: V36-CH01-Q04 (B06 all 4 Layer-B states + save-lock rollback + latched shut outer gate DEC-V37-AN01-03 + >=120s battery), V36-CH01-Q07 (latched gate + redundant WR05 swept-boundary 5/5 anti-sequence-break scenarios in R&B + 0 seamBlocker + 0 backward push + real v36-wr05-bypass probe + pure G08 allow-path unit check; G08 E2E pending CH08), B08 Perceptual Echo (diegetic ink-bleed 3 branches A/B/C + 0 colliders + 0 evidence + Reduced Motion + T10/CP04 + Q06 Journal restore), and V36-CH01-Q08 (CH05-D08 publicReportSummary guard w/o E09 + LOC08 R H08 Recovery 0/4->4/4 independent reads).",
+        "V33-Q05 R outer gate seals PASS: visible solid fence covers K-B, K-D and K-F.",
+        "V33-Q05 S1 discharge PASS: R salvage collider, M CH05 direct capsule and NavMesh route, R restored.",
+        "V33-Q05 S1 streaming PASS: stair transition, hysteresis, seal-before-unload and reopen-after-reload.",
+        "V33-Q05 S1 pre-G02 PASS: R route, B closure, load-before-open, S3/B1 closure and unchanged CH03 gates.",
+        "WORLD-Q03/Q04 & W-Q02/W-Q03 PASS: 3D XYZ multi-wing/multi-floor zones, Campus_Interiors streaming, B1-independent S1 Khu B route, and E05b sealed door exterior pit verified.",
+        "AN01 AAA V4.8 (DEC-V48-AN01-AAA-01 + DEC-V37-AN01-03) + B02 SILHOUETTE PASS: AN01-Q00..Q07 (dual 3D FP hands, 18x48kHz WAV, 7-phase embodied Act 1 w/ blink CommitAsync, D03/D04/D05/D07, 0.80s silence & S1 back door close), POV-Q01..Q03, B02-SIL-Q01..Q03.",
+        "CH01-AAA-HORROR PASS: 48 kHz studio audio bank (all legacy upgraded + 6x4 multi-material footsteps + LOC02 reverb + drag foley), HospitalCurtain + ContactShadow Atmosphere shaders, 7 tactile diegetic fixtures + locked door rattle (0 Save v7 mutation).",
+        "HORROR-EXP-Q01..Q07 PASS: 14x48kHz psychological horror stems, monster-free darkness & Threshold Hesitation, 14/14 canonical barks (PA-AMB + GK + ORD), Flashlight Exposure vs. darkness stealth, 5-phase Pacing (Calm->Build->Peak->Aftermath->Relief) anti-fatigue, Dead-Air & EMI sag, F101 Decision Anxiety, Emotional Stillness & ReducedMotion safety (0 non-VO leak).",
+        "DESIGN-NARR-Q01..Q07 PASS: CH01-CH05 chapter-aware hints, Focused Listening (FOV+audio focus), Minh Psychological Mirror (Affirmed vs Refuted Unreality), Hunter FlashlightBeam diagnostics + Safe-Zone Threshold Stare (TASK011-E safe parity), CH03/CH04 risk/reward batteries + B1 Pipe Lure -> Investigate + cooldown, 12 canonical environmental storytelling traces (0 CH01/CH08 leaks), and spoiler-free Journal Character/Patient Dossier.",
+        "AUDIO-UX-ID-Q01..Q07 PASS: 8x 48kHz OST & adjacent-room WAVs + 11+ reverb zones, adaptive OST musicVolume/FinaleReprise scaling, off-screen/overhead acoustics & Exterior->WardCorridor space transitions, calibrated Brightness/Gamma (postExposure + ShadowsMidtonesHighlights), dynamic ControlsReference (WASD vs alternateBindings), zero-banner diegetic micro-cues, and spoiler-free Case Reflection Dossier.",
+        "AUDIO-AAA-MIX-Q01 PASS: 27x round-robin non-repeating tactile foley, studio 6-bus mixer + master limiter + 3 dynamic profiles + mix snapshots + sidechain VO ducking, inverse-square custom rolloff + wall LPF on all RoomLoops, 12 calibrated User ReverbZones, A.L.I.V.E. calm anti-fatigue silence, Save v7 & DEC-VO-01 parity.",
+        "P2-DIEG-Q01..Q06 PASS: SceneAnchorRegistry (>=38 Transform anchors), CH03 3D E03/C12/C02 inspect, CH04 3D PZ05 Breaker Panel (4 levers/ammeter/overload), CH05 3D PZ07 Translucent Blueprint Table & Warm-Amber Memory Silhouettes (9 smoke layers), Hunter Door Inspect + SafeZone Handle Rattle + Darkness Breath-Hold, and Gaze-Gated Subversion (ReducedMotion-safe).",
+        "P3-FINALE-Q01..Q08 PASS: CH06 (E06 paper, E01-A/B 3D flip, PROP-HD03 FS24, E10b, PZ08 H01/H02/03:17, fair F101 revision, H08 PT05, B06 chase, G06 w/o E08/HD03), CH07 (PZ09 6-card 02:58, Memory M skip parity -> non-exportable E08, PT04 + 3D TarnishedMirror PZ10 5/5 bitset, G07 physical LOC12 unlock), CH08 (12 beds, C12 anonymous, PT06 auto PROP-XK12, CH08-CP02 replay, END01-END04 Export Manifests, WR05 G08 release), exclusive END04 Post-Credit (Cơ sở 02), Save v7 round-trip, and DEC-VO-01 0 non-VO leak.",
+        "F101 REBIRTH V47 SUITE PASS: LOC02 desk + look up + ink pad + loose tools and separate pickups (0 A/B/C quiz) + Paper-to-Paper AS-05B red bridge + 2-slot clinical note (5/5 claims) + Manual Sign/Stamp + Phantom 07:40 bleed + AS-05 tremor + EX01 graphite margin + CH02 ink-scar & CH06 E01-B mirror.",
+        "RESULT=PASS"
+      ]
+    },
+    "motion": {
+      "probe": "f101-motion",
+      "source": "gameplay.txt",
+      "sha256": "27984391a9bdd535e7507290bca8fc473c9e6bafc329bddbc95c71d79de02ce5",
+      "playerLogSHA256": "1b33556be3b07da88dd9a1869da655e082207e3cf6d2008cd6ca90fe101eaf41",
+      "report": [
+        "F101 motion · 326 camera frames, single B with pen pause, dip and impression.",
+        "RESULT=PASS"
+      ]
+    },
+    "cin": {
+      "probe": "-ctcc-an01-capture -ctcc-qa-probe hands -ctcc-an01-video-fps 24",
+      "source": "an01-capture-report.txt",
+      "sha256": "8ad2d6c7194af9866a67c0a30852a7c7f6fcc5cef574ec0306bf1364479e788c",
+      "playerLogSHA256": "3ad93e0e49414ef9a040629a887593b16570db7bf3d8e81b87479bd6b82ec2be",
+      "report": [
+        "quality=High",
+        "api=Direct3D11",
+        "gpu=Intel(R) Arc(TM) Graphics",
+        "resolution=1440x900",
+        "source=URP camera without screen overlays",
+        "act1_wall_s=59,67 frames=757 avg_ms=75,77 p99_ms=263,44 markers=T03_P1_LEDGER_PICKUP,T03_P2_AS05_FIREWALL,T03_P3_BRACE_BLINK_COMMIT,T03_P4_REALITY_OVERWRITE,T03_P5A_LAN_D03,T03_P5B_MINH_D04_SILENCE,T03_P5C_LAN_D05_D07,T03_P6_BOARD_DOOR_TWIST,T03_P6B_DOOR_CLOSING_TWIST,T03_P7_FPS_HANDOFF",
+        "act2_wall_s=24,14 frames=358 avg_ms=64,89 p99_ms=222,42 markers=T08_S01_EMPTY_RHYME_Refuted,T08_S02_BRANCH_ANOMALY_Refuted,T08_S03_CORRIDOR_BLACKOUT_WAVE,T08_S04_DOOR_SILHOUETTE_CLICK,T08_S05_ATOMIC_COLLAPSE,T08_S06_MOONLIGHT_REVEAL,T08_S07_GATE_SLAM_LOCK,T08_S08_HANDOFF",
+        "act3_wall_s=14,51 frames=191 avg_ms=69,03 p99_ms=193,61 markers=T10_S01_INK_BLEED,T10_S02_LEDGER_COMMIT,T10_S03_CORRIDOR_OVERTURE,T10_S04_LIVE_HANDOFF",
+        "overrides_clean=True",
+        "shots_count=21",
+        "shots=00-reach.png,00-grasp.png,00-load.png,01-T03-P1-hands-ledger-2012.png,02-T03-P2-as05-blur-glass-0317.png,03-T03-P3-counter-brace-drop.png,04-T03-P4-overwrite-2005-3200k.png,05-T03-P5A-lan-d03-clock0317.png,06-T03-P5B-minh-d04-silence.png,07-T03-P5C-lan-d05-d07-gesture.png,08-T03-P6-board-pan.png,09-T03-P6-empty-chair-door-closing.png,10-T08-S02-branch-anomaly.png,11-T08-S03-corridor-arc-sparks.png,12-T08-S04-door-silhouette.png,13-T08-S06-tungsten-moonlight.png,14-T08-S07-gate-slam-locked.png,15-T08-post-handoff-D13.png,16-T10-S01-diegetic-ink-bleed.png,17-T10-S03-corridor-red-overture.png,18-T10-post-handoff-CH02-corridor.png",
+        "result=PASS"
+      ]
+    }
+  },
+  "lanMotion": {
+    "firstFrame": 232,
+    "lastFrame": 698,
+    "framesInTSV": 467,
+    "sourceSHA256": "ca9f21da537cc1dac9600197d1b98bf47c54cf627c4da3a3bca9bea6b2e95006",
+    "clipChangeFrames": [
+      345,
+      491
+    ],
+    "wristPeakMpsFromActivationRightLeft": [
+      4.8211,
+      5.4546
+    ],
+    "wristPeakMpsFromSecondFrameRightLeft": [
+      0.8937,
+      0.3068
+    ],
+    "note": "At activation 232 to 233 the skeleton moves from bind to the seated clip under the closed eye mask. No actor visible in those frames. Values are actor-local, sampled at 24 simulation Hz."
+  },
+  "files": {
+    "hands-lan-pen.png": {
+      "sha256": "f63ec38cbf1a879f3d2ed4c55f36e97324d117e7376ad343c56f0447bfda5fb1",
+      "bytes": 1510772,
+      "source": "hands-final/lan-Write.png"
+    },
+    "hands-lan-side.png": {
+      "sha256": "2026cf1fa148fec9b198fc28b33a77b4650df83a17fa65c45f7dae1235d11e62",
+      "bytes": 1649642,
+      "source": "hands-final/reverse.png"
+    },
+    "hands-gate.png": {
+      "sha256": "ebbb696100fe38a159ed61ce8c05c974def2a138edefb57014b2ee34c6610359",
+      "bytes": 1488244,
+      "source": "hands-final/turn.png"
+    },
+    "hands-phone.png": {
+      "sha256": "500669fcb98d42122f1b91afd59cad870b6e5b5813fddf780b8032a24832fbca",
+      "bytes": 1324918,
+      "source": "hands-final/phone-Ok.png"
+    },
+    "hands-ledger.png": {
+      "sha256": "ef17d34b29b83f794f5e549cf5878bc14c0db04e22bd07b4fab1e90af5a86d60",
+      "bytes": 1641175,
+      "source": "cin-final/01-T03-P1-hands-ledger-2012.png"
+    },
+    "hands-signature.png": {
+      "sha256": "ace2795fc675b8e61f071f20b510e076230d6715df4a1e254ce5b4f591354df2",
+      "bytes": 1604188,
+      "source": "desk-final/06-sign.png"
+    },
+    "hands-seal.png": {
+      "sha256": "be00da2e33787f513a0482af962fbb1c4bafabd5b60d210b0149db984ba4c605",
+      "bytes": 1600450,
+      "source": "desk-final/10-press.png"
+    },
+    "hands-an01.mp4": {
+      "sha256": "42960c8471c031e48c2fe58a17218686557f5c1debc955fe6fbcd079e4b56709",
+      "bytes": 26475855,
+      "fps": 24,
+      "frames": 781,
+      "source": "cin-final/video_act1/f_*.jpg",
+      "durationSeconds": 32.5417,
+      "audio": false,
+      "sourceFramesSha256": "805409a4d2b816a6bdc0fb71ad16d05112d74b19537a74f506ceab0b5e796c9f"
+    },
+    "hands-f101.mp4": {
+      "sha256": "74512ca689a7019ee4ba7ea3c12270c07da948b5844bf1b0510b6531bb644fb7",
+      "bytes": 7098259,
+      "fps": 30,
+      "frames": 326,
+      "source": "motion-final/frame-*.jpg",
+      "durationSeconds": 10.8667,
+      "audio": false,
+      "sourceFramesSha256": "8a71e97a7e5c392cd0e3225e14d2f13d37a996b5fa8b10d57fe2804250ca5a8d"
+    }
+  },
+  "limits": [
+    "Scripted checks and synthetic devices. Inventory examples for later chapters use a cloned state. The gate uses the asynchronous gameplay checkpoint. Door travel is driven via RestorePose.",
+    "Values measure reference pad and joint targets at sampled times. They cannot measure skin intersections, grip force, friction or player perception. The 30/60/120 Hz samples are solver time steps.",
+    "Locked and interrupted QA saves are intentional fault injections.",
+    "Videos use consecutive URP camera draws without screen overlays or sound. The recorded wall time includes image export. Module screenshots in hidden mode do not serve as visual acceptance.",
+    "No clean Library rebuild, focused physical-device route, external art review or human playtest."
+  ]
+}

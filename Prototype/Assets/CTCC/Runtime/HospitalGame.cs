@@ -256,10 +256,6 @@ namespace CTCC
             player.OnLowBatteryWarning = secs =>
             {
                 scene.atmosphere?.From("flashlightClick", player.Eye != null ? player.Eye.transform.position : player.Feet + Vector3.up, 0.55f);
-                if (Options != null && Options.captions)
-                    ui?.Caption(secs <= 25
-                        ? "[Bóng đèn pin mờ hắt — pin gần cạn, cần tìm pin dự phòng hoặc tắt đèn khi đi qua hành lang sáng.]"
-                        : "[Ánh đèn pin bắt đầu sụt nhẹ — tiết kiệm pin khi đứng ở vùng có ánh đèn.]", 4.0f, false);
             };
             player.OnStaminaExhausted = () =>
             {
@@ -287,7 +283,7 @@ namespace CTCC
             handPresenter = gameObject.AddComponent<HandItemPresenter>();
             handPresenter.Initialize(player.Eye, Image);
             handPresenter.SetBlenderKeyTemplates(scene.InspectTemplate("GATE_KEY"), scene.InspectTemplate("WINGC_KEY"));
-            handPresenter.SetMinhHandTemplate(scene.InspectTemplate("MINH_HAND"));
+            handPresenter.SetMinhHandTemplate(scene.InspectTemplate("MINH_HAND"), scene.InspectTemplate("MINH_HAND_LEFT"));
 
             backpackStage = gameObject.AddComponent<BackpackStage3D>();
             backpackStage.Initialize(player.Eye, Image, scene.InspectTemplate);
@@ -764,7 +760,7 @@ namespace CTCC
             inspector.ProjectHotspots(projectedHotspotsBuf, id =>
                 State != null && !string.IsNullOrEmpty(obsId) &&
                 State.f101Annotations.MarkedHotspot(obsId) == id);
-            ui.Update3DHotspotMarkers(projectedHotspotsBuf);
+            ui.Update3DHotspotMarkers(projectedHotspotsBuf, showIdleMarkers: obsId != "E10A_KEYC");
         }
 
         private void Update()
@@ -924,8 +920,7 @@ namespace CTCC
                 if (State.f101.current == FormStatus.Unverified)
                     scene.motion?.SlowFans(3.5f);
                 scene.atmosphere?.From("paStatic", scene.PaSpeakerAnchor != null ? scene.PaSpeakerAnchor.transform.position : new Vector3(5.5f, 2.6f, 3.35f));
-                voice?.Speak("CH01-PA04", "Loa hành lang", Line("CH01-PA04"), scene.PaSpeakerAnchor,
-                    directionalPrefix: "[Rè rồi ngắt đột ngột]");
+                voice?.Speak("CH01-PA04", "Loa hành lang", Line("CH01-PA04"), scene.PaSpeakerAnchor);
             }
 
             // CH01 Room 101 threshold checkpoint
@@ -948,9 +943,8 @@ namespace CTCC
                 {
                     var slipperPosition = new Vector3(10.3f, 0.1f, 4.74f);
                     scene.atmosphere?.From("slippers", slipperPosition);
-                    string direction = scene.atmosphere?.DirectionTo(slipperPosition) ?? "phía phòng 101";
                     anDirector?.PlaySlipperGlimpse(Options.reduceMotion);
-                    PresentLine("CH02-D02", directionalPrefix: $"[Tiếng dép tổ ong · {direction} · phòng 101]");
+                    PresentLine("CH02-D02");
                 });
                 return;
             }
@@ -993,6 +987,7 @@ namespace CTCC
                 return;
             }
             var target = player.Focus(availableTarget);
+            handPresenter?.SetFocusedWorldTarget(target);
             if (keys.rKey.wasPressedThisFrame && TryOpenHandover(target)) return;
             if (target?.id == "MAILBOX" && anchorPressed && State.Happened(E10aParts.MailboxOpened) &&
                 !State.Happened(E10aParts.MailboxPickedUp))
@@ -1162,6 +1157,7 @@ namespace CTCC
                 case "LOC09_VALVE":
                     return WorldMarkerKind.OpenClose;
 
+                case RealityTransaction.SigningDesk:
                 case "F101":
                 case "AN01":
                 case "OBS101A":
@@ -1196,6 +1192,8 @@ namespace CTCC
         private string ResolveMinimalBottomWhisper(SceneTarget target)
         {
             if (target == null) return null;
+            if (target.id == RealityTransaction.SigningDesk)
+                return State.f101.revision > 0 ? $"[{UseKey}] Xem lại phiếu đã ký" : $"[{UseKey}] Ký phiếu bàn giao 101";
             if (State.chapter == "CH01")
             {
                 // The same hardware has different verbs on the outward and return walks.
@@ -1213,7 +1211,7 @@ namespace CTCC
                 if (target.id == "BOARD" && !State.Happened("CH01-T05"))
                     return $"[{UseKey}] Nhận bảng kẹp phòng 101";
                 if (target.id == "F101" && casework.CanRevise)
-                    return State.f101.revision > 0 ? $"[{UseKey}] Xem lại phiếu đã ký" : $"[{UseKey}] Xem phiếu bàn giao";
+                    return $"[{UseKey}] Xem bảng kê   ·   Ký ở quầy trực";
             }
             // Secondary [Q] interactions — only show terse contextual whisper when actually available
             if (target.id == "MAILBOX" && State.Happened(E10aParts.MailboxOpened) && !State.Happened(E10aParts.MailboxPickedUp))
@@ -1485,17 +1483,19 @@ namespace CTCC
             if (State.Happened("CH01-T08"))
                 return Cue("Thử lối đã đưa anh vào.", "Qua sân tới cổng phụ cạnh hộp thư.", $"[{UseKey}] Thử kéo cổng, hoặc giữ chuột trái và kéo.");
             if (GateService.G01(State))
-                return Cue("Mang phiếu về bàn trực.", "Theo hành lang về quầy có đồng hồ.", $"[{UseKey}] Gấp sổ trực để bàn giao.");
+                return Cue("Bàn giao ca ở bàn trực.", "Tìm cuốn sổ dưới ô kính.", $"[{UseKey}] Gấp sổ trực để bàn giao.");
             if (!State.Happened("CH01-T06"))
                 return Cue("Tìm phòng trên phiếu bàn giao.", "Theo hành lang, tìm biển 101 bên phải.", $"[{UseKey}] Mở cửa 101 và bước qua ngưỡng.");
 
+            if (AtCounter(player.Feet))
+                return Cue("Tờ phiếu còn chờ ký.", "Nhìn sang phải ô kính.", $"[{UseKey}] Dùng bút và con dấu ở cuối quầy.");
             bool traces = Examined101(ObservationRegistry.Bed4Traces);
             bool card = Examined101(ObservationRegistry.Bed4Card);
             if (!card && !traces)
                 return Cue("Phòng trống đã đủ để ký chưa?",
                     Examined101(ObservationRegistry.Bed2Transfer) ? "Thử so dãy giường với khoảng khuất ở cuối phòng."
                         : "Thử xem một ca đã bàn giao ở đầu giường 02.",
-                    "Có thể hé rèm để kiểm tra thêm, hoặc xử lý phiếu ở bảng kẹp gần cửa.");
+                    "Có thể hé rèm để kiểm tra thêm, hoặc về quầy trực ký phiếu.");
             if (!card)
                 return Cue("Vị trí vừa thấy có hồ sơ đi kèm không?", "Tìm giá thẻ ở đầu giường, sát hốc rèm.",
                     "Cầm thẻ lên và xem kỹ phần ký nhận.");
@@ -1508,7 +1508,7 @@ namespace CTCC
                 return Cue("Hai ghi nhận có cùng một chỗ không?", "Quay lại vị trí có chăn và dép.",
                     "Đứng sát dấu vết, nhìn vào đó và dùng [Q] để đối chứng thẻ.");
             return Cue("Số trên phiếu có khớp với những gì vừa thấy?",
-                "Đọc dòng tổng hợp và lời phê trên bảng kẹp cạnh cửa.",
+                "Đọc dòng tổng hợp và lời phê ở đầu quầy bên phải ô kính.",
                 "Nếu muốn ghi sai lệch, kiểm hai dấu trên giấy rồi dùng bút chì đỏ ghi điều đã thấy và kết luận.");
         }
 
@@ -1531,6 +1531,7 @@ namespace CTCC
             "COMPARE_DESK_RECEPTION" => State.Happened("CH01-T02") && State.chapter is ("CH01" or "CH02"),
             "COMPARE_DESK_101" => State.chapter is ("CH01" or "CH02") && (State.layer == Reality.B || State.layer == Reality.R),
             "BATTERY" => !State.Happened("CH01-BATTERY") && State.Happened("CH01-T02"),
+            RealityTransaction.SigningDesk => casework.CanSignAtDesk && !F101SignaturePlaying && gatekeeperCameo?.IsActive != true,
             "F101" => casework.CanRevise && !F101SignaturePlaying && gatekeeperCameo?.IsActive != true,
             "AN02" => false,
             "OBS101A" or "OBS101A_BLANKET" or "OBS101A_SLIPPERS" or "OBS101B" =>
@@ -1589,6 +1590,7 @@ namespace CTCC
                 case "BATTERY":
                     if (Report(casework.TakeSpareBattery(player.Feet)))
                     {
+                        if (source) handPresenter?.TriggerWorldTouch(WorldTouchKind.PickupScoop, source.position);
                         player.RestoreBattery(360);
                         scene.atmosphere?.From("doorLatch", player.Feet + Vector3.up);
                         ui.Toast("PIN ĐÈN PIN DỰ PHÒNG", "Đã thay đôi pin khô đặt trên quầy lễ tân. Pin đèn hồi đầy 100%.", 4.5f);
@@ -1636,8 +1638,11 @@ namespace CTCC
                     else if (IsJournalAllowedOnAn01) Journal();
                     else OpenAn01ReadOnlyInCh01();
                     break;
+                case RealityTransaction.SigningDesk:
+                    OpenAn02Clipboard3D();
+                    break;
                 case "F101":
-                    if (State.layer == Reality.B) WorldF101(source);
+                    if (State.chapter == "CH01") WorldF101(source);
                     else Anchor();
                     break;
                 case "OBS101A":
@@ -1854,6 +1859,7 @@ namespace CTCC
                             : WorldStorytellingSystem.BatteryCh04Event;
                         SaveCheckpoint(() => casework.RecordAsync(evFlag, player.Feet), () =>
                         {
+                            if (source) handPresenter?.TriggerWorldTouch(WorldTouchKind.PickupScoop, source.position);
                             player.RestoreBattery(360);
                             scene.atmosphere?.From("doorLatch", player.Feet + Vector3.up, 0.72f);
                             ui.Toast("PIN ĐÈN PIN DỰ PHÒNG", "Đã lấy đôi pin khô dự phòng. Đèn pin hồi đầy 100%.", 4.5f);
@@ -1862,14 +1868,21 @@ namespace CTCC
                     else if (WorldStorytellingSystem.IsTacticalPipeLure(id))
                     {
                         Vector3 at = source != null ? source.position : new Vector3(6.25f, -2.18f, 33.95f);
-                        scene.Storytelling?.TryTriggerPipeLure(at, scene.atmosphere, orderlyAi,
-                            (text, sec, important) => ui.Caption(text, sec, important));
+                        scene.Storytelling?.TryTriggerPipeLure(at, scene.atmosphere, orderlyAi, null);
                     }
                     else if (Ch01InteractiveFixtures.IsFixture(id) && scene.Fixtures != null)
                     {
                         Vector3 at = source != null ? source.position : player.Feet + Vector3.up * 1.2f;
-                        scene.Fixtures.Trigger(id, at, State, Options, scene.atmosphere, scene.motion,
-                            (text, sec, important) => ui.Caption(text, sec, important));
+                        if (scene.Fixtures.Trigger(id, at, State, Options, scene.atmosphere, scene.motion, null) && source)
+                        {
+                            var touch = id switch
+                            {
+                                Ch01InteractiveFixtures.Ward101Faucet => WorldTouchKind.TurnFaucet,
+                                Ch01InteractiveFixtures.ReceptionGlassKnock => WorldTouchKind.DoubleKnock,
+                                _ => WorldTouchKind.PressSwitch
+                            };
+                            handPresenter?.TriggerWorldTouch(touch, at);
+                        }
                     }
                     break;
             }
@@ -1900,7 +1913,6 @@ namespace CTCC
             if (firstEscape)
             {
                 horrorDirector?.NotifyPeakEvent("CH02_GATEKEEPER_ESCAPE", 0.84f, aftermathSeconds: 30f, triggerDeadAir: false, emiSag: true);
-                ui.Caption("[Tiếng chùm chìa khóa xa dần sau cánh cửa kính mờ Cấp cứu]", 4.5f, true);
             }
             if (finish) EndOfVisit();
         }
@@ -2133,7 +2145,7 @@ namespace CTCC
             var choices = new List<ActionChoice>
             {
                 new(State.layer == Reality.R ? "Bước vào B · Bản báo cáo 2005" : "Trở về R · Hiện trường 2012", SwitchAtClipboard),
-                new("Đối chiếu phiếu F101", Form),
+                new("Xem phiếu · Ký sửa ở quầy trực", () => WorldF101(scene.f101WallRenderer?.transform)),
                 new("Ghép tranh và kiểm hồ sơ", Identify),
                 new("Quay lại phòng", CloseModal)
             };
@@ -2234,10 +2246,6 @@ namespace CTCC
             RefreshControls();
             if (Report(outcome))
             {
-                if (switchedLayer && reduced)
-                    ui.Caption(State.layer == Reality.M ? "[Ký ức đêm 18/11/2005]"
-                        : State.layer == Reality.B ? "[Bản bàn giao đêm 18/11/2005]"
-                        : "[Hiện trường đêm 17/11/2012]", 3.5f, true);
                 after?.Invoke();
             }
         }
@@ -2481,8 +2489,8 @@ namespace CTCC
 
             if (!State.Happened("CH01-T02")) return StepAt(0, "Đến An Sinh.");
             if (!State.Happened("CH01-T05")) return StepAt(1, "Tìm người đã hẹn.");
-            if (!GateService.G01(State)) return StepAt(2, "Kiểm tra phòng 101.");
-            if (!State.Happened("CH01-T08")) return StepAt(3, "Mang phiếu về bàn trực.");
+            if (!GateService.G01(State)) return State.Happened("CH01-T06") ? StepAt(3, "Mang phiếu về bàn trực.") : StepAt(2, "Kiểm tra phòng 101.");
+            if (!State.Happened("CH01-T08")) return "Gấp sổ trực dưới ô kính.";
             return StepAt(4, "Thử ra cổng.");
         }
 
@@ -2527,8 +2535,8 @@ namespace CTCC
                 : !State.Happened("CH01-T02") ? "Mở cổng phụ."
                 : !State.Happened("CH01-T03") ? "Tới bàn trực phía trong sảnh."
                 : !State.Happened("CH01-T05") ? "Nhận bảng kẹp phân công tại quầy."
-                : !GateService.G01(State) ? "Kiểm tra Phòng 101 và xử lý phiếu."
-                : !State.Happened("CH01-T08") ? "Mang phiếu về sổ trực."
+                : !GateService.G01(State) ? "Kiểm tra phòng 101 rồi ký ở quầy trực."
+                : !State.Happened("CH01-T08") ? "Gấp sổ trực dưới ô kính."
                 : !State.Happened("CH01-T09") ? "Thử ra cổng phụ."
                 : "Tìm lối ra."
                 : State.chapter == "CH03"

@@ -199,38 +199,38 @@ Shader "CTCC/CloseUpHeroPBR"
 
                     if (_MicroProfile < 0.5h)
                     {
-                        // Profile 0: Varnished Wood (anisotropic fine timber pores + lacquer micro-sheen)
+                        // Profile 0: Varnished Wood (fine anisotropic timber pores + satin oil-varnish sheen, zero glare blow-out)
                         float2 wp = worldProj * float2(_MicroScale * 0.22, _MicroScale * 1.35);
                         float g0 = Noise2(wp) * 0.65 + Noise2(wp * 2.4 + float2(3.1, -7.2)) * 0.35;
-                        float gx = (Noise2(wp + float2(0.16, 0.0)) - g0) * 0.8;
-                        float gy = (Noise2(wp + float2(0.0, 0.16)) - g0) * 1.35;
-                        normalTS.xy += half2(gx, gy) * (half)(microFade * 0.95);
-                        albedo *= (half)(1.0 + (g0 - 0.5) * 0.09 * microFade);
-                        smoothness = saturate(smoothness + (half)((g0 - 0.48) * 0.14 * microFade));
+                        float gx = (Noise2(wp + float2(0.16, 0.0)) - g0) * 0.72;
+                        float gy = (Noise2(wp + float2(0.0, 0.16)) - g0) * 1.15;
+                        normalTS.xy += half2(gx, gy) * (half)(microFade * 0.68);
+                        albedo *= (half)(1.0 + (g0 - 0.5) * 0.07 * microFade);
+                        smoothness = saturate(smoothness + (half)((g0 - 0.50) * 0.055 * microFade));
                     }
                     else if (_MicroProfile < 1.5h)
                     {
-                        // Profile 1: Terrazzo / Mineral Plaster (fine quartz flecks + matte binder micro-pitting)
+                        // Profile 1: Terrazzo / Mineral Stone (fine quartz flecks + matte cement binder micro-pitting)
                         float2 sp = worldProj * (_MicroScale * 0.72);
                         float m1 = Noise2(sp);
                         float m2 = Noise2(sp * 2.85 + float2(-4.3, 6.7));
-                        float gx = (Noise2(sp + float2(0.18, 0.0)) - m1) * 1.1;
-                        float gy = (Noise2(sp + float2(0.0, 0.18)) - m1) * 1.1;
-                        normalTS.xy += half2(gx, gy) * (half)(microFade * 0.85);
-                        float fleck = smoothstep(0.68, 0.88, m2);
-                        albedo *= (half)(1.0 + (m1 - 0.5) * 0.07 * microFade);
-                        smoothness = saturate(smoothness + (half)((fleck * 0.16 - 0.04) * microFade));
+                        float gx = (Noise2(sp + float2(0.18, 0.0)) - m1) * 0.95;
+                        float gy = (Noise2(sp + float2(0.0, 0.18)) - m1) * 0.95;
+                        normalTS.xy += half2(gx, gy) * (half)(microFade * 0.64);
+                        float fleck = smoothstep(0.70, 0.90, m2);
+                        albedo *= (half)(1.0 + (m1 - 0.5) * 0.06 * microFade);
+                        smoothness = saturate(smoothness + (half)((fleck * 0.065 - 0.025) * microFade));
                     }
                     else if (_MicroProfile < 2.5h)
                     {
-                        // Profile 2: Baked Enamel / Bakelite (subtle orange-peel undulation + micro-scuff wear)
+                        // Profile 2: Baked Enamel / Bakelite (subtle orange-peel undulation + restrained micro-scuff)
                         float2 ep = worldProj * (_MicroScale * 0.48);
                         float e0 = Noise2(ep);
                         float scuff = Noise2(worldProj * (_MicroScale * 1.9) + float2(9.1, -2.4));
                         float gx = Noise2(ep + float2(0.22, 0.0)) - e0;
                         float gy = Noise2(ep + float2(0.0, 0.22)) - e0;
-                        normalTS.xy += half2(gx, gy) * (half)(microFade * 0.62);
-                        smoothness = saturate(smoothness + (half)((scuff - 0.52) * 0.18 * microFade));
+                        normalTS.xy += half2(gx, gy) * (half)(microFade * 0.50);
+                        smoothness = saturate(smoothness + (half)((scuff - 0.52) * 0.08 * microFade));
                     }
                     else if (_MicroProfile < 3.5h)
                     {
@@ -241,25 +241,31 @@ Shader "CTCC/CloseUpHeroPBR"
                         float gx = Noise2(mp + float2(0.20, 0.0)) - b0;
                         float gy = (Noise2(mp + float2(0.0, 0.20)) - b0) * 0.35;
                         normalTS.xy += half2(gx, gy) * (half)(microFade * 0.72);
-                        smoothness = saturate(smoothness + (half)((b0 - 0.5) * 0.12 * microFade - saturate(0.45 - ox) * 0.18 * microFade));
+                        smoothness = saturate(smoothness + (half)((b0 - 0.5) * 0.10 * microFade - saturate(0.45 - ox) * 0.14 * microFade));
                     }
                     else
                     {
-                        // Profile 4: Archival Paper & Ink (UV-locked cellulose fibers + subtle ballpoint ink sheen!)
+                        // Profile 4: Archival Paper & Ink (UV-locked matte cellulose fibers + subtle ballpoint ink contrast)
                         float2 pp = input.uv * _MicroScale;
                         float f0 = Noise2(pp) * 0.62 + Noise2(pp * 2.75 + float2(5.4, -3.9)) * 0.38;
                         float gx = Noise2(pp + float2(0.24, 0.0)) - f0;
                         float gy = Noise2(pp + float2(0.0, 0.24)) - f0;
-                        normalTS.xy += half2(gx, gy) * (half)(microFade * 0.58);
-                        albedo *= (half)(1.0 + (f0 - 0.5) * 0.045 * microFade);
+                        normalTS.xy += half2(gx, gy) * (half)(microFade * 0.52);
+                        albedo *= (half)(1.0 + (f0 - 0.5) * 0.04 * microFade);
 
-                        // Luminance-derived ballpoint/stamp ink grazing contrast (paper stays matte, ink catches subtle oil sheen)
+                        // Keep unprinted archival paper matte under direct flashlight so cards/notices never glare out!
                         half luma = dot(baseTex.rgb, half3(0.299h, 0.587h, 0.114h));
-                        half inkMask = saturate((0.56h - luma) * 2.8h);
-                        smoothness = saturate(smoothness + inkMask * _InkSpecBoost * (half)saturate(microFade * 2.2));
+                        half inkMask = saturate((0.54h - luma) * 2.6h);
+                        smoothness = min(smoothness, 0.24h) + inkMask * _InkSpecBoost * 0.65h * (half)saturate(microFade * 1.8);
                     }
 
                     normalTS = normalize(normalTS);
+                }
+
+                // Keep unprinted paper strictly matte even beyond micro-detail fade range
+                if (_MicroProfile > 3.5h && metallic < 0.25h)
+                {
+                    smoothness = min(smoothness, 0.30h);
                 }
 
                 float3 finalN = normalize(mul(normalTS, TBN));

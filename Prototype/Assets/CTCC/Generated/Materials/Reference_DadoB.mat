@@ -90,7 +90,7 @@ Material:
     - _AlphaToMask: 0
     - _Blend: 0
     - _BlendModePreserveSpecular: 1
-    - _BumpScale: 0.22
+    - _BumpScale: 0.16
     - _CeilingGrime: 0.04
     - _ClearCoatMask: 0
     - _ClearCoatSmoothness: 0
@@ -106,14 +106,14 @@ Material:
     - _Glossiness: 0
     - _GlossyReflections: 0
     - _MacroScale: 0.24
-    - _MacroStrength: 0.13
+    - _MacroStrength: 0.12
     - _Metallic: 0
-    - _MicroGrain: 0.07
-    - _OcclusionStrength: 0.7
+    - _MicroGrain: 0.04
+    - _OcclusionStrength: 0.68
     - _Parallax: 0.005
     - _QueueOffset: 0
     - _ReceiveShadows: 1
-    - _RisingDamp: 0.11
+    - _RisingDamp: 0.1
     - _Smoothness: 1
     - _SmoothnessTextureChannel: 0
     - _SpecularHighlights: 1

@@ -125,6 +125,7 @@ namespace CTCC
                 "AN01" when State.chapter == "CH01" => "Sổ trực quầy tiếp nhận",
                 "AN01" => "Mở sổ trực",
                 "BOARD" => State.Happened("CH01-T04") ? "Xem & nhận bảng kẹp Phòng 101" : "Xem bảng kẹp trên quầy",
+                RealityTransaction.SigningDesk => "Ký phiếu bàn giao tại quầy trực",
                 "F101" when State.chapter == "CH02" => "Bảng kẹp 101   ·   Q Chuyển lớp",
                 "F101" => "Xem phiếu F101 trên bảng kẹp",
                 "LAN_TALK" => !State.Happened("CH01-T04") ? "Nói chuyện với Lan" : "Hỏi thêm Lan",
@@ -208,6 +209,13 @@ namespace CTCC
             player.PropMovementLocked = true;
             try
             {
+                if (!Options.reduceMotion && handPresenter)
+                {
+                    rig.SetDrivenVisual(id, player.Eye.transform);
+                    // Only a reachable grip needs time for the fingers to close.
+                    if (handPresenter.CanReachDrivenGrip())
+                        yield return new WaitForSecondsRealtime(.26f);
+                }
                 yield return DriveWorldProp(id, destination, quiet);
                 if (id is "DOOR-101" or "DOOR-STAFF")
                 {
@@ -223,6 +231,7 @@ namespace CTCC
                 scene.atmosphere?.StopDragFoley();
                 player.PropMovementLocked = false;
                 busy = false;
+                rig.ClearDrivenVisual();
             }
             FinishWorldProp(id, before, quiet, fromDrag: false);
         }
@@ -482,7 +491,7 @@ namespace CTCC
             {
                 scene.atmosphere?.From("paper", player.Feet + Vector3.up, 0.52f);
                 ui.Toast("ĐÃ ĐỐI CHỨNG TẠI HIỆN TRƯỜNG GIƯỜNG 4",
-                    "Ô chữ ký trống trên thẻ AS-05B khớp với dấu chăn và dép quanh hốc Giường 4. Có thể quay lại bảng kẹp Phòng 101 để xử lý phiếu F101.", 5.8f);
+                    "Ô chữ ký trống trên thẻ AS-05B khớp với dấu chăn và dép quanh hốc Giường 4. Có thể về quầy trực để ký phiếu.", 5.8f);
             });
         }
 
@@ -497,12 +506,11 @@ namespace CTCC
                 case WorldUseOutcome.UnlockOuterGate:
                     SaveCheckpoint(() => casework.OpenGateAsync(player.Feet, eqId), () =>
                     {
-                        handPresenter?.TriggerUseAnimation();
+                        handPresenter?.PlayCommittedGateTurn();
                         scene.atmosphere?.From("keyTurn", new Vector3(4f, 1.24f, -20.0f), 0.85f);
                         scene.atmosphere?.From("doorCreak", new Vector3(4f, 1.2f, -20.0f), 0.78f);
                         scene.atmosphere?.From("distantThunder", new Vector3(4f, 6f, -15f), 0.65f);
                         scene.TriggerMonsoonLightningPulse(0.62f, Options.reduceMotion);
-                        ui.Caption("Ổ khóa bật chốt, cánh cổng sắt nặng nề mở ra. [Tiếng mưa nặng hạt trên sân xi măng]", 4.2f);
                         // Schedule restrained demolition-sign wind knock a few seconds after entering courtyard
                         b01SignKnockAt = Time.unscaledTime + 3.4f;
                     });
@@ -586,7 +594,7 @@ namespace CTCC
 
             departureCueUntil = Time.unscaledTime + 4.2f;
             scene.atmosphere?.PulseAmbienceDip(1.6f, 0.36f);
-            ui.Caption("[Tiếng mưa ngoài cổng nghẹn lại] Tìm lối ra.", 3.8f, true);
+            ui.Caption("Tìm lối ra.", 3.8f, true);
         }
 
         private IEnumerator RunB07PeakGateSeam()
@@ -651,12 +659,7 @@ namespace CTCC
                 ui.Caption("Lại gần mặt bảng kẹp trong phòng.", 2.7f, true);
                 return;
             }
-            if (State.chapter is ("CH01" or "CH02"))
-            {
-                OpenAn02Clipboard3D();
-                return;
-            }
-            InspectRegisteredObservation(ObservationRegistry.F101Sheet, "LOC03", source: source, afterRead: Form);
+            InspectRegisteredObservation(ObservationRegistry.F101Sheet, "LOC03", source: source);
         }
 
         private void ExamineFieldObject(SceneTarget target)
@@ -698,7 +701,6 @@ namespace CTCC
                     if (handset)
                     {
                         scene.atmosphere?.ListenToHandset();
-                        ui.Caption("[Tín hiệu ngắt quãng, rồi nhiễu trong ống nghe]", 2.8f, aboveModal: true);
                     }
                     else if (!string.IsNullOrEmpty(spec.FactSummary))
                     {
@@ -767,7 +769,6 @@ namespace CTCC
             if (bin == null || bin.HeldOpen == open) return;
             bin.SetOpen(open);
             scene.atmosphere?.From("enamelPedal", bin.transform.position, open ? .9f : .7f);
-            if (open) ui.Caption("[Lò xo kéo nắp men]", 1.8f);
         }
 
         private static string TraceDescription(string detail) => detail switch

@@ -273,61 +273,18 @@ namespace CTCC
 
         private void DecorateEnvelopePreview(Transform envelopeRoot)
         {
-            // Hide inner letter/newspaper placeholders while replacing EnvSlot_BayNote at its EXACT native bounds
-            // with an upright UV-aligned quad carrying Uncle Bay's real handwritten note, plus the address print on the reverse face!
-            Transform bayNoteSlot = null;
+            // Upgraded CTCC_PROP_EnvelopeInteractive already ships with dedicated UV-mapped CloseUpHeroPBR front/back/flap/note
+            // meshes + real steel paperclip + burgundy clasp buttons + tied figure-8 cotton string.
+            // Simply hide the loose untied twine and inner pouch slots so the closed 360-degree turntable preview stays crisp!
             foreach (var t in envelopeRoot.GetComponentsInChildren<Transform>(true))
             {
-                if (t.name.StartsWith("EnvSlot_BayNote", StringComparison.OrdinalIgnoreCase))
-                    bayNoteSlot = t;
-                else if (t.name.StartsWith("EnvSlot_LanLetter", StringComparison.OrdinalIgnoreCase) ||
-                         t.name.StartsWith("EnvSlot_Newspaper", StringComparison.OrdinalIgnoreCase))
+                if (t.name.StartsWith("EnvClaspStringLoose", StringComparison.OrdinalIgnoreCase) ||
+                    t.name.StartsWith("EnvSlot_LanLetter", StringComparison.OrdinalIgnoreCase) ||
+                    t.name.StartsWith("EnvSlot_Newspaper", StringComparison.OrdinalIgnoreCase) ||
+                    t.name.StartsWith("EnvSlot_WingCKey", StringComparison.OrdinalIgnoreCase))
+                {
                     t.gameObject.SetActive(false);
-            }
-
-            float noteSideZ = 1f; // default clasp side
-            var noteTex = textureLookup?.Invoke("Doc_BayNote");
-            if (bayNoteSlot != null && noteTex != null && envNotePreviewMat != null)
-            {
-                var slotRend = bayNoteSlot.GetComponentInChildren<Renderer>(true);
-                Vector3 centerLocal = slotRend != null
-                    ? envelopeRoot.InverseTransformPoint(slotRend.bounds.center)
-                    : bayNoteSlot.localPosition;
-                Vector3 sizeWorld = slotRend != null ? slotRend.bounds.size : new Vector3(0.088f, 0.060f, 0.002f);
-                noteSideZ = centerLocal.z >= 0f ? 1f : -1f;
-                bayNoteSlot.gameObject.SetActive(false);
-
-                envNotePreviewMat.SetTexture("_BaseMap", noteTex);
-                var noteQuad = GameObject.CreatePrimitive(PrimitiveType.Quad);
-                noteQuad.name = "PreviewEnvelopeBayNote";
-                var nc = noteQuad.GetComponent<Collider>();
-                if (nc != null) Destroy(nc);
-                noteQuad.transform.SetParent(envelopeRoot, false);
-                noteQuad.transform.localPosition = new Vector3(centerLocal.x, centerLocal.y, centerLocal.z + noteSideZ * 0.0025f);
-                // Unity Quad front faces -Z; flip 180Y when mounted on +Z clasp side
-                noteQuad.transform.localRotation = Quaternion.Euler(0f, noteSideZ > 0f ? 180f : 0f, -2.5f);
-                noteQuad.transform.localScale = new Vector3(Mathf.Max(0.072f, sizeWorld.x), Mathf.Max(0.052f, sizeWorld.y), 1f);
-                var mr = noteQuad.GetComponent<MeshRenderer>();
-                mr.sharedMaterial = envNotePreviewMat;
-                mr.shadowCastingMode = ShadowCastingMode.Off;
-            }
-
-            var envTex = textureLookup?.Invoke("Doc_BayEnvelopeFront");
-            if (envTex != null && envFrontPreviewMat != null)
-            {
-                envFrontPreviewMat.SetTexture("_BaseMap", envTex);
-                var frontQuad = GameObject.CreatePrimitive(PrimitiveType.Quad);
-                frontQuad.name = "PreviewEnvelopeFrontPrint";
-                var fc = frontQuad.GetComponent<Collider>();
-                if (fc != null) Destroy(fc);
-                frontQuad.transform.SetParent(envelopeRoot, false);
-                float addrSideZ = -noteSideZ;
-                frontQuad.transform.localPosition = new Vector3(0f, -0.002f, addrSideZ * 0.0110f);
-                frontQuad.transform.localRotation = Quaternion.Euler(0f, addrSideZ > 0f ? 180f : 0f, 0f);
-                frontQuad.transform.localScale = new Vector3(0.220f, 0.144f, 1f);
-                var mr = frontQuad.GetComponent<MeshRenderer>();
-                mr.sharedMaterial = envFrontPreviewMat;
-                mr.shadowCastingMode = ShadowCastingMode.Off;
+                }
             }
         }
 

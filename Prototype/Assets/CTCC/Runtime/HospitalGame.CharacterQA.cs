@@ -109,16 +109,24 @@ namespace CTCC
             var levels = group.GetLODs();
             lan.PlayAction("Lan_TalkGesture", restart: true);
             lan.ForceSpeechTime("CH01-D03", 0.10f);
-            // Includes steady speaking, scene-camera culling, activation and return to neutral.
+            // A hidden Windows Player can report focus even while presentation is suspended.
+            // Submit the actual scene view every test frame so the forced renderer participates
+            // in culling before the next CharacterActor.LateUpdate reads isVisible.
+            var request = new UnityEngine.Rendering.Universal.UniversalRenderPipeline.SingleCameraRequest { destination = target };
             for (int lod = 0; lod < levels.Length; lod++)
             {
                 group.ForceLOD(lod);
-                for (int i = 0; i < 16; i++) yield return null;
+                for (int i = 0; i < 16; i++)
+                {
+                    UnityEngine.Rendering.RenderPipeline.SubmitRenderRequest(camera, request);
+                    yield return null;
+                }
                 var face = (SkinnedMeshRenderer)levels[lod].renderers.Single(r => r.name == $"Lan_Body_LOD{lod}");
                 int aa = face.sharedMesh.GetBlendShapeIndex("Viseme_AA");
-                Require(face.isVisible && face.GetBlendShapeWeight(aa) > 5f,
-                    $"Lan: LOD{lod} did not synchronize speech (visible={face.isVisible}, weight={face.GetBlendShapeWeight(aa):F2})");
+                // Submit the tested view before querying visibility, including when minimized.
                 SaveFrame(camera, target, $"m2c1-lan-lod{lod}-speech");
+                Require(face.isVisible && face.GetBlendShapeWeight(aa) > 5f,
+                    $"Lan: LOD{lod} did not synchronize speech (visible={face.isVisible}, weight={face.GetBlendShapeWeight(aa):F2}, line={lan.ActiveLineId})");
             }
             group.ForceLOD(-1);
             lan.MeasureAnimationAllocations = true;
@@ -190,6 +198,7 @@ namespace CTCC
                         camera.transform.LookAt(stagePos + Vector3.up * 0.85f);
                         for (int f = 0; f < 5; f++) yield return null;
                         var bodySmr = (SkinnedMeshRenderer)aLevels[expectedLod].renderers.Single(r => r.name == $"{prefix}_Body_LOD{expectedLod}");
+                        UnityEngine.Rendering.RenderPipeline.SubmitRenderRequest(camera, request);
                         Require(bodySmr.isVisible, $"{prefix}: automatic distance LOD{expectedLod} not visible at {dist:F1}m (size={ag.size:F2})");
                     }
                     camera.transform.localRotation = Quaternion.identity;

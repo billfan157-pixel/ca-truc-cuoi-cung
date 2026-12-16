@@ -773,7 +773,9 @@ def audit_docs() -> None:
             if parts[0] not in allowed_root_md:
                 errors.append(f"Tài liệu sai vị trí ở root: {rel.as_posix()} (chỉ cho phép {sorted(allowed_root_md)}).")
         elif parts[0] == ".agents":
-            if not (len(parts) == 4 and parts[1] == "skills" and parts[3] == "SKILL.md"):
+            valid_skill = len(parts) == 4 and parts[1] == "skills" and parts[3] == "SKILL.md"
+            valid_rule = len(parts) == 3 and parts[1] == "rules" and parts[2].endswith(".md")
+            if not (valid_skill or valid_rule):
                 errors.append(f"Tài liệu sai vị trí trong .agents: {rel.as_posix()}.")
         elif parts[0] == "Prototype":
             if rel.as_posix() != "Prototype/ThirdPartyNotices.md":

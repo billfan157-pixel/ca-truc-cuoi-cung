@@ -242,31 +242,29 @@ namespace CTCC
             an02ClippedObsId = ObservationRegistry.Bed4Card;
             reportDraft = new F101Draft { Decision = FormStatus.Unverified };
             an02LargePrint = false;
-            an02Mode = An02PresentationMode.Ward101Handheld;
+            StandAtDesk();
+            an02Mode = An02PresentationMode.ReceptionCounter;
             an02View = An02View.Preview;
             EnterAn02Clipboard3DImmediate();
             player.Eye.transform.SetPositionAndRotation(an02CamTargetPos, an02CamTargetRot);
             an02Surface.UpdateAnchorForCamera(an02CamTargetPos, an02CamTargetRot);
             player.Eye.fieldOfView = 62f;
 
-            // 12: Hover pen over 3/4 live-ward F101 clipboard + clipped AS-05B + wooden tool tray!
-            an02Surface.SetCaptureDemoPose(MinhSigningHandController.ActionMode.HoverPen, 0.5f);
+            yield return PickDeskPen();
             ui.Hide3DHotspotMarkers();
             yield return Snap("12_P3_An02_F101_HoverPen.png", 6);
 
             // 13: Mid cursive signature "N. H. Minh" (live calligraphic ink stroke + nib right on ink tip!)
-            an02SignProgress = 0.72f;
-            RenderAn02Clipboard3D();
-            an02Surface.SetCaptureDemoPose(MinhSigningHandController.ActionMode.CursiveSign, 0.72f);
+            AdvanceManualSignature(.72f, true);
             ui.Hide3DHotspotMarkers();
             yield return Snap("13_P3_An02_F101_MidCursiveSign.png", 6);
 
             // 14: Wooden hospital rubber stamp pressing firmly onto stamp box!
-            an02SignProgress = 1f;
-            an02SignComplete = true;
-            an02View = An02View.Confirm;
-            RenderAn02Clipboard3D();
-            an02Surface.SetCaptureDemoPose(MinhSigningHandController.ActionMode.StampPress, 0.42f);
+            AdvanceManualSignature(.28f, true);
+            yield return PickDeskSeal();
+            InkDeskStamp();
+            yield return WaitForDesk();
+            AdvanceManualStampHold(true, .045f);
             ui.Hide3DHotspotMarkers();
             yield return Snap("14_P3_An02_F101_RubberStampPress.png", 6);
 

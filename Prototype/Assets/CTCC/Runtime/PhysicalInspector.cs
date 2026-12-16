@@ -7,6 +7,20 @@ using UnityEngine.Rendering;
 
 namespace CTCC
 {
+    public enum PaperFoldStyle
+    {
+        None = 0,
+        HalfHorizontal = 1,
+        QuarterFold = 2
+    }
+
+    public enum PaperEdgeStyle
+    {
+        Clean = 0,
+        TornNewsprint = 1,
+        TornTopPad = 2
+    }
+
     public readonly struct InspectAnnotationField
     {
         public readonly string Id;
@@ -97,6 +111,15 @@ namespace CTCC
         private bool cameraAssist = true;
         private float openBlend, liftDuration;
         private float unfoldProgress = 1f;
+        private float lastAppliedUnfold = 1f;
+        private bool stage2FoldSoundPlayed;
+        private PaperFoldStyle activeFoldStyle = PaperFoldStyle.None;
+        private PaperEdgeStyle activeEdgeStyle = PaperEdgeStyle.Clean;
+        private Vector3[] foldFrontVerts;
+        private Vector3[] foldBackVerts;
+        private Vector3[] foldEdgeVerts;
+        private bool hasRotTarget;
+        private float rotXTarget, rotYTarget;
         private bool returning;
         private Vector3 openFrom;
         private float paperWidth, paperHeight;
@@ -214,6 +237,9 @@ namespace CTCC
             zoom = zoomTarget = Mathf.Clamp(zoomDist, 0.19f, 0.62f);
             openBlend = 1f;
             unfoldProgress = 1f;
+            hasRotTarget = false;
+            if (activeFoldStyle != PaperFoldStyle.None)
+                UpdateFoldedSheetGeometry(1f);
             flipAngle = flipTarget;
             if (stage != null)
                 stage.localPosition = new Vector3(standaloneCentered ? 0f : -0.095f, -0.008f, zoom);
@@ -221,6 +247,25 @@ namespace CTCC
             {
                 holder.localScale = Vector3.one;
                 holder.localRotation = Quaternion.Euler(rotX, rotY + flipAngle, 0f);
+            }
+            UpdateTransform();
+        }
+
+        public void FocusModelPose(float yawDeg, float pitchDeg, Vector2 pan, float zoomDist)
+        {
+            if (!active || InputBlocked) return;
+            rotXTarget = Mathf.Clamp(pitchDeg, -62f, 62f);
+            rotYTarget = yawDeg;
+            hasRotTarget = true;
+            panTarget = pan;
+            zoomTarget = Mathf.Clamp(zoomDist, 0.21f, 0.56f);
+            if (reducedMotion)
+            {
+                rotX = rotXTarget;
+                rotY = rotYTarget;
+                hasRotTarget = false;
+                panOffset = panTarget;
+                zoom = zoomTarget;
             }
             UpdateTransform();
         }
@@ -248,7 +293,11 @@ namespace CTCC
             bool standaloneCenter = true,
             bool animateUnfold = false,
             InspectPartHotspot[] modelHotspots = null,
-            Vector3? initialModelEuler = null)
+            Vector3? initialModelEuler = null,
+            PaperFoldStyle foldStyle = PaperFoldStyle.None,
+            PaperEdgeStyle edgeStyle = PaperEdgeStyle.Clean,
+            Texture frontCreaseNormal = null,
+            Texture backCreaseNormal = null)
         {
             Close();
             active = true;
@@ -262,7 +311,14 @@ namespace CTCC
             currentObservationId = observationId ?? "";
             liftDuration = Mathf.Max(.08f, pickupSeconds);
             openBlend = reducedMotion || !cameraAssist ? 1f : 0f;
-            unfoldProgress = animateUnfold && !reducedMotion ? 0f : 1f;
+            activeFoldStyle = prefabOrTemplate == null
+                ? (foldStyle != PaperFoldStyle.None ? foldStyle : (animateUnfold ? PaperFoldStyle.HalfHorizontal : PaperFoldStyle.None))
+                : PaperFoldStyle.None;
+            activeEdgeStyle = prefabOrTemplate == null ? edgeStyle : PaperEdgeStyle.Clean;
+            unfoldProgress = (animateUnfold || foldStyle != PaperFoldStyle.None) && !reducedMotion && prefabOrTemplate == null ? 0f : 1f;
+            lastAppliedUnfold = -1f;
+            stage2FoldSoundPlayed = false;
+            hasRotTarget = false;
             float baseX = standaloneCentered ? 0f : -0.095f;
             openFrom = new Vector3(baseX, -0.20f, 0.40f);
             if (source.HasValue && cameraAssist && !reducedMotion)
@@ -326,7 +382,8 @@ namespace CTCC
             }
             else if (documentTexture != null)
             {
-                currentModel = BuildDualSidedPaperSheet(documentTexture, backTexture, aspect, backIndentNormal, backIndentMask);
+                currentModel = BuildDualSidedPaperSheet(documentTexture, backTexture, aspect,
+                    backIndentNormal, backIndentMask, frontCreaseNormal, backCreaseNormal);
                 currentModel.transform.SetParent(holder, false);
                 baseKeyIntensity = 0.30f;
                 baseRimIntensity = 0.13f;
@@ -448,6 +505,7 @@ namespace CTCC
         public void ResetView()
         {
             if (!active) return;
+            hasRotTarget = false;
             rotX = 0f;
             rotY = 0f;
             panTarget = Vector2.zero;
@@ -625,6 +683,14 @@ namespace CTCC
             showingBack = false;
             paperWidth = 0f;
             paperHeight = 0f;
+            activeFoldStyle = PaperFoldStyle.None;
+            activeEdgeStyle = PaperEdgeStyle.Clean;
+            foldFrontVerts = null;
+            foldBackVerts = null;
+            foldEdgeVerts = null;
+            lastAppliedUnfold = 1f;
+            stage2FoldSoundPlayed = false;
+            hasRotTarget = false;
             details = Array.Empty<InspectDetailTarget>();
             partHotspots = Array.Empty<InspectPartHotspot>();
             partColliders.Clear();
@@ -674,7 +740,26 @@ namespace CTCC
 
             float dt = Time.unscaledDeltaTime;
             openBlend = Mathf.MoveTowards(openBlend, 1f, dt / liftDuration);
-            unfoldProgress = Mathf.MoveTowards(unfoldProgress, 1f, dt * (reducedMotion ? 8f : 3.2f));
+            float unfoldRate = activeFoldStyle == PaperFoldStyle.QuarterFold ? 1.52f : 2.65f;
+            float prevUnfold = unfoldProgress;
+            unfoldProgress = Mathf.MoveTowards(unfoldProgress, 1f, dt * (reducedMotion ? 14f : unfoldRate));
+            if (activeFoldStyle == PaperFoldStyle.QuarterFold && !stage2FoldSoundPlayed && prevUnfold < 0.38f && unfoldProgress >= 0.38f)
+            {
+                stage2FoldSoundPlayed = true;
+                if (eye != null) audioBus?.From("paper", eye.transform.position + eye.transform.forward * 0.34f, 0.42f);
+            }
+            if (hasRotTarget)
+            {
+                float speed = reducedMotion ? 1600f : 320f;
+                rotX = Mathf.MoveTowards(rotX, rotXTarget, dt * speed);
+                rotY = Mathf.MoveTowardsAngle(rotY, rotYTarget, dt * speed);
+                if (Mathf.Abs(rotX - rotXTarget) < 0.15f && Mathf.Abs(Mathf.DeltaAngle(rotY, rotYTarget)) < 0.15f)
+                {
+                    rotX = rotXTarget;
+                    rotY = rotYTarget;
+                    hasRotTarget = false;
+                }
+            }
             flipAngle = Mathf.MoveTowards(flipAngle, flipTarget, dt * (reducedMotion ? 1400f : 540f));
             panOffset = Vector2.MoveTowards(panOffset, panTarget, dt * (reducedMotion ? 5f : 0.65f));
             zoom = Mathf.MoveTowards(zoom, zoomTarget, dt * (reducedMotion ? 5f : 0.85f));
@@ -709,6 +794,7 @@ namespace CTCC
                         lmbDragging = true;
                     if (lmbDragging)
                     {
+                        hasRotTarget = false;
                         Vector2 d = mouse.delta.ReadValue();
                         rotY -= d.x * 0.32f;
                         rotX = Mathf.Clamp(rotX + d.y * 0.26f, -52f, 52f);
@@ -735,6 +821,7 @@ namespace CTCC
                 }
                 if (rmbPressedInInspect && mouse.rightButton.isPressed && (pointer - rmbDownPos).sqrMagnitude > 64f)
                 {
+                    hasRotTarget = false;
                     Vector2 d = mouse.delta.ReadValue();
                     rotY -= d.x * 0.32f;
                     rotX = Mathf.Clamp(rotX + d.y * 0.26f, -52f, 52f);
@@ -881,9 +968,16 @@ namespace CTCC
             holder.localRotation = Quaternion.Euler(rotX + idleSway * 0.35f, rotY + flipAngle + idleSway, 0f);
             if (currentModel != null && paperWidth > 0.001f)
             {
-                // Subtle physical paper unfold animation when lifted from envelope
-                float uf = 1f - Mathf.Pow(1f - unfoldProgress, 3f);
-                currentModel.transform.localScale = new Vector3(1f, Mathf.Lerp(0.52f, 1f, uf), 1f);
+                if (activeFoldStyle != PaperFoldStyle.None)
+                {
+                    currentModel.transform.localScale = Vector3.one;
+                    if (!Mathf.Approximately(lastAppliedUnfold, unfoldProgress))
+                        UpdateFoldedSheetGeometry(unfoldProgress);
+                }
+                else
+                {
+                    currentModel.transform.localScale = Vector3.one;
+                }
             }
         }
 
@@ -1031,8 +1125,12 @@ namespace CTCC
             }
         }
 
+        private const int SheetGridX = 18;
+        private const int SheetGridY = 20;
+
         private GameObject BuildDualSidedPaperSheet(Texture frontTex, Texture backTex, float aspect,
-            Texture backIndentNormal = null, Texture backIndentMask = null)
+            Texture backIndentNormal = null, Texture backIndentMask = null,
+            Texture frontCreaseNormal = null, Texture backCreaseNormal = null)
         {
             float h = 0.285f;
             float w = h * Mathf.Clamp(aspect, 0.45f, 1.85f);
@@ -1040,9 +1138,11 @@ namespace CTCC
             paperHeight = h;
             var root = new GameObject("InspectDocument");
 
-            frontMesh = BuildCurvedSheetMesh("InspectPaperFront", w, h, zOffset: -0.0004f, reverseFace: false);
+            bool dynamicFold = activeFoldStyle != PaperFoldStyle.None && unfoldProgress < 0.999f;
+            frontMesh = BuildCurvedSheetMesh("InspectPaperFront", w, h, zOffset: -0.00045f, reverseFace: false,
+                activeEdgeStyle, activeFoldStyle, unfoldProgress, dynamicMesh: dynamicFold);
             frontMaterial = MakePaperMaterial("InspectPaperFrontMat", frontTex, doubleSided: backTex == null);
-            SetPaperFiber(frontMaterial);
+            SetPaperNormal(frontMaterial, frontCreaseNormal, frontCreaseNormal != null ? 0.56f : 0.16f);
             var frontGo = new GameObject("FrontFace");
             frontGo.transform.SetParent(root.transform, false);
             frontGo.AddComponent<MeshFilter>().sharedMesh = frontMesh;
@@ -1052,7 +1152,8 @@ namespace CTCC
 
             if (backTex != null)
             {
-                backMesh = BuildCurvedSheetMesh("InspectPaperBack", w, h, zOffset: 0.0004f, reverseFace: true);
+                backMesh = BuildCurvedSheetMesh("InspectPaperBack", w, h, zOffset: 0.00045f, reverseFace: true,
+                    activeEdgeStyle, activeFoldStyle, unfoldProgress, dynamicMesh: dynamicFold);
                 backMaterial = backIndentNormal != null
                     ? MakeRakingPaperMaterial("InspectPaperBackMat", backTex, backIndentNormal, backIndentMask)
                     : MakePaperMaterial("InspectPaperBackMat", backTex, doubleSided: false);
@@ -1062,11 +1163,12 @@ namespace CTCC
                 var bmr = backGo.AddComponent<MeshRenderer>();
                 bmr.sharedMaterial = backMaterial;
                 bmr.shadowCastingMode = ShadowCastingMode.Off;
-                if (backIndentNormal == null) SetPaperFiber(backMaterial);
+                if (backIndentNormal == null)
+                    SetPaperNormal(backMaterial, backCreaseNormal ?? frontCreaseNormal, (backCreaseNormal ?? frontCreaseNormal) != null ? 0.46f : 0.16f);
 
                 var cut = new GameObject("Paper cut edge");
                 cut.transform.SetParent(root.transform, false);
-                paperEdge = BuildCutEdge(w, h);
+                paperEdge = BuildCutEdge(w, h, activeEdgeStyle, activeFoldStyle, unfoldProgress, dynamicMesh: dynamicFold);
                 cut.AddComponent<MeshFilter>().sharedMesh = paperEdge;
                 paperEdgeMaterial = MakePaperMaterial("InspectPaperEdgeMat", Texture2D.whiteTexture, doubleSided: true);
                 paperEdgeMaterial.SetColor("_BaseColor", new Color(.70f, .63f, .51f));
@@ -1075,7 +1177,61 @@ namespace CTCC
                 cutRenderer.shadowCastingMode = ShadowCastingMode.Off;
             }
 
+            if (dynamicFold)
+            {
+                foldFrontVerts = new Vector3[(SheetGridX + 1) * (SheetGridY + 1)];
+                if (backMesh != null) foldBackVerts = new Vector3[(SheetGridX + 1) * (SheetGridY + 1)];
+                if (paperEdge != null) foldEdgeVerts = new Vector3[(SheetGridX * 2 + SheetGridY * 2) * 2];
+                lastAppliedUnfold = unfoldProgress;
+            }
+            else
+            {
+                lastAppliedUnfold = 1f;
+            }
+
             return root;
+        }
+
+        private void UpdateFoldedSheetGeometry(float u01)
+        {
+            lastAppliedUnfold = u01;
+            if (frontMesh == null || foldFrontVerts == null) return;
+
+            for (int y = 0; y <= SheetGridY; y++)
+            {
+                float v = y / (float)SheetGridY;
+                for (int x = 0; x <= SheetGridX; x++)
+                {
+                    float u = x / (float)SheetGridX;
+                    int idx = y * (SheetGridX + 1) + x;
+                    foldFrontVerts[idx] = FoldedSheetPoint(paperWidth, paperHeight, u, v, -0.00045f, activeEdgeStyle, activeFoldStyle, u01);
+                    if (foldBackVerts != null)
+                        foldBackVerts[idx] = FoldedSheetPoint(paperWidth, paperHeight, u, v, 0.00045f, activeEdgeStyle, activeFoldStyle, u01);
+                }
+            }
+            frontMesh.vertices = foldFrontVerts;
+            frontMesh.RecalculateNormals();
+            frontMesh.RecalculateBounds();
+            if (backMesh != null && foldBackVerts != null)
+            {
+                backMesh.vertices = foldBackVerts;
+                backMesh.RecalculateNormals();
+                backMesh.RecalculateBounds();
+            }
+            if (paperEdge != null && foldEdgeVerts != null)
+            {
+                int count = SheetGridX * 2 + SheetGridY * 2;
+                for (int i = 0; i < count; i++)
+                {
+                    Vector2 uv = PerimeterUv(i, SheetGridX, SheetGridY);
+                    int first = i * 2;
+                    foldEdgeVerts[first] = FoldedSheetPoint(paperWidth, paperHeight, uv.x, uv.y, -0.00045f, activeEdgeStyle, activeFoldStyle, u01);
+                    foldEdgeVerts[first + 1] = FoldedSheetPoint(paperWidth, paperHeight, uv.x, uv.y, 0.00045f, activeEdgeStyle, activeFoldStyle, u01);
+                }
+                paperEdge.vertices = foldEdgeVerts;
+                paperEdge.RecalculateNormals();
+                paperEdge.RecalculateBounds();
+            }
         }
 
         private Material MakeRakingPaperMaterial(string name, Texture tex, Texture indentNormal, Texture indentMask)
@@ -1111,33 +1267,37 @@ namespace CTCC
             return mat;
         }
 
-        private void SetPaperFiber(Material material)
+        private void SetPaperNormal(Material material, Texture customNormal, float bumpScale)
         {
             // Only enable _NORMALMAP when backed by serialized paperTemplate (guaranteeing the standalone shader variant exists).
-            if (paperFiberNormal == null || paperTemplate == null) return;
-            material.SetTexture("_BumpMap", paperFiberNormal);
-            material.SetFloat("_BumpScale", .16f);
+            Texture normalTex = customNormal != null ? customNormal : paperFiberNormal;
+            if (normalTex == null || paperTemplate == null) return;
+            material.SetTexture("_BumpMap", normalTex);
+            material.SetFloat("_BumpScale", bumpScale);
             material.EnableKeyword("_NORMALMAP");
         }
 
-        private static Mesh BuildCutEdge(float width, float height)
+        private static Vector2 PerimeterUv(int i, int horizontal, int vertical)
         {
-            const int horizontal = 10, vertical = 12;
+            if (i < horizontal) return new Vector2(i / (float)horizontal, 0f);
+            if (i < horizontal + vertical) return new Vector2(1f, (i - horizontal) / (float)vertical);
+            if (i < 2 * horizontal + vertical) return new Vector2(1f - (i - horizontal - vertical) / (float)horizontal, 1f);
+            return new Vector2(0f, 1f - (i - 2 * horizontal - vertical) / (float)vertical);
+        }
+
+        private static Mesh BuildCutEdge(float width, float height, PaperEdgeStyle edgeStyle, PaperFoldStyle foldStyle, float unfold01, bool dynamicMesh)
+        {
+            const int horizontal = SheetGridX, vertical = SheetGridY;
             const int count = horizontal * 2 + vertical * 2;
             var points = new Vector3[count * 2];
             var indices = new int[count * 6];
             for (int i = 0; i < count; i++)
             {
-                Vector2 uv;
-                if (i < horizontal) uv = new Vector2(i / (float)horizontal, 0);
-                else if (i < horizontal + vertical) uv = new Vector2(1, (i - horizontal) / (float)vertical);
-                else if (i < 2 * horizontal + vertical) uv = new Vector2(1 - (i - horizontal - vertical) / (float)horizontal, 1);
-                else uv = new Vector2(0, 1 - (i - 2 * horizontal - vertical) / (float)vertical);
-
+                Vector2 uv = PerimeterUv(i, horizontal, vertical);
                 int first = i * 2;
                 int next = (first + 2) % points.Length;
-                points[first] = SheetPoint(width, height, uv.x, uv.y, -.0004f);
-                points[first + 1] = SheetPoint(width, height, uv.x, uv.y, .0004f);
+                points[first] = FoldedSheetPoint(width, height, uv.x, uv.y, -.00045f, edgeStyle, foldStyle, unfold01);
+                points[first + 1] = FoldedSheetPoint(width, height, uv.x, uv.y, .00045f, edgeStyle, foldStyle, unfold01);
                 int start = i * 6;
                 indices[start] = first;
                 indices[start + 1] = next + 1;
@@ -1146,15 +1306,19 @@ namespace CTCC
                 indices[start + 4] = next;
                 indices[start + 5] = next + 1;
             }
-            var mesh = new Mesh { name = "InspectPaperEdge", vertices = points, triangles = indices };
+            var mesh = new Mesh { name = "InspectPaperEdge" };
+            if (dynamicMesh) mesh.MarkDynamic();
+            mesh.vertices = points;
+            mesh.triangles = indices;
             mesh.RecalculateNormals();
-            mesh.UploadMeshData(true);
+            if (!dynamicMesh) mesh.UploadMeshData(true);
             return mesh;
         }
 
-        private static Mesh BuildCurvedSheetMesh(string name, float w, float h, float zOffset, bool reverseFace)
+        private static Mesh BuildCurvedSheetMesh(string name, float w, float h, float zOffset, bool reverseFace,
+            PaperEdgeStyle edgeStyle, PaperFoldStyle foldStyle, float unfold01, bool dynamicMesh)
         {
-            int nx = 10, ny = 12;
+            const int nx = SheetGridX, ny = SheetGridY;
             var verts = new Vector3[(nx + 1) * (ny + 1)];
             var uvs = new Vector2[verts.Length];
             var tris = new int[nx * ny * 6];
@@ -1166,7 +1330,7 @@ namespace CTCC
                     float u = x / (float)nx;
                     float v = y / (float)ny;
                     int idx = y * (nx + 1) + x;
-                    verts[idx] = SheetPoint(w, h, u, v, zOffset);
+                    verts[idx] = FoldedSheetPoint(w, h, u, v, zOffset, edgeStyle, foldStyle, unfold01);
                     uvs[idx] = new Vector2(reverseFace ? (1f - u) : u, v);
                     if (x < nx && y < ny)
                     {
@@ -1187,17 +1351,104 @@ namespace CTCC
                     }
                 }
             }
-            var mesh = new Mesh { name = name, vertices = verts, uv = uvs, triangles = tris };
+            var mesh = new Mesh { name = name };
+            if (dynamicMesh) mesh.MarkDynamic();
+            mesh.vertices = verts;
+            mesh.uv = uvs;
+            mesh.triangles = tris;
             mesh.RecalculateNormals();
             mesh.RecalculateTangents();
-            mesh.UploadMeshData(true);
+            if (!dynamicMesh) mesh.UploadMeshData(true);
             return mesh;
         }
 
         private static Vector3 SheetPoint(float w, float h, float u, float v, float zOffset)
         {
-            float curl = Mathf.Pow(u - 0.5f, 2f) * 0.022f + Mathf.Sin(v * Mathf.PI * 2f) * 0.0028f;
+            float curl = Mathf.Pow(u - 0.5f, 2f) * 0.020f + Mathf.Sin(v * Mathf.PI * 2f) * 0.0024f;
             return new Vector3((u - 0.5f) * w, (v - 0.5f) * h, -curl + zOffset);
+        }
+
+        /// <summary>
+        /// Evaluates a physical paper vertex with optional torn edge silhouette and true hinged 3D fold deformation!
+        /// HalfHorizontal folds upper half (v > 0.5) forward around y = 0.
+        /// QuarterFold executes realistic 2-stage unfolding: Stage 1 opens top half vertically; Stage 2 opens left half horizontally!
+        /// </summary>
+        private static Vector3 FoldedSheetPoint(float w, float h, float u, float v, float zOffset,
+            PaperEdgeStyle edgeStyle, PaperFoldStyle foldStyle, float unfold01)
+        {
+            float dxEdge = 0f, dyEdge = 0f;
+            if (edgeStyle == PaperEdgeStyle.TornTopPad)
+            {
+                float topW = Mathf.Pow(v, 5f);
+                dyEdge = (Mathf.Sin(u * 31f + 1.3f) * 0.55f + Mathf.Cos(u * 67f - 0.8f) * 0.45f) * 0.0018f * topW;
+            }
+            else if (edgeStyle == PaperEdgeStyle.TornNewsprint)
+            {
+                float topW = Mathf.Pow(v, 5f);
+                float botW = Mathf.Pow(1f - v, 5f);
+                float rgtW = Mathf.Pow(u, 6f);
+                dyEdge += (Mathf.Sin(u * 21f + 0.9f) * 0.52f + Mathf.Cos(u * 47f + 2.1f) * 0.30f + Mathf.Sin(u * 83f) * 0.18f) * 0.0034f * topW;
+                dyEdge -= (Mathf.Sin(u * 19f + 3.4f) * 0.55f + Mathf.Cos(u * 43f - 1.2f) * 0.45f) * 0.0030f * botW;
+                dxEdge += (Mathf.Sin(v * 23f + 2.7f) * 0.56f + Mathf.Cos(v * 51f + 0.4f) * 0.44f) * 0.0032f * rgtW;
+            }
+
+            float curl = Mathf.Pow(u - 0.5f, 2f) * 0.018f + Mathf.Sin(v * Mathf.PI * 2f) * 0.0022f;
+            // Subtle crisp crease valley along horizontal/vertical fold lines even once unfolded!
+            float creaseDamp = 0f;
+            if (foldStyle != PaperFoldStyle.None)
+            {
+                creaseDamp += Mathf.Exp(-Mathf.Pow((v - 0.5f) / 0.055f, 2f)) * 0.0014f;
+                if (foldStyle == PaperFoldStyle.QuarterFold)
+                    creaseDamp += Mathf.Exp(-Mathf.Pow((u - 0.5f) / 0.055f, 2f)) * 0.0014f;
+            }
+
+            Vector3 p = new Vector3((u - 0.5f) * w + dxEdge, (v - 0.5f) * h + dyEdge, -curl + creaseDamp + zOffset);
+            if (foldStyle == PaperFoldStyle.None || unfold01 >= 0.999f)
+                return p;
+
+            if (foldStyle == PaperFoldStyle.QuarterFold)
+            {
+                // Stage 2 (unfold01 0.36 -> 1.00): horizontal left half (u < 0.5) opens around x = 0!
+                float sHoriz = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.36f, 1.0f, unfold01));
+                float aHorizDeg = (1f - sHoriz) * 158f;
+                if (aHorizDeg > 0.05f && u < 0.5f)
+                {
+                    float rad = -aHorizDeg * Mathf.Deg2Rad;
+                    float cs = Mathf.Cos(rad), sn = Mathf.Sin(rad);
+                    float nx = p.x * cs + p.z * sn;
+                    float nz = -p.x * sn + p.z * cs - (aHorizDeg / 158f) * 0.0018f;
+                    p.x = nx;
+                    p.z = nz;
+                }
+
+                // Stage 1 (unfold01 0.00 -> 0.54): vertical top packet (v > 0.5) opens around y = 0!
+                float sVert = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.0f, 0.54f, unfold01));
+                float aVertDeg = (1f - sVert) * 158f;
+                if (aVertDeg > 0.05f && v > 0.5f)
+                {
+                    float rad = -aVertDeg * Mathf.Deg2Rad;
+                    float cs = Mathf.Cos(rad), sn = Mathf.Sin(rad);
+                    float ny = p.y * cs - p.z * sn;
+                    float nz = p.y * sn + p.z * cs - (aVertDeg / 158f) * 0.0022f;
+                    p.y = ny;
+                    p.z = nz;
+                }
+            }
+            else if (foldStyle == PaperFoldStyle.HalfHorizontal)
+            {
+                float sVert = Mathf.SmoothStep(0f, 1f, unfold01);
+                float aVertDeg = (1f - sVert) * 162f;
+                if (aVertDeg > 0.05f && v > 0.5f)
+                {
+                    float rad = -aVertDeg * Mathf.Deg2Rad;
+                    float cs = Mathf.Cos(rad), sn = Mathf.Sin(rad);
+                    float ny = p.y * cs - p.z * sn;
+                    float nz = p.y * sn + p.z * cs - (aVertDeg / 162f) * 0.0018f;
+                    p.y = ny;
+                    p.z = nz;
+                }
+            }
+            return p;
         }
     }
 }

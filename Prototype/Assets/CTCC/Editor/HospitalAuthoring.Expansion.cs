@@ -588,6 +588,8 @@ namespace CTCC.Editor
                 staticArchitecture.Add(sealedDoor);
                 Decal("E05b_ExteriorWaterSeep", "WaterRun", new(34.66f, y + 1.35f, 42.0f), Vector3.right, 1.95f, 2.15f, 0.28f, gal, 0.90f);
                 Decal("E05b_ExteriorFireSoot", "B1FireSoot", new(34.66f, y + 2.35f, 42.0f), Vector3.right, 2.20f, 1.25f, 0.28f, gal, 0.84f);
+                Decal("E05b_ThresholdCapillary", "CH01_Capillary", new(34.68f, y + 0.36f, 42.0f), Vector3.right, 2.28f, 0.72f, 0.26f, gal, 0.78f);
+                Decal("E05b_ThresholdDampFloor", "DampFloor", new(35.06f, y + 0.013f, 42.0f), Vector3.up, 1.22f, 2.38f, 0.12f, gal, 0.74f);
                 Decal("E05b_PitDrainStain", "DrainStain", new(35.85f, y + 0.014f, 42.0f), Vector3.up, 1.95f, 2.60f, 0.14f, gal, 0.80f);
                 // Sculpted Cycles PBR outdoor concrete steps rising from pit (-3.40m) up 1.50m to Rear Sunken Court (-1.90m, clear of E05b!)
                 staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_B1BrokenSteps", gal, new(36.35f, y, 40.05f), 0f, pairRB: true,

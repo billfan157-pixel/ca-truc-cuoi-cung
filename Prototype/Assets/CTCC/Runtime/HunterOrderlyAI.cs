@@ -219,9 +219,7 @@ namespace CTCC
             if (string.IsNullOrWhiteSpace(copy)) return;
             LastBarkId = barkId;
             BarksDeliveredCount++;
-            string dir = scene?.atmosphere?.DirectionTo(at) ?? "hành lang";
-            string cuePrefix = activeRole == AIRole.Orderly ? "Tiếng xe thuốc" : "Tiếng chùm chìa khóa";
-            ui?.Caption($"[{cuePrefix} · {dir}] {speaker}: “{copy}”", essential ? 3.8f : 3.4f, essential);
+            ui?.Caption($"{speaker}: “{copy}”", essential ? 3.8f : 3.4f, essential);
         }
 
         private AIRole activeRole = AIRole.None;
@@ -264,7 +262,6 @@ namespace CTCC
         // Independent CHAR007 Unrecorded apparition lifecycle (max 2 loops, never shares Hunter/Orderly transform).
         private bool unrecordedActive;
         private bool unrecordedFinished;
-        private bool unrecordedCaptioned;
         private int unrecordedTargetIdx = 1;
         private int unrecordedHalfLaps;
         private float unrecordedAlpha;
@@ -313,7 +310,6 @@ namespace CTCC
             graceUntil = 0f;
             returnCooldownUntil = 0f;
             spokeCh03Warning = false;
-            unrecordedCaptioned = false;
             nextPatrolBarkAt = Time.unscaledTime + 18f;
             LastTickTorchExposed = false;
             LastTickShadowConcealed = false;
@@ -582,11 +578,6 @@ namespace CTCC
                 ghost.transform.SetPositionAndRotation(ResolveMorgueTracePoint(0), Quaternion.Euler(0f, 90f, 0f));
                 ghost.PlayAction("GK_StalkWalk", 0.20f, restart: true);
                 ghost.SetApparitionAlpha(unrecordedAlpha);
-                if (!unrecordedCaptioned)
-                {
-                    unrecordedCaptioned = true;
-                    ui?.Caption("[Một bóng dáng mờ nhạt lướt chậm dọc cuối nhà xác rồi lặng lẽ tan vào hơi lạnh.]", 4.5f, false);
-                }
             }
         }
 
@@ -845,8 +836,6 @@ namespace CTCC
                         }
                         else
                         {
-                            if (state.settings.storyMode && seesPlayer)
-                                ui?.Caption("[Chế độ Cốt truyện · Xe thuốc nhường đường qua hành lang.]", 3.2f, false);
                             patrolIndex = (patrolIndex + 1) % route.Length;
                             TransitionTo(OrderlyState.Patrol, 0f);
                         }
@@ -1175,7 +1164,6 @@ namespace CTCC
             Func<string, int, string> lineLookup = null)
         {
             scene.atmosphere?.From("keyJingle", agentPos + Vector3.up * 1.0f);
-            string dir = scene.atmosphere?.DirectionTo(agentPos) ?? "gần đây";
             if (hearingAlert)
             {
                 EmitSpatialBark("BARK-GK-02", "Kẻ Giữ Cửa",
@@ -1186,8 +1174,7 @@ namespace CTCC
             {
                 spokeCh03Warning = true;
                 voice?.Speak("CH03-D05", "Kẻ Giữ Cửa", lineLookup("CH03-D05", 1),
-                    scene.GatekeeperVoiceAnchor, activeActor,
-                    directionalPrefix: $"[Tiếng chùm chìa khóa · {dir}]");
+                    scene.GatekeeperVoiceAnchor, activeActor);
             }
             else
             {
@@ -1272,15 +1259,15 @@ namespace CTCC
                 string learningCue = LastAlertReason switch
                 {
                     DetectionAlertReason.FlashlightBeam =>
-                        "[Ánh đèn pin đã để lộ vị trí ngoài hành lang — Minh lùi về điểm an toàn; thử tắt đèn, cúi sát kệ khi Kẻ Giữ Cửa đi qua.]",
+                        "Đèn pin đã để lộ vị trí. Minh lùi về điểm an toàn — thử tắt đèn và cúi sát kệ khi Kẻ Giữ Cửa đi qua.",
                     DetectionAlertReason.RunningFootsteps =>
-                        "[Tiếng bước chạy và hơi thở gấp vang dọc dãy kệ — Minh lùi về điểm an toàn; mọi vật chứng vẫn còn nguyên.]",
+                        "Bước chạy đã thu hút Kẻ Giữ Cửa. Minh lùi về điểm an toàn — mọi vật chứng vẫn còn nguyên.",
                     DetectionAlertReason.DoorNoise =>
-                        "[Tiếng cánh cửa bật mở đã thu hút Kẻ Giữ Cửa — Minh lùi về điểm an toàn; mọi vật chứng và sổ trực vẫn còn nguyên.]",
+                        "Cánh cửa bật mở đã thu hút Kẻ Giữ Cửa. Minh lùi về điểm an toàn — mọi vật chứng và sổ trực vẫn còn nguyên.",
                     DetectionAlertReason.HeavyBreathing =>
-                        "[Tiếng thở dốc trong bóng tối đã lộ vị trí gần Kẻ Giữ Cửa — giữ Shift khi cúi hoặc bấm [B] để nín thở ngắn khi nó đi ngang.]",
+                        "Nhịp thở gấp đã để lộ vị trí. Giữ Shift khi cúi hoặc bấm [B] để nín thở ngắn khi nó đi ngang.",
                     _ =>
-                        "[Lối đi bị chặn. Minh lùi về điểm an toàn — mọi vật chứng và sổ trực vẫn còn nguyên.]"
+                        "Lối đi bị chặn. Minh lùi về điểm an toàn — mọi vật chứng và sổ trực vẫn còn nguyên."
                 };
                 horrorDirector?.TriggerFlashlightEmiSag(0.62f, 0.9f);
                 ui?.Caption(learningCue, 4.8f, true);

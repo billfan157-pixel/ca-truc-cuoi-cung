@@ -1,3 +1,41 @@
+# 16/12/2026 · Minh nhận và giữ đồ vật · DEC-GRIP-01
+
+Minh dùng tay trái đỡ vật khi lấy đồ. Tay phải mở và khép quanh vành chìa, mép băng, vòng tay hoặc lề giấy. Lúc nhấn phím xa, lòng bàn tay xoay để ngón cái vươn qua cạnh điện thoại. Các ngón đỡ thân bút và ôm núm dấu khi làm việc tại quầy.
+
+Bản thử Windows f2ba09adb7b3 đã qua năm bài tự động. Kiểm cầm nắm dùng hình dạng chuẩn và còn dung sai. Người chơi chưa duyệt cảm giác cầm và thao tác chuột trong cửa sổ có tiêu điểm. Phim quay từ camera game ở bước thời gian cố định, không kèm âm thanh hoặc giao diện.
+
+[Phim chuyển vật](../ch01r/evidence/grip-transfer.mp4) · [Phim ký và đóng dấu](../ch01r/evidence/grip-desk.mp4) · [Kết quả và giới hạn](../ch01r/evidence/grip-run.json)
+
+# 15/12/2026 · Cử động tay của Minh và Lan · DEC-HANDS-01
+
+Khi Minh với lấy bút hoặc con dấu, bàn tay mở theo kích thước vật, khép trước khi nhấc rồi thả khi đặt xuống. Ngón cái di chuyển đến phím điện thoại. Chìa vẫn hiện hết nhịp vặn ở cổng. Với một tay nắm đủ gần, Minh cất vật đang cầm trong lúc kéo và đưa vật trở lại khi thả tay.
+
+Tại quầy, Minh nắm hai mép bìa, kéo sổ qua ô kính rồi nghiêng lên đọc. Lan giữ trang bằng một tay, dùng ba ngón của tay kia đỡ bút và nhấc ngòi giữa những cụm nét. Khi Lan chỉ về phía bảng, bút vẫn nằm trên sổ.
+
+Bản Windows fea65eb69fac dùng lại cảnh đã có. Các ca tự động HANDS-Q01–Q04 và Module đạt. HANDS-Q05 còn chờ người chơi và duyệt hoạt ảnh. Hai phim ghi từ camera game theo bước cố định, không thu âm hay giao diện. [Phim nhấc sổ và chỉ bảng](../ch01r/evidence/hands-an01.mp4) · [Phim ký và đóng dấu](../ch01r/evidence/hands-f101.mp4) · [Hồ sơ chạy thử](../ch01r/evidence/hands-run.json)
+
+# 15/12/2026 · F101 trên mặt quầy trực · DEC-F101-DESK-01
+
+Ở CH01, sau khi vào buồng 101, trở lại đầu quầy bên phải ô kính. Cầm bút bi xanh để ký. Người chơi có thể nhấc bút giữa nét. Ký xong, Minh trả bút. Người chơi tự lấy một con dấu gỗ, chấm nỉ đỏ và giữ dấu trên giấy. Có thể nhả sớm để dừng. Trong CH02, Minh trở lại cùng chỗ để sửa phiếu.
+
+Windows D3D11, thư viện trò chơi bf54734168f0, dùng lại cảnh và dữ liệu của bản thử có sẵn. Các bài tự động về bàn ký, đối chiếu F101 và hồi quy Module đạt. Chờ bản dựng sạch từ Unity Editor, thử với người chơi mới và duyệt chuyển động.
+
+[Phim thao tác](../ch01r/evidence/f101-desk-motion.mp4) · [Hồ sơ kiểm tra](../ch01r/evidence/f101-desk-run.json)
+
+# 14/12/2026 · Cảnh mở đầu CH01 · DEC-CH01-INTRO-01 · Chờ duyệt
+
+Đã thêm đề xuất **Tiếng gõ thứ ba** ở cuối [Core 04](04_Level_Chapter_Design.docx). Cảnh dài 18 giây, dự kiến phát sau khi khởi tạo Ca trực mới thành công và kết thúc ở cổng phụ. [Core 07](07_Production_Database.xlsx) ghi quyết định chờ duyệt, mười nguồn nghiên cứu R124–R133 và sáu ca kiểm thử dự kiến INTRO-Q01–Q06. Các hình minh họa thuộc bản dựng thử. Chưa tích hợp vào Unity và chưa chạy các ca này. Giữ nguyên luồng B01–B08 đang áp dụng.
+
+---
+
+# 14/12/2026 · CH01–CH08 · Dọn dẹp chú thích hiệu ứng Nhóm A & quy tắc cấm rò chỉ dẫn tài liệu vào game (DEC-UI-NO-EFFECT-ANNOTATIONS-01)
+
+Đã xóa sạch toàn bộ các dòng chữ chú thích hiệu ứng âm thanh/hình ảnh hiển thị mặc định (Nhóm A) và toàn bộ tiền tố hướng/hiệu ứng `directionalPrefix` gắn trước lời thoại trên 16 tệp mã nguồn runtime (`Ch01InteractiveFixtures`, `HospitalGame.*`, `GatekeeperCameo`, `AnApparitionDirector`, `HorrorExperienceDirector`, `HunterOrderlyAI`, `WorldStorytellingSystem`). Toàn bộ hiệu ứng môi trường, công tắc/vòi nước/đèn, tiếng dấu cao su/ngòi bút, chuông điện thoại, tiếng chìa khóa và chuyển cảnh nay hoàn toàn do âm thanh 3D, ánh sáng, VFX và diễn hoạt vật lý tự kể (Show, Don't Tell); đồng thời giữ nguyên lời thoại nhân vật, suy nghĩ nội tâm `DEC-VO-01` (`143/143` ID, không đổi `dialogue_silent_exploration_runtime.json`), phản hồi WR05 (`"Tìm lối ra."`), `Save Schema v7` và hệ thống phụ đề SFX trợ năng khiếm thính Nhóm B đặt sau cờ `VisitSettings.sfxCaptions` (mặc định tắt). Ban hành rule workspace bắt buộc tại [.agents/rules/no-doc-effect-annotations-in-game.md](../../.agents/rules/no-doc-effect-annotations-in-game.md) và [AGENTS.md](../../AGENTS.md) để ngăn đưa chú thích hiệu ứng hoặc mã tài liệu thành chữ mặc định trên HUD về sau.
+
+Bản biên dịch Unity Roslyn Windows x64 D3D11 High `0ab9ad524380` (dùng lại cảnh/asset) đạt `CSC EXIT=0` và `53/53` dòng Module QA `RESULT=PASS` (`UI-CLEANUP-Q01`). Input QA chưa chạy tự động do yêu cầu cửa sổ Windows giữ tiêu điểm.
+
+---
+
 # 13/12/2026 · CH01 · Nâng cấp toàn diện đồ họa, nhân vật, đạo cụ 3D và kinh dị tâm lý Chương 1 (DEC-CH01-AAA-POLISH-01)
 
 Gương bồn rửa Phòng 101 đã sạch hoàn toàn lỗi bóng hình nhân CH07 và phản xạ môi trường thực theo từng lớp R/B. Điện thoại phổ thông 2012 ở B01 đã khắc phục dứt điểm lỗi xuyên ngón tay qua màn hình và lỗi trắng bàn phím, nay Minh cầm máy tự nhiên bằng bàn tay phải (0 mm chạm viền LCD) cùng bàn phím T9 đèn nền xanh-hổ phách 512×384 sắc nét (`1–9`, `ABC–WXYZ`, nút Gọi xanh, Kết thúc đỏ). Y tá Lan trong AN01 có đôi mắt nâu trầm tự nhiên, ánh sáng mặt ấm 3200K, đôi tay tựa sổ cầm bút bi chân thực và cử chỉ mở lòng bàn tay mời tự nhiên khi chỉ bảng `BOARD`. Bảng kẹp F101 có thêm bàn tay trái đeo đồng hồ cơ của Minh giữ mép bảng cùng khay gỗ khắc rãnh 3D chứa 5 đạo cụ xếp gọn không đè nhãn; phong bì chú Bảy hiển thị chữ viết tay ngoài bì và thư Lan năm 2005 hết chói lóa khi đọc ngoài cổng. Bầu không khí kinh dị B01–B08 bổ sung chớp gió mùa không tốn shadow đồng bộ sấm B01/B07, sảnh B02 sạch HUD, ba nhánh hậu quả A/B/C tại Phòng 101 phân tách rõ rệt từ góc đứng ký AP04, dư ảnh mực sắt ướt B08 đậm nét theo nhánh trên sổ 2012, nhịp bất an lâm sàng trong Phòng 101 & kẹt cổng WR05, và kênh foley xúc giác không còn bị âm nền cướp tiếng.

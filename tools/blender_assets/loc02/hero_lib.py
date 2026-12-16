@@ -549,11 +549,12 @@ def _k_wood(b, A, P, gv, rnd, edge, cav, light=False):
     stain = b.mapr(b.noise(P, 2.3, 4, 0.62, 0.5), 0.54, 0.72)
     base = b.mix(base, b.vmath("SCALE", base, 0.52, out="Vector"), b.math("MULTIPLY", stain, b.math("MULTIPLY", A, 0.72)))
     base = b.mix(base, srgb(0.08, 0.055, 0.038), b.math("MULTIPLY", cav, b.math("ADD", 0.18, b.math("MULTIPLY", A, 0.36))))
-    rough = b.mixf(0.28, 0.58, A)
-    rough = b.mixf(rough, 0.74, wear)
-    rough = b.math("ADD", rough, _rough_noise(b, P, 7.0, 0.14))
+    # Hand-rubbed Vietnamese ironwood lacquer (satin-matte 0.47 B / 0.66 R — eliminates plastic grazing glare!)
+    rough = b.mixf(0.47, 0.66, A)
+    rough = b.mixf(rough, 0.78, wear)
+    rough = b.math("ADD", rough, _rough_noise(b, P, 7.0, 0.12))
     height = b.math("SUBTRACT", b.math("MULTIPLY", b.noise(Q, 220.0, 1, 0.5), 0.42), b.math("MULTIPLY", wear, 0.45))
-    return base, rough, 0.0, height, 0.26
+    return base, rough, 0.0, height, 0.24
 
 
 def _k_terrazzo(b, A, P, gv, rnd, edge, cav, dark=False):
@@ -577,10 +578,12 @@ def _k_terrazzo(b, A, P, gv, rnd, edge, cav, dark=False):
     cracks = b.mapr(b.voronoi(P, 4.5, "DISTANCE_TO_EDGE", 1.0, "Distance"), 0.011, 0.0)
     cracks = b.math("MULTIPLY", cracks, b.math("MULTIPLY", b.mapr(b.noise(P, 2.8, 2), 0.52, 0.70), A))
     base = b.mix(base, srgb(0.06, 0.06, 0.055), b.math("MULTIPLY", cracks, 0.88))
-    rough = b.mixf(0.28, 0.52, A)
-    rough = b.math("ADD", rough, _rough_noise(b, P, 6.5, 0.16))
+    # Authentic honed terrazzo (stone chips slightly smoother than matte cement binder, zero plastic glare!)
+    rough = b.mixf(0.48, 0.65, A)
+    rough = b.math("SUBTRACT", rough, b.math("MULTIPLY", chip, 0.07))
+    rough = b.math("ADD", rough, _rough_noise(b, P, 6.5, 0.13))
     height = b.math("SUBTRACT", b.math("MULTIPLY", chip, 0.14), b.math("MULTIPLY", cracks, 0.90))
-    return base, rough, 0.0, height, 0.26
+    return base, rough, 0.0, height, 0.22
 
 
 def _k_steel(b, A, P, gv, rnd, edge, cav, tone=None):
@@ -593,11 +596,11 @@ def _k_steel(b, A, P, gv, rnd, edge, cav, tone=None):
     rust_mask = b.math("MULTIPLY", b.math("MAXIMUM", b.math("MULTIPLY", cav, 0.85), b.math("MULTIPLY", edge, 0.55)),
                        b.math("MULTIPLY", b.mapr(b.noise(P, 18.0, 4), 0.46, 0.66), A), clamp=True)
     base = b.mix(base, srgb(0.38, 0.18, 0.09), b.math("MULTIPLY", rust_mask, 0.86))
-    rough = b.mixf(0.28, 0.50, A)
-    rough = b.math("ADD", rough, b.math("MULTIPLY", b.math("SUBTRACT", streak, 0.5), 0.20))
-    rough = b.mixf(rough, 0.84, rust_mask)
-    metal = b.mixf(0.80, 0.25, rust_mask)
-    return base, rough, metal, b.math("MULTIPLY", streak, 0.22), 0.12
+    rough = b.mixf(0.34, 0.54, A)
+    rough = b.math("ADD", rough, b.math("MULTIPLY", b.math("SUBTRACT", streak, 0.5), 0.18))
+    rough = b.mixf(rough, 0.86, rust_mask)
+    metal = b.mixf(0.92, 0.22, rust_mask)
+    return base, rough, metal, b.math("MULTIPLY", streak, 0.20), 0.11
 
 
 def _k_brass(b, A, P, gv, rnd, edge, cav):
@@ -606,8 +609,8 @@ def _k_brass(b, A, P, gv, rnd, edge, cav):
     base = b.mix(base, srgb(0.22, 0.36, 0.28), b.math("MULTIPLY", patina, 0.62))
     wear = b.math("MULTIPLY", edge, b.math("ADD", 0.28, b.math("MULTIPLY", A, 0.22)), clamp=True)
     base = b.mix(base, srgb(0.84, 0.70, 0.38), b.math("MULTIPLY", wear, 0.60))
-    rough = b.math("ADD", b.mixf(0.28, 0.48, A), _rough_noise(b, P, 28.0, 0.14))
-    return base, rough, 0.82, b.math("MULTIPLY", b.noise(P, 200.0, 2), 0.18), 0.10
+    rough = b.math("ADD", b.mixf(0.36, 0.56, A), _rough_noise(b, P, 28.0, 0.12))
+    return base, rough, 0.90, b.math("MULTIPLY", b.noise(P, 200.0, 2), 0.16), 0.10
 
 
 def _k_plastic(b, A, P, gv, rnd, edge, cav, col_b, col_r, rough_b=0.34, rough_r=0.52):
@@ -650,24 +653,24 @@ def _k_cloth(b, A, P, gv, rnd, edge, cav, col_b, col_r):
 
 
 def _k_paper(b, A, P, gv, rnd, edge, cav, col_b=None, col_r=None):
-    col_b = col_b or srgb(0.84, 0.80, 0.69)
-    col_r = col_r or srgb(0.64, 0.56, 0.42)
+    col_b = col_b or srgb(0.76, 0.72, 0.61)
+    col_r = col_r or srgb(0.56, 0.50, 0.38)
     base = b.mix(col_b, col_r, A)
     fibre = b.noise(P, 260.0, 3, 0.55)
     base = b.mix(base, b.vmath("SCALE", base, 0.86, out="Vector"), b.math("MULTIPLY", b.mapr(fibre, 0.3, 0.7), 0.35))
     stain = b.mapr(b.noise(P, 5.0, 4, 0.6, 0.4), 0.54, 0.72)
     base = b.mix(base, b.vmath("SCALE", base, 0.55, out="Vector"), b.math("MULTIPLY", stain, b.math("MULTIPLY", A, 0.78)))
     base = b.mix(base, srgb(0.10, 0.09, 0.075), b.math("MULTIPLY", cav, 0.30))
-    return base, b.math("ADD", 0.84, _rough_noise(b, P, 100.0, 0.08)), 0.0, b.math("MULTIPLY", fibre, 0.45), 0.08
+    return base, b.math("ADD", 0.90, _rough_noise(b, P, 100.0, 0.06)), 0.0, b.math("MULTIPLY", fibre, 0.42), 0.08
 
 
 def _k_ceramic(b, A, P, gv, rnd, edge, cav, col_b=None, col_r=None):
-    col_b = col_b or srgb(0.86, 0.85, 0.79)
-    col_r = col_r or srgb(0.68, 0.66, 0.58)
+    col_b = col_b or srgb(0.84, 0.83, 0.78)
+    col_r = col_r or srgb(0.66, 0.64, 0.57)
     base = b.mix(col_b, col_r, A)
     base = b.mix(base, srgb(0.10, 0.095, 0.085), b.math("MULTIPLY", cav, b.math("ADD", 0.22, b.math("MULTIPLY", A, 0.35))))
-    rough = b.math("ADD", b.mixf(0.14, 0.36, A), _rough_noise(b, P, 28.0, 0.09))
-    return base, rough, 0.0, b.math("MULTIPLY", b.noise(P, 180.0, 2), 0.10), 0.08
+    rough = b.math("ADD", b.mixf(0.24, 0.46, A), _rough_noise(b, P, 28.0, 0.09))
+    return base, rough, 0.0, b.math("MULTIPLY", b.noise(P, 180.0, 2), 0.08), 0.06
 
 
 def _k_snake_leaf(b, A, P, gv, rnd, edge, cav):
@@ -712,10 +715,10 @@ def _k_perf_steel(b, A, P, gv, rnd, edge, cav):
 
 KINDS = {
     # Authentic 1987 Vietnamese hospital bottle-teal oil-painted dado (matches DadoB / DadoR!)
-    "paint_green":   lambda b, A, *a: _k_paint(b, A, *a, srgb(0.170, 0.345, 0.275), srgb(0.120, 0.232, 0.192), 0.34, 0.58),
-    "paint_cream":   lambda b, A, *a: _k_paint(b, A, *a, srgb(0.74, 0.74, 0.65), srgb(0.52, 0.52, 0.45), 0.56, 0.78),
-    "paint_grey":    lambda b, A, *a: _k_paint(b, A, *a, srgb(0.40, 0.46, 0.43), srgb(0.26, 0.30, 0.28), 0.34, 0.58, metal_sheet=True),
-    "paint_olive":   lambda b, A, *a: _k_paint(b, A, *a, srgb(0.24, 0.31, 0.24), srgb(0.17, 0.22, 0.18), 0.34, 0.58, metal_sheet=True),
+    "paint_green":   lambda b, A, *a: _k_paint(b, A, *a, srgb(0.170, 0.345, 0.275), srgb(0.120, 0.232, 0.192), 0.46, 0.66),
+    "paint_cream":   lambda b, A, *a: _k_paint(b, A, *a, srgb(0.74, 0.74, 0.65), srgb(0.52, 0.52, 0.45), 0.60, 0.80),
+    "paint_grey":    lambda b, A, *a: _k_paint(b, A, *a, srgb(0.40, 0.46, 0.43), srgb(0.26, 0.30, 0.28), 0.44, 0.64, metal_sheet=True),
+    "paint_olive":   lambda b, A, *a: _k_paint(b, A, *a, srgb(0.24, 0.31, 0.24), srgb(0.17, 0.22, 0.18), 0.44, 0.64, metal_sheet=True),
     "enamel_lamp":   _k_enamel_lamp,
     "enamel_white":  lambda b, A, *a: _k_ceramic(b, A, *a, srgb(0.86, 0.85, 0.80), srgb(0.68, 0.67, 0.60)),
     "enamel_blue":   lambda b, A, *a: _k_ceramic(b, A, *a, srgb(0.14, 0.28, 0.50), srgb(0.12, 0.22, 0.38)),
@@ -1094,29 +1097,36 @@ def _save_rgba_png(r, g, b, a, path: Path):
     bpy.data.images.remove(out_img)
 
 
-def _bake_pass(objs, mats, bake_type: str, res: int, colorspace="Non-Color", samples=6, use_emit_metallic=False):
+def _bake_pass(objs, mats, bake_type: str, res: int, colorspace="Non-Color", samples=6,
+               use_emit_metallic=False, use_emit_socket: str = None):
     img = bpy.data.images.new(f"__bake_{bake_type}", width=res, height=res, alpha=False, float_buffer=True)
     img.colorspace_settings.name = colorspace
     saved_links = []
 
-    if use_emit_metallic:
-        # Temporarily route Metallic socket -> Emission Output so Cycles bakes exact per-pixel Metallic!
+    emit_socket = use_emit_socket or ("Metallic" if use_emit_metallic else None)
+    if emit_socket:
+        # Temporarily route target Principled socket (e.g. Base Color or Metallic) -> Emission Output
+        # so Cycles bakes exact PBR Albedo (preserving true F0 reflectance on metals!) and exact Metallic!
         for m in mats:
             nt = m.node_tree
             out = next((n for n in nt.nodes if n.type == "OUTPUT_MATERIAL"), None)
-            bsdf = nt.nodes.get("BSDF")
-            if not out or not bsdf:
+            bsdf = nt.nodes.get("BSDF") or next((n for n in nt.nodes if n.type == "BSDF_PRINCIPLED"), None)
+            if not out or not bsdf or emit_socket not in bsdf.inputs:
                 continue
             orig_surf = list(out.inputs["Surface"].links)
             em = nt.nodes.new("ShaderNodeEmission")
             em.name = "__TEMP_EMIT__"
-            msock = bsdf.inputs["Metallic"]
-            if msock.is_linked:
-                src = msock.links[0].from_socket
+            em.inputs["Strength"].default_value = 1.0
+            sock = bsdf.inputs[emit_socket]
+            if sock.is_linked:
+                src = sock.links[0].from_socket
                 nt.links.new(src, em.inputs["Color"])
             else:
-                v = msock.default_value
-                em.inputs["Color"].default_value = (v, v, v, 1.0)
+                v = sock.default_value
+                if isinstance(v, (int, float)):
+                    em.inputs["Color"].default_value = (float(v), float(v), float(v), 1.0)
+                else:
+                    em.inputs["Color"].default_value = (float(v[0]), float(v[1]), float(v[2]), 1.0)
             saved_links.append((nt, out, bsdf, em, [l.from_socket for l in orig_surf]))
             nt.links.new(em.outputs["Emission"], out.inputs["Surface"])
 
@@ -1172,10 +1182,11 @@ def bake_atlas_maps(objs, atlas_name: str, res: int = 1024, bake_r: bool = True,
     ao_ch = np.clip(np.power(ao_ch, 0.85), 0.16, 1.0)
 
     # Layer B (2005 operational, AGE = 0.0)
+    # Bake Base Color via EMIT socket routing so high-metallic steel/inox/alu/brass keep true bright F0 albedo!
     set_age(0.0)
-    col_b = _bake_pass(objs, mats, "DIFFUSE", res, colorspace="sRGB", samples=2)
+    col_b = _bake_pass(objs, mats, "EMIT", res, colorspace="sRGB", samples=1, use_emit_socket="Base Color")
     rough_b = _bake_pass(objs, mats, "ROUGHNESS", res, colorspace="Non-Color", samples=1)[..., 0]
-    metal_b = _bake_pass(objs, mats, "EMIT", res, colorspace="Non-Color", samples=1, use_emit_metallic=True)[..., 0]
+    metal_b = _bake_pass(objs, mats, "EMIT", res, colorspace="Non-Color", samples=1, use_emit_socket="Metallic")[..., 0]
     smooth_b = np.clip(1.0 - rough_b, 0.04, 0.96)
     _save_rgb_png(col_b, TEX_DIR / f"{atlas_name}B_Color.png", srgb=True)
     _save_rgba_png(metal_b, ao_ch, np.zeros_like(ao_ch), smooth_b, TEX_DIR / f"{atlas_name}B_Mask.png")
@@ -1183,7 +1194,7 @@ def bake_atlas_maps(objs, atlas_name: str, res: int = 1024, bake_r: bool = True,
     if bake_r:
         # Layer R (2012 abandoned, AGE = 1.0)
         set_age(1.0)
-        col_r = _bake_pass(objs, mats, "DIFFUSE", res, colorspace="sRGB", samples=2)
+        col_r = _bake_pass(objs, mats, "EMIT", res, colorspace="sRGB", samples=1, use_emit_socket="Base Color")
         rough_r = _bake_pass(objs, mats, "ROUGHNESS", res, colorspace="Non-Color", samples=1)[..., 0]
         smooth_r = np.clip(1.0 - rough_r, 0.04, 0.90)
         metal_r = metal_b * 0.85

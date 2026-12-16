@@ -1,5 +1,23 @@
 # Trung tâm Điều hướng & Kiến trúc Tài liệu · Ca trực cuối cùng
 
+**16/12/2026 · Tay Minh · DEC-GRIP-01** · TASK007-B, TASK009-A/C. [Core 05](05_Art_Audio_Bible.docx) mô tả cách đỡ và nhả, [Core 06](06_Technical_Design_Document.docx) nêu cách đo. [Core 07](07_Production_Database.xlsx) có R140–145 và GRIP-Q01–05. Còn mở kiểm chuột thật và duyệt cảm giác.
+
+[Phim chuyển vật](../ch01r/evidence/grip-transfer.mp4) · [Phim ký và đóng dấu](../ch01r/evidence/grip-desk.mp4) · [Kết quả và giới hạn](../ch01r/evidence/grip-run.json)
+
+[Tay đưa](../ch01r/evidence/grip-present.png) · [Đón chìa](../ch01r/evidence/grip-key.png) · [Cầm băng](../ch01r/evidence/grip-tape.png) · [Ngón đỡ phía sau](../ch01r/evidence/grip-tape-back.png) · [Vòng tay](../ch01r/evidence/grip-band.png) · [Giấy](../ch01r/evidence/grip-paper.png) · [Bấm phím](../ch01r/evidence/grip-phone.png) · [Con dấu](../ch01r/evidence/grip-counter.png)
+
+**15/12/2026 · Cử động tay · DEC-HANDS-01** · TASK007-B, TASK009-A/C. [Core 05](05_Art_Audio_Bible.docx) mô tả cách cầm, [Core 06](06_Technical_Design_Document.docx) ghi cách tính và [Core 07](07_Production_Database.xlsx) lưu nguồn R134–R139 cùng HANDS-Q01–Q05. Bản Windows fea65eb69fac đã qua kiểm tra tự động. Chờ duyệt hình và thử với người chơi.
+
+[Phim nhấc sổ và chỉ bảng](../ch01r/evidence/hands-an01.mp4) · [Phim ký và đóng dấu](../ch01r/evidence/hands-f101.mp4) · [Hồ sơ chạy thử](../ch01r/evidence/hands-run.json)
+
+[Giữ sổ](../ch01r/evidence/hands-ledger.png) · [Lan cầm bút](../ch01r/evidence/hands-lan-pen.png) · [Nhìn bên ngón giữa](../ch01r/evidence/hands-lan-side.png) · [Chìa cổng](../ch01r/evidence/hands-gate.png) · [Điện thoại](../ch01r/evidence/hands-phone.png) · [Ngắt nét](../ch01r/evidence/hands-signature.png) · [Ấn dấu](../ch01r/evidence/hands-seal.png)
+
+**15/12/2026 · Bàn ký F101 · DEC-F101-DESK-01** · TASK007-B, TASK009-A/C. [Core 04](04_Level_Chapter_Design.docx) và [Core 07](07_Production_Database.xlsx) ghi vị trí ký và F101-DESK-Q01–Q04. Windows D3D11, thư viện trò chơi bf54734168f0, dùng lại cảnh và dữ liệu của bản thử có sẵn. Các bài tự động về bàn ký, đối chiếu F101 và hồi quy Module đạt. Chờ bản dựng sạch từ Unity Editor, thử với người chơi mới và duyệt chuyển động.
+
+[Phim thao tác](../ch01r/evidence/f101-desk-motion.mp4) · [Hồ sơ kiểm tra](../ch01r/evidence/f101-desk-run.json) · [Từ lối đi](../ch01r/evidence/f101-desk-00-counter.png) · [Dụng cụ rời](../ch01r/evidence/f101-desk-01-empty.png) · [Với bút](../ch01r/evidence/f101-desk-03-grip.png) · [Đối chiếu](../ch01r/evidence/f101-desk-comparison.png) · [Ký tên](../ch01r/evidence/f101-desk-06-sign.png) · [Chấm mực](../ch01r/evidence/f101-desk-08-ink.png) · [Ấn dấu](../ch01r/evidence/f101-desk-10-press.png) · [Vết in](../ch01r/evidence/f101-desk-11-imprint.png)
+
+**14/12/2026 · Tiếng gõ thứ ba · Chờ duyệt** · Đề xuất cảnh mở đầu sau Ca trực mới, ở cuối [Core 04](04_Level_Chapter_Design.docx), mục Tiếng gõ thứ ba. [Core 07](07_Production_Database.xlsx) ghi `DEC-CH01-INTRO-01`, nguồn R124–R133 và ca INTRO-Q01–Q06. Chưa tích hợp vào game.
+
 **13/12/2026 · DEC-CH01-AAA-POLISH-01** · [Nâng cấp toàn diện CH01 & ảnh 1080p](../graphics/ch01-visual-overhaul-dossier.md) · [Định danh build & QA](../ch01r/evidence/ch01-aaa-run.json) · [Core 07](07_Production_Database.xlsx), mục `CH01-POLISH-Q01–Q03`. Bản thử `5c53d6e2882a` (28 POV + 52 Module + 3 Input PASS, dùng lại cảnh). `TASK010` và `TASK026–028` còn mở.
 
 **13/12/2026 · CH01-HANDOVER** · [Core 04](04_Level_Chapter_Design.docx) · [Core 07](07_Production_Database.xlsx), DEC-CH01-HANDOVER-01, R121–123 và CH01-HANDOVER-Q01–Q05 · [Bản thử và QA](../ch01r/evidence/ch01-handover-run.json). Ảnh [so hồ sơ](../ch01r/evidence/ch01-handover-ward.png), [quầy trực](../ch01r/evidence/ch01-handover-desk.png), [hướng đến sổ](../ch01r/evidence/ch01-handover-direction.png) và [điểm nối CH02](../ch01r/evidence/ch01-handover-years.png). [Nạp sau ký](../ch01r/evidence/ch01-handover-signed.txt) · [Kiểm nguồn ở CH02](../ch01r/evidence/ch01-handover-years.txt). TASK010 còn mở.

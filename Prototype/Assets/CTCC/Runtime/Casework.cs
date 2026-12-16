@@ -439,6 +439,9 @@ namespace CTCC
             return true;
         }
 
+        internal bool CanSignAtDesk => CanRevise && (State.chapter == "CH02" ||
+            State.Happened("CH01-T06") || State.f101.revision > 0);
+
         public bool CanRevise => State.Happened("CH01-T05") &&
             (State.chapter == "CH02" || State.layer == Reality.B && !State.Happened("CH01-T08"));
 
@@ -684,7 +687,7 @@ namespace CTCC
                 return CommitResult.PadRequired;
             }
             return geometryChanged
-                ? reality.Commit(next, feet, RealityTransaction.WardClipboard, geometryChanges: true)
+                ? reality.Commit(next, feet, RealityTransaction.SigningDesk, geometryChanges: true)
                 : reality.Commit(next, feet);
         }
 
@@ -701,7 +704,7 @@ namespace CTCC
                 return (CommitResult.PadRequired, evaluation);
             }
             var result = geometryChanged
-                ? await reality.CommitAsync(next, feet, RealityTransaction.WardClipboard, geometryChanges: true)
+                ? await reality.CommitAsync(next, feet, RealityTransaction.SigningDesk, geometryChanges: true)
                 : await reality.CommitEvidenceAsync(next);
             return (result, evaluation);
         }
@@ -722,8 +725,8 @@ namespace CTCC
         {
             next = null;
             geometryChanged = false;
-            evaluation = HypothesisEvaluation.Reject(HypothesisOutcome.ContradictsDecision, "Chưa thể ký phiếu", "Ký trên bảng kẹp trong phòng 101.");
-            if (!CanRevise || !reality.AtRequiredPlace(feet, RealityTransaction.WardClipboard))
+            evaluation = HypothesisEvaluation.Reject(HypothesisOutcome.ContradictsDecision, "Chưa thể ký phiếu", "Đặt phiếu lên quầy trực, bên phải ô kính.");
+            if (!CanSignAtDesk || !reality.AtRequiredPlace(feet, RealityTransaction.SigningDesk))
                 return CommitResult.PadRequired;
 
             var candidate = State.Copy();

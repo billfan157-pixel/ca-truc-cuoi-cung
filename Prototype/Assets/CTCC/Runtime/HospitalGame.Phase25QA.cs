@@ -184,6 +184,27 @@ namespace CTCC
                     ActiveInputContext == InputContext.DiegeticEnvelope && E10aParts.ReadCount(State) == 0,
                 "P25-E: Physical Envelope 3D opens closed with 0 sidebar and 0/4 parts read");
 
+            if (canCapture)
+            {
+                // 1) Front closed (address + paperclipped external BayNote)
+                envelope3D.SetInspectPoseForQA(-6f, 5f, 0.33f, untied: false, open: false);
+                yield return new WaitForSecondsRealtime(0.12f);
+                yield return CaptureQaShot("p25-envelope-3d-front");
+
+                // 2) Back closed & tied (glued seams + tapered flap + burgundy buttons + figure-8 cotton string)
+                envelope3D.SetInspectPoseForQA(180f, 5f, 0.33f, untied: false, open: false);
+                yield return new WaitForSecondsRealtime(0.12f);
+                yield return CaptureQaShot("p25-envelope-3d-back-tied");
+
+                // 3) Back untied (loose dangling string + flap sprung slightly ajar ~9 deg, still 0/4 read!)
+                envelope3D.SetInspectPoseForQA(180f, 5f, 0.33f, untied: true, open: false);
+                yield return new WaitForSecondsRealtime(0.12f);
+                yield return CaptureQaShot("p25-envelope-3d-back-untied");
+
+                // Reset back to closed front before real flap-open QA transition!
+                envelope3D.SetInspectPoseForQA(-6f, 5f, 0.34f, untied: false, open: false);
+            }
+
             // Open hinged flap -> MUST keep strictly 0/4 read! (Fault-injection probe injects auto-read here!)
             bool injectEnvLeak = probe == "v36-p25-envelope-autoread";
             DiegeticEnvelope3D.QaInjectEnvelopeAutoReadForTesting = injectEnvLeak;
@@ -200,12 +221,12 @@ namespace CTCC
             }
             if (canCapture)
             {
-                // Let the hinged flap and inner Lan letter / 19/11/2005 newspaper finish sliding out visibly!
-                yield return new WaitForSecondsRealtime(0.45f);
+                // Let the hinged flap and inner Lan letter / 19/11/2005 newspaper / Wing-C key settle cleanly!
+                yield return new WaitForSecondsRealtime(0.35f);
                 yield return CaptureQaShot("p25-envelope-3d-open");
             }
 
-            // Direct 3D part selection -> BayNote -> LanLetter -> Newspaper (each commits ONLY its own flag; 0 phone coupling!)
+            // Direct 3D part selection -> BayNote -> LanLetter -> Newspaper -> WingCKey (each commits ONLY its own flag; 0 phone coupling!)
             envelope3D.TriggerPart(EnvelopePartKind.BayNote);
             yield return Until(() => !busy && State.Happened(E10aParts.MailboxNoteViewed), "P25-E BayNote 3D click commits MailboxNoteViewed");
             Require(!State.Happened(E10aParts.Letter) && !State.Happened(E10aParts.PublicReportSummary) && !State.Happened(E10aParts.PostponementSms),
@@ -224,6 +245,45 @@ namespace CTCC
             yield return Until(() => !busy && State.Happened(E10aParts.PublicReportSummary), "P25-E Newspaper 3D pull commits PublicReportSummary");
             Require(!State.Happened(E10aParts.PostponementSms), "P25-E: Envelope never touches phone SMS flag");
             ClosePhysicalEnvelope3D();
+
+            if (canCapture)
+            {
+                // Capture close-up shots of the upgraded torn-edge 19/11/2005 newspaper (front & back) and 3D Wing-C Key + Tag!
+                var newsFront = Image("Doc_Newspaper2005");
+                var newsBack = Image("Doc_Newspaper2005_Back");
+                var newsNorm = Image("Doc_Newspaper2005_Normal");
+                if (newsFront != null)
+                {
+                    inspector.SetReducedMotion(true);
+                    inspector.Open(null, newsFront, (float)newsFront.width / Mathf.Max(1, newsFront.height), ActiveVolume(),
+                        backTexture: newsBack, observationId: "P25_NEWS", standaloneCenter: true,
+                        foldStyle: PaperFoldStyle.HalfHorizontal, edgeStyle: PaperEdgeStyle.TornNewsprint,
+                        frontCreaseNormal: newsNorm, backCreaseNormal: newsNorm);
+                    inspector.SetInspectAnglesForQA(4f, -6f, 0.35f);
+                    yield return new WaitForSecondsRealtime(0.12f);
+                    yield return CaptureQaShot("p25-envelope-newspaper-front");
+                    if (newsBack != null)
+                    {
+                        inspector.Flip();
+                        inspector.SetInspectAnglesForQA(4f, 6f, 0.35f);
+                        yield return new WaitForSecondsRealtime(0.12f);
+                        yield return CaptureQaShot("p25-envelope-newspaper-back");
+                    }
+                    inspector.Close();
+                }
+
+                var keyTmpl = scene.InspectTemplate("WINGC_KEY");
+                if (keyTmpl != null)
+                {
+                    inspector.SetReducedMotion(true);
+                    inspector.Open(keyTmpl, null, 1f, ActiveVolume(), observationId: "E10A_KEYC",
+                        standaloneCenter: true, initialModelEuler: new Vector3(-4f, -8f, 0f));
+                    inspector.SetInspectAnglesForQA(4f, -6f, 0.32f);
+                    yield return new WaitForSecondsRealtime(0.12f);
+                    yield return CaptureQaShot("p25-envelope-wingc-key-3d");
+                    inspector.Close();
+                }
+            }
 
             // =========================================================================
             // D) INVENTORY & BACKPACK 2.0 + DECOUPLED SỔ TAY NHỎ
@@ -332,9 +392,9 @@ namespace CTCC
             yield return WaitForApplied(casework.MarkObservationDetailAsync(ObservationRegistry.Bed4Card, CorroborationService.RakingDetailId, flippedBack: true), "P25 read AS-05B raking");
             Apply(casework.Observe(ObservationRegistry.ShiftGuide, player.Feet, "STAFF"), "P25 examine shift guide");
 
-            // Open DiegeticAn02Surface in live 3/4 Ward 101 handheld framing facing Bed 4!
+            StandAtDesk();
             an02LargePrint = false;
-            an02Mode = An02PresentationMode.Ward101Handheld;
+            an02Mode = An02PresentationMode.ReceptionCounter;
             EnterAn02Clipboard3DImmediate();
             player.Eye.transform.SetPositionAndRotation(an02CamTargetPos, an02CamTargetRot);
             an02Surface.UpdateAnchorForCamera(an02CamTargetPos, an02CamTargetRot);
@@ -342,15 +402,15 @@ namespace CTCC
             RefreshControls();
             Require(IsAn02DirectSurfaceActive && ui.IsStandaloneOverlay && ActiveInputContext == InputContext.DiegeticAn02 &&
                     an02Surface.ActiveZoneCount >= 6,
-                $"P25-G: DiegeticAn02Surface renders live 3/4 Ward 101 F101 clipboard with wooden tool tray ({an02Surface.ActiveZoneCount} clickable 3D zones)");
+                $"P25-G: DiegeticAn02Surface renders F101 on LOC02 with loose tools ({an02Surface.ActiveZoneCount} clickable 3D zones)");
 
             // Click F101_ZERO directly on the authentic 3D F101 paper -> blue ballpoint circle committed!
             Require(an02Surface.TriggerZoneById("MARK_ZERO"), "P25-G click MARK_ZERO on 3D paper");
             yield return Until(() => !busy && State.f101Annotations.MarkedHotspot(ObservationRegistry.F101Sheet) == F101Annotations.Zero,
                 "P25-G: Direct 3D F101 paper click marks F101_ZERO");
 
-            // Pick up physical wooden Stamp B ("CHỜ KIỂM TRA") from tool tray + verify Esc preserves draft cleanly!
-            Require(an02Surface.TriggerZoneById("TOOL_STAMP_B"), "P25-G pick Stamp B from wooden tool tray");
+            // Pick up physical wooden Stamp B ("CHỜ KIỂM TRA") beside the ink pad + verify Esc preserves draft cleanly!
+            Require(an02Surface.TriggerZoneById("TOOL_STAMP_B"), "P25-G pick Stamp B beside the ink pad");
             Require(reportDraft.Decision == FormStatus.Unverified, "P25-G: Wooden Stamp B arms neutral Unverified decision");
 
             // Write 03:17 directly into F101's authentic graphite margin line and submit!
@@ -378,10 +438,12 @@ namespace CTCC
             player.Eye.transform.SetPositionAndRotation(an02CamTargetPos, an02CamTargetRot);
             an02Surface.UpdateAnchorForCamera(an02CamTargetPos, an02CamTargetRot);
             RenderAn02DirectSurface3D();
+            yield return WaitForDesk();
             Require(an02Surface.TriggerZoneById("TOOL_STAMP_B") && an02View == An02View.Preview, "P25-G step 0->1 Stamp B preview armed");
+            yield return PickDeskPen();
             AdvanceManualSignature(1.0f, true);
             Require(an02SignComplete && an02View == An02View.Confirm, "P25-G step 1->2 manual cursive Sign N. H. Minh completed");
-            CompleteManualStampNow();
+            yield return PressDeskStamp();
             yield return Until(() => !busy && !IsAn02Clipboard3DActive && GateService.G01(State) && State.f101.revision == 1,
                 "P25-G: Direct 3D F101 manual sign + wooden stamp commits F101 cleanly and opens G01");
 
@@ -448,7 +510,8 @@ namespace CTCC
                     Vector3.Distance(stressCamPos, player.Eye.transform.position) < 0.001f,
                 $"P25-STRESS: 100-cycle 5-system stress clean (meshes={leakedMeshes}, mats={leakedMats}, sharpnessActive={InspectionSharpnessGuard.IsActive})");
 
-            // Restore exact pre-suite state cleanly
+            // Restore exact pre-suite state cleanly (drain any focused-window ward-change async save first, matching HospitalGame.QA.cs:5018)
+            yield return Until(() => !busy && !savingDialogue, "P25 drain async saves before restore");
             Apply(transaction.Commit(savedBefore, savedPos), "P25 restore pre-suite state");
             player.Teleport(savedPos, Quaternion.identity);
             CloseModal();

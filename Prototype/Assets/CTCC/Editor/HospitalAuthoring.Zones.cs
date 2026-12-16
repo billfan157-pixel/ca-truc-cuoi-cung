@@ -448,8 +448,24 @@ namespace CTCC.Editor
             Decal("DismantledBedAO", "BedContact", new Vector3(15.55f, 0.01f, 5.02f), Vector3.up, 2.2f, 1.0f, 0.25f, realRoot, 0.85f);
 
             // Authentic 1987 Vietnamese ward wooden bed-head bumper guard rails (North Beds 1-2 & South Bed 3 ONLY — Bed 4 alcove x>10.4 stays 100% pure per DEC-V361-CH01-01!)
-            Surface("Ward101 North bumper rail", new Vector3(9.65f, 0.78f, 7.96f), new Vector3(7.15f, 0.11f, 0.045f), "WoodDoorR", "WoodDoorB", solid: false, tile: 1.4f, isStatic: true, parent: perm);
-            Surface("Ward101 South Bed3 bumper rail", new Vector3(7.72f, 0.78f, 2.04f), new Vector3(3.35f, 0.11f, 0.045f), "WoodDoorR", "WoodDoorB", solid: false, tile: 1.4f, isStatic: true, parent: perm);
+            // Seated flush to wall faces (z=8.00 / z=2.00) with UVs rotated 90 deg so timber grain runs horizontally along the rail.
+            static void OrientHorizontalWoodGrain(GameObject go)
+            {
+                var mf = go.GetComponent<MeshFilter>();
+                if (mf == null || mf.sharedMesh == null) return;
+                var m = mf.sharedMesh;
+                var uvs = m.uv;
+                var norms = m.normals;
+                for (int i = 0; i < uvs.Length; i++)
+                {
+                    if (Mathf.Abs(norms[i].y) < 0.90f)
+                        uvs[i] = new Vector2(uvs[i].y, uvs[i].x);
+                }
+                m.uv = uvs;
+                m.RecalculateTangents();
+            }
+            OrientHorizontalWoodGrain(Surface("Ward101 North bumper rail", new Vector3(9.65f, 0.78f, 7.978f), new Vector3(7.15f, 0.11f, 0.044f), "WoodDoorR", "WoodDoorB", solid: false, tile: 1.4f, isStatic: true, parent: perm));
+            OrientHorizontalWoodGrain(Surface("Ward101 South Bed3 bumper rail", new Vector3(7.72f, 0.78f, 2.022f), new Vector3(3.35f, 0.11f, 0.044f), "WoodDoorR", "WoodDoorB", solid: false, tile: 1.4f, isStatic: true, parent: perm));
             // Subtle tropical damp limewash peeling & floor scuff decals grounding Room 101 in R (2012)
             Decal("Ward101SinkWallPeelR", "PlasterPeel", new Vector3(13.68f, 2.05f, 7.15f), Vector3.left, 1.35f, 1.10f, 0.16f, realRoot, 0.78f);
             Decal("Ward101SouthWallPeelR", "PlasterPeel", new Vector3(8.55f, 2.22f, 2.02f), Vector3.forward, 1.55f, 1.15f, 0.16f, realRoot, 0.74f);

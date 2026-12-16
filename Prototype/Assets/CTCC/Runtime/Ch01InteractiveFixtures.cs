@@ -137,10 +137,10 @@ namespace CTCC
             if (recepLampB != null) recepLampB.enabled = true;
         }
 
-        public void Trigger(string id, Vector3 sourcePos, Investigation state, VisitSettings options,
+        public bool Trigger(string id, Vector3 sourcePos, Investigation state, VisitSettings options,
             EnvironmentalAudio audioBus, EnvironmentMotion motion, Action<string, float, bool> caption)
         {
-            if (Time.unscaledTime - lastInteractAt < 0.22f) return;
+            if (Time.unscaledTime - lastInteractAt < 0.22f) return false;
             lastInteractAt = Time.unscaledTime;
             bool layerB = state != null && state.layer == Reality.B;
             bool reduced = options != null && options.reduceMotion;
@@ -151,9 +151,6 @@ namespace CTCC
                     motoHeadlampOn = !motoHeadlampOn;
                     if (motoHeadlampLight != null) motoHeadlampLight.enabled = motoHeadlampOn;
                     audioBus?.From("motorbikeSwitch", sourcePos, 0.84f);
-                    caption?.Invoke(motoHeadlampOn
-                        ? "[Tách] Đèn pha xe máy bật sáng, hắt bóng song sắt cổng lên mặt đường ướt."
-                        : "[Tách] Tắt đèn pha xe máy. Sân ngoài chỉ còn ánh đèn đường nhòa trong mưa.", 3.6f, true);
                     break;
 
                 case ReceptionGlassKnock:
@@ -164,9 +161,6 @@ namespace CTCC
                         : state != null && state.HasDreadEvent(DreadCatalog.B02SilhouetteVanished);
                     if (glassKnockCount >= 2 && emptyBooth)
                         dreadDirector?.ScheduleGlassKnockReply(sourcePos);
-                    caption?.Invoke(layerB
-                        ? "[Cốc, cốc] Mặt kính quầy mát lạnh dưới khớp tay. Phía sau quầy trực im ắng."
-                        : "[Cốc, cốc] Tiếng gõ vang rỗng qua lớp kính phủ bụi. Hành lang sâu tối im lìm.", 3.6f, true);
                     break;
 
                 case ReceptionDeskLamp:
@@ -187,47 +181,29 @@ namespace CTCC
                     {
                         dreadDirector?.CancelGhostLampReclick();
                     }
-                    caption?.Invoke(recepLampOn
-                        ? "[Tách] Đèn bàn chụp xanh bật lên, rọi vòng sáng ấm xuống mặt sổ trực."
-                        : "[Tách] Tắt đèn bàn quầy trực.", 2.8f, true);
                     break;
 
                 case ReceptionFanSwitch:
                     audioBus?.From("fanPullChain", sourcePos, 0.82f);
-                    if (!layerB)
-                    {
-                        caption?.Invoke("[Tách] Hộp số quạt trần kẹt khô, không có điện lưới. Cánh quạt phía trên bất động.", 3.6f, true);
-                    }
-                    else
+                    if (layerB)
                     {
                         fanSpeedStep = (fanSpeedStep + 1) % 3;
                         if (motion != null)
                             motion.fanSpeedScale = fanSpeedStep == 0 ? 0.35f : fanSpeedStep == 1 ? 1.0f : 1.55f;
-                        string speedLabel = fanSpeedStep == 0 ? "số nhỏ" : fanSpeedStep == 1 ? "số vừa" : "số mạnh";
-                        caption?.Invoke($"[Tách] Gạt hộp số quạt trần sang {speedLabel}.", 2.8f, true);
                     }
                     break;
 
                 case Ward101Switch:
                     if (!layerB)
-                    {
                         audioBus?.From("switchDeadBuzz", sourcePos, 0.88f);
-                        caption?.Invoke("[Tách · rè khẽ] Công tắc nhựa cứng bật xuống nhưng nguồn điện buồng bệnh đã bị cắt.", 3.6f, true);
-                    }
                     else
-                    {
                         audioBus?.From("bakeliteSwitch", sourcePos, 0.86f);
-                        caption?.Invoke("[Tách] Công tắc đèn tường chỉ khẽ nhấp nháy — chấn lưu đèn tuýp cũ giữ nguyên mạch trực đêm.", 3.6f, true);
-                    }
                     break;
 
                 case StaffDeskLamp:
                     staffLampOn = !staffLampOn;
                     if (staffLampB != null) staffLampB.enabled = staffLampOn;
                     audioBus?.From("bakeliteSwitch", sourcePos, 0.82f);
-                    caption?.Invoke(staffLampOn
-                        ? "[Tách] Bật đèn bàn đọc sổ ở hốc điều dưỡng."
-                        : "[Tách] Tắt đèn bàn hốc điều dưỡng.", 2.6f, true);
                     break;
 
                 case Ward101Faucet:
@@ -237,11 +213,10 @@ namespace CTCC
                         if (faucetRoutine != null) StopCoroutine(faucetRoutine);
                         faucetRoutine = StartCoroutine(RunFaucetSputterVfx());
                     }
-                    caption?.Invoke(layerB
-                        ? "[Kẹt… ọc ọc] Vòi đồng rỉ nhả ra vài tia nước đục rồi rỏ từng giọt xuống lòng bồn sứ."
-                        : "[Kẹt… rít ống] Đường ống rỗng rung nhẹ, chỉ nhỏ xuống vài giọt nước gỉ lạnh rồi tắt hẳn.", 4.0f, true);
                     break;
+                default: return false;
             }
+            return true;
         }
 
         private IEnumerator RunFaucetSputterVfx()

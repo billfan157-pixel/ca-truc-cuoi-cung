@@ -273,14 +273,52 @@ def build_ambulance_canopy():
     for sx in (-6.62, 6.62):
         objs.append(C.make_box(f"FasciaSide_{sx:.1f}", (sx, -3.25, 4.48), (0.14, 6.72, 0.62), "RedPaint", bevel=0.010))
 
-    # 4 heavy reinforced-concrete octagonal/chamfered support columns on front edge (Y = -5.85) with yellow/black crash bases
+    # 4 heavy reinforced-concrete support columns on front edge (Y = -5.85) with stepped concrete plinth curbs,
+    # weathered matte hazard crash blocks, corner rubber bumper guards, drip collars & steel base flanges
     for cx in (-5.6, -1.9, 1.9, 5.6):
-        objs.append(C.make_box(f"AmbColBase_{cx:.1f}", (cx, -5.85, 0.45), (0.56, 0.56, 0.90), "HazardYellow", bevel=0.014))
-        objs.append(C.make_box(f"AmbColStripe_{cx:.1f}", (cx, -5.85, 0.45), (0.58, 0.58, 0.24), "Black", bevel=0.005))
-        objs.append(C.make_box(f"AmbColShaft_{cx:.1f}", (cx, -5.85, 2.52), (0.42, 0.42, 3.30), "CampusStuccoR", bevel=0.016, uv_scale=1.8))
+        # Stepped cast-in-place concrete foundation plinth (embedded 2cm into asphalt so zero gap!)
+        objs.append(C.make_box(f"AmbColPlinth_{cx:.1f}", (cx, -5.85, 0.06), (0.68, 0.68, 0.16), "BaseTrim", bevel=0.014, uv_scale=1.4))
+        # Weathered painted concrete crash block (HazardYellow now mapped with concrete relief!)
+        objs.append(C.make_box(f"AmbColBase_{cx:.1f}", (cx, -5.85, 0.51), (0.56, 0.56, 0.74), "HazardYellow", bevel=0.012, uv_scale=1.2))
+        # Twin flush matte-rubber dark caution bands (replacing single glossy floating collar)
+        objs.append(C.make_box(f"AmbColBandLow_{cx:.1f}", (cx, -5.85, 0.34), (0.568, 0.568, 0.11), "Rubber", bevel=0.004))
+        objs.append(C.make_box(f"AmbColBandHigh_{cx:.1f}", (cx, -5.85, 0.66), (0.568, 0.568, 0.11), "Rubber", bevel=0.004))
+        # 4 heavy black rubber L-profile corner crash bumpers protecting the concrete edges
+        for dx in (-0.268, 0.268):
+            for dy in (-0.268, 0.268):
+                objs.append(C.make_box(f"AmbColGuard_{cx:.1f}_{dx:+.1f}_{dy:+.1f}", (cx + dx, -5.85 + dy, 0.51),
+                                       (0.056, 0.056, 0.70), "Rubber", bevel=0.006))
+        # Water-shedding beveled concrete cap collar + galvanized steel shaft anchor collar (kills yellow-stucco bleed seam!)
+        objs.append(C.make_box(f"AmbColDripCollar_{cx:.1f}", (cx, -5.85, 0.90), (0.52, 0.52, 0.06), "BaseTrim", bevel=0.008, uv_scale=1.2))
+        objs.append(C.make_box(f"AmbColSteelCollar_{cx:.1f}", (cx, -5.85, 0.955), (0.46, 0.46, 0.05), "MetalOld", bevel=0.004))
+        objs.append(C.make_box(f"AmbColShaft_{cx:.1f}", (cx, -5.85, 2.54), (0.42, 0.42, 3.16), "CampusStuccoR", bevel=0.016, uv_scale=1.8))
         objs.append(C.make_box(f"AmbColCap_{cx:.1f}", (cx, -5.85, 4.10), (0.56, 0.56, 0.18), "BaseTrim", bevel=0.010))
         # Steel roof beam connecting column back to K-D main wall
         objs.append(C.make_box(f"AmbBeam_{cx:.1f}", (cx, -3.00, 4.04), (0.24, 6.00, 0.28), "Frame", bevel=0.008))
+
+    # Continuous galvanized rainwater drainage system: perimeter box gutter -> 2 corner collector hoppers
+    # -> clamped vertical downspouts down outer column inner faces -> 45-deg shoes -> concrete splash aprons & cast-iron grates!
+    objs.append(C.make_box("CanopyGutterFront", (0.0, -6.46, 4.14), (13.16, 0.16, 0.14), "MetalOld", bevel=0.004))
+    for sx in (-6.50, 6.50):
+        objs.append(C.make_box(f"CanopyGutterSide_{sx:+.1f}", (sx, -3.28, 4.14), (0.16, 6.46, 0.14), "MetalOld", bevel=0.004))
+    for cx in (-5.6, 5.6):
+        # Collector hopper box under front soffit + horizontal roof leader feeding from front gutter
+        objs.append(C.make_box(f"RainHopper_{cx:+.1f}", (cx, -5.54, 4.00), (0.24, 0.24, 0.22), "MetalOld", bevel=0.005))
+        objs.append(C.make_cylinder(f"RainLeader_{cx:+.1f}", (cx, -6.44, 4.11), (cx, -5.54, 4.02), 0.048, "MetalOld", segments=10))
+        # Vertical galvanized downspout clamped cleanly to inner building-side face of outer column (clear of drive bay!)
+        objs.append(C.make_cylinder(f"DownspoutMain_{cx:+.1f}", (cx, -5.54, 0.26), (cx, -5.54, 3.92), 0.052, "MetalOld", segments=12))
+        # 45-degree discharge elbow shoe + splash nozzle pointing into storm-drain catch basin
+        objs.append(C.make_cylinder(f"DownspoutShoe_{cx:+.1f}", (cx, -5.54, 0.26), (cx, -5.32, 0.12), 0.054, "MetalOld", segments=12))
+        for cz in (1.18, 2.28, 3.38):
+            objs.append(C.make_cylinder(f"DownspoutClamp_{cx:+.1f}_{cz:.1f}", (cx, -5.54, cz - 0.025), (cx, -5.54, cz + 0.025), 0.062, "Frame", segments=12))
+            objs.append(C.make_box(f"DownspoutBracket_{cx:+.1f}_{cz:.1f}", (cx, -5.62, cz), (0.14, 0.08, 0.036), "Frame", bevel=0.003))
+        # Cast-in-place concrete storm-drain catch-basin apron + recessed dark pit + cast-iron slotted grate!
+        objs.append(C.make_box(f"DrainBasinCurb_{cx:+.1f}", (cx, -5.24, 0.015), (0.56, 0.62, 0.05), "BaseTrim", bevel=0.006, uv_scale=1.2))
+        objs.append(C.make_box(f"DrainBasinPit_{cx:+.1f}", (cx, -5.24, 0.022), (0.40, 0.44, 0.042), "Black", bevel=0.0))
+        objs.append(C.make_box(f"DrainFrameOuter_{cx:+.1f}", (cx, -5.24, 0.040), (0.44, 0.48, 0.014), "MetalOld", bevel=0.002))
+        for gi in range(6):
+            gy = -5.40 + gi * 0.064
+            objs.append(C.make_box(f"DrainGrateBar_{cx:+.1f}_{gi}", (cx, gy, 0.043), (0.40, 0.022, 0.012), "MetalOld", bevel=0.002))
 
     # Raised patient stretcher unloading apron curb + sloped concrete ramp on building side (Y = -1.6..0)
     objs.append(C.make_box("UnloadApron", (0.0, -0.85, 0.08), (12.4, 1.70, 0.16), "ConcretePavingR", bevel=0.010, uv_scale=1.8))

@@ -3,6 +3,26 @@ using UnityEngine;
 
 namespace CTCC
 {
+    public enum WorldGripKind
+    {
+        DoorLever = 0,
+        GatePicket = 1,
+        DrawerPull = 2,
+        CurtainCloth = 3,
+        ChairRail = 4
+    }
+
+    internal struct WorldGripInfo
+    {
+        public string PropId;
+        public WorldGripKind Kind;
+        public Vector3 Point;
+        public Vector3 Axis;       // Along the bar / lever / pull / fabric fold
+        public Vector3 FaceNormal; // Outward normal toward Minh's side
+        public float Openness01;
+        public bool FromDrag;
+    }
+
     /// <summary>
     /// Responsive physical interaction driver for hinged doors (DOOR-101, DOOR-STAFF),
     /// sliding hospital drawers (DRAWER-BED3, DRAWER-DESK, DRAWER-NURSE), track-anchored privacy curtains,
@@ -24,6 +44,7 @@ namespace CTCC
         {
             public Transform pivot;
             public Transform grip;
+            public BoxCollider body;
             public PropTravel travel;
             public float currentAngle;
             public float targetAngle;
@@ -66,6 +87,95 @@ namespace CTCC
 
         // Active hold-and-drag state
         private string draggingId;
+        private Transform dragFrame;
+        private Vector3 dragContact;
+        private Vector3 dragAxisLocal;
+        private Vector3 dragNormalLocal;
+
+        // Visual-only single-press [E] prop motion hand tracking (strictly separate from IsDragging!).
+        private string drivenVisualId;
+        private Transform drivenVisualFrame;
+        private Vector3 drivenVisualContact;
+        private Vector3 drivenVisualAxisLocal;
+        private Vector3 drivenVisualNormalLocal;
+
+        // Preserve the actual point selected by the player, even on moving leaves
+        // and cloth whose scale changes during a pull. No effect on drag physics.
+        internal bool TryGetDragContact(out Vector3 point)
+        {
+            point = default;
+            if (!IsDragging || !dragFrame) return false;
+            point = dragFrame.TransformPoint(dragContact);
+            return true;
+        }
+
+        internal bool TryGetActivePropGrip(out WorldGripInfo info)
+        {
+            info = default;
+            if (IsDragging && dragFrame)
+            {
+                info = new WorldGripInfo
+                {
+                    PropId = draggingId,
+                    Kind = ClassifyGrip(draggingId),
+                    Point = dragFrame.TransformPoint(dragContact),
+                    Axis = dragFrame.TransformDirection(dragAxisLocal).normalized,
+                    FaceNormal = dragFrame.TransformDirection(dragNormalLocal).normalized,
+                    Openness01 = GetDragOpenness01(draggingId),
+                    FromDrag = true
+                };
+                return true;
+            }
+            if (!string.IsNullOrEmpty(drivenVisualId) && drivenVisualFrame)
+            {
+                info = new WorldGripInfo
+                {
+                    PropId = drivenVisualId,
+                    Kind = ClassifyGrip(drivenVisualId),
+                    Point = drivenVisualFrame.TransformPoint(drivenVisualContact),
+                    Axis = drivenVisualFrame.TransformDirection(drivenVisualAxisLocal).normalized,
+                    FaceNormal = drivenVisualFrame.TransformDirection(drivenVisualNormalLocal).normalized,
+                    Openness01 = GetDragOpenness01(drivenVisualId),
+                    FromDrag = false
+                };
+                return true;
+            }
+            return false;
+        }
+
+        internal void SetDrivenVisual(string id, Transform view)
+        {
+            if (string.IsNullOrEmpty(id) || view == null)
+            {
+                ClearDrivenVisual();
+                return;
+            }
+            Transform frame = id == "CURTAIN-101" ? curtainCloth :
+                doors.TryGetValue(id, out var leaf) ? leaf.pivot :
+                drawers.TryGetValue(id, out var dr) ? dr.transform : null;
+            if (!frame) { ClearDrivenVisual(); return; }
+            drivenVisualId = id;
+            drivenVisualFrame = frame;
+            ResolveVisualGripFrame(id, frame, view.position, frame.position, out Vector3 worldPt, out Vector3 worldAxis, out Vector3 worldNorm);
+            drivenVisualContact = frame.InverseTransformPoint(worldPt);
+            drivenVisualAxisLocal = frame.InverseTransformDirection(worldAxis).normalized;
+            drivenVisualNormalLocal = frame.InverseTransformDirection(worldNorm).normalized;
+        }
+
+        internal void ClearDrivenVisual()
+        {
+            drivenVisualId = null;
+            drivenVisualFrame = null;
+        }
+
+        private static WorldGripKind ClassifyGrip(string id) => id switch
+        {
+            "DOOR-101" or "DOOR-STAFF" => WorldGripKind.DoorLever,
+            "GATE-CONG" => WorldGripKind.GatePicket,
+            "CURTAIN-101" => WorldGripKind.CurtainCloth,
+            "CHAIR-STAFF" => WorldGripKind.ChairRail,
+            _ => WorldGripKind.DrawerPull
+        };
         private Vector2 dragAxis;
         private float dragLimit;
         private float nextDragSound;
@@ -82,6 +192,8 @@ namespace CTCC
         public void ResetSessionProps()
         {
             draggingId = null;
+            dragFrame = null;
+            ClearDrivenVisual();
             ResetCurtainPose();
             foreach (var kv in drawers)
             {
@@ -128,7 +240,7 @@ namespace CTCC
 
         internal void ResetCurtainPose()
         {
-            if (draggingId == "CURTAIN-101") draggingId = null;
+            if (draggingId == "CURTAIN-101") { draggingId = null; dragFrame = null; }
             curtainDraftImpulse = 0f;
             SetCurtainPulled(false, instant: true);
         }
@@ -141,11 +253,13 @@ namespace CTCC
             if (string.IsNullOrEmpty(id)) return;
             if (pivot == null) { doors.Remove(id); return; }
             var grip = FindGrip(pivot, id);
+            var body = FindSolidBox(pivot);
             doors[id] = new DoorChannel
             {
                 pivot = pivot,
+                body = body,
                 grip = grip != null ? grip.handhold ?? grip.transform : null,
-                travel = new PropTravel(pivot, FindSolidBox(pivot), pivot.localPosition,
+                travel = new PropTravel(pivot, body, pivot.localPosition,
                     Quaternion.identity, Vector3.zero, maxOpenAngle),
                 currentAngle = initialAngle,
                 targetAngle = initialAngle,
@@ -159,6 +273,11 @@ namespace CTCC
         {
             if (string.IsNullOrEmpty(id)) return;
             if (drawer == null) { drawers.Remove(id); return; }
+            // These two scenes also ship in older Players with the pull facing
+            // into the cabinet. Orient just the rendered holder like DRAWER-NURSE.
+            Transform visual = id == "DRAWER-DESK" ? drawer.Find("CTCC_LOC02_DeskDrawer") :
+                id == "DRAWER-BED3" ? drawer.Find("CTCC_LOC03_Bed3Drawer") : null;
+            if (visual) visual.localRotation = Quaternion.Euler(0, 180f, 0);
             BoxCollider body = FindSolidBox(drawer);
             if (body == null && FindGrip(drawer, id) is SceneTarget grip)
                 body = grip.GetComponent<BoxCollider>();
@@ -528,13 +647,93 @@ namespace CTCC
             return true;
         }
 
+        // Focus volumes are deliberately easier to hit than the sculpted pulls.
+        // Resolve the nearest side once, then carry its local anchor, bar axis & face normal with the prop.
+        private void ResolveVisualGripFrame(string id, Transform frame, Vector3 eye, Vector3 fallback,
+            out Vector3 worldPoint, out Vector3 worldAxis, out Vector3 worldNormal)
+        {
+            worldPoint = fallback;
+            worldAxis = Vector3.right;
+            worldNormal = (eye - fallback);
+            worldNormal.y = 0f;
+            worldNormal = worldNormal.sqrMagnitude > 1e-4f ? worldNormal.normalized : Vector3.forward;
+
+            if (doors.TryGetValue(id, out var leaf) && leaf.body)
+            {
+                Vector3 center = leaf.body.transform.TransformPoint(leaf.body.center);
+                Vector3 along = Vector3.ProjectOnPlane(center - leaf.pivot.position, Vector3.up).normalized;
+                Vector3 normal = Vector3.Cross(along, Vector3.up).normalized;
+                if (Vector3.Dot(eye - center, normal) < 0f) normal = -normal;
+                worldNormal = normal;
+                if (id == "GATE-CONG")
+                {
+                    worldPoint = center - along * .02f + Vector3.up * .020f;
+                    worldAxis = Vector3.up;
+                    return;
+                }
+                if (id == "DOOR-101" || id == "DOOR-STAFF")
+                {
+                    bool ward = id == "DOOR-101";
+                    // Blender measured lever bar center: y = ±0.083m from door center, z = 1.020m, length ~142mm along door width.
+                    worldPoint = leaf.pivot.position + along * (ward ? .995f : .768f)
+                        + Vector3.up * 1.020f + normal * (ward ? .084f : .083f);
+                    worldAxis = along;
+                    return;
+                }
+            }
+            if (id == "DRAWER-NURSE" || id == "DRAWER-DESK" || id == "DRAWER-BED3")
+            {
+                var slide = drawers[id];
+                var direction = slide.openLocalOffset;
+                if (slide.transform.parent) direction = slide.transform.parent.TransformVector(direction);
+                Vector3 pullOut = direction.sqrMagnitude > 1e-5f ? direction.normalized : worldNormal;
+                worldNormal = pullOut;
+                worldAxis = Vector3.Cross(Vector3.up, pullOut).normalized;
+                if (id == "DRAWER-BED3")
+                {
+                    worldPoint = slide.transform.position + pullOut * (.188f * .88f) + Vector3.up * (.004f * 1.04f);
+                    return;
+                }
+                bool nurse = id == "DRAWER-NURSE";
+                worldPoint = slide.transform.position + pullOut * (nurse ? .1945f : .17112f)
+                    - Vector3.up * (nurse ? .012f : .01104f);
+                return;
+            }
+            if (id == "CHAIR-STAFF" && frame)
+            {
+                worldPoint = frame.TransformPoint(0, .818f, .218f);
+                worldAxis = frame.right;
+                worldNormal = (eye - worldPoint);
+                worldNormal.y = 0f;
+                worldNormal = worldNormal.sqrMagnitude > 1e-4f ? worldNormal.normalized : frame.forward;
+                return;
+            }
+            if (id == "CURTAIN-101")
+            {
+                worldPoint = fallback;
+                worldAxis = Vector3.up;
+                return;
+            }
+        }
+
         public bool BeginDrag(string id, Transform view = null, Vector3 contact = default, float limit = 1f)
         {
             if (IsDragging || !BeginManualMotion(id)) return false;
+            ClearDrivenVisual();
             draggingId = id;
             dragLimit = Mathf.Clamp01(limit);
             dragAxis = new Vector2(1f, -.55f).normalized;
+            dragFrame = null;
             if (view == null) return true;
+            dragFrame = id == "CURTAIN-101" ? curtainCloth :
+                doors.TryGetValue(id, out var leaf) ? leaf.pivot : drawers[id].transform;
+            if (dragFrame)
+            {
+                ResolveVisualGripFrame(id, dragFrame, view.position, contact, out Vector3 worldPt, out Vector3 worldAxis, out Vector3 worldNorm);
+                dragContact = dragFrame.InverseTransformPoint(worldPt);
+                dragAxisLocal = dragFrame.InverseTransformDirection(worldAxis).normalized;
+                dragNormalLocal = dragFrame.InverseTransformDirection(worldNorm).normalized;
+            }
 
             Vector3 direction;
             if (id == "CURTAIN-101")
@@ -659,6 +858,7 @@ namespace CTCC
         {
             audioBus?.StopDragFoley();
             draggingId = null;
+            dragFrame = null;
             motionObstructed = false;
         }
 

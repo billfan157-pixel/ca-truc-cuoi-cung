@@ -106,7 +106,7 @@ Shader "CTCC/HospitalCurtain"
                 return o;
             }
 
-            half3 EvalCurtainLight(Light light, half3 albedo, half3 N, half3 V, half ao)
+            half3 EvalCurtainLight(Light light, half3 albedo, half3 N, half3 V, half ao, half isMetal, half smoothness)
             {
                 half atten = light.distanceAttenuation * light.shadowAttenuation;
                 if (atten <= 0.0001h) return 0.0h;
@@ -119,25 +119,30 @@ Shader "CTCC/HospitalCurtain"
                 half3 rad = rawRad / (1.0h + radLum * 0.42h);
 
                 half NdotL = dot(N, L);
-                half wrapFront = saturate((NdotL + 0.10h) / 1.10h);
+                half wrapFront = lerp(saturate((NdotL + 0.10h) / 1.10h), saturate(NdotL), isMetal);
                 half NdotV = saturate(dot(N, V));
 
-                // Soft microfiber cotton sheen along grazing folds (Charlie-style rim)
                 half3 H = normalize(L + V);
                 half NdotH = saturate(dot(N, H));
-                half grazing = pow(1.0h - NdotV, 2.8h);
-                half sheen = (0.18h + 0.82h * grazing) * pow(1.0h - NdotH * NdotH, 1.5h) * _SheenIntensity * saturate(NdotL + 0.12h);
 
-                // Strictly backlit fabric subsurface transmission (only glows when light enters from behind the curtain!)
+                // Soft microfiber cotton sheen on fabric vs crisp anisotropic metallic specular on aluminum track/hooks/grommets
+                half grazing = pow(1.0h - NdotV, 2.8h);
+                half cottonSheen = (0.18h + 0.82h * grazing) * pow(1.0h - NdotH * NdotH, 1.5h) * _SheenIntensity * saturate(NdotL + 0.12h);
+                half specPow = lerp(22.0h, 96.0h, smoothness);
+                half metalSpec = pow(NdotH, specPow) * (0.42h + 0.58h * smoothness) * saturate(NdotL * 1.4h) * (0.65h + 0.35h * grazing);
+
+                // Strictly backlit fabric subsurface transmission (zero on metal hardware!)
                 half backDot = saturate(dot(-L, V));
                 half backFace = saturate(-NdotL * 1.35h);
-                half trans = pow(backDot, 2.4h) * backFace * _Translucency;
+                half trans = pow(backDot, 2.4h) * backFace * _Translucency * (1.0h - isMetal);
                 half3 backRad = light.color * light.distanceAttenuation;
                 half backLum = dot(backRad, half3(0.2126h, 0.7152h, 0.0722h));
                 backRad = backRad / (1.0h + backLum * 0.45h);
                 half3 transCol = albedo * _TransTint.rgb * trans * backRad * (0.40h + 0.60h * light.shadowAttenuation);
 
-                return (albedo * wrapFront * ao + _SheenColor.rgb * sheen * ao) * rad + transCol;
+                half3 diffuseTerm = albedo * lerp(1.0h, 0.38h, isMetal) * wrapFront * ao;
+                half3 specTerm = lerp(_SheenColor.rgb * cottonSheen, albedo * metalSpec * 1.85h, isMetal) * ao;
+                return (diffuseTerm + specTerm) * rad + transCol;
             }
 
             half4 Frag(Varyings input, bool frontFace : SV_IsFrontFace) : SV_Target
@@ -146,12 +151,15 @@ Shader "CTCC/HospitalCurtain"
                 half4 mask = SAMPLE_TEXTURE2D(_MetallicGlossMap, sampler_MetallicGlossMap, input.uv);
                 half3 nTS = UnpackNormalScale(SAMPLE_TEXTURE2D(_BumpMap, sampler_BumpMap, input.uv), _BumpScale);
 
-                // Fine anti-aliased woven cotton warp/weft micro-normal (fades cleanly via fwidth + distance — zero moire!)
+                half isMetal = smoothstep(0.25h, 0.60h, mask.r);
+                half smoothness = saturate(mask.a);
+
+                // Fine anti-aliased woven cotton warp/weft micro-normal (disabled on aluminum rail/hooks/grommets!)
                 float2 wUV = input.uv * _WeaveScale;
                 float2 wFw = fwidth(wUV);
                 float nyquistFade = saturate(1.0 - max(wFw.x, wFw.y) * 2.2);
                 float camDist = length(_WorldSpaceCameraPos - input.positionWS);
-                float weaveVis = saturate(1.0 - (camDist - 1.2) / 2.2) * nyquistFade * _WeaveStrength;
+                float weaveVis = saturate(1.0 - (camDist - 1.2) / 2.2) * nyquistFade * _WeaveStrength * (1.0 - (float)isMetal);
                 float warp = sin(wUV.x * 6.2831853);
                 float weft = sin(wUV.y * 6.2831853);
                 float weaveMod = warp * weft;
@@ -164,9 +172,10 @@ Shader "CTCC/HospitalCurtain"
                 half3 N = normalize(mul(nTS, float3x3(T, B, Ngeom)));
                 half3 V = GetWorldSpaceNormalizeViewDir(input.positionWS);
 
-                // Subtle cloth fold cavity darkening & thread micro-contrast
+                // Subtle cloth fold cavity darkening & thread micro-contrast (preserved clean on metal hardware)
                 half ao = lerp(1.0h, mask.g, _OcclusionStrength) * (1.0h - (half)(weaveMod * 0.045 * weaveVis));
-                half3 albedo = baseSample.rgb * _BaseColor.rgb * (1.0h + (half)(weaveMod * 0.035 * weaveVis));
+                half3 tint = lerp(_BaseColor.rgb, half3(1.0h, 1.0h, 1.0h), isMetal);
+                half3 albedo = baseSample.rgb * tint * (1.0h + (half)(weaveMod * 0.035 * weaveVis));
 
                 InputData inputData = (InputData)0;
                 inputData.positionWS = input.positionWS;
@@ -187,15 +196,15 @@ Shader "CTCC/HospitalCurtain"
                     ao *= aoFactor.indirectAmbientOcclusion;
                 #endif
 
-                half3 color = bakedGI * albedo * ao;
+                half3 color = bakedGI * albedo * lerp(1.0h, 0.88h, isMetal) * ao;
                 Light mainLight = GetMainLight(inputData.shadowCoord, inputData.positionWS, half4(1, 1, 1, 1));
-                color += EvalCurtainLight(mainLight, albedo, N, V, ao);
+                color += EvalCurtainLight(mainLight, albedo, N, V, ao, isMetal, smoothness);
 
                 #if defined(_ADDITIONAL_LIGHTS)
                     uint pixelLightCount = GetAdditionalLightsCount();
                     LIGHT_LOOP_BEGIN(pixelLightCount)
                         Light addLight = GetAdditionalLight(lightIndex, inputData.positionWS, half4(1, 1, 1, 1));
-                        color += EvalCurtainLight(addLight, albedo, N, V, ao);
+                        color += EvalCurtainLight(addLight, albedo, N, V, ao, isMetal, smoothness);
                     LIGHT_LOOP_END
                 #endif
 

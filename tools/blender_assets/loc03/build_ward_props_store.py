@@ -33,19 +33,36 @@ from build_ward_beds_curtain import _make_contoured_slipper_hero  # noqa: E402
 
 
 def build_iv_stand():
-    """Satin stainless 5-wheel rolling hospital IV pole (1.92 m) with translucent NaCl 0,9% bottle & coiled drip tube."""
+    """Satin stainless 5-wheel rolling hospital IV pole (1.92 m) with matte cast-iron central base hub,
+    gusseted brushed-chrome 5-star legs, real swivel caster forks/hoods touching z=0, & NaCl 0,9% bottle."""
     objs = []
-    objs.append(H.cyl("BaseHub", (0, 0, 0.068), (0, 0, 0.135), 0.032, "satin_inox", seg=16, bevel=0.004))
+    # Matte weighted cast-iron central hub + machined chrome pole clamping collar (kills grazing glare on hub!)
+    objs.append(H.lathe("BaseHub", [
+        (0.0, 0.068), (0.044, 0.068), (0.048, 0.082), (0.042, 0.118),
+        (0.028, 0.132), (0.024, 0.144), (0.0, 0.144)
+    ], (0, 0, 0), "cast_iron_base", seg=20))
+    objs.append(H.cyl("BasePoleCollar", (0, 0, 0.140), (0, 0, 0.165), 0.021, "satin_inox", seg=16, bevel=0.002))
     for i in range(5):
         ang = math.radians(i * 72.0)
         ca, sa = math.cos(ang), math.sin(ang)
+        # Welded tubular chrome star arm + end socket ferrule cleanly housing the swivel caster stem
         objs.append(H.pipe(f"StarLeg_{i}", [
-            (ca * 0.02, sa * 0.02, 0.105), (ca * 0.14, sa * 0.14, 0.088), (ca * 0.26, sa * 0.26, 0.072)
-        ], 0.012, "satin_inox", res=4))
-        cx, cy = ca * 0.26, sa * 0.26
-        objs.append(H.cyl(f"IVWheel_{i}", (cx - sa * 0.012, cy + ca * 0.012, 0.026),
-                          (cx + sa * 0.012, cy - ca * 0.012, 0.026), 0.026, "rubber", seg=14))
-        objs.append(H.cyl(f"IVWheelPin_{i}", (cx, cy, 0.035), (cx, cy, 0.072), 0.008, "satin_inox", seg=10))
+            (ca * 0.032, sa * 0.032, 0.100), (ca * 0.145, sa * 0.145, 0.086), (ca * 0.255, sa * 0.255, 0.074)
+        ], 0.0125, "satin_inox", res=4))
+        cx, cy = ca * 0.255, sa * 0.255
+        objs.append(H.cyl(f"IVLegSocket_{i}", (cx, cy, 0.064), (cx, cy, 0.086), 0.0155, "cast_iron_base", seg=12, bevel=0.002))
+        # Real swivel caster stem + stamped steel fork hood + twin cheek yokes + steel axle + matte rubber wheel touching z=0!
+        objs.append(H.cyl(f"IVWheelPin_{i}", (cx, cy, 0.048), (cx, cy, 0.068), 0.0075, "satin_inox", seg=10))
+        objs.append(H.box(f"IVForkCrown_{i}", (cx, cy, 0.050), (0.034, 0.036, 0.008), "satin_inox", bevel=0.0015, rot=(0, 0, ang)))
+        for side in (-1, 1):
+            ox, oy = -sa * 0.015 * side, ca * 0.015 * side
+            objs.append(H.box(f"IVForkYoke_{i}_{side}", (cx + ox, cy + oy, 0.036), (0.026, 0.005, 0.032), "satin_inox", bevel=0.001, rot=(0, 0, ang)))
+        objs.append(H.cyl(f"IVWheel_{i}", (cx - sa * 0.011, cy + ca * 0.011, 0.024),
+                          (cx + sa * 0.011, cy - ca * 0.011, 0.024), 0.024, "rubber", seg=16, bevel=0.003))
+        objs.append(H.cyl(f"IVWheelHub_{i}", (cx - sa * 0.013, cy + ca * 0.013, 0.024),
+                          (cx + sa * 0.013, cy - ca * 0.013, 0.024), 0.011, "satin_inox", seg=12))
+        objs.append(H.cyl(f"IVWheelAxle_{i}", (cx - sa * 0.019, cy + ca * 0.019, 0.024),
+                          (cx + sa * 0.019, cy - ca * 0.019, 0.024), 0.0045, "steel_dark", seg=8))
 
     objs.append(H.cyl("OuterPole", (0, 0, 0.12), (0, 0, 1.18), 0.014, "satin_inox", seg=14))
     objs.append(H.cyl("LockCollar", (0, 0, 1.155), (0, 0, 1.215), 0.021, "plastic_black", seg=14, bevel=0.003))
@@ -225,17 +242,22 @@ def build_clipboard_f101():
 
 
 def build_bed4_chart_holder():
-    """Grounded satin-stainless bedside chart stanchion for Bed 4 (OBS101B) with crisp ObsCard UV plane."""
+    """Grounded weighted matte cast-iron & satin-stainless bedside chart stanchion for Bed 4 (OBS101B)
+    with continuous vulcanized rubber perimeter base bumper touching z=0 (ZERO specular glare ring!)
+    and crisp ObsCard UV plane."""
     objs = []
+    # Continuous vulcanized black rubber floor bumper skirt seated flush on z=0.0..0.016
+    objs.append(H.lathe("BaseRubberSkirt", [
+        (0.0, 0.0), (0.174, 0.0), (0.176, 0.010), (0.170, 0.018), (0.156, 0.018), (0.154, 0.006), (0.0, 0.006)
+    ], (0, 0, 0), "rubber", seg=32))
+    # Weighted matte hammer-tone cast-iron bell base (rough 0.62 -> zero glaring highlight ring!)
     objs.append(H.lathe("StandBase", [
-        (0.0, 0.012), (0.168, 0.012), (0.172, 0.022), (0.155, 0.048),
-        (0.042, 0.068), (0.022, 0.095), (0.0, 0.095)
-    ], (0, 0, 0), "bed_enamel_green", seg=26))
-    for k in range(3):
-        a = k * math.tau / 3.0
-        gx, gy = math.cos(a) * 0.145, math.sin(a) * 0.145
-        objs.append(H.cyl(f"Glide_{k}", (gx, gy, 0.0), (gx, gy, 0.014), 0.016, "rubber", seg=10))
-    objs.append(H.cyl("LowerPole", (0, 0, 0.08), (0, 0, 0.92), 0.015, "bed_enamel_green", seg=14))
+        (0.0, 0.016), (0.168, 0.016), (0.166, 0.030), (0.142, 0.052),
+        (0.048, 0.074), (0.030, 0.092), (0.0, 0.092)
+    ], (0, 0, 0), "cast_iron_base", seg=32))
+    # Machined chrome pole clamping nut collar joining cast base to upright stanchion
+    objs.append(H.cyl("BasePoleNut", (0, 0, 0.088), (0, 0, 0.116), 0.024, "satin_inox", seg=6, bevel=0.002))
+    objs.append(H.cyl("LowerPole", (0, 0, 0.105), (0, 0, 0.92), 0.015, "bed_enamel_green", seg=14))
     objs.append(H.cyl("LockCollar", (0, 0, 0.89), (0, 0, 0.95), 0.022, "satin_inox", seg=16, bevel=0.003))
     objs.append(H.cyl("UpperPole", (0, 0, 0.94), (0, 0, 1.54), 0.011, "satin_inox", seg=14))
     objs.append(H.cyl("TopCap", (0, 0, 1.535), (0, 0, 1.565), 0.016, "plastic_ivory", seg=12))

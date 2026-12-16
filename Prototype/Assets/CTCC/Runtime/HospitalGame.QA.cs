@@ -21,6 +21,22 @@ namespace CTCC
         {
             Directory.CreateDirectory(qaFolder);
             live=true;
+            if (Argument("-ctcc-qa-probe") == "hands")
+            {
+                yield return FinishVerification(VerifyHandContact(), qaFolder);
+                yield break;
+            }
+            if (Argument("-ctcc-qa-probe") is "f101-desk" or "f101-motion")
+            {
+                yield return FinishVerification(VerifyDesk(), qaFolder);
+                yield break;
+            }
+            if (Argument("-ctcc-qa-probe") == "f101-v47")
+            {
+                Apply(casework.Begin(scene.Pad("AP00").position, new VisitSettings { volume=0 }), "begin desk regression");
+                yield return FinishVerification(VerifyF101RebirthV47Suite(), qaFolder);
+                yield break;
+            }
             bool passed=false;
             try
             {
@@ -345,7 +361,9 @@ namespace CTCC
             if (SystemInfo.supportsAsyncGPUReadback)
             {
                 var drain = RenderTexture.GetTemporary(8, 8, 0, RenderTextureFormat.ARGB32);
+                var previous = RenderTexture.active;
                 Graphics.Blit(Texture2D.blackTexture, drain);
+                RenderTexture.active = previous;
                 var marker = AsyncGPUReadback.Request(drain);
                 while (!marker.done) yield return null;
                 RenderTexture.ReleaseTemporary(drain);
@@ -358,6 +376,7 @@ namespace CTCC
             GL.Flush();
             if (player?.Eye != null) player.Eye.enabled = false;
             if (Camera.main != null) Camera.main.enabled = false;
+            RenderTexture.active = null;
             yield return null;
         }
 
@@ -480,18 +499,32 @@ namespace CTCC
                 Apply(casework.Observe(ObservationRegistry.F101Sheet,player.Feet,"LOC03"),"F101 observed");
                 Apply(casework.Observe("OBS101A",player.Feet,"LOC03"),"A observed");
                 Require(BuildProgressiveHintForQA(2).Contains("giá thẻ"), "T11 after traces");
-                Require(casework.SubmitF101(route,validRefutation,player.Feet,out var eval1)!=CommitResult.Applied && !eval1.Accepted,"one observation denies C");
+                Require(casework.SubmitF101(route,validRefutation,DeskTestFeet,out var eval1)!=CommitResult.Applied && !eval1.Accepted,"one observation denies C");
                 Apply(casework.Observe("OBS101B",player.Feet,"LOC03"),"B observed");
                 var partialSub = new DeductionSubmission { formId = "F101", selectedEvidenceIds = new List<string> { "OBS101A" }, claimId = HypothesisService.ClaimUnreliableZero };
-                Require(casework.SubmitF101(route,partialSub,player.Feet,out var eval2)!=CommitResult.Applied && eval2.Outcome==HypothesisOutcome.InsufficientEvidence,"C without selected pair");
+                Require(casework.SubmitF101(route,partialSub,DeskTestFeet,out var eval2)!=CommitResult.Applied && eval2.Outcome==HypothesisOutcome.InsufficientEvidence,"C without selected pair");
                 validRefutation = PrepareSpatialCh01RefutationSubmission();
             }
+            void ToDesk()
+            {
+                Walk(new Vector3(4,0,4.75f));
+                Walk(new Vector3(4,0,-1.64f));
+                Walk(DeskTestFeet);
+            }
+            void ToWard()
+            {
+                Walk(new Vector3(4,0,-1.64f));
+                Walk(new Vector3(4,0,4.75f));
+                Walk(new Vector3(6.52f,0,4.91f));
+            }
+            ToDesk();
             Apply(casework.SubmitF101(route,route==FormStatus.Refuted?validRefutation:null,player.Feet,out var routeEval),"F101 confirmation");
             Require(routeEval.Accepted,"F101 route evaluation accepted");
             Require(GateService.G01(State) && !GateService.G02(State) && State.f101.firstDecision==route &&
                 FormService.Distortion(State)==(route==FormStatus.Affirmed?1:0) && !State.Has("E12") && State.evidence.Count==1,
                 "form result before G02");
             RequireF101Presentation(route, true);
+            ToWard();
             CheckCh01WardSight(route);
             Require(BuildProgressiveHintForQA(1).Contains("bàn trực"), "T11 after F101");
             Walk(new Vector3(4,0,4.75f));
@@ -535,12 +568,16 @@ namespace CTCC
             Require(GateService.G02(State) && GateService.H01Tutorial(State) && !GateService.H02(State),"G02/H01; H02 remains unknown");
             if(route==FormStatus.Affirmed)
             {
+                ToDesk();
                 Apply(casework.SubmitF101(FormStatus.Unverified,null,player.Feet,out _),"revision A→B");
+                ToWard();
                 Apply(casework.SwitchIn101(player.Feet),"back to B for observations");
                 validRefutation = PrepareSpatialCh01RefutationSubmission();
+                ToDesk();
                 Apply(casework.SubmitF101(FormStatus.Refuted,validRefutation,player.Feet,out var revEval),"revision B→C");
                 Require(revEval.Accepted,"revision B→C accepted");
                 for(int i=0;i<10;i++) Apply(casework.SubmitF101(FormStatus.Refuted,validRefutation,player.Feet,out _),"duplicate F101");
+                ToWard();
                 Require(State.f101.firstDecision==FormStatus.Affirmed && State.f101.revision==3 &&
                     State.f101History.Count==3 && FormService.Distortion(State)==0,"revision idempotence");
                 Apply(casework.SwitchIn101(player.Feet),"back to R");
@@ -1882,7 +1919,9 @@ namespace CTCC
 
             // 3) Compact nonlinear loop reachability: LOC02 -> STAFF Nursing Alcove -> open DOOR-STAFF -> HALL -> AP04!
             Require(scene.staffCrossDoor != null && scene.staffCrossDoor.pivot != null, "CH01-R STAFF cross-door exists");
-            Walk(new Vector3(0.05f, 0f, -1.2f));
+            // Walk around the north end of the fixed reception counter.
+            Walk(new Vector3(3.05f, 0f, -.60f));
+            Walk(new Vector3(.05f, 0f, -.60f));
             Walk(new Vector3(0.05f, 0f, 3.65f)); // Inside STAFF Nursing Alcove!
             Require(scene.interactables != null && scene.interactables.ToggleDrawer("DRAWER-NURSE", scene.atmosphere, instant: true), "CH01-R nurse drawer opens");
             yield return VerifyStaffReactionOrder();
@@ -2027,7 +2066,7 @@ namespace CTCC
                 selectedEvidenceIds = new List<string> { ObservationRegistry.Bed4Card, ObservationRegistry.Bed2Transfer },
                 claimId = HypothesisService.ClaimUnreliableZero
             };
-            Require(casework.SubmitF101(FormStatus.Refuted, missingA, player.Feet, out var evalMissA) != CommitResult.Applied &&
+            Require(casework.SubmitF101(FormStatus.Refuted, missingA, DeskTestFeet, out var evalMissA) != CommitResult.Applied &&
                     evalMissA.Outcome == HypothesisOutcome.InsufficientEvidence &&
                     evalMissA.Message.Contains("từng được dùng"), "Card and comparison document cannot establish that the bed was used");
 
@@ -2082,7 +2121,7 @@ namespace CTCC
                 selectedEvidenceIds = new List<string> { ObservationRegistry.Bed4Traces, ObservationRegistry.Bed4Card, "FAKE_ID" },
                 claimId = HypothesisService.ClaimUnreliableZero
             };
-            Require(casework.SubmitF101(FormStatus.Refuted, unknownSub, player.Feet, out var evalUnk) != CommitResult.Applied &&
+            Require(casework.SubmitF101(FormStatus.Refuted, unknownSub, DeskTestFeet, out var evalUnk) != CommitResult.Applied &&
                     evalUnk.Outcome == HypothesisOutcome.UnknownEvidenceId, "Unknown evidence ID rejected");
 
             // Test Irrelevant Bed-3 medication log & stopped clock rejection
@@ -2092,12 +2131,12 @@ namespace CTCC
                 selectedEvidenceIds = new List<string> { ObservationRegistry.Bed4Traces, ObservationRegistry.Bed4Card, ObservationRegistry.Bed3Meds },
                 claimId = HypothesisService.ClaimUnreliableZero
             };
-            Require(casework.SubmitF101(FormStatus.Refuted, irrelSub, player.Feet, out var evalIrr) != CommitResult.Applied &&
+            Require(casework.SubmitF101(FormStatus.Refuted, irrelSub, DeskTestFeet, out var evalIrr) != CommitResult.Applied &&
                     evalIrr.Outcome == HypothesisOutcome.IrrelevantEvidence, "Irrelevant Bed-3 medication record rejected");
 
             var observationOnly = corePairValid.Clone();
             observationOnly.claimId = HypothesisService.ClaimBlankSignature;
-            Require(casework.SubmitF101(FormStatus.Refuted, observationOnly, player.Feet, out var evalFact) != CommitResult.Applied &&
+            Require(casework.SubmitF101(FormStatus.Refuted, observationOnly, DeskTestFeet, out var evalFact) != CommitResult.Applied &&
                     evalFact.Outcome == HypothesisOutcome.UnsupportedConclusion &&
                     evalFact.Message.Contains("đúng là còn trống") && evalFact.Message.Contains("số tổng hợp") &&
                     State.f101.revision == 0 && State.f101History.Count == 0,
@@ -2110,7 +2149,7 @@ namespace CTCC
                 selectedEvidenceIds = new List<string> { ObservationRegistry.Bed4Traces, ObservationRegistry.Bed4Card },
                 claimId = HypothesisService.ClaimPatientPresent
             };
-            Require(casework.SubmitF101(FormStatus.Refuted, overclaimPresent, player.Feet, out var evalPres) != CommitResult.Applied &&
+            Require(casework.SubmitF101(FormStatus.Refuted, overclaimPresent, DeskTestFeet, out var evalPres) != CommitResult.Applied &&
                     evalPres.Outcome == HypothesisOutcome.UnsupportedConclusion && evalPres.Message.Contains("ở đâu"),
                 "Patient-present overclaim requires evidence of whereabouts");
 
@@ -2131,13 +2170,13 @@ namespace CTCC
                 selectedEvidenceIds = new List<string> { ObservationRegistry.Bed4Traces, ObservationRegistry.Bed4Card },
                 claimId = HypothesisService.ClaimClericalOk
             };
-            Require(casework.SubmitF101(FormStatus.Refuted, contraSub, player.Feet, out var evalContra) != CommitResult.Applied &&
+            Require(casework.SubmitF101(FormStatus.Refuted, contraSub, DeskTestFeet, out var evalContra) != CommitResult.Applied &&
                     evalContra.Outcome == HypothesisOutcome.ContradictsDecision && evalContra.Message.Contains("đã hoàn tất"),
                 "Clerical explanation requires evidence that the handover was actually completed");
 
             // Verify progressive hint unlocked cleanly after >= 2 failed attempts, while Unverified STILL permitted!
             Require(PuzzleService.ShouldShowFieldHint(State, HypothesisService.F101PuzzleId), "F101 progressive hint activates after failed attempts");
-            Apply(casework.SubmitF101(FormStatus.Unverified, null, player.Feet, out var unvEval), "Unverified succeeds even after failed refutation");
+            Apply(casework.SubmitF101(FormStatus.Unverified, null, DeskTestFeet, out var unvEval), "Unverified succeeds even after failed refutation");
             Require(probe != "broken-progression" && unvEval.Accepted && GateService.G01(State),
                 "CH01-R fault-injection guard: Unverified must open G01 without blocking CH01 progression");
 
@@ -2149,14 +2188,14 @@ namespace CTCC
                 yield return CaptureHospitalFrame("ch01r-f101-unverified-B", bed4ShotPose, 0f);
 
                 player.Teleport(scene.Pad("AP04"));
-                Apply(casework.SubmitF101(FormStatus.Affirmed, null, player.Feet, out _), "Revision B->A");
+                Apply(casework.SubmitF101(FormStatus.Affirmed, null, DeskTestFeet, out _), "Revision B->A");
                 Require(scene.deniedBay.activeInHierarchy && !scene.refutedBay.activeInHierarchy, "Affirmed activates solid deniedBay");
                 yield return CaptureHospitalFrame("ch01r-f101-affirmed-B", bed4ShotPose, 0f);
 
                 // Valid Refuted with core pair + authentic comparison & context docs (F101 + OBS101A + OBS101B + OBS101C + OBS_SHIFT_LOG)
                 player.Teleport(scene.Pad("AP04"));
                 var richRefutation = PrepareSpatialCh01RefutationSubmission(new[] { ObservationRegistry.Bed2Transfer, ObservationRegistry.ShiftGuide });
-                Apply(casework.SubmitF101(FormStatus.Refuted, richRefutation, player.Feet, out var richEval), "Revision A->C rich evidence");
+                Apply(casework.SubmitF101(FormStatus.Refuted, richRefutation, DeskTestFeet, out var richEval), "Revision A->C rich evidence");
                 Require(richEval.Accepted && scene.refutedBay.activeInHierarchy && !scene.deniedBay.activeInHierarchy &&
                         State.FindObservation(ObservationRegistry.Bed4Traces).stage == ObservationStage.Corroborated &&
                         State.FindObservation(ObservationRegistry.Bed4Card).stage == ObservationStage.Corroborated &&
@@ -2600,7 +2639,7 @@ namespace CTCC
             }
 
             var wtRefutation = PrepareSpatialCh01RefutationSubmission();
-            Apply(casework.SubmitF101(FormStatus.Refuted, wtRefutation, player.Feet, out var wtC), "WT F101 Refuted");
+            Apply(casework.SubmitF101(FormStatus.Refuted, wtRefutation, DeskTestFeet, out var wtC), "WT F101 Refuted");
             Require(wtC.Accepted && GateService.G01(State), "WT F101 C accepted");
 
             // 5) B06: Atomic B->R reconciliation (Placed AS-05B + STAFF/RECEPTION/WARD101 desks + BOARD -> MemoryRef) AND rollback on save fail!
@@ -2851,7 +2890,7 @@ namespace CTCC
             if (State.f101.current != FormStatus.Refuted)
             {
                 var submission = PrepareSpatialCh01RefutationSubmission();
-                yield return WaitForApplied(casework.SubmitF101Async(FormStatus.Refuted, submission, player.Feet), "F101 start revision check");
+                yield return WaitForApplied(casework.SubmitF101Async(FormStatus.Refuted, submission, DeskTestFeet), "F101 start revision check");
             }
             FormStatus first = State.f101.firstDecision;
             int revision = State.f101.revision;
@@ -2886,7 +2925,7 @@ namespace CTCC
             Require(State.sequence == beforeQuestion + 1, "same question is idempotent");
 
             scene.motion.SlowFans(1.5f);
-            yield return WaitForApplied(casework.SubmitF101Async(FormStatus.Unverified, null, player.Feet), "F101 Refuted → Unverified");
+            yield return WaitForApplied(casework.SubmitF101Async(FormStatus.Unverified, null, DeskTestFeet), "F101 Refuted → Unverified");
             RequireF101Presentation(FormStatus.Unverified, true);
             Require(!scene.interactables.curtainPulled && Mathf.Approximately(scene.motion.EffectiveFanSpeed, 0.22f),
                 "Unverified restores the unpulled curtain and leaves the active fan slowdown in progress");
@@ -2922,14 +2961,14 @@ namespace CTCC
                 scene.interactables.curtainPulled, "Failed revision retains the previous snapshot and manual curtain pose");
             RequireF101Presentation(FormStatus.Unverified, true);
 
-            yield return WaitForApplied(casework.SubmitF101Async(FormStatus.Affirmed, null, player.Feet), "F101 Unverified → Affirmed");
+            yield return WaitForApplied(casework.SubmitF101Async(FormStatus.Affirmed, null, DeskTestFeet), "F101 Unverified → Affirmed");
             RequireF101Presentation(FormStatus.Affirmed, true);
             yield return Until(() => Mathf.Approximately(scene.motion.EffectiveFanSpeed, 1.14f), "temporary fan slowdown expires to Affirmed");
             yield return CheckTube(1.08f, "Affirmed");
             Require(State.f101.firstDecision == first && State.f101.revision == revision + 2 && State.f101History.Count == revision + 2,
                 "Each changed F101 decision preserves the first decision and appends one revision");
             long sequence = State.sequence;
-            yield return WaitForApplied(casework.SubmitF101Async(FormStatus.Affirmed, null, player.Feet), "F101 duplicate submission");
+            yield return WaitForApplied(casework.SubmitF101Async(FormStatus.Affirmed, null, DeskTestFeet), "F101 duplicate submission");
             Require(State.sequence == sequence && State.f101.revision == revision + 2, "Unchanged submission writes no save or revision");
 
             scene.motion.SlowFans(7.5f);
@@ -3347,14 +3386,14 @@ namespace CTCC
 
             // CH01-Q05: standing inside Bed 4 alcove during F101 Affirmed partition denies mid-alcove swap and keeps AP04 unobstructed
             player.Teleport(scene.Pad("AP04"));
-            Apply(casework.SubmitF101(FormStatus.Affirmed, null, player.Feet, out _), "CH01-Q05 affirm F101");
+            Apply(casework.SubmitF101(FormStatus.Affirmed, null, DeskTestFeet, out _), "CH01-Q05 affirm F101");
             Vector3 alcovePoint = new(11.30f, 0.02f, 4.20f);
             Require(casework.SwitchIn101(alcovePoint) == CommitResult.PadRequired &&
                 !HospitalScene.Occupied(scene.Pad("AP04").position),
                 "CH01-Q05 Bed 4 alcove swap requires safe pad and AP04 stays clear");
 
             // Preserve Unverified as valid non-failing choice (F101 revision A->B, D=0) and reach CH01-CP04 with depleted battery
-            Apply(casework.SubmitF101(FormStatus.Unverified, null, player.Feet, out var unvEval), "M2F revise to Unverified");
+            Apply(casework.SubmitF101(FormStatus.Unverified, null, DeskTestFeet, out var unvEval), "M2F revise to Unverified");
             Require(unvEval.Accepted && State.f101.current == FormStatus.Unverified &&
                 State.f101.firstDecision == FormStatus.Affirmed && FormService.Distortion(State) == 0,
                 "F101 Unverified preserved as valid zero-distortion revision");
@@ -3693,7 +3732,7 @@ namespace CTCC
                 Apply(casework.Board(player.Feet), "HORROR-EXP T05");
                 player.Teleport(scene.Pad("AP04"));
                 Apply(casework.EnterRoom(player.Feet), "HORROR-EXP T06");
-                Apply(casework.SubmitF101(FormStatus.Affirmed, null, player.Feet, out var evalAff), "HORROR-EXP F101 Affirmed");
+                Apply(casework.SubmitF101(FormStatus.Affirmed, null, DeskTestFeet, out var evalAff), "HORROR-EXP F101 Affirmed");
                 Require(evalAff.Accepted && State.layer == Reality.B && FormService.Distortion(State) >= 1,
                     "HORROR-EXP-Q03 canonical F101 Affirmed yields consistent Layer B D_zone=1 snapshot");
                 bool paFired = horrorDirector.TryTriggerAmbientPaBarkForQA(State);
@@ -3831,15 +3870,15 @@ namespace CTCC
                 Apply(casework.Board(player.Feet), "DESIGN-NARR T05");
                 player.Teleport(scene.Pad("AP04"));
                 Apply(casework.EnterRoom(player.Feet), "DESIGN-NARR T06");
-                Apply(casework.SubmitF101(FormStatus.Affirmed, null, player.Feet, out _), "DESIGN-NARR F101 Affirmed");
+                Apply(casework.SubmitF101(FormStatus.Affirmed, null, DeskTestFeet, out _), "DESIGN-NARR F101 Affirmed");
                 horrorDirector.ResetSession();
                 for (int i = 0; i < 12; i++) horrorDirector.StepDeterministicForQA(0.25f);
                 float unrealityAffirmed = horrorDirector.Unreality01;
 
                 // Revise to Refuted via canonical spatial provenance -> verify Unreality drops meaningfully!
-                Apply(casework.SubmitF101(FormStatus.Unverified, null, player.Feet, out _), "DESIGN-NARR F101 Unverified to restore Bed4");
+                Apply(casework.SubmitF101(FormStatus.Unverified, null, DeskTestFeet, out _), "DESIGN-NARR F101 Unverified to restore Bed4");
                 var refSub = PrepareSpatialCh01RefutationSubmission();
-                Apply(casework.SubmitF101(FormStatus.Refuted, refSub, player.Feet, out var evalRef), "DESIGN-NARR F101 Refuted");
+                Apply(casework.SubmitF101(FormStatus.Refuted, refSub, DeskTestFeet, out var evalRef), "DESIGN-NARR F101 Refuted");
                 Require(evalRef.Accepted && FormService.Distortion(State) == 0, "DESIGN-NARR-Q06 F101 Refuted clears D_zone");
                 horrorDirector.ResetSession();
                 for (int i = 0; i < 12; i++) horrorDirector.StepDeterministicForQA(0.25f);
@@ -4435,7 +4474,7 @@ namespace CTCC
                 Apply(casework.Board(player.Feet), "P2 T05");
                 player.Teleport(scene.Pad("AP04"));
                 Apply(casework.EnterRoom(player.Feet), "P2 T06");
-                Apply(casework.SubmitF101(FormStatus.Affirmed, null, player.Feet, out _), "P2 F101");
+                Apply(casework.SubmitF101(FormStatus.Affirmed, null, DeskTestFeet, out _), "P2 F101");
                 player.Teleport(scene.Pad("AP02"));
                 Apply(casework.AtHub(player.Feet, out _), "P2 B->R");
                 player.Teleport(scene.Pad("AP01"));
@@ -4695,7 +4734,7 @@ namespace CTCC
                 Apply(casework.Board(player.Feet), "P3 T05");
                 player.Teleport(scene.Pad("AP04"));
                 Apply(casework.EnterRoom(player.Feet), "P3 T06");
-                Apply(casework.SubmitF101(FormStatus.Affirmed, null, player.Feet, out _), "P3 F101 Affirmed");
+                Apply(casework.SubmitF101(FormStatus.Affirmed, null, DeskTestFeet, out _), "P3 F101 Affirmed");
                 player.Teleport(scene.Pad("AP02"));
                 Apply(casework.AtHub(player.Feet, out _), "P3 B->R");
                 player.Teleport(scene.Pad("AP01"));
@@ -4996,7 +5035,7 @@ namespace CTCC
         /// DEC-V47-F101-REBIRTH-01 ("Nghi lễ Bàn giao / The Complicity Clipboard") End-to-End Suite (F101-V47-Q01..Q06):
         /// Verifies all 6 redesign pillars on real 3D surfaces &amp; captures 4 crisp 1080p visual evidence frames:
         ///   - Pillar 1: 3/4 Live Ward 101 framing facing Bed 4 + [RMB]/[V] Shoulder Peek lowering.
-        ///   - Pillar 2: Zero A/B/C quiz zones, physical wooden tool tray (1-5), equal-step neutral A/B stamps.
+        ///   - Pillar 2: Zero A/B/C quiz zones, direct tool pickup at the counter, equal-step neutral A/B stamps.
         ///   - Pillar 3: Real paper-to-paper AS-05B clipping, red contradiction bridge + 3D paperclip, 2-slot handwritten
         ///     clinical margin note mapping 1-to-1 to all 5 HypothesisService.F101Claims IDs (0 checkboxes / 0 5-option quiz).
         ///   - Pillar 4: Manual drag/hold cursive signing pausing mid-stroke on release, 0.4s phantom "07:40 · AS-05-00"
@@ -5062,34 +5101,40 @@ namespace CTCC
                     new EvidenceAnnotation(ObservationRegistry.Bed4Traces, F101Annotations.TraceGroup),
                     new Vector3(11.10f, 0.015f, 3.60f)), "V47 spatial Bed4 link");
 
-                // 3) Open live 3/4 Ward 101 F101 clipboard & verify zero quiz zones + live Bed-4 facing!
+                StandAtDesk();
                 an02LargePrint = false;
                 OpenAn02Clipboard3D();
                 player.Eye.transform.SetPositionAndRotation(an02CamTargetPos, an02CamTargetRot);
                 an02Surface.UpdateAnchorForCamera(an02CamTargetPos, an02CamTargetRot);
                 RenderAn02DirectSurface3D();
                 RefreshControls();
-                Require(IsAn02DirectSurfaceActive && An02CurrentMode == An02PresentationMode.Ward101Handheld,
-                    "V47-Q01: F101 v2.0 opens in live 3/4 Ward 101 handheld framing");
-                Require(Vector3.Dot(an02CamTargetRot * Vector3.forward, (Ward101Bed4LookTarget - an02CamTargetPos).normalized) > 0.85f,
-                    "V47-Q01: Camera faces EAST into live Room 101 toward Bed 4 curtain (not flat dead wall!)");
+                Require(IsAn02DirectSurfaceActive && An02CurrentMode == An02PresentationMode.ReceptionCounter,
+                    "V47-Q01: F101 v2.0 opens on the LOC02 counter");
+                Require(Vector3.Dot(an02CamTargetRot * Vector3.forward, Vector3.down) > .85f,
+                    "F101 desk: look down onto the physical counter");
                 Require(!an02Surface.TriggerZoneById("OPT_A") && !an02Surface.TriggerZoneById("OPT_B") && !an02Surface.TriggerZoneById("OPT_C"),
                     "V47-Q02: Zero legacy multiple-choice A/B/C quiz zones on F101 surface");
 
                 // 4) Pillar 3 & 5: Clip real AS-05B, mark 0, bridge red contradiction, fill 2-slot note, write EX01 03:17!
                 Require(an02Surface.TriggerZoneById("TOOL_RED_PENCIL"), "V47 pick Red Audit Pencil");
+                yield return WaitForDesk();
                 Require(an02Surface.TriggerZoneById("MARK_ZERO"), "V47 circle 0 on F101");
                 yield return Until(() => !busy && State.f101Annotations.MarkedHotspot(ObservationRegistry.F101Sheet) == F101Annotations.Zero, "V47 zero marked");
                 Require(an02Surface.TriggerZoneById("CLIP_" + ObservationRegistry.Bed4Card) && An02ClippedDocumentId == ObservationRegistry.Bed4Card,
                     "V47-Q03: Real scanned AS-05B clipped beside F101");
-                Require(an02Surface.TriggerZoneById("LINK_CONTRADICTION") && An02ContradictionBridged,
+                Require(an02Surface.TriggerZoneById("LINK_CONTRADICTION"), "V47 link stroke");
+                yield return WaitForDesk();
+                Require(An02ContradictionBridged,
                     "V47-Q03: Red contradiction arrow + 3D metal paperclip snap F101 <-> AS-05B");
-                Require(an02Surface.TriggerZoneById("NOTE_SCOPE") && an02Surface.TriggerZoneById("NOTE_VERDICT"),
+                Require(an02Surface.TriggerZoneById("NOTE_SCOPE"), "V47 scope");
+                yield return WaitForDesk();
+                Require(an02Surface.TriggerZoneById("NOTE_VERDICT"),
                     "V47-Q03: 2-slot handwritten clinical note set to disciplined claim");
+                yield return WaitForDesk();
                 ex01Digits[0] = 0; ex01Digits[1] = 3; ex01Digits[2] = 1; ex01Digits[3] = 7;
                 SubmitAn02Ex01Timecode();
                 yield return Until(() => !busy && CorroborationService.IsCorroborated(State), "V47-Q05 EX01 graphite 03:17 committed");
-                an02Surface.SetCaptureDemoPose(MinhSigningHandController.ActionMode.HoverPen, 0.5f);
+
                 RenderAn02DirectSurface3D();
                 ui.Hide3DHotspotMarkers();
                 ui.ClearTransientMessages();
@@ -5097,37 +5142,30 @@ namespace CTCC
                 {
                     yield return null;
                     yield return null;
-                    yield return CaptureQaShot("f101-v2-live-ward-audit");
+                    yield return CaptureCounter("f101-v2-counter-audit");
                 }
                 an02Surface.SigningHand?.ReleaseCaptureLock();
 
-                // 5) Pillar 1: Shoulder Peek ([RMB]/[V]) smoothly lowers clipboard revealing live Bed 4 curtain!
+                // 5) Pillar 1: Looking up moves the eye without moving the sheet.
                 an02PeekToggled = true;
                 an02Surface.SetPeekTarget(1f);
-                for (int i = 0; i < 20; i++)
-                {
-                    TickAn02Clipboard3D();
-                    yield return null;
-                }
+                yield return new WaitForSecondsRealtime(.42f);
                 Require(IsAn02ShoulderPeekActive && an02Surface.CurrentPeekBlend > 0.70f,
-                    $"V47-Q01: Shoulder Peek lowers clipboard smoothly (blend={an02Surface.CurrentPeekBlend:F2})");
+                    $"V47-Q01: Look up from the counter (blend={an02Surface.CurrentPeekBlend:F2})");
                 ui.ClearTransientMessages();
                 if (canCapture)
                 {
                     yield return null;
-                    yield return CaptureQaShot("f101-v2-shoulder-peek");
+                    yield return CaptureCounter("f101-v2-shoulder-peek");
                 }
                 an02PeekToggled = false;
                 an02Surface.SetPeekTarget(0f);
-                for (int i = 0; i < 20; i++)
-                {
-                    TickAn02Clipboard3D();
-                    yield return null;
-                }
+                yield return new WaitForSecondsRealtime(.42f);
 
                 // 6) Pillar 4: Branch C AS-05 somatic hand tremor (non-zero in normal motion, 0 in ReducedMotion) + mid-stroke pause!
                 Require(an02Surface.TriggerZoneById("TOOL_STAMP_C") && reportDraft.Decision == FormStatus.Refuted,
                     "V47-Q04: Wooden Stamp C arms Branch C refutation");
+                yield return PickDeskPen();
                 AdvanceManualSignature(0.42f, true);
                 TickAn02AtmosphericEffects(0.05f);
                 Require(An02ManualSignProgress >= 0.40f && !an02SignComplete && !GateService.G01(State),
@@ -5142,11 +5180,12 @@ namespace CTCC
                 // 7) Pillar 4 (Branch A): Switch to Stamp A -> partial sign crosses 0.55 -> triggers 0.4s phantom "07:40 · AS-05-00" bleed -> commit!
                 Require(an02Surface.TriggerZoneById("TOOL_STAMP_A") && reportDraft.Decision == FormStatus.Affirmed,
                     "V47-Q02: Wooden Stamp A arms Branch A");
+                yield return PickDeskPen();
                 AdvanceManualSignature(0.68f, true);
                 Require(An02Phantom0740Triggered && an02Phantom0740Timer > 0.15f,
                     "V47-Q04: Branch A signing triggers fleeting 0.4s phantom '07:40 · AS-05-00' watermark bleed");
                 an02Phantom0740Timer = 0.21f; // Peak visibility of fleeting 07:40 watermark during capture frame!
-                an02Surface.SetCaptureDemoPose(MinhSigningHandController.ActionMode.CursiveSign, 0.68f);
+
                 RenderAn02DirectSurface3D();
                 ui.Hide3DHotspotMarkers();
                 ui.ClearTransientMessages();
@@ -5154,12 +5193,12 @@ namespace CTCC
                 {
                     yield return null;
                     yield return null;
-                    yield return CaptureQaShot("f101-v2-branch-a-phantom0740");
+                    yield return CaptureCounter("f101-v2-branch-a-phantom0740");
                 }
                 an02Surface.SigningHand?.ReleaseCaptureLock();
                 AdvanceManualSignature(0.40f, true);
                 Require(an02SignComplete, "V47-Q04: Completing manual cursive signature arms wooden stamp hold");
-                CompleteManualStampNow();
+                yield return PressDeskStamp();
                 yield return Until(() => !busy && !savingDialogue && !IsAn02Clipboard3DActive && State.f101.revision == 1 && State.f101.firstDecision == FormStatus.Affirmed,
                     "V47-Q04: Branch A stamp commits Revision 1 cleanly with G01 open");
 
@@ -5172,8 +5211,9 @@ namespace CTCC
                 Apply(casework.AtHub(player.Feet, out _), "V47 T10 -> CH02");
                 player.Teleport(scene.Pad("AP04"));
                 Apply(casework.SwitchIn101(player.Feet), "V47 CH02 R->B");
+                StandAtDesk();
                 Form();
-                Require(State.chapter == "CH02" && IsAn02DirectSurfaceActive && An02CurrentMode == An02PresentationMode.Ward101Handheld,
+                Require(State.chapter == "CH02" && IsAn02DirectSurfaceActive && An02CurrentMode == An02PresentationMode.ReceptionCounter,
                     "V47-Q06: CH02 F101 revision uses unified 3D clipboard with Revision 1 ink scar (zero legacy 2D Notebook form)");
                 ExitAn02Clipboard3D(clearDraft: true);
 
@@ -5184,6 +5224,7 @@ namespace CTCC
                     if (!scene.HasZone("LOC09")) yield return scene.LoadZoneAsync(RegionStreamer.Service);
                     yield return null;
                 }
+                player.Teleport(scene.Pad("AP04"));
                 Apply(casework.SwitchIn101(player.Feet), "V47 CH02 B->R");
                 Apply(casework.Observe("LIST", player.Feet, "LOC03"), "V47 LIST");
                 Apply(casework.Observe("SOCKETS", player.Feet, "LOC03"), "V47 SOCKETS");
@@ -5254,16 +5295,16 @@ namespace CTCC
                 {
                     yield return null;
                     yield return null;
-                    yield return CaptureQaShot("f101-v2-ch06-e01b-mirror");
+                    yield return CaptureCounter("f101-v2-ch06-e01b-mirror");
                 }
                 an02Surface.SigningHand?.ReleaseCaptureLock();
                 Require(an02Surface.TriggerZoneById("TOOL_STAMP_B"), "V47-Q06 pick Stamp B in CH06 mirror");
                 AdvanceManualSignature(1.0f, true);
-                CompleteManualStampNow();
+                AdvanceManualStampHold(true, 1f);
                 yield return Until(() => !busy && !savingDialogue && State.f101.current == FormStatus.Unverified && State.f101.firstDecision == FormStatus.Affirmed && State.f101.revision == 2,
                     "V47-Q06: CH06 3D mirror revises F101 A->B preserving immutable firstDecision=Affirmed");
 
-                verification.Add("F101 REBIRTH V47 SUITE PASS: Live 3/4 Ward framing + Shoulder Peek + Wooden Tool Tray (0 A/B/C quiz) + Paper-to-Paper AS-05B red bridge + 2-slot clinical note (5/5 claims) + Manual Sign/Stamp + Phantom 07:40 bleed + AS-05 tremor + EX01 graphite margin + CH02 ink-scar & CH06 E01-B mirror.");
+                verification.Add("F101 REBIRTH V47 SUITE PASS: LOC02 desk + look up + ink pad + loose tools and separate pickups (0 A/B/C quiz) + Paper-to-Paper AS-05B red bridge + 2-slot clinical note (5/5 claims) + Manual Sign/Stamp + Phantom 07:40 bleed + AS-05 tremor + EX01 graphite margin + CH02 ink-scar & CH06 E01-B mirror.");
             }
             finally
             {

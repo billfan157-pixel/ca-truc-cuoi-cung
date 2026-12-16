@@ -22,12 +22,22 @@ namespace CTCC
         private GameObject leftGo;
         private MinhHandRig rightRig;
         private MinhHandRig leftRig;
+        private Mesh leftSleeve, rightSleeve;
 
-        private Vector3 lastLeftWrist;
-        private Quaternion lastLeftRot = Quaternion.identity;
-        private Vector3 lastRightWrist;
-        private Quaternion lastRightRot = Quaternion.identity;
+        private Pose lastLeft, lastRight;
         private bool hasPose;
+        private readonly Quaternion[] leftGrip = new Quaternion[17], rightGrip = new Quaternion[17];
+
+        private static void GripJoints(MinhHandRig rig, Quaternion[] pose, float release, bool capture)
+        {
+            for (int i = 0; i < pose.Length; i++)
+            {
+                Transform joint = i == 0 ? rig.ForearmTwist : i == 1 ? rig.Hand : rig.Chain((i-2)/3)[(i-2)%3];
+                if (joint == null) continue;
+                if (capture) pose[i] = joint.localRotation;
+                else joint.localRotation = Quaternion.Slerp(pose[i], joint.localRotation, release);
+            }
+        }
 
         public bool IsMounted => rightRig != null && rightRig.IsValid && leftRig != null && leftRig.IsValid;
         public bool IsVisible => (rightGo != null && rightGo.activeSelf) || (leftGo != null && leftGo.activeSelf);
@@ -39,6 +49,8 @@ namespace CTCC
 
             rightGo = SpawnHand(rightTemplate, "AN01_MinhRightHand_3D", isLeft: false, out rightRig);
             leftGo = SpawnHand(leftTemplate, "AN01_MinhLeftHand_3D", isLeft: true, out leftRig);
+            MinhSigningHandController.ContinueJacketToElbow(leftGo, leftRig, leftGo.transform.forward, ref leftSleeve, .96f);
+            MinhSigningHandController.ContinueJacketToElbow(rightGo, rightRig, rightGo.transform.forward, ref rightSleeve, .96f);
             SetVisible(false);
         }
 
@@ -83,72 +95,52 @@ namespace CTCC
             if (!IsMounted) return;
             SetVisible(true);
 
-            Vector3 bookUp = (ledgerWorldRot * Vector3.up).normalized;
-            Vector3 bookTop = (ledgerWorldRot * Vector3.left).normalized;
-            Vector3 bookRight = (ledgerWorldRot * Vector3.forward).normalized;
-            Vector3 bookLeft = -bookRight;
+            float timeR = Mathf.Clamp01(reachBlend01 * 1.16f);
+            float timeL = Mathf.Clamp01((reachBlend01 - .14f) / .86f);
+            Place(leftRig, -1, timeL, leftGrip, out lastLeft);
+            Place(rightRig, 1, timeR, rightGrip, out lastRight);
+            hasPose = true;
 
-            // Asymmetric human reach timing: dominant Right hand leads Left hand by ~90ms!
-            float rRaw = Mathf.Clamp01(reachBlend01 * 1.16f);
-            float lRaw = Mathf.Clamp01((reachBlend01 - 0.14f) / 0.86f);
-            float reachR = Mathf.SmoothStep(0f, 1f, rRaw);
-            float reachL = Mathf.SmoothStep(0f, 1f, lRaw);
-
-            // Subtle organic lift-settle arc + chest breathing + subtle reading thumb pressure micro-shift
-            float breath = reducedMotion ? 0f : Mathf.Sin(time * 2.05f) * 0.0024f;
-            float readMicroL = reducedMotion ? 0f : Mathf.Sin(time * 1.18f + 0.6f) * 0.0022f * reachL;
-            float readMicroR = reducedMotion ? 0f : Mathf.Cos(time * 1.32f) * 0.0022f * reachR;
-
-            // Multi-harmonic physiological hand tremor during AS-05 firewall (11 Hz + 17.5 Hz, 0 in ReducedMotion!)
-            float tremAmp = reducedMotion ? 0f : Mathf.Clamp01(tremor01) * 0.0036f;
-            Vector3 leftTrem = new(
-                (Mathf.Sin(time * 34.6f) * 0.65f + Mathf.Sin(time * 54.9f) * 0.35f) * tremAmp,
-                (Mathf.Cos(time * 29.4f) * 0.65f + Mathf.Cos(time * 47.2f) * 0.35f) * tremAmp + breath,
-                Mathf.Sin(time * 24.8f) * tremAmp * 0.6f);
-            Vector3 rightTrem = new(
-                (Mathf.Cos(time * 32.1f) * 0.65f + Mathf.Cos(time * 52.3f) * 0.35f) * tremAmp,
-                (Mathf.Sin(time * 36.2f) * 0.65f + Mathf.Sin(time * 49.8f) * 0.35f) * tremAmp + breath * 0.92f,
-                Mathf.Cos(time * 26.5f) * tremAmp * 0.6f);
-
-            // Natural forearm sweep-in arc from lower-outer sides (with slight scoop underneath book edge!)
-            float scoopL = Mathf.Sin(reachL * Mathf.PI) * 0.022f;
-            float scoopR = Mathf.Sin(reachR * Mathf.PI) * 0.020f;
-            float outL = (1f - reachL) * 0.145f;
-            float downL = (1f - reachL) * 0.175f;
-            float outR = (1f - reachR) * 0.140f;
-            float downR = (1f - reachR) * 0.168f;
-
-            // Left hand (with vintage wristwatch clearly readable along the lower-left edge!) cradles left (-Z) cover
-            Vector3 leftWrist = ledgerCenter
-                + bookLeft * (halfBookWidthZ + 0.056f + outL)
-                - bookTop * (0.090f + downL * 0.44f - readMicroL)
-                - bookUp * (0.026f + downL * 0.56f + scoopL)
-                + leftTrem;
-            Vector3 leftFwd = (bookTop * 0.78f + bookRight * 0.48f + bookUp * (0.16f - (1f - reachL) * 0.10f)).normalized;
-            Vector3 leftUp = (bookUp * 0.64f + bookLeft * 0.74f - bookTop * 0.14f).normalized;
-            Quaternion leftRot = Quaternion.LookRotation(leftFwd, leftUp) * Quaternion.Euler(0f, 180f, 0f);
-
-            // Right hand cradles right (+Z) outer cover edge
-            Vector3 rightWrist = ledgerCenter
-                + bookRight * (halfBookWidthZ + 0.056f + outR)
-                - bookTop * (0.090f + downR * 0.44f - readMicroR)
-                - bookUp * (0.026f + downR * 0.56f + scoopR)
-                + rightTrem;
-            Vector3 rightFwd = (bookTop * 0.78f + bookLeft * 0.48f + bookUp * (0.16f - (1f - reachR) * 0.10f)).normalized;
-            Vector3 rightUp = (bookUp * 0.64f + bookRight * 0.74f - bookTop * 0.14f).normalized;
-            Quaternion rightRot = Quaternion.LookRotation(rightFwd, rightUp) * Quaternion.Euler(0f, 180f, 0f);
-
-            ApplyTransforms(leftWrist, leftRot, rightWrist, rightRot);
-
-            // Smooth finger pre-shape blend: RelaxedLower -> LedgerGrip as hands close around the rigid cover!
-            float pulseL = Mathf.Clamp01(tremor01) * 0.48f + (reducedMotion ? 0f : Mathf.Sin(time * 2.9f + 0.8f) * 0.10f);
-            float pulseR = Mathf.Clamp01(tremor01) * 0.52f + (reducedMotion ? 0f : Mathf.Sin(time * 3.3f) * 0.10f);
-            float twistL = Mathf.Lerp(14f, -8f, reachL) - tremor01 * 5f;
-            float twistR = Mathf.Lerp(-14f, 8f, reachR) + tremor01 * 5f;
-            float stag = reducedMotion ? 0f : time;
-
-            leftRig.ApplyBlendedPose(MinhHandPose.RelaxedLower, MinhHandPose.LedgerGrip, reachL, pulseL, twistL, stag);
-            rightRig.ApplyBlendedPose(MinhHandPose.RelaxedLower, MinhHandPose.LedgerGrip, reachR, pulseR, twistR, stag + 0.45f);
+            void Place(MinhHandRig rig, int side, float phase, Quaternion[] joints, out Pose saved)
+            {
+                Vector3 outward = ledgerWorldRot * Vector3.forward * side;
+                Vector3 up = ledgerWorldRot * Vector3.up;
+                Vector3 top = ledgerWorldRot * Vector3.left;
+                float reach = HandKinematics.Reach(phase);
+                float close = HandKinematics.Reach((phase - .60f) / .4f);
+                float open = HandKinematics.Aperture(phase);
+                float tuck = HandKinematics.Reach(Mathf.InverseLerp(1.165f, 1.214f, ledgerCenter.y));
+                float stress = reducedMotion ? 0 : tremor01 * Mathf.Sin(time * 31.4f + side);
+                var edge = ledgerCenter + outward * halfBookWidthZ - top * .174f;
+                var root = rig.Root;
+                // The ribbon edge sits close to the left mullion. Bring the wrist
+                // inside it until the book is on the player's side of the window.
+                float inside = side < 0 ? 1f - HandKinematics.Reach((ledgerCenter.x - 1.94f) / .27f) : 0;
+                var forward = (top + outward * (.73f * inside - .24f) - up * .27f).normalized;
+                root.SetPositionAndRotation(edge, Quaternion.LookRotation(-forward, outward + up * .12f));
+                rig.ApplyBlendedPose(MinhHandPose.RelaxedLower, MinhHandPose.LedgerGrip, close,
+                    stress * .24f, side * (reach * 11f - 5f), 0, 7f * open);
+                // Grip the side first, slip fingers under once the book leaves the stone.
+                var load = edge + top * .042f + outward * Mathf.Lerp(.008f, -.015f, tuck)
+                    - up * Mathf.Lerp(.003f, .028f, tuck);
+                var approach = (outward * (.025f - inside * .115f) - top * .54f + up * .036f) * (1f - reach) + up * (.040f * open);
+                root.position += load + approach - rig.Pad(1) + (up * .013f + outward * .003f) * close;
+                rig.Contact(1, load, top - up * .32f, close, 72f);
+                var thumbTarget = edge - outward * .016f + up * (.029f - .001f * stress);
+                rig.Contact(0, thumbTarget, up - top * .42f, close, 92f);
+                for (int f = 2; f < 5; ++f)
+                {
+                    var goal = load - top * ((f - 1) * .019f) + outward * ((f - 1) * .003f);
+                    rig.Contact(f, goal, -up + top * .40f, close, 56);
+                }
+                // Forearms share the narrow tray opening. Keep both elbows on the
+                // player's side, below the crossbar and away from the eyeline.
+                var wrist = rig.Hand.position;
+                var guide = new Vector3(wrist.x + .30f, 1.222f, -3.26f + side * .238f);
+                HandKinematics.GuideSleeve(rig, guide - wrist, 52f);
+                saved = new Pose(root.position, root.rotation);
+                GripJoints(rig, joints, 0, true);
+            }
         }
 
         /// <summary>
@@ -170,8 +162,8 @@ namespace CTCC
 
             float tRaw = Mathf.Clamp01(transitionFromPrevious01);
             // Asymmetric lunge & palm slap: Right hand hits ceramic ~55ms BEFORE Left hand!
-            float tR = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(tRaw / 0.78f));
-            float tL = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((tRaw - 0.10f) / 0.84f));
+            float tR = HandKinematics.Reach(tRaw / 0.78f);
+            float tL = HandKinematics.Reach((tRaw - 0.10f) / 0.84f);
 
             // Critically damped palm-heel compression & rebound right at counter contact!
             float RecoilOffset(float u)
@@ -212,15 +204,11 @@ namespace CTCC
             Vector3 rightUp = new Vector3(0.48f, 0.85f, 0.18f).normalized;
             Quaternion rightTargetRot = Quaternion.LookRotation(rightFwd, rightUp) * Quaternion.Euler(0f, 180f, 0f);
 
-            Vector3 lw = hasPose && tL < 0.999f ? Vector3.Lerp(lastLeftWrist, leftTargetWrist, tL) : leftTargetWrist;
-            Quaternion lr = hasPose && tL < 0.999f ? Quaternion.Slerp(lastLeftRot, leftTargetRot, tL) : leftTargetRot;
-            Vector3 rw = hasPose && tR < 0.999f ? Vector3.Lerp(lastRightWrist, rightTargetWrist, tR) : rightTargetWrist;
-            Quaternion rr = hasPose && tR < 0.999f ? Quaternion.Slerp(lastRightRot, rightTargetRot, tR) : rightTargetRot;
-
-            if (tRaw >= 0.999f)
-                ApplyTransforms(lw, lr, rw, rr);
-            else
-                ApplyTransformsNoRecord(lw, lr, rw, rr);
+            ApplyTransformsNoRecord(
+                hasPose ? Vector3.Lerp(lastLeft.position, leftTargetWrist, tL) : leftTargetWrist,
+                hasPose ? Quaternion.Slerp(lastLeft.rotation, leftTargetRot, tL) : leftTargetRot,
+                hasPose ? Vector3.Lerp(lastRight.position, rightTargetWrist, tR) : rightTargetWrist,
+                hasPose ? Quaternion.Slerp(lastRight.rotation, rightTargetRot, tR) : rightTargetRot);
 
             // Mid-air vertigo release finger splay (peaks at t ~ 0.35 as Minh lets go of the falling ledger!)
             float releaseSplayL = tL < 0.85f ? Mathf.Sin(Mathf.Clamp01(tL / 0.85f) * Mathf.PI) * 6.5f : 0f;
@@ -233,7 +221,14 @@ namespace CTCC
             float stag = reducedMotion ? 0f : time;
 
             leftRig.ApplyBlendedPose(MinhHandPose.LedgerGrip, MinhHandPose.CounterBrace, tL, flexL, twistL, stag, releaseSplayL);
-            rightRig.ApplyBlendedPose(MinhHandPose.LedgerGrip, MinhHandPose.CounterBrace, tR, flexR, twistR, stag + 0.35f, releaseSplayR);
+            rightRig.ApplyBlendedPose(MinhHandPose.LedgerGrip, MinhHandPose.CounterBrace, tR, flexR, twistR, reducedMotion ? 0 : stag + 0.35f, releaseSplayR);
+            if (hasPose)
+            {
+                GripJoints(leftRig, leftGrip, tL, false);
+                GripJoints(rightRig, rightGrip, tR, false);
+            }
+            Brace(leftRig, leftPalmWorld, tL);
+            Brace(rightRig, rightPalmWorld, tR);
         }
 
         /// <summary>
@@ -258,8 +253,8 @@ namespace CTCC
             float peelL = Mathf.Sin(kL * Mathf.PI) * 0.014f;
             float peelR = Mathf.Sin(kR * Mathf.PI) * 0.016f;
 
-            Vector3 lw = leftPalmWorld + new Vector3(0.056f + 0.16f * kL, 0.040f + peelL - 0.34f * kL, -0.014f - 0.055f * kL);
-            Vector3 rw = rightPalmWorld + new Vector3(0.052f + 0.16f * kR, 0.041f + peelR - 0.34f * kR, 0.016f + 0.055f * kR);
+            Vector3 lw = leftPalmWorld + new Vector3(.056f + .31f * kL, .040f + peelL - .34f * HandKinematics.Reach((kL - .62f) / .38f), -.014f - .055f * kL);
+            Vector3 rw = rightPalmWorld + new Vector3(.052f + .31f * kR, .041f + peelR - .34f * HandKinematics.Reach((kR - .62f) / .38f), .016f + .055f * kR);
 
             Vector3 leftFwd = Vector3.Lerp(new Vector3(-0.82f, -0.54f, 0.19f), new Vector3(-0.45f, -0.88f, 0.14f), kL).normalized;
             Vector3 leftUp = new Vector3(0.48f, 0.85f, -0.18f).normalized;
@@ -269,19 +264,21 @@ namespace CTCC
             Vector3 rightUp = new Vector3(0.48f, 0.85f, 0.18f).normalized;
             Quaternion rr = Quaternion.LookRotation(rightFwd, rightUp) * Quaternion.Euler(0f, 180f, 0f);
 
-            ApplyTransforms(lw, lr, rw, rr);
+            ApplyTransformsNoRecord(lw, lr, rw, rr);
             leftRig.ApplyBlendedPose(MinhHandPose.CounterBrace, MinhHandPose.RelaxedLower, kL, 0f, Mathf.Lerp(11f, -4f, kL), 0f);
             rightRig.ApplyBlendedPose(MinhHandPose.CounterBrace, MinhHandPose.RelaxedLower, kR, 0f, Mathf.Lerp(-11f, 4f, kR), 0f);
+            Brace(leftRig, leftPalmWorld, 1 - kL);
+            Brace(rightRig, rightPalmWorld, 1 - kR);
         }
 
-        private void ApplyTransforms(Vector3 lw, Quaternion lr, Vector3 rw, Quaternion rr)
+        private static void Brace(MinhHandRig rig, Vector3 palm, float blend)
         {
-            ApplyTransformsNoRecord(lw, lr, rw, rr);
-            lastLeftWrist = lw;
-            lastLeftRot = lr;
-            lastRightWrist = rw;
-            lastRightRot = rr;
-            hasPose = true;
+            float settle = HandKinematics.Reach((blend - .64f) / .36f);
+            if (settle <= 0) return;
+            rig.Root.position -= Vector3.up * (.005f * settle);
+            rig.Plant(palm + Vector3.up * .0018f, Vector3.up, settle);
+            var side = rig.IsLeftHand ? Vector3.back : Vector3.forward;
+            HandKinematics.Forearm(rig, palm + new Vector3(.39f, .27f, 0), side - Vector3.up, 14f * settle);
         }
 
         private void ApplyTransformsNoRecord(Vector3 lw, Quaternion lr, Vector3 rw, Quaternion rr)
@@ -292,6 +289,9 @@ namespace CTCC
 
         public void Release()
         {
+            if (leftSleeve) Destroy(leftSleeve);
+            if (rightSleeve) Destroy(rightSleeve);
+            leftSleeve = rightSleeve = null;
             if (rightGo != null) { Destroy(rightGo); rightGo = null; }
             if (leftGo != null) { Destroy(leftGo); leftGo = null; }
             rightRig = null;

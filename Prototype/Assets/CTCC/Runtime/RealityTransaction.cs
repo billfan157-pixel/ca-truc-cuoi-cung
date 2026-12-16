@@ -242,16 +242,17 @@ namespace CTCC
         }
 
         internal const string ReceptionDesk = "AN01";
+        internal const string SigningDesk = "F101_DESK";
         internal const string WardClipboard = "AN02";
 
         internal bool AtRequiredPlace(Vector3 feet, string id)
         {
-            if (id is not (ReceptionDesk or WardClipboard)) return OnPad(feet, id);
+            if (id is not (ReceptionDesk or WardClipboard or SigningDesk)) return OnPad(feet, id);
             return scene.CanReachWorkSurface(feet, id);
         }
 
         private static bool CheckpointClear(string workArea, Vector3 position) =>
-            workArea is not (ReceptionDesk or WardClipboard) ||
+            workArea is not (ReceptionDesk or WardClipboard or SigningDesk) ||
             !HospitalScene.Occupied(position) &&
                 UnityEngine.AI.NavMesh.SamplePosition(position, out _, .36f, UnityEngine.AI.NavMesh.AllAreas);
 

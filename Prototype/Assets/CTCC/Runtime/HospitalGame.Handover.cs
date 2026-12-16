@@ -76,7 +76,7 @@ namespace CTCC
             if (route == Route.None || !Application.isFocused || player.ExternalCameraControl ||
                 scene.interactables?.IsDragging == true || F101SignaturePlaying) return;
             bool recall = keys.gKey.wasPressedThisFrame;
-            bool byLedger = route is Route.Lobby or Route.Report or Route.Return && AtCounter(feet);
+            bool byLedger = route is Route.Lobby or Route.Ward or Route.Report or Route.Return && AtCounter(feet);
             if (byLedger && !approachedLedger)
             {
                 approachedLedger = true;
@@ -87,7 +87,7 @@ namespace CTCC
                 approachedGate = true;
                 reminderPending = true;
             }
-            if (byLedger && ui.CanPointToLedger) ui.PointToLedger(player.Eye, scene.ReceptionLedger);
+            if (byLedger && route != Route.Ward && ui.CanPointToLedger) ui.PointToLedger(player.Eye, scene.ReceptionLedger);
             if (!recall && !reminderPending) return;
             if (!recall && (ui.RouteObscured || voice?.IsSpeaking == true || ui.IsReadingThought)) return;
             if (recall) routeRecalls++;
@@ -118,14 +118,14 @@ namespace CTCC
                 case Route.Door:
                     return "Theo hành lang tới cửa 101 bên phải. Lan muốn biết có ai còn chờ bàn giao.";
                 case Route.Ward:
-                    return WardLead();
+                    return counter ? $"[{UseKey}] Ký phiếu ở đầu quầy bên phải ô kính, cạnh hộp mực đỏ." : WardLead();
                 case Route.Report:
                     if (counter)
                         return HandoverReview.Choice(State) == null
                             ? $"Ghế Lan trống. Nhìn xuống sổ trực. [{UseKey}] Gấp sổ   ·   [R] Xem lại ca vừa ký."
                             : $"Đã giữ lại một câu hỏi. [{UseKey}] Gấp cuốn sổ dưới ô kính để kết ca.";
                     return (State.f101.firstDecision != State.f101.current ? "Phiếu đã sửa. " : "")
-                        + HandoverReview.Decision(State.f101.current) + " Về quầy dưới đồng hồ báo lại cho Lan.";
+                        + HandoverReview.Decision(State.f101.current) + " Đến chỗ Lan ngồi, cạnh sổ trực dưới đồng hồ.";
                 case Route.Gate:
                     return feet.z < -17f ? $"[{UseKey}] Thử kéo cánh cổng cạnh hộp thư."
                         : $"Phiếu đã biến mất. Qua sân thử cổng phụ cạnh hộp thư. [{(Options.alternateBindings ? "L" : "F")}] Đèn pin.";
@@ -147,20 +147,20 @@ namespace CTCC
         {
             bool traces = Examined101(Bed4Traces), card = Examined101(Bed4Card);
             if (State.f101Annotations.HasLink)
-                return "Đã đối chứng tại chỗ. Về bảng kẹp cạnh cửa để xem lại dòng tổng và quyết định ký.";
+                return "Đã đối chứng tại chỗ. Về quầy trực để xem lại dòng tổng và quyết định ký.";
             if (card && traces && CanSpatialLinkBed4())
-                return "Hai dấu vết có cùng một chỗ? Nhìn chăn hoặc dép rồi dùng [Q] để đối chứng.";
+                return "Hai dấu vết có cùng một chỗ? Nhìn chăn hoặc dép rồi dùng [Q] để đối chứng. Ký ở quầy.";
             if (card && traces)
-                return "Xem kỹ ô ký nhận trên thẻ. Có thể đánh dấu trên giấy hoặc xử lý phiếu tại cửa.";
-            if (card) return "Tấm thẻ rời thuộc chỗ nào? Kiểm phía sau rèm hoặc so lại thẻ bằng [R].";
-            if (traces) return "Có dấu người từng nằm. Thử tìm thẻ của chỗ này trên giá gần rèm.";
+                return "Xem kỹ ô ký nhận trên thẻ. Có thể đánh dấu trên giấy hoặc về quầy trực ký phiếu.";
+            if (card) return "Tấm thẻ rời thuộc chỗ nào? Kiểm sau rèm, dùng [R] so thẻ hoặc về quầy ký.";
+            if (traces) return "Có dấu người từng nằm. Tìm thẻ trên giá gần rèm hoặc về quầy ký.";
             if (State.Happened(HandoverReview.Compared(Bed2Transfer)) && !Examined101(Bed3Meds))
-                return "Một người đã chuyển đi. Còn giường bên cạnh? Xem ngăn tủ hoặc về bảng kẹp.";
+                return "Một người đã chuyển đi. Còn giường bên cạnh? Xem ngăn tủ hoặc về quầy ký.";
             if (Examined101(Bed2Transfer) || Examined101(Bed3Meds))
-                return "[R] So tờ vừa đọc với bảng kê. Còn chỗ nào khuất sau rèm? Có thể ký ở cửa.";
+                return "[R] So tờ vừa đọc với bảng kê. Còn chỗ nào khuất sau rèm? Có thể ký tại quầy.";
             if (Examined101(WardOverflowNotice))
-                return "Nếu có kê thêm giường, thẻ sẽ để ở đâu? Có thể kiểm cuối phòng hoặc ký ở cửa.";
-            return "Giường trống đã đủ để ký? Xem một phiếu ở chân giường hoặc ký ngay tại bảng kẹp cạnh cửa.";
+                return "Nếu có kê thêm giường, thẻ sẽ để ở đâu? Có thể kiểm cuối phòng hoặc ký tại quầy.";
+            return "Giường trống đã đủ để ký? Xem một phiếu ở chân giường hoặc về quầy trực ký ngay.";
         }
 
         private bool IsReviewDesk(SceneTarget t) => t != null && (t.id == "AN01" || t.id == "LAN_EMPTY_DESK") &&
@@ -179,7 +179,7 @@ namespace CTCC
                     : route == Route.Report ? $"[{UseKey}] Gấp sổ bàn giao   ·   [R] Xem lại ca"
                     : $"[{UseKey}] Giở lại sổ trực   ·   [R] Lần theo vết mực";
             if (IsReviewPaper(target))
-                return target.id == "F101" ? $"[{UseKey}] Xử lý phiếu   ·   [R] So hồ sơ đã đọc"
+                return target.id == "F101" ? $"[{UseKey}] Xem bảng kê   ·   [R] So hồ sơ đã đọc"
                     : $"[{UseKey}] Đọc lại   ·   [R] So với bảng kê";
             return target.id switch
             {

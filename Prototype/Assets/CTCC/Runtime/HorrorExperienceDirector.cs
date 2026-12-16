@@ -1029,8 +1029,7 @@ namespace CTCC
                 : new Vector3(4.0f, 2.75f, 3.2f);
             audioBus?.PulseAmbienceDip(2.2f, 0.56f);
             audioBus?.From("paStatic", paPos, 0.42f);
-            string dir = audioBus?.DirectionTo(paPos) ?? "hành lang";
-            captionCallback?.Invoke($"[Loa hành lang · {dir}] “{copy}”", 5.2f, false);
+            captionCallback?.Invoke($"Loa hành lang · “{copy}”", 5.2f, false);
             NotifyParanoiaPulse(0.32f);
             return true;
         }

@@ -38,6 +38,7 @@ Material:
     m_Ints: []
     m_Floats:
     - _BumpScale: 0.98
+    - _CreaseOcclusion: 0
     - _OcclusionStrength: 0.78
     - _SheenIntensity: 0.28
     - _SheenRoughness: 0.56

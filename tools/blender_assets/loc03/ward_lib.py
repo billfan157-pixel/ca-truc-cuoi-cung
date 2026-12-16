@@ -213,25 +213,37 @@ def simulate_cloth_drape(
 # --------------------------------------------------------------------------------------
 
 def _k_ward_bed_enamel(b, A, P, gv, rnd, edge, cav):
-    """1987 Vietnamese hospital sage-mint enameled tubular steel bed frame (reads clearly against dark dado!)."""
+    """1987 Vietnamese hospital sage-mint enameled tubular steel bed frame (calibrated satin-matte paint, zero plastic glare!)."""
     return H._k_paint(
         b, A, P, gv, rnd, edge, cav,
-        col_b=H.srgb(0.41, 0.56, 0.49),
-        col_r=H.srgb(0.28, 0.38, 0.34),
-        rough_b=0.30, rough_r=0.56,
+        col_b=H.srgb(0.38, 0.52, 0.46),
+        col_r=H.srgb(0.26, 0.36, 0.32),
+        rough_b=0.46, rough_r=0.66,
         primer=H.srgb(0.48, 0.49, 0.46),
         rust=H.srgb(0.30, 0.16, 0.09),
         metal_sheet=True,
     )
 
 
+def _k_cast_iron_base(b, A, P, gv, rnd, edge, cav):
+    """Weighted matte hammer-tone cast-iron base for chart stanchions & IV hubs (kills grazing dome glare completely!)."""
+    pebble = b.noise(P, 260.0, 3, 0.62)
+    base = b.mix(H.srgb(0.24, 0.34, 0.30), H.srgb(0.17, 0.23, 0.21), A)
+    base = b.mix(base, b.vmath("SCALE", base, 0.82, out="Vector"), b.math("MULTIPLY", b.mapr(pebble, 0.35, 0.70), 0.35))
+    scuff = b.math("MULTIPLY", edge, b.mapr(b.noise(P, 32.0, 3), 0.42, 0.68))
+    base = b.mix(base, H.srgb(0.42, 0.44, 0.42), b.math("MULTIPLY", scuff, b.math("ADD", 0.22, b.math("MULTIPLY", A, 0.40))))
+    base = b.mix(base, H.srgb(0.08, 0.09, 0.08), b.math("MULTIPLY", cav, 0.45))
+    rough = b.math("ADD", b.mixf(0.62, 0.78, A), H._rough_noise(b, P, 24.0, 0.10))
+    return base, rough, 0.0, b.math("MULTIPLY", pebble, 0.32), 0.20
+
+
 def _k_cab_cream_mint(b, A, P, gv, rnd, edge, cav):
-    """1987 Vietnamese pale mint-cream enameled hospital steel cabinet (clean, realistic subtle corner wear, NO red splats!)."""
+    """1987 Vietnamese pale mint-cream enameled hospital steel cabinet (matte-satin painted steel, clear separation from chrome!)."""
     return H._k_paint(
         b, A, P, gv, rnd, edge, cav,
-        col_b=H.srgb(0.66, 0.73, 0.67),
-        col_r=H.srgb(0.45, 0.50, 0.46),
-        rough_b=0.30, rough_r=0.56,
+        col_b=H.srgb(0.62, 0.69, 0.63),
+        col_r=H.srgb(0.42, 0.47, 0.43),
+        rough_b=0.46, rough_r=0.66,
         primer=H.srgb(0.50, 0.52, 0.48),
         rust=H.srgb(0.28, 0.16, 0.10),
         metal_sheet=True,
@@ -252,10 +264,10 @@ def _k_window_green(b, A, P, gv, rnd, edge, cav):
 
 
 def _k_satin_inox(b, A, P, gv, rnd, edge, cav):
-    """Bright brushed hospital stainless steel (gleams cleanly under indoor URP reflection probes!)."""
+    """True brushed 304 hospital stainless/chrome (unmistakably metallic 0.92 vs dielectric painted enamel!)."""
     base, rough, _, h0, _ = H._k_steel(b, A, P, gv, rnd, edge, cav, tone=H.srgb(0.84, 0.86, 0.85))
-    metal = b.mixf(0.62, 0.50, A)
-    rough = b.mixf(0.26, 0.44, A)
+    metal = b.mixf(0.92, 0.76, A)
+    rough = b.mixf(0.32, 0.48, A)
     return base, rough, metal, h0, 0.10
 
 
@@ -318,40 +330,47 @@ def _k_mattress_ticking(b, A, P, gv, rnd, edge, cav):
 
 
 def _k_curtain_ward(b, A, P, gv, rnd, edge, cav):
-    """Institutional hospital privacy curtain with upper ventilation mesh band (Z > -0.40m) + lower pleated fabric."""
+    """Institutional hospital privacy curtain with reinforced header tape (Z > -0.055m),
+    crisp fine ventilation mesh band (Z in [-0.36..-0.055m]), stitched seam, and matte pleated cotton."""
     z = b.sep(P)[2]
-    # Curtain drops from Z=0 down to Z=-1.92m -> upper mesh band spans Z in [-0.36..-0.05]
-    in_mesh = b.math("MULTIPLY", b.mapr(z, -0.37, -0.34), b.mapr(z, -0.04, -0.07))
-    # Open-weave mesh grid pattern in upper header band
-    mx = b.mapr(b.wave(P, 95.0, "BANDS", "X", profile="SIN"), 0.35, 0.65)
-    mz = b.mapr(b.wave(P, 95.0, "BANDS", "Z", profile="SIN"), 0.35, 0.65)
+    # Reinforced woven cotton grommet header band at top edge (Z > -0.052m)
+    in_header = b.mapr(z, -0.056, -0.044)
+    # Double-stitched seam band separating mesh from body (Z around -0.36m)
+    in_seam = b.math("MULTIPLY", b.mapr(z, -0.382, -0.370), b.mapr(z, -0.342, -0.354))
+    # Open-weave ventilation mesh grid calibrated cleanly for 2048px atlas (crisp holes, zero blocky stripes!)
+    in_mesh = b.math("MULTIPLY", b.mapr(z, -0.354, -0.344), b.mapr(z, -0.048, -0.060))
+    mx = b.mapr(b.wave(P, 175.0, "BANDS", "X", profile="SIN"), 0.28, 0.68)
+    mz = b.mapr(b.wave(P, 175.0, "BANDS", "Z", profile="SIN"), 0.28, 0.68)
     mesh_hole = b.math("MULTIPLY", mx, mz)
-    # Irregular slubs avoid directional ribbing after the cloth is baked and
-    # viewed obliquely. The cloth-simmed folds provide its main relief.
-    warp = b.noise(b.vmath("MULTIPLY", P, (4.0, 1.0, 0.30), out="Vector"), 115.0, 2)
-    weft = b.noise(b.vmath("MULTIPLY", P, (0.30, 1.0, 4.0), out="Vector"), 105.0, 2)
+    # Fine woven cotton slub texture
+    warp = b.noise(b.vmath("MULTIPLY", P, (3.6, 1.0, 0.30), out="Vector"), 125.0, 2)
+    weft = b.noise(b.vmath("MULTIPLY", P, (0.30, 1.0, 3.6), out="Vector"), 115.0, 2)
     weave = b.mixf(warp, weft, 0.5)
-    slubs = b.mapr(b.noise(P, 16.0, 3), 0.35, 0.73)
+    slubs = b.mapr(b.noise(P, 18.0, 3), 0.36, 0.72)
 
-    col_b = H.srgb(0.54, 0.68, 0.60)
-    col_r = H.srgb(0.32, 0.40, 0.35)
+    col_b = H.srgb(0.49, 0.63, 0.56)
+    col_r = H.srgb(0.31, 0.39, 0.34)
     base = b.mix(col_b, col_r, A)
-    base = b.mix(base, b.vmath("SCALE", base, 0.82, out="Vector"), b.math("MULTIPLY", slubs, 0.37))
+    base = b.mix(base, b.vmath("SCALE", base, 0.86, out="Vector"), b.math("MULTIPLY", slubs, 0.32))
 
-    # Mesh header is slightly lighter cream-sage weave with dark mesh openings
-    mesh_col = b.mix(H.srgb(0.70, 0.76, 0.70), H.srgb(0.45, 0.49, 0.44), A)
-    mesh_col = b.mix(mesh_col, H.srgb(0.14, 0.18, 0.16), b.math("MULTIPLY", mesh_hole, 0.78))
+    # Mesh band: crisp open-weave sage-cream netting with fine dark apertures
+    mesh_col = b.mix(H.srgb(0.64, 0.70, 0.65), H.srgb(0.42, 0.46, 0.42), A)
+    mesh_col = b.mix(mesh_col, H.srgb(0.14, 0.17, 0.15), b.math("MULTIPLY", mesh_hole, 0.72))
     base = b.mix(base, mesh_col, in_mesh)
 
-    # Bottom hem damp & dust accumulation in R
-    grime_patches = b.mapr(b.noise(P, 4.6, 3), 0.33, 0.66)
-    hem_grime = b.math("MULTIPLY", b.math("MULTIPLY", b.mapr(z, -1.42, -1.92), grime_patches),
-                       b.math("ADD", 0.15, b.math("MULTIPLY", A, 0.69)))
-    base = b.mix(base, H.srgb(0.16, 0.19, 0.16), b.math("MULTIPLY", hem_grime, 0.65))
-    base = b.mix(base, H.srgb(0.10, 0.13, 0.11), b.math("MULTIPLY", cav, 0.32))
-    height = b.mixf(b.math("MULTIPLY", weave, 0.38), b.math("SUBTRACT", 0.5, mesh_hole), in_mesh)
-    roughness = b.math("ADD", b.mixf(0.81, 0.90, A), b.math("MULTIPLY", b.math("SUBTRACT", slubs, 0.5), 0.12))
-    return base, roughness, 0.0, height, 0.14
+    # Reinforced header tape & double-stitched seam band
+    tape_col = b.mix(H.srgb(0.58, 0.66, 0.60), H.srgb(0.36, 0.42, 0.38), A)
+    base = b.mix(base, tape_col, b.math("MAXIMUM", in_header, in_seam))
+
+    # Bottom hem damp & dust accumulation in R + subtle pull-edge hand-touch wear around Z in [-1.10..-0.65]
+    grime_patches = b.mapr(b.noise(P, 4.6, 3), 0.34, 0.66)
+    hem_grime = b.math("MULTIPLY", b.math("MULTIPLY", b.mapr(z, -1.48, -1.92), grime_patches),
+                       b.math("ADD", 0.14, b.math("MULTIPLY", A, 0.62)))
+    base = b.mix(base, H.srgb(0.17, 0.20, 0.17), b.math("MULTIPLY", hem_grime, 0.58))
+    base = b.mix(base, H.srgb(0.10, 0.13, 0.11), b.math("MULTIPLY", cav, 0.30))
+    height = b.mixf(b.math("MULTIPLY", weave, 0.34), b.math("SUBTRACT", 0.5, mesh_hole), in_mesh)
+    roughness = b.math("ADD", b.mixf(0.88, 0.95, A), b.math("MULTIPLY", b.math("SUBTRACT", slubs, 0.5), 0.08))
+    return base, roughness, 0.0, height, 0.12
 
 
 def _k_ceramic_tile_white(b, A, P, gv, rnd, edge, cav):
@@ -459,6 +478,7 @@ def _k_copper_rust(b, A, P, gv, rnd, edge, cav):
 def register_ward_kinds():
     H.KINDS.update({
         "bed_enamel_green": _k_ward_bed_enamel,
+        "cast_iron_base":   _k_cast_iron_base,
         "cab_cream_mint":   _k_cab_cream_mint,
         "window_green":     _k_window_green,
         "satin_inox":       _k_satin_inox,

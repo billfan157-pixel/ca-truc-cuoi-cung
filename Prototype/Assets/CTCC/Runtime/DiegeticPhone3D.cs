@@ -62,8 +62,8 @@ namespace CTCC
         // and curl cleanly around the OUTER left edge (0mm LCD/bezel overlap!), thumb rests on the right keypad bezel.
         public static Vector3 PalmTarget = new(0.044f, -0.039f, 0.031f);
         public static Vector3 PalmTilt = new(-4f, 14f, 62f);
-        public static float HandMountScale = 0.78f;
-        public static Vector3 ThumbRestLocal = new(0.015f, -0.025f, -0.015f);
+        public static float HandMountScale = .84f;
+        public static Vector3 ThumbRestLocal = new(.019f, -.025f, -.019f);
 
         private Camera eye;
         private EnvironmentalAudio audioBus;
@@ -142,6 +142,8 @@ namespace CTCC
         private Vector2 pointerNorm, pointerNormVel;
         private float nudgeZ, nudgeZVel, nudgePitch, nudgePitchVel;
         private Vector3 thumbTargetLocal = ThumbRestLocal, thumbTargetVel;
+        private Vector3 neutralHandPosition;
+        private Quaternion neutralHandRotation;
         private float thumbWeight;
         private float lowerFromPose = 1f;
 
@@ -748,8 +750,8 @@ namespace CTCC
             Quaternion frameTarget = Quaternion.LookRotation(Vector3.up, Vector3.back);
             Quaternion q = frameTarget * Quaternion.Inverse(frameLocal);
             Vector3 palmCentre = (wrist + (L(r.Index[0]) + L(r.Middle[0]) + L(r.Ring[0]) + L(r.Pinky[0])) * 0.25f) * 0.5f;
-            handInst.transform.localRotation = q;
-            handInst.transform.localPosition = -(q * palmCentre);
+            neutralHandRotation = handInst.transform.localRotation = q;
+            neutralHandPosition = handInst.transform.localPosition = -(q * palmCentre);
         }
 
         private enum KeyGlyphKind { Up, Down, Ok, Dash, Call, End, Back }
@@ -1374,7 +1376,7 @@ namespace CTCC
             {
                 var col = keyOrder[i];
                 if (col == null || !keyButtons.TryGetValue(col, out var info)) continue;
-                float depressed = pressTimers.TryGetValue(info.Kind, out float t) ? Mathf.Clamp01(t / 0.14f) : 0f;
+                float depressed = pressTimers.TryGetValue(info.Kind, out float t) ? KeyTravel(t) : 0;
                 // Push inward along local key press axis (toward phone interior)
                 if (info.Tf != null) info.Tf.localPosition = info.RestPos + info.InwardDir * (depressed * 0.0014f);
                 float glowTarget = depressed > 0f ? 1f : (hoveredKey == info.Kind ? 0.65f : 0.16f);
@@ -1534,34 +1536,69 @@ namespace CTCC
             UpdateHand(dt);
         }
 
+        private static float KeyTravel(float remaining)
+        {
+            float u = 1f - remaining / .14f;
+            return HandKinematics.Reach(u / .44f) * (1f - HandKinematics.Reach((u - .64f) / .36f));
+        }
+
         private void UpdateHand(float dt)
         {
             if (handRig == null) return;
-            float press = pressTimers.TryGetValue(lastPressed, out float t) ? Mathf.Clamp01(t / 0.14f) : 0f;
-            float stagger = reducedMotion ? 0f : clock * 0.9f + 0.2f;
-            handRig.ApplyPose(MinhHandPose.PhoneHold, press, 0f, stagger);
+            bool pressing = pressTimers.TryGetValue(lastPressed, out float remaining);
+            float press = pressing ? KeyTravel(remaining) : 0f;
+
 
             Vector3 desired = ThumbRestLocal;
-            float weight = 0.68f;
-            PhoneButtonKind focus = press > 0f ? lastPressed : hoveredKey;
+            PhoneButtonKind focus = pressing ? lastPressed : hoveredKey;
             if (focus != PhoneButtonKind.None)
             {
                 foreach (var kv in keyButtons)
                 {
-                    if (kv.Value.Kind != focus || kv.Key == null || phoneInst == null) continue;
-                    Vector3 c = holder.InverseTransformPoint(kv.Key.bounds.center);
-                    float standoff = Mathf.Lerp(-0.0072f, -0.0026f, press);
-                    desired = new Vector3(c.x, c.y, c.z + standoff);
-                    weight = 0.95f;
+                    if (kv.Value.Kind != focus || kv.Key is not BoxCollider key || phoneInst == null) continue;
+                    // The current key transform already contains its travel. Physics bounds
+                    // can still refer to the previous pose until the next simulation tick.
+                    var c = holder.InverseTransformPoint(key.transform.TransformPoint(key.center));
+                    desired = c + Vector3.back * Mathf.Lerp(.016f, .0108f, press);
                     break;
                 }
             }
-            float h = Mathf.Max(dt, 0.0001f);
-            float smoothT = press > 0f ? 0.032f : 0.072f;
-            thumbTargetLocal = Vector3.SmoothDamp(thumbTargetLocal, desired, ref thumbTargetVel, smoothT, Mathf.Infinity, h);
-            thumbWeight = Mathf.MoveTowards(thumbWeight, weight, h * 5.2f);
-            handRig.ReachThumb(holder.TransformPoint(thumbTargetLocal), thumbWeight);
+            float h = Mathf.Max(dt, .0001f);
+            thumbTargetLocal = Vector3.SmoothDamp(thumbTargetLocal, desired, ref thumbTargetVel,
+                pressing ? .019f : .060f, Mathf.Infinity, h);
+            thumbWeight = Mathf.MoveTowards(thumbWeight, 1, h * 8f);
+            // Shift the cradle slightly for the far column instead of stretching the thumb.
+            // The thumb base sweeps around the corner for the left column. Roll
+            // the palm first, then solve the pads so the middle joint clears the keys.
+            float far = HandKinematics.Reach(Mathf.InverseLerp(0, -.016f, thumbTargetLocal.x));
+            handInst.transform.SetLocalPositionAndRotation(neutralHandPosition, neutralHandRotation);
+            handInst.transform.rotation = Quaternion.AngleAxis(20 + 6 * far, holder.up) * handInst.transform.rotation;
+            handRig.ApplyPose(MinhHandPose.PhoneHold, press, 0, 0);
+            var basePoint = holder.TransformPoint(.055f + .0032f * far, -.013f, .009f - .010f * far);
+            handInst.transform.position += basePoint - handRig.Thumb[0].position;
+            // Roll around the back and left edge. Keep the weight on the same
+            // three contacts while the thumb travels between columns.
+            var back = holder.forward;
+            var side = -holder.right;
+            handRig.SeatFinger(1, holder.TransformPoint(-.020f, .011f, .012f), back, 1);
+            handRig.SeatFinger(2, holder.TransformPoint(-.036f, -.012f, .004f), side, 1, 8);
+            handRig.SeatFinger(3, holder.TransformPoint(-.036f - .0018f * far, -.035f, .004f), side, 1, 6);
+            handRig.SeatFinger(4, holder.TransformPoint(-.013f, -.065f, .005f), -holder.up, 1);
+            handRig.SeatThumb(holder.TransformPoint(thumbTargetLocal), -back, holder.right * .55f - back, thumbWeight, -7);
         }
+
+#if !CTCC_SHIPPING_BUILD
+        internal MinhHandRig PhoneRig => handRig;
+        internal Transform PhoneHolder => holder;
+        internal float ButtonPadError(PhoneButtonKind button)
+        {
+            foreach (var pair in keyButtons)
+                if (pair.Value.Kind == button && pair.Key is BoxCollider key && handRig != null)
+                    return Vector3.Distance(handRig.Pad(0),
+                        key.transform.TransformPoint(key.center) - holder.forward * .0108f);
+            return float.PositiveInfinity;
+        }
+#endif
 
         private void KickPhone(PhoneButtonKind kind)
         {

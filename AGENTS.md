@@ -30,6 +30,7 @@
 - Khi phát hiện skill hoặc tài liệu liên quan đến task có chỉ dẫn mâu thuẫn hoặc đã lỗi thời, dừng thực hiện task và báo người dùng. Nêu vị trí nguồn, nội dung bị lệch, căn cứ đối chiếu, ảnh hưởng đến task và phương án xử lý. Chỉ tiếp tục sau khi người dùng quyết định nguồn áp dụng hoặc cách xử lý.
 - Đưa thay đổi thiết kế đang đề xuất vào luồng `07/Decisions`. Sau khi chốt, đồng bộ các nguồn bị tác động và ghi `07/Changelog`.
 - Tự chạy các kiểm tra có thể thực hiện trong môi trường hiện tại. Trạng thái hoàn thành bám điều kiện Pass của từng task. Ghi riêng kết quả rà tài liệu, mô phỏng, chạy build, playtest và review chuyên gia theo bằng chứng thực tế.
+- **Không đưa chú thích hiệu ứng từ tài liệu vào game (Rule bắt buộc — xem [.agents/rules/no-doc-effect-annotations-in-game.md](.agents/rules/no-doc-effect-annotations-in-game.md)):** Mọi mô tả/chú thích hiệu ứng âm thanh, ánh sáng, chuyển động và `stageDirection` trong tài liệu (`Core 01–07`, `07/Dialogue`) chỉ dùng làm chỉ dẫn triển khai bằng âm thanh, VFX, ánh sáng, animation và tương tác 3D (Show, Don't Tell) — tuyệt đối không hiển thị thành dòng chữ chú thích mặc định trên HUD (`ui.Caption`/`Toast`/`Prompt`) hoặc gắn tiền tố hiệu ứng `directionalPrefix` trước thoại, và không rò mã tài liệu (`CHxx-Dxx`, `POST-Dxx`, `LOCxx`) ra màn hình người chơi. Ngoại lệ duy nhất là phụ đề SFX trợ năng khiếm thính Nhóm B đã khóa (`DEC-V37-AN01-03`/`DEC-V44-P0-STABILIZATION-01`) **bắt buộc** đặt sau cờ `Options.sfxCaptions` (mặc định `false`).
 
 ## Quản trị Tài liệu & Cổng Đồng bộ Cuối Phiên (Bắt buộc)
 

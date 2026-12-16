@@ -329,16 +329,18 @@ def build_demolition_fence_seal():
 
 def build_b1_sealed_door_e05b():
     """Cycles PBR hero upgrade for E05b (B1 Khu C 2004 bricked-in rear door, 2.4x2.6m).
-    1987 corroded steel jambs, overhead lintel, rusted strap hinges, and hand-laid staggered
-    2004 red clay brick infill with recessed concrete mortar bed & soot weathering."""
+    1987 corroded steel jambs, overhead lintel, rusted strap hinges, genuine 3D running-bond
+    individual clay bricks (single-brick shader, zero nested mini-brick artifacts!), recessed
+    Portland cement mortar bed, irregular perimeter mortar caulk seam, organic feathered
+    hand-troweled 2004 cement repair smears, and capillary threshold dampness."""
     objs = []
-    # Heavy 1987 concrete doorway surround & lintel
+    # 1. Heavy 1987 cellar concrete doorway surround, lintel & damp threshold sill (preserves exact 2.4x2.6m footprint)
     for sx in (-1.12, 1.12):
-        objs.append(H.box(f"DoorConcreteJamb_{sx:+.2f}", (sx, 0.12, 1.30), (0.24, 0.44, 2.60), "ext_concrete_washed", bevel=0.012))
-    objs.append(H.box("DoorLintel", (0.0, 0.10, 2.52), (2.60, 0.48, 0.24), "ext_concrete_washed", bevel=0.012))
-    objs.append(H.box("DoorThreshold", (0.0, 0.06, 0.05), (2.28, 0.46, 0.10), "ext_concrete_washed", bevel=0.008))
+        objs.append(H.box(f"DoorConcreteJamb_{sx:+.2f}", (sx, 0.12, 1.30), (0.24, 0.44, 2.60), "e05b_damp_concrete", bevel=0.012))
+    objs.append(H.box("DoorLintel", (0.0, 0.10, 2.52), (2.60, 0.48, 0.24), "e05b_damp_concrete", bevel=0.012))
+    objs.append(H.box("DoorThreshold", (0.0, 0.04, 0.05), (2.30, 0.50, 0.10), "e05b_damp_concrete", bevel=0.008))
 
-    # Corroded 1987 steel door frame + remnant rusted strap hinges sticking out of brickwork!
+    # 2. Corroded 1987 steel door frame + 6 remnant rusted strap hinges projecting from jambs (E05b recognition landmark!)
     for sx in (-0.96, 0.96):
         objs.append(H.box(f"SteelJamb_{sx:+.2f}", (sx, -0.04, 1.24), (0.09, 0.16, 2.38), "b1_corroded_steel", bevel=0.006))
     objs.append(H.box("SteelHeader", (0.0, -0.04, 2.39), (2.02, 0.16, 0.09), "b1_corroded_steel", bevel=0.006))
@@ -347,22 +349,84 @@ def build_b1_sealed_door_e05b():
             objs.append(H.cyl(f"HingePin_{sx:+.1f}_{hz:.2f}", (sx, -0.13, hz - 0.06), (sx, -0.13, hz + 0.06), 0.022, "b1_corroded_steel", seg=10))
             objs.append(H.box(f"HingeStrap_{sx:+.1f}_{hz:.2f}", (sx * 0.86, -0.11, hz), (0.24, 0.03, 0.075), "b1_corroded_steel", bevel=0.004))
 
-    # Recessed 2004 hand-laid brick infill wall + sculpted protruding weathered bricks for genuine silhouette!
-    objs.append(H.box("BrickInfillCore", (0.0, 0.14, 1.24), (1.88, 0.28, 2.30), "b1_soot_brick", bevel=0.006))
-    # Individual relief bricks & rough sloppy 2004 mortar patches across face
-    for row in range(11):
-        bz = 0.18 + row * 0.205
-        offset = 0.12 if (row % 2 == 1) else 0.0
-        for col in range(4):
-            bx = -0.68 + col * 0.44 + offset
-            if abs(bx) > 0.78:
+    # 3. Recessed rough 2004 cement mortar bed backing (front face at Y = +0.002, inside Y=-0.04 steel frame!)
+    objs.append(H.box("BrickMortarCore", (0.0, 0.142, 1.23), (1.88, 0.28, 2.28), "e05b_mortar_bed", bevel=0.004))
+
+    # 4. Irregular hand-packed perimeter mortar caulk seam sealing the 2004 infill tightly to the 1987 steel frame & threshold
+    for sx, tag in ((-0.905, "L"), (0.905, "R")):
+        for seg_i in range(8):
+            sz0 = 0.12 + seg_i * 0.275
+            w_jit = 0.044 + 0.014 * math.sin(seg_i * 2.1 + (0.0 if sx < 0 else 1.7))
+            y_jit = -0.008 - 0.006 * math.cos(seg_i * 1.9)
+            objs.append(H.box(f"PerimeterCaulk_{tag}_{seg_i}", (sx + (0.012 if sx < 0 else -0.012), y_jit, sz0 + 0.135),
+                              (w_jit, 0.038, 0.282), "e05b_mortar_bed", bevel=0.005, seg=1))
+    objs.append(H.box("PerimeterCaulkTop", (0.0, -0.010, 2.332), (1.84, 0.042, 0.048), "e05b_mortar_bed", bevel=0.006, seg=1))
+    objs.append(H.box("PerimeterCaulkBot", (0.0, -0.014, 0.112), (1.86, 0.052, 0.044), "e05b_mortar_bed", bevel=0.006, seg=1))
+
+    # 5. Authentic 3D running-bond individual clay bricks (23 courses x 8 bricks, real 1.4-1.6cm recessed mortar joints!)
+    # Each brick uses single-brick `e05b_clay_brick` shader (ZERO nested mini-brick texture!)
+    brick_h = 0.080
+    course_pitch = 0.0955
+    brick_w = 0.214
+    col_pitch = 0.229
+    x_min, x_max = -0.896, 0.896
+    for row in range(23):
+        bz = 0.165 + row * course_pitch
+        if bz > 2.31:
+            break
+        row_shift = (col_pitch * 0.5) if (row % 2 == 1) else 0.0
+        for col in range(-1, 9):
+            bx0 = -0.896 + col * col_pitch - row_shift
+            bx1 = bx0 + brick_w
+            cx0 = max(bx0, x_min)
+            cx1 = min(bx1, x_max)
+            w = cx1 - cx0
+            if w < 0.045:
                 continue
-            depth_jit = 0.012 if ((row + col) % 3 == 0) else 0.004
-            objs.append(H.box(f"ReliefBrick_{row}_{col}", (bx, -0.005 - depth_jit, bz), (0.23, 0.04, 0.095), "b1_soot_brick", bevel=0.004))
-    # Sloppy grey cement mortar smear patch near center (2004 hurried bricking tell!)
-    objs.append(H.box("MortarPatchA", (-0.28, -0.012, 1.46), (0.62, 0.024, 0.42), "ext_concrete_washed", bevel=0.006))
-    objs.append(H.box("MortarPatchB", (0.34, -0.010, 0.78), (0.54, 0.020, 0.36), "ext_concrete_washed", bevel=0.006))
-    # Corroded electrical junction conduit cut off at upper right corner
+            bx = 0.5 * (cx0 + cx1)
+            # Subtle realistic hand-laid irregularity (depth +/-4mm, tiny pitch/roll +/-0.7 deg)
+            seed_val = math.sin(row * 19.7 + col * 7.3)
+            seed_val2 = math.cos(row * 11.3 - col * 13.1)
+            depth_y = -0.006 + seed_val * 0.0045
+            tilt_x = seed_val2 * 0.012
+            tilt_y = seed_val * 0.010
+            objs.append(H.box(
+                f"InfillBrick_{row:02d}_{col + 1}",
+                (bx, depth_y, bz),
+                (w, 0.032, brick_h),
+                "e05b_clay_brick",
+                bevel=0.0028,
+                seg=1,
+                rot=(tilt_x, tilt_y, 0.0),
+            ))
+
+    # 6. Two organic feathered hand-troweled 2004 cement repair smears pressed OVER the brickwork (NEVER sharp rectangles,
+    # NEVER with bricks protruding on top of plaster! Perimeter feathers cleanly behind brick face into mortar joints.)
+    def make_trowel_smear(name, cx, cz, rx, rz, phase):
+        # Elliptic-disc Cartesian grid (zero pole singularity, zero center pinhole, smooth feathered edge)
+        def smear_fn(u, v):
+            su = 2.0 * u - 1.0
+            sv = 2.0 * v - 1.0
+            dx = su * math.sqrt(max(0.0, 1.0 - 0.5 * sv * sv))
+            dz = sv * math.sqrt(max(0.0, 1.0 - 0.5 * su * su))
+            rad = min(1.0, math.hypot(dx, dz))
+            ang = math.atan2(dz, dx)
+            # Organic wavy trowel silhouette edge (scaled by rad so center stays C1-smooth)
+            wobble = 1.0 + (0.16 * math.sin(ang * 3.0 + phase) + 0.10 * math.cos(ang * 5.0 - phase * 1.4)) * rad
+            x = cx + dx * rx * wobble
+            z = cz + dz * rz * wobble
+            # Smooth dome feathered from proud -0.028m (in front of brick face -0.022m) down to -0.001m tucked into mortar!
+            t = max(0.0, 1.0 - rad * rad)
+            trowel_ridge = 0.0024 * math.sin((x - cx) * 26.0 + (z - cz) * 18.0 + phase) * t
+            y = -0.001 - (0.027 * (t ** 0.72) + trowel_ridge)
+            return (x, y, z)
+        return H.sculpted_grid(name, 14, 14, smear_fn, "e05b_mortar_bed", thickness=0.006)
+
+    objs.append(make_trowel_smear("MortarSmearUpperL", -0.26, 1.48, 0.34, 0.24, 0.8))
+    objs.append(make_trowel_smear("MortarSmearLowerR", 0.32, 0.76, 0.30, 0.21, 2.5))
+    objs.append(make_trowel_smear("MortarSmearSeamBase", -0.58, 0.34, 0.24, 0.17, 4.1))
+
+    # 7. Corroded electrical junction conduit cut off at upper right corner
     objs.append(H.pipe("CutConduit", [(1.02, -0.10, 2.48), (1.02, -0.10, 1.92), (0.82, -0.08, 1.84)], 0.018, "b1_corroded_steel", res=4))
     return objs
 
@@ -539,7 +603,7 @@ def main():
     V2.export_v2_asset("CTCC_ENV_DemolitionFenceSeal", build_demolition_fence_seal,
                        {"CAMPUS2_DemoSeal": {"res": 1024, "bake_r": True, "parts": None}}, make_lods=True, ao_samples=8)
     V2.export_v2_asset("CTCC_ENV_B1SealedDoorE05b", build_b1_sealed_door_e05b,
-                       {"B1_SealedDoorE05b": {"res": 1024, "bake_r": True, "parts": None}}, make_lods=True, ao_samples=8)
+                       {"B1_SealedDoorE05b": {"res": 2048, "bake_r": True, "parts": None}}, make_lods=True, ao_samples=10)
     V2.export_v2_asset("CTCC_ENV_B1BrokenSteps", build_b1_broken_steps,
                        {"B1_BrokenSteps": {"res": 1024, "bake_r": True, "parts": None}}, make_lods=True, ao_samples=8)
     V2.export_v2_asset("CTCC_ENV_UpperCorridorArch", build_upper_corridor_arch,

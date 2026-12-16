@@ -10,10 +10,10 @@ namespace CTCC.Editor
     {
         private void PrepareChapterOneDetailMaterials()
         {
-            HospitalSurf("CH01_CementTileR", "CH01_CementTileR", bump: .48f, ao: .72f,
-                macro: .21f, macroScale: .29f, risingDamp: 0f, ceilGrime: 0f, floorWear: .17f, microGrain: .02f, tileCells: 8f);
-            HospitalSurf("CH01_CementTileB", "CH01_CementTileB", bump: .42f, ao: .66f,
-                macro: .11f, macroScale: .28f, risingDamp: 0f, ceilGrime: 0f, floorWear: .12f, microGrain: .02f, tileCells: 8f);
+            HospitalSurf("CH01_CementTileR", "CH01_CementTileR", bump: .36f, ao: .70f,
+                macro: .19f, macroScale: .29f, risingDamp: 0f, ceilGrime: 0f, floorWear: .12f, microGrain: .015f, tileCells: 8f);
+            HospitalSurf("CH01_CementTileB", "CH01_CementTileB", bump: .30f, ao: .64f,
+                macro: .10f, macroScale: .28f, risingDamp: 0f, ceilGrime: 0f, floorWear: .08f, microGrain: .015f, tileCells: 8f);
             HeroAtlasMat("LOC01_ChapterDoorSill", hasR: true, bump: .56f, ao: .84f);
         }
 
@@ -118,6 +118,30 @@ namespace CTCC.Editor
             Decal("LOC02 waiting wall damp stain", "CH01_CeilingLeakStain", new Vector3(8.98f, 2.55f, -3.40f),
                 Vector3.left, 1.95f, 1.45f, 0.14f, deskR, 0.65f, -14f);
 
+            // 4. Targeted usage wear (hand-touch switch/jamb zones & caster/foot wear paths — strictly motivated, never uniform dirt!)
+            Transform deskB = zones["LOC02"].report;
+            Transform wardB = zones["LOC03"].report;
+            Decal("LOC02 service-slot visitor scuff R", "Interior_CasterTurn", new Vector3(2.68f, 0.012f, -3.24f),
+                Vector3.up, 1.15f, 1.45f, 0.08f, deskR, 0.50f, 12f, drawDistance: 14f);
+            Decal("LOC02 service-slot visitor scuff B", "Interior_CasterTurn", new Vector3(2.68f, 0.012f, -3.24f),
+                Vector3.up, 1.10f, 1.38f, 0.08f, deskB, 0.22f, 12f, drawDistance: 14f);
+            Decal("STAFF switch hand polish R", "Interior_HandPolish", new Vector3(1.095f, 1.24f, 6.68f),
+                Vector3.left, 0.36f, 0.42f, 0.06f, wardR, 0.70f, 0f, drawDistance: 12f);
+            Decal("STAFF switch hand polish B", "Interior_HandPolish", new Vector3(1.095f, 1.24f, 6.68f),
+                Vector3.left, 0.34f, 0.40f, 0.06f, wardB, 0.34f, 0f, drawDistance: 12f);
+            Decal("HALL cross-door jamb hand wear R", "Interior_HandPolish", new Vector3(2.505f, 1.12f, 8.06f),
+                Vector3.right, 0.28f, 0.46f, 0.06f, wardR, 0.64f, 0f, drawDistance: 12f);
+            Decal("HALL cross-door jamb hand wear B", "Interior_HandPolish", new Vector3(2.505f, 1.12f, 8.06f),
+                Vector3.right, 0.26f, 0.44f, 0.06f, wardB, 0.30f, 0f, drawDistance: 12f);
+            Decal("STAFF chair swivel scuff R", "Interior_CasterTurn", new Vector3(0.32f, 0.012f, 3.65f),
+                Vector3.up, 0.94f, 1.04f, 0.08f, wardR, 0.56f, -18f, drawDistance: 14f);
+            Decal("STAFF chair swivel scuff B", "Interior_CasterTurn", new Vector3(0.32f, 0.012f, 3.65f),
+                Vector3.up, 0.90f, 1.00f, 0.08f, wardB, 0.26f, -18f, drawDistance: 14f);
+            Decal("Ward101 MedCab caster track R", "Interior_CasterTurn", new Vector3(13.28f, 0.012f, 4.42f),
+                Vector3.up, 0.68f, 1.85f, 0.08f, wardR, 0.64f, 0f, drawDistance: 14f);
+            Decal("Ward101 MedCab caster track B", "Interior_CasterTurn", new Vector3(13.28f, 0.012f, 4.42f),
+                Vector3.up, 0.66f, 1.80f, 0.08f, wardB, 0.24f, 0f, drawDistance: 14f);
+
             DressChapterOneDoorSills();
         }
 
@@ -129,7 +153,7 @@ namespace CTCC.Editor
             PlaceAtOpening("GATE-STORE", "LOC03", 0f);
             PlaceAtOpening("GATE-CAPCUU", "LOC04", 0f);
             PlaceAtOpening("GATE-CAPCUU-B", "LOC04", 0f);
-            PlaceSill(zones["LOC03"].permanent, new Vector3(2.37f, 0f, 7.50f), -90f, .94f);
+            // DOOR-STAFF threshold is now integrated directly into CTCC_ENV_StaffCrossDoorFrame (zero overlapping double sill!)
 
             void PlaceAtOpening(string id, string zone, float height)
             {

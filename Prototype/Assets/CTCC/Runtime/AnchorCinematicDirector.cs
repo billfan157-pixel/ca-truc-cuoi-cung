@@ -133,10 +133,10 @@ namespace CTCC
 
         // DEC-V48-AN01-AAA-01 Embodied One-Take Act 1 World Coordinates (verified 1080p pixel-audited framing!)
         private static readonly Vector3 Act1CounterFeet = new(2.66f, 0.015f, -3.26f);
-        private static readonly Vector3 Act1LedgerHoldPos = new(2.33f, 1.335f, -3.26f);
-        private static readonly Vector3 Act1LedgerDropPos = new(1.90f, 1.204f, -3.26f);
-        private static readonly Vector3 Act1LeftBracePalm = new(2.14f, 1.152f, -3.49f);
-        private static readonly Vector3 Act1RightBracePalm = new(2.14f, 1.152f, -3.03f);
+        private static readonly Vector3 Act1LedgerHoldPos = new(2.33f, 1.36f, -3.26f);
+        private static readonly Vector3 Act1LedgerDropPos = new(1.90f, 1.161f, -3.26f);
+        private static readonly Vector3 Act1LeftBracePalm = new(2.14f, 1.141f, -3.53f);
+        private static readonly Vector3 Act1RightBracePalm = new(2.14f, 1.141f, -2.99f);
         private static readonly Vector3 Act1ReadEye = new(2.68f, 1.60f, -3.26f);
         private static readonly Vector3 Act1BowedEye = new(2.58f, 1.46f, -3.26f);
         private static readonly Vector3 Act1BowedLook = new(2.04f, 1.155f, -3.26f);
@@ -637,36 +637,38 @@ namespace CTCC
             Vector3 p1CamStartEye = vcamA.transform.position;
             Quaternion p1CamStartRot = vcamA.transform.rotation;
             float p1CamStartFov = vcamA.Lens.FieldOfView;
-            Vector3 pullThroughMid = new(2.06f, 1.24f, -3.32f);
+            Vector3 pullThroughMid = new(2.15f, 1.224f, -3.32f);
+            Vector3 dropStartLedger = Act1LedgerHoldPos;
 
             const float p1Dur = 3.15f;
             for (float t = 0f; t < p1Dur && !skipRequested; t += CinemaDt())
             {
-                // 0.00 -> 1.15s: pull ledger forward through pass-through gap & tilt -42 deg up into reading pose
-                float liftK = Smooth(Mathf.Clamp01(t / 1.15f));
-                Vector3 ledgerCenter = liftK < 0.45f
-                    ? Vector3.Lerp(restLedgerCenter, pullThroughMid, Smooth(liftK / 0.45f))
-                    : Vector3.Lerp(pullThroughMid, Act1LedgerHoldPos, Smooth((liftK - 0.45f) / 0.55f));
-                float tiltDeg = Mathf.Lerp(0f, -42f, liftK);
+                // Close both hands before loading them. A continuous curve avoids a
+                // second stop at the pass-through, and gives the lower edge clearance.
+                float liftK = HandKinematics.Reach((t - .55f) / 1.03f);
+                Vector3 ledgerCenter = Vector3.Lerp(Vector3.Lerp(restLedgerCenter, pullThroughMid, liftK),
+                    Vector3.Lerp(pullThroughMid, Act1LedgerHoldPos, liftK), liftK);
+                // Pull the far edge through the low pass-through before rotating the pages upright.
+                float tiltDeg = -42f * HandKinematics.Reach((liftK - .60f) / .40f);
                 Quaternion tiltWorldDelta = Quaternion.AngleAxis(tiltDeg, Vector3.forward);
                 SetDutyLedgerWorldPose(ledgerCenter, tiltWorldDelta * restLedgerWorldRot, ledgerPivotOffsetLocal);
 
                 // Gently drop DeskPen onto countertop as ledger leaves its rest spot so pen never floats in mid-air!
                 if (scene?.ReceptionDeskPen != null && deskPenSaved)
                 {
-                    float penDrop = Smooth(Mathf.Clamp01(t / 0.35f));
+                    float penDrop = HandKinematics.Reach((t - .55f) / .35f);
                     scene.ReceptionDeskPen.localPosition = savedDeskPenPos + new Vector3(0.02f * penDrop, -0.024f * penDrop, 0.01f * penDrop);
                 }
 
                 float reachBlend = Mathf.Clamp01(t / 0.55f);
                 cutsceneHands?.SetLedgerGrip(ledgerCenter, tiltWorldDelta, halfBookWidthZ, reachBlend, tremor01: 0.02f, time: t, reducedMotion: false);
 
-                float camK = Smooth(Mathf.Clamp01(t / 1.10f));
-                float readDrift = t > 1.15f ? Smooth((t - 1.15f) / 2.00f) : 0f;
+                float camK = Smooth(Mathf.Clamp01(t / 1.48f));
+                float readDrift = Smooth(Mathf.Clamp01((t - 1.49f) / (p1Dur - 1.49f)));
                 Vector3 curEye = Vector3.Lerp(p1CamStartEye, Act1ReadEye, camK) + new Vector3(-0.020f * readDrift, -0.008f * readDrift, 0f);
                 Vector3 lookTarget = Vector3.Lerp(restLedgerCenter, Act1LedgerHoldPos + new Vector3(0.01f, -0.015f, 0f), camK);
                 Quaternion curRot = Quaternion.Slerp(p1CamStartRot, LookRot(curEye, lookTarget), camK);
-                float curFov = Mathf.Lerp(p1CamStartFov, 47.5f, camK) - readDrift * 1.8f;
+                float curFov = Mathf.Lerp(p1CamStartFov, 56f, camK) - readDrift * 1.8f;
                 UpdateVcamPose(vcamA, curEye, curRot, curFov);
                 ApplyBokehDof(true, Vector3.Distance(curEye, ledgerCenter), scene?.realGrade, focalLength: 42f, aperture: 2.8f);
                 SetVcamNoise(perlinA, 0.22f, 0.38f);
@@ -728,13 +730,14 @@ namespace CTCC
                     float swayY = Mathf.Cos(t * 1.8f) * 0.010f * k;
                     Vector3 curEye = baseReadEye + new Vector3(swayX, swayY + glanceEnv * 0.04f, 0f);
                     Vector3 ledgerSway = Act1LedgerHoldPos + new Vector3(0f, -0.018f * k + Mathf.Sin(t * 14f) * 0.0014f * k, 0f);
+                    dropStartLedger = ledgerSway;
                     SetDutyLedgerWorldPose(ledgerSway, holdTiltDelta * restLedgerWorldRot, ledgerPivotOffsetLocal);
                     cutsceneHands?.SetLedgerGrip(ledgerSway, holdTiltDelta, halfBookWidthZ, 1f, tremor01: k * 0.78f, time: p1Dur + t, reducedMotion: false);
 
-                    Vector3 ledgerLook = ledgerSway + new Vector3(0f, 0.015f, 0f);
+                    Vector3 ledgerLook = ledgerSway + new Vector3(.01f, -.015f, 0f);
                     Vector3 peripheralLook = new(1.96f, 1.94f, -3.26f);
                     Vector3 aim = Vector3.Lerp(ledgerLook, peripheralLook, glanceEnv * 0.68f);
-                    UpdateVcamPose(vcamA, curEye, LookRot(curEye, aim), Mathf.Lerp(45.5f, 48.0f, k));
+                    UpdateVcamPose(vcamA, curEye, LookRot(curEye, aim), Mathf.Lerp(54.2f, 48.0f, k));
                     SetVcamNoise(perlinA, Mathf.Lerp(0.24f, 0.52f, k), Mathf.Lerp(0.40f, 0.72f, k));
                     yield return null;
                 }
@@ -750,7 +753,6 @@ namespace CTCC
                 TriggerImpulse(CinemachineImpulseDefinition.ImpulseShapes.Recoil, new Vector3(-0.04f, -0.14f, 0.05f), 0.26f);
                 SfxCaption(options, "[Tiếng sổ rơi xuống quầy · Tiếng thở gấp]", 1.6f);
 
-                Vector3 dropStartLedger = Act1LedgerHoldPos;
                 Quaternion dropStartTilt = Quaternion.AngleAxis(-42f, Vector3.forward);
                 Vector3 bowStartEye = vcamA.transform.position;
                 Quaternion bowStartRot = vcamA.transform.rotation;
@@ -764,7 +766,7 @@ namespace CTCC
                     float fallEase = fallK * fallK;
                     float settleBounce = t > 0.38f && t < 0.56f ? Mathf.Sin(((t - 0.38f) / 0.18f) * Mathf.PI) * 0.004f : 0f;
                     Vector3 lPos = Vector3.Lerp(dropStartLedger, Act1LedgerDropPos, fallEase) + Vector3.up * settleBounce;
-                    Quaternion lTilt = Quaternion.Slerp(dropStartTilt, Quaternion.identity, fallEase);
+                    Quaternion lTilt = Quaternion.Slerp(dropStartTilt, Quaternion.identity, fallK);
                     SetDutyLedgerWorldPose(lPos, lTilt * restLedgerWorldRot, ledgerPivotOffsetLocal);
 
                     // 0.08 -> 0.52s: BOTH 3D hands slap & brace tightly onto the front ceramic counter lip!
@@ -858,10 +860,7 @@ namespace CTCC
             // PHA 4 (9.60 -> 12.60s, B · 2005): EYES FLUTTER OPEN -> REALITY OVERWRITTEN UNDER BRACED PALMS!
             // ---------------------------------------------------------------------
             onBeatMarker?.Invoke("T03_P4_REALITY_OVERWRITE");
-            Transform lanPenTr = scene?.LanActor?.receptionPen != null ? scene.LanActor.receptionPen.transform : null;
-            Vector3 lanPenBaseLocalPos = lanPenTr != null ? lanPenTr.localPosition : Vector3.zero;
-            Quaternion lanPenBaseLocalRot = lanPenTr != null ? lanPenTr.localRotation : Quaternion.identity;
-
+            // The reception clip and CharacterActor own the pen throughout the crossfade.
             Vector3 p4Eye = Act1BowedEye;
             Quaternion p4Rot = LookRot(p4Eye, Act1LedgerDropPos + new Vector3(0.03f, 0.01f, 0f));
             const float p4Dur = 3.00f;
@@ -892,15 +891,6 @@ namespace CTCC
                 cutsceneHands?.SetCounterBrace(Act1LeftBracePalm, Act1RightBracePalm, 1f,
                     tension01: Mathf.Lerp(0.85f, 0.55f, k), tremor01: Mathf.Lerp(0.42f, 0.14f, k), time: 9.6f + t, reducedMotion: false);
 
-                // Lan keeps writing steadily behind the glass until Minh looks up!
-                if (lanPenTr != null)
-                {
-                    float strokeX = Mathf.Sin(t * 14.5f) * 0.0055f;
-                    float strokeZ = Mathf.Cos(t * 9.2f) * 0.0040f;
-                    float tilt = Mathf.Sin(t * 11.8f) * 4.2f;
-                    lanPenTr.localPosition = lanPenBaseLocalPos + new Vector3(strokeX, 0f, strokeZ);
-                    lanPenTr.localRotation = lanPenBaseLocalRot * Quaternion.Euler(tilt, 0f, tilt * 0.65f);
-                }
 
                 SetAnchorVignette(Mathf.Lerp(0.46f, 0.16f, rackK), 0f, new Color(0.020f, 0.028f, 0.022f, 1f));
                 SetVcamNoise(perlinA, Mathf.Lerp(0.32f, 0.22f, k), 0.36f);
@@ -939,18 +929,7 @@ namespace CTCC
                     cutsceneHands?.SetCounterBrace(Act1LeftBracePalm, Act1RightBracePalm, 1f,
                         tension01: 0.62f, tremor01: 0.18f, time: 12.6f + t, reducedMotion: false);
 
-                    if (lanPenTr != null)
-                    {
-                        float writeAmp = 1f - Smooth(Mathf.Clamp01((t - 0.85f) / 0.50f));
-                        lanPenTr.localPosition = lanPenBaseLocalPos + new Vector3(Mathf.Sin(t * 14.5f) * 0.0055f * writeAmp, 0f, Mathf.Cos(t * 9.2f) * 0.0040f * writeAmp);
-                        lanPenTr.localRotation = lanPenBaseLocalRot * Quaternion.Euler(Mathf.Sin(t * 11.8f) * 4.2f * writeAmp, 0f, 0f);
-                    }
                     yield return null;
-                }
-                if (lanPenTr != null)
-                {
-                    lanPenTr.localPosition = lanPenBaseLocalPos;
-                    lanPenTr.localRotation = lanPenBaseLocalRot;
                 }
 
                 // Pen stops -> Lan looks up calmly through the misty glass -> CH01-D03 ("Anh đến trễ rồi.")
@@ -2313,9 +2292,10 @@ namespace CTCC
             if (rend != null)
             {
                 Bounds b = rend.bounds;
-                visualCenter = b.center;
-                pivotToCenterLocal = tf.InverseTransformPoint(b.center);
-                halfWidthZ = Mathf.Clamp(b.size.z * 0.5f, 0.14f, 0.20f);
+                // Ignore the projecting ribbon on the -Z side when locating the two cover edges.
+                halfWidthZ = Mathf.Clamp(b.extents.z, .12f, .1895f);
+                visualCenter = b.center + Vector3.forward * (b.extents.z - halfWidthZ);
+                pivotToCenterLocal = tf.InverseTransformPoint(visualCenter);
             }
             else
             {

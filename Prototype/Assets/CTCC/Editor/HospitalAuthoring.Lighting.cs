@@ -100,12 +100,17 @@ namespace CTCC.Editor
             Lamp("Corridor ambient depth R", LightType.Point, new Vector3(4.0f, 2.55f, 5.25f), 0.82f, 7.0f, coolNight, real);
             Lamp("Corridor mid bounce R", LightType.Point, new Vector3(4.0f, 2.55f, 10.6f), 0.78f, 6.6f, coolNight, real);
             Lamp("Corridor far red emergency hint R", LightType.Point, new Vector3(4.0f, 2.75f, 14.15f), 1.62f, 8.0f, new Color(0.94f, 0.22f, 0.16f), real);
-            // STAFF Corridor R (2012): tightly clustered ranges (<=5.4m) + focused grazing spot onto nursing desk logbook & DRAWER-NURSE pull!
-            Lamp("Staff desk ambient R", LightType.Point, new Vector3(-0.18f, 2.15f, 3.55f), 0.54f, 4.6f, new Color(0.48f, 0.64f, 0.76f), real);
+            // STAFF Corridor R (2012): tightly clustered ranges (<=5.4m), source-motivated floor/reveal bounces (zero global gamma lift!)
+            // + focused grazing spot onto nursing desk logbook & DRAWER-NURSE pull, keeping crimson CẤP CỨU lightbox dominant!
+            Lamp("Staff desk ambient R", LightType.Point, new Vector3(-0.18f, 2.15f, 3.55f), 0.56f, 4.6f, new Color(0.48f, 0.64f, 0.76f), real);
+            Lamp("Staff south lobby floor bounce R", LightType.Point, new Vector3(0.05f, 0.72f, 2.35f), 0.68f, 4.8f, new Color(0.74f, 0.76f, 0.72f), real);
+            Lamp("Staff cross-door reveal bounce R", LightType.Point, new Vector3(1.32f, 1.38f, 7.50f), 0.62f, 4.2f, new Color(0.58f, 0.74f, 0.86f), real);
+            Lamp("Hall cross-door jamb graze R", LightType.Point, new Vector3(2.72f, 1.32f, 7.45f), 0.56f, 3.8f, new Color(0.56f, 0.72f, 0.84f), real);
             var staffDeskMoonSpot = Lamp("Staff workstation moonlight rim R", LightType.Spot, new Vector3(-0.32f, 2.08f, 3.02f), 2.15f, 4.4f, new Color(0.68f, 0.82f, 0.90f), real);
             staffDeskMoonSpot.transform.LookAt(new Vector3(0.88f, 0.88f, 3.58f));
             staffDeskMoonSpot.spotAngle = 68f;
             staffDeskMoonSpot.innerSpotAngle = 30f;
+            Lamp("Staff north ER crimson floor bounce R", LightType.Point, new Vector3(0.05f, 0.80f, 11.35f), 0.58f, 5.0f, new Color(0.86f, 0.28f, 0.22f), real);
             Lamp("Staff north red emergency hint R", LightType.Point, new Vector3(0.05f, 2.68f, 13.65f), 1.24f, 5.8f, new Color(0.92f, 0.24f, 0.18f), real);
             Lamp("Desk readable spill R", LightType.Point, new Vector3(2.90f, 2.26f, -3.86f), 1.12f, 7.2f, new Color(0.60f, 0.72f, 0.78f), real);
             // Focused shadow-casting warm tungsten desk lamp cone emanating directly from inside the green-enamel bell shade
@@ -134,8 +139,8 @@ namespace CTCC.Editor
             waitMoonR.transform.LookAt(new Vector3(7.35f, 0.78f, -4.15f));
             waitMoonR.spotAngle = 104f;
             waitMoonR.innerSpotAngle = 44f;
-            // Subtle warm desk-lamp indirect floor rebound in LOC02 R so wood wainscoting & brass trim stay readable in C09-R!
-            Lamp("Reception counter front warm bounce R", LightType.Point, new Vector3(3.15f, 1.08f, -3.75f), 0.86f, 5.6f, new Color(0.86f, 0.74f, 0.56f), real);
+            // Subtle warm desk-lamp indirect floor rebound in LOC02 R positioned lower so wainscoting, plinth & floor cove read cleanly without upper-slab glare!
+            Lamp("Reception counter front warm bounce R", LightType.Point, new Vector3(3.05f, 0.78f, -3.50f), 0.92f, 5.4f, new Color(0.86f, 0.74f, 0.56f), real);
             // Faint cold moonlight graze across Room 101 tarnished basin & mirror in R (sculpts ceramic & rusted tap silhouette!)
             Lamp("Room 101 basin mirror moon rim R", LightType.Point, new Vector3(12.55f, 1.92f, 6.62f), 0.62f, 3.0f, new Color(0.50f, 0.72f, 0.88f), real);
             // Restrained lobby floor/apron bounce in B so warm desk lamp pool leads the player's eye across reception!

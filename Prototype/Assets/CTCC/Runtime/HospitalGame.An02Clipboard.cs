@@ -7,23 +7,10 @@ using UnityEngine.InputSystem;
 
 namespace CTCC
 {
-    /// <summary>
-    /// DEC-V47-F101-REBIRTH-01 ("Nghi lễ Bàn giao / The Complicity Clipboard"):
-    /// - 100% eliminates the A/B/C multiple-choice form, web tabs, 9-checkbox source picker, and 5-option claim quiz.
-    /// - Frames Minh's handheld wooden F101 clipboard + real clipped 2005 comparison paper + physical wooden tool tray
-    ///   in the left 66% of the viewport while keeping Room 101 (Beds 1–3 & Bed 4's curtain) LIVE in the right 34%!
-    /// - Supports [RMB]/[V] Shoulder Peek, manual drag/hold cursive signing ("N. H. Minh"), 0.55s hold-to-stamp wooden
-    ///   compression, branch-specific AS-05 psychological horror (0.4s phantom "07:40 / AS-05-00" watermark bleed on A,
-    ///   liminal fan slowdown on B, somatic hand tremor + fluorescent tube sag + rain bleed on C), handwritten graphite
-    ///   EX01 margin digits, CH02 ink-scar revision, and CH06 side-by-side E01-B Director's Desk confrontation!
-    /// - Preserves 100% Save Schema v7, Core v3.6.2 canon, DEC-VO-01 (0 new Minh VO), neutral A/B equal-step parity,
-    ///   Esc draft preservation, and full Keyboard / Large-Print 130% / ReducedMotion / Mute accessibility.
-    /// </summary>
+    // DEC-F101-DESK-01. The ward keeps its evidence fixture. The signing kit lives on LOC02's counter.
     public sealed partial class HospitalGame
     {
         private enum An02View { Clipboard, RefuteBuilder, Ex01Timecode, Preview, Confirm }
-
-        private static readonly Vector3 Ward101Bed4LookTarget = new(11.65f, 1.18f, 3.92f);
 
         private static readonly string[] NoteScopeOptions =
         {
@@ -42,10 +29,16 @@ namespace CTCC
         };
 
         private DiegeticAn02Surface an02Surface;
-        private Renderer[] wallClipboardPropRenderers;
+        private bool largePadInked, lastDrawnInk, leavingDesk;
+        private int presentedRevision = -1;
+        private SceneTarget presentedDesk;
+        private bool AtCounterForm => an02Mode == An02PresentationMode.ReceptionCounter;
+        private bool DeskInkReady => an02LargePrint || an02Surface?.IsActive != true
+            ? largePadInked : an02Surface.PadInked && !an02Surface.CounterBusy;
+        private bool HandMoving => AtCounterForm && !an02LargePrint && an02Surface?.CounterBusy == true;
         private bool an02Active;
         private bool an02LargePrint;
-        private An02PresentationMode an02Mode = An02PresentationMode.Ward101Handheld;
+        private An02PresentationMode an02Mode = An02PresentationMode.ReceptionCounter;
         private An02View an02View;
         private FirstPerson.CameraPoseSnapshot an02SavedPose;
         private Vector3 an02CamTargetPos;
@@ -88,51 +81,53 @@ namespace CTCC
         internal bool An02Phantom0740Triggered => an02Phantom0740Triggered;
         internal An02PresentationMode An02CurrentMode => an02Mode;
 
-        private void SetWallF101Visible(bool visible)
+        private void SyncCounterPresentation()
         {
-            // When Minh lifts the clipboard into his hands at AP04, hide the static wall clipboard prop so there is no duplicate sheet!
-            handPresenter?.SetAn02CompareClipSuppressed(!visible);
-            if (scene?.f101WallRenderer != null)
+            if (an02Surface == null || an02Surface.IsActive) return;
+            var desk = scene.SigningDesk;
+            bool show = live && casework != null && State != null && casework.CanSignAtDesk &&
+                desk != null && desk.isActiveAndEnabled && !an02Active &&
+                SystemInfo.graphicsDeviceType != UnityEngine.Rendering.GraphicsDeviceType.Null;
+            if (scene.ReceptionBoard != null)
             {
-                scene.f101WallRenderer.enabled = visible;
-                if (wallClipboardPropRenderers == null || (wallClipboardPropRenderers.Length > 0 && wallClipboardPropRenderers[0] == null))
-                {
-                    var wardScene = scene.f101WallRenderer.gameObject.scene;
-                    if (wardScene.IsValid())
-                    {
-                        var found = new List<Renderer>();
-                        foreach (var root in wardScene.GetRootGameObjects())
-                        {
-                            foreach (var tf in root.GetComponentsInChildren<Transform>(true))
-                            {
-                                if (tf.name.Contains("CTCC_PROP_ClipboardF101", StringComparison.Ordinal))
-                                    found.AddRange(tf.GetComponentsInChildren<Renderer>(true));
-                            }
-                        }
-                        wallClipboardPropRenderers = found.ToArray();
-                    }
-                }
-                if (wallClipboardPropRenderers != null)
-                {
-                    for (int i = 0; i < wallClipboardPropRenderers.Length; i++)
-                        if (wallClipboardPropRenderers[i] != null)
-                            wallClipboardPropRenderers[i].enabled = visible;
-                }
+                bool firstOffer = !live || casework == null || State == null || !State.Happened("CH01-T05");
+                if (scene.ReceptionBoard.activeSelf != firstOffer) scene.ReceptionBoard.SetActive(firstOffer);
             }
+            if (!show) { an02Surface.HideCounter(); return; }
+            if (an02Surface.DeskPresented && presentedDesk == desk && presentedRevision == State.f101.revision) return;
+            presentedDesk = desk;
+            presentedRevision = State.f101.revision;
+            an02Surface.PresentCounter(desk, Image("F101"), BuildCurrentAn02SurfaceState());
+        }
+
+        private void MoveToDeskTool(SigningTool tool)
+        {
+            if (!AtCounterForm || an02LargePrint || an02Surface?.IsActive != true) return;
+            bool ready = tool == SigningTool.BluePen && !an02SignComplete;
+            an02Surface.SigningHand.RequestTool(tool, ready, an02Surface.SignZoneUv, an02SignProgress, an02Surface.StampZoneUv);
+        }
+
+        private void InkDeskStamp()
+        {
+            if (!AtCounterForm || !an02SignComplete || reportDraft.Decision == FormStatus.Pending || busy || HandMoving || DeskInkReady) return;
+            if (an02LargePrint || an02Surface?.IsActive != true) largePadInked = true;
+            else if (!an02Surface.SigningHand.Dip()) return;
+            an02AwaitKeyRelease = true;
+            RenderAn02Clipboard3D();
         }
 
         private void ResetAn02ClipboardState()
         {
+            leavingDesk = false;
             an02AwaitKeyRelease = false;
             horrorDirector?.SetDecisionTension(null, false);
             dreadDirector?.SetF101RitualActive(false);
             an02Surface?.Close();
-            SetWallF101Visible(true);
             if (an02Active && player != null)
                 player.RestoreCameraPose(an02SavedPose);
             an02Active = false;
             an02LargePrint = false;
-            an02Mode = An02PresentationMode.Ward101Handheld;
+            an02Mode = An02PresentationMode.ReceptionCounter;
             an02View = An02View.Clipboard;
             an02PeekToggled = false;
             an02PeekHeld = false;
@@ -156,14 +151,19 @@ namespace CTCC
 
         private void OpenAn02Clipboard3D()
         {
-            if (State == null || !casework.CanRevise) { CloseModal(); return; }
+            if (State == null || !casework.CanSignAtDesk ||
+                !transaction.AtRequiredPlace(player.Feet, RealityTransaction.SigningDesk))
+            {
+                ui.Toast("Phiếu bàn giao", "Đến đầu quầy bên phải ô kính để ký.", 3f);
+                return;
+            }
             inspector?.Close();
-            an02Mode = An02PresentationMode.Ward101Handheld;
+            an02Mode = An02PresentationMode.ReceptionCounter;
 
             // Record F101 sheet as Examined cleanly before marking/drafting (so zero-line hotspot is immediately markable).
-            if (!HypothesisService.HasExaminedInLayerB(State, ObservationRegistry.F101Sheet))
+            if (State.layer == Reality.B && !HypothesisService.HasExaminedInLayerB(State, ObservationRegistry.F101Sheet))
             {
-                SaveCheckpoint(() => casework.ObserveAsync(ObservationRegistry.F101Sheet, "LOC03", ObservationStage.Examined),
+                SaveCheckpoint(() => casework.ObserveAsync(ObservationRegistry.F101Sheet, "LOC02", ObservationStage.Examined),
                     EnterAn02Clipboard3DImmediate);
                 return;
             }
@@ -191,7 +191,8 @@ namespace CTCC
         private void EnterAn02Clipboard3DImmediate()
         {
             if (State == null) return;
-            if (an02Mode == An02PresentationMode.Ward101Handheld && !casework.CanRevise) return;
+            if (AtCounterForm && (!casework.CanSignAtDesk || scene.SigningDesk == null ||
+                !transaction.AtRequiredPlace(player.Feet, RealityTransaction.SigningDesk))) return;
 
             if (!an02Active && player != null && player.Eye != null)
             {
@@ -201,14 +202,12 @@ namespace CTCC
                 player.ExternalCameraControl = true;
                 player.CanPlay = false;
 
-                if (an02Mode == An02PresentationMode.Ward101Handheld)
+                if (an02Mode == An02PresentationMode.ReceptionCounter)
                 {
-                    // Pillar 1: Live 3/4 Ward 101 framing! Stand at AP04 facing EAST into Room 101 toward Bed 4's curtain!
-                    Vector3 ap04 = scene.Pad("AP04") != null ? scene.Pad("AP04").position : new Vector3(6.60f, 0f, 4.95f);
-                    an02CamTargetPos = new Vector3(ap04.x - 0.08f, ap04.y + 1.54f, ap04.z + 0.20f);
-                    Vector3 mainLook = new(11.45f, ap04.y + 1.20f, 4.45f);
-                    an02CamTargetRot = Quaternion.LookRotation((mainLook - an02CamTargetPos).normalized, Vector3.up);
-                    an02PeekCamRot = Quaternion.LookRotation((Ward101Bed4LookTarget - an02CamTargetPos).normalized, Vector3.up);
+                    Vector3 origin = scene.SigningDesk.Contact;
+                    an02CamTargetPos = origin + new Vector3(.244f, .534f, .022f);
+                    an02CamTargetRot = Quaternion.LookRotation(origin + new Vector3(.044f, 0, .022f) - an02CamTargetPos, Vector3.up);
+                    an02PeekCamRot = Quaternion.LookRotation(new Vector3(-.82f, .10f, -.64f), Vector3.up);
                 }
                 else
                 {
@@ -218,12 +217,12 @@ namespace CTCC
                     an02PeekCamRot = an02CamTargetRot * Quaternion.Euler(-4f, 12f, 0f);
                 }
 
-                if (Options.reduceMotion || qaFolder != null)
+                if (Options.reduceMotion || (qaFolder != null && Argument("-ctcc-qa-probe") != "f101-motion"))
                     player.Eye.transform.SetPositionAndRotation(an02CamTargetPos, an02CamTargetRot);
             }
 
             // Auto-sync any paper Minh physically clipped onto COMPARE_CLIP_AN02 before opening F101!
-            if (an02Mode == An02PresentationMode.Ward101Handheld && string.IsNullOrEmpty(an02ClippedObsId))
+            if (an02Mode == An02PresentationMode.ReceptionCounter && string.IsNullOrEmpty(an02ClippedObsId))
             {
                 var placed = InventoryService.GetPlacedAt(State, WorldAnchors.An02CompareClip);
                 if (placed != null)
@@ -234,14 +233,16 @@ namespace CTCC
                 }
             }
 
-            if (an02View is (An02View.Preview or An02View.Confirm))
-                an02View = An02View.Clipboard;
+            an02View = an02SignComplete ? An02View.Confirm : reportDraft.Decision != FormStatus.Pending
+                ? An02View.Preview : An02View.Clipboard;
+            if (AtCounterForm && !an02Ex01Editing) an02ActiveTool = SigningTool.BluePen;
+            largePadInked = lastDrawnInk = false;
             an02PeekHeld = false;
             an02PeekToggled = false;
             an02StampHoldProgress = 0f;
             formFeedback = null;
             ex01Feedback = null;
-            dreadDirector?.SetF101RitualActive(an02Mode == An02PresentationMode.Ward101Handheld);
+            dreadDirector?.SetF101RitualActive(an02Mode == An02PresentationMode.ReceptionCounter);
             RenderAn02Clipboard3D();
         }
 
@@ -254,13 +255,12 @@ namespace CTCC
             _ => ""
         };
 
-        private void ExitAn02Clipboard3D(bool clearDraft, bool keepWardLook = false)
+        private void ExitAn02Clipboard3D(bool clearDraft)
         {
             bool wasCh06 = an02Mode == An02PresentationMode.Ch06DirectorDesk;
             horrorDirector?.SetDecisionTension(null, false);
             dreadDirector?.SetF101RitualActive(false);
             an02Surface?.Close();
-            if (!wasCh06) SetWallF101Visible(true);
             an02View = An02View.Clipboard;
             an02PeekHeld = false;
             an02PeekToggled = false;
@@ -283,13 +283,10 @@ namespace CTCC
             }
             if (an02Active && player != null)
             {
-                if (keepWardLook && !wasCh06)
-                    player.ApplyHandoffLook(Ward101Bed4LookTarget, an02OriginalFov);
-                else
-                    player.RestoreCameraPose(an02SavedPose);
+                player.RestoreCameraPose(an02SavedPose);
                 an02Active = false;
             }
-            an02Mode = An02PresentationMode.Ward101Handheld;
+            an02Mode = An02PresentationMode.ReceptionCounter;
             CloseModal();
             if (wasCh06 && State != null && State.chapter == "CH06")
                 Ch06BayBoxAn06();
@@ -297,24 +294,25 @@ namespace CTCC
 
         internal void TickAn02Clipboard3D()
         {
-            if (!an02Active || player?.Eye == null) return;
+            if (leavingDesk) return;
+            if (!an02Active) { SyncCounterPresentation(); return; }
+            if (player?.Eye == null) return;
+            if (AtCounterForm && scene.SigningDesk == null) { ExitAn02Clipboard3D(false); return; }
             if (!ui.IsModal)
             {
                 dreadDirector?.SetF101RitualActive(false);
                 an02Surface?.Close();
-                if (an02Mode == An02PresentationMode.Ward101Handheld) SetWallF101Visible(true);
                 player.RestoreCameraPose(an02SavedPose);
                 an02Active = false;
                 return;
             }
 
-            float dt = Time.unscaledDeltaTime;
+            float dt = an02Surface != null ? an02Surface.DeskDelta : Time.unscaledDeltaTime;
             var k = Keyboard.current;
             var mouse = Mouse.current;
             if (k == null || (!k.spaceKey.isPressed && !k.enterKey.isPressed))
                 an02AwaitKeyRelease = false;
 
-            // Pillar 1: Live Shoulder Peek ([RMB] hold or [V] keyboard toggle) lowers clipboard to inspect Room 101 & Bed 4!
             if (!busy && !ui.ModalInputBlocked && !an02LargePrint)
             {
                 an02PeekHeld = mouse != null && mouse.rightButton.isPressed;
@@ -327,27 +325,29 @@ namespace CTCC
             }
 
             bool peeking = !an02LargePrint && (an02PeekHeld || an02PeekToggled);
-                // During the imprint the coroutine owns the hand-off to the ward.
-                if (!busy) an02Surface?.SetPeekTarget(peeking ? 1f : 0f);
-
-            // Smoothly ease camera between 3/4 live Ward framing and Bed-4 peek look
+            an02Surface?.SetPeekTarget(peeking ? 1f : 0f);
+            float focus = AtCounterForm && !peeking && an02Surface != null ? an02Surface.ReadingAmount : 0;
+            Vector3 target = an02CamTargetPos;
+            if (AtCounterForm) target += peeking ? new Vector3(.29f, .021f, 0) : new Vector3(-.045f, -.063f, -.144f)*focus;
             Quaternion wantRot = peeking ? an02PeekCamRot : an02CamTargetRot;
             float camEase = Options.reduceMotion ? 1f : 1f - Mathf.Exp(-10f * dt);
-            player.Eye.transform.position = Vector3.Lerp(player.Eye.transform.position, an02CamTargetPos, camEase);
-            player.Eye.transform.rotation = Quaternion.Slerp(player.Eye.transform.rotation, wantRot, camEase);
-            float wantFov = (peeking && !Options.reduceMotion) ? Mathf.Max(52f, an02OriginalFov - 6f) : an02OriginalFov;
-            player.Eye.fieldOfView = Mathf.Lerp(player.Eye.fieldOfView, wantFov, camEase);
+            var eye = player.Eye;
+            eye.transform.position = Vector3.Lerp(eye.transform.position, target, camEase);
+            eye.transform.rotation = Quaternion.Slerp(eye.transform.rotation, wantRot, camEase);
+            float full = Mathf.Max(56f, 2*Mathf.Rad2Deg*Mathf.Atan(.43f / (.485f * eye.aspect)));
+            float wantFov = AtCounterForm && !peeking ? Mathf.Lerp(full, 47f, focus) : an02OriginalFov;
+            eye.fieldOfView = Mathf.Lerp(eye.fieldOfView, wantFov, camEase);
 
-            // Sync handheld clipboard anchor to camera ease & live Ward 101 tube lighting / AS-05 firewall resistance
             if (an02Surface != null && an02Surface.IsActive)
             {
-                an02Surface.UpdateAnchorForCamera(player.Eye.transform.position, an02CamTargetRot);
+                if (!AtCounterForm) an02Surface.UpdateAnchorForCamera(player.Eye.transform.position, an02CamTargetRot);
+                if (AtCounterForm && lastDrawnInk != DeskInkReady) RenderAn02Clipboard3D();
                 an02Surface.InputBlocked = busy || ui.ModalInputBlocked;
                 TickAn02AtmosphericEffects(dt);
 
                 if (ui.IsStandaloneOverlay)
                 {
-                    bool handBusy = F101SignaturePlaying || peeking ||
+                    bool handBusy = F101SignaturePlaying || peeking || HandMoving ||
                                     (an02Surface.SigningHand != null &&
                                      an02Surface.SigningHand.CurrentMode != MinhSigningHandController.ActionMode.HoverPen &&
                                      an02Surface.SigningHand.CurrentMode != MinhSigningHandController.ActionMode.HoverStamp);
@@ -368,7 +368,7 @@ namespace CTCC
             {
                 if (!an02LargePrint)
                 {
-                    if (an02Surface == null || !an02Surface.IsActive) return;
+                    if (an02Surface == null || !an02Surface.IsActive || HandMoving) return;
                     if (k.zKey.wasPressedThisFrame && !an02Ex01Editing)
                         an02Surface.SetReadingClose(!an02Surface.ReadingClose);
                     if (an02Ex01Editing && !CorroborationService.IsCorroborated(State))
@@ -391,14 +391,14 @@ namespace CTCC
                         else if (k.digit5Key.wasPressedThisFrame) HandleAn02SurfaceZoneClick("TOOL_STAMP_C");
                     }
 
-                    if (an02Mode == An02PresentationMode.Ward101Handheld && k.fKey.wasPressedThisFrame)
+                    if (an02Mode == An02PresentationMode.ReceptionCounter && k.fKey.wasPressedThisFrame)
                     {
                         LiftF101SheetToInspector();
                         return;
                     }
 
                     // Accessible keyboard signing & stamping ([Space] or [Enter] when not editing EX01)
-                    if (!an02Ex01Editing && !an02AwaitKeyRelease && reportDraft.Decision != FormStatus.Pending)
+                    if (!an02Ex01Editing && !an02AwaitKeyRelease && (AtCounterForm || reportDraft.Decision != FormStatus.Pending))
                     {
                         bool holdKey = k.spaceKey.isPressed || k.enterKey.isPressed;
                         bool tapKey = k.spaceKey.wasPressedThisFrame || k.enterKey.wasPressedThisFrame;
@@ -415,8 +415,12 @@ namespace CTCC
                         }
                         else
                         {
-                            if (easyTap && tapKey)
-                                CompleteManualStampNow();
+                            if (AtCounterForm && !DeskInkReady)
+                            {
+                                if (tapKey) InkDeskStamp();
+                            }
+                            else if (easyTap && tapKey)
+                                AdvanceManualStampHold(true, 1f);
                             else if (holdKey)
                                 AdvanceManualStampHold(true, dt);
                             else if (!an02Surface.IsHoldingStampPointer && an02StampHoldProgress > 0f)
@@ -466,10 +470,6 @@ namespace CTCC
                 tubeMul = Mathf.Lerp(1f, 0.76f, u);
                 tubeTint = Color.Lerp(tubeTint, new Color(0.68f, 0.80f, 0.96f), u * 0.65f);
             }
-            else if (scene?.bed4TubeLight != null && an02Mode == An02PresentationMode.Ward101Handheld)
-            {
-                tubeMul = scene.bed4TubeLight.enabled ? Mathf.Clamp(scene.bed4TubeLight.intensity / 1.15f, 0.45f, 1.15f) : 0.30f;
-            }
             an02Surface.SetAmbientTubeLighting(tubeMul, tubeTint);
 
             if (dirty)
@@ -484,7 +484,13 @@ namespace CTCC
 
         internal void AdvanceManualSignature(float deltaProgress, bool pressing)
         {
-            if (busy || reportDraft.Decision == FormStatus.Pending || an02SignComplete) return;
+            if (busy || (!AtCounterForm && reportDraft.Decision == FormStatus.Pending) || an02SignComplete) return;
+            if (AtCounterForm && (an02Surface?.IsActive != true || !an02Surface.SigningHand.ReadyToWrite))
+            {
+                if (pressing && !HandMoving && an02Surface?.SigningHand.HeldTool == SigningTool.BluePen)
+                    MoveToDeskTool(SigningTool.BluePen);
+                return;
+            }
 
             if (!pressing)
             {
@@ -494,18 +500,19 @@ namespace CTCC
 
             float prev = an02SignProgress;
             an02SignProgress = Mathf.Clamp01(an02SignProgress + Mathf.Max(0f, deltaProgress));
+            if (an02SignProgress >= .98f) an02SignProgress = 1f;
 
             // Throttled tactile nib-on-paper sound while dragging/holding
             if (an02SignProgress > prev + 0.005f && Time.unscaledTime >= an02NextNibSoundAt)
             {
                 an02NextNibSoundAt = Time.unscaledTime + 0.26f;
-                Vector3 pos = player != null ? player.Feet + Vector3.up * 1.4f : Vector3.zero;
+                Vector3 pos = AtCounterForm ? an02Surface.SigningHand.Tip : player.Eye.transform.position;
                 string nibCue = reportDraft.Decision == FormStatus.Refuted ? "an01PhantomNib" : "signaturePen";
                 scene.atmosphere?.From(nibCue, pos, reportDraft.Decision == FormStatus.Refuted ? 0.48f : 0.60f);
             }
 
             // Branch-specific psychological horror beats mid-signature!
-            if (an02Mode == An02PresentationMode.Ward101Handheld)
+            if (an02Mode == An02PresentationMode.ReceptionCounter)
             {
                 if (reportDraft.Decision == FormStatus.Affirmed && !an02Phantom0740Triggered && an02SignProgress >= 0.46f)
                 {
@@ -540,9 +547,17 @@ namespace CTCC
                 an02AwaitKeyRelease = Keyboard.current is { } keyboard &&
                     (keyboard.spaceKey.isPressed || keyboard.enterKey.isPressed);
                 an02View = An02View.Confirm;
-                an02ActiveTool = StampToolForDecision(reportDraft.Decision);
-                an02Surface?.SigningHand?.SetTool(an02ActiveTool);
                 an02Surface?.SigningHand?.EndManualSign(completed: true);
+                if (AtCounterForm)
+                {
+                    // A signature on its own is a draft. The player must reach for the wood separately.
+                    an02Surface.SigningHand.ReturnToCounter();
+                }
+                else
+                {
+                    an02ActiveTool = StampToolForDecision(reportDraft.Decision);
+                    an02Surface?.SigningHand?.SetTool(an02ActiveTool);
+                }
                 horrorDirector?.SetDecisionTension(reportDraft.Decision, atConfirmStep: true);
             }
 
@@ -553,12 +568,14 @@ namespace CTCC
         {
             if (busy || !an02SignComplete || reportDraft.Decision == FormStatus.Pending) return;
 
+            if (AtCounterForm && (!DeskInkReady || HandMoving)) return;
             if (!holding)
             {
                 if (an02StampHoldProgress > 0f)
                 {
                     an02StampHoldProgress = 0f;
                     an02Surface?.SigningHand?.EndManualStamp();
+                    if (AtCounterForm && IsAn02DirectSurfaceActive) an02Surface.SigningHand.ShowPressure(0);
                     RenderAn02Clipboard3D();
                 }
                 return;
@@ -567,7 +584,8 @@ namespace CTCC
             // 0.55s heavy wooden compression before rubber seal slams down!
             float holdDuration = Options.reduceMotion ? 0.08f : 0.55f;
             an02StampHoldProgress = Mathf.Clamp01(an02StampHoldProgress + dt / holdDuration);
-            an02Surface?.SigningHand?.SetManualStampState(an02Surface.StampZoneUv, an02StampHoldProgress);
+            if (AtCounterForm) an02Surface.SigningHand.ShowPressure(an02StampHoldProgress);
+            else an02Surface?.SigningHand?.SetManualStampState(an02Surface.StampZoneUv, an02StampHoldProgress);
             RenderAn02Clipboard3D();
 
             if (an02StampHoldProgress >= 1f)
@@ -577,6 +595,7 @@ namespace CTCC
         private void CompleteManualStampNow()
         {
             if (busy || !an02SignComplete || reportDraft.Decision == FormStatus.Pending) return;
+            if (AtCounterForm && (!DeskInkReady || an02StampHoldProgress < 1f)) return;
             an02StampHoldProgress = 1f;
             an02View = An02View.Confirm;
             if (an02Mode == An02PresentationMode.Ch06DirectorDesk)
@@ -607,6 +626,7 @@ namespace CTCC
             {
                 int max = Ex01MaxDigitForSlot(ex01DigitCursor);
                 ex01Digits[ex01DigitCursor] = Mathf.Clamp(typed, 0, max);
+                if (IsAn02DirectSurfaceActive) an02Surface.SigningHand.WriteGraphite(ex01DigitCursor, ex01Digits[ex01DigitCursor]);
                 if (ex01DigitCursor == 0 && ex01Digits[0] == 2 && ex01Digits[1] > 3)
                     ex01Digits[1] = 3;
                 ex01DigitCursor = (ex01DigitCursor + 1) % 4;
@@ -675,6 +695,7 @@ namespace CTCC
             if (cur < 0) cur = delta >= 0 ? 0 : max;
             else cur = (cur + delta + (max + 1)) % (max + 1);
             ex01Digits[slot] = cur;
+            if (IsAn02DirectSurfaceActive) an02Surface.SigningHand.WriteGraphite(slot, cur);
             if (slot == 0 && ex01Digits[0] == 2 && ex01Digits[1] > 3)
                 ex01Digits[1] = 3;
             ex01DigitCursor = slot;
@@ -685,7 +706,6 @@ namespace CTCC
         private void LiftF101SheetToInspector()
         {
             an02Surface?.Close();
-            SetWallF101Visible(true);
             var spec = ObservationRegistry.Get(ObservationRegistry.F101Sheet);
             if (spec != null)
                 OpenObservationInspector(spec, onReturn: EnterAn02Clipboard3DImmediate, returnLabel: "Quay lại bảng kẹp");
@@ -694,15 +714,15 @@ namespace CTCC
         private void RenderAn02Clipboard3D()
         {
             if (State == null) { ExitAn02Clipboard3D(false); return; }
-            if (an02Mode == An02PresentationMode.Ward101Handheld && !casework.CanRevise) { ExitAn02Clipboard3D(false); return; }
+            if (an02Mode == An02PresentationMode.ReceptionCounter && !casework.CanRevise) { ExitAn02Clipboard3D(false); return; }
 
             bool atConfirm = an02SignComplete || an02View is (An02View.Preview or An02View.Confirm);
             horrorDirector?.SetDecisionTension(
                 reportDraft.Decision != FormStatus.Pending ? reportDraft.Decision : null,
                 atConfirm);
 
-            // Default Mode: 100% Diegetic 3/4 Handheld F101 + Real Clipped Document + Wooden Tool Tray!
-            bool useDirectSurface = !an02LargePrint && an02Surface != null &&
+            // The reception desk and the CH06 mirror share the document renderer.
+            bool useDirectSurface = !an02LargePrint && an02Surface != null && an02Surface.SigningHand?.IsMounted == true &&
                                     SystemInfo.graphicsDeviceType != UnityEngine.Rendering.GraphicsDeviceType.Null;
             if (useDirectSurface)
             {
@@ -712,11 +732,10 @@ namespace CTCC
 
             // Opt-in Accessible Large Print 130% (and headless fallback) sharing 100% identical state!
             an02Surface?.Close();
-            if (an02Mode == An02PresentationMode.Ward101Handheld) SetWallF101Visible(true);
             if (an02Mode == An02PresentationMode.Ch06DirectorDesk) { Ch06ReviewF101Modal(); return; }
             if (an02View == An02View.Ex01Timecode) { RenderAn02Ex01MarginLarge(); return; }
             if (an02View == An02View.RefuteBuilder) { RenderAn02RefuteBuilderLarge(); return; }
-            if (an02View is (An02View.Preview or An02View.Confirm)) { RenderAn02PreviewAndConfirmLarge(); return; }
+            if (reportDraft.Decision != FormStatus.Pending && an02View is (An02View.Preview or An02View.Confirm)) { RenderAn02PreviewAndConfirmLarge(); return; }
             RenderAn02MainLarge();
         }
 
@@ -726,15 +745,17 @@ namespace CTCC
             if (openedNow)
             {
                 Vector3 camP = player?.Eye != null ? player.Eye.transform.position : an02CamTargetPos;
+                if (AtCounterForm)
+                    an02Surface.PresentCounter(scene.SigningDesk, Image("F101"), BuildCurrentAn02SurfaceState());
+                else an02Surface.HideCounter();
                 an02Surface.Open(camP, an02CamTargetRot, Image("F101"), ActiveVolume(), Options.reduceMotion, HandleAn02SurfaceZoneClick);
                 an02Surface.OnSignDragSample = HandleSignDragSample;
                 an02Surface.OnStampHoldSample = HandleStampHoldSample;
+                if (AtCounterForm) an02Surface.OnDeskSettled = RenderAn02Clipboard3D;
             }
-            if (an02Mode == An02PresentationMode.Ward101Handheld)
-                SetWallF101Visible(false);
-
             var surfaceState = BuildCurrentAn02SurfaceState();
             an02Surface.InputBlocked = busy || ui.ModalInputBlocked;
+            lastDrawnInk = DeskInkReady;
             an02Surface.Redraw(surfaceState);
 
             ActionChoice[] chips = an02Mode == An02PresentationMode.Ch06DirectorDesk
@@ -766,21 +787,30 @@ namespace CTCC
             {
                 whisper = "Ghi giờ bằng bốn chữ số   ·   [Enter] Đối chiếu   ·   [Esc] Đặt xuống";
             }
+            else if (an02SignComplete && (reportDraft.Decision == FormStatus.Pending ||
+                an02Surface.SigningHand.HeldTool != StampToolForDecision(reportDraft.Decision)))
+            {
+                whisper = "Lấy con dấu cạnh hộp mực   ·   [3] Đã bàn giao   [4] Chờ kiểm tra   [5] Sai lệch";
+            }
+            else if (an02SignComplete && !DeskInkReady)
+            {
+                whisper = "Chấm dấu vào hộp mực đỏ bên phải   ·   [Space] Chấm mực   ·   [Esc] Giữ nháp";
+            }
             else if (an02SignComplete)
             {
                 whisper = Options.reduceMotion || Options.alternateBindings
                     ? "Đã ký   ·   Nhấn [Space] lần nữa để đóng dấu   ·   [Esc] Giữ bản nháp"
                     : "Đã ký   ·   Thả rồi giữ [Space] hoặc ấn chuột trên ô dấu   ·   [Esc] Giữ bản nháp";
             }
-            else if (reportDraft.Decision != FormStatus.Pending)
+            else if (an02Surface.CanSignHere)
             {
                 whisper = Options.reduceMotion || Options.alternateBindings
-                    ? "[Space] Ký tên   ·   [V] Liếc phòng   ·   [Esc] Giữ bản nháp"
-                    : "Kéo bút qua dòng ký tên hoặc giữ [Space]   ·   [V] Liếc phòng";
+                    ? "[Space] Ký tên   ·   [V] Nhìn lên   ·   [Esc] Giữ bản nháp"
+                    : "Kéo bút qua dòng ký tên hoặc giữ [Space]   ·   [V] Nhìn lên";
             }
             else
             {
-                whisper = "[1–5] Chọn dụng cụ   ·   [Z] Đọc gần   ·   Giữ chuột phải để nhìn phòng";
+                whisper = "Lấy bút bi xanh cạnh phiếu để ký   ·   [1] Bút bi   [2] Chì đỏ   [Z] Đọc gần";
             }
 
             if (openedNow || !ui.IsStandaloneOverlay)
@@ -792,7 +822,6 @@ namespace CTCC
                     {
                         dreadDirector?.SetF101RitualActive(false);
                         an02Surface?.Close();
-                        if (an02Mode == An02PresentationMode.Ward101Handheld) SetWallF101Visible(true);
                     },
                     microChips: chips,
                     onLargePrintKey: ToggleAn02LargePrint,
@@ -807,6 +836,8 @@ namespace CTCC
         private void ToggleAn02LargePrint()
         {
             an02LargePrint = !an02LargePrint;
+            largePadInked = false;
+            an02StampHoldProgress = 0;
             RenderAn02Clipboard3D();
         }
 
@@ -960,6 +991,17 @@ namespace CTCC
         {
             if (State == null || busy || string.IsNullOrEmpty(zoneId)) return;
 
+            if (zoneId == "INK_PAD") { InkDeskStamp(); return; }
+            if (zoneId == "TOOL_GRAPHITE") zoneId = "EX01_MARGIN";
+            if (AtCounterForm && HandMoving) return;
+            if (AtCounterForm && zoneId is ("MARK_ZERO" or "MARK_CARD" or "LINK_CONTRADICTION" or "NOTE_SCOPE" or "NOTE_VERDICT"))
+            {
+                an02ActiveTool = an02Surface.SigningHand.HeldTool ?? SigningTool.BluePen;
+                if (an02SignProgress > 0) ResetPartialSignatureForEdit();
+            }
+            if (AtCounterForm && an02SignComplete && (zoneId.StartsWith("MARK_", StringComparison.Ordinal) ||
+                zoneId.StartsWith("EX01_", StringComparison.Ordinal) || zoneId is "TOOL_PEN" or "TOOL_RED_PENCIL"))
+                ResetPartialSignatureForEdit();
             if (zoneId == "CH06_CLOSE") { ExitAn02Clipboard3D(clearDraft: true); return; }
             if (zoneId == "CH06_FLIP_E01")
             {
@@ -974,11 +1016,12 @@ namespace CTCC
                 return;
             }
 
-            // --- PHYSICAL WOODEN TOOL TRAY (ZERO A/B/C CHECKBOXES!) ---
+            // Pick up a tool on the counter, or select it in the separate CH06 comparison.
             if (zoneId == "TOOL_PEN")
             {
                 an02Ex01Editing = false;
                 an02ActiveTool = SigningTool.BluePen;
+                MoveToDeskTool(an02ActiveTool);
                 RenderAn02Clipboard3D();
                 return;
             }
@@ -986,6 +1029,7 @@ namespace CTCC
             {
                 an02Ex01Editing = false;
                 an02ActiveTool = SigningTool.RedAuditPencil;
+                MoveToDeskTool(an02ActiveTool);
                 if (string.IsNullOrEmpty(an02ClippedObsId) && HypothesisService.HasExaminedInLayerB(State, ObservationRegistry.Bed4Card))
                     an02ClippedObsId = ObservationRegistry.Bed4Card;
                 RenderAn02Clipboard3D();
@@ -1087,6 +1131,7 @@ namespace CTCC
                 }
                 an02Ex01Editing = !an02Ex01Editing;
                 an02ActiveTool = an02Ex01Editing ? SigningTool.GraphitePencil : SigningTool.BluePen;
+                MoveToDeskTool(an02ActiveTool);
                 RenderAn02Clipboard3D();
                 return;
             }
@@ -1137,10 +1182,20 @@ namespace CTCC
             if (reportDraft.Decision != decision)
             {
                 reportDraft.Decision = decision;
-                ResetPartialSignatureForEdit();
+                if (!AtCounterForm || !an02SignComplete) ResetPartialSignatureForEdit();
                 an02Phantom0740Triggered = false;
             }
-            an02ActiveTool = an02SignComplete ? stampTool : SigningTool.BluePen;
+            an02ActiveTool = AtCounterForm || an02SignComplete ? stampTool : SigningTool.BluePen;
+            if (AtCounterForm)
+            {
+                MoveToDeskTool(stampTool);
+                if (an02SignComplete && decision == FormStatus.Affirmed && !an02Phantom0740Triggered)
+                {
+                    an02Phantom0740Triggered = true;
+                    an02Phantom0740Timer = Options.reduceMotion ? 0 : .42f;
+                }
+                if (an02SignComplete && decision == FormStatus.Unverified) scene.motion?.SlowFans(5f);
+            }
             an02View = an02SignComplete ? An02View.Confirm : An02View.Preview;
             formFeedback = null;
             RenderAn02Clipboard3D();
@@ -1176,9 +1231,11 @@ namespace CTCC
                 an02ContradictionBridged = true;
                 scene.atmosphere?.From("clipTouch", player.Feet + Vector3.up * 1.4f, 0.52f);
             }
-            ResetPartialSignatureForEdit();
-            an02ActiveTool = SigningTool.BluePen;
-            an02View = An02View.Preview;
+            if (!an02SignComplete) ResetPartialSignatureForEdit();
+            else if (!Options.reduceMotion) an02ResistanceBurstTimer = .45f;
+            an02ActiveTool = SigningTool.StampRefuted;
+            MoveToDeskTool(an02ActiveTool);
+            an02View = an02SignComplete ? An02View.Confirm : An02View.Preview;
             formFeedback = null;
             RenderAn02Clipboard3D();
         }
@@ -1253,7 +1310,9 @@ namespace CTCC
             an02SignProgress = 0f;
             an02SignComplete = false;
             an02StampHoldProgress = 0f;
+            largePadInked = false;
             an02Surface?.SigningHand?.EndManualSign(completed: false);
+            if (AtCounterForm && an02Surface?.IsActive == true) an02Surface.SigningHand.CancelImpression();
             an02Surface?.SigningHand?.EndManualStamp();
         }
 
@@ -1314,6 +1373,7 @@ namespace CTCC
 
             choices.Add(new ActionChoice(Check(reportDraft.Decision == FormStatus.Affirmed) + "Dấu ĐÃ BÀN GIAO · 0 (Xác nhận 0 theo bảng kê)", () =>
             {
+                ResetPartialSignatureForEdit();
                 reportDraft.Decision = FormStatus.Affirmed;
                 formFeedback = null;
                 an02View = An02View.Preview;
@@ -1321,6 +1381,7 @@ namespace CTCC
             }));
             choices.Add(new ActionChoice(Check(reportDraft.Decision == FormStatus.Unverified) + "Dấu CHỜ KIỂM TRA (Chưa đủ căn cứ · giữ phiếu chờ)", () =>
             {
+                ResetPartialSignatureForEdit();
                 reportDraft.Decision = FormStatus.Unverified;
                 formFeedback = null;
                 an02View = An02View.Preview;
@@ -1328,6 +1389,7 @@ namespace CTCC
             }));
             choices.Add(new ActionChoice(Check(reportDraft.Decision == FormStatus.Refuted) + "Bút chì đỏ & Dấu SAI LỆCH (Kẹp giấy & viết Lời phê 2 ô)", () =>
             {
+                ResetPartialSignatureForEdit();
                 reportDraft.Decision = FormStatus.Refuted;
                 formFeedback = null;
                 an02View = An02View.RefuteBuilder;
@@ -1579,7 +1641,8 @@ namespace CTCC
             }
             else
             {
-                choices.Add(new ActionChoice("Đóng dấu gỗ xác nhận ca trực", () =>
+                if (!largePadInked) choices.Add(new ActionChoice("Chấm dấu vào hộp mực đỏ", InkDeskStamp));
+                else choices.Add(new ActionChoice("Ấn dấu lên phiếu bàn giao", () =>
                     StartCoroutine(SignAn02F101(reportDraft.Decision, submission))));
                 choices.Add(new ActionChoice("Quay lại chỉnh sửa (chưa đóng dấu)", () =>
                 {
@@ -1595,19 +1658,41 @@ namespace CTCC
                 choices.ToArray(), () => { an02View = An02View.Clipboard; RenderAn02Clipboard3D(); }, Image("F101"), largePrint: true);
         }
 
+        private IEnumerator StepBackFromCounter()
+        {
+            leavingDesk = true;
+            var eye = player.Eye;
+            var start = player.CaptureCameraPose();
+            try
+            {
+                float t = 0;
+                while (t < 1 && an02Active)
+                {
+                    t = Mathf.Min(1, t + an02Surface.DeskDelta / .46f);
+                    an02Surface.SigningHand.WithdrawHands(Mathf.SmoothStep(0,1,t/.82f));
+                    float rise = Mathf.SmoothStep(0,1,t);
+                    eye.transform.SetPositionAndRotation(Vector3.Lerp(start.WorldPosition, an02SavedPose.WorldPosition, rise),
+                        Quaternion.Slerp(start.WorldRotation, an02SavedPose.WorldRotation, rise));
+                    eye.fieldOfView = Mathf.Lerp(start.Fov, an02SavedPose.Fov, rise);
+                    yield return null;
+                }
+            }
+            finally { leavingDesk = false; }
+        }
+
         private IEnumerator SignAn02F101(FormStatus choice, DeductionSubmission submission)
         {
             if (busy || an02View != An02View.Confirm) yield break;
-            if (!casework.CanRevise || !transaction.AtRequiredPlace(player.Feet, RealityTransaction.WardClipboard))
+            if (!casework.CanSignAtDesk || !DeskInkReady || !transaction.AtRequiredPlace(player.Feet, RealityTransaction.SigningDesk))
             {
-                formFeedback = "Mình cần đứng ở vùng an toàn cạnh cửa Phòng 101 để ký.";
+                formFeedback = "Cần đứng sát quầy trực và chấm mực trước khi đóng dấu.";
                 ui.SilentThought(formFeedback, 4.4f);
                 RenderAn02Clipboard3D();
                 yield break;
             }
 
             int previousRevision = State.f101.revision;
-            Vector3 paperPos = player != null ? player.Feet + Vector3.up * 1.35f : Vector3.zero;
+            Vector3 paperPos = scene.SigningDesk.Contact;
             bool committed = false;
             bool revisionChanged = false;
             busy = true;
@@ -1625,7 +1710,7 @@ namespace CTCC
                     formFeedback = result switch
                     {
                         CommitResult.PadRequired => task.Result.Evaluation.Message,
-                        CommitResult.Obstructed => "Đang đứng trong vùng biến đổi hốc giường 4. Hãy bước về gần cửa rồi ký lại.",
+                        CommitResult.Obstructed => "Chưa thể nhận bàn giao. Thử lại tại quầy trực.",
                         _ => "Chưa ghi được bản lưu. Bản nháp và chữ ký vẫn được giữ nguyên."
                     };
                     ui.SilentThought(formFeedback, 5.0f);
@@ -1638,21 +1723,19 @@ namespace CTCC
                     {
                         dreadDirector?.NotifyF101Signing();
                         voice?.StopCurrent();
-                        an02Surface?.PlayStampPressNow(instant: Options.reduceMotion || qaFolder != null);
+                        if (IsAn02DirectSurfaceActive)
+                        {
+                            an02Surface.DrawImprint(choice);
+                            an02Surface.SigningHand.LiftImpression();
+                        }
                         scene.atmosphere?.From("stamp", paperPos);
                         scene.atmosphere?.LeaveSilenceAfterStamp(1.25f);
-                        ui.Caption("[Dấu cao su chạm giấy · N. H. Minh]", 1.3f, aboveModal: true);
 
-                        // Pillar 4: Smoothly lower the clipboard RIGHT AFTER stamping so the player witnesses Room 101 transform live!
-                        if (!Options.reduceMotion && qaFolder == null && an02Surface != null && an02Surface.IsActive)
+                        if (IsAn02DirectSurfaceActive)
                         {
-                            yield return new WaitForSecondsRealtime(0.28f);
-                            an02Surface.SetPeekTarget(1f);
-                            yield return new WaitForSecondsRealtime(0.55f);
-                        }
-                        else
-                        {
-                            yield return new WaitForSecondsRealtime(0.08f);
+                            while (an02Surface.CounterBusy) yield return null;
+                            yield return new WaitForSecondsRealtime(Options.reduceMotion ? .12f : .52f);
+                            if (!Options.reduceMotion) yield return StepBackFromCounter();
                         }
                         StartCoroutine(PlayF101Signature(State.f101.current, State.f101.revision));
                     }
@@ -1666,9 +1749,14 @@ namespace CTCC
             }
 
             if (committed)
-                ExitAn02Clipboard3D(clearDraft: true, keepWardLook: revisionChanged && qaFolder == null);
+                ExitAn02Clipboard3D(clearDraft: true);
             else
+            {
+                an02StampHoldProgress = 0;
+                an02AwaitKeyRelease = true;
+                if (IsAn02DirectSurfaceActive) an02Surface.SigningHand.ShowPressure(0);
                 RenderAn02Clipboard3D();
+            }
         }
 
         private IEnumerator CommitCh06MirrorRevision(FormStatus targetDecision)
@@ -1688,7 +1776,6 @@ namespace CTCC
                     an02Surface?.PlayStampPressNow(instant: Options.reduceMotion || qaFolder != null);
                     scene.atmosphere?.From("stamp", paperPos);
                     scene.atmosphere?.LeaveSilenceAfterStamp(1.05f);
-                    ui.Caption("[Dấu gỗ sửa F101 chạm giấy — vết dấu lần đầu vẫn còn nguyên cạnh E01-B]", 2.8f, aboveModal: true);
                     yield return new WaitForSecondsRealtime(Options.reduceMotion || qaFolder != null ? 0.08f : 0.65f);
                     ui.Toast("ĐÃ GẠCH SỬA PHIẾU F101",
                         $"Phiếu F101 đã chuyển sang {Status(State.f101.current)} (lịch sử lần ký đầu tại CH01 vẫn được giữ nguyên).", 5.2f);

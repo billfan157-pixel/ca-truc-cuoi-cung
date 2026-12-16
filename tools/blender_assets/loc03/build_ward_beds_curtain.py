@@ -25,39 +25,48 @@ import hero_lib as H  # noqa: E402
 import ward_lib as W  # noqa: E402
 
 
-def _caster_wheel(objs, prefix, x, y, wheel_r=0.046, z_top=0.19):
-    objs.append(H.cyl(f"{prefix}_Stem", (x, y, wheel_r * 2 + 0.012), (x, y, z_top), 0.016, "satin_inox", seg=12))
-    objs.append(H.cyl(f"{prefix}_Bearing", (x, y, wheel_r * 2 + 0.008), (x, y, wheel_r * 2 + 0.026), 0.024, "satin_inox", seg=14))
+def _caster_wheel(objs, prefix, x, y, wheel_r=0.046, z_top=0.19, mount_plate=False):
+    # Welded/bolted upper swivel race collar + optional top flange plate for cabinets
+    if mount_plate:
+        objs.append(H.box(f"{prefix}_Plate", (x, y, z_top - 0.005), (0.068, 0.068, 0.010), "satin_inox", bevel=0.002))
+        for bx in (-0.022, 0.022):
+            for by in (-0.022, 0.022):
+                objs.append(H.cyl(f"{prefix}_Bolt_{bx:.2f}_{by:.2f}", (x + bx, y + by, z_top - 0.014), (x + bx, y + by, z_top - 0.008), 0.004, "steel_dark", seg=8))
+    objs.append(H.cyl(f"{prefix}_Stem", (x, y, wheel_r * 2 + 0.014), (x, y, z_top), 0.016, "satin_inox", seg=12))
+    objs.append(H.cyl(f"{prefix}_Bearing", (x, y, wheel_r * 2 + 0.008), (x, y, wheel_r * 2 + 0.028), 0.025, "satin_inox", seg=14, bevel=0.002))
+    # Stamped steel swivel fork bridge + side yokes gripping the wheel axle cleanly
+    objs.append(H.box(f"{prefix}_ForkCrown", (x, y, wheel_r * 2 + 0.006), (0.054, 0.046, 0.010), "satin_inox", bevel=0.002))
     objs.append(H.cyl(f"{prefix}_Tire", (x - 0.017, y, wheel_r), (x + 0.017, y, wheel_r), wheel_r, "rubber", seg=20, bevel=0.005))
     objs.append(H.cyl(f"{prefix}_Hub", (x - 0.020, y, wheel_r), (x + 0.020, y, wheel_r), wheel_r * 0.56, "satin_inox", seg=16))
-    objs.append(H.cyl(f"{prefix}_Axle", (x - 0.026, y, wheel_r), (x + 0.026, y, wheel_r), 0.008, "satin_inox", seg=10))
+    objs.append(H.cyl(f"{prefix}_Axle", (x - 0.028, y, wheel_r), (x + 0.028, y, wheel_r), 0.008, "steel_dark", seg=10))
     for side in (-1, 1):
-        objs.append(H.box(f"{prefix}_Yoke_{side}", (x + side * 0.023, y, wheel_r + 0.028), (0.007, 0.044, 0.066), "satin_inox", bevel=0.002))
+        objs.append(H.box(f"{prefix}_Yoke_{side}", (x + side * 0.023, y, wheel_r + 0.028), (0.007, 0.044, 0.068), "satin_inox", bevel=0.002))
     objs.append(H.box(f"{prefix}_Brake", (x, y - 0.044, wheel_r + 0.042), (0.026, 0.032, 0.008), "plastic_red", bevel=0.002, rot=(math.radians(18), 0, 0)))
 
 
 def _build_ward_bed_common(lived_bed2: bool = False):
     """Authentic 1987 Vietnamese tubular steel hospital bed (exact 0.88 x 2.06 m footprint)
-    with real Blender Cloth-Simulated blanket drape, indented cotton pillow & fitted sheet."""
+    with continuous welded end-arch corner legs into casters (ZERO floating tubes!),
+    real Blender Cloth-Simulated blanket drape, indented cotton pillow & fitted sheet."""
     objs = []
 
-    # 1. Tubular enameled steel bedframe, legs, gussets, casters, slats & elevation crank
+    # 1. Tubular enameled steel bedframe, continuous corner legs into casters at y = +/-0.96, slats & elevation crank
     for x in (-0.385, 0.385):
-        objs.append(H.box(f"SideFrame_{x:.2f}", (x, 0, 0.545), (0.036, 1.92, 0.048), "bed_enamel_green", bevel=0.005, grain="Y"))
-        for y in (-0.875, 0.875):
-            _caster_wheel(objs, f"BedCaster_{x:.2f}_{y:.2f}", x, y, wheel_r=0.046, z_top=0.19)
-            objs.append(H.cyl(f"Leg_{x:.2f}_{y:.2f}", (x, y, 0.175), (x, y, 0.565), 0.021, "bed_enamel_green", seg=14))
-            objs.append(H.cyl(f"LegCollar_{x:.2f}_{y:.2f}", (x, y, 0.515), (x, y, 0.575), 0.027, "bed_enamel_green", seg=14, bevel=0.003))
-        objs.append(H.cyl(f"LowerRail_{x:.2f}", (x, -0.875, 0.31), (x, 0.875, 0.31), 0.013, "bed_enamel_green", seg=12))
+        objs.append(H.box(f"SideFrame_{x:.2f}", (x, 0, 0.545), (0.036, 1.94, 0.048), "bed_enamel_green", bevel=0.005, grain="Y"))
+        for y in (-0.96, 0.96):
+            _caster_wheel(objs, f"BedCaster_{x:.2f}_{y:.2f}", x, y, wheel_r=0.046, z_top=0.195)
+            objs.append(H.cyl(f"LegSocket_{x:.2f}_{y:.2f}", (x, y, 0.175), (x, y, 0.255), 0.026, "satin_inox", seg=14, bevel=0.003))
+            objs.append(H.cyl(f"LegCollar_{x:.2f}_{y:.2f}", (x, y, 0.515), (x, y, 0.578), 0.028, "bed_enamel_green", seg=14, bevel=0.003))
+        objs.append(H.cyl(f"LowerRail_{x:.2f}", (x, -0.96, 0.31), (x, 0.96, 0.31), 0.014, "bed_enamel_green", seg=12))
     # Cross undercarriage tie bars + elevation leadscrew
     for cy in (-0.52, 0.52):
         objs.append(H.cyl(f"UnderCross_{cy:.2f}", (-0.385, cy, 0.31), (0.385, cy, 0.31), 0.012, "bed_enamel_green", seg=10))
     objs.append(H.cyl("LeadScrew", (0.14, -0.96, 0.43), (0.14, 0.38, 0.43), 0.011, "steel_dark", seg=10))
 
-    # Head (+Y, 1.12m) & Foot (-Y, 0.91m) bent U-tube arches with vertical spindles & riveted enamel nameplate
+    # Head (+Y, 1.12m) & Foot (-Y, 0.91m) bent U-tube arches descending continuously to z=0.185 directly into caster sockets!
     for idx, y in enumerate((-0.96, 0.96)):
         top_z = 1.12 if y > 0 else 0.91
-        objs.append(H.pipe(f"EndArch_{idx}", C.make_rounded_u(y, 0.22, top_z, 0.385, radius=0.088), 0.021, "bed_enamel_green", res=5))
+        objs.append(H.pipe(f"EndArch_{idx}", C.make_rounded_u(y, 0.185, top_z, 0.385, radius=0.088), 0.021, "bed_enamel_green", res=5))
         objs.append(H.cyl(f"EndCrossLow_{idx}", (-0.385, y, 0.43), (0.385, y, 0.43), 0.016, "bed_enamel_green", seg=12))
         objs.append(H.cyl(f"EndCrossMid_{idx}", (-0.385, y, 0.62), (0.385, y, 0.62), 0.015, "bed_enamel_green", seg=12))
         for sx in (-0.28, -0.14, 0.0, 0.14, 0.28):
@@ -218,55 +227,74 @@ def build_curtain_assembly():
     w = 2.38
     ch = 1.92
 
-    # Extruded anodized aluminum I-track rail + end stoppers
-    track_objs.append(H.box("TrackRailMain", (w * 0.5, 0, 0.078), (w + 0.10, 0.024, 0.026), "satin_inox", bevel=0.003))
-    track_objs.append(H.box("TrackRailLip", (w * 0.5, 0, 0.062), (w + 0.10, 0.034, 0.008), "satin_inox", bevel=0.002))
+    # Extruded anodized aluminum I-track rail + recessed glider channel + end stoppers
+    track_objs.append(H.box("TrackRailMain", (w * 0.5, 0, 0.080), (w + 0.10, 0.026, 0.028), "satin_inox", bevel=0.003))
+    track_objs.append(H.box("TrackRailSlot", (w * 0.5, 0, 0.064), (w + 0.08, 0.010, 0.008), "steel_dark", bevel=0.0))
+    track_objs.append(H.box("TrackRailLip", (w * 0.5, 0, 0.062), (w + 0.10, 0.036, 0.008), "satin_inox", bevel=0.002))
     for ex in (-0.05, w + 0.05):
-        track_objs.append(H.box(f"TrackEndCap_{ex:.2f}", (ex, 0, 0.074), (0.016, 0.036, 0.032), "plastic_black", bevel=0.002))
+        track_objs.append(H.box(f"TrackEndCap_{ex:.2f}", (ex, 0, 0.074), (0.018, 0.038, 0.034), "plastic_black", bevel=0.0025))
 
-    # 3 Ceiling suspension rods + bolted ceiling rosettes (rising 0.86m to ceiling)
+    # 3 Ceiling suspension rods + bolted ceiling rosettes (rising 0.86m to ceiling) + track clamp saddles
     for hx in (0.06, w * 0.5, w - 0.06):
-        track_objs.append(H.cyl(f"TrackHanger_{hx:.2f}", (hx, 0, 0.088), (hx, 0, 0.86), 0.0075, "satin_inox", seg=10))
-        track_objs.append(H.cyl(f"TrackCollar_{hx:.2f}", (hx, 0, 0.085), (hx, 0, 0.125), 0.014, "satin_inox", seg=12))
-        track_objs.append(H.cyl(f"CeilingFlange_{hx:.2f}", (hx, 0, 0.845), (hx, 0, 0.865), 0.032, "satin_inox", seg=16))
+        track_objs.append(H.cyl(f"TrackHanger_{hx:.2f}", (hx, 0, 0.090), (hx, 0, 0.86), 0.008, "satin_inox", seg=12))
+        track_objs.append(H.box(f"TrackClamp_{hx:.2f}", (hx, 0, 0.096), (0.028, 0.034, 0.022), "satin_inox", bevel=0.002))
+        track_objs.append(H.cyl(f"TrackCollar_{hx:.2f}", (hx, 0, 0.104), (hx, 0, 0.132), 0.014, "satin_inox", seg=12))
+        track_objs.append(H.cyl(f"CeilingFlange_{hx:.2f}", (hx, 0, 0.844), (hx, 0, 0.866), 0.036, "satin_inox", seg=18, bevel=0.002))
 
-    # 15 chrome glider carriers & S-hooks spaced organically along track
+    # 15 chrome glider carriers, S-hooks & grommet header rings EXACTLY aligned to the 15 curtain pleat pinch nodes!
+    # Every S-hook passes cleanly through its grommet eyelet at (gx, 0.0, -0.014) — ZERO floating/disconnected hooks!
     n_hooks = 15
-    hook_xs = [0.025 + (w - 0.05) * k / float(n_hooks - 1) for k in range(n_hooks)]
+    hook_xs = [0.024 + (w - 0.048) * k / float(n_hooks - 1) for k in range(n_hooks)]
     for k, gx in enumerate(hook_xs):
-        track_objs.append(H.box(f"Glider_{k}", (gx, 0, 0.058), (0.014, 0.016, 0.014), "plastic_ivory", bevel=0.002))
-        track_objs.append(H.pipe(f"Hook_{k}", [(gx, 0, 0.054), (gx, 0.010, 0.028), (gx, 0, 0.002)], 0.003, "satin_inox", res=3))
+        # Twin-wheel carrier gliding inside aluminum channel
+        track_objs.append(H.box(f"Glider_{k}", (gx, 0, 0.058), (0.016, 0.018, 0.014), "plastic_ivory", bevel=0.002))
+        # Metal carrier eye + closed S-hook descending straight through cloth grommet at (gx, 0.0, -0.014)!
+        track_objs.append(H.pipe(f"Hook_{k}", [
+            (gx, 0.0, 0.054), (gx, 0.007, 0.032), (gx, 0.008, 0.006), (gx, 0.0, -0.014), (gx, -0.007, -0.008)
+        ], 0.0032, "satin_inox", res=4))
 
     # REAL BLENDER CLOTH SIMULATION FOR PRIVACY CURTAIN DRAPERY!
-    # Start slightly pleated with natural non-uniform wavelength, pin the top ring nodes (v==0),
-    # and run gravity + subtle asymmetric air current so the hem hangs organically with natural folds!
-    nx, ny = 42, 18
+    # Header edge (v==0) pinches cleanly to y=0 at every single hook_x so every S-hook seats into a real grommet!
+    # Between hooks, pleats swell organically with smooth 56-column resolution (eliminating faceted hem corners!).
+    nx, ny = 56, 22
+    n_spans = n_hooks - 1  # 14 spans between 15 hooks
 
     def curtain_init(u, v):
-        x = u * w
-        # Organic varied pleat spacing (not robotic uniform sine!)
-        phase = u * 11.5 * math.pi + 0.55 * math.sin(u * 5.0)
-        amp = 0.044 + 0.014 * math.sin(u * 7.3 + 0.8)
-        y = math.sin(phase) * amp * (0.72 + 0.45 * v) + 0.012 * math.cos(u * 21.0 - v * 2.5) * v
+        x = 0.024 + u * (w - 0.048)
+        # Exact zero-crossing at every hook (u * 14 = integer) along the top header tape!
+        # Slightly varied pleat depth per bay so drapery stays organic while hooks stay 100% locked!
+        s = u * n_spans
+        bay_mod = 0.85 + 0.25 * math.sin(u * 6.8 + 0.6)
+        header_pinch = math.sin(s * math.pi)  # 0 at EVERY hook, ±1 midway between hooks!
+        # Top edge (v < 0.06) holds tight to y=0 at hooks and arcs softly between hooks; lower body deepens organically
+        amp_top = 0.026 * bay_mod
+        amp_body = 0.056 * bay_mod
+        amp = amp_top + (amp_body - amp_top) * (v ** 0.75)
+        y = header_pinch * amp + 0.010 * math.cos(u * 19.0 - v * 2.4) * (v ** 1.1)
         z = -v * ch
         return (x, y, z)
 
-    # Pin the top edge vertices (grommet header tape hanging on track hooks)
-    pin_fn = lambda u, v: (v < 0.03)
+    # Pin top header tape vertices so grommets stay locked to the S-hooks during gravity + gentle draft sim!
+    pin_fn = lambda u, v: (v < 0.035)
     cloth = W.create_cloth_grid("CurtainFabric", nx, ny, curtain_init, "curtain_ward", pin_fn=pin_fn)
     W.simulate_cloth_drape(
         cloth,
         collider_objs=[],
         frames=22,
-        mass=0.32,
-        tension=22.0,
-        bending=0.35,
-        air_damping=1.8,
+        mass=0.34,
+        tension=24.0,
+        bending=0.38,
+        air_damping=1.9,
         solidify_thickness=0.0,  # Two-sided URP material -> keeps vertex count light for EnvironmentMotion sway!
-        wind_strength=2.2,
-        wind_dir=(0.18, 0.95, -0.10),
+        wind_strength=1.8,
+        wind_dir=(0.15, 0.96, -0.08),
     )
-    return {"CurtainTrack": track_objs, "CurtainCloth": [cloth]}
+    # 3D metallic grommet eyelet rings embedded right in the curtain header tape at each of the 15 hook positions!
+    # Joined into CurtainCloth so they move/scale in lockstep when CURTAIN-101 slides open or closed!
+    cloth_parts = [cloth]
+    for k, gx in enumerate(hook_xs):
+        cloth_parts.append(H.cyl(f"GrommetRing_{k}", (gx, -0.0055, -0.014), (gx, 0.0055, -0.014), 0.0105, "brass", seg=14, bevel=0.0015))
+    return {"CurtainTrack": track_objs, "CurtainCloth": cloth_parts}
 
 
 def _make_contoured_slipper_hero(prefix: str, loc, yaw: float, scale: float = 1.0, mirror: float = 1.0):
@@ -422,12 +450,12 @@ def export_curtain(render=True):
     W.export_ward_asset(
         "CTCC_ENV_CurtainAssembly",
         build_curtain_assembly,
-        {"LOC03_Curtain": {"res": 1024, "bake_r": True}},
+        {"LOC03_Curtain": {"res": 2048, "bake_r": True}},
         make_lods=False,
         separate_parts=True,
         cam_dir=(1.05, -2.05, 0.30),
         render=render,
-        ao_samples=10,
+        ao_samples=12,
     )
 
 

@@ -83,7 +83,7 @@ namespace CTCC
             yield return Fade(an, 0f, 0.68f, reducedMotion ? 0.3f : 1.0f);
             bool done = voice == null;
             voice?.Speak("CH02-D03", "Bé An", string.IsNullOrWhiteSpace(lineText) ? "Chú có thấy cửa nhà con không?" : lineText,
-                scene.AnVoiceAnchor, an, "[Giọng trẻ nhỏ rất khẽ · góc giường 4]", _ => done = true);
+                scene.AnVoiceAnchor, an, null, _ => done = true);
             while (!done) yield return null;
 
             yield return new WaitForSecondsRealtime(0.4f);

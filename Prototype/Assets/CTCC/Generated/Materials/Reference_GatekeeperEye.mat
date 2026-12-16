@@ -38,10 +38,12 @@ Material:
     - _CorneaRoughness: 0.44
     - _CorneaSpecIntensity: 0.08
     - _IrisRadius: 0.135
+    - _LidOcclusion: 1
     - _LimbalDarkening: 0.68
     - _RefractionDepth: 0.004
     m_Colors:
     - _BaseColor: {r: 0.26, g: 0.25, b: 0.24, a: 1}
     - _CausticTint: {r: 0.12, g: 0.1, b: 0.09, a: 1}
+    - _LidPlane: {r: 0, g: 0, b: 0, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

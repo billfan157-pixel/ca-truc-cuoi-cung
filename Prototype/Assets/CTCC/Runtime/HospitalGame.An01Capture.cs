@@ -42,6 +42,33 @@ namespace CTCC
             if (!string.IsNullOrEmpty(videoFpsArg) && int.TryParse(videoFpsArg, out int parsedFps))
                 videoFps = Mathf.Clamp(parsedFps, 10, 60);
             bool testTorchOn = Argument("-ctcc-an01-torch") == "1";
+            bool cameraOnly = Argument("-ctcc-qa-probe") == "hands";
+            report.Add("source=" + (cameraOnly ? "URP camera without screen overlays" : "screen"));
+
+            // A hidden Windows Player can return an all-black swap chain. For pose inspection,
+            // explicitly request the current eye from URP, independently of desktop visibility.
+            Texture2D ReadFrame()
+            {
+                if (!cameraOnly) return ScreenCapture.CaptureScreenshotAsTexture();
+                var previous = RenderTexture.active;
+                var target = RenderTexture.GetTemporary(Screen.width, Screen.height, 24,
+                    RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
+                try
+                {
+                    var request = new UnityEngine.Rendering.Universal.UniversalRenderPipeline.SingleCameraRequest
+                        { destination = target };
+                    UnityEngine.Rendering.RenderPipeline.SubmitRenderRequest(player.Eye, request);
+                    RenderTexture.active = target;
+                    var frame = new Texture2D(target.width, target.height, TextureFormat.RGB24, false);
+                    frame.ReadPixels(new Rect(0, 0, target.width, target.height), 0, 0, false);
+                    return frame;
+                }
+                finally
+                {
+                    RenderTexture.active = previous;
+                    RenderTexture.ReleaseTemporary(target);
+                }
+            }
 
             string videoActiveAct = null;
             string videoActiveDir = null;
@@ -90,7 +117,7 @@ namespace CTCC
                     yield return new WaitForEndOfFrame();
                     try
                     {
-                        Texture2D tex = ScreenCapture.CaptureScreenshotAsTexture();
+                        Texture2D tex = ReadFrame();
                         if (tex != null)
                         {
                             byte[] jpg = tex.EncodeToJPG(90);
@@ -133,8 +160,10 @@ namespace CTCC
                     float elapsed = 0f;
                     while (elapsed < delaySec)
                     {
-                        elapsed += Time.captureFramerate > 0 ? Time.deltaTime : Time.unscaledDeltaTime;
                         yield return null;
+                        // Match the director's clock even on the frame after a synchronous PNG readback.
+                        elapsed += Time.captureFramerate > 0 ? Time.deltaTime :
+                            cameraOnly ? Mathf.Min(Time.unscaledDeltaTime, .05f) : Time.unscaledDeltaTime;
                     }
                 }
                 while (captureBusy) yield return null;
@@ -142,7 +171,7 @@ namespace CTCC
                 yield return new WaitForEndOfFrame();
                 try
                 {
-                    Texture2D tex = ScreenCapture.CaptureScreenshotAsTexture();
+                    Texture2D tex = ReadFrame();
                     if (tex != null)
                     {
                         byte[] png = tex.EncodeToPNG();
@@ -196,7 +225,16 @@ namespace CTCC
                     {
                         act1Markers.Add(m);
                         videoActiveMarker = m;
-                        if (m == "T03_P1_LEDGER_PICKUP") ScheduleShot("01-T03-P1-hands-ledger-2012.png", 1.85f);
+                        if (m == "T03_P1_LEDGER_PICKUP")
+                        {
+                            if (cameraOnly)
+                            {
+                                ScheduleShot("00-reach.png", .33f);
+                                ScheduleShot("00-grasp.png", .55f);
+                                ScheduleShot("00-load.png", .82f);
+                            }
+                            ScheduleShot("01-T03-P1-hands-ledger-2012.png", 1.85f);
+                        }
                         else if (m == "T03_P2_AS05_FIREWALL") ScheduleShot("02-T03-P2-as05-blur-glass-0317.png", 2.45f);
                         else if (m == "T03_P3_BRACE_BLINK_COMMIT") ScheduleShot("03-T03-P3-counter-brace-drop.png", 0.95f);
                         else if (m == "T03_P4_REALITY_OVERWRITE") ScheduleShot("04-T03-P4-overwrite-2005-3200k.png", 1.95f);
@@ -232,7 +270,7 @@ namespace CTCC
                 Apply(casework.Observe(ObservationRegistry.Bed3Meds, player.Feet, "LOC03"), "Capture T08 obs 101D");
                 Apply(casework.Observe(ObservationRegistry.ShiftGuide, player.Feet, "STAFF"), "Capture T08 obs shift");
                 var refSub = PrepareSpatialCh01RefutationSubmission();
-                Apply(casework.SubmitF101(FormStatus.Refuted, refSub, player.Feet, out _), "Capture T08 F101");
+                Apply(casework.SubmitF101(FormStatus.Refuted, refSub, DeskTestFeet, out _), "Capture T08 F101");
                 player.Teleport(scene.Pad("AP02").position, Quaternion.LookRotation(new Vector3(1.61f, 0f, -3.40f) - scene.Pad("AP02").position));
                 player.SetTorchEnabled(testTorchOn);
                 ui.ClearTransientMessages();
@@ -349,7 +387,7 @@ namespace CTCC
             if (voice != null) voice.OnVoicePlayedForCapture -= LogVoiceCue;
             Time.captureFramerate = 0;
 
-            bool passed = failure == null && shots.Count >= 17 && !anchorDirector.HasAnyActiveOverrides;
+            bool passed = failure == null && shots.Count >= (cameraOnly ? 21 : 17) && !anchorDirector.HasAnyActiveOverrides;
             report.Add("overrides_clean=" + (!anchorDirector.HasAnyActiveOverrides));
             report.Add("shots_count=" + shots.Count);
             report.Add("shots=" + string.Join(",", shots));

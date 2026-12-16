@@ -352,7 +352,6 @@ namespace CTCC
         {
             if (!IsPipeLureReady)
             {
-                caption?.Invoke($"[Ống hơi còn đang rung âm vang — đợi thêm {Mathf.CeilToInt(PipeLureCooldownRemaining)} giây.]", 2.6f, false);
                 return false;
             }
             lastPipeLureAt = Time.unscaledTime;
@@ -360,7 +359,6 @@ namespace CTCC
             audioBus?.From("ceilingPipeDrop", sourcePos, 0.92f);
             audioBus?.From("lockedRattle", sourcePos + Vector3.up * 0.4f, 0.62f);
             ai?.TriggerDistraction(sourcePos, 18.5f);
-            caption?.Invoke("[Keng… keng] Tiếng gõ vang dội dọc đường ống hơi tầng hầm B1 — kéo sự chú ý về phía nam hành lang.", 4.2f, true);
             return true;
         }
 

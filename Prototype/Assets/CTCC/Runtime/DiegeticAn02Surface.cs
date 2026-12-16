@@ -10,7 +10,7 @@ namespace CTCC
 {
     public enum An02PresentationMode
     {
-        Ward101Handheld = 0,
+        ReceptionCounter = 0,
         Ch06DirectorDesk = 1
     }
 
@@ -127,24 +127,18 @@ namespace CTCC
     }
 
     /// <summary>
-    /// DEC-V47-F101-REBIRTH-01 ("Nghi lễ Bàn giao / The Complicity Clipboard"):
-    /// - Eliminates 100% of multiple-choice A/B/C boxes, web tabs, 9-checkbox source lists, and 5-option claim quizzes.
-    /// - Mounts an authentic 2005 Vietnamese wooden clipboard holding the full original F101 sheet + real clipped 2005
-    ///   evidence document beside it + a physical wooden tool tray (Blue Pen, Red Audit Pencil, Wooden Stamps A/B/C)
-    ///   in the left 66% of Minh's live Room 101 view — leaving Beds 1–3 & Bed 4's curtain alive in the right 34%!
-    /// - Supports [RMB]/[V] smooth clipboard lowering (Shoulder Peek), manual drag/hold cursive signing ("N. H. Minh"),
-    ///   0.55s hold-to-stamp wooden compression, 0.4s phantom "07:40 / AS-05-00" watermark bleed on Branch A,
-    ///   handwritten graphite EX01 margin digits, CH02 ink-scar revision history, and CH06 side-by-side E01-B mirror!
+    /// At reception the form, clipped evidence, loose tools and red ink stay in world space.
+    /// CH06 reuses the marks and signature renderer in the separate E01-B comparison view.
     /// </summary>
-    public sealed class DiegeticAn02Surface : MonoBehaviour
+    public sealed partial class DiegeticAn02Surface : MonoBehaviour
     {
         private const int OffscreenLayer = 31;
         private const float F101Width = 0.252f;
         private const float F101Height = 0.340f;
         private const float ClipWidth = 0.222f;
         private const float ClipHeight = 0.300f;
-        private const float TrayWidth = 0.475f;
-        private const float TrayHeight = 0.064f;
+        private const float TrayWidth = .600f;
+        private const float TrayHeight = .090f;
 
         private struct ClickZone
         {
@@ -197,7 +191,9 @@ namespace CTCC
         internal bool ReadingClose => readingClose;
         private GameObject f101OffscreenRoot;
         private Camera f101Cam;
-        private RawImage f101BaseImage;
+        private RawImage f101BaseImage, unprintedStock;
+        private RenderTexture inspectionCopy;
+        internal float DeskDelta => deskMode && Time.captureFramerate > 0 ? Time.captureDeltaTime : Time.unscaledDeltaTime;
         private GameObject f101ZeroInkRoot;
         private DiegeticInkGraphic f101ZeroOvalInk;
         private DiegeticInkGraphic f101ZeroStrikeInk;
@@ -225,7 +221,7 @@ namespace CTCC
         private Image f101StampProgressFill;
         private Text f101StampTargetHint;
         private GameObject f101CommittedSeal;
-        private Image f101CommittedSealOutline;
+        private RawImage f101CommittedSealOutline;
         private Text f101CommittedSealText;
 
         // Offscreen RT #2: Real Clipped 2005 Document Sheet (768 x 1040)
@@ -252,8 +248,7 @@ namespace CTCC
         private readonly Image[] traySlotAccent = new Image[5];
         private readonly Text[] traySlotTitles = new Text[5];
         private readonly Text[] traySlotSubs = new Text[5];
-        private readonly GameObject[] trayPhysicalTools = new GameObject[5];
-        private MaterialPropertyBlock trayToolMpb;
+
 
         private readonly List<ClickZone> activeZones = new(24);
         private bool active;
@@ -278,6 +273,7 @@ namespace CTCC
         internal Rect StampZoneUv => new(0.555f, 0.160f, 0.365f, 0.160f);
 
         public Action<float, bool> OnSignDragSample; // (deltaProgress, isHeld)
+        internal Action OnDeskSettled;
         public Action<bool> OnStampHoldSample;       // (isHeld)
 
         public void Initialize(Camera camera, EnvironmentalAudio audio, Shader closeUpShader = null,
@@ -292,7 +288,7 @@ namespace CTCC
             if (eye != null) eye.cullingMask &= ~(1 << OffscreenLayer);
 
             BuildWorldSurfaceQuads();
-            BuildPhysicalTrayTools(penTemplate, stampTemplate);
+
             BuildOffscreenF101Canvas();
             BuildOffscreenSlipCanvas();
             BuildOffscreenTrayCanvas();
@@ -300,14 +296,14 @@ namespace CTCC
             signingHand = gameObject.AddComponent<MinhSigningHandController>();
             signingHand.Initialize(worldRoot, f101QuadRenderer.transform, slipQuadRenderer.transform,
                 handTemplate, penTemplate, stampTemplate);
+            BuildCounterKit(penTemplate, stampTemplate);
 
             worldRoot.gameObject.SetActive(false);
             if (localReadLight != null) localReadLight.enabled = false;
         }
 
         /// <summary>
-        /// Opens the live 3/4 handheld F101 clipboard anchored naturally in front of the player camera
-        /// so the left 66% holds F101 + real clipped evidence + wooden tool tray while the right 34% stays live Room 101!
+        /// Activates the fixed reception desk or the separate CH06 comparison mirror.
         /// </summary>
         public void Open(Vector3 cameraPos, Quaternion cameraRot, Texture baseF101Texture, Volume activeGrade,
             bool reducedMotion, Action<string> onClickZone)
@@ -322,14 +318,12 @@ namespace CTCC
             currentPeekBlend = 0f;
             targetPeekBlend = 0f;
 
-            // Anchor clipboard in left-center of camera frustum (0.545m out, -0.148m left, -0.010m down)
-            // angled gently inward so left ~64% holds clipboard+evidence+tray while right ~36% breathes live Room 101!
-            Vector3 fwd = cameraRot * Vector3.forward;
-            Vector3 right = cameraRot * Vector3.right;
-            Vector3 up = cameraRot * Vector3.up;
-            baseAnchorPos = cameraPos + fwd * 0.545f - right * 0.148f - up * 0.010f;
-            // Quad front (-Z local) faces camera! So local +Z points away from camera along fwd.
-            baseAnchorRot = Quaternion.LookRotation(fwd, up) * Quaternion.Euler(2.5f, -6.5f, 0f);
+            if (!deskMode)
+            {
+                // The chapter-six evidence mirror has its own camera-relative presentation.
+                baseAnchorPos = cameraPos + cameraRot * new Vector3(-.148f, -.01f, .545f);
+                baseAnchorRot = cameraRot * Quaternion.Euler(2.5f, -6.5f, 0f);
+            }
             worldRoot.SetPositionAndRotation(baseAnchorPos, baseAnchorRot);
 
             if (f101BaseImage != null && baseF101Texture != null)
@@ -344,17 +338,29 @@ namespace CTCC
 
             worldRoot.gameObject.SetActive(true);
             float comp = InspectionLightingRig.AmbientCompensation(baseAnchorPos);
-            baseReadLightIntensity = 0.25f * comp;
+            baseReadLightIntensity = (deskMode ? .43f : .25f) * comp;
             if (localReadLight != null)
             {
+                localReadLight.type = deskMode ? LightType.Spot : LightType.Point;
+                localReadLight.shadows = deskMode ? LightShadows.Soft : LightShadows.None;
+                localReadLight.spotAngle = 112;
+                localReadLight.innerSpotAngle = 80;
+                localReadLight.shadowBias = .085f;
+                localReadLight.shadowNormalBias = .12f;
+                localReadLight.transform.localPosition = deskMode ? new Vector3(-.18f,-.11f,-.56f) : new Vector3(-.04f,.24f,-.44f);
+                localReadLight.transform.localRotation = deskMode ? Quaternion.LookRotation(new Vector3(.20f,.075f,.56f)) : Quaternion.identity;
                 localReadLight.enabled = true;
                 localReadLight.intensity = baseReadLightIntensity;
                 localReadLight.color = new Color(0.90f, 0.96f, 0.92f);
             }
+            trayQuadRenderer.gameObject.SetActive(!deskMode);
+            counterKit.gameObject.SetActive(deskMode);
             if (signingHand != null)
             {
                 signingHand.SetReducedMotion(reducedMotion);
                 signingHand.ResetForOpen(startWithStamp: false);
+                signingHand.SetDeskMode(deskMode, true);
+                if (deskMode) Physics.SyncTransforms();
             }
         }
 
@@ -371,7 +377,7 @@ namespace CTCC
 
         public void UpdateAnchorForCamera(Vector3 cameraPos, Quaternion cameraRot)
         {
-            if (!active || worldRoot == null) return;
+            if (!active || deskMode || worldRoot == null) return;
             Vector3 fwd = cameraRot * Vector3.forward;
             Vector3 right = cameraRot * Vector3.right;
             Vector3 up = cameraRot * Vector3.up;
@@ -414,7 +420,7 @@ namespace CTCC
 
         private void ApplyPeekTransform()
         {
-            if (worldRoot == null) return;
+            if (deskMode || worldRoot == null) return;
             float p = Mathf.SmoothStep(0f, 1f, currentPeekBlend);
             Vector3 dropOffset = baseAnchorRot * new Vector3(-0.04f * p, -0.31f * p, -0.05f * p);
             Quaternion tilt = Quaternion.Euler(34f * p, -8f * p, 4f * p);
@@ -439,8 +445,13 @@ namespace CTCC
             onZoneClicked = null;
             OnSignDragSample = null;
             OnStampHoldSample = null;
+            OnDeskSettled = null;
             activeZones.Clear();
             signingHand?.ReleaseCaptureLock();
+            if (deskMode) signingHand?.SetDeskMode(true, false);
+            freshlyPrinted = false;
+            deskMode = false;
+            deskPresented = false;
             if (worldRoot != null) worldRoot.gameObject.SetActive(false);
             if (localReadLight != null) localReadLight.enabled = false;
         }
@@ -474,12 +485,15 @@ namespace CTCC
 
         public void Redraw(in An02SurfaceState state)
         {
-            if (!active) return;
+            if (!active && !deskPresented) return;
             activeZones.Clear();
-            signingHand?.SetTool(state.ActiveTool);
+            if (!deskMode) signingHand?.SetTool(state.ActiveTool);
+            unprintedStock.texture = f101BaseImage.texture;
+            unprintedStock.gameObject.SetActive(deskMode);
             RedrawF101Sheet(state);
             RedrawClippedDocument(state);
-            RedrawToolTray(state);
+            if (deskMode) AddCounterObjects(state);
+            else RedrawToolTray(state);
             if (paperclipBridge3D != null)
                 paperclipBridge3D.SetActive(state.ContradictionBridged && !string.IsNullOrEmpty(state.ClippedObsId));
             RenderOffscreenNow();
@@ -490,7 +504,7 @@ namespace CTCC
         /// </summary>
         internal bool TriggerZoneById(string zoneId)
         {
-            if (!active || InputBlocked || string.IsNullOrEmpty(zoneId)) return false;
+            if (!active || InputBlocked || CounterBusy || string.IsNullOrEmpty(zoneId)) return false;
             for (int i = 0; i < activeZones.Count; i++)
             {
                 if (activeZones[i].Id == zoneId)
@@ -520,6 +534,12 @@ namespace CTCC
 
         private Vector3 ZoneWorldPoint(in ClickZone z)
         {
+            if (z.SurfaceKind == 3) return padFelt.position;
+            if (z.SurfaceKind >= 4)
+            {
+                var shape = objectHits[z.SurfaceKind-4];
+                return shape.transform.TransformPoint(shape.center);
+            }
             Transform quadTf = z.SurfaceKind == 1 ? slipQuadRenderer.transform
                 : z.SurfaceKind == 2 ? trayQuadRenderer.transform
                 : f101QuadRenderer.transform;
@@ -532,7 +552,7 @@ namespace CTCC
         {
             if (!active || eye == null) return;
 
-            float dt = Time.unscaledDeltaTime;
+            float dt = DeskDelta;
             readingBlend = Mathf.MoveTowards(readingBlend, readingClose ? 1f : 0f, dt * 4.5f);
             float peekSpeed = reducedMotionMode ? 30f : 9.5f;
             if (!Mathf.Approximately(currentPeekBlend, targetPeekBlend))
@@ -543,7 +563,9 @@ namespace CTCC
 
             if (signingHand != null)
             {
+                bool moving = CounterBusy;
                 signingHand.Tick(dt);
+                if (moving && !CounterBusy && !InputBlocked) OnDeskSettled?.Invoke();
                 if (signingHand.ConsumeInkDirty() && f101SignInk != null)
                 {
                     f101SignInk.gameObject.SetActive(true);
@@ -552,7 +574,7 @@ namespace CTCC
                 }
             }
 
-            if (InputBlocked || Time.frameCount == openedFrame || currentPeekBlend > 0.35f)
+            if (InputBlocked || CounterBusy || Time.frameCount == openedFrame || currentPeekBlend > .01f || targetPeekBlend > 0 || (!Application.isFocused && !Application.runInBackground))
             {
                 if (pointerHeldOnSign) { pointerHeldOnSign = false; OnSignDragSample?.Invoke(0f, false); }
                 if (pointerHeldOnStamp) { pointerHeldOnStamp = false; OnStampHoldSample?.Invoke(false); }
@@ -566,7 +588,7 @@ namespace CTCC
             bool overUiChip = EventSystem.current != null && EventSystem.current.IsPointerOverGameObject();
             Vector3 hoverWorld = Vector3.zero;
             hoveredZoneId = overUiChip ? null : RaycastZone(pointer, out hoverWorld, out hoveredSurfaceKind, out hoveredZoneUv);
-            if (signingHand != null && !overUiChip && hoverWorld.sqrMagnitude > 0.0001f && hoveredSurfaceKind != 2)
+            if (!deskMode && signingHand != null && !overUiChip && hoverWorld.sqrMagnitude > 0.0001f && hoveredSurfaceKind != 2)
                 signingHand.SetHoverTarget(worldRoot.InverseTransformPoint(hoverWorld));
 
             // Tactile manual drag/hold signing on the real N. H. Minh signature line
@@ -582,7 +604,7 @@ namespace CTCC
                     // Combine forward mouse drag + gentle hold progress so both drag-writing and hold-writing feel organic!
                     float dx = Mathf.Max(0f, pointer.x - lastMouseScreenX);
                     lastMouseScreenX = pointer.x;
-                    float dragStep = dx / Mathf.Max(140f, Screen.width * 0.145f);
+                    float dragStep = Mathf.Min(dt * 2.1f, dx / Mathf.Max(140f, Screen.width * .145f));
                     float holdStep = dt * 0.62f;
                     OnSignDragSample?.Invoke(Mathf.Max(dragStep, holdStep), true);
                 }
@@ -592,7 +614,7 @@ namespace CTCC
             // Tactile 0.55s hold-to-stamp compression on the wooden hospital stamp box
             if (pointerHeldOnStamp)
             {
-                if (!mouse.leftButton.isPressed)
+                if (!mouse.leftButton.isPressed || (deskMode && hoveredZoneId != "STAMP_BOX_HOLD"))
                 {
                     pointerHeldOnStamp = false;
                     OnStampHoldSample?.Invoke(false);
@@ -625,7 +647,27 @@ namespace CTCC
 
         private void InvokeZone(string zoneId)
         {
-            if (signingHand != null && FindZoneUv(zoneId, out int kind, out Rect uv))
+            if (deskMode && signingHand != null && signingHand.IsMounted &&
+                zoneId is ("MARK_ZERO" or "MARK_CARD" or "LINK_CONTRADICTION" or "NOTE_SCOPE" or "NOTE_VERDICT") &&
+                FindZoneUv(zoneId, out int sheet, out Rect bounds))
+            {
+                var action = zoneId switch
+                {
+                    "MARK_ZERO" => MinhSigningHandController.ActionMode.CircleZero,
+                    "MARK_CARD" => MinhSigningHandController.ActionMode.BoxMark,
+                    "LINK_CONTRADICTION" => MinhSigningHandController.ActionMode.StrikeThrough,
+                    _ => MinhSigningHandController.ActionMode.CheckMark
+                };
+                if (zoneId == "MARK_ZERO") bounds = new Rect(.455f,.402f,.460f,.094f);
+                if (zoneId == "LINK_CONTRADICTION") bounds = new Rect(.464f,.410f,.102f,.079f);
+                var pen = (zoneId is "MARK_CARD" or "LINK_CONTRADICTION" ||
+                    zoneId == "MARK_ZERO" && signingHand.HeldTool == SigningTool.RedAuditPencil)
+                    ? SigningTool.RedAuditPencil : SigningTool.BluePen;
+                signingHand.WriteMark(pen, action, bounds, sheet == 1 && zoneId == "MARK_CARD",
+                    () => onZoneClicked?.Invoke(zoneId));
+                return;
+            }
+            if (!deskMode && signingHand != null && FindZoneUv(zoneId, out int kind, out Rect uv))
             {
                 if (zoneId == "MARK_ZERO")
                     signingHand.PlayCircleZero(uv, reducedMotionMode);
@@ -642,7 +684,7 @@ namespace CTCC
                     signingHand.PlayCheckMark(uv, onSlip: kind == 1, reducedMotionMode);
             }
 
-            if (audioBus != null && worldRoot != null && zoneId != "SIGN_STAMP" && zoneId != "STAMP_BOX_HOLD")
+            if (!deskMode && audioBus != null && worldRoot != null && zoneId != "SIGN_STAMP" && zoneId != "STAMP_BOX_HOLD")
             {
                 string sfx = zoneId switch
                 {
@@ -678,7 +720,22 @@ namespace CTCC
             surfaceKind = -1;
             hitUv = Vector2.zero;
             Ray ray = eye.ScreenPointToRay(screenPos);
-            if (trayQuadCollider != null && trayQuadCollider.Raycast(ray, out var hitT, 3.0f))
+            if (deskMode)
+            {
+                float nearest = 3f;
+                string picked = null;
+                foreach (var zone in activeZones)
+                {
+                    if (zone.SurfaceKind < 3 || !CounterHit(ray,zone.SurfaceKind,out var hit) || hit.distance >= nearest) continue;
+                    nearest = hit.distance;
+                    hitWorldPoint = hit.point;
+                    surfaceKind = zone.SurfaceKind;
+                    hitUv = zone.Uv.center;
+                    picked = zone.Id;
+                }
+                if (picked != null) return picked;
+            }
+            if (!deskMode && trayQuadCollider != null && trayQuadCollider.Raycast(ray, out var hitT, 3.0f))
             {
                 hitWorldPoint = hitT.point;
                 surfaceKind = 2;
@@ -696,7 +753,7 @@ namespace CTCC
                     if (activeZones[i].SurfaceKind == 0 && activeZones[i].Uv.Contains(hitUv))
                         return activeZones[i].Id;
             }
-            if (slipQuadCollider != null && slipQuadCollider.Raycast(ray, out var hitS, 3.0f))
+            if (slipQuadRenderer.gameObject.activeSelf && slipQuadCollider != null && slipQuadCollider.Raycast(ray, out var hitS, 3.0f))
             {
                 hitWorldPoint = hitS.point;
                 surfaceKind = 1;
@@ -753,8 +810,8 @@ namespace CTCC
             var slipGo = GameObject.CreatePrimitive(PrimitiveType.Quad);
             slipGo.name = "An02_ClippedDocument_Sheet";
             slipGo.transform.SetParent(worldRoot, false);
-            slipGo.transform.localPosition = new Vector3(0.124f, 0.022f, -0.005f);
-            slipGo.transform.localRotation = Quaternion.Euler(0f, -3.5f, -0.9f);
+            slipGo.transform.localPosition = new Vector3(.125f, .022f, .0005f);
+            slipGo.transform.localRotation = Quaternion.Euler(0f, 0f, -0.9f);
             slipGo.transform.localScale = new Vector3(ClipWidth, ClipHeight, 1f);
             slipQuadRenderer = slipGo.GetComponent<MeshRenderer>();
             slipQuadRenderer.sharedMaterial = slipSurfaceMat;
@@ -786,8 +843,8 @@ namespace CTCC
             var trayGo = GameObject.CreatePrimitive(PrimitiveType.Quad);
             trayGo.name = "An02_WoodenToolTray_Interactive";
             trayGo.transform.SetParent(worldRoot, false);
-            trayGo.transform.localPosition = new Vector3(-0.024f, -0.184f, -0.015f);
-            trayGo.transform.localRotation = Quaternion.Euler(-12f, 0f, 0f);
+            trayGo.transform.localPosition = new Vector3(0, -.209f, -.007f);
+            trayGo.transform.localRotation = Quaternion.identity;
             trayGo.transform.localScale = new Vector3(TrayWidth, TrayHeight, 1f);
             trayQuadRenderer = trayGo.GetComponent<MeshRenderer>();
             trayQuadRenderer.sharedMaterial = traySurfaceMat;
@@ -807,7 +864,7 @@ namespace CTCC
                 new Vector3(0.024f, 1.16f, 0.011f), trayWoodMat);
             for (int d = 0; d < 4; d++)
             {
-                float divU = -0.298f + d * 0.195f;
+                float divU = TrayEdges[d + 1] - .5f;
                 AddDecorCube(trayGo.transform, "An02_TrayDivider_" + d, new Vector3(divU, -0.01f, -0.0038f),
                     new Vector3(0.007f, 0.96f, 0.009f), clipBarMat);
             }
@@ -916,6 +973,13 @@ namespace CTCC
             baseRt.offsetMin = Vector2.zero; baseRt.offsetMax = Vector2.zero;
             f101BaseImage = baseGo.GetComponent<RawImage>();
             f101BaseImage.color = Color.white;
+            // F101.png is the archived sheet. Sample the same unprinted stock below its
+            // old administrative seal for the working copy on the reception counter.
+            unprintedStock = RectOf(root, "BlankSealField", new Vector2(.55f,.185f), new Vector2(.919f,.326f))
+                .gameObject.AddComponent<RawImage>();
+            unprintedStock.raycastTarget = false;
+            unprintedStock.uvRect = new Rect(.55f, .073f, .369f, .115f);
+            unprintedStock.gameObject.SetActive(false);
 
             // DEC-V48-NARRATIVE-POLISH-01. Between the nurse's name and the header
             // rule (y=354..392 on the 1360 px form). Ink is part of the page, never evidence.
@@ -1012,7 +1076,7 @@ namespace CTCC
                 "07:40  ·  AS-05-00", 28, new Color(0.26f, 0.12f, 0.10f, 0f), TextAnchor.MiddleCenter, bold: true);
             f101Phantom0740Text.fontStyle = FontStyle.Italic;
 
-            var signInkRt = RectOf(root, "LiveCursiveMinh", new Vector2(0.105f, 0.214f), new Vector2(0.525f, 0.274f));
+            var signInkRt = RectOf(root, "LiveCursiveMinh", new Vector2(0.105f, 0.214f), new Vector2(0.525f, 0.273f));
             f101SignInk = signInkRt.gameObject.AddComponent<DiegeticInkGraphic>();
             f101SignInk.raycastTarget = false;
             foreach (var st in DiegeticInkGraphic.CursiveMinhSignature)
@@ -1044,14 +1108,13 @@ namespace CTCC
             f101StampTargetHint = MakeText(stFrame.rectTransform, "", 20, new Color(0.58f, 0.14f, 0.12f, 0.92f), TextAnchor.MiddleCenter, bold: true);
             f101StampTargetFrame.SetActive(false);
 
-            var seal = MakePanel(root, "CommittedSeal", new Vector2(0.558f, 0.172f), new Vector2(0.916f, 0.308f), new Color(0.92f, 0.87f, 0.78f, 0.18f));
+            var seal = MakePanel(root, "CommittedSeal", new Vector2(.6423f, .2047f), new Vector2(.8327f, .2753f), new Color(0.92f, 0.87f, 0.78f, 0.18f));
             seal.rectTransform.localRotation = Quaternion.Euler(0f, 0f, -4.5f);
-            var sealOut = seal.gameObject.AddComponent<Outline>();
-            sealOut.effectColor = new Color(0.70f, 0.14f, 0.12f, 0.92f);
-            sealOut.effectDistance = new Vector2(4.5f, -4.5f);
-            f101CommittedSealOutline = seal;
+            BuildRubberEdge(seal.rectTransform);
             f101CommittedSeal = seal.gameObject;
-            f101CommittedSealText = MakeText(seal.rectTransform, "", 23, new Color(0.70f, 0.14f, 0.12f, 0.95f), TextAnchor.MiddleCenter, bold: true);
+            f101CommittedSealText = MakeText(seal.rectTransform, "", 21, new Color(0.70f, 0.14f, 0.12f, 0.95f), TextAnchor.MiddleCenter, bold: true);
+            f101CommittedSealText.horizontalOverflow = HorizontalWrapMode.Overflow;
+            f101CommittedSealText.verticalOverflow = VerticalWrapMode.Overflow;
             f101CommittedSeal.SetActive(false);
 
             SetLayerRecursive(f101OffscreenRoot, OffscreenLayer);
@@ -1079,7 +1142,7 @@ namespace CTCC
             eOut.effectDistance = new Vector2(2f, -2f);
             clipEmptyPlaceholder = emptyBg.gameObject;
             clipEmptyText = MakeText(emptyBg.rectTransform,
-                "KẸP ĐỐI CHIẾU PHÒNG 101\n\nChọn một mép giấy bên dưới\nđể kẹp tờ hồ sơ thật lên so với F101.",
+                "NỘI TRÚ   •   PHÒNG 101\n━━━\nHỒ SƠ ĐỐI CHIẾU",
                 24, new Color(0.89f, 0.84f, 0.74f, 0.92f), TextAnchor.MiddleCenter, bold: false);
 
             // Red-pencil box over AS-05B's blank "NGUOI NHAN BAN GIAO" slot (exact coords on ObsCard.png!)
@@ -1142,21 +1205,19 @@ namespace CTCC
 
             for (int i = 0; i < 5; i++)
             {
-                float x0 = 0.014f + i * 0.195f;
-                float x1 = x0 + 0.186f;
+                float x0 = TrayEdges[i] + .009f;
+                float x1 = TrayEdges[i + 1] - .009f;
                 bool isStampSlot = i >= 2;
-                var slot = MakePanel(root, "ToolSlot_" + i, new Vector2(x0, 0.10f), new Vector2(x1, 0.90f), new Color(0.24f, 0.18f, 0.13f, 1f));
+                var slot = MakePanel(root, "ToolSlot_" + i, new Vector2(x0, .545f), new Vector2(x1, .945f), new Color(0.24f, 0.18f, 0.13f, 1f));
                 var sOut = slot.gameObject.AddComponent<Outline>();
                 sOut.effectColor = new Color(0.50f, 0.42f, 0.30f, 0.65f);
                 sOut.effectDistance = new Vector2(2f, -2f);
                 var accent = MakePanel(slot.rectTransform, "Accent", new Vector2(0f, 0.84f), new Vector2(1f, 1f), new Color(0.20f, 0.34f, 0.62f, 1f));
-                // Keep stamp labels cleanly left-aligned inside 74% width so resting 3D wooden stamps sit proudly on the right with 0% text overlap!
-                float textMaxX = isStampSlot ? 0.76f : 0.96f;
-                TextAnchor align = isStampSlot ? TextAnchor.MiddleLeft : TextAnchor.MiddleCenter;
-                var title = MakeText(RectOf(slot.rectTransform, "Title", new Vector2(0.04f, isStampSlot ? 0.44f : 0.46f), new Vector2(textMaxX, 0.84f)),
-                    "", isStampSlot ? 18 : 20, new Color(0.95f, 0.92f, 0.85f, 1f), align, bold: true);
-                var sub = MakeText(RectOf(slot.rectTransform, "Sub", new Vector2(0.04f, isStampSlot ? 0.10f : 0.18f), new Vector2(textMaxX, isStampSlot ? 0.44f : 0.46f)),
-                    "", 14, new Color(0.82f, 0.78f, 0.70f, 0.90f), align, bold: false);
+                var title = MakeText(RectOf(slot.rectTransform, "Title", new Vector2(.01f, .04f), new Vector2(.99f, .90f)),
+                    "", isStampSlot ? 16 : 20, Color.black, TextAnchor.MiddleCenter, bold: true);
+                var sub = MakeText(RectOf(slot.rectTransform, "Sub", new Vector2(.01f, .02f), new Vector2(.99f, .42f)),
+                    "", 14, Color.black, TextAnchor.MiddleCenter, bold: false);
+                sub.gameObject.SetActive(false);
 
                 traySlotBgs[i] = slot;
                 traySlotAccent[i] = accent;
@@ -1292,13 +1353,13 @@ namespace CTCC
                     FormStatus.Refuted => "Ghi nhận sai lệch — chưa đủ căn cứ xác nhận số 0.",
                     _ => ch06
                         ? $"Bản lưu CH01 · {StampShortLabel(s.CommittedStatus)}"
-                        : "Chọn dụng cụ trên khay gỗ bên dưới để xử lý phiếu."
+                        : ""
                 };
             }
 
             // 5. Real Signature Line ("N. H. Minh") + Fleeting 0.4s Phantom "07:40 · AS-05-00" Bleed
-            bool canSign = s.DraftDecision != FormStatus.Pending && !s.SignComplete;
-            f101SignGuideBg.SetActive(canSign);
+            bool canSign = !s.SignComplete && (deskMode ? signingHand.HeldTool == SigningTool.BluePen : s.DraftDecision != FormStatus.Pending);
+            f101SignGuideBg.SetActive(canSign && !deskMode);
             if (canSign)
             {
                 f101SignPromptText.text = s.SignProgress > 0.04f
@@ -1311,10 +1372,10 @@ namespace CTCC
                 f101SignPromptText.text = "";
             }
 
-            bool showInk = s.SignProgress > 0.005f || s.SignComplete || (ch06 && s.CommittedRevision > 0);
+            bool showInk = s.SignProgress > .005f || s.SignComplete || (s.CommittedRevision > 0 && s.DraftDecision == FormStatus.Pending);
             f101SignInk.gameObject.SetActive(showInk);
             if (showInk)
-                f101SignInk.RevealProgress = (s.SignComplete || (ch06 && s.DraftDecision == FormStatus.Pending)) ? 1f : s.SignProgress;
+                f101SignInk.RevealProgress = (s.SignComplete || (s.CommittedRevision > 0 && s.DraftDecision == FormStatus.Pending)) ? 1f : s.SignProgress;
 
             if (f101Phantom0740Text != null)
             {
@@ -1323,31 +1384,30 @@ namespace CTCC
             }
 
             // 6. Stamp Target & Distressed Rubber Stamp Seal
-            bool stampArmed = s.DraftDecision != FormStatus.Pending && s.SignComplete;
-            f101StampTargetFrame.SetActive(stampArmed);
+            bool stampArmed = !freshlyPrinted && s.DraftDecision != FormStatus.Pending && s.SignComplete && (!deskMode || PadInked);
+            f101StampTargetFrame.SetActive(stampArmed && !deskMode);
             if (stampArmed)
             {
-                Color stampInkCol = s.DraftDecision == FormStatus.Unverified
+                Color stampInkCol = ch06 && s.DraftDecision == FormStatus.Unverified
                     ? new Color(0.14f, 0.22f, 0.36f, 0.92f)
                     : new Color(0.68f, 0.14f, 0.12f, 0.92f);
                 f101StampTargetHint.color = stampInkCol;
                 f101StampTargetHint.text = $"GIỮ ĐỂ ĐÓNG DẤU\n{StampShortLabel(s.DraftDecision)}";
                 f101StampProgressFill.rectTransform.anchorMax = new Vector2(Mathf.Clamp01(s.StampHoldProgress), 1f);
                 f101StampProgressFill.color = new Color(stampInkCol.r, stampInkCol.g, stampInkCol.b, 0.30f);
-                AddZone("STAMP_BOX_HOLD", "Giữ ấn con dấu gỗ lên phiếu", StampZoneUv, 0, true);
+                AddZone("STAMP_BOX_HOLD", "Ấn dấu lên phiếu", StampZoneUv, 0, true);
             }
 
-            bool showCommittedStamp = !stampArmed && s.CommittedRevision > 0 && s.DraftDecision == FormStatus.Pending;
+            bool showCommittedStamp = freshlyPrinted || (!stampArmed && s.CommittedRevision > 0 && s.DraftDecision == FormStatus.Pending);
             f101CommittedSeal.SetActive(showCommittedStamp);
             if (showCommittedStamp)
             {
-                Color c = s.CommittedStatus == FormStatus.Unverified
+                Color c = ch06 && s.CommittedStatus == FormStatus.Unverified
                     ? new Color(0.14f, 0.24f, 0.42f, 0.90f)
                     : new Color(0.70f, 0.14f, 0.12f, 0.92f);
                 f101CommittedSealText.color = c;
-                f101CommittedSealText.text = $"{StampShortLabel(s.CommittedStatus)}\nN. H. MINH";
-                var outl = f101CommittedSealOutline.GetComponent<Outline>();
-                if (outl != null) outl.effectColor = c;
+                f101CommittedSealText.text = $"{SealFace(s.CommittedStatus)}\nN. H. MINH";
+                f101CommittedSealOutline.color = c;
             }
         }
 
@@ -1355,6 +1415,13 @@ namespace CTCC
         {
             bool ch06 = s.Mode == An02PresentationMode.Ch06DirectorDesk;
             bool hasDoc = s.ClippedDocTexture != null;
+            bool showComparison = ch06 || hasDoc || s.AvailableClipDocs?.Count > 0;
+            var slip = slipQuadRenderer.transform;
+            if (paperclipBridge3D != null) paperclipBridge3D.transform.localPosition = deskMode ? new Vector3(.030f,.009f,-.006f) : new Vector3(.004f,.015f,-.009f);
+            slip.gameObject.SetActive(showComparison);
+            slip.localScale = deskMode ? new Vector3(.151f,.205f,1) : new Vector3(ClipWidth,ClipHeight,1);
+            slip.localPosition = deskMode ? new Vector3(.126f,.071f,.0005f) : new Vector3(.125f,.022f,.0005f);
+            slip.localRotation = Quaternion.Euler(0,0,deskMode ? -2.5f : -.9f);
             clipDocImage.gameObject.SetActive(hasDoc);
             clipEmptyPlaceholder.SetActive(!hasDoc);
             clipCh06Banner.SetActive(ch06);
@@ -1432,86 +1499,11 @@ namespace CTCC
             }
         }
 
-        private void BuildPhysicalTrayTools(GameObject penTemplate, GameObject stampTemplate)
-        {
-            if (trayQuadRenderer == null) return;
-            trayToolMpb ??= new MaterialPropertyBlock();
-            int baseColorId = Shader.PropertyToID("_BaseColor");
-            Transform trayParent = trayQuadRenderer.transform.parent; // worldRoot (uniform scale = 1, zero non-uniform shear!)
-            Vector3 trayCenter = trayQuadRenderer.transform.localPosition;
-            Quaternion trayRot = trayQuadRenderer.transform.localRotation;
-
-            // Mount resting 3D tools along the lower front cradle of each wooden slot so labels remain 100% legible
-            // and picking up any tool physically removes it from the tray into Minh's right hand!
-            Color[] slotTints =
-            {
-                new(0.14f, 0.24f, 0.48f, 1f), // [1] Blue ballpoint pen
-                new(0.72f, 0.17f, 0.15f, 1f), // [2] Red audit pencil
-                new(0.48f, 0.18f, 0.14f, 1f), // [3] Stamp A (Affirmed)
-                new(0.22f, 0.28f, 0.38f, 1f), // [4] Stamp B (Unverified)
-                new(0.38f, 0.24f, 0.15f, 1f), // [5] Stamp C (Refuted)
-            };
-
-            for (int i = 0; i < 5; i++)
-            {
-                bool isStamp = i >= 2;
-                GameObject tpl = isStamp ? stampTemplate : penTemplate;
-                if (tpl == null) continue;
-
-                float slotCenterU = (0.014f + i * 0.195f + 0.093f) - 0.5f;
-                Vector3 localOnTray = new(slotCenterU * TrayWidth, -TrayHeight * 0.36f, -0.0085f);
-                var inst = Instantiate(tpl, trayParent, false);
-                inst.name = "An02_TrayRestingTool_" + i;
-                foreach (var c in inst.GetComponentsInChildren<Collider>(true)) Destroy(c);
-                var rends = inst.GetComponentsInChildren<Renderer>(true);
-                for (int r = 0; r < rends.Length; r++)
-                {
-                    var rend = rends[r];
-                    if (rend == null) continue;
-                    rend.shadowCastingMode = ShadowCastingMode.Off;
-                    string rn = rend.gameObject.name;
-                    if (!isStamp && (rn.IndexOf("Nib", StringComparison.OrdinalIgnoreCase) >= 0 ||
-                                     rn.IndexOf("Tip", StringComparison.OrdinalIgnoreCase) >= 0 ||
-                                     rn.IndexOf("Brass", StringComparison.OrdinalIgnoreCase) >= 0))
-                        continue;
-                    rend.GetPropertyBlock(trayToolMpb);
-                    trayToolMpb.SetColor(baseColorId, slotTints[i]);
-                    rend.SetPropertyBlock(trayToolMpb);
-                }
-
-                if (!isStamp)
-                {
-                    // Rest pen/pencil horizontally along its recessed wooden groove (auto-detecting FBX barrel axis)
-                    float farthestZ = 0f;
-                    for (int r = 0; r < rends.Length; r++)
-                    {
-                        if (rends[r] == null) continue;
-                        float lz = inst.transform.InverseTransformPoint(rends[r].bounds.center).z;
-                        if (Mathf.Abs(lz) > Mathf.Abs(farthestZ)) farthestZ = lz;
-                    }
-                    Vector3 aim = farthestZ < 0f ? Vector3.left : Vector3.right;
-                    inst.transform.localScale = Vector3.one * 0.54f;
-                    inst.transform.localPosition = trayCenter + trayRot * new Vector3(slotCenterU * TrayWidth - 0.032f, -TrayHeight * 0.37f, -0.011f);
-                    inst.transform.localRotation = trayRot * Quaternion.LookRotation(aim, Vector3.back);
-                }
-                else
-                {
-                    // Rest turned wooden hospital stamp cleanly on the right pedestal of its compartment (zero overlap with Vietnamese slot label!)
-                    inst.transform.localScale = Vector3.one * 0.36f;
-                    inst.transform.localPosition = trayCenter + trayRot * new Vector3(slotCenterU * TrayWidth + 0.031f, -TrayHeight * 0.14f, -0.013f);
-                    inst.transform.localRotation = trayRot * Quaternion.Euler(-52f, (i - 3) * 6f - 8f, 0f);
-                }
-                trayPhysicalTools[i] = inst;
-            }
-        }
-
         private void RedrawToolTray(in An02SurfaceState s)
         {
             bool ch06 = s.Mode == An02PresentationMode.Ch06DirectorDesk;
             if (ch06)
             {
-                for (int i = 0; i < 5; i++)
-                    if (trayPhysicalTools[i] != null) trayPhysicalTools[i].SetActive(false);
                 ConfigureTraySlot(0, "CH06_CLOSE", "Đóng đối chiếu", "[Esc]", false, new Color(0.32f, 0.30f, 0.26f), true);
                 ConfigureTraySlot(1, "CH06_FLIP_E01", "Lật E01-A / B", "Soi 07:40", false, new Color(0.62f, 0.44f, 0.22f), true);
                 ConfigureTraySlot(2, "", "Bản gốc 07:40", "Đã lưu kho", false, new Color(0.45f, 0.22f, 0.20f), false);
@@ -1526,30 +1518,6 @@ namespace CTCC
                 return;
             }
 
-            ConfigureTraySlot(0, "TOOL_PEN", "[1] Bút bi", "Khoanh và ký",
-                s.ActiveTool == SigningTool.BluePen && s.DraftDecision == FormStatus.Pending,
-                new Color(0.16f, 0.34f, 0.68f), true);
-            ConfigureTraySlot(1, "TOOL_RED_PENCIL", "[2] Chì đỏ", "Đối chiếu",
-                s.ActiveTool == SigningTool.RedAuditPencil && s.DraftDecision == FormStatus.Pending,
-                new Color(0.72f, 0.18f, 0.16f), true);
-            ConfigureTraySlot(2, "TOOL_STAMP_A", "[3] ĐÃ BÀN GIAO", "Xác nhận 0",
-                s.DraftDecision == FormStatus.Affirmed,
-                new Color(0.66f, 0.20f, 0.18f), true);
-            ConfigureTraySlot(3, "TOOL_STAMP_B", "[4] CHỜ KIỂM TRA", "Để ngỏ",
-                s.DraftDecision == FormStatus.Unverified,
-                new Color(0.22f, 0.34f, 0.50f), true);
-            ConfigureTraySlot(4, "TOOL_STAMP_C", "[5] SAI LỆCH", "Bác số 0",
-                s.DraftDecision == FormStatus.Refuted,
-                new Color(0.58f, 0.24f, 0.18f), true);
-
-            // Show resting 3D tool models in compartments EXCEPT the one currently held in Minh's right hand!
-            bool holdPen = s.ActiveTool == SigningTool.BluePen && s.DraftDecision == FormStatus.Pending;
-            bool holdRed = s.ActiveTool == SigningTool.RedAuditPencil && s.DraftDecision == FormStatus.Pending;
-            if (trayPhysicalTools[0] != null) trayPhysicalTools[0].SetActive(!holdPen);
-            if (trayPhysicalTools[1] != null) trayPhysicalTools[1].SetActive(!holdRed);
-            if (trayPhysicalTools[2] != null) trayPhysicalTools[2].SetActive(s.DraftDecision != FormStatus.Affirmed);
-            if (trayPhysicalTools[3] != null) trayPhysicalTools[3].SetActive(s.DraftDecision != FormStatus.Unverified);
-            if (trayPhysicalTools[4] != null) trayPhysicalTools[4].SetActive(s.DraftDecision != FormStatus.Refuted);
         }
 
         private void ConfigureTraySlot(int idx, string zoneId, string title, string sub, bool selected, Color accent, bool enabled)
@@ -1567,10 +1535,16 @@ namespace CTCC
             traySlotSubs[idx].text = selected ? "— " + sub + " —" : sub;
             if (enabled && !string.IsNullOrEmpty(zoneId))
             {
-                float x0 = 0.014f + idx * 0.195f;
-                AddZone(zoneId, title, new Rect(x0, 0.08f, 0.186f, 0.84f), 2, selected);
+                AddZone(zoneId, title, new Rect(TrayEdges[idx], .025f, TrayEdges[idx+1] - TrayEdges[idx], .95f), 2, selected);
             }
         }
+
+        private static string SealFace(FormStatus status) => status switch
+        {
+            FormStatus.Affirmed => "ĐÃ BÀN GIAO",
+            FormStatus.Refuted => "SAI LỆCH",
+            _ => "CHỜ KIỂM TRA"
+        };
 
         private static string StampShortLabel(FormStatus status) => status switch
         {
@@ -1587,16 +1561,26 @@ namespace CTCC
             if (active || scan == null || f101Cam == null || f101Overlays == null ||
                 SystemInfo.graphicsDeviceType == UnityEngine.Rendering.GraphicsDeviceType.Null) return scan;
             var previous = f101BaseImage.texture;
+            var previousTarget = f101Cam.targetTexture;
+            bool previousMask = unprintedStock.gameObject.activeSelf;
             try
             {
+                // Inspection and the static counter can coexist. Do not overwrite the signed desk texture.
+                if (!inspectionCopy) inspectionCopy = CreatePaperRt("CTCC_F101Inspection", 1024, 1360);
+                f101Cam.targetTexture = inspectionCopy;
+                unprintedStock.texture = scan;
+                unprintedStock.gameObject.SetActive(true);
                 f101Overlays.SetActive(false);
                 f101BaseImage.texture = scan;
                 Canvas.ForceUpdateCanvases();
                 f101Cam.Render();
-                return f101Rt;
+                return inspectionCopy;
             }
             finally
             {
+                f101Cam.targetTexture = previousTarget;
+                unprintedStock.texture = previous;
+                unprintedStock.gameObject.SetActive(previousMask);
                 f101BaseImage.texture = previous;
                 f101Overlays.SetActive(true);
             }
@@ -1607,7 +1591,7 @@ namespace CTCC
             Canvas.ForceUpdateCanvases();
             if (f101Cam != null) f101Cam.Render();
             if (slipCam != null) slipCam.Render();
-            if (trayCam != null) trayCam.Render();
+            if (!deskMode && trayCam != null) trayCam.Render();
         }
 
         private void AddZone(string id, string label, Rect uv, int surfaceKind, bool marked) =>
@@ -1665,6 +1649,8 @@ namespace CTCC
         private void OnDestroy()
         {
             Close();
+            foreach (var resource in counterResources) if (resource != null) Destroy(resource);
+            if (inspectionCopy) { inspectionCopy.Release(); Destroy(inspectionCopy); }
             if (f101Rt != null) { f101Rt.Release(); Destroy(f101Rt); }
             if (slipRt != null) { slipRt.Release(); Destroy(slipRt); }
             if (trayRt != null) { trayRt.Release(); Destroy(trayRt); }

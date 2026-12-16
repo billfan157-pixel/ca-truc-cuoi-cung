@@ -391,7 +391,6 @@ namespace CTCC
             voice?.SetLanMotif(true, 0.30f);
             voice?.Speak("POST-D07", "CƠ SỞ 02 · Ô KÍNH S-12",
                 "Một hành lang trắng lạnh xa lạ. Phía sau ô kính dán thẻ S-12, một bàn tay thiếu niên áp nhẹ chiếc chìa khóa nhà rỉ sét lên mặt kính.");
-            ui.Caption("[Âm thanh · POST-D08] Năm nốt giai điệu của Lan khe khẽ vang lên từ phía sau ô kính S-12.", 6.0f, true);
             SaveCheckpoint(() => ChapterEight.RecordPostCreditAsync(transaction, skipped: false), () =>
             {
                 ui.Show("CƠ SỞ 02", "Cảnh Sau Credit 3/3 · POST-D07 — POST-D09",
