@@ -4,6 +4,7 @@ Phase P3 (DEC-V46-P3-CH06-CH08-FINALE-01: CH06, CH07, CH08 & END04 Post-Credit).
 Uses Be Vietnam Pro (SIL OFL 1.1) bundled in Prototype/Assets/CTCC/Art/Resources/CTCC/.
 100% original procedural authoring (AR03 compliant).
 """
+import json
 import math
 import os
 import random
@@ -292,8 +293,8 @@ def make_hd03_contract():
     draw_three_broken_circles(d, 820, 210, 68, (64, 88, 104), width=5)
 
     d.rectangle((56, 56, W - 56, H - 56), outline=slate, width=3)
-    d.text((92, 88), "HỢP ĐỒNG TÀI TRỢ NGHIÊN CỨU ĐÁY SỐ 01  (PROP-HD03 · TÙY CHỌN)", font=load_font(23, True), fill=slate)
-    d.text((92, 126), "Ký kết năm 2003 — Không công khai đơn vị tài trợ  |  Dấu chìm: 3 vòng tròn khuyết (FS24)", font=load_font(19), fill=(86, 92, 98))
+    d.text((92, 88), "HỢP ĐỒNG TÀI TRỢ NGHIÊN CỨU · SỐ 01", font=load_font(23, True), fill=slate)
+    d.text((92, 126), "Ký kết năm 2003", font=load_font(19), fill=(86, 92, 98))
     d.line((92, 164, W - 92, 164), fill=slate, width=3)
 
     d.text((92, 206), "THỎA THUẬN HỖ TRỢ CƠ SỞ VẬT CHẤT &", font=load_font(33, True), fill=ink)
@@ -309,11 +310,6 @@ def make_hd03_contract():
     ]
     for c in clauses:
         y = draw_wrapped(d, c, 92, y, W - 184, load_font(23), ink, 38) + 22
-
-    d.rectangle((92, 1140, W - 92, 1310), fill=(214, 218, 216), outline=slate, width=2)
-    d.text((118, 1168), "DẤU DẬP CHÌM NHẬN DIỆN (FS24):", font=load_font(21, True), fill=slate)
-    d.text((118, 1206), "Ba vòng tròn đồng tâm bị khuyết ở ba góc lệch nhau — không phải con dấu", font=load_font(21), fill=ink)
-    d.text((118, 1242), "của Sở Y tế hay Bệnh viện An Sinh. Tờ hợp đồng này không khóa cổng G06.", font=load_font(21), fill=ink)
 
     img.save(os.path.join(OUT_DIR, "Doc_Ch06_HD03_Contract.png"))
 
@@ -362,31 +358,21 @@ def make_post_suspension_notice():
     slate = (42, 60, 78)
     red = (146, 36, 34)
 
-    # Matching FS24 watermark: 3 concentric broken circles linking back to PROP-HD03!
-    draw_three_broken_circles(d, W // 2, 760, 255, (182, 194, 202), width=11)
-    draw_three_broken_circles(d, 830, 200, 64, (54, 76, 94), width=5)
+    # The symbol stays on the paper; its interpretation is gated by the inspected contract.
+    draw_three_broken_circles(d, 872, 180, 42, (136, 151, 164), width=3)
 
     d.rectangle((54, 54, W - 54, H - 54), outline=slate, width=4)
-    d.text((92, 86), "THÔNG BÁO XỬ LÝ HỒ SƠ  ·  SỐ 114/TB-ĐC  (18/11/2013)", font=load_font(24, True), fill=slate)
-    d.text((92, 124), "Một năm sau ngày nộp hồ sơ vụ cháy Bệnh viện An Sinh", font=load_font(20), fill=(76, 86, 96))
+    d.text((92, 86), "CƠ QUAN TIẾP NHẬN HỒ SƠ", font=load_font(24, True), fill=slate)
+    d.text((92, 124), "Số 114/TB-ĐC · Ngày 18 tháng 11 năm 2013", font=load_font(20), fill=(76, 86, 96))
     d.line((92, 162, W - 92, 162), fill=slate, width=3)
 
-    d.text((92, 206), "THÔNG BÁO VỀ VIỆC XỬ LÝ HỒ SƠ", font=load_font(38, True), fill=ink)
-    d.text((92, 260), "Đối chiếu bản tự khai 2012 và Biên bản bàn giao sơ tán nội bộ 18/11/2005", font=load_font(22, True), fill=red)
-
-    y = 338
-    body = [
-        "1. Bản tự khai năm 2012 có nội dung chưa thống nhất về tình trạng sơ tán tại B1 với Biên bản bàn giao sơ tán nội bộ ngày 18/11/2005 do chính người trình báo ký xác nhận.",
-        "2. Hồ sơ vật lý đi kèm (gồm danh sách C01–C11, điều dưỡng Trần Ngọc Lan và ngăn lạnh N-04) đang được lưu đối chiếu giữa hai văn bản cùng chữ ký.",
-        "3. Trong thời gian đối chiếu hai văn bản, đầu mối tiếp nhận chưa chuyển đề nghị xác minh bổ sung về đơn vị tài trợ."
-    ]
-    for p in body:
-        y = draw_wrapped(d, p, 92, y, W - 184, load_font(24), ink, 40) + 24
-
-    draw_stamp(d, 760, 1080, "18/11/2013", "TẠM ĐÌNH CHỈ", color=red)
-    d.rectangle((92, 1215, W - 92, 1345), fill=(204, 214, 222), outline=slate, width=2)
-    d.text((118, 1242), "DẤU DẬP CHÌM Ở GÓC GIẤY CÔNG VĂN:", font=load_font(21, True), fill=slate)
-    d.text((118, 1280), "Ba vòng tròn đồng tâm bị khuyết — trùng khớp dấu chìm trên Hợp đồng 2003 (FS24).", font=load_font(21, True), fill=red)
+    path = os.path.join(ROOT, "docs", "Core", "dialogue_silent_exploration_runtime.json")
+    with open(path, encoding="utf-8-sig") as source:
+        notice = next(row["runtimeCopy"] for row in json.load(source)["lines"] if row["id"] == "POST-D01")
+    heading, body = notice.split("\n", 1)
+    d.text((92, 240), heading, font=load_font(38, True), fill=ink)
+    draw_wrapped(d, body, 92, 342, W - 184, load_font(28), ink, 49)
+    draw_stamp(d, 760, 1080, "18/11/2013", "TIẾP NHẬN", color=red)
 
     img.save(os.path.join(OUT_DIR, "Doc_Post_SuspensionNotice.png"))
 
