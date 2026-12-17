@@ -4993,6 +4993,18 @@ namespace CTCC
 
                 // P3-Q07: Exercise the Save v7 transaction separately from the presentation.
                 Require(!State.Happened(ChapterEight.EvPostCreditWatched), "R2-03 no completion on committing END04");
+                PlayEnd04PostCredit(1);
+                CancelFinalePresentation();
+                yield return null;
+                Require(finaleRoutine == null && postCreditBlack == null && !State.Happened(ChapterEight.EvPostCreditWatched),
+                    "R2-02/03 an interrupted presentation clears its owner and overlay without completing");
+                using (new FileStream(saves.SlotPath(SaveSlot.Auto) + ".lock", FileMode.Open, FileAccess.ReadWrite, FileShare.None))
+                {
+                    CompletePostCredit(skipped: true);
+                    yield return Until(() => !busy && !postCreditCommitting, "R2-03 release completion after a save failure");
+                    Require(!State.Happened(ChapterEight.EvPostCreditWatched) && !State.Happened(ChapterEight.EvPostCreditSkipped),
+                        "R2-03 failed save never publishes a completion");
+                }
                 yield return WaitForApplied(ChapterEight.RecordPostCreditAsync(transaction, skipped: true), "P3 explicit skip");
                 Require(State.Happened(ChapterEight.EvPostCreditWatched) && State.Happened(ChapterEight.EvPostCreditSkipped),
                     "R2-03 explicit skip sets completion and skipped");
