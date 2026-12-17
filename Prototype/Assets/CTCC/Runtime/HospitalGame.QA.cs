@@ -55,7 +55,7 @@ namespace CTCC
                 verification.Add("FAIL: "+e.ToString());
                 Debug.LogException(e);
             }
-            if (passed) yield return FinishVerification(VerifyModuleStages(), qaFolder);
+            if (passed) yield return FinishVerification(VerifyModuleStages(Argument("-ctcc-qa-probe") == "m2-slice"), qaFolder);
             else
             {
                 yield return PrepareForQuit();
@@ -63,7 +63,7 @@ namespace CTCC
             }
         }
 
-        private IEnumerator VerifyModuleStages()
+        private IEnumerator VerifyModuleStages(bool m2SliceOnly)
         {
             yield return VerifyDeferredSaveFailure();
             yield return VerifyM2AdditiveAndCharacters();
@@ -76,6 +76,11 @@ namespace CTCC
             yield return VerifyCh01Rebirth3Phase25Suite();
             yield return VerifyM2FinalPhaseCDERegression();
             if (SystemInfo.graphicsDeviceType != GraphicsDeviceType.Null) yield return VerifyRender();
+            if (m2SliceOnly)
+            {
+                verification.Add("M2 SLICE QA (CH01-CH02) complete.");
+                yield break;
+            }
             yield return VerifyScalableM3AndCh03();
             yield return VerifyCh05Suite();
             yield return VerifyCh01Rebirth3Phase3Suite();

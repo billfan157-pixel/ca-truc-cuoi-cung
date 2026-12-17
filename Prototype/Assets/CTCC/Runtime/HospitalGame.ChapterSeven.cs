@@ -276,7 +276,7 @@ namespace CTCC
             CloseModal();
         }
 
-        private void OpenCh07Pz10Confrontation(string feedback = null)
+        private void OpenCh07Pz10Confrontation(string feedback = null, bool showDirectHelp = false)
         {
             int mask = ChapterSeven.Pz10SolvedMask(State);
             int activeIdx = ChapterSeven.ActivePz10RoundIndex(State);
@@ -306,8 +306,8 @@ namespace CTCC
             var sb = new StringBuilder();
             sb.AppendLine($"VÒNG {activeIdx + 1}/5  |  Chốt đã vỡ: {ChapterSeven.Pz10SolvedCount(State)}/5  (Tự lưu sau từng vòng · Không giới hạn thời gian)");
             sb.AppendLine();
-            sb.AppendLine($"Lời tự biện minh ({round.ClaimLineId}):");
-            sb.AppendLine($"“{round.ClaimText}”");
+            sb.AppendLine("Lời tự biện minh");
+            sb.AppendLine($"“{Line(round.ClaimLineId)}”");
             sb.AppendLine();
             sb.AppendLine($"Lá chứng cứ 1: {(string.IsNullOrEmpty(pz10SelectedA) ? "[Chưa chọn]" : pz10SelectedA)}");
             sb.AppendLine($"Lá chứng cứ 2: {(string.IsNullOrEmpty(pz10SelectedB) ? "[Chưa chọn]" : pz10SelectedB)}");
@@ -317,7 +317,8 @@ namespace CTCC
                 sb.AppendLine();
                 sb.AppendLine("• " + feedback);
             }
-            if (fails >= 4)
+            bool directHelpVisible = showDirectHelp || fails >= 4;
+            if (directHelpVisible)
             {
                 sb.AppendLine();
                 sb.AppendLine("★ " + round.LinkHelperAtFour);
@@ -344,13 +345,12 @@ namespace CTCC
                         if (correct)
                         {
                             mirrorConfront3D?.SyncState(newMask, pt04Presented: true, triggerCrackPulse: true);
-                            voice?.Speak(round.BreakLineId, "Minh", round.BreakText);
-                            ui.Toast($"CHỐT TƯỜNG LỬA #{activeIdx + 1} ĐÃ VỠ", round.BreakText, 5.4f);
+                            PresentLine(round.BreakLineId);
                             OpenCh07Pz10Confrontation();
                         }
                         else
                         {
-                            OpenCh07Pz10Confrontation($"Cặp [{a} + {b}] chưa đánh trúng điểm tựa của lời biện minh vòng {activeIdx + 1} (các vòng đã vỡ vẫn được giữ nguyên).");
+                            OpenCh07Pz10Confrontation("Hai nguồn này chưa đủ để bác lời biện minh.", directHelpVisible);
                         }
                     });
                 }));
@@ -358,7 +358,7 @@ namespace CTCC
                 {
                     pz10SelectedA = null;
                     pz10SelectedB = null;
-                    OpenCh07Pz10Confrontation();
+                    OpenCh07Pz10Confrontation(showDirectHelp: directHelpVisible);
                 }));
             }
 
@@ -373,9 +373,11 @@ namespace CTCC
                     else if (pz10SelectedB == card.Id) pz10SelectedB = null;
                     else if (string.IsNullOrEmpty(pz10SelectedA)) pz10SelectedA = card.Id;
                     else pz10SelectedB = card.Id;
-                    OpenCh07Pz10Confrontation();
+                    OpenCh07Pz10Confrontation(showDirectHelp: directHelpVisible);
                 }));
             }
+            if (!directHelpVisible)
+                choices.Add(new ActionChoice("Xem trợ giúp trực tiếp", () => OpenCh07Pz10Confrontation(showDirectHelp: true)));
             choices.Add(new ActionChoice("Tạm rời khỏi gương (tiến độ đã lưu)", CloseCh07Mirror));
 
             ui.ShowInspectSidebar($"ĐỐI CHẤT GƯƠNG Ố · PZ10 (VÒNG {activeIdx + 1}/5)",

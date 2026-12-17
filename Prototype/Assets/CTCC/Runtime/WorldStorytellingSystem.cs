@@ -165,7 +165,7 @@ namespace CTCC
                 new Vector3(2.92f, 5.05f, 45.85f), new Vector3(0.46f, 0.42f, 0.46f),
                 "Xem chiếc đồng hồ đeo tay vỡ mặt · C07",
                 "Đồng hồ cơ vỡ kính · Mã C07",
-                "Chiếc đồng hồ cơ vỡ kính trong khay đồ thất lạc đã chết máy, kim dừng cứng ở 03:22. Mặt sau dán mảnh giấy nhỏ ghi «Chỉnh nhanh 5 phút — giữ nhịp chậm». Đây là thói quen đời thường của ông Sơn — nguyên kế toán kho dược từng hỏi về lô dung môi không số chứng từ; chiếc đồng hồ không dùng để xác lập giờ mất liên lạc hay tử vong (mốc 03:17 được xác thực từ chuỗi hồ sơ canon).",
+                "Chiếc đồng hồ cơ vỡ kính trong khay đồ thất lạc đã chết máy, kim dừng ở 03:22. Mặt sau dán mảnh giấy nhỏ ghi «Chỉnh nhanh 5 phút — giữ nhịp chậm».",
                 "C07 (Ông Sơn · ~55t, nguyên kế toán kho dược): thói quen chỉnh đồng hồ nhanh 5 phút để luôn có thời gian quan sát; kim cơ dừng ở 03:22 như một dấu vết đời thường.",
                 "C07", "keyJingle", StorytellingTraceKind.PatientHumanity,
                 triggersCognitiveResonance: true),
