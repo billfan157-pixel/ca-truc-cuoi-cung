@@ -153,7 +153,7 @@ def make_e01a_front():
     # Signature blocks
     d.line((88, 970, W - 88, 970), fill=(150, 142, 126), width=2)
     d.text((104, 995), "NGƯỜI PHÊ DUYỆT (TRƯỞNG CA)", font=load_font(20, True), fill=ink)
-    d.text((104, 1030), "BS. Hoàng Quang Vĩnh", font=load_font(22), fill=ink)
+    d.text((104, 1030), "BS. Phạm Đức Vĩnh", font=load_font(22), fill=ink)
     draw_stamp(d, 235, 1140, "BV AN SINH", "ĐÃ KHÉP CA")
 
     d.text((540, 995), "BÁC SĨ TRỰC TIẾP KÝ BÀN GIAO", font=load_font(20, True), fill=ink)
@@ -226,7 +226,7 @@ def make_e06_paper_order():
     d.line((92, 164, W - 92, 164), fill=ink, width=3)
 
     d.text((92, 206), "PHIẾU TIẾP NHẬN LỆNH PHONG TỎA — 03:05", font=load_font(35, True), fill=ink)
-    d.text((92, 260), "Ngày trực: đêm 17 rạng sáng 18/11/2005  |  Người truyền lệnh: BS. Hoàng Quang Vĩnh", font=load_font(21), fill=(74, 70, 62))
+    d.text((92, 260), "Ngày trực: đêm 17 rạng sáng 18/11/2005  |  Người truyền lệnh: BS. Phạm Đức Vĩnh", font=load_font(21), fill=(74, 70, 62))
 
     y = 338
     lines = [
@@ -301,7 +301,7 @@ def make_hd03_contract():
 
     y = 330
     clauses = [
-        "• Bên tiếp nhận: Ban Giám đốc Bệnh viện Đa khoa An Sinh (đại diện: BS. Hoàng Quang Vĩnh).",
+        "• Bên tiếp nhận: Ban Giám đốc Bệnh viện Đa khoa An Sinh (đại diện: BS. Phạm Đức Vĩnh).",
         "• Bên tài trợ: Quỹ hỗ trợ y tế tư nhân [tên pháp nhân bị bôi đen — chỉ còn dấu dập chìm 3 vòng tròn khuyết].",
         "• Điều 4.2: Bên tài trợ cấp kinh phí cải tạo tầng hầm bán ngầm (Khu C) thành đơn vị theo dõi khép kín gồm 12 giường tách biệt khỏi luồng thăm nuôi thông thường.",
         "• Điều 7.1: Mọi ca đáp ứng đặc biệt có thể điều chuyển thẳng về đơn vị tiếp nhận tuyến trên (mã định danh S-xx) theo lệnh liên ký nội bộ, không lưu sổ xuất viện thường quy.",
@@ -371,14 +371,14 @@ def make_post_suspension_notice():
     d.text((92, 124), "Một năm sau ngày nộp hồ sơ vụ cháy Bệnh viện An Sinh", font=load_font(20), fill=(76, 86, 96))
     d.line((92, 162, W - 92, 162), fill=slate, width=3)
 
-    d.text((92, 206), "QUYẾT ĐỊNH TẠM ĐÌNH CHỈ ĐIỀU TRA", font=load_font(38, True), fill=ink)
-    d.text((92, 260), "Về phần truy tìm nguồn gốc đơn vị tài trợ & mã điều chuyển S-12", font=load_font(23, True), fill=red)
+    d.text((92, 206), "THÔNG BÁO VỀ VIỆC XỬ LÝ HỒ SƠ", font=load_font(38, True), fill=ink)
+    d.text((92, 260), "Đối chiếu bản tự khai 2012 và Biên bản bàn giao sơ tán nội bộ 18/11/2005", font=load_font(22, True), fill=red)
 
     y = 338
     body = [
-        "1. Ghi nhận hồ sơ chứng cứ vật lý và bản tự khai ngày 18/11/2012 của BS. Nguyễn Hoàng Minh đã làm rõ đủ 13 thi thể thu hồi (12 nạn nhân tử vong do hỏa hoạn gồm 11 bệnh nhân C01–C11 cùng điều dưỡng Trần Thị Lan, và 01 thi thể vô danh ngăn lạnh N-04).",
-        "2. Tuy nhiên, đối với hợp đồng tài trợ đáy năm 2003 và lộ trình bàn giao đối tượng mang mã S-12 rạng sáng 18/11/2005: hiện chưa đủ hồ sơ pháp nhân để tiếp tục xác minh do toàn bộ khu An Sinh đã hoàn tất giải tỏa.",
-        "3. Tạm đình chỉ nhánh điều tra mở rộng kể từ ngày 18/11/2013 cho tới khi phát sinh tình tiết mới."
+        "1. Bản tự khai năm 2012 có nội dung chưa thống nhất về tình trạng sơ tán tại B1 với Biên bản bàn giao sơ tán nội bộ ngày 18/11/2005 do chính người trình báo ký xác nhận.",
+        "2. Hồ sơ vật lý đi kèm (gồm danh sách C01–C11, điều dưỡng Trần Ngọc Lan và ngăn lạnh N-04) đang được lưu đối chiếu giữa hai văn bản cùng chữ ký.",
+        "3. Trong thời gian đối chiếu hai văn bản, đầu mối tiếp nhận chưa chuyển đề nghị xác minh bổ sung về đơn vị tài trợ."
     ]
     for p in body:
         y = draw_wrapped(d, p, 92, y, W - 184, load_font(24), ink, 40) + 24

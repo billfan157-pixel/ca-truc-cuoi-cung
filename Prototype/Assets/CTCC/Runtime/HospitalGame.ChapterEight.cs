@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Text;
 using UnityEngine;
@@ -18,7 +19,12 @@ namespace CTCC
     /// </summary>
     public sealed partial class HospitalGame
     {
-        private int postCreditSceneIndex;
+        private Coroutine finaleRoutine;
+        private GameObject postCreditBlack;
+        private int finaleSession;
+        private bool postCreditCommitting;
+
+        private enum FinaleLineResult { Completed, Rejected, Interrupted, Unavailable }
 
         private void Ch08EnterOrWalk()
         {
@@ -47,9 +53,7 @@ namespace CTCC
             SaveCheckpoint(() => ChapterEight.RecordWardWalkAsync(transaction), () =>
             {
                 var sb = new StringBuilder();
-                sb.AppendLine("Không gian phòng cách ly 12 giường (LOC12) tĩnh lặng hoàn toàn — chỉ còn mùi tro nguội và tiếng mưa xa.");
-                sb.AppendLine();
-                sb.AppendLine("Hồi niệm tại Giường 01 (CH08-D01): Trên khung sắt đầu giường vẫn buộc sợi chỉ màu xanh mờ của Bé An (C01).");
+                sb.AppendLine("Giường 01 · An: «" + Line("CH08-D01") + "»");
                 sb.AppendLine();
                 sb.AppendLine($"Danh sách 12 giường (đã xác minh danh tính: {ChapterEight.CountVerifiedWingCPatients(State)}/11 bệnh nhân tử vong · C12 luôn khuyết danh):");
                 for (int i = 1; i <= 12; i++)
@@ -60,11 +64,11 @@ namespace CTCC
                 sb.AppendLine();
                 sb.AppendLine("Cạnh Giường 12 ở cuối khoang Đông là chiếc hộp cá nhân trống hằn vết gỉ hình chìa khóa nhà — và chiếc túi niêm phong của ông Bảy.");
 
-                ui.Show("DÃY 12 GIƯỜNG KHU C · LOC12 (CH08 · B01)", "Những người ở lại sau cánh cửa khóa ngoài",
+                ui.Show("DÃY 12 GIƯỜNG KHU C", "Những người ở lại sau cánh cửa khóa ngoài",
                     sb.ToString().TrimEnd(),
                     new[]
                     {
-                        new ActionChoice("Mở túi niêm phong của ông Bảy cạnh Giường 12 (B02 / PT06)", Ch08BayBagPt06),
+                        new ActionChoice("Mở túi niêm phong của ông Bảy", Ch08BayBagPt06),
                         new ActionChoice("Tiếp tục tự đi dọc khoang giường", CloseModal)
                     }, CloseModal);
             });
@@ -81,9 +85,7 @@ namespace CTCC
 
             SaveCheckpoint(() => ChapterEight.DiscoverBayBagPt06Async(transaction, inspectedIn3D: false), () =>
             {
-                voice?.Speak("CH08-D02", "Minh",
-                    "Liên giao nhận lúc 02:50 — tám phút trước khi báo cháy. Bệnh nhân mã C12 đã được chuyển đi còn sống với mã S-12, còn thi thể vô danh từ ngăn lạnh N-04 được đưa vào thế chỗ.");
-                ui.Caption("CH08-D12 (PT06): Liên PROP-XK12 đã tự động gộp vào danh mục chứng cứ vật lý lớp R.", 5.8f, true);
+                PresentLine("CH08-D02");
                 ui.Show("TÚI NIÊM PHONG ÔNG BẢY · PT06 (B02)", "Liên giao nhận 02:50 — PROP-XK12 đã gộp vào hồ sơ R",
                     "Đối chiếu PROP-XK12 + Sổ trực E09 + Biên bản nhà xác E04 (#12 ngăn lạnh N-04):\n\n" +
                     "• 02:50 (trước báo cháy 02:58): đối tượng C12 (chưa rõ tên) bị chuyển đi CÒN SỐNG theo tuyến ngoài dưới mã mới S-12.\n" +
@@ -130,18 +132,13 @@ namespace CTCC
             if (State.chapter != "CH08") return;
 
             voice?.SetLanMotif(true, 0.16f);
-            voice?.Speak("CH08-D03", "Lan",
-                "Em chỉ nhớ ánh lửa sau ô kính, tờ bảng theo dõi AS-05 em kịp ép vào mặt kính và xấp hồ sơ em gửi ông Bảy. Còn việc anh làm với hồ sơ sáng nay… là phần của người còn sống.");
+            PresentLine("CH08-D03");
 
             SaveCheckpoint(() => ChapterEight.CompleteLanDialogueAsync(transaction, player.Feet), () =>
             {
-                ui.Toast("CH08-CP02 ĐÃ LƯU", "Điểm lưu vĩnh viễn trước lựa chọn kết cục AN08 đã được ghi nhận.", 5.0f);
-                ui.Show("LỜI CUỐI CỦA LAN · KHU C (B03)", "Bên cạnh Bàn Bàn Giao AN08",
-                    "• Lan (CH08-D13): “Em gửi hết sổ 12 mã cho ông Bảy từ trước đêm cháy vì biết khu này không còn lối ra.”\n" +
-                    "• Lan (CH08-D14): “Lúc anh quay lại sau kính… em thấy anh cầm chìa. Em không biết chuyện gì xảy ra sau khi em ngã xuống, cũng không biết họ đã đưa giường 12 đi đâu.”\n" +
-                    "• Lan (CH08-D15 / D03): “Em không có quyền tha thứ thay cho mười một bệnh nhân kia, Minh ạ. Em chỉ mong những gì đã xảy ra không bị gọi bằng con số 0 nữa.”\n" +
-                    "• Minh (CH08-D16): “Anh hiểu rồi, Lan.”\n\n" +
-                    "(Điểm hồi phục CH08-CP02 đã lưu — bạn luôn có thể quay lại bàn AN08 để trải nghiệm toàn bộ 4 kết cục.)",
+                ui.Toast("Đã lưu tại bàn bàn giao", "Bạn có thể quay lại để thử một lựa chọn khác.", 5.0f);
+                ui.Show("LỜI CUỐI CỦA LAN", "Bàn bàn giao khu C",
+                    FinaleTranscript("CH08-D13", "CH08-D14", "CH08-D15", "CH08-D03", "CH08-D16"),
                     new[]
                     {
                         new ActionChoice("★ Bước tới Bàn Bàn Giao Cuối AN08", Ch08An08FinalDesk),
@@ -260,8 +257,7 @@ namespace CTCC
             if (ending == EndingId.END01)
             {
                 // Single controlled Layer-B reception loop -> R handover coda -> Credits (NEVER infinite loop!)
-                voice?.Speak("CH08-D07", "Quầy Tiếp Nhận (Vòng lặp đơn Lớp B)",
-                    "Bác sĩ trực ca? Phiếu bàn giao số 0 đã ký xong — ca trực khép lại như chưa từng có chuyện gì.");
+                PresentLine("CH08-D07");
                 ui.Show("END01 · CA TRỰC BẤT TẬN", "Một vòng khép lại ở quầy tiếp nhận → Thực tại lớp R",
                     "• (CH08-D07 · Nhịp lặp đơn lớp B): Đèn huỳnh quang quầy lễ tân bật sáng tinh tươm. Con số 0 lại đứng yên trên tờ giấy bàn giao như thể bảy năm chưa từng trôi qua.\n\n" +
                     "• (CH08-D17 · Thực tại lớp R): Bình minh xám loang ngoài sân An Sinh. Minh bước ra ngoài với tờ phiếu số 0 gấp trong túi áo — còn sau lưng, còi xe công trường tháo dỡ đã bắt đầu hú.\n\n" +
@@ -276,8 +272,7 @@ namespace CTCC
 
             if (ending == EndingId.END02)
             {
-                voice?.Speak("CH08-D18", "Minh",
-                    "Tôi biết đủ mười ba con người ở dưới đó… nhưng sáng nay tôi không đủ can đảm đưa xấp hồ sơ này ra ánh sáng.");
+                PresentLine("CH08-D18");
                 ui.Show("END02 · NHỮNG NGƯỜI KHÔNG ĐƯỢC NHỚ ĐẾN", "Giữ riêng gói hồ sơ vật lý — Không nộp ra ngoài",
                     "• (CH08-D18): Minh cất toàn bộ xấp giấy gốc cùng phụ lục E01-B và liên 02:50 vào cặp da rồi bước qua cổng sắt An Sinh (G08).\n" +
                     "• (CH08-D19): Tại phòng khám tư nhiều tháng sau, Minh nhận ra chiếc vòng tay nhựa in mã «AS-06» kẹp quên trong ngăn hồ sơ — lời nhắc lặng lẽ về những cái tên chưa từng được gọi lên trước công luận.\n\n" +
@@ -292,11 +287,10 @@ namespace CTCC
 
             if (ending == EndingId.END03)
             {
-                voice?.Speak("CH08-D20", "Minh",
-                    "Toàn bộ giấy tờ gốc đã nằm trên bàn tiếp nhận — cả mặt sau AS-05B và liên 02:50. Chỉ thiếu một chữ ký nhận lỗi của riêng tôi.");
+                PresentLine("CH08-D20");
                 ui.Show("END03 · BẢN TƯỜNG TRÌNH KHUYẾT", "Nộp đủ hồ sơ vật lý (kèm E01-B & PROP-XK12) — Không ký tự khai",
                     "• (CH08-D20): Gói chứng cứ vật lý đầy đủ đã mở lại cuộc điều tra về vụ cháy An Sinh và thi thể thế thân N-04.\n" +
-                    $"• (CH08-D21 · Bia tưởng niệm): Tấm bia nhỏ dựng cạnh khu đất cũ khắc tên điều dưỡng Trần Thị Lan cùng {verifiedNames}/11 bệnh nhân đã xác minh danh tính (các ca còn lại ghi «Chưa xác định»; mã C12 không nằm trong danh sách tử vong).\n" +
+                    $"• (CH08-D21 · Bia tưởng niệm): Tấm bia nhỏ dựng cạnh khu đất cũ khắc tên điều dưỡng Trần Ngọc Lan cùng {verifiedNames}/11 bệnh nhân đã xác minh danh tính (các ca còn lại ghi «Chưa xác định»; mã C12 không nằm trong danh sách tử vong).\n" +
                     "• Phần lý do cánh cửa Khu C không được mở lúc 03:25 vẫn bị bỏ trống vì thiếu bản tự khai.\n\n" +
                     "• " + bayCoda + "\n\n" +
                     "(Cảnh sau credit Cơ sở 02 KHÔNG phát ở kết cục này.)",
@@ -307,130 +301,274 @@ namespace CTCC
                 return;
             }
 
-            // END04 — Bình Minh (ONLY ending unlocking B08 Post-Credit!)
             voice?.SetLanMotif(true, 0.28f);
             scene?.atmosphere?.SetFinaleRepriseOverride(true);
-            voice?.Speak("CH08-D04", "Lan",
-                "Em không tha thứ thay cho mười ba người dưới đó đâu, Minh. Nhưng sáng nay, anh đã gọi đúng tên những gì mình làm.");
-            ui.Show("END04 · BÌNH MINH", "Nộp trọn gói chứng cứ vật lý + Ký bản tự khai đầy đủ",
-                "• (CH08-D04 / D05 / D06): Trước cổng sắt An Sinh mở rộng (G08), ánh bình minh nhạt chiếu qua màn mưa tan. Lan đứng lặng — không nói lời tha thứ thay cho 13 con người — rồi hòa vào ánh sáng đầu ngày khi trọn vẹn 5 nốt giai điệu của cô ngân lên.\n" +
-                $"• (CH08-D22 · Biên nhận & Bia tưởng niệm): Cơ quan điều tra cấp biên nhận tiếp nhận đủ bộ chứng cứ vật lý (gồm E01-B AS-05B, PROP-XK12) cùng bản tự khai có chữ ký Nguyễn Hoàng Minh. Bia tưởng niệm ghi nhận Lan cùng {verifiedNames}/11 danh tính đã xác minh (C12 nằm ngoài tổng 13 và mở hồ sơ tìm kiếm người sống S-12).\n" +
-                "• " + bayCoda,
-                new[]
-                {
-                    new ActionChoice("★ Tiếp tục → Cảnh Sau Credit Độc Quyền (B08 · CƠ SỞ 02)", () => PlayEnd04PostCredit(0)),
-                    new ActionChoice("Bỏ qua cảnh sau credit → Danh đề", () =>
-                    {
-                        SaveCheckpoint(() => ChapterEight.RecordPostCreditAsync(transaction, skipped: true), () => ShowCh08Credits(EndingId.END04));
-                    })
-                }, () => ShowCh08Credits(EndingId.END04));
-        }
-
-        private void PlayEnd04PostCredit(int sceneIdx)
-        {
-            if (!ChapterEight.CanPlayPostCredit(State))
+            string[] farewell = { "CH08-D04", "CH08-D05", "CH08-D06" };
+            Action credits = () => BeginEnd04Credits(verifiedNames);
+            ui.Show("BÌNH MINH", "An Sinh", "", Array.Empty<ActionChoice>(), null);
+            StartFinaleLines(farewell, 0.45f, credits, _ =>
             {
-                ShowCh08Credits(ChapterEight.CurrentEnding(State));
-                return;
-            }
-            postCreditSceneIndex = Mathf.Clamp(sceneIdx, 0, 2);
-
-            if (postCreditSceneIndex == 0)
-            {
-                bool sawHd03 = State.Has(EvidenceRegistry.SponsorContractHd03);
-                var tex = Image("Doc_Post_SuspensionNotice");
-                inspector.Open(null, tex, 1024f / 1448f, ActiveVolume(),
-                    observationId: "POST_SUSPENSION_NOTICE", standaloneCenter: false);
-                voice?.SetLanMotif(false);
-                voice?.Speak("POST-D01", "Dẫn chuyện · 18/11/2013",
-                    "Một năm sau ngày nộp hồ sơ. Công văn số 114/TB-ĐC thông báo tạm đình chỉ nhánh truy tìm đơn vị tài trợ và mã điều chuyển S-12.");
-                string fs24Note = sawHd03
-                    ? "★ Đối chiếu FS24: Góc giấy công văn mang đúng dấu dập chìm BA VÒNG TRÒN ĐỒNG TÂM BỊ KHUYẾT trùng khớp Hợp đồng tài trợ 2003 (PROP-HD03)!"
-                    : "Góc giấy công văn mang dấu dập chìm lạ hình ba vòng tròn đồng tâm bị khuyết.";
-
-                ui.ShowInspectSidebar("CẢNH SAU CREDIT 1/3 · 18/11/2013", "Thông báo tạm đình chỉ điều tra mở rộng",
-                    "• (POST-D01 / D02): Toàn bộ vụ cháy An Sinh và trách nhiệm ca trực đã kết luận, nhưng nhánh truy tìm đơn vị tài trợ và người mang mã S-12 bị tạm đình chỉ.\n\n" +
-                    fs24Note,
-                    new[]
-                    {
-                        new ActionChoice("Tiếp cảnh 2/3 · Cuộn băng lưu trữ của BS. Vĩnh", () => { inspector.Close(); PlayEnd04PostCredit(1); }),
-                        new ActionChoice("Bỏ qua Post-Credit → Danh đề", () =>
-                        {
-                            inspector.Close();
-                            SaveCheckpoint(() => ChapterEight.RecordPostCreditAsync(transaction, skipped: true), () => ShowCh08Credits(EndingId.END04));
-                        })
-                    }, () =>
-                    {
-                        inspector.Close();
-                        SaveCheckpoint(() => ChapterEight.RecordPostCreditAsync(transaction, skipped: true), () => ShowCh08Credits(EndingId.END04));
-                    });
-                return;
-            }
-
-            if (postCreditSceneIndex == 1)
-            {
-                voice?.Speak("POST-D03", "Băng ghi âm BS. Vĩnh (lưu trữ)",
-                    "An Sinh chỉ là bước thử nghiệm đầu tiên. Một mẫu đáp ứng đủ sạch đã được chuyển đi trước khi lửa bén hành lang — mã tiếp nhận S-12.");
-                ui.Show("CẢNH SAU CREDIT 2/3 · BĂNG LƯU TRỮ", "Giọng BS. Hoàng Quang Vĩnh (ghi âm trước khi An Sinh đóng cửa)",
-                    "• (POST-D03): “An Sinh chỉ là điểm thử ban đầu. Trước 02:58, mẫu đáp ứng sạch nhất đã rời khỏi tầng hầm.”\n" +
-                    "• (POST-D04): “Ghi nhận tiếp nhận tuyến trên dưới mã S-12 — không mang theo hồ sơ dân sự.”\n" +
-                    "• (POST-D05 / D06): “Đừng lo chuyện bàn giao. Ở nơi mới, không ai còn giữ chùm chìa khóa cũ nữa.”\n\n" +
-                    "[Phụ đề trợ năng đầy đủ cho chế độ Tắt tiếng / Giảm chuyển động]",
-                    new[]
-                    {
-                        new ActionChoice("Tiếp cảnh 3/3 · Hành lang trắng lạnh (S-12)", () => PlayEnd04PostCredit(2)),
-                        new ActionChoice("Bỏ qua Post-Credit → Danh đề", () =>
-                        {
-                            SaveCheckpoint(() => ChapterEight.RecordPostCreditAsync(transaction, skipped: true), () => ShowCh08Credits(EndingId.END04));
-                        })
-                    }, () => SaveCheckpoint(() => ChapterEight.RecordPostCreditAsync(transaction, skipped: true), () => ShowCh08Credits(EndingId.END04)));
-                return;
-            }
-
-            // Scene 3: Cơ sở 02 — S-12 frosted window, rusty house key pressed to glass, 5-note Lan melody!
-            voice?.SetLanMotif(true, 0.30f);
-            voice?.Speak("POST-D07", "CƠ SỞ 02 · Ô KÍNH S-12",
-                "Một hành lang trắng lạnh xa lạ. Phía sau ô kính dán thẻ S-12, một bàn tay thiếu niên áp nhẹ chiếc chìa khóa nhà rỉ sét lên mặt kính.");
-            SaveCheckpoint(() => ChapterEight.RecordPostCreditAsync(transaction, skipped: false), () =>
-            {
-                ui.Show("CƠ SỞ 02", "Cảnh Sau Credit 3/3 · POST-D07 — POST-D09",
-                    "Ánh đèn trắng lạnh dọc một hành lang mới tinh — không có mùi tro hay vết nước cũ của An Sinh.\n\n" +
-                    "• (POST-D07) Trên khung cửa kính khép kín gắn tấm biển thép nhỏ khắc mã:   S-12.\n" +
-                    "• Từ phía bên trong, một bàn tay áp nhẹ chiếc chìa khóa nhà đã rỉ sét lên mặt kính — trùng khớp vết gỉ dưới đáy hộp trống Giường 12.\n" +
-                    "• (POST-D08) Khe khẽ vang lên trọn vẹn 5 nốt giai điệu quen thuộc của Lan.\n\n" +
-                    "━━━━━━━━━━━━━━━━━━━━━━\n" +
-                    "          C Ơ   S Ở   0 2\n" +
-                    "━━━━━━━━━━━━━━━━━━━━━━",
-                    new[]
-                    {
-                        new ActionChoice("Kết thúc & Xem Danh Đề", () => ShowCh08Credits(EndingId.END04))
-                    }, () => ShowCh08Credits(EndingId.END04));
+                ui.Show("BÌNH MINH", "Lời tạm biệt", FinaleTranscript(farewell),
+                    new[] { new ActionChoice("Tiếp tục đến danh đề", credits) }, credits);
             });
         }
 
-        private void ShowCh08Credits(EndingId ending)
+        private string FinaleTranscript(params string[] ids)
         {
+            var lines = new List<string>();
+            foreach (string id in ids)
+            {
+                if (!MayDeliver(id, null)) continue;
+                string copy = Line(id);
+                if (string.IsNullOrWhiteSpace(copy) || copy.StartsWith("[", StringComparison.Ordinal)) continue;
+                string speaker = dialogue[id].displaySpeaker;
+                lines.Add(string.IsNullOrEmpty(speaker) ? copy : speaker + " · " + copy);
+            }
+            return string.Join("\n\n", lines);
+        }
+
+        private void BeginEnd04Credits(int verifiedNames)
+        {
+            if (!ChapterEight.CanPlayPostCredit(State) || finaleRoutine != null) return;
+            string creditsBody = "Ca trực cuối cùng\n\n" + Line("CH08-D22") + "\n\n" +
+                $"Điều dưỡng Trần Ngọc Lan và {verifiedNames}/11 bệnh nhân đã xác minh được ghi tên trên bia tưởng niệm.\n\n" +
+                Line("CH08-D08");
+            ui.Show("DANH ĐỀ", "Bình minh", creditsBody, Array.Empty<ActionChoice>(), null);
+            finaleRoutine = StartCoroutine(HoldEnd04Credits(finaleSession, creditsBody));
+        }
+
+        private IEnumerator HoldEnd04Credits(int session, string creditsBody)
+        {
+            // Give the score one complete pass before enabling the post-credit scene.
+            yield return new WaitForSecondsRealtime(Mathf.Max(1f, voice?.LanMotifDuration ?? 0f));
+            if (session != finaleSession) yield break;
+            finaleRoutine = null;
+            ShowCh08Credits(EndingId.END04, offerPostCredit: true, creditsBody: creditsBody);
+        }
+
+        private void PlayEnd04PostCredit(int index)
+        {
+            if (!ChapterEight.CanPlayPostCredit(State) || finaleRoutine != null || postCreditCommitting) return;
             voice?.SetLanMotif(false);
             scene?.atmosphere?.SetFinaleRepriseOverride(false);
-            string postNote = ending == EndingId.END04
-                ? "Đã mở khóa & ghi nhận Cảnh Sau Credit Độc Quyền (Cơ sở 02)."
-                : "Kết cục này không phát Cảnh Sau Credit Cơ sở 02 — bạn có thể chơi lại từ bàn AN08 để khám phá các kết cục còn lại.";
+            inspector?.Close();
+            Action skip = () => CompletePostCredit(skipped: true);
+            Action leave = () => ShowCh08Credits(EndingId.END04, offerPostCredit: true);
 
-            ui.Show("CA TRỰC CUỐI CÙNG · HOÀN THÀNH", ChapterEight.EndingTitle(ending),
-                "Cảm ơn bạn đã đi trọn đêm trực cuối cùng tại Bệnh viện Đa khoa An Sinh (CH01 → CH08).\n\n" +
-                "• Kết cục vừa hoàn tất: " + ChapterEight.EndingTitle(ending) + "\n" +
-                "• " + postNote + "\n" +
-                "• Điểm lưu vĩnh viễn CH08-CP02 tại bàn AN08 vẫn được bảo toàn nguyên vẹn (không khóa save).",
-                new[]
+            if (index == 0)
+            {
+                var notice = Image("Doc_Post_SuspensionNotice");
+                if (notice == null)
                 {
-                    new ActionChoice("★ Chơi lại từ bàn AN08 (CH08-CP02) để thử kết cục khác", Ch08ReplayFromCheckpoint),
-                    new ActionChoice("Tiếp tục tự do dạo quanh Bệnh viện (cổng G08 đã mở)", CloseModal),
-                    new ActionChoice("Về màn hình đầu", MainMenu)
-                }, CloseModal);
+                    ShowFinaleRecovery(index, FinaleLineResult.Unavailable);
+                    return;
+                }
+                inspector.Open(null, notice, 1024f / 1448f, ActiveVolume(),
+                    observationId: "POST_SUSPENSION_NOTICE", standaloneCenter: false);
+                PresentLine("POST-D01");
+                PresentLine("POST-D02");
+                string copy = Line("POST-D01");
+                if (State.Has(EvidenceRegistry.SponsorContractHd03))
+                    copy += "\n\nDấu ba vòng khuyết trùng với dấu trên hợp đồng tài trợ năm 2003.";
+                ui.ShowInspectSidebar("THÔNG BÁO XỬ LÝ HỒ SƠ", "18/11/2013", copy,
+                    new[]
+                    {
+                        new ActionChoice("Tiếp tục", () => PlayEnd04PostCredit(1)),
+                        new ActionChoice("Bỏ qua hậu đề", skip)
+                    }, leave);
+                return;
+            }
+
+            string[] lines = index == 1
+                ? new[] { "POST-D03", "POST-D04", "POST-D05", "POST-D06" }
+                : new[] { "POST-D07", "POST-D08" };
+            string title = index == 1 ? "BĂNG LƯU TRỮ" : "S-12";
+            ui.Show(title, "", "", new[] { new ActionChoice("Bỏ qua hậu đề", skip) }, leave);
+            StartFinaleLines(lines, index == 1 ? 0.35f : 0.15f, () =>
+            {
+                if (index == 2)
+                {
+                    finaleRoutine = StartCoroutine(PostCreditCutToBlackCoroutine(finaleSession));
+                    return;
+                }
+                ui.Show("BĂNG LƯU TRỮ", "Bác sĩ Phạm Đức Vĩnh", FinaleTranscript(lines),
+                    new[]
+                    {
+                        new ActionChoice("Tiếp tục", () => PlayEnd04PostCredit(2)),
+                        new ActionChoice("Bỏ qua hậu đề", skip)
+                    }, leave);
+            }, result => ShowFinaleRecovery(index, result));
+        }
+
+        private void ShowFinaleRecovery(int index, FinaleLineResult result)
+        {
+            string copy = result switch
+            {
+                FinaleLineResult.Rejected => "Cảnh chưa sẵn sàng.",
+                FinaleLineResult.Interrupted => "Cảnh đã bị gián đoạn.",
+                _ => "Không phát được cảnh này."
+            };
+            if (index == 1) copy += "\n\n" + FinaleTranscript("POST-D04", "POST-D05", "POST-D06");
+            Action leave = () => ShowCh08Credits(EndingId.END04, offerPostCredit: true);
+            ui.Show("HẬU ĐỀ", "Có thể thử lại", copy, new[]
+            {
+                new ActionChoice("Thử lại", () => PlayEnd04PostCredit(index)),
+                new ActionChoice("Bỏ qua hậu đề", () => CompletePostCredit(skipped: true)),
+                new ActionChoice("Về danh đề", leave)
+            }, leave);
+        }
+
+        private void StartFinaleLines(string[] lines, float pause, Action finished, Action<FinaleLineResult> failed)
+        {
+            if (finaleRoutine == null)
+                finaleRoutine = StartCoroutine(PlayCh08LineSequenceCoroutine(finaleSession, lines, pause, finished, failed));
+        }
+
+        private IEnumerator PlayCh08LineSequenceCoroutine(int session, string[] lineIds, float pause,
+            Action finished, Action<FinaleLineResult> failed)
+        {
+            yield return null;
+            for (int i = 0; i < lineIds.Length; i++)
+            {
+                string id = lineIds[i];
+                FinaleLineResult result;
+                if (!MayDeliver(id, null) || (id.StartsWith("POST-", StringComparison.Ordinal) && !ChapterEight.CanPlayPostCredit(State)))
+                {
+                    result = FinaleLineResult.Rejected;
+                }
+                else if (voice == null || (dialogue[id].needsVO && !voice.HasClip(id)))
+                {
+                    result = FinaleLineResult.Unavailable;
+                }
+                else
+                {
+                    if (id == "POST-D08")
+                    {
+                        float silenceDeadline = Time.realtimeSinceStartup + 3f;
+                        while (voice != null && voice.LanMotifAudible && Time.realtimeSinceStartup < silenceDeadline)
+                            yield return null;
+                    }
+                    if (voice == null || (id == "POST-D08" && voice.LanMotifAudible))
+                    {
+                        result = FinaleLineResult.Unavailable;
+                    }
+                    else
+                    {
+                        bool? completed = null;
+                        PresentLine(id, onComplete: ok => completed = ok,
+                            suppressHudCaption: id == "POST-D08" && !Options.sfxCaptions);
+                        float deadline = Time.realtimeSinceStartup + 45f;
+                        while (!completed.HasValue && voice != null && Time.realtimeSinceStartup < deadline)
+                            yield return null;
+                        result = completed == true ? FinaleLineResult.Completed
+                            : completed == false ? FinaleLineResult.Interrupted : FinaleLineResult.Unavailable;
+                    }
+                }
+                if (session != finaleSession) yield break;
+                if (result != FinaleLineResult.Completed)
+                {
+                    finaleRoutine = null;
+                    if (result == FinaleLineResult.Unavailable) voice?.StopCurrent();
+                    failed(result);
+                    yield break;
+                }
+                if (i + 1 < lineIds.Length)
+                    yield return new WaitForSecondsRealtime(Options.reduceMotion ? Mathf.Min(0.15f, pause) : pause);
+            }
+            finaleRoutine = null;
+            finished();
+        }
+
+        private IEnumerator PostCreditCutToBlackCoroutine(int session)
+        {
+            postCreditBlack = new GameObject("PostCreditCutToBlack", typeof(Canvas), typeof(UnityEngine.UI.GraphicRaycaster));
+            postCreditBlack.transform.SetParent(transform, false);
+            var canvas = postCreditBlack.GetComponent<Canvas>();
+            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            canvas.sortingOrder = 32760;
+            var panel = new GameObject("Black", typeof(RectTransform), typeof(UnityEngine.UI.Image));
+            var rect = panel.GetComponent<RectTransform>();
+            rect.SetParent(postCreditBlack.transform, false);
+            rect.anchorMin = Vector2.zero;
+            rect.anchorMax = Vector2.one;
+            rect.offsetMin = Vector2.zero;
+            rect.offsetMax = Vector2.zero;
+            panel.GetComponent<UnityEngine.UI.Image>().color = Color.black;
+            ui.Show("", "", "", Array.Empty<ActionChoice>(), null);
+            yield return new WaitForSecondsRealtime(Options.reduceMotion ? 0.35f : 1.15f);
+            if (session != finaleSession) yield break;
+            finaleRoutine = null;
+            CompletePostCredit(skipped: false);
+        }
+
+        private void CancelFinalePresentation()
+        {
+            finaleSession++;
+            if (finaleRoutine != null) StopCoroutine(finaleRoutine);
+            finaleRoutine = null;
+            if (postCreditBlack != null)
+            {
+                postCreditBlack.SetActive(false);
+                Destroy(postCreditBlack);
+                postCreditBlack = null;
+            }
+            postCreditCommitting = false;
+            voice?.StopCurrent();
+        }
+
+        private void CompletePostCredit(bool skipped)
+        {
+            if (busy || postCreditCommitting || !ChapterEight.CanPlayPostCredit(State)) return;
+            CancelFinalePresentation();
+            inspector?.Close();
+            int session = finaleSession;
+            postCreditCommitting = true;
+            void ReturnToCredits()
+            {
+                if (session != finaleSession) return;
+                postCreditCommitting = false;
+                ShowCh08Credits(EndingId.END04);
+            }
+            SaveCheckpoint(() => ChapterEight.RecordPostCreditAsync(transaction, skipped), ReturnToCredits,
+                onFailure: () =>
+                {
+                    if (session != finaleSession) return;
+                    postCreditCommitting = false;
+                    Action leave = () => ShowCh08Credits(EndingId.END04, offerPostCredit: true);
+                    ui.Show("HẬU ĐỀ", "Chưa lưu được kết quả", "", new[]
+                    {
+                        new ActionChoice("Thử lưu lại", () => CompletePostCredit(skipped)),
+                        new ActionChoice("Về danh đề", leave)
+                    }, leave);
+                });
+        }
+
+        private void ShowCh08Credits(EndingId ending, bool offerPostCredit = false, string creditsBody = null)
+        {
+            CancelFinalePresentation();
+            inspector?.Close();
+            bool available = ChapterEight.CanPlayPostCredit(State);
+            if (!offerPostCredit || !available)
+            {
+                voice?.SetLanMotif(false);
+                scene?.atmosphere?.SetFinaleRepriseOverride(false);
+            }
+            var choices = new List<ActionChoice>();
+            if (available)
+            {
+                choices.Add(new ActionChoice(offerPostCredit ? "Xem hậu đề" : "Phát lại hậu đề", () => PlayEnd04PostCredit(0)));
+                if (offerPostCredit)
+                    choices.Add(new ActionChoice("Bỏ qua hậu đề", () => CompletePostCredit(skipped: true)));
+            }
+            choices.Add(new ActionChoice("Chơi lại từ bàn bàn giao", Ch08ReplayFromCheckpoint));
+            choices.Add(new ActionChoice("Về màn hình đầu", MainMenu));
+            ui.Show("DANH ĐỀ", ChapterEight.EndingTitle(ending), creditsBody ?? Line("CH08-D08"),
+                choices.ToArray(), CloseModal);
         }
 
         private void Ch08ReplayFromCheckpoint()
         {
+            CancelFinalePresentation();
             voice?.SetLanMotif(false);
             scene?.atmosphere?.SetFinaleRepriseOverride(false);
             var pad = scene.Pad("AP13");

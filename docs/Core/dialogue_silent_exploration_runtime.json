@@ -2576,7 +2576,7 @@
     "legacyDialogueIdsPreserved": true,
     "smsAppointmentPropCopy": "Minh à, dọn kho thanh lý tôi tìm thấy lá thư cũ cô Lan viết cho cậu hồi 2005. 11 giờ tối mai cậu ghé cổng phụ An Sinh lấy trước khi họ san phẳng. Nếu tôi chưa ra kịp thì chìa cổng và phong bì tôi để trong hộp thư cũ cạnh trụ cổng.",
     "smsPostponementPropCopy": "Tôi đang ở viện. Hoãn nhé, cậu đừng vào trong.",
-    "mailboxNotePropCopy": "Nếu chưa thấy tôi, vào quầy trực chờ. — Bảy",
+    "mailboxNotePropCopy": "Minh, tôi tìm được bản lưu bàn giao đêm ấy. Có một dòng về ca trực của cậu không khớp với sổ trực. Cậu nên tự xem tận mắt. Nếu chưa thấy tôi, vào quầy trực chờ. — Bảy",
     "propCopyNotDialogue": true,
     "requiresRuntimeIntegration": true,
     "gateInContract": "S0 + correct acquired gate key; no read prerequisite",

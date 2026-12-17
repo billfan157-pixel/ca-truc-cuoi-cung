@@ -65,7 +65,7 @@ def make_bed_chart(filename: str, bed_no: str, temp_pts, pulse_pts, note_lines):
     rows = [
         ("Buồng bệnh:  Phòng 101 (Khu A)", f"Giường số:  {bed_no}"),
         ("Chế độ chăm sóc:  Cấp III · Nội trú", "Đợt theo dõi:  11/2005"),
-        ("Y tá phụ trách:  ĐD. Trần Thị Lan", "Bác sĩ trực:  BS. Khoa Nội"),
+        ("Y tá phụ trách:  ĐD. Trần Ngọc Lan", "Bác sĩ trực:  BS. Khoa Nội"),
     ]
     for left, right in rows:
         d.rectangle([56, y0, W - 56, y0 + 40], outline=(82, 92, 85), width=2)

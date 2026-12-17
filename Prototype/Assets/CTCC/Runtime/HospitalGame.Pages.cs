@@ -13,7 +13,9 @@ namespace CTCC
         private void MainMenu()
         {
             live = false;
-            voice?.StopCurrent();
+            CancelFinalePresentation();
+            inspector?.Close();
+            voice?.SetLanMotif(false);
             voice?.SetPaused(false);
             lanDirector?.StopEncounter(false);
             gatekeeperCameo?.StopAndHide();
@@ -90,7 +92,8 @@ namespace CTCC
             if (busy) yield break;
             staffReactions.Clear();
             CancelStaffReaction();
-            voice?.StopCurrent();
+            CancelFinalePresentation();
+            voice?.SetLanMotif(false);
             gatekeeperCameo?.StopAndHide();
             busy = true;
             ui.ModalInputBlocked = true;
@@ -155,6 +158,8 @@ namespace CTCC
             lastRadioDistractionAt = -30f;
             player.RestoreBattery(State.torchSeconds);
             CloseModal();
+            if (ChapterEight.CanPlayPostCredit(State))
+                ShowCh08Credits(EndingId.END04, offerPostCredit: !State.Happened(ChapterEight.EvPostCreditWatched));
             if (result == SaveRead.Backup)
                 ui.Caption("Đã mở bản lưu dự phòng.", 5, true);
         }

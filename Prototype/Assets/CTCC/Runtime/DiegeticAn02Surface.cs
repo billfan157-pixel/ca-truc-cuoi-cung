@@ -57,7 +57,7 @@ namespace CTCC
         public readonly float SignProgress;      // 0..1 manual drag/hold cursive ink progress
         public readonly bool SignComplete;
         public readonly float StampHoldProgress; // 0..1 manual 0.55s wooden stamp compression
-        public readonly float Phantom0740Alpha;  // 0..1 fleeting 0.4s 07:40/AS-05-00 ink bleed on Branch A
+        public readonly float Phantom0740Alpha;  // 0..1 brief ink echo on Branch A
         public readonly bool RefuteAvailableInCh06;
         public readonly List<An02ClipDocItem> AvailableClipDocs;
 
@@ -213,7 +213,27 @@ namespace CTCC
         private DiegeticInkGraphic f101SignInk;
         internal bool HasVisibleSignature => f101SignInk != null && f101SignInk.gameObject.activeInHierarchy &&
             f101SignInk.RevealProgress > .005f;
-        private Text f101Phantom0740Text;
+        private Image f101PhantomSmudge;
+        private CanvasGroup f101PhantomEchoQA;
+        private bool compareInkEchoQA;
+
+        internal void SelectInkEchoForQA(bool enabled)
+        {
+            compareInkEchoQA = enabled;
+            if (!enabled || f101PhantomEchoQA != null || f101PhantomSmudge == null) return;
+            var smudge = f101PhantomSmudge.rectTransform;
+            var echo = RectOf((RectTransform)smudge.parent, "PhantomInkComparison", new Vector2(0.110f, 0.212f), new Vector2(0.530f, 0.271f));
+            echo.SetSiblingIndex(smudge.GetSiblingIndex());
+            var ink = echo.gameObject.AddComponent<DiegeticInkGraphic>();
+            ink.raycastTarget = false;
+            foreach (var stroke in DiegeticInkGraphic.CursiveMinhSignature)
+                ink.AddPath(stroke.pts, 7f, new Color32(74, 30, 33, 145), stroke.sT, stroke.eT);
+            ink.RevealProgress = 1f;
+            f101PhantomEchoQA = echo.gameObject.AddComponent<CanvasGroup>();
+            f101PhantomEchoQA.alpha = 0f;
+            f101PhantomEchoQA.blocksRaycasts = false;
+            f101PhantomEchoQA.interactable = false;
+        }
         private GameObject f101ScarBadge;
         private Text f101ScarText;
         private DiegeticInkGraphic f101ScarCrossInk;
@@ -1071,10 +1091,9 @@ namespace CTCC
             f101SignGuideBg = signGuide.gameObject;
             f101SignPromptText = MakeText(signGuide.rectTransform, "", 18, new Color(0.12f, 0.24f, 0.54f, 0.90f), TextAnchor.MiddleCenter, bold: true);
 
-            // Fleeting 0.4s Phantom "07:40 · AS-05-00" watermark bleed inside paper grain on Branch A!
-            f101Phantom0740Text = MakeText(RectOf(root, "Phantom0740", new Vector2(0.105f, 0.212f), new Vector2(0.535f, 0.276f)),
-                "07:40  ·  AS-05-00", 28, new Color(0.26f, 0.12f, 0.10f, 0f), TextAnchor.MiddleCenter, bold: true);
-            f101Phantom0740Text.fontStyle = FontStyle.Italic;
+            // REV-09: Fleeting 0.4s non-verbal overlapping ink smudge bleed inside paper grain on Branch A (no readable 07:40 / AS-05-00 spoiler in CH01).
+            f101PhantomSmudge = MakePanel(root, "PhantomInkSmudge", new Vector2(0.118f, 0.222f), new Vector2(0.512f, 0.266f), new Color(0.22f, 0.12f, 0.10f, 0f));
+            f101PhantomSmudge.raycastTarget = false;
 
             var signInkRt = RectOf(root, "LiveCursiveMinh", new Vector2(0.105f, 0.214f), new Vector2(0.525f, 0.273f));
             f101SignInk = signInkRt.gameObject.AddComponent<DiegeticInkGraphic>();
@@ -1357,7 +1376,7 @@ namespace CTCC
                 };
             }
 
-            // 5. Real Signature Line ("N. H. Minh") + Fleeting 0.4s Phantom "07:40 · AS-05-00" Bleed
+            // 5. Real Signature Line ("N. H. Minh") + Fleeting 0.4s Non-Verbal Ink Smudge Bleed (REV-09)
             bool canSign = !s.SignComplete && (deskMode ? signingHand.HeldTool == SigningTool.BluePen : s.DraftDecision != FormStatus.Pending);
             f101SignGuideBg.SetActive(canSign && !deskMode);
             if (canSign)
@@ -1377,10 +1396,12 @@ namespace CTCC
             if (showInk)
                 f101SignInk.RevealProgress = (s.SignComplete || (s.CommittedRevision > 0 && s.DraftDecision == FormStatus.Pending)) ? 1f : s.SignProgress;
 
-            if (f101Phantom0740Text != null)
+            if (f101PhantomSmudge != null)
             {
                 float pa = reducedMotionMode ? 0f : Mathf.Clamp01(s.Phantom0740Alpha);
-                f101Phantom0740Text.color = new Color(0.32f, 0.10f, 0.08f, pa * 0.48f);
+                f101PhantomSmudge.color = new Color(0.22f, 0.11f, 0.09f, compareInkEchoQA ? 0f : pa * 0.34f);
+                if (f101PhantomEchoQA != null)
+                    f101PhantomEchoQA.alpha = compareInkEchoQA ? pa * 0.48f : 0f;
             }
 
             // 6. Stamp Target & Distressed Rubber Stamp Seal

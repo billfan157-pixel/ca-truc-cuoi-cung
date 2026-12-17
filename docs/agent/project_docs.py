@@ -238,9 +238,9 @@ def sheet_rows(root: ET.Element, shared: list[str]) -> dict[int, dict[str, str]]
     return rows
 
 
-def read_workbook(rev: Optional[str] = None) -> dict[str, dict[int, dict[str, str]]]:
+def read_workbook(rev: Optional[str] = None, *, path: Optional[Path] = None) -> dict[str, dict[int, dict[str, str]]]:
     filename = SOURCES["07"]
-    stream = io.BytesIO(source_bytes(filename, rev)) if rev is not None else (CORE / filename)
+    stream = io.BytesIO(source_bytes(filename, rev)) if rev is not None else (path or CORE / filename)
     with ZipFile(stream) as package:
         workbook = ET.fromstring(package.read("xl/workbook.xml"))
         relations = ET.fromstring(package.read("xl/_rels/workbook.xml.rels"))
@@ -860,9 +860,11 @@ def audit_docs() -> None:
                 errors.append(f"Lệch dữ liệu thoại {lid} giữa Core 07 và Runtime JSON.")
                 break
 
-    # Advisory: Unity Dialogue.json metadata sync status (non-blocking)
+    # Unity must load the same dialogue source as Core.
     unity_dl = REPO / "Prototype" / "Assets" / "CTCC" / "Art" / "Resources" / "CTCC" / "Dialogue.json"
-    if unity_dl.exists():
+    if not unity_dl.is_file():
+        errors.append("Thiếu Unity Dialogue.json.")
+    else:
         ud = json.loads(unity_dl.read_text(encoding="utf-8"))
         xlsx_sha = sums_map.get(SOURCES["07"], "")
         unity_lines = {entry["id"]: entry for entry in ud.get("entries", [])}
@@ -873,11 +875,10 @@ def audit_docs() -> None:
         )
         bark_differs = ud.get("ambientBarks", []) != rj.get("ambientBarks", [])
         if ud.get("sourceSha256") != xlsx_sha or differs or bark_differs:
-            warnings.append(
-                "Unity Dialogue.json cần đồng bộ ở phiên tích hợp Unity kế tiếp. "
-                f"Số ID core lệch chữ hoặc dàn cảnh: {differs}. "
-                f"Bark: {'lệch' if bark_differs else 'khớp'}. "
-                "Dùng python tools/sync_production_data.py."
+            errors.append(
+                "Unity Dialogue.json lệch so với Core 07 / dialogue_silent_exploration_runtime.json "
+                f"(số ID lệch chữ hoặc dàn cảnh: {differs}, bark: {'lệch' if bark_differs else 'khớp'}). "
+                "Hãy chạy lại `python tools/sync_production_data.py`."
             )
 
     if errors:

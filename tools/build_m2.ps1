@@ -17,6 +17,16 @@ if ($repo -match '[^\x00-\x7F]') {
     $repo = $alias
 }
 
+Write-Host "[M2] Running runtime canon validation (validate_runtime_canon.py)..."
+$python = Get-Command python.exe -All -ErrorAction SilentlyContinue |
+    Where-Object { $_.Source -notmatch '\\WindowsApps\\' } |
+    Select-Object -First 1 -ExpandProperty Source
+if (!$python) { throw "Python 3 is required to build the M2 candidate." }
+& $python (Join-Path $repo 'tools\validate_runtime_canon.py') --profile m2
+if ($LASTEXITCODE -ne 0) {
+    throw "Runtime canon validation failed (exit $LASTEXITCODE)."
+}
+
 $project = Join-Path $repo 'Prototype'
 $outAbs = if ([IO.Path]::IsPathRooted($Output)) { $Output } else { Join-Path $repo $Output }
 if ($outAbs.StartsWith("$originalRoot\", [StringComparison]::OrdinalIgnoreCase)) {
@@ -42,7 +52,7 @@ cmd = [sys.argv[1]] + json.loads(base64.b64decode(sys.argv[2]).decode('utf-8'))
 p = subprocess.run(cmd, cwd=sys.argv[3], env=env, stdin=subprocess.DEVNULL)
 sys.exit(p.returncode)
 "@
-    & python -c $py $editor $argB64 $WorkDir | Out-Host
+    & $python -c $py $editor $argB64 $WorkDir | Out-Host
     return $LASTEXITCODE
 }
 
@@ -59,7 +69,7 @@ cmd = [sys.argv[1], '--dagfile=Library/Bee/1900b0aESkipCompile.dag', '--continue
 p = subprocess.run(cmd, cwd=sys.argv[2], env=env, stdin=subprocess.DEVNULL, timeout=45)
 sys.exit(p.returncode)
 "@
-        & python -c $py $bee $ProjectDir
+        & $python -c $py $bee $ProjectDir
         if ($LASTEXITCODE -ne 0) {
             Write-Warning "TypeDb pre-warm exited $LASTEXITCODE (continuing to Unity build)."
         }

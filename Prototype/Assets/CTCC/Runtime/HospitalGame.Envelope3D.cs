@@ -143,7 +143,7 @@ namespace CTCC
                             PaperFoldStyle.HalfHorizontal,
                             PaperEdgeStyle.TornTopPad,
                             "E10A_NOTE",
-                            "«Nếu chưa thấy tôi, vào quầy trực chờ. Chìa cổng phụ tôi buộc sẵn bên ngoài bì chống ẩm. — Bảy»",
+                            $"«{MailboxNoteCopy()}»",
                             ReturnToOpenEnvelope);
                     });
                     break;

@@ -4920,12 +4920,16 @@ namespace CTCC
                 Require(orderlyAi == null || orderlyAi.ActiveRole == AIRole.None, "P3-Q05 Zero Hunter pursuit in CH08 LOC12");
                 Require(!State.PatientIdentityVerified("C12") && ChapterEight.DisplayBedLabel(State, "C12").Contains("Chưa xác định"),
                     "P3-Q05 C12 stays permanently anonymous outside the 13");
+                Require(!ChapterEight.DisplayBedLabel(State, "C12").Contains("02:50"),
+                    "HF-01 C12 label withholds live transfer before PT06");
 
                 yield return WaitForApplied(ChapterEight.DiscoverBayBagPt06Async(transaction, inspectedIn3D: false), "P3 PT06 Bay bag");
                 Require(State.Happened(ChapterEight.EvPt06Presented) &&
                         State.Has(EvidenceRegistry.TransferSlipXk12) &&
                         !State.Happened(ChapterEight.EvXk12Inspected3D),
                     "P3-Q05 B02 auto-collects PROP-XK12 into physical R manifest without falsely flagging optional 3D inspect");
+                Require(ChapterEight.DisplayBedLabel(State, "C12").Contains("02:50") && !State.PatientIdentityVerified("C12"),
+                    "HF-01 C12 label reveals transfer after PT06 while keeping the name unknown");
 
                 yield return WaitForApplied(ChapterEight.CompleteLanDialogueAsync(transaction, scene.Pad("AP13").position), "P3 Lan B03 -> CP02");
                 Require(State.checkpoint == ChapterEight.CheckpointBeforeChoice && State.Happened(ChapterEight.EvLanDialogueDone),
@@ -4976,9 +4980,22 @@ namespace CTCC
                     t09Happened: true, g08Open: GateService.G08(State));
                 Require(!wr05Allow.Blocked, "P3-Q06 WR05 outer gate boundary cleanly releases once CH08 opens G08");
 
-                // P3-Q07: Exclusive END04 Post-Credit capture + Save Schema v7 Round-Trip
+                // P3-Q07: Exercise the Save v7 transaction separately from the presentation.
+                Require(!State.Happened(ChapterEight.EvPostCreditWatched), "R2-03 no completion on committing END04");
+                yield return WaitForApplied(ChapterEight.RecordPostCreditAsync(transaction, skipped: true), "P3 explicit skip");
+                Require(State.Happened(ChapterEight.EvPostCreditWatched) && State.Happened(ChapterEight.EvPostCreditSkipped),
+                    "R2-03 explicit skip sets completion and skipped");
+                yield return WaitForApplied(ChapterEight.ReplayFromAn08CheckpointAsync(transaction, scene.Pad("AP13").position), "P3 replay after skip");
+                Require(!ChapterEight.CanPlayPostCredit(State) &&
+                        State.Happened(ChapterEight.EvPostCreditWatched) && State.Happened(ChapterEight.EvPostCreditSkipped),
+                    "R2-03 replay retains history while revoking access to the post-credit scene");
+                yield return WaitForApplied(ChapterEight.CommitEndingAsync(transaction, scene.Pad("AP13").position, EndingId.END04, 13), "P3 END04 after replay");
                 yield return WaitForApplied(ChapterEight.RecordPostCreditAsync(transaction, skipped: false), "P3 Post-Credit END04");
-                Require(State.Happened(ChapterEight.EvPostCreditWatched), "P3-Q07 END04 Post-Credit Cơ sở 02 recorded");
+                Require(State.Happened(ChapterEight.EvPostCreditWatched) && !State.Happened(ChapterEight.EvPostCreditSkipped),
+                    "R2-03 full presentation upgrades the earlier skip");
+                yield return WaitForApplied(ChapterEight.RecordPostCreditAsync(transaction, skipped: true), "P3 skipped after watching");
+                Require(State.Happened(ChapterEight.EvPostCreditWatched) && !State.Happened(ChapterEight.EvPostCreditSkipped),
+                    "R2-03 skip after watching preserves the full achievement");
 
                 inspector.Open(null, Image("Doc_Post_SuspensionNotice"), 1024f / 1448f, ActiveVolume(),
                     observationId: "POST_SUSPENSION_NOTICE", standaloneCenter: true);
@@ -4990,7 +5007,8 @@ namespace CTCC
                 saves.Write(SaveSlot.Auto, State);
                 var readRes = saves.Read(SaveSlot.Auto, out var reloaded);
                 Require(readRes == SaveRead.Valid && reloaded != null && reloaded.schemaVersion == 7 && reloaded.chapter == "CH08" &&
-                        GateService.G08(reloaded) && !reloaded.Has("E08") && reloaded.Has(EvidenceRegistry.TransferSlipXk12),
+                        GateService.G08(reloaded) && !reloaded.Has("E08") && reloaded.Has(EvidenceRegistry.TransferSlipXk12) &&
+                        reloaded.Happened(ChapterEight.EvPostCreditWatched) && !reloaded.Happened(ChapterEight.EvPostCreditSkipped),
                     "P3-Q07 Save Schema v7 round-trip persists CH08 G08 + PROP-XK12 cleanly with 0 E08 leak");
 
                 // P3-Q08: SceneAnchorRegistry P3 anchors + DEC-VO-01 0 non-VO leak invariant
@@ -5177,14 +5195,14 @@ namespace CTCC
                     "V47-Q04: ReducedMotion strictly zeroes somatic hand tremor");
                 an02Surface.SigningHand?.SetReducedMotion(false);
 
-                // 7) Pillar 4 (Branch A): Switch to Stamp A -> partial sign crosses 0.55 -> triggers 0.4s phantom "07:40 · AS-05-00" bleed -> commit!
+                // 7) Branch A: capture both non-text rendering options during the same signature.
                 Require(an02Surface.TriggerZoneById("TOOL_STAMP_A") && reportDraft.Decision == FormStatus.Affirmed,
                     "V47-Q02: Wooden Stamp A arms Branch A");
                 yield return PickDeskPen();
                 AdvanceManualSignature(0.68f, true);
                 Require(An02Phantom0740Triggered && an02Phantom0740Timer > 0.15f,
-                    "V47-Q04: Branch A signing triggers fleeting 0.4s phantom '07:40 · AS-05-00' watermark bleed");
-                an02Phantom0740Timer = 0.21f; // Peak visibility of fleeting 07:40 watermark during capture frame!
+                    "V47-Q04: Branch A signing triggers the brief non-text echo");
+                an02Phantom0740Timer = 0.21f;
 
                 RenderAn02DirectSurface3D();
                 ui.Hide3DHotspotMarkers();
@@ -5193,7 +5211,13 @@ namespace CTCC
                 {
                     yield return null;
                     yield return null;
-                    yield return CaptureCounter("f101-v2-branch-a-phantom0740");
+                    yield return CaptureCounter("f101-rev09-ink-smudge");
+                    an02Surface.SelectInkEchoForQA(true);
+                    an02Phantom0740Timer = 0.21f;
+                    RenderAn02DirectSurface3D();
+                    yield return null;
+                    yield return CaptureCounter("f101-rev09-ink-echo");
+                    an02Surface.SelectInkEchoForQA(false);
                 }
                 an02Surface.SigningHand?.ReleaseCaptureLock();
                 AdvanceManualSignature(0.40f, true);

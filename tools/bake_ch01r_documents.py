@@ -11,7 +11,9 @@ records, readable Bảy envelope/letter faces, and subtle CH01-PR01 corner fores
 
 from __future__ import annotations
 
+import json
 import math
+import textwrap
 from pathlib import Path
 
 import numpy as np
@@ -1269,11 +1271,13 @@ def build_ch01_rebirth3_e10a_parts() -> None:
 
     ink_bay_note = (22, 34, 62)
     draw_vietnamese_handwriting(note, (nw // 2 + 24, 94), "Cổng phụ An Sinh, đêm 17-11-2012", size=40, color=(48, 54, 66), slant=-0.08, base_angle=-0.25, alpha=216, seed=7630, centered=True, style="bay")
-    draw_vietnamese_handwriting(note, (154, 214), "Minh à,", size=54, color=ink_bay_note, slant=-0.10, base_angle=-0.35, alpha=232, seed=7631, style="bay")
-    draw_vietnamese_handwriting(note, (154, 316), "Nếu chưa thấy tôi, vào quầy trực chờ.", size=56, color=(18, 28, 54), slant=-0.10, base_angle=-0.2, alpha=238, seed=7632, style="bay")
-    draw_vietnamese_handwriting(note, (154, 474), "Chìa cổng phụ tôi buộc sẵn bên ngoài bì chống ẩm.", size=42, color=(28, 38, 62), slant=-0.09, base_angle=0.1, alpha=224, seed=7633, style="bay")
-    draw_vietnamese_handwriting(note, (154, 576), "Thư cũ của cô Lan và giấy tờ liên quan nằm bên trong.", size=42, color=(28, 38, 62), slant=-0.09, base_angle=-0.15, alpha=224, seed=7634, style="bay")
-    draw_vietnamese_handwriting(note, (1086, 774), "Chú Bảy", size=56, color=ink_bay_note, slant=-0.12, base_angle=-0.7, alpha=232, seed=7635, centered=True, style="bay")
+    core = ROOT / "docs" / "Core" / "dialogue_silent_exploration_runtime.json"
+    copy = json.loads(core.read_text(encoding="utf-8-sig"))["ch01WorldFirst"]["mailboxNotePropCopy"]
+    body, signature = copy.rsplit(" — ", 1)
+    for i, line in enumerate(textwrap.wrap(body, width=44, break_long_words=False)):
+        draw_vietnamese_handwriting(note, (154, 218 + 92 * i), line, size=43, color=ink_bay_note,
+                                    slant=-0.10, base_angle=-0.2, alpha=238, seed=7631 + i, style="bay")
+    draw_vietnamese_handwriting(note, (1086, 774), signature, size=56, color=ink_bay_note, slant=-0.12, base_angle=-0.7, alpha=232, seed=7635, centered=True, style="bay")
     draw_signature_flourish(dn, 1004, 868, seed=7632, color=(28, 40, 68), scale=1.28)
     note.save(DEST / "Doc_BayNote.png")
 

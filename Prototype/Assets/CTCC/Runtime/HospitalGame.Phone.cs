@@ -343,12 +343,14 @@ namespace CTCC
             });
         }
 
+        private string MailboxNoteCopy() => !string.IsNullOrWhiteSpace(ch01WorldFirst?.mailboxNotePropCopy)
+            ? ch01WorldFirst.mailboxNotePropCopy
+            : "Minh, tôi tìm được bản lưu bàn giao đêm ấy. Có một dòng về ca trực của cậu không khớp với sổ trực. Cậu nên tự xem tận mắt. Nếu chưa thấy tôi, vào quầy trực chờ. — Bảy";
+
         private void InspectMailboxExternalNote(Transform source)
         {
             if (State == null || busy || !State.Happened(E10aParts.MailboxOpened)) return;
-            string noteCopy = !string.IsNullOrWhiteSpace(ch01WorldFirst?.mailboxNotePropCopy)
-                ? ch01WorldFirst.mailboxNotePropCopy
-                : "Nếu chưa thấy tôi, vào quầy trực chờ. — Bảy";
+            string noteCopy = MailboxNoteCopy();
 
             SaveCheckpoint(() => casework.RecordMailboxNoteViewedAsync(), () =>
             {

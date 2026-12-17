@@ -106,8 +106,7 @@ namespace CTCC
                 var tex = Image("Doc_Ch06_E06_PaperOrder");
                 inspector.Open(null, tex, 1024f / 1448f, ActiveVolume(),
                     observationId: EvidenceRegistry.LockOrderPaperE06, standaloneCenter: false);
-                voice?.Speak("CH06-D01", "BS. Vĩnh (ghi chép 03:05)",
-                    "Giữ nguyên khóa ngoài Khu C. Nghi rò rỉ dung môi sinh học từ kho lạnh — cấm tự ý mở cửa khi chưa có lệnh mới.");
+                PresentLine("CH06-D01");
                 ui.Caption("Ghi nhận nội tâm (CH06-D09): Lệnh giữ khóa 03:05 nằm trên giấy trực — tách biệt hoàn toàn với cuộn băng họp 2003 (E06a).", 5.5f, false);
                 ui.ShowInspectSidebar("E06 · GIẤY LỆNH GIỮ KHÓA 03:05", "Chứng cứ giấy gốc (lớp R)",
                     "• 02:58: Báo cháy tầng hầm B1 (LOC09).\n" +
@@ -153,8 +152,9 @@ namespace CTCC
                     observationId: EvidenceRegistry.EvacFormE01,
                     standaloneCenter: false);
 
-                voice?.Speak("CH06-D02", "Minh",
-                    "Phiếu sơ tán nội bộ ghi 0 bệnh nhân, mốc 03:17… nhưng giờ ký ở góc dưới lại là 07:40 sáng hôm sau.");
+                voice?.Present("CH06-D02", "Minh",
+                    "Ghi xong 03:17, ký 07:40. Phía sau còn ghim thêm một trang.",
+                    DialoguePresentationMode.INNER_SUB_SILENT, showSpeakerPrefix: false, italic: true);
                 RefreshE01Sidebar(showingBack: false);
 
                 void RefreshE01Sidebar(bool showingBack)
@@ -229,8 +229,9 @@ namespace CTCC
                 var tex = Image("Doc_Ch06_E10b_BayManifest");
                 inspector.Open(null, tex, 1024f / 1448f, ActiveVolume(),
                     observationId: EvidenceRegistry.BayInventoryE10b, standaloneCenter: false);
-                voice?.Speak("CH06-D05", "Ông Bảy (ghi chú kiểm kê)",
-                    "Ngày 18/11/2012 là hạn 7 năm tháo dỡ toàn khu An Sinh. Hai đoạn đường rồi có chiếc xe biển lạ chạy chậm bám sau lưng tôi.");
+                voice?.Present("CH06-D05", "Bảy (Ghi chú)",
+                    "Thư là của Lan, tôi ghi ngày hẹn. Lệnh phá dỡ 18/11 trùng đúng hạn bảy năm trên tờ phụ lục. Có xe biển lạ bám theo hai đoạn đường—dù xảy ra chuyện gì, bộ giấy tôi cất bên ngoài vẫn sẽ được gửi đi.",
+                    DialoguePresentationMode.UI_NON_VO, showSpeakerPrefix: false);
                 ui.Caption("CH06-D16: Ông Bảy gửi sẵn bản sao 2005–2006 bên ngoài để phòng bất trắc, nhưng bản gốc E01-B chỉ nằm trong hộp này.", 5.5f, false);
                 ui.ShowInspectSidebar("E10b · DANH MỤC KIỂM KÊ ÔNG BẢY", "Nguồn gốc hồ sơ & hạn tháo dỡ 18/11/2012",
                     "• Xác nhận nguồn giấy tờ do Lan lén gửi cuối năm 2005.\n" +
@@ -380,8 +381,7 @@ namespace CTCC
             SaveCheckpoint(() => casework.RecordAsync("CH06.PA01.Played", player.Feet), () =>
             {
                 scene?.atmosphere?.From("paClick", player.Feet + Vector3.up * 2.4f, 0.85f);
-                voice?.Speak("CH06-PA01", "Loa hành lang (PA)",
-                    "Thông báo nội bộ: đối tượng AS-05-00 đã mở hồ sơ niêm phong tại Phòng Hành chính. Yêu cầu giữ chốt hành lang tầng 3 và tầng hầm B1.");
+                PresentLine("CH06-PA01");
                 ui.Caption("Chạy xuống tiền sảnh Khu C tầng hầm B1!", 5.5f, true);
                 orderlyAi?.SyncState(State);
             });
@@ -408,8 +408,9 @@ namespace CTCC
             {
                 SaveCheckpoint(() => ChapterSix.OpenG06AtLoc11Async(transaction, player.Feet), () =>
                 {
-                    voice?.Speak("CH06-D07", "Minh",
-                        "Đã tới vùng an toàn trước cửa kính Khu C. Tiếng bước chân ngoài hành lang dừng lại sau chốt cửa.");
+                    voice?.Present("CH06-D07", "Minh",
+                        "Mình đã ký để quên sau 03:17. Phải quay lại ô kính đó.",
+                        DialoguePresentationMode.INNER_SUB_SILENT, showSpeakerPrefix: false, italic: true);
                     ui.Toast("CỔNG G06 ĐÃ MỞ · VÙNG AN TOÀN LOC11 (AP12)",
                         "Toàn bộ chứng cứ cốt lõi đã hội tụ. Tiến vào Chương 07 để sắp xếp mốc thời gian tại AN07.", 6.5f);
                     ui.Show("CHƯƠNG 06 HOÀN TẤT · CỬA KÍNH KHU C (LOC11)", "Cổng G06 đã mở — Chuyển tiếp Chương 07",

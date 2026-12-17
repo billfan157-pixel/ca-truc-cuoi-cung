@@ -431,7 +431,7 @@ def make_staff_desk_log():
     rx = W // 2 + 28
     d.rectangle([rx, 28, W - 28, H - 28], outline=(62, 72, 66), width=3)
     d.text((rx + 22, 46), "THEO DÕI BUỒNG BỆNH", fill=(28, 48, 40), font=f_hdr)
-    d.text((rx + 22, 82), "CA ĐÊM · ĐD. TRẦN THỊ LAN", fill=(48, 62, 56), font=f_md)
+    d.text((rx + 22, 82), "CA ĐÊM · ĐD. TRẦN NGỌC LAN", fill=(48, 62, 56), font=f_md)
     for r in range(12):
         y = 132 + r * 48
         d.line([(rx + 16, y + 34), (W - 44, y + 34)], fill=(168, 174, 166), width=2)

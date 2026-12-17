@@ -1,5 +1,9 @@
 # 16/12/2026 · Minh nhận và giữ đồ vật · DEC-GRIP-01
 
+## 17/12/2026 · DESIGN LOCK v2.2
+
+Ghi phê duyệt REV-01–10, HF-01–11, CV01–05, lộ trình Track A/B và Save v7 hậu đề. Đồng bộ mồi câu ở giấy nhắn Bảy. Giữ 143 ID và cổng TASK010.
+
 - TASK007-B, TASK009-A/C · Cập nhật Core 05–07, R140–145 và GRIP-Q01–05. Bổ sung nhịp chuyển vật giữa hai tay, điểm tì từng ngón và cách giữ vật khi sử dụng. Tái dùng mẫu tay, tạo dải vòng có lòng rỗng. Giữ nguyên save v7, 143 thoại và điều kiện tiến trình.
 - Windows x64 f2ba09adb7b3, Unity 6000.3.28f1 từ cảnh có sẵn. Các bài hands, f101-desk, f101-motion, f101-v47 và Module đạt. Thử trực tiếp đầu vào cửa sổ ẩn dừng vì thiếu tiêu điểm hoặc khóa trỏ. Bài bổ sung với khóa trỏ mô phỏng đạt. Chưa nghiệm thu trên thiết bị thật.
 

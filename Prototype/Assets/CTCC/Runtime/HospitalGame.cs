@@ -2269,6 +2269,8 @@ namespace CTCC
             if (dEntry.chapter is ("CH06" or "CH07" or "CH08") &&
                 !string.Equals(State?.chapter, dEntry.chapter, StringComparison.Ordinal))
                 return false;
+            if (dEntry.chapter == "POST" && !ChapterEight.CanPlayPostCredit(State))
+                return false;
             if (beat == "STAFF" && !StaffReactionContext()) return false;
             return !revealConditions.TryGetValue(id, out var condition) || condition.Allows(State, beat);
         }
@@ -2382,7 +2384,7 @@ namespace CTCC
         /// <summary>Core v3.3.3 DEC-VO-01 presentation-aware line delivery.</summary>
         private void PresentLine(string id, int ordinal = 1, string beat = null, AudioSource spatialAnchor = null,
             CharacterActor speakerActor = null, string directionalPrefix = null, Action<bool> onComplete = null,
-            bool essential = true)
+            bool essential = true, bool suppressHudCaption = false)
         {
             if (!MayDeliver(id, beat) || !dialogue.TryGetValue(id, out var entry))
             {
@@ -2397,8 +2399,14 @@ namespace CTCC
             var mode = ParsePresentationMode(variant?.presentationMode ?? entry.presentationMode);
             bool prefix = variant?.showSpeakerPrefix ?? entry.showSpeakerPrefix;
             bool italic = variant?.isItalicSilentThought ?? entry.isItalicSilentThought;
-            voice?.Present(id, speaker, text, mode, spatialAnchor, speakerActor, directionalPrefix,
-                onComplete, essential, beat, prefix, italic, pocketNoteText: entry.pocketNoteText);
+            if (voice == null)
+            {
+                onComplete?.Invoke(false);
+                return;
+            }
+            voice.Present(id, speaker, text, mode, spatialAnchor, speakerActor, directionalPrefix,
+                onComplete, essential, beat, prefix, italic, pocketNoteText: entry.pocketNoteText,
+                suppressHudCaption: suppressHudCaption);
         }
 
         internal bool ValidateDialogueRuntimeContract(bool throwOnError, out string report)

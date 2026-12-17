@@ -1,5 +1,9 @@
 # Trung tâm Điều hướng & Kiến trúc Tài liệu · Ca trực cuối cùng
 
+## DESIGN LOCK v2.2 · Track A và Track B
+
+Tra DEC-CTCC-DESIGN-LOCK-V22 và DEC-CTCC-R2-POST-CREDIT trong [Core 07](07_Production_Database.xlsx). [Core 04](04_Level_Chapter_Design.docx) giữ trình tự chương và A03. [Core 06](06_Technical_Design_Document.docx) giữ ngữ nghĩa Save v7. Cổng thử người chơi vẫn theo [TASK010](../operations/human-gates-and-errata.md).
+
 **16/12/2026 · Tay Minh · DEC-GRIP-01** · TASK007-B, TASK009-A/C. [Core 05](05_Art_Audio_Bible.docx) mô tả cách đỡ và nhả, [Core 06](06_Technical_Design_Document.docx) nêu cách đo. [Core 07](07_Production_Database.xlsx) có R140–145 và GRIP-Q01–05. Còn mở kiểm chuột thật và duyệt cảm giác.
 
 [Phim chuyển vật](../ch01r/evidence/grip-transfer.mp4) · [Phim ký và đóng dấu](../ch01r/evidence/grip-desk.mp4) · [Kết quả và giới hạn](../ch01r/evidence/grip-run.json)

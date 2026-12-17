@@ -112,7 +112,11 @@ namespace CTCC
         internal static string DisplayBedLabel(Investigation state, string code, string fallbackKnownName = null)
         {
             if (string.Equals(code, "C12", StringComparison.OrdinalIgnoreCase))
-                return "C12 · Chưa xác định (người sống bị chuyển đi 02:50 — ngoài tổng 13 thi thể)";
+            {
+                if (state != null && state.Happened(EvPt06Presented))
+                    return "C12 · Chưa xác định (người sống bị chuyển đi 02:50 — ngoài tổng 13 thi thể)";
+                return "C12 · Chưa xác định";
+            }
             if (state?.patients != null)
             {
                 for (int i = 0; i < state.patients.Count; i++)
@@ -284,8 +288,6 @@ namespace CTCC
             next.events.Remove("CH08.Ending.END02");
             next.events.Remove("CH08.Ending.END03");
             next.events.Remove("CH08.Ending.END04");
-            next.events.Remove(EvPostCreditWatched);
-            next.events.Remove(EvPostCreditSkipped);
 
             next.Remember(EndingEvent(ending));
             next.Remember(EvTerminalCommitted);
@@ -297,9 +299,12 @@ namespace CTCC
         {
             var state = transaction.Current;
             if (!CanPlayPostCredit(state)) return Task.FromResult(CommitResult.PadRequired);
+            if (state.Happened(EvPostCreditWatched) && (skipped || !state.Happened(EvPostCreditSkipped)))
+                return Task.FromResult(CommitResult.Applied);
             var next = state.Copy();
             next.Remember(EvPostCreditWatched);
             if (skipped) next.Remember(EvPostCreditSkipped);
+            else next.events.Remove(EvPostCreditSkipped);
             return transaction.CommitEvidenceAsync(next, publishGameplay: false);
         }
 
@@ -322,8 +327,6 @@ namespace CTCC
             next.events.Remove("CH08.Ending.END04");
             next.events.Remove(EvTerminalCommitted);
             next.events.Remove(EvG08Opened);
-            next.events.Remove(EvPostCreditWatched);
-            next.events.Remove(EvPostCreditSkipped);
             return transaction.CommitAsync(next, an08Feet, requiredPad: null, warp: true, geometryChanges: true);
         }
     }

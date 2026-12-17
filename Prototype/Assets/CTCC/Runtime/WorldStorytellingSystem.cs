@@ -158,16 +158,16 @@ namespace CTCC
                 "C06 (Phúc · ~19t, thí sinh ôn thi đại học): gấp mép bài toán dở và vẽ sân bóng bên lề — luôn tin mình chỉ nằm viện ít ngày rồi về thi.",
                 "C06", "paperFlip", StorytellingTraceKind.PatientHumanity),
 
-            // 7. C07 — Ông Sơn (LOC06 Duty Room Tray, CH04-CH05 R — physical proof against fake 03:17!)
+            // 7. C07 — Ông Sơn (LOC06 Duty Room Tray, CH04-CH05 R — HF-03 / FIX-08: human habit portrait, no 03:17 proof claim, soft metal cue)
             new(
                 "ENV_LOC06_C07_FAST_WATCH",
                 "LOC05", "LOC06", "CH04", "CH05", Reality.R,
                 new Vector3(2.92f, 5.05f, 45.85f), new Vector3(0.46f, 0.42f, 0.46f),
                 "Xem chiếc đồng hồ đeo tay vỡ mặt · C07",
-                "Đồng hồ chạy nhanh 5 phút · Mã C07",
-                "Chiếc đồng hồ cơ vỡ kính trong khay đồ thất lạc dừng kim ở 03:22, mặt sau dán mảnh giấy nhỏ ghi «Chỉnh nhanh 5 phút — giữ nhịp chậm». Vốn là kế toán kho dược từng hỏi về lô dung môi không số chứng từ; chiếc kim vật lý này lệch hẳn mốc 03:17 tròn trĩnh trong biên bản.",
-                "C07 (Ông Sơn · ~55t, nguyên kế toán kho dược): vặn đồng hồ nhanh 5 phút để luôn có thời gian quan sát; kim vật lý dừng ở 03:22 đối lập với mốc 03:17 giả.",
-                "C07", "clockTick", StorytellingTraceKind.Foreshadowing,
+                "Đồng hồ cơ vỡ kính · Mã C07",
+                "Chiếc đồng hồ cơ vỡ kính trong khay đồ thất lạc đã chết máy, kim dừng cứng ở 03:22. Mặt sau dán mảnh giấy nhỏ ghi «Chỉnh nhanh 5 phút — giữ nhịp chậm». Đây là thói quen đời thường của ông Sơn — nguyên kế toán kho dược từng hỏi về lô dung môi không số chứng từ; chiếc đồng hồ không dùng để xác lập giờ mất liên lạc hay tử vong (mốc 03:17 được xác thực từ chuỗi hồ sơ canon).",
+                "C07 (Ông Sơn · ~55t, nguyên kế toán kho dược): thói quen chỉnh đồng hồ nhanh 5 phút để luôn có thời gian quan sát; kim cơ dừng ở 03:22 như một dấu vết đời thường.",
+                "C07", "keyJingle", StorytellingTraceKind.PatientHumanity,
                 triggersCognitiveResonance: true),
 
             // 8. C08 — Thảo (LOC06 Duty Shelf, CH04-CH05 R)

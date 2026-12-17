@@ -134,8 +134,9 @@ namespace CTCC
                         Ch07OpenPz09Timeline($"Mốc ở vị trí #{badSlot + 1} đang lệch trình tự thời gian. Hãy kiểm tra lại.");
                         return;
                     }
-                    voice?.Speak("CH07-D10", "Minh",
-                        "02:58 báo cháy, 03:05 lệnh giữ khóa, 03:09 tiếng gọi sau kính, 03:12 rời B1, 03:17 mất liên lạc, 07:40 ký phiếu… Nhưng khoảng trống giữa 03:12 và 07:40 đã xảy ra chuyện gì?");
+                    voice?.Present("CH07-D10", "UI / Prompt",
+                        "Chuỗi mốc 02:58 → 07:40 đã khớp. Tường lửa AS-05 mất đồng bộ. Đang mở lớp Ký ức gốc (M — Không thể thay đổi).",
+                        DialoguePresentationMode.UI_NON_VO, showSpeakerPrefix: false);
                     ui.Toast("PZ09 HOÀN TẤT", "Khung thời gian đã khớp — Ký ức lớp M sau ô kính Khu C đang mở ra.", 5.8f);
                     Ch07StartMemoryM(segment: 0);
                 });
@@ -166,7 +167,7 @@ namespace CTCC
                         "• Lan (CH07-D03): “Không có rò rỉ nào cả! Cửa sau bị xây gạch rồi — đừng bỏ mười hai người ở đây!”\n" +
                         "• Minh 2005 (CH07-D04): “Tôi sẽ quay lại ngay!”\n\n" +
                         "(Minh quay người chạy lên cầu thang về phía Khu B.)";
-                    voice?.Speak("CH07-D01", "Lan", "Minh! Mở cửa! Khói vào trong này rồi!");
+                    PresentLine("CH07-D01");
                     nextBtn = "Tiếp đoạn 2/3 · Mảnh ký ức bị xóa (~03:25)";
                     onNext = () => Ch07StartMemoryM(1);
                 }
@@ -180,7 +181,7 @@ namespace CTCC
                         "• (CH07-D14) Chùm chìa khóa nằm gọn trong bàn tay Minh. Ổ khóa không kẹt, cánh cửa không hỏng.\n" +
                         "• (CH07-D15) Ngón tay Minh khựng lại trước ổ khóa — sợ hãi, tê cứng, rồi từ từ rút tay về.\n\n" +
                         "— Màn hình chuyển sang 04:15: Minh lặng lẽ đặt chùm chìa khóa trả về bàn chỉ huy ngoài sân trong mưa.";
-                    voice?.Speak("CH07-D14", "Minh (Ký ức ~03:25)", "Chìa khóa nằm ngay trong tay tôi… ổ khóa không hề kẹt. Tôi đã rút tay lại.");
+                    PresentLine("CH07-D14");
                     nextBtn = "Tiếp đoạn 3/3 · Phòng Giám đốc (07:40)";
                     onNext = () => Ch07StartMemoryM(2);
                 }
@@ -189,12 +190,12 @@ namespace CTCC
                     title = "KÝ ỨC M · ĐOẠN 3/3 (07:40 SÁNG 18/11/2005)";
                     subtitle = "Phòng Giám đốc — Bản ký AS-05-00";
                     body =
-                        "Ánh đèn huỳnh quang lạnh trên bàn Giám đốc. BS. Hoàng Quang Vĩnh đẩy tờ phiếu E01 và phụ lục AS-05B sang phía Minh.\n\n" +
+                        "Ánh đèn huỳnh quang lạnh trên bàn Giám đốc. BS. Phạm Đức Vĩnh đẩy tờ phiếu E01 và phụ lục AS-05B sang phía Minh.\n\n" +
                         "• BS. Vĩnh (CH07-D18): “Ký đi. Sổ giao chìa ghi tên cậu, cậu rời cửa hai lần. Nếu cậu làm ầm lên, sáu bệnh nhân cậu cứu cũng không đủ giữ cậu khỏi vành móng ngựa.”\n" +
                         "• BS. Vĩnh (CH07-D19): “Phác đồ AS-05 sẽ giúp cậu ngủ yên. Mọi chuyện khép lại bằng con số 0.”\n" +
                         "• Minh 2005 (CH07-D20): Bàn tay run đặt bút ký vào cả hai mặt tờ giấy lúc 07:40.\n\n" +
                         "(Ký ức E08 hoàn tất — đây là ký ức nội tâm, KHÔNG thể xuất ra thành chứng cứ vật lý ngoài đời.)";
-                    voice?.Speak("CH07-D18", "BS. Vĩnh (07:40)", "Ký đi. Cậu giữ chìa suốt ca, rời cửa hai lần. Phác đồ AS-05 sẽ khép ca trực này lại.");
+                    PresentLine("CH07-D18");
                     nextBtn = "★ Kết thúc hồi tưởng & Trở về lớp R (Lưu E08 nội tâm)";
                     onNext = () => FinishCh07MemoryM(skipped: false);
                 }
@@ -249,8 +250,8 @@ namespace CTCC
                 mirrorConfront3D?.Open(0, pt04Presented: true, ActiveVolume());
                 SaveCheckpoint(() => ChapterSeven.PresentMirrorPt04Async(transaction), () =>
                 {
-                    voice?.Speak("CH07-D05", "Minh",
-                        "Người đứng sau lớp kính suốt từ đầu đêm… Kẻ Giữ Cửa mang gương mặt chính tôi năm 2005.");
+                    voice?.Speak("CH07-D05", "Bóng Gương (Minh 2005)",
+                        "Tôi chỉ làm theo lệnh.");
                     ui.ShowInspectSidebar("PT04 · CHIẾC GƯƠNG Ố KHU C", "Bức tường lửa tự vệ AS-05-00",
                         "Trong tấm gương bạc ố mốc, bóng áo blouse và chùm chìa khóa không thuộc về ai khác.\n\n" +
                         "Đó là chính Nguyễn Hoàng Minh của sáng 18/11/2005 — phần ký ức bám vào con số 0 để tự bảo vệ suốt bảy năm.\n\n" +
@@ -283,8 +284,7 @@ namespace CTCC
 
             if (activeIdx >= ChapterSeven.Pz10Rounds.Length)
             {
-                voice?.Speak("CH07-D30", "Bóng Gương (Minh 2005)",
-                    "…Không còn tờ phiếu nào che được nữa. Cánh cửa phía sau là của anh.");
+                PresentLine("CH07-D30");
                 ui.ShowInspectSidebar("PZ10 HOÀN TẤT · 5/5 CHỐT ĐÃ VỠ", "Tường lửa Lớp B sụp đổ hoàn toàn",
                     "Mặt gương ố nứt vỡ toàn khung. Bóng người mặc áo blouse tan biến vào lớp tro lạnh.\n\n" +
                     "Trên gờ dưới khung gương lộ ra chiếc chìa khóa biểu tượng bằng đồng để mở chốt cánh cửa Khu C (G07).",

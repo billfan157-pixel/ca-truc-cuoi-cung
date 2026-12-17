@@ -160,6 +160,9 @@ namespace CTCC
             }
         }
 
+        internal bool LanMotifAudible => musicSource != null && musicSource.isPlaying && musicSource.volume > 0.001f;
+        internal float LanMotifDuration => musicSource != null && musicSource.clip != null ? musicSource.clip.length : 0f;
+
         public void StopCurrent()
         {
             if (activeRoutine != null)
@@ -231,7 +234,7 @@ namespace CTCC
         public void Present(string lineId, string speakerLabel, string text, DialoguePresentationMode mode,
             AudioSource spatialAnchor = null, CharacterActor speakerActor = null, string directionalPrefix = null,
             Action<bool> onComplete = null, bool essential = true, string beat = null,
-            bool showSpeakerPrefix = true, bool italic = false, string pocketNoteText = null)
+            bool showSpeakerPrefix = true, bool italic = false, string pocketNoteText = null, bool suppressHudCaption = false)
         {
             if (mode == DialoguePresentationMode.CUT_TO_JOURNAL)
             {
@@ -275,7 +278,7 @@ namespace CTCC
 
             bool reaction = mode == DialoguePresentationMode.VO_REACTION_SFX;
             SpeakInternal(lineId, speakerLabel, text, mode, spatialAnchor, speakerActor, directionalPrefix,
-                onComplete, essential, beat, reaction ? false : showSpeakerPrefix, reaction || italic);
+                onComplete, essential, beat, reaction ? false : showSpeakerPrefix, reaction || italic, suppressHudCaption);
         }
 
         private void SpeakInternal(string lineId, string speakerLabel, string text, DialoguePresentationMode mode,

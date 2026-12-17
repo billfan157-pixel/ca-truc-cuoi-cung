@@ -1,5 +1,9 @@
 # 16/12/2026 · Minh nhận và giữ đồ vật · DEC-GRIP-01
 
+## DESIGN LOCK v2.2 · Tích hợp hai đường ray
+
+Track A dùng CH01–CH02 cho M2 và TASK010. Giấy nhắn ngoài bì gợi chênh lệch bản lưu và sổ trực. Track B giữ Full-game Pilot riêng. Core 06 và Core 07 ghi cách lưu khi xem hết, Skip và chơi lại hậu đề END04.
+
 Minh dùng tay trái đỡ vật khi lấy đồ. Tay phải mở và khép quanh vành chìa, mép băng, vòng tay hoặc lề giấy. Lúc nhấn phím xa, lòng bàn tay xoay để ngón cái vươn qua cạnh điện thoại. Các ngón đỡ thân bút và ôm núm dấu khi làm việc tại quầy.
 
 Bản thử Windows f2ba09adb7b3 đã qua năm bài tự động. Kiểm cầm nắm dùng hình dạng chuẩn và còn dung sai. Người chơi chưa duyệt cảm giác cầm và thao tác chuột trong cửa sổ có tiêu điểm. Phim quay từ camera game ở bước thời gian cố định, không kèm âm thanh hoặc giao diện.
