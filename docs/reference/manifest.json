@@ -1,13 +1,13 @@
 {
   "schemaVersion": "2.0",
   "ssotLabel": "Core v3.6.2 · Campus V2.0 Sync (DEC-WORLD-02)",
-  "coreSha256SumsDigest": "86b209238ff43dcd0feacc6fe454bdea0d18f84dd7604be978227078853b761a",
+  "coreSha256SumsDigest": "2b00553b62158c31d112576bc0e985c554ff58ec7c3290e555d568b0d21a37ec",
   "coreFiles": {
     "01_Game_Design_Document.docx": "4c6fe5cabff481cb16e877706dd244311a367af399eed46eb0cc604f8805db42",
     "02_Narrative_Bible.docx": "8e79ca7bcf3735d5bd222a6e0c10bb0eef07e0f2516b6940b145bf9e214c979d",
     "03_World_Architecture_Bible.docx": "058e3c746b1b62f0060e9faa8ff8cd95a5f76e03a0121eda8b9209d3192168ba",
     "04_Level_Chapter_Design.docx": "62d53aaa42cfb18da7e9319efedb56968909e74bfa6a9ca74720ba36ff93b2ee",
-    "05_Art_Audio_Bible.docx": "a7973058c5138df82dd3675cf293a692d74f91628ef000dedd81ff447dbbf818",
+    "05_Art_Audio_Bible.docx": "a809ab2374143aee05dda606d0893a385bb5f7cea338e0596ae1a6f6d8140612",
     "06_Technical_Design_Document.docx": "b3bd3186f1796cf1b3c8acf0ffddf35f1e09652b823a27d20dbc9655474468df",
     "07_Production_Database.xlsx": "a9cb9c4109682946abd969316a354093e752a55386ce3277b364c59a58d82ac0",
     "CANON-AUDIT.md": "08729ac82e4d5884117085841825af9b2f8a9e1cd33bf5060600855e2b5671a5",
@@ -16,16 +16,16 @@
     "dialogue_silent_exploration_runtime.json": "2c901aad1b64b86ae9f60212d27fd9ad1d5ac2147ada08a794af262f5f801b25"
   },
   "generatedFiles": {
-    "docs/reference/core-mirrors/01_Game_Design_Document.md": "603eee1ead2a91bb88e9353407b7dd39303ff9b288ca0224176c3081d674c34b",
-    "docs/reference/core-mirrors/02_Narrative_Bible.md": "43fb06b292c455034641316f7e0ab792e6f8310bee9fd93941905e2723feab9e",
-    "docs/reference/core-mirrors/03_World_Architecture_Bible.md": "bfd3c485fa49e37ac61e2a7f8f0c0c013a8f6528eab3720481f4979f086a39ed",
-    "docs/reference/core-mirrors/04_Level_Chapter_Design.md": "92fa4a85376a1026b456f563ab09bc27e0528034cba94f6432fc7a4346426338",
-    "docs/reference/core-mirrors/05_Art_Audio_Bible.md": "5d9f6153a5c24f63c3aae991a4d04091bcc34a0fe35523f8909cd355dd6c020e",
-    "docs/reference/core-mirrors/06_Technical_Design_Document.md": "991af1bfce968f8dfbdd7d1da97660a3ebb68e32a6dd60f951f4e3f7c8d2d36e",
-    "docs/reference/core-mirrors/07_Production_Database_Summary.md": "3ee50f115d3ad9a5dd8a803bb8702c66efb8bbf12e801331742a0cf6e9a719f7",
-    "docs/reference/DESIGN-REFERENCE.md": "77027f4f70741c23434ec93a51b9f3280912a018813282f4315aa4096af11c31",
-    "docs/reference/portal.html": "e1903b44244a2dd73ba2cc17d4429838d7a5b1cd214de8db17d25ab1af0e8dd0",
-    "docs/reference/PROJECT-HANDBOOK.md": "606b6bd4dbfbfe50e23140c4d74ee1877cbdb9a160d552af4f5a7b8475b5089e",
-    "docs/reference/search-index.json": "88b2385574f26b4e1f715fa9611483ed03a6a4dc08c36abb071dabceb31610dd"
+    "docs/reference/core-mirrors/01_Game_Design_Document.md": "9252df35e9aae952889497528ec1268fac6a21bc3515043a6edb07dfe7acc5c6",
+    "docs/reference/core-mirrors/02_Narrative_Bible.md": "427c623fdfd52738556df7d791071b53c7d49a2c29f262f5cebd5bd09a9d5720",
+    "docs/reference/core-mirrors/03_World_Architecture_Bible.md": "37f48b7c792c3b4969ab6b66483fa8d52d4bfb05901280b324c9323ffe8bd2a1",
+    "docs/reference/core-mirrors/04_Level_Chapter_Design.md": "d155cd59e9c70e275467847a0cc7df4c2ce5a24b194fb86b6ab3f57a68f95b4e",
+    "docs/reference/core-mirrors/05_Art_Audio_Bible.md": "31bb67b4b8995bb103f2f1d3d41ebf98fd207e827d15cec21c3caddafe3be1f0",
+    "docs/reference/core-mirrors/06_Technical_Design_Document.md": "8ea8a4157548a2a53e953e6b5a52899dc6b2e32ddfd79935d1ceb94af8981db8",
+    "docs/reference/core-mirrors/07_Production_Database_Summary.md": "a9f64763f90d6c0aa92c92bb6b3d0fd480a157cf05f9a7794b9bb918790a1856",
+    "docs/reference/DESIGN-REFERENCE.md": "51c42fbbb318163229ed9be7561e01319d0087519f1652a30523e3ecab2eebd2",
+    "docs/reference/portal.html": "92c7d22d5eec5205e8557cfabd70311e6582d9a810457377bbab3bd1c68950c1",
+    "docs/reference/PROJECT-HANDBOOK.md": "8dd494963457bb6d4a14e20e4837387d55540690b9f12ccbc5d13f9446a48dd5",
+    "docs/reference/search-index.json": "620440a90a3474388d431b24ee733f60fc3cabc4211f0e65a318b11651488f99"
   }
 }

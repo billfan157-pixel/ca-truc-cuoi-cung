@@ -350,13 +350,20 @@
       "rawSha256": "d64f410d8d6dfc9ffe30f8e7a65f17817a0b124dfbd0eb625dd77deb4a15f311"
     },
     "CH01-D13": {
-      "seconds": 1.188,
-      "rmsDbfs": -21.39,
-      "peakDbfs": -8.65,
-      "truePeakDbtpApprox": -8.64,
+      "seconds": 0.51,
+      "rmsDbfs": -21.08,
+      "peakDbfs": -9.18,
+      "truePeakDbtpApprox": null,
       "loopSeamDeltaDbfs": null,
-      "sha256": "6925541a8a16ce9670ddbc9b0f48da52bce8407460bb1b7c82d9143f4f43097a",
-      "rawSha256": "7526555127706395daf90b8aae5706a6683e007b6045f097158fa777cbaef38f"
+      "sha256": "89b9ca0f01f230bfd318fae2d9b326baafffaadd02748647e8c3313e3316e22d",
+      "rawSha256": "7526555127706395daf90b8aae5706a6683e007b6045f097158fa777cbaef38f",
+      "canonEdit": {
+        "sourceMasterSha256": "6925541a8a16ce9670ddbc9b0f48da52bce8407460bb1b7c82d9143f4f43097a",
+        "copy": "Lan?…",
+        "endFrame": 24480,
+        "fadeOutFrames": 2880,
+        "method": "PCM16 mono, giữ tiếng gọi đầu và giảm âm tuyến tính ở đoạn lặng cuối."
+      }
     },
     "CH01-D14": {
       "seconds": 2.043,
@@ -413,13 +420,20 @@
       "rawSha256": "32aeb4070f8fc720a77e0b457dd3b9ebc4adc02e075b1fa25203be9572cb71ac"
     },
     "CH02-D01": {
-      "seconds": 1.897,
-      "rmsDbfs": -21.24,
+      "seconds": 0.66,
+      "rmsDbfs": -21.58,
       "peakDbfs": -9.51,
-      "truePeakDbtpApprox": -9.51,
+      "truePeakDbtpApprox": null,
       "loopSeamDeltaDbfs": null,
-      "sha256": "a5efd736ac59707620e8386f0c5565e6d27eec0279c84fc5adc120f8bd63cd1b",
-      "rawSha256": "bb5115d862ec4b626e00eabc8cc98836377ff4e879c60877558a90f2df03cae3"
+      "sha256": "3f9b70416e588e1217a8f768af310a4f7551fa00b2f95aef87026cf3cea557a1",
+      "rawSha256": "bb5115d862ec4b626e00eabc8cc98836377ff4e879c60877558a90f2df03cae3",
+      "canonEdit": {
+        "sourceMasterSha256": "a5efd736ac59707620e8386f0c5565e6d27eec0279c84fc5adc120f8bd63cd1b",
+        "copy": "Lan?…",
+        "endFrame": 31680,
+        "fadeOutFrames": 2880,
+        "method": "PCM16 mono, giữ tiếng gọi đầu và giảm âm tuyến tính ở đoạn lặng cuối."
+      }
     },
     "CH02-D02": {
       "seconds": 1.928,
