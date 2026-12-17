@@ -179,7 +179,7 @@
   },
   "sourceRevision": "WORKING_TREE",
   "sourceFile": "docs/Core/07_Production_Database.xlsx",
-  "sourceSha256": "d99a099fac6261467a7929512064b9fc2a4d58e42cfde3b3574a5bf07584dca7",
+  "sourceSha256": "a9cb9c4109682946abd969316a354093e752a55386ce3277b364c59a58d82ac0",
   "entries": [
     {
       "id": "CH01-D01",
@@ -2786,7 +2786,7 @@
       "chapter": "POST",
       "speaker": "Title Card",
       "displaySpeaker": "",
-      "context": "END04 B08, thẻ cuối",
+      "context": "END04 B08. ID bảo lưu; thẻ chữ ẩn theo REV-07.",
       "presentationMode": "UI_NON_VO",
       "needsVO": false,
       "showSpeakerPrefix": false,

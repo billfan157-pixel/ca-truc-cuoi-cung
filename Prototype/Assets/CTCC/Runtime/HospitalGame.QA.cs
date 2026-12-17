@@ -37,6 +37,12 @@ namespace CTCC
                 yield return FinishVerification(VerifyF101RebirthV47Suite(), qaFolder);
                 yield break;
             }
+            if (Argument("-ctcc-qa-probe") == "design-lock-post")
+            {
+                Apply(casework.Begin(scene.Pad("AP00").position, new VisitSettings { volume=0 }), "begin post-credit regression");
+                yield return FinishVerification(VerifyPhase3Ch06ToCh08FinaleSuite(), qaFolder);
+                yield break;
+            }
             bool passed=false;
             try
             {

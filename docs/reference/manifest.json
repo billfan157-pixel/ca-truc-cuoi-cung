@@ -1,31 +1,31 @@
 {
   "schemaVersion": "2.0",
   "ssotLabel": "Core v3.6.2 · Campus V2.0 Sync (DEC-WORLD-02)",
-  "coreSha256SumsDigest": "731bca9efabac081fb1791b07790b588cb608389a1c28884f82a295ec5e5fd2c",
+  "coreSha256SumsDigest": "86b209238ff43dcd0feacc6fe454bdea0d18f84dd7604be978227078853b761a",
   "coreFiles": {
     "01_Game_Design_Document.docx": "4c6fe5cabff481cb16e877706dd244311a367af399eed46eb0cc604f8805db42",
     "02_Narrative_Bible.docx": "8e79ca7bcf3735d5bd222a6e0c10bb0eef07e0f2516b6940b145bf9e214c979d",
     "03_World_Architecture_Bible.docx": "058e3c746b1b62f0060e9faa8ff8cd95a5f76e03a0121eda8b9209d3192168ba",
-    "04_Level_Chapter_Design.docx": "0998230435aea7b55dc80f4b4094d73a57e1a5da95609ed7d078ce0e2f701506",
-    "05_Art_Audio_Bible.docx": "61417851d73ab89e0970974894bae095e62774bf4bf268b1d2b9039e753440c1",
+    "04_Level_Chapter_Design.docx": "62d53aaa42cfb18da7e9319efedb56968909e74bfa6a9ca74720ba36ff93b2ee",
+    "05_Art_Audio_Bible.docx": "a7973058c5138df82dd3675cf293a692d74f91628ef000dedd81ff447dbbf818",
     "06_Technical_Design_Document.docx": "b3bd3186f1796cf1b3c8acf0ffddf35f1e09652b823a27d20dbc9655474468df",
-    "07_Production_Database.xlsx": "d99a099fac6261467a7929512064b9fc2a4d58e42cfde3b3574a5bf07584dca7",
+    "07_Production_Database.xlsx": "a9cb9c4109682946abd969316a354093e752a55386ce3277b364c59a58d82ac0",
     "CANON-AUDIT.md": "08729ac82e4d5884117085841825af9b2f8a9e1cd33bf5060600855e2b5671a5",
     "CHANGELOG.md": "0eababeb546b6c25d89f8bdbb686ce1e352f0bfa7b957d790c1857c0d6c696ff",
     "RELEASE-NOTES.md": "a8987859f8fb754ccf3fe3ae7019c2373b7528b76ff32ff220793f1e6919c7b9",
-    "dialogue_silent_exploration_runtime.json": "a8d0e5510dbf60fd5ee3fa1b223fc82d7a060a097851ab4c710ea0dab9d27b45"
+    "dialogue_silent_exploration_runtime.json": "2c901aad1b64b86ae9f60212d27fd9ad1d5ac2147ada08a794af262f5f801b25"
   },
   "generatedFiles": {
-    "docs/reference/core-mirrors/01_Game_Design_Document.md": "1f71c537d428978352a92fd871f57b50dfde69d24ced067175b5ee05c77bf1af",
-    "docs/reference/core-mirrors/02_Narrative_Bible.md": "5b0064c484b67ad616a6fa813dff696f25c0fd65490409e327f7eec98e21f3a1",
-    "docs/reference/core-mirrors/03_World_Architecture_Bible.md": "91b24d617f64924c40698a94830a0a16c3335479afffe6219c0b55770d08ab57",
-    "docs/reference/core-mirrors/04_Level_Chapter_Design.md": "60b69fb0898a914defd69479c5d1772ba9dd030e01b33a45ed87dcae40590b6e",
-    "docs/reference/core-mirrors/05_Art_Audio_Bible.md": "1df79c004a94a9c29918e2c8e4e0a0a2c8e3f6301c87abcb3318f09513eda1b2",
-    "docs/reference/core-mirrors/06_Technical_Design_Document.md": "55448ec7ed72ed4c2f848b4eb42f3b230bf8d93b0886255b99c44d523d20423b",
-    "docs/reference/core-mirrors/07_Production_Database_Summary.md": "a8ace8ce96887805b82bd8b6f097a4e691fc8bf79335c55acdecd5026ca7a075",
-    "docs/reference/DESIGN-REFERENCE.md": "56385908213dc5abbf6f308d2bf8bb26ccccc7832d84fddcfff6d6bdf8af402b",
-    "docs/reference/portal.html": "d7ecb1aa547b30b81262f8b18973e29f19e9f9bc743eb02a9f822253342bc877",
-    "docs/reference/PROJECT-HANDBOOK.md": "fd366801531c9bfef9e3b415133c479a598a6b2b5373a667619e3d39a7dee546",
-    "docs/reference/search-index.json": "d52f04a1d408cdb9d84624604a2ceba9ea0dd28ba156e8c9be8e1a810404b0cc"
+    "docs/reference/core-mirrors/01_Game_Design_Document.md": "603eee1ead2a91bb88e9353407b7dd39303ff9b288ca0224176c3081d674c34b",
+    "docs/reference/core-mirrors/02_Narrative_Bible.md": "43fb06b292c455034641316f7e0ab792e6f8310bee9fd93941905e2723feab9e",
+    "docs/reference/core-mirrors/03_World_Architecture_Bible.md": "bfd3c485fa49e37ac61e2a7f8f0c0c013a8f6528eab3720481f4979f086a39ed",
+    "docs/reference/core-mirrors/04_Level_Chapter_Design.md": "92fa4a85376a1026b456f563ab09bc27e0528034cba94f6432fc7a4346426338",
+    "docs/reference/core-mirrors/05_Art_Audio_Bible.md": "5d9f6153a5c24f63c3aae991a4d04091bcc34a0fe35523f8909cd355dd6c020e",
+    "docs/reference/core-mirrors/06_Technical_Design_Document.md": "991af1bfce968f8dfbdd7d1da97660a3ebb68e32a6dd60f951f4e3f7c8d2d36e",
+    "docs/reference/core-mirrors/07_Production_Database_Summary.md": "3ee50f115d3ad9a5dd8a803bb8702c66efb8bbf12e801331742a0cf6e9a719f7",
+    "docs/reference/DESIGN-REFERENCE.md": "77027f4f70741c23434ec93a51b9f3280912a018813282f4315aa4096af11c31",
+    "docs/reference/portal.html": "e1903b44244a2dd73ba2cc17d4429838d7a5b1cd214de8db17d25ab1af0e8dd0",
+    "docs/reference/PROJECT-HANDBOOK.md": "606b6bd4dbfbfe50e23140c4d74ee1877cbdb9a160d552af4f5a7b8475b5089e",
+    "docs/reference/search-index.json": "88b2385574f26b4e1f715fa9611483ed03a6a4dc08c36abb071dabceb31610dd"
   }
 }
