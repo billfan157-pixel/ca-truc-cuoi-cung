@@ -26,6 +26,7 @@ sys.path.insert(0, str(HERE.parent / "loc01"))
 import common as C  # noqa: E402
 import hero_lib as H  # noqa: E402
 import loc01_lib as L  # noqa: E402
+import aaa_detail_lib as AD  # noqa: E402
 
 ROOT = C.ROOT
 SRC_DIR = ROOT / "ArtSource" / "Blender" / "WorldRealism"
@@ -434,23 +435,92 @@ def build_courtyard_planter():
 # --------------------------------------------------------------------------------------
 
 def build_garden_bollard():
+    k = AD.Kit("hero")
     body = []
     glow = []
-    # Concrete base pad + fluted dark-green cast-iron post + tiered pagoda cap
-    body.append(H.box("BollardPlinth", (0.0, 0.0, 0.045), (0.26, 0.26, 0.09), "ext_concrete_washed", bevel=0.010))
-    body.append(H.lathe("BollardPost", [
-        (0.0, 0.09), (0.085, 0.09), (0.078, 0.14), (0.056, 0.18), (0.052, 0.58),
-        (0.075, 0.61), (0.088, 0.64), (0.0, 0.64)
+    # Stepped chamfered concrete base pad with bevelled cap, anchor bolts and drip groove
+    body.append(k.box("BollardPlinth", (0.0, 0.0, 0.036), (0.27, 0.27, 0.072), "ext_concrete_washed", bevel=0.012, seg=2))
+    body.append(k.box("BollardPlinthCap", (0.0, 0.0, 0.080), (0.235, 0.235, 0.022), "ext_concrete_washed", bevel=0.008, seg=1))
+    body.append(k.box("BollardPlinthDrip", (0.0, 0.0, 0.092), (0.205, 0.205, 0.010), "ext_iron_wrought", bevel=0.003, seg=1))
+    # Four slotted anchor bolts through the cast base flange into the concrete pad
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            body.append(k.cyl(f"BaseFlangeBolt_{sx:+d}{sy:+d}", (sx * 0.088, sy * 0.088, 0.091),
+                              (sx * 0.088, sy * 0.088, 0.104), 0.0125, "ext_iron_wrought", seg=6))
+            AD.screw(k, body, f"BaseAnchorScr_{sx:+d}{sy:+d}", (sx * 0.088, sy * 0.088, 0.104), (0, 0, 1),
+                     mat="steel_dark", r=0.009, h=0.003, slot_mat="steel", seg=8)
+    # Octagonal cast-iron base flange with drip skirt
+    body.append(k.lathe("BollardFlange", [
+        (0.0, 0.092), (0.108, 0.092), (0.112, 0.102), (0.100, 0.116), (0.082, 0.128), (0.0, 0.128)
     ], (0.0, 0.0, 0.0), "ext_iron_wrought", seg=16))
-    # Frosted lantern cylinder + 4 iron cage ribs + overhanging pagoda rain cap!
-    glow.append(H.cyl("BollardLens", (0.0, 0.0, 0.64), (0.0, 0.0, 0.80), 0.064, "WarmGlow", seg=14))
-    for k in range(4):
-        a = k * math.tau / 4.0
-        px, py = math.cos(a) * 0.074, math.sin(a) * 0.074
-        body.append(H.cyl(f"CageRib_{k}", (px, py, 0.63), (px, py, 0.81), 0.008, "ext_iron_wrought", seg=6))
-    body.append(H.lathe("BollardCap", [
-        (0.0, 0.80), (0.125, 0.79), (0.130, 0.81), (0.075, 0.86), (0.025, 0.88), (0.0, 0.895)
-    ], (0.0, 0.0, 0.0), "ext_iron_wrought", seg=16))
+    # Cast-iron pedestal flare with stepped bead rings
+    body.append(k.lathe("BollardPost", [
+        (0.0, 0.126), (0.082, 0.126), (0.078, 0.150), (0.064, 0.180), (0.056, 0.230),
+        (0.0525, 0.300), (0.0525, 0.555), (0.056, 0.575), (0.075, 0.610), (0.088, 0.640),
+        (0.0, 0.640)
+    ], (0.0, 0.0, 0.0), "ext_iron_wrought", seg=20))
+    for zi, (z, rr) in enumerate(((0.156, 0.080), (0.232, 0.060), (0.300, 0.058), (0.550, 0.059),
+                                  (0.605, 0.078), (0.636, 0.091))):
+        body.append(k.cyl(f"PostBeadRing_{zi}", (0, 0, z - 0.007), (0, 0, z + 0.007), rr, "ext_iron_wrought", seg=20))
+    # Eight half-round cast fluting ribs along the shaft
+    for fi in range(8):
+        ang = fi * math.tau / 8.0 + math.tau / 16.0
+        fx, fy = math.cos(ang), math.sin(ang)
+        body.append(k.pipe(f"PostFlute_{fi}", [(fx * 0.0525, fy * 0.0525, 0.318),
+                                               (fx * 0.0530, fy * 0.0530, 0.535)], 0.0065,
+                           "ext_iron_wrought", res=3))
+    # Cast pedestal access door on front (-Y) with barrel hinges, slotted screws and keyhole
+    body.append(k.box("AccessDoor", (0.0, -0.0565, 0.405), (0.068, 0.012, 0.150), "ext_iron_wrought",
+                      bevel=0.006, seg=2))
+    AD.rect_ring(k, body, "AccessDoorBead", 0.0, -0.0630, 0.405, 0.054, 0.132, 0.008, 0.004,
+                 "ext_iron_wrought", bevel=0.0015, seg=1, side="Y")
+    for hx in (-0.0375,):
+        for hz in (0.360, 0.450):
+            body.append(k.cyl(f"AccessHinge_{hz:.3f}", (hx, -0.060, hz - 0.016), (hx, -0.060, hz + 0.016),
+                              0.0075, "ext_iron_wrought", seg=8))
+    AD.screw(k, body, "AccessLockScr", (0.014, -0.0642, 0.405), (0, -1, 0), mat="steel_dark", r=0.0065, h=0.0022,
+             slot_mat="steel", seg=8)
+    body.append(k.box("AccessKeySlot", (0.014, -0.0638, 0.405), (0.003, 0.0018, 0.012), "steel", bevel=0.0, seg=1))
+    # Raised cast sleeve band + bolted cast ID plate on the front of the upper shaft
+    body.append(k.cyl("PostSaddleBand", (0.0, 0.0, 0.488), (0.0, 0.0, 0.532), 0.0575, "ext_iron_wrought", seg=20))
+    for zi in (0.490, 0.530):
+        body.append(k.cyl(f"PostBandLip_{zi:.3f}", (0, 0, zi - 0.003), (0, 0, zi + 0.003), 0.0605, "ext_iron_wrought",
+                          seg=20))
+    body.append(k.box("PostIdPlate", (0.0, -0.0595, 0.510), (0.084, 0.006, 0.032), "steel_dark",
+                      bevel=0.002, seg=1))
+    for sx in (-0.033, 0.033):
+        AD.rivet(k, body, f"PostIdRivet_{sx:+.3f}", (sx, -0.0628, 0.510), (0, -1, 0), mat="steel_dark", r=0.0038,
+                 h=0.002, seg=8)
+        body.append(k.box(f"PostIdClamp_{sx:+.3f}", (sx, -0.0585, 0.510), (0.010, 0.004, 0.044), "ext_iron_wrought",
+                          bevel=0.0015, seg=1))
+    # Lantern gallery ring, frosted glass lens with bottom/top clamp beads and 6 slender cage ribs
+    body.append(k.cyl("LanternSeatRing", (0, 0, 0.638), (0, 0, 0.652), 0.080, "ext_iron_wrought", seg=20))
+    glow.append(k.cyl("BollardLens", (0.0, 0.0, 0.652), (0.0, 0.0, 0.800), 0.063, "WarmGlow", seg=18))
+    body.append(k.cyl("LensBottomClamp", (0, 0, 0.648), (0, 0, 0.662), 0.068, "ext_iron_wrought", seg=18))
+    body.append(k.cyl("LensTopClamp", (0, 0, 0.792), (0, 0, 0.806), 0.070, "ext_iron_wrought", seg=18))
+    for ci in range(6):
+        a = ci * math.tau / 6.0
+        px, py = math.cos(a) * 0.073, math.sin(a) * 0.073
+        body.append(k.cyl(f"CageRib_{ci}", (px, py, 0.648), (px, py, 0.810), 0.0065, "ext_iron_wrought", seg=6))
+        # small collar knuckles where ribs meet the clamps
+        for zc in (0.662, 0.792):
+            body.append(k.cyl(f"CageRibKnuckle_{ci}_{zc:.3f}", (px * 1.02, py * 1.02, zc - 0.005),
+                              (px * 1.02, py * 1.02, zc + 0.005), 0.0095, "ext_iron_wrought", seg=6))
+    # Overhanging pagoda rain cap: stepped eave, rolled lip bead and finial knob
+    body.append(k.lathe("BollardCap", [
+        (0.0, 0.800), (0.102, 0.796), (0.132, 0.790), (0.138, 0.806), (0.130, 0.816),
+        (0.086, 0.850), (0.046, 0.872), (0.022, 0.884), (0.0, 0.886)
+    ], (0.0, 0.0, 0.0), "ext_iron_wrought", seg=24))
+    body.append(k.lathe("BollardCapRoll", [(0.0, 0.806), (0.140, 0.806), (0.144, 0.812), (0.138, 0.820),
+                                           (0.0, 0.820)], (0.0, 0.0, 0.0), "ext_iron_wrought", seg=24))
+    body.append(k.sphere("BollardFinial", (0.0, 0.0, 0.891), (0.040, 0.040, 0.036), "ext_iron_wrought", seg=14, rings=8))
+    body.append(k.cyl("BollardFinialNeck", (0, 0, 0.878), (0, 0, 0.890), 0.012, "ext_iron_wrought", seg=10))
+    # small drip notches under the eave (rain runoff)
+    for di in range(4):
+        a = di * math.tau / 4.0 + math.pi / 4.0
+        body.append(k.box(f"EaveDrip_{di}", (math.cos(a) * 0.112, math.sin(a) * 0.112, 0.788),
+                          (0.012, 0.012, 0.014), "ext_iron_wrought", bevel=0.002, seg=1,
+                          rot=(0, 0, a)))
     return {"BollardBody": body, "BollardGlow": glow}
 
 
@@ -460,34 +530,62 @@ def build_garden_bollard():
 # --------------------------------------------------------------------------------------
 
 def build_portico_details():
-    # Part A: Wet black honeycomb rubber hospital entrance doormat (1.50 x 0.84 x 0.018m)
+    # Part A: Wet black honeycomb rubber hospital entrance doormat (1.50 x 0.84 x 0.018m) with 3D molded scraper ribs & corner bevels
     mat = [
-        H.box("MatCore", (0.0, 0.0, 0.009), (1.44, 0.78, 0.016), "rubber_mat", bevel=0.004),
-        H.box("MatBorderN", (0.0, 0.405, 0.007), (1.50, 0.04, 0.012), "rubber", bevel=0.004),
-        H.box("MatBorderS", (0.0, -0.405, 0.007), (1.50, 0.04, 0.012), "rubber", bevel=0.004),
-        H.box("MatBorderW", (-0.735, 0.0, 0.007), (0.04, 0.84, 0.012), "rubber", bevel=0.004),
-        H.box("MatBorderE", (0.735, 0.0, 0.007), (0.04, 0.84, 0.012), "rubber", bevel=0.004),
+        H.box("MatCore", (0.0, 0.0, 0.008), (1.44, 0.78, 0.014), "rubber_mat", bevel=0.004, seg=2),
+        H.box("MatBorderN", (0.0, 0.405, 0.007), (1.50, 0.042, 0.012), "rubber", bevel=0.005, seg=2),
+        H.box("MatBorderS", (0.0, -0.405, 0.007), (1.50, 0.042, 0.012), "rubber", bevel=0.005, seg=2),
+        H.box("MatBorderW", (-0.735, 0.0, 0.007), (0.042, 0.84, 0.012), "rubber", bevel=0.005, seg=2),
+        H.box("MatBorderE", (0.735, 0.0, 0.007), (0.042, 0.84, 0.012), "rubber", bevel=0.005, seg=2),
     ]
+    # 3D raised wiper grid ribs + recessed drainage channels (catches wet glancing rain specular!)
+    for ri in range(11):
+        ry = -0.34 + ri * 0.068
+        mat.append(H.box(f"MatRibH_{ri}", (0.0, ry, 0.0165), (1.38, 0.014, 0.005), "rubber", bevel=0.0015))
+    for ci in range(9):
+        cx = -0.60 + ci * 0.15
+        mat.append(H.box(f"MatRibV_{ci}", (cx, 0.0, 0.0160), (0.014, 0.72, 0.004), "rubber", bevel=0.0012))
+    # Brass hospital brass edge trim bar along threshold entry side (+Y) with 5 flush screws
+    mat.append(H.box("MatBrassTrim", (0.0, 0.422, 0.008), (1.46, 0.012, 0.010), "brass", bevel=0.002))
+    for sx in (-0.64, -0.32, 0.0, 0.32, 0.64):
+        mat.append(H.cyl(f"MatTrimScr_{sx:+.2f}", (sx, 0.422, 0.012), (sx, 0.422, 0.0145), 0.0045, "brass", seg=8))
 
-    # Part B: Brushed stainless hospital umbrella stand + 2 folded wet rain umbrellas leaning inside
+    # Part B: Brushed stainless hospital umbrella stand + removable drip tray + divider grid + 3 folded wet rain umbrellas
     stand = []
     stand.append(H.lathe("UmbrellaCan", [
-        (0.0, 0.0), (0.145, 0.0), (0.145, 0.025), (0.132, 0.03),
-        (0.136, 0.52), (0.148, 0.535), (0.132, 0.545), (0.125, 0.51),
+        (0.0, 0.0), (0.148, 0.0), (0.148, 0.025), (0.132, 0.03),
+        (0.136, 0.52), (0.150, 0.535), (0.132, 0.548), (0.125, 0.51),
         (0.122, 0.035), (0.0, 0.035)
-    ], (0.0, 0.0, 0.0), "steel", seg=24))
-    stand.append(H.cyl("UmbrellaBand", (0.0, 0.0, 0.08), (0.0, 0.0, 0.11), 0.139, "rubber", seg=24))
-    # Two folded wet umbrellas with curved J-handles leaning naturally inside cylinder
-    for idx, (ox, oy, tx, ty, hcol) in enumerate((
-        (-0.035, 0.02, 0.055, -0.04, "cloth_navy"),
-        (0.042, -0.03, -0.045, 0.05, "cloth_maroon"),
+    ], (0.0, 0.0, 0.0), "steel", seg=32))
+    # Top & bottom rubber bumper rings + recessed internal stainless divider cross-bars + side grab handles
+    for bz in (0.075, 0.485):
+        stand.append(H.cyl(f"UmbrellaBand_{bz:.3f}", (0.0, 0.0, bz), (0.0, 0.0, bz + 0.024), 0.141, "rubber", seg=32))
+    stand.append(H.cyl("UmbrellaDripTray", (0.0, 0.0, 0.036), (0.0, 0.0, 0.056), 0.120, "steel_dark", seg=24))
+    stand.append(H.box("UmbrellaDivX", (0.0, 0.0, 0.515), (0.246, 0.008, 0.016), "steel", bevel=0.002))
+    stand.append(H.box("UmbrellaDivY", (0.0, 0.0, 0.515), (0.008, 0.246, 0.016), "steel", bevel=0.002))
+    for sx in (-1, 1):
+        stand.append(H.pipe(f"CanHandle_{sx:+d}", [
+            (sx * 0.135, -0.042, 0.42), (sx * 0.168, -0.042, 0.42),
+            (sx * 0.168, 0.042, 0.42), (sx * 0.135, 0.042, 0.42)
+        ], 0.0065, "steel", res=4))
+        for hy in (-0.042, 0.042):
+            stand.append(H.cyl(f"CanHandleRiv_{sx:+d}_{hy:+.3f}", (sx * 0.132, hy, 0.42), (sx * 0.142, hy, 0.42), 0.010, "brass", seg=10))
+    # Three folded wet umbrellas with fabric pleats, tie-strap bands, brass tip ferrules & curved wood J-handles
+    for idx, (ox, oy, tx, ty, hcol, top_z) in enumerate((
+        (-0.045, 0.032, 0.052, -0.040, "cloth_navy", 0.69),
+        (0.048, -0.034, -0.044, 0.052, "cloth_maroon", 0.66),
+        (-0.015, -0.046, 0.020, 0.038, "plastic_black", 0.61),
     )):
-        stand.append(H.cyl(f"UmbFold_{idx}", (ox, oy, 0.04), (tx, ty, 0.68), 0.028, hcol, seg=10, r2=0.016))
-        stand.append(H.cyl(f"UmbShaft_{idx}", (tx, ty, 0.66), (tx * 1.15, ty * 1.15, 0.78), 0.006, "steel", seg=8))
+        stand.append(H.cyl(f"UmbFold_{idx}", (ox, oy, 0.05), (tx, ty, top_z), 0.030, hcol, seg=14, r2=0.017))
+        # Mid-canopy wrap tie strap + brass snap button
+        mx, my, mz = (ox + tx) * 0.5, (oy + ty) * 0.5, (0.05 + top_z) * 0.5
+        stand.append(H.cyl(f"UmbStrap_{idx}", (mx, my, mz - 0.014), (mx, my, mz + 0.014), 0.027, hcol, seg=14))
+        stand.append(H.cyl(f"UmbCollar_{idx}", (tx, ty, top_z - 0.012), (tx, ty, top_z + 0.016), 0.018, "brass", seg=12))
+        stand.append(H.cyl(f"UmbShaft_{idx}", (tx, ty, top_z), (tx * 1.16, ty * 1.16, top_z + 0.11), 0.006, "steel", seg=10))
         stand.append(H.pipe(f"UmbHook_{idx}", [
-            (tx * 1.15, ty * 1.15, 0.77), (tx * 1.25, ty * 1.25, 0.83),
-            (tx * 1.25 + 0.045, ty * 1.25, 0.84), (tx * 1.25 + 0.065, ty * 1.25, 0.79)
-        ], 0.010, "wood", res=4))
+            (tx * 1.16, ty * 1.16, top_z + 0.10), (tx * 1.25, ty * 1.25, top_z + 0.16),
+            (tx * 1.25 + 0.045, ty * 1.25, top_z + 0.175), (tx * 1.25 + 0.068, ty * 1.25, top_z + 0.125)
+        ], 0.0105, "wood", res=5))
 
     return {"EntryMat": mat, "UmbrellaStand": stand}
 

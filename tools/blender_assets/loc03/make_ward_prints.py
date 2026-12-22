@@ -222,6 +222,19 @@ def make_med_labels():
     img.save(OUT / "med_labels.png")
 
 
+def make_bed_plate_03():
+    """Dedicated enameled hospital footboard number plate for Bed 3 (GIƯỜNG 03)."""
+    W, H = 512, 200
+    img = Image.new("RGB", (W, H), (28, 72, 58))
+    d = ImageDraw.Draw(img)
+    d.rectangle([8, 8, W - 8, H - 8], fill=(28, 72, 58), outline=(228, 224, 210), width=6)
+    d.rectangle([18, 18, W - 18, H - 18], outline=(160, 178, 165), width=2)
+    fg = (240, 238, 226)
+    d.text((88, 34), "GIƯỜNG 03", fill=fg, font=load_font(62, bold=True))
+    d.text((76, 118), "PHÒNG 101 · KHOA NỘI", fill=fg, font=load_font(28, bold=True))
+    img.save(OUT / "bed_plate_03.png")
+
+
 def make_thermos_band():
     """Non-branded classic Vietnamese vintage crimson & cream tin vacuum thermos body graphic."""
     W, H = 512, 512
@@ -273,6 +286,7 @@ def main():
     )
     make_saline_label()
     make_med_labels()
+    make_bed_plate_03()
     make_thermos_band()
     print(f"Generated LOC03 archival prints in {OUT}")
 

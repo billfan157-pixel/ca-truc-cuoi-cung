@@ -27,7 +27,13 @@ namespace CTCC
         private float stormFlashStart = -99f;
         private float pendingThunderAt = -1f;
         private Vector3 pendingThunderOrigin;
+        private float smoothedFanSpeed = 1f;
+        private Vector3 lastClothCamPos;
+        private bool hasClothCamPos;
+        private float clothPlayerSpeed;
         private static readonly int IdStormLightning = Shader.PropertyToID("_CTCCStormLightning");
+        private static readonly int IdClothPlayerPos = Shader.PropertyToID("_CtccPlayerClothPos");
+        private static readonly int IdClothReduced = Shader.PropertyToID("_CtccClothReduced");
 
         internal float EffectiveFanSpeed =>
             anchorFanSpeedOverride.HasValue
@@ -198,13 +204,35 @@ namespace CTCC
         private void Update()
         {
             float t = Time.unscaledTime;
-            float fanSpeed = EffectiveFanSpeed;
+            float dt = Mathf.Min(Time.unscaledDeltaTime, 0.05f);
+            float targetFanSpeed = reportLayer ? EffectiveFanSpeed : 0f;
+            // DEC-WORLD-20 P2-8: Physical inertial ceiling-fan spin-up / spin-down lag + subtle rotor weight
+            smoothedFanSpeed = reducedMotion
+                ? targetFanSpeed
+                : Mathf.MoveTowards(smoothedFanSpeed, targetFanSpeed, dt * (targetFanSpeed > smoothedFanSpeed ? 0.62f : 0.42f));
             for (int i = dynamicBlades.Count - 1; i >= 0; i--)
             {
                 var blade = dynamicBlades[i];
                 if (blade == null) { dynamicBlades.RemoveAt(i); continue; }
-                if (reportLayer && blade.gameObject.activeInHierarchy && !reducedMotion && fanSpeed > 0.01f)
-                    blade.Rotate(Vector3.up, Time.unscaledDeltaTime * (119 + i * 11) * fanSpeed, Space.World);
+                if (blade.gameObject.activeInHierarchy && !reducedMotion && smoothedFanSpeed > 0.01f)
+                    blade.Rotate(Vector3.up, dt * (119 + i * 11) * smoothedFanSpeed, Space.World);
+            }
+
+            // Broadcast zero-alloc player shoulder position + speed to GPU soft-cloth shaders (HospitalCurtain & HospitalTulle)
+            Shader.SetGlobalFloat(IdClothReduced, reducedMotion ? 1f : 0f);
+            var cam = Camera.main;
+            if (!reducedMotion && cam != null)
+            {
+                Vector3 p = cam.transform.position - Vector3.up * 0.45f;
+                float instSpeed = hasClothCamPos && dt > 0.0005f ? Vector3.Distance(p, lastClothCamPos) / dt : 0f;
+                clothPlayerSpeed = Mathf.Lerp(clothPlayerSpeed, Mathf.Clamp(instSpeed, 0f, 4.5f), 1f - Mathf.Exp(-10f * dt));
+                lastClothCamPos = p;
+                hasClothCamPos = true;
+                Shader.SetGlobalVector(IdClothPlayerPos, new Vector4(p.x, p.y, p.z, clothPlayerSpeed));
+            }
+            else
+            {
+                Shader.SetGlobalVector(IdClothPlayerPos, new Vector4(0f, -999f, 0f, 0f));
             }
 
             ApplyTubeIntensitiesNow();

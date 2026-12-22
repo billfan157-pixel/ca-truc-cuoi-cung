@@ -431,9 +431,10 @@ namespace CTCC
             foreach (var (l, en) in rig.disabledDirLights) if (l != null) l.enabled = en;
             foreach (var (p, en) in rig.particles) if (p != null) p.enabled = en;
             if (rig.horizonRing != null) rig.horizonRing.SetActive(rig.prevHorizonActive);
-            if (rig.neutralEnvCube != null) Destroy(rig.neutralEnvCube);
-            if (rig.sunObj != null) Destroy(rig.sunObj);
-            if (rig.fillObj != null) Destroy(rig.fillObj);
+            RenderSettings.customReflectionTexture = null;
+            if (rig.neutralEnvCube != null) { Destroy(rig.neutralEnvCube); rig.neutralEnvCube = null; }
+            if (rig.sunObj != null) { Destroy(rig.sunObj); rig.sunObj = null; }
+            if (rig.fillObj != null) { Destroy(rig.fillObj); rig.fillObj = null; }
         }
 
         private void PresentLoc02Layer(Reality layer, bool fullHospital = false)

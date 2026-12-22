@@ -12,6 +12,7 @@ from mathutils import Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import common as C
+import aaa_detail_lib as AD
 
 
 def build_ward_door_frame():
@@ -258,36 +259,74 @@ def build_handrail_bay():
     # Stretcher crash bumper strip at Z=0.72 m
     objs.append(C.make_box("CrashStrip", (0.032, 0, 0.72), (0.034, length + 0.06, 0.11), "WoodDoor", bevel=0.007))
     objs.append(C.make_box("RubberBumper", (0.050, 0, 0.72), (0.010, length + 0.04, 0.052), "Rubber", bevel=0.003))
-    # 4 Cast metal wall brackets supporting handrail
+    # 4 Cast metal wall brackets supporting handrail w/ rubber standoff gaskets & slotted hex bolts
+    k_ad = AD.Kit("common")
     for k in range(4):
         by = -1.45 + k * 0.966
-        objs.append(C.make_box(f"WallFlange_{k}", (0.006, by, 0.83), (0.012, 0.045, 0.075), "Steel", bevel=0.002))
+        objs.append(C.make_box(f"WallFlangeGasket_{k}", (0.002, by, 0.83), (0.004, 0.052, 0.082), "Rubber", bevel=0.001))
+        objs.append(C.make_box(f"WallFlange_{k}", (0.008, by, 0.83), (0.012, 0.045, 0.075), "Steel", bevel=0.002))
+        for dz in (-0.024, 0.024):
+            AD.screw(k_ad, objs, f"FlangeScr_{k}_{dz:+.3f}", (0.014, by, 0.83 + dz), (1, 0, 0), mat="Steel", r=0.0042, h=0.002, slot_mat="Black", seg=8)
         objs.append(C.make_pipe(f"BracketArm_{k}", [(0.01, by, 0.83), (0.072, by, 0.83), (0.072, by, 0.865)], 0.008, "Steel", bevel_res=3))
+        objs.append(C.make_box(f"RailSaddle_{k}", (0.072, by, 0.862), (0.026, 0.048, 0.008), "Steel", bevel=0.0015))
+    # Expansion-joint shadow collars & bumper anchor screws
+    for ky in (-0.95, 0.95):
+        objs.append(C.make_cylinder(f"RailCollar_{ky:+.2f}", (0.072, ky - 0.010, 0.88), (0.072, ky + 0.010, 0.88), 0.024, "Brass", segments=16))
+        for sz in (0.682, 0.758):
+            AD.screw(k_ad, objs, f"CrashScr_{ky:+.2f}_{sz:.3f}", (0.049, ky, sz), (1, 0, 0), mat="Steel", r=0.0038, h=0.0018, slot_mat="Black", seg=8)
     return objs
 
 
 def build_fluorescent_fixture():
     """Authentic 1.24 m Vietnamese dual T8 enameled steel fluorescent batten fixture (máng đèn 1m2).
-    Origin at ceiling mount center (0,0,0), hangs downward (-Z). Tube length along Y!"""
+    Origin at ceiling mount center (0,0,0), hangs downward (-Z). Tube length along Y!
+    DEC-WORLD-20 AAA close-up upgrade (>=3.5k tris): ballast hatch screws, ceiling escutcheons,
+    glands, louver heat slots, starter collar, wire clips & rotary tombstone pins."""
+    k_ad = AD.Kit("common")
     objs = []
-    # Trapezoidal sheet-metal ballast trough housing
-    objs.append(C.make_box("BallastBase", (0, 0, -0.024), (0.145, 1.25, 0.048), "Ceramic", bevel=0.006))
-    # Flared white reflector wings
+    # Trapezoidal sheet-metal ballast trough housing + recessed inspection cover seam + slotted screws
+    objs.append(C.make_box("BallastBase", (0, 0, -0.024), (0.145, 1.25, 0.048), "Ceramic", bevel=0.006, segments=2))
+    objs.append(C.make_box("BallastHatch", (0, 0, -0.049), (0.118, 0.98, 0.008), "Ceramic", bevel=0.002))
+    for hy in (-0.44, 0.0, 0.44):
+        for hx in (-0.048, 0.048):
+            AD.screw(k_ad, objs, f"BallastScr_{hy:+.2f}_{hx:+.3f}", (hx, hy, -0.053), (0, 0, -1), mat="Steel", r=0.0038, h=0.0016, slot_mat="Black", seg=8)
+    # Side cooling louver slots along ballast trough + galvanized ceiling escutcheons & locknuts
+    for sx in (-1, 1):
+        for ly in (-0.36, -0.32, -0.28, 0.28, 0.32, 0.36):
+            objs.append(C.make_box(f"BallastVent_{sx}_{ly:+.2f}", (sx * 0.074, ly, -0.024), (0.005, 0.016, 0.022), "Black", bevel=0.001))
+    for cy in (-0.42, 0.42):
+        objs.append(C.make_cylinder(f"CeilFlange_{cy:+.2f}", (0, cy, -0.003), (0, cy, 0.010), 0.032, "Steel", segments=16))
+        objs.append(C.make_cylinder(f"MountNut_{cy:+.2f}", (0, cy, -0.014), (0, cy, -0.001), 0.012, "Brass", segments=6))
+        for ax in (-0.022, 0.022):
+            AD.screw(k_ad, objs, f"CeilBolt_{cy:+.2f}_{ax:+.3f}", (ax, cy, -0.004), (0, 0, -1), mat="Steel", r=0.0035, h=0.0016, slot_mat="Black", seg=8)
+    # Power cable entry brass gland
+    objs.append(C.make_cylinder("PowerGland", (0.0, 0.0, -0.006), (0.0, 0.0, 0.016), 0.014, "Brass", segments=10))
+    # Flared white reflector wings + folded edge stiffening ribs & spring clips
     for s in (-1, 1):
         objs.append(C.make_box(f"ReflectorWing_{s}", (s * 0.095, 0, -0.054), (0.078, 1.25, 0.007), "Ceramic",
                                bevel=0.002, rot=(0, s * math.radians(24), 0)))
-    # End caps + rotary G13 tombstone lamp holders
+        objs.append(C.make_box(f"ReflectorLip_{s}", (s * 0.130, 0, -0.071), (0.009, 1.25, 0.012), "Ceramic", bevel=0.002))
+        for clip_y in (-0.34, 0.34):
+            objs.append(C.make_box(f"WingClip_{s}_{clip_y:+.2f}", (s * 0.072, clip_y, -0.044), (0.022, 0.018, 0.016), "Steel", bevel=0.002))
+    # End caps w/ corner screws + rotary G13 tombstone lamp holders
     for sy in (-1, 1):
-        objs.append(C.make_box(f"EndCap_{sy}", (0, sy * 0.625, -0.044), (0.195, 0.014, 0.072), "Ceramic", bevel=0.003))
+        objs.append(C.make_box(f"EndCap_{sy}", (0, sy * 0.625, -0.044), (0.195, 0.014, 0.072), "Ceramic", bevel=0.003, segments=2))
+        for ex in (-0.078, 0.078):
+            AD.screw(k_ad, objs, f"EndCapScr_{sy}_{ex:+.3f}", (ex, sy * 0.632, -0.036), (0, sy, 0), mat="Steel", r=0.0038, h=0.0018, slot_mat="Black", seg=8)
         for sx in (-0.048, 0.048):
             objs.append(C.make_box(f"Tombstone_{sy}_{sx:.2f}", (sx, sy * 0.605, -0.072), (0.026, 0.022, 0.048), "PlasticIvory", bevel=0.003))
-    # Cylindrical fluorescent starter can (tắc te) sticking out side
-    objs.append(C.make_cylinder("StarterCan", (0.074, 0.42, -0.035), (0.096, 0.42, -0.035), 0.010, "PlasticIvory", segments=14))
-    # Twin T8 glass tubes (Ø26 mm, 1.19 m long) with aluminum end collars
+            objs.append(C.make_cylinder(f"TombRotor_{sy}_{sx:.2f}", (sx, sy * 0.594, -0.082), (sx, sy * 0.616, -0.082), 0.011, "Black", segments=12))
+    # Cylindrical fluorescent starter can (tắc te) w/ socket collar & spec label plate
+    objs.append(C.make_cylinder("StarterSocket", (0.068, 0.42, -0.035), (0.078, 0.42, -0.035), 0.013, "Black", segments=14))
+    objs.append(C.make_cylinder("StarterCan", (0.076, 0.42, -0.035), (0.098, 0.42, -0.035), 0.010, "PlasticIvory", segments=16))
+    objs.append(C.make_box("SpecLabel", (0.0, -0.18, -0.054), (0.055, 0.14, 0.002), "Paper", bevel=0.0))
+    # Twin T8 glass tubes (Ø26 mm, 1.19 m long) with aluminum end collars & bi-pin contacts
     for i, sx in enumerate((-0.048, 0.048)):
-        objs.append(C.make_cylinder(f"T8Tube_{i}", (sx, -0.585, -0.082), (sx, 0.585, -0.082), 0.0135, "DeadTube", segments=18))
+        objs.append(C.make_cylinder(f"T8Tube_{i}", (sx, -0.585, -0.082), (sx, 0.585, -0.082), 0.0135, "DeadTube", segments=22))
         for sy in (-1, 1):
-            objs.append(C.make_cylinder(f"TubeCollar_{i}_{sy}", (sx, sy * 0.585, -0.082), (sx, sy * 0.600, -0.082), 0.0142, "Steel", segments=16))
+            objs.append(C.make_cylinder(f"TubeCollar_{i}_{sy}", (sx, sy * 0.585, -0.082), (sx, sy * 0.600, -0.082), 0.0145, "Steel", segments=18))
+            for pz in (-0.006, 0.006):
+                objs.append(C.make_cylinder(f"TubePin_{i}_{sy}_{pz:+.3f}", (sx, sy * 0.598, -0.082 + pz), (sx, sy * 0.606, -0.082 + pz), 0.0018, "Brass", segments=6))
     return objs
 
 
@@ -419,12 +458,56 @@ def build_curtain_assembly():
 
 
 def build_enamel_sign_plate():
-    """Reusable beveled sheet-metal room plaque backing (1.0 x 0.38 m unit template scaled per sign) with 4 screw heads."""
+    """Reusable beveled sheet-metal room plaque backing (1.0 x 0.38 m unit template scaled per sign).
+    Upgraded with folded sheet-metal hem, embossed perimeter bead, corner rivets, slotted mounting screws
+    and rear stiffening hat-channels/keyhole stand-offs. Front details stay behind y=-0.0058 so the
+    flat printed sign quad placed at +4 mm never z-fights or gets covered."""
+    k = AD.Kit("common")
     objs = []
-    objs.append(C.make_box("EnamelBacking", (0, 0.006, 0), (1.0, 0.012, 0.38), "MetalOld", bevel=0.004))
+    # main sheet backing + rolled rear hem along top/bottom + side folded flanges
+    objs.append(k.box("EnamelBacking", (0, 0.006, 0), (1.0, 0.010, 0.38), "MetalOld", bevel=0.003, seg=2))
+    for sz in (-1, 1):
+        objs.append(k.box(f"EnamelFoldHem_{sz:+d}", (0, 0.0115, sz * 0.183), (1.0, 0.007, 0.014),
+                          "MetalOld", bevel=0.002, seg=1))
+        objs.append(k.box(f"EnamelRimBead_{sz:+d}", (0, 0.0, sz * 0.1865), (0.996, 0.006, 0.007),
+                          "MetalOld", bevel=0.002, seg=1))
+    for sx in (-1, 1):
+        objs.append(k.box(f"EnamelSideFlange_{sx:+d}", (sx * 0.495, 0.010, 0), (0.010, 0.008, 0.366),
+                          "MetalOld", bevel=0.002, seg=1))
+    # subtle embossed perimeter pinstripe on the face (sits behind print quad)
+    AD.rect_ring(k, objs, "EnamelFaceBead", 0.0, -0.0012, 0.0, 0.992, 0.372, 0.010, 0.004,
+                 "MetalOld", bevel=0.0012, seg=1, side="Y")
+    # small corner accent rivets + mid-rail stiffening studs just outside the 0.96-scaled print border
+    for sx in (-1, 1):
+        for sz in (-1, 1):
+            AD.rivet(k, objs, f"EnamelCornerRivet_{sx:+d}{sz:+d}", (sx * 0.490, -0.0008, sz * 0.180),
+                     (0, -1, 0), mat="Brass", r=0.0032, h=0.0032, seg=10)
+    for mx in (-0.30, -0.15, 0.0, 0.15, 0.30):
+        for sz in (-1, 1):
+            AD.rivet(k, objs, f"EnamelEdgeRivet_{mx:+.2f}_{sz:+d}", (mx, -0.0008, sz * 0.184),
+                     (0, -1, 0), mat="Brass", r=0.0028, h=0.0024, seg=8)
+    # four original mounting screws upgraded to slotted brass heads + grommet washers
     for sx in (-0.455, 0.455):
         for sz in (-0.145, 0.145):
-            objs.append(C.make_cylinder(f"MountScrew_{sx:.2f}_{sz:.2f}", (sx, -0.001, sz), (sx, -0.006, sz), 0.009, "Brass", segments=10))
+            objs.append(k.cyl(f"MountWasher_{sx:.2f}_{sz:.2f}", (sx, 0.0, sz), (sx, -0.0018, sz), 0.012, "MetalOld", seg=14))
+            AD.screw(k, objs, f"MountScrew_{sx:.2f}_{sz:.2f}", (sx, -0.0018, sz), (0, -1, 0),
+                     mat="Brass", r=0.0085, h=0.003, slot_mat="MetalOld", seg=12)
+    # rear stiffening hat-channels and keyhole stand-off brackets (visible in wall shadow gap)
+    for hx in (-0.30, 0.0, 0.30):
+        objs.append(k.box(f"RearStiffener_{hx:+.2f}", (hx, 0.013, 0), (0.032, 0.008, 0.30),
+                          "MetalOld", bevel=0.002, seg=2))
+        objs.append(k.box(f"RearStiffenerFlange_{hx:+.2f}", (hx, 0.017, 0), (0.056, 0.004, 0.30),
+                          "MetalOld", bevel=0.0015, seg=2))
+        for kz in (-0.12, 0.12):
+            AD.rivet(k, objs, f"RearHatRiv_{hx:+.2f}_{kz:+.2f}", (hx, 0.019, kz), (0, 1, 0), mat="Brass", r=0.0035, h=0.0018, seg=8)
+    for kx in (-0.42, 0.42):
+        for kz in (-0.11, 0.11):
+            objs.append(k.box(f"RearKeyTab_{kx:+.2f}_{kz:+.2f}", (kx, 0.0125, kz), (0.046, 0.006, 0.034),
+                              "MetalOld", bevel=0.002, seg=2))
+            objs.append(k.cyl(f"RearStandOff_{kx:+.2f}_{kz:+.2f}", (kx, 0.011, kz + 0.002),
+                              (kx, 0.017, kz + 0.002), 0.008, "MetalOld", seg=12))
+            AD.screw(k, objs, f"RearTabScr_{kx:+.2f}_{kz:+.2f}", (kx, 0.0175, kz), (0, 1, 0),
+                     mat="Brass", r=0.0045, h=0.0016, slot_mat="MetalOld", seg=10)
     return objs
 
 
@@ -441,7 +524,8 @@ def run_all():
     C.export_asset("CTCC_ENV_WallOutlet", build_wall_outlet, make_lods=False, render=True, cam_dir=(0.8, -1.9, 0.5))
     C.export_asset("CTCC_ENV_ConduitRun", build_conduit_junction_run, make_lods=True, render=False)
     C.export_asset("CTCC_ENV_CurtainAssembly", build_curtain_assembly, make_lods=False, render=True, cam_dir=(1.0, -2.1, 0.3), separate_parts=True)
-    C.export_asset("CTCC_ENV_EnamelSignPlate", build_enamel_sign_plate, make_lods=False, render=False)
+    C.export_asset("CTCC_ENV_EnamelSignPlate", build_enamel_sign_plate, make_lods=False, render=False,
+                   material_order=("MetalOld", "Brass"))
 
 
 if __name__ == "__main__":

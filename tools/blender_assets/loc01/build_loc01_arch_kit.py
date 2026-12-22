@@ -326,18 +326,31 @@ def build_entry_canopy():
         objs.append(H.cyl(f"SignBrace_{sx:+.2f}", (sx, -2.88, 3.74), (sx, -2.35, 3.22), 0.018, "ext_iron_wrought", seg=8))
 
     # 4. Integrated Galvanized Rainwater Gutter, Collector Hopper & Downspout hugging East Column (+X = +2.12, y = -2.42)
-    # Rear gutter along East parapet lip + collector hopper box + vertical galvanized downpipe + 3 wall collars + splash block!
+    # Rear gutter along East parapet lip + standing lips + hanging straps + collector hopper + downpipe + split collars + splash block!
     objs.append(H.box("GutterEast", (2.46, -1.52, 3.06), (0.11, 3.06, 0.09), "ext_galv_zinc", bevel=0.005))
+    for gx in (2.408, 2.514):
+        objs.append(H.box(f"GutterStandingLip_{gx:.3f}", (gx, -1.52, 3.110), (0.012, 3.04, 0.021), "ext_galv_zinc", bevel=0.004, seg=2))
+    for gy in (-2.86, -2.27, -1.61, -0.92, -0.23):
+        objs.append(H.box(f"GutterHangStrap_{gy:+.2f}", (2.455, gy, 3.102), (0.122, 0.028, 0.008), "ext_galv_zinc", bevel=0.002))
+        objs.append(H.cyl(f"GutterStrapWash_{gy:+.2f}", (2.486, gy, 3.106), (2.486, gy, 3.109), 0.0085, "steel", seg=14))
+        objs.append(H.cyl(f"GutterStrapBolt_{gy:+.2f}", (2.486, gy, 3.109), (2.486, gy, 3.115), 0.006, "steel", seg=6))
     objs.append(H.box("RainHopper", (2.34, -2.62, 2.94), (0.20, 0.20, 0.22), "ext_galv_zinc", bevel=0.006))
     objs.append(H.pipe("DownspoutPipe", [
         (2.34, -2.62, 2.86),
         (2.26, -2.58, 2.66),
         (2.22, -2.58, 0.34),
         (2.34, -2.68, 0.14),
-    ], 0.040, "ext_galv_zinc", res=5))
+    ], 0.040, "ext_galv_zinc", res=6))
     for cz in (0.65, 1.48, 2.34):
-        objs.append(H.cyl(f"PipeCollar_{cz:.2f}", (2.22, -2.58, cz), (2.22, -2.58, cz + 0.032), 0.048, "ext_iron_wrought", seg=12))
+        objs.append(H.cyl(f"PipeCollar_{cz:.2f}", (2.22, -2.58, cz), (2.22, -2.58, cz + 0.032), 0.048, "ext_iron_wrought", seg=16))
         objs.append(H.box(f"PipeStrap_{cz:.2f}", (2.17, -2.50, cz + 0.016), (0.10, 0.16, 0.032), "ext_iron_wrought", bevel=0.003))
+    # Split folded keeper collars & hex bolts over downpipe (integrated from 02_Canopy hero-closeup)
+    for scz in (0.57, 1.39, 2.24):
+        collar_pts = [(2.22 + 0.047 * math.cos(t * math.pi / 16.0), -2.58 + 0.047 * math.sin(t * math.pi / 16.0), scz) for t in range(33)]
+        objs.append(H.pipe(f"SplitPipeCollar_{scz:.2f}", collar_pts, 0.0058, "ext_galv_zinc", res=4))
+        objs.append(H.box(f"SplitCollarTab_{scz:.2f}", (2.27, -2.58, scz), (0.033, 0.025, 0.009), "ext_galv_zinc", bevel=0.002))
+        objs.append(H.cyl(f"SplitCollarWash_{scz:.2f}", (2.28, -2.58, scz + 0.004), (2.28, -2.58, scz + 0.006), 0.007, "steel", seg=12))
+        objs.append(H.cyl(f"SplitCollarBolt_{scz:.2f}", (2.28, -2.58, scz + 0.006), (2.28, -2.58, scz + 0.011), 0.005, "steel", seg=6))
     # Concrete rain splash block under downspout shoe
     objs.append(H.box("RainSplashBlock", (2.42, -2.76, 0.035), (0.34, 0.44, 0.07), "ext_concrete_washed", bevel=0.008))
 
@@ -378,6 +391,20 @@ def build_gate_arch_and_pillars():
         objs.append(H.box(f"GateFoot_{side}", (px, 0.0, 0.05), (0.56, 0.52, 0.10), "ext_concrete_washed", bevel=0.008))
         objs.append(H.box(f"GateBrickBase_{side}", (px, 0.0, 0.29), (0.50, 0.46, 0.40), "ext_brick_1987", bevel=0.006))
         objs.append(H.box(f"GateBaseCap_{side}", (px, 0.0, 0.515), (0.54, 0.50, 0.065), "ext_concrete_washed", bevel=0.008))
+        # Retrofitted bent-steel wheel corner protector seated below concrete cap over exposed inner-south pier edge (01_Gate hero-closeup)
+        sgn_x = -1.0 if side == "W" else 1.0
+        objs.append(H.box(f"WheelGuardRet_{side}", (px - sgn_x * 0.210, -0.233, 0.26), (0.055, 0.012, 0.355), "ext_iron_wrought", bevel=0.003, seg=2))
+        objs.append(H.box(f"WheelGuardLeg_{side}", (px - sgn_x * 0.239, -0.205, 0.26), (0.012, 0.067, 0.355), "ext_iron_wrought", bevel=0.003, seg=2))
+        for bz in (0.125, 0.260, 0.401):
+            objs.append(H.cyl(f"WheelGuardWash_{side}_{bz:.3f}", (px - sgn_x * 0.209, -0.239, bz), (px - sgn_x * 0.209, -0.242, bz), 0.0085, "steel", seg=14))
+            objs.append(H.cyl(f"WheelGuardBolt_{side}_{bz:.3f}", (px - sgn_x * 0.209, -0.242, bz), (px - sgn_x * 0.209, -0.247, bz), 0.006, "steel", seg=6))
+        if side == "W":
+            for lz_p in (0.62, 2.30):
+                objs.append(H.box(f"GateLatchBacking_{lz_p:.2f}", (-1.187, 0.035, lz_p), (0.028, 0.105, 0.129), "ext_iron_wrought", bevel=0.004, seg=2))
+                for ly_b in (0.006, 0.063):
+                    for dz_b in (-0.043, 0.043):
+                        objs.append(H.cyl(f"GateLatchWash_{lz_p:.2f}_{ly_b:.3f}_{dz_b:+.3f}", (-1.173, ly_b, lz_p + dz_b), (-1.170, ly_b, lz_p + dz_b), 0.0072, "ext_iron_wrought", seg=12))
+                        objs.append(H.cyl(f"GateLatchBolt_{lz_p:.2f}_{ly_b:.3f}_{dz_b:+.3f}", (-1.170, ly_b, lz_p + dz_b), (-1.165, ly_b, lz_p + dz_b), 0.0052, "ext_iron_wrought", seg=6))
 
         # Main Ochre-Stucco Masonry Pier Shaft (0.46 x 0.44m -> exact y in [-0.22..+0.22], inner edge ±1.20!)
         objs.append(H.box(f"GatePier_{side}", (px, 0.0, 1.70), (0.46, 0.44, 2.32), "ext_ochre_stucco", bevel=0.010))

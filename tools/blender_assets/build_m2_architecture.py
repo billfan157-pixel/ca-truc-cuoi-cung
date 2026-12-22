@@ -141,22 +141,36 @@ def build_gatehouse():
 
 
 def build_courtyard_fence_bay():
-    """Modular 4.0m Vietnamese hospital perimeter fence bay: brick plinth (0.94m) + iron spear railings (2.28m) + masonry pier (2.46m).
-    Harmonizes naturally below the 2.88m institutional LOC01 gate pillars without dwarfing the side gate."""
+    """Modular 4.0m Vietnamese hospital perimeter fence bay: stepped brick plinth (0.94m) + plastered pier w/ drip cap
+    + wrought-iron spear railings w/ forged collars, ornamental double top-rail frieze & anchor baseplates (2.46m)."""
     objs = []
-    # Masonry pier at X = -2.0 m
-    objs.append(C.make_box("FencePier", (-2.0, 0, 1.19), (0.38, 0.38, 2.38), "ExteriorFacade", bevel=0.015, uv_scale=1.5))
-    objs.append(C.make_box("FencePierCap", (-2.0, 0, 2.43), (0.46, 0.46, 0.10), "BaseTrim", bevel=0.010))
-    # Brick lower wall spanning [-1.84, +2.0]
-    objs.append(C.make_box("FenceBrickWall", (0.08, 0, 0.47), (3.86, 0.24, 0.94), "WeatheredBrick", bevel=0.010, uv_scale=1.2))
-    objs.append(C.make_box("FenceCoping", (0.08, 0, 0.97), (3.90, 0.30, 0.075), "BaseTrim", bevel=0.008))
-    # Horizontal iron fence rails + 23 vertical iron spear pickets
-    for rz in (1.16, 2.02):
-        objs.append(C.make_box(f"IronRail_{rz:.2f}", (0.08, 0, rz), (3.84, 0.038, 0.038), "MetalOld", bevel=0.004))
+    # Masonry pier at X = -2.0 m with stepped concrete base plinth, recessed plaster face trim & pyramid drip cap
+    objs.append(C.make_box("FencePierBase", (-2.0, 0, 0.16), (0.44, 0.44, 0.32), "BaseTrim", bevel=0.012, uv_scale=1.2))
+    objs.append(C.make_box("FencePier", (-2.0, 0, 1.24), (0.38, 0.38, 2.26), "ExteriorFacade", bevel=0.015, uv_scale=1.5))
+    objs.append(C.make_box("FencePierNeck", (-2.0, 0, 2.34), (0.42, 0.42, 0.07), "BaseTrim", bevel=0.008))
+    objs.append(C.make_box("FencePierCap", (-2.0, 0, 2.43), (0.48, 0.48, 0.10), "BaseTrim", bevel=0.012))
+    objs.append(C.make_box("FencePierFinial", (-2.0, 0, 2.51), (0.32, 0.32, 0.06), "BaseTrim", bevel=0.010))
+    # Brick lower wall spanning [-1.84, +2.0] with mortar toe-plinth & beveled concrete coping drip edge
+    objs.append(C.make_box("FenceBrickToe", (0.08, 0, 0.09), (3.88, 0.28, 0.18), "BaseTrim", bevel=0.008, uv_scale=1.4))
+    objs.append(C.make_box("FenceBrickWall", (0.08, 0, 0.52), (3.86, 0.24, 0.84), "WeatheredBrick", bevel=0.010, uv_scale=1.2))
+    objs.append(C.make_box("FenceCoping", (0.08, 0, 0.97), (3.92, 0.32, 0.075), "BaseTrim", bevel=0.010))
+    # Triple horizontal wrought-iron fence rails (creating authentic 1987 Vietnamese hospital upper ring-frieze!)
+    for rz in (1.16, 1.86, 2.04):
+        objs.append(C.make_box(f"IronRail_{rz:.2f}", (0.08, 0, rz), (3.84, 0.038, 0.034), "MetalOld", bevel=0.004))
+        # Bolted wall-mount end brackets into pier
+        objs.append(C.make_box(f"RailWallPlate_{rz:.2f}", (-1.80, 0, rz), (0.014, 0.078, 0.078), "MetalOld", bevel=0.003))
+    # 23 vertical wrought-iron spear pickets with forged base sockets, mid collars & faceted spear finials
     for i in range(23):
         px = -1.70 + i * 0.162
-        objs.append(C.make_cylinder(f"Picket_{i}", (px, 0, 1.00), (px, 0, 2.16), 0.011, "MetalOld", segments=8))
-        objs.append(C.make_cylinder(f"SpearTip_{i}", (px, 0, 2.16), (px, 0, 2.28), 0.018, "MetalOld", segments=6, r_end=0.002))
+        objs.append(C.make_cylinder(f"PicketBase_{i}", (px, 0, 1.005), (px, 0, 1.032), 0.022, "MetalOld", segments=8))
+        objs.append(C.make_cylinder(f"Picket_{i}", (px, 0, 1.00), (px, 0, 2.16), 0.011, "MetalOld", segments=10))
+        objs.append(C.make_cylinder(f"PicketCollar_{i}", (px, 0, 2.13), (px, 0, 2.162), 0.017, "MetalOld", segments=10))
+        objs.append(C.make_cylinder(f"SpearTip_{i}", (px, 0, 2.16), (px, 0, 2.28), 0.019, "MetalOld", segments=6, r_end=0.002))
+        # Ornamental forged wrought-iron rings between the two upper rails (1.86..2.04) every bay!
+        if i < 22:
+            rx = px + 0.081
+            ring_pts = [(rx + math.cos(a) * 0.056, 0.0, 1.95 + math.sin(a) * 0.056) for a in [k * math.tau / 12 for k in range(12)]]
+            objs.append(C.make_pipe(f"FriezeRing_{i}", ring_pts, 0.0075, "MetalOld", bevel_res=2, cyclic=True))
     return objs
 
 
@@ -217,19 +231,44 @@ def build_emergency_swing_door_leaf():
 
 def build_stairwell_barrier():
     """Freestanding wooden/steel hospital barricade sawhorse (width 1.85m, height 1.06m) blocking Khu B stairwell
-    in LOC02/LOC04, with angled legs, cross rails, and hazard diagonal backing board."""
+    in LOC02/LOC04, with hinged steel A-frames, rubber boots, carriage bolts, hazard chevron slats & chain hooks."""
     objs = []
-    # Twin A-frame tubular legs at X = -0.80, +0.80
+    # Twin A-frame tubular steel legs with rubber boots, top hinge gussets, spreader chains & locking collars
     for sx in (-0.80, 0.80):
-        objs.append(C.make_cylinder(f"LegF_{sx:.1f}", (sx, -0.32, 0.0), (sx, -0.04, 1.06), 0.022, "MetalOld", segments=10))
-        objs.append(C.make_cylinder(f"LegB_{sx:.1f}", (sx, 0.32, 0.0), (sx, 0.04, 1.06), 0.022, "MetalOld", segments=10))
-        objs.append(C.make_cylinder(f"LegTie_{sx:.1f}", (sx, -0.22, 0.38), (sx, 0.22, 0.38), 0.015, "MetalOld", segments=8))
-    # Twin horizontal wooden barrier planks
-    objs.append(C.make_box("UpperPlank", (0, 0, 0.88), (1.88, 0.045, 0.24), "Wood", bevel=0.005))
-    objs.append(C.make_box("LowerPlank", (0, 0, 0.48), (1.82, 0.038, 0.14), "Wood", bevel=0.005))
-    # Red painted corner warning end-caps
+        objs.append(C.make_cylinder(f"LegF_{sx:.1f}", (sx, -0.32, 0.025), (sx, -0.04, 1.06), 0.022, "MetalOld", segments=14))
+        objs.append(C.make_cylinder(f"LegB_{sx:.1f}", (sx, 0.32, 0.025), (sx, 0.04, 1.06), 0.022, "MetalOld", segments=14))
+        objs.append(C.make_cylinder(f"LegBootF_{sx:.1f}", (sx, -0.322, 0.0), (sx, -0.312, 0.042), 0.028, "Rubber", segments=14))
+        objs.append(C.make_cylinder(f"LegBootB_{sx:.1f}", (sx, 0.322, 0.0), (sx, 0.312, 0.042), 0.028, "Rubber", segments=14))
+        # Folding hinge crown bracket + pivot pin at apex
+        objs.append(C.make_box(f"ApexBracket_{sx:.1f}", (sx, 0.0, 1.055), (0.068, 0.115, 0.072), "Steel", bevel=0.005, segments=2))
+        objs.append(C.make_cylinder(f"ApexPin_{sx:.1f}", (sx - 0.045, 0.0, 1.055), (sx + 0.045, 0.0, 1.055), 0.010, "Brass", segments=12))
+        # Hinged folding spreader bar + knuckle rivets
+        objs.append(C.make_cylinder(f"LegTie_{sx:.1f}", (sx, -0.22, 0.38), (sx, 0.22, 0.38), 0.015, "MetalOld", segments=12))
+        for ty in (-0.21, 0.0, 0.21):
+            objs.append(C.make_cylinder(f"TiePin_{sx:.1f}_{ty:+.2f}", (sx - 0.022, ty, 0.38), (sx + 0.022, ty, 0.38), 0.010, "Steel", segments=10))
+        # Steel U-clamps securing wooden planks to A-frame legs + carriage bolts
+        for pz in (0.48, 0.80, 0.96):
+            objs.append(C.make_box(f"PlankClamp_{sx:.1f}_{pz:.2f}", (sx, 0.0, pz), (0.056, 0.078, 0.044), "Steel", bevel=0.003))
+            for sy in (-0.042, 0.042):
+                objs.append(C.make_cylinder(f"BoltHead_{sx:.1f}_{pz:.2f}_{sy:+.3f}", (sx, sy * 0.72, pz), (sx, sy, pz), 0.009, "Steel", segments=8))
+    # Twin horizontal wooden barrier planks with beveled perimeter frame trim & diagonal red hazard slats
+    objs.append(C.make_box("UpperPlank", (0, 0, 0.88), (1.88, 0.045, 0.24), "Wood", bevel=0.006, segments=2))
+    objs.append(C.make_box("UpperPlankTrimT", (0, 0, 1.004), (1.90, 0.052, 0.016), "MetalOld", bevel=0.003))
+    objs.append(C.make_box("UpperPlankTrimB", (0, 0, 0.756), (1.90, 0.052, 0.016), "MetalOld", bevel=0.003))
+    objs.append(C.make_box("LowerPlank", (0, 0, 0.48), (1.82, 0.038, 0.14), "Wood", bevel=0.006, segments=2))
+    # Raised riveted red-and-white hazard chevron warning plates on front/back of upper plank
+    for si in range(-3, 4):
+        cx = si * 0.24
+        objs.append(C.make_box(f"HazardStripe_{si}", (cx, 0.0, 0.88), (0.095, 0.052, 0.215),
+                               "RedPaint" if si % 2 == 0 else "PlasticIvory", bevel=0.0025, rot=(0, math.radians(18), 0)))
     for sx in (-0.84, 0.84):
-        objs.append(C.make_box(f"WarnCap_{sx:.1f}", (sx, 0, 0.88), (0.20, 0.049, 0.242), "RedPaint", bevel=0.004))
+        objs.append(C.make_box(f"WarnCap_{sx:.1f}", (sx, 0, 0.88), (0.20, 0.054, 0.246), "RedPaint", bevel=0.005, segments=2))
+        # Forged padlock chain loop ring bolted to barrier ends
+        loop_pts = [(sx + (0.115 if sx > 0 else -0.115) + math.cos(a) * 0.028, math.sin(a) * 0.028, 0.88) for a in [k * math.tau / 12 for k in range(12)]]
+        objs.append(C.make_pipe(f"ChainRing_{sx:.1f}", loop_pts, 0.0065, "Steel", bevel_res=3, cyclic=True))
+    # Central top amber/red dead barricade warning beacon mount
+    objs.append(C.make_box("BeaconMount", (0.0, 0.0, 1.035), (0.11, 0.085, 0.06), "MetalOld", bevel=0.005))
+    objs.append(C.make_cylinder("BeaconLens", (0.0, 0.0, 1.065), (0.0, 0.0, 1.155), 0.036, "RedPaint", segments=18, bevel=0.006))
     return objs
 
 

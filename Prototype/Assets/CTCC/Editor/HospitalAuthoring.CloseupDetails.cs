@@ -230,56 +230,87 @@ namespace CTCC.Editor
         private static Mesh WardTextiles(bool tucked)
         {
             var mesh = new FinishMesh(3);
-            mesh.Cloth(0, 24, 36, (u, v) =>
+            // High-density sculpted fitted bottom sheet (44x64) with corner tension pleats and mattress-edge wrap
+            mesh.Cloth(0, 44, 64, (u, v) =>
             {
-                float x = (u - .50f) * .818f;
-                float z = (v - .50f) * 1.86f;
-                float edge = Mathf.Pow(Mathf.Max(Mathf.Abs(u - .5f) * 2f, Mathf.Abs(v - .5f) * 2f), 14f);
-                float wrinkle = .005f * Mathf.Sin(u * 25f + v * 10f) * Mathf.Pow(Mathf.Abs(u - .5f) * 2f, 4f);
-                return new Vector3(x, .706f - edge * .041f + wrinkle, z);
+                float x = (u - .50f) * .824f;
+                float z = (v - .50f) * 1.87f;
+                float ax = Mathf.Abs(u - .5f) * 2f;
+                float az = Mathf.Abs(v - .5f) * 2f;
+                float edge = Mathf.Pow(Mathf.Max(ax, az), 12f);
+                float cornerTension = ax * az;
+                float wrinkle = .0055f * Mathf.Sin(u * 26f + v * 11f) * Mathf.Pow(ax, 2.5f)
+                              + .0038f * Mathf.Cos((u - v) * 34f) * cornerTension
+                              + .0024f * Mathf.Sin(v * 52f + u * 9f) * (1f - ax * 0.4f);
+                float bodyPress = -.0075f * Mathf.Exp(-Mathf.Pow((u - .52f) * 4.2f, 2f) - Mathf.Pow((v - .46f) * 2.8f, 2f));
+                return new Vector3(x, .706f - edge * .046f + wrinkle + bodyPress, z);
             });
-            mesh.Cloth(0, 25, 17, (u, v) =>
+            // High-density sculpted pillow (42x28) with natural central head dent, radiating corner creases, and stitched flange
+            mesh.Cloth(0, 42, 28, (u, v) =>
             {
-                float x = (u - .5f) * .54f + (tucked ? -.039f : .036f);
-                float z = .655f + (v - .5f) * .355f + (u - .5f) * .039f;
-                float cushion = Mathf.Sin(u * Mathf.PI) * Mathf.Sin(v * Mathf.PI);
-                float stuffing = Mathf.Pow(Mathf.Max(0f, cushion), .52f);
-                float dent = .021f * Mathf.Exp(-Mathf.Pow((u - .56f) * 6f, 2f) - Mathf.Pow((v - .56f) * 5f, 2f));
-                return new Vector3(x, .713f + stuffing * .090f - dent + .0035f * Mathf.Sin(u * 38f + v * 11f), z);
+                float x = (u - .5f) * .548f + (tucked ? -.039f : .036f);
+                float z = .655f + (v - .5f) * .362f + (u - .5f) * .039f;
+                float su = Mathf.Sin(u * Mathf.PI);
+                float sv = Mathf.Sin(v * Mathf.PI);
+                float cushion = su * sv;
+                float stuffing = Mathf.Pow(Mathf.Max(0f, cushion), .48f);
+                float dent = .026f * Mathf.Exp(-Mathf.Pow((u - .55f) * 5.6f, 2f) - Mathf.Pow((v - .54f) * 4.8f, 2f));
+                // Radiating tension creases around the head depression + subtle perimeter piping seam
+                float du = u - .55f;
+                float dv = v - .54f;
+                float ang = Mathf.Atan2(dv, du);
+                float rad = Mathf.Sqrt(du * du + dv * dv);
+                float radialCrease = .0048f * Mathf.Sin(ang * 7f + rad * 18f) * Mathf.SmoothStep(0.06f, 0.34f, rad) * cushion;
+                float flange = .004f * Mathf.Exp(-Mathf.Pow((Mathf.Max(Mathf.Abs(u - .5f), Mathf.Abs(v - .5f)) - .46f) * 28f, 2f));
+                return new Vector3(x, .713f + stuffing * .096f - dent + radialCrease + flange, z);
             });
 
+            // High-density draped hospital blanket (56x64) with asymmetric gravity skirts and layered cloth folds
             Vector3 Cover(float u, float v)
             {
-                float x = (u - .50f) * (tucked ? .907f : .762f) + (tucked ? -.024f : .034f);
-                float z = -0.842f + v * (tucked ? 1.16f : .46f);
-                z += .043f * Mathf.Sin(u * Mathf.PI) * v - (tucked ? .17f : .025f) * v * Mathf.Pow(u, 4f);
-                float down = Mathf.Pow(Mathf.Clamp01((Mathf.Abs(x) - .364f) * 17f), 1.65f);
-                float fold = .010f * Mathf.Sin(u * 26f + v * 5f) + .006f * Mathf.Sin(u * 49f - v * 11f);
-                float tuck = .014f * Mathf.Exp(-Mathf.Pow((v - .90f) * 9f, 2f));
-                return new Vector3(x, (tucked ? .735f : .762f) - down * .21f + fold + tuck, z);
+                float x = (u - .50f) * (tucked ? .928f : .784f) + (tucked ? -.024f : .034f);
+                float z = -0.848f + v * (tucked ? 1.18f : .48f);
+                z += .048f * Mathf.Sin(u * Mathf.PI) * v - (tucked ? .185f : .032f) * v * Mathf.Pow(u, 3.6f);
+                float sideOver = Mathf.Clamp01((Mathf.Abs(x) - .358f) * 16.5f);
+                float down = Mathf.Pow(sideOver, 1.58f);
+                // Gravity drape wave along hanging skirt edges (cloth hangs in natural vertical pleats)
+                float skirtPleats = .014f * sideOver * Mathf.Sin(v * 22f + (x > 0f ? 1.1f : -0.7f));
+                x += Mathf.Sign(x) * skirtPleats * 0.55f;
+                float fold = .0115f * Mathf.Sin(u * 24f + v * 6.5f)
+                           + .0068f * Mathf.Sin(u * 46f - v * 12.5f)
+                           + .0038f * Mathf.Cos((u + v * 1.4f) * 62f) * (0.4f + 0.6f * v);
+                float tuck = .018f * Mathf.Exp(-Mathf.Pow((v - .90f) * 8.5f, 2f));
+                float pullRipple = tucked ? .012f * Mathf.Exp(-Mathf.Pow((u - .72f) * 5.2f, 2f)) * Mathf.Sin(v * 18f) : 0f;
+                return new Vector3(x, (tucked ? .736f : .764f) - down * .235f + fold + tuck + pullRipple, z);
             }
 
-            mesh.Cloth(1, 36, 38, Cover);
+            mesh.Cloth(1, 56, 64, Cover);
             mesh.Hem(2, Cover);
             if (!tucked)
-                mesh.Cloth(1, 28, 12, (u, v) => Cover(u, v * .94f + .022f) - new Vector3(0, .027f, .017f));
+                mesh.Cloth(1, 44, 22, (u, v) => Cover(u, v * .94f + .022f) - new Vector3(0, .027f, .017f));
             return mesh.Build();
         }
 
         private static Mesh StretcherLinen(int arrangement)
         {
             var mesh = new FinishMesh(2);
+            // High-density sculpted stretcher drape (48x64) with organic lateral overhang pleats and pull creases
             Vector3 Sheet(float u, float v)
             {
-                float x = (u - .5f) * .733f + .009f * Mathf.Sin(v * 4.8f + arrangement);
-                float z = -.405f + v * .874f + .029f * Mathf.Sin(u * Mathf.PI + arrangement);
-                float side = Mathf.Pow(Mathf.Clamp01((Mathf.Abs(x) - .317f) * 28f), 1.72f);
-                float ruck = Mathf.Exp(-Mathf.Pow((v - .32f - arrangement * .16f) * 6.8f, 2f));
-                float crease = .014f * ruck * Mathf.Sin(v * 42f + u * 12f) + .006f * Mathf.Sin(u * 30f + v * 13f);
-                return new Vector3(x, .874f - side * .074f + crease, z);
+                float x = (u - .5f) * .748f + .012f * Mathf.Sin(v * 5.2f + arrangement);
+                float z = -.412f + v * .888f + .034f * Mathf.Sin(u * Mathf.PI + arrangement);
+                float sideOver = Mathf.Clamp01((Mathf.Abs(x) - .314f) * 26f);
+                float side = Mathf.Pow(sideOver, 1.64f);
+                float skirtWave = .011f * sideOver * Mathf.Sin(v * 26f + arrangement * 1.7f);
+                x += Mathf.Sign(x) * skirtWave * 0.45f;
+                float ruck = Mathf.Exp(-Mathf.Pow((v - .32f - arrangement * .16f) * 6.2f, 2f));
+                float crease = .016f * ruck * Mathf.Sin(v * 40f + u * 13f)
+                             + .0072f * Mathf.Sin(u * 29f + v * 14f)
+                             + .0036f * Mathf.Cos((u * 1.5f - v) * 54f);
+                return new Vector3(x, .874f - side * .088f + crease, z);
             }
 
-            mesh.Cloth(0, 29, 41, Sheet);
+            mesh.Cloth(0, 48, 64, Sheet);
             mesh.Hem(1, Sheet);
             return mesh.Build();
         }

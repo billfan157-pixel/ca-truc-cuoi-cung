@@ -14,7 +14,7 @@ namespace CTCC.Editor
     /// Reads docs/campus/hospital-prop-library.json (v2.0.0), builds a 3-tier scientific Prefab hierarchy
     /// (00_Catalog_Index + 8 Categories -> 32 Sub-Family folders + 09_Room_Presets -> 3 Sub-Groups = 35 sub-folders),
     /// removes legacy flat prefabs so zero duplicates remain, populates HospitalPropLibrary.asset,
-    /// renders crisp 256x256 URP 3D studio preview thumbnails for all 228 Prefabs + 10 Room Presets,
+    /// renders crisp 256x256 URP 3D studio preview thumbnails for all registered prefabs and room presets,
     /// and executes automated integrity verification.
     /// </summary>
     public static class HospitalPropLibraryBuilder
@@ -115,6 +115,29 @@ namespace CTCC.Editor
             return raw.Trim();
         }
 
+        private static Material WetPreview(string part)
+        {
+            // Visualize mask coverage in the library. The scene uses a projected DBuffer material.
+            string path = RefMatRoot + "DressingPreview_" + part + ".mat";
+            var m = AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (!m)
+            {
+                m = new Material(Shader.Find("Universal Render Pipeline/Lit"));
+                AssetDatabase.CreateAsset(m, path);
+            }
+            var atlas = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/CTCC/Art/Textures/CAMPUS2_Dressing_" + part[^1] + ".png");
+            m.SetTexture("_BaseMap", atlas);
+            m.SetColor("_BaseColor", part.StartsWith("Stain") ? new Color(.56f, .18f, .04f) : new Color(.24f,.28f,.31f));
+            m.SetFloat("_Smoothness", part.StartsWith("Puddle") ? .93f : .29f);
+            m.SetFloat("_AlphaClip", 1f);
+            m.SetFloat("_Cutoff", .16f);
+            m.SetFloat("_Cull", 0);
+            m.EnableKeyword("_ALPHATEST_ON");
+            m.renderQueue = 2450;
+            EditorUtility.SetDirty(m);
+            return m;
+        }
+
         private static Material ResolvePreviewMaterial(string fbxName, string rawMatName)
         {
             string clean = CleanMatName(rawMatName);
@@ -186,6 +209,8 @@ namespace CTCC.Editor
         [MenuItem("CTCC/Library/Rebuild Standardized Prefab Library")]
         public static void RebuildAndVerifyLibrary()
         {
+            HospitalAuthoring.PrepareLibraryMaterials();
+            HospitalAuthoring.DressingMaterials();
             string jsonPath = ManifestAbsPath();
             if (!File.Exists(jsonPath))
                 throw new FileNotFoundException("Missing Hospital Prop Library manifest: " + jsonPath);
@@ -279,7 +304,7 @@ namespace CTCC.Editor
                         var mapped = new Material[mats.Length];
                         for (int m = 0; m < mats.Length; m++)
                         {
-                            var resolved = ResolvePreviewMaterial(it.sourceFbx, mats[m] != null ? mats[m].name : "MetalPaint");
+                            var resolved = it.sourceFbx == "CTCC_REAL_DressingWet" ? WetPreview(it.subPart) : ResolvePreviewMaterial(it.sourceFbx, mats[m] != null ? mats[m].name : "MetalPaint");
                             mapped[m] = resolved != null ? resolved : mats[m];
                         }
                         mr.sharedMaterials = mapped;
@@ -288,6 +313,8 @@ namespace CTCC.Editor
                         else bounds.Encapsulate(mr.bounds);
                     }
 
+                    if (it.sourceFbx.StartsWith("CTCC_REAL_Dressing", StringComparison.Ordinal))
+                        HospitalAuthoring.ConfigureDressingProp(root);
                     var meta = root.AddComponent<HospitalPropMeta>();
                     meta.libId = it.libId;
                     meta.viName = it.viName;
@@ -432,7 +459,7 @@ namespace CTCC.Editor
             sb.Append("}\n");
             File.WriteAllText(metricsPath, sb.ToString());
 
-            // 3. Render real 256x256 URP 3D studio thumbnails for all 228 Prefabs + 10 Room Presets
+            // 3. Render real 256x256 URP 3D studio thumbnails for all registered prefabs and room presets
             if (SystemInfo.graphicsDeviceType != GraphicsDeviceType.Null)
                 RenderLibraryThumbnails(catalog);
             else

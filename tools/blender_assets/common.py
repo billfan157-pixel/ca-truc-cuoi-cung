@@ -53,6 +53,7 @@ PREVIEW_PALETTE = {
     "Paper": ((0.78, 0.73, 0.58), 0.0, 0.88, None),
     "Glass": ((0.58, 0.72, 0.69), 0.0, 0.14, None),
     "FrostedGlass": ((0.68, 0.75, 0.72), 0.0, 0.48, None),
+    "TulleSheer": ((0.90, 0.92, 0.90), 0.0, 0.88, None),
     "DeadTube": ((0.54, 0.58, 0.56), 0.0, 0.26, None),
     "LiveTube": ((0.88, 0.96, 0.90), 0.0, 0.22, None),
     "RedPaint": ((0.56, 0.12, 0.10), 0.15, 0.42, None),
@@ -125,8 +126,8 @@ def get_material(key):
     bsdf.inputs["Base Color"].default_value = (*col, 1.0)
     bsdf.inputs["Metallic"].default_value = met
     bsdf.inputs["Roughness"].default_value = rough
-    if key in ("Glass", "FrostedGlass", "SalineFluid"):
-        bsdf.inputs["Alpha"].default_value = 0.28 if key != "FrostedGlass" else 0.55
+    if key in ("Glass", "FrostedGlass", "SalineFluid", "TulleSheer"):
+        bsdf.inputs["Alpha"].default_value = 0.36 if key == "TulleSheer" else (0.28 if key != "FrostedGlass" else 0.55)
         bsdf.inputs["IOR"].default_value = 1.50
     elif key == "LiveTube":
         bsdf.inputs["Emission Color"].default_value = (0.76, 0.96, 0.84, 1.0)
@@ -411,6 +412,45 @@ def join_objects(objs, name):
     return joined
 
 
+def reorder_material_slots(obj, order):
+    """Force a canonical material-slot prefix (keeps existing slots in place, appends extras).
+
+    Scenes store per-instance material overrides by slot index (`m_Materials.Array.data[i]`).
+    Reordering the joined mesh before export keeps those Unity overrides valid after a builder
+    gains new micro-detail materials, without altering polygon material assignments.
+    """
+    if obj is None or not order or not hasattr(obj.data, "materials"):
+        return obj
+    mats = list(obj.data.materials)
+    if not mats:
+        return obj
+    old_names = [m.name if m else "" for m in mats]
+    ordered = []
+    for want in order:
+        if want in old_names and want not in ordered:
+            ordered.append(want)
+    for nm in old_names:
+        if nm not in ordered:
+            ordered.append(nm)
+    if ordered == old_names:
+        return obj
+    name_to_new = {nm: i for i, nm in enumerate(ordered)}
+    remap = [name_to_new[nm] for nm in old_names]
+    lookup = {}
+    for nm, m in zip(old_names, mats):
+        lookup.setdefault(nm, m)
+    # Blender resets polygon.material_index to zero when clearing the slots.
+    # Capture the assignments first so glass, frames and plaster stay distinct.
+    new_indices = [remap[p.material_index] for p in obj.data.polygons]
+    obj.data.materials.clear()
+    for nm in ordered:
+        obj.data.materials.append(lookup[nm])
+    for p, index in zip(obj.data.polygons, new_indices):
+        p.material_index = index
+    obj.data.update()
+    return obj
+
+
 def make_lod_copy(src_obj, name, ratio):
     dup = src_obj.copy()
     dup.data = src_obj.data.copy()
@@ -523,9 +563,12 @@ def render_preview(name, objs, cam_dir=(1.45, -1.65, 0.92), resolution=(640, 480
     return out_path
 
 
-def export_asset(name, build_fn, make_lods=True, render=True, cam_dir=(1.45, -1.65, 0.88), separate_parts=False):
+def export_asset(name, build_fn, make_lods=True, render=True, cam_dir=(1.45, -1.65, 0.88), separate_parts=False,
+                 material_order=None):
     """Build an asset, optionally generate LOD1/LOD2 + Collision mesh, render preview,
-    save editable .blend to ArtSource/Blender, and export game-ready FBX to Unity Assets."""
+    save editable .blend to ArtSource/Blender, and export game-ready FBX to Unity Assets.
+    `material_order` pins the leading material-slot names so existing Unity scene material
+    index overrides keep mapping to the same surfaces."""
     BLEND_DIR.mkdir(parents=True, exist_ok=True)
     FBX_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -539,11 +582,15 @@ def export_asset(name, build_fn, make_lods=True, render=True, cam_dir=(1.45, -1.
         for part_name, objs in built.items():
             joined = join_objects(objs, part_name)
             if joined:
+                if material_order:
+                    reorder_material_slots(joined, material_order)
                 export_objs.append(joined)
                 preview_objs.append(joined)
     else:
         objs = built if isinstance(built, (list, tuple)) else [built]
         lod0 = join_objects(objs, f"{name}_LOD0" if make_lods else name)
+        if material_order:
+            reorder_material_slots(lod0, material_order)
         export_objs.append(lod0)
         preview_objs.append(lod0)
         tri_count = sum(len(p.vertices) - 2 for p in lod0.data.polygons)

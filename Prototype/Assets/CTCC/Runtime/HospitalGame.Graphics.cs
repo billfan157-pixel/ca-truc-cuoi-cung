@@ -14,11 +14,46 @@ namespace CTCC
         private AntialiasingQuality tierBaselineAntialiasingQuality;
         private bool tierBaselineDithering;
 
+        // Unity charges non-streaming textures to the same budget. With all
+        // hospital wings loaded they alone can exceed the streaming allowance.
+        // Track that floor separately, leaving headroom for buffers and meshes.
+        private float[] mipAllowances;
+        private int mipTier = -1, mipCeiling;
+        private float nextMipUpdate;
+
+        private void ConfigureMaterialStreaming(bool enabled)
+        {
+            if (Application.isEditor || SystemInfo.graphicsDeviceType == GraphicsDeviceType.Null) return;
+            int tier = QualitySettings.GetQualityLevel();
+            mipAllowances ??= new float[QualitySettings.names.Length];
+            if (mipAllowances[tier] <= 0f)
+                mipAllowances[tier] = QualitySettings.streamingMipmapsMemoryBudget;
+            mipTier = enabled && QualitySettings.streamingMipmapsActive ? tier : -1;
+            if (mipTier < 0) return;
+            mipCeiling = Mathf.Min(3072, Mathf.Min(SystemInfo.graphicsMemorySize * 3 / 8,
+                SystemInfo.systemMemorySize / 6));
+            nextMipUpdate = 0f;
+            RefreshMaterialStreaming();
+        }
+
+        private void RefreshMaterialStreaming()
+        {
+            if (mipTier < 0 || Time.unscaledTime < nextMipUpdate) return;
+            nextMipUpdate = Time.unscaledTime + 1f;
+            if (mipTier != QualitySettings.GetQualityLevel() || !QualitySettings.streamingMipmapsActive) return;
+            float allowance = mipAllowances[mipTier];
+            int fixedMiB = (int)(Texture.nonStreamingTextureMemory >> 20);
+            float target = Mathf.Max(allowance, Mathf.Min(mipCeiling, fixedMiB + allowance));
+            if (Mathf.Abs(target - QualitySettings.streamingMipmapsMemoryBudget) >= 32f)
+                QualitySettings.streamingMipmapsMemoryBudget = target;
+        }
+
         private void ApplyGraphicsTierCameraSettings()
         {
             string tierName = QualitySettings.names[QualitySettings.GetQualityLevel()];
             bool isHigh = tierName == "High";
             bool isMedium = tierName == "Medium";
+            ConfigureMaterialStreaming(isHigh || isMedium);
 
             Shader.SetGlobalFloat("_CtccAtmosQuality", isHigh ? 1.0f : (isMedium ? 0.55f : 0.0f));
             scene?.ApplyProbeQualityTier(isHigh);

@@ -138,9 +138,15 @@ namespace CTCC.Editor
                 new(6.77f, ArchiveLevel + 1.08f, 32.82f), new(.64f, .62f, .62f), upper);
             an06Box.gameObject.SetActive(false);
             if (multiScene) zones["LOC05"].region.ch06BayBoxAnchor = an06Box.gameObject;
-            // Shelving breaks sightlines while leaving two ways around each end.
-            Box("LOC07 · freestanding storage partition", new(1.1f, ArchiveLevel + 1f, 34f),
+            // F-13: Shelving breaks sightlines while leaving two ways around each end (sculpted archive racks replace bare dark block!).
+            var partCol = Box("LOC07 · freestanding storage partition", new(1.1f, ArchiveLevel + 1f, 34f),
                 new(.55f, 2f, 3.3f), Mat("MetalOld"), upper, solid: true);
+            if (art)
+            {
+                partCol.GetComponent<Renderer>().enabled = false;
+                staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_ArchiveShelfRack", upper, new Vector3(1.1f, ArchiveLevel, 33.15f), 90f, pairRB: true, scale: new Vector3(0.95f, 0.96f, 0.90f), castShadows: false));
+                staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_ArchiveShelfRack", upper, new Vector3(1.1f, ArchiveLevel, 34.85f), -90f, pairRB: true, scale: new Vector3(0.95f, 0.96f, 0.90f), castShadows: false));
+            }
 
             var exit = Group("GATE-G03", upper, new(3.1f, WardLevel, 44.3f));
             Box("Duty door leaf", new(.9f, 1.1f, 0), new(1.8f, 2.2f, .1f), Mat("WoodDoorR"), exit, solid: true);
@@ -609,6 +615,12 @@ namespace CTCC.Editor
 
             // Subtle bulkhead navigation lights along B1 inspection gallery & cool moonlight down into the east pit
             Lamp("B1 E05b gallery bulkhead W", LightType.Point, new(12.5f, y + 2.55f, 49.8f), 1.85f, 8.0f, new Color(.74f, .84f, .80f), gal);
+            Lamp("B1 E05b gallery west leg bulkhead", LightType.Point, new(12.5f, y + 2.55f, 46.8f), 1.65f, 7.2f, new Color(.84f, .76f, .62f), gal);
+            if (art)
+            {
+                staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_B1PipeRack", gal, new Vector3(12.5f, y + 2.98f, 47.4f), 0f, pairRB: true, castShadows: false));
+                Decal("E05b_WestLegDamp", "MossDamp", new(11.38f, y + 0.55f, 47.5f), Vector3.right, 3.2f, 0.9f, 0.14f, gal, 0.72f);
+            }
             Lamp("B1 E05b gallery bulkhead M", LightType.Point, new(24.5f, y + 2.55f, 50.4f), 1.95f, 9.5f, new Color(.74f, .84f, .80f), gal);
             Lamp("B1 E05b gallery bulkhead E", LightType.Point, new(35.8f, y + 2.55f, 48.2f), 2.15f, 9.0f, new Color(.74f, .84f, .80f), gal);
             Lamp("B1 E05b sunken court moon key", LightType.Point, new(36.1f, y + 2.65f, 42.0f), 3.20f, 8.5f, new Color(.58f, .76f, .92f), gal);

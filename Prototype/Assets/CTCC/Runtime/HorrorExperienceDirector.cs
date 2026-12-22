@@ -152,6 +152,9 @@ namespace CTCC
         private static readonly int IdTensionPulse = Shader.PropertyToID("_CtccTensionPulse");
         private static readonly int IdSanctuaryWarmth = Shader.PropertyToID("_CtccSanctuaryWarmth");
         private static readonly int IdListeningFocus = Shader.PropertyToID("_CtccListeningFocus");
+        private static readonly int IdBeatLightWarmth = Shader.PropertyToID("_CtccBeatLightWarmth");
+        private static readonly int IdBeatVolumetricScale = Shader.PropertyToID("_CtccBeatVolumetricScale");
+        private static readonly int IdBeatShadowDepth = Shader.PropertyToID("_CtccBeatShadowDepth");
 
         private HospitalScene scene;
         private EnvironmentalAudio audioBus;
@@ -327,6 +330,9 @@ namespace CTCC
             Shader.SetGlobalFloat(IdTensionPulse, 0f);
             Shader.SetGlobalFloat(IdSanctuaryWarmth, 0f);
             Shader.SetGlobalFloat(IdListeningFocus, 0f);
+            Shader.SetGlobalFloat(IdBeatLightWarmth, 0f);
+            Shader.SetGlobalFloat(IdBeatVolumetricScale, 0f);
+            Shader.SetGlobalFloat(IdBeatShadowDepth, 0f);
         }
 
         /// <summary>
@@ -835,6 +841,29 @@ namespace CTCC
             Shader.SetGlobalFloat(IdTensionPulse, pulseWave);
             Shader.SetGlobalFloat(IdSanctuaryWarmth, sanctuaryWarmth01);
             Shader.SetGlobalFloat(IdListeningFocus, listenFocus);
+
+            // DEC-WORLD-20 P1-7: Beat-by-beat lighting warmth, volumetric density & chiaroscuro shadow modulation
+            // (zeroed cleanly whenever SuppressVisualShaderGlobals is active or during QA captures!)
+            float beatWarmth = sanctuaryWarmth01 * 0.16f
+                + EmotionalStillness01 * 0.18f
+                - Tension01 * 0.14f
+                - Aftermath01 * 0.10f
+                - (state.chapter is ("CH04" or "CH05") && !layerB ? 0.08f : 0f);
+            float beatVol = 1.0f
+                + (PacingPhase is (HorrorPacingPhase.Build or HorrorPacingPhase.Aftermath) ? 0.20f : 0f)
+                + (player != null && player.Feet.y < -1.0f ? 0.18f : 0f)
+                - (layerB ? 0.16f : 0f)
+                - listenFocus * 0.12f;
+            float beatShadow = Mathf.Clamp01(Tension01 * 0.24f + DarknessExposure01 * 0.16f + Aftermath01 * 0.12f)
+                * (1f - sanctuaryWarmth01 * 0.85f) * (1f - EmotionalStillness01 * 0.75f);
+            if (reduced)
+            {
+                beatWarmth *= 0.65f;
+                beatShadow *= 0.65f;
+            }
+            Shader.SetGlobalFloat(IdBeatLightWarmth, Mathf.Clamp(beatWarmth, -0.25f, 0.25f));
+            Shader.SetGlobalFloat(IdBeatVolumetricScale, Mathf.Clamp(beatVol, 0.72f, 1.42f));
+            Shader.SetGlobalFloat(IdBeatShadowDepth, Mathf.Clamp(beatShadow, 0f, 0.35f));
         }
 
         private bool EvaluateThresholds(Vector3 feet, Vector3 lookForward, Investigation state, bool allowTrigger)

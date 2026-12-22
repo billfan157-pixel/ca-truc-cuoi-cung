@@ -1068,33 +1068,46 @@ def _save_np_png(arr_topdown: np.ndarray, path: Path, is_srgb=False):
     bpy.data.images.remove(out_img)
 
 
+def _write_png_u8(arr_topdown_u8: np.ndarray, path: Path):
+    """Write HxWx3 (RGB) or HxWx4 (RGBA) uint8 top-down array directly to PNG via Python I/O.
+    Avoids Blender libpng Unicode path failures on Windows and writes exact non-premultiplied channels."""
+    import struct
+    import zlib
+    h, w, ch = arr_topdown_u8.shape
+    color_type = 2 if ch == 3 else 6
+    scanlines = np.empty((h, w * ch + 1), dtype=np.uint8)
+    scanlines[:, 0] = 0
+    scanlines[:, 1:] = np.ascontiguousarray(arr_topdown_u8).reshape(h, w * ch)
+    def _chunk(tag: bytes, data: bytes) -> bytes:
+        return struct.pack(">I", len(data)) + tag + data + struct.pack(">I", zlib.crc32(tag + data) & 0xFFFFFFFF)
+    ihdr = struct.pack(">IIBBBBB", w, h, 8, color_type, 0, 0, 0)
+    idat = zlib.compress(scanlines.tobytes(), 4)
+    payload = b"\x89PNG\r\n\x1a\n" + _chunk(b"IHDR", ihdr) + _chunk(b"IDAT", idat) + _chunk(b"IEND", b"")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    import os, time
+    tmp = path.with_name(f".{path.name}.{os.getpid()}.tmp")
+    for attempt in range(6):
+        try:
+            with open(tmp, "wb") as f:
+                f.write(payload)
+            os.replace(tmp, path)
+            return
+        except OSError:
+            if attempt == 5:
+                raise
+            time.sleep(0.25 * (attempt + 1))
+
+
 def _save_rgb_png(arr: np.ndarray, path: Path, srgb=True):
-    # Blender's bake output is linear; out_img.save() writes float pixels directly to sRGB PNG when colorspace='sRGB'
-    # Wait: using explicit linear->sRGB + Non-Color save() guarantees 100% exact bit values with zero view-transform drift!
     rgb = _linear_to_srgb(arr[..., :3]) if srgb else np.clip(arr[..., :3], 0.0, 1.0)
-    h, w = rgb.shape[:2]
-    rgba = np.concatenate([rgb, np.ones((h, w, 1), dtype=np.float32)], axis=-1)
-    flipped = np.flipud(np.clip(rgba, 0.0, 1.0)).astype(np.float32)
-    out_img = bpy.data.images.new("__save_rgb", width=w, height=h, alpha=False, float_buffer=False)
-    out_img.colorspace_settings.name = "Non-Color"
-    out_img.pixels.foreach_set(flipped.ravel())
-    out_img.filepath_raw = str(path)
-    out_img.file_format = "PNG"
-    out_img.save()
-    bpy.data.images.remove(out_img)
+    u8 = np.rint(np.clip(rgb, 0.0, 1.0) * 255.0).astype(np.uint8)
+    _write_png_u8(u8, path)
 
 
 def _save_rgba_png(r, g, b, a, path: Path):
     rgba = np.stack([r, g, b, a], axis=-1)
-    h, w = rgba.shape[:2]
-    flipped = np.flipud(np.clip(rgba, 0.0, 1.0)).astype(np.float32)
-    out_img = bpy.data.images.new("__save_rgba", width=w, height=h, alpha=True, float_buffer=False)
-    out_img.colorspace_settings.name = "Non-Color"
-    out_img.pixels.foreach_set(flipped.ravel())
-    out_img.filepath_raw = str(path)
-    out_img.file_format = "PNG"
-    out_img.save()
-    bpy.data.images.remove(out_img)
+    u8 = np.rint(np.clip(rgba, 0.0, 1.0) * 255.0).astype(np.uint8)
+    _write_png_u8(u8, path)
 
 
 def _bake_pass(objs, mats, bake_type: str, res: int, colorspace="Non-Color", samples=6,
@@ -1519,8 +1532,10 @@ def export_hero_asset(
     for o in export_objs:
         o.select_set(True)
     fbx_path = FBX_DIR / f"{asset_name}.fbx"
+    import os as _os, time as _time
+    tmp_fbx = fbx_path.with_name(f".{fbx_path.name}.{_os.getpid()}.tmp.fbx")
     bpy.ops.export_scene.fbx(
-        filepath=str(fbx_path),
+        filepath=str(tmp_fbx),
         use_selection=True,
         apply_unit_scale=True,
         apply_scale_options="FBX_SCALE_UNITS",
@@ -1534,6 +1549,14 @@ def export_hero_asset(
         bake_anim=False,
         embed_textures=False,
     )
+    for _att in range(6):
+        try:
+            _os.replace(tmp_fbx, fbx_path)
+            break
+        except OSError:
+            if _att == 5:
+                raise
+            _time.sleep(0.25 * (_att + 1))
     lod0_tris = sum(tri_count(o) for o in preview_objs)
     dims = bmax - bmin
     print(f"[HERO ASSET] {asset_name}: LOD0={lod0_tris} tris | size=({dims.x:.2f}x{dims.y:.2f}x{dims.z:.2f}m) -> {fbx_path.name}")

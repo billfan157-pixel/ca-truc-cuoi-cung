@@ -24,7 +24,6 @@ namespace CTCC.Editor
         {
             if (!art || !multiScene) return;
 
-            propLibrary = UnityEditor.AssetDatabase.LoadAssetAtPath<HospitalPropLibraryAsset>(HospitalPropLibraryAsset.AssetPath);
 
             DressRealism_ExteriorAndCourtyards();
             DressRealism_LOC02AndWard102();
@@ -36,6 +35,7 @@ namespace CTCC.Editor
             BuildMainBlockClinicalOverhaul();
             BuildHospitalBuildingArchitectureUpgrade();
             BuildVN2005HospitalAuthenticity();
+            BuildAAAArchitectureUpgrade();
         }
 
         /// <summary>
@@ -47,13 +47,16 @@ namespace CTCC.Editor
             bool? pairRBOverride = null, bool? forceAgedOverride = null, Vector3? scale = null)
         {
             var entry = propLibrary != null ? propLibrary.Find(libId) : null;
+            bool isLargeOrGroundedProp = entry != null
+                ? (entry.mountType == HospitalPropMountType.Floor || entry.mountType == HospitalPropMountType.ExteriorGround)
+                : !(libId.StartsWith("LIB-MEP-04", StringComparison.Ordinal) || libId.StartsWith("LIB-ADMN-01", StringComparison.Ordinal));
             if (entry != null)
             {
                 bool pairRB = pairRBOverride ?? (entry.defaultLayer == HospitalPropLayerDefault.PermanentRB);
                 bool forceAged = forceAgedOverride ?? (entry.defaultLayer == HospitalPropLayerDefault.RealROnly);
                 var go = string.IsNullOrEmpty(entry.subPart)
-                    ? PlaceBlenderModel(entry.sourceFbx, parent, pos, yaw, pairRB: pairRB, forceAged: forceAged, scale: scale, castShadows: false)
-                    : PlaceBlenderPart(entry.sourceFbx, entry.subPart, parent, pos, yaw, pairRB: pairRB, forceAged: forceAged, scale: scale, castShadows: false);
+                    ? PlaceBlenderModel(entry.sourceFbx, parent, pos, yaw, pairRB: pairRB, forceAged: forceAged, scale: scale, castShadows: isLargeOrGroundedProp)
+                    : PlaceBlenderPart(entry.sourceFbx, entry.subPart, parent, pos, yaw, pairRB: pairRB, forceAged: forceAged, scale: scale, castShadows: isLargeOrGroundedProp);
                 go.name = $"{entry.libId} · {entry.viName}";
                 return go;
             }
@@ -235,32 +238,57 @@ namespace CTCC.Editor
                 pairRB: pairRB, forceAged: forceAged, scale: scale, castShadows: false);
         }
 
-        // Helper: Non-solid architectural concrete ceiling beam (breaks up flat blank ceilings!)
+        // Helper: Non-solid chamfered/beveled concrete ceiling beam mapped to 2K ArchTrimSheet Band 6!
         private void ArchBeam(Transform parent, string name, Vector3 center, float length, bool alongX, float depth = ConcreteBeamDepth, float width = 0.22f)
         {
             var size = alongX ? new Vector3(length, depth, width) : new Vector3(width, depth, length);
-            var go = Surface(name, center, size, "PlasterR", "PlasterB", solid: false, tile: 1.8f, isStatic: false, parent: parent);
+            var go = CreateTrimStrip(parent, name, center, size, trimBand: 6, lengthAlongX: alongX, chamfer: 0.022f);
             go.GetComponent<Renderer>().shadowCastingMode = ShadowCastingMode.Off;
         }
 
-        // Helper: Non-solid skirting baseboard + dado chair-rail trim along a wall segment!
+        // Helper: Non-solid chamfered terrazzo baseboard (Band 0) + molded dado chair-rail (Band 1) + ceiling cove cornice (Band 3)!
         private void WallTrimRun(Transform parent, string tag, float floorY, bool alongX, float wallAxis, float wallNormalSign, float from, float to)
         {
             float len = Mathf.Abs(to - from);
             if (len < 0.45f) return;
             float mid = (from + to) * 0.5f;
             float off = wallNormalSign * 0.014f;
-            // Ceramic/terrazzo skirting baseboard (y = +0.06m, 12cm tall)
-            Vector3 basePos = alongX ? new Vector3(mid, floorY + 0.06f, wallAxis + off) : new Vector3(wallAxis + off, floorY + 0.06f, mid);
-            Vector3 baseSize = alongX ? new Vector3(len, 0.12f, 0.024f) : new Vector3(0.024f, 0.12f, len);
-            var sk = Box(tag + " · Baseboard", basePos, baseSize, Mat("BaseTrim"), parent, solid: false, isStatic: false);
-            sk.GetComponent<Renderer>().shadowCastingMode = ShadowCastingMode.Off;
+            // Chamfered terrazzo cove baseboard (y = +0.068m, 13.6cm tall, Band 0)
+            Vector3 basePos = alongX ? new Vector3(mid, floorY + 0.068f, wallAxis + off) : new Vector3(wallAxis + off, floorY + 0.068f, mid);
+            Vector3 baseSize = alongX ? new Vector3(len, 0.136f, 0.028f) : new Vector3(0.028f, 0.136f, len);
+            CreateTrimStrip(parent, tag + " · Baseboard", basePos, baseSize, trimBand: 0, lengthAlongX: alongX, chamfer: 0.008f);
 
-            // Painted timber/plaster dado chair-rail molding at y = +1.15m
-            Vector3 railPos = alongX ? new Vector3(mid, floorY + 1.15f, wallAxis + wallNormalSign * 0.018f) : new Vector3(wallAxis + wallNormalSign * 0.018f, floorY + 1.15f, mid);
-            Vector3 railSize = alongX ? new Vector3(len, 0.048f, 0.032f) : new Vector3(0.032f, 0.048f, len);
-            var rl = Surface(tag + " · DadoRail", railPos, railSize, "WoodDoorR", "WoodDoorB", solid: false, isStatic: false, parent: parent);
-            rl.GetComponent<Renderer>().shadowCastingMode = ShadowCastingMode.Off;
+            // Molded dado chair-rail trim at y = +1.152m (Band 1)
+            Vector3 railPos = alongX ? new Vector3(mid, floorY + 1.152f, wallAxis + wallNormalSign * 0.018f) : new Vector3(wallAxis + wallNormalSign * 0.018f, floorY + 1.152f, mid);
+            Vector3 railSize = alongX ? new Vector3(len, 0.054f, 0.034f) : new Vector3(0.034f, 0.054f, len);
+            CreateTrimStrip(parent, tag + " · DadoRail", railPos, railSize, trimBand: 1, lengthAlongX: alongX, chamfer: 0.009f);
+
+            // Stepped ceiling cove cornice at y = +3.52m (Band 3)
+            Vector3 cornPos = alongX ? new Vector3(mid, floorY + 3.53f, wallAxis + wallNormalSign * 0.045f) : new Vector3(wallAxis + wallNormalSign * 0.045f, floorY + 3.53f, mid);
+            Vector3 cornSize = alongX ? new Vector3(len, 0.12f, 0.09f) : new Vector3(0.09f, 0.12f, len);
+            CreateTrimStrip(parent, tag + " · Cornice", cornPos, cornSize, trimBand: 3, lengthAlongX: alongX, chamfer: 0.020f);
+        }
+
+        private GameObject CreateTrimStrip(Transform parent, string name, Vector3 pos, Vector3 size, int trimBand, bool lengthAlongX, float chamfer)
+        {
+            var go = new GameObject(name);
+            go.transform.SetParent(ResolveParent(parent, pos), false);
+            go.transform.localPosition = pos;
+            UnityEditor.GameObjectUtility.SetStaticEditorFlags(go,
+                UnityEditor.StaticEditorFlags.BatchingStatic | UnityEditor.StaticEditorFlags.OccludeeStatic);
+            var mf = go.AddComponent<MeshFilter>();
+            mf.sharedMesh = GetOrCreateBeveledTrimMesh(size, trimBand, lengthAlongX, chamfer);
+            var mr = go.AddComponent<MeshRenderer>();
+            var rMat = materials.ContainsKey("ArchTrimSheetR") ? Mat("ArchTrimSheetR") : Mat("PlasterR");
+            var bMat = materials.ContainsKey("ArchTrimSheetB") ? Mat("ArchTrimSheetB") : Mat("PlasterB");
+            mr.sharedMaterial = rMat;
+            mr.shadowCastingMode = ShadowCastingMode.Off;
+            mr.receiveGI = ReceiveGI.LightProbes;
+            mr.lightProbeUsage = LightProbeUsage.BlendProbes;
+            mr.reflectionProbeUsage = ReflectionProbeUsage.BlendProbes;
+            if (rMat != bMat)
+                AddFinish(new LayerFinish { renderer = mr, real = rMat, report = bMat });
+            return go;
         }
 
         // Helper: Grounding contact shadow decal beneath furniture/equipment (eliminates floating-model look!)
@@ -344,20 +372,20 @@ namespace CTCC.Editor
             WallTrimRun(perm, "P102 · Tây Bắc", 0f, false, 9.18f, 1f, -0.95f, 1.46f);
             WallTrimRun(perm, "P102 · Tây Nam", 0f, false, 9.18f, 1f, -7.68f, -2.75f);
 
-            // Bedhead medical gas + O2 humidifier + reading sconce + call cord at fitted beds 1, 2, 4, 5 (cleanly above gas rail!)
-            PlaceReal("ArchMEP", "NurseCallHeadwall", perm, new Vector3(9.20f, 1.54f, -6.67f), -90f);
-            PlaceReal("ArchMEP", "NurseCallHeadwall", perm, new Vector3(9.20f, 1.54f, -4.86f), -90f);
-            PlaceReal("ArchMEP", "NurseCallHeadwall", perm, new Vector3(17.68f, 1.54f, -6.37f), 90f);
-            PlaceReal("ArchMEP", "NurseCallHeadwall", perm, new Vector3(17.68f, 1.54f, -3.69f), 90f);
+            // Bedhead medical gas + O2 humidifier + reading sconce + call cord at fitted beds 1, 2, 4, 5 (synced to Ward102BedSlots!)
+            PlaceReal("ArchMEP", "NurseCallHeadwall", perm, new Vector3(9.20f, 1.54f, Ward102BedSlots[0].pos.z), -90f);
+            PlaceReal("ArchMEP", "NurseCallHeadwall", perm, new Vector3(9.20f, 1.54f, Ward102BedSlots[1].pos.z), -90f);
+            PlaceReal("ArchMEP", "NurseCallHeadwall", perm, new Vector3(17.68f, 1.54f, Ward102BedSlots[3].pos.z), 90f);
+            PlaceReal("ArchMEP", "NurseCallHeadwall", perm, new Vector3(17.68f, 1.54f, Ward102BedSlots[4].pos.z), 90f);
 
             // Hanging IV saline drip bottles & tubing on P.102 supplementary IV stands (slots 3 & 6) in B!
-            PlaceReal("ClinicalProps", "IVSalineDrip", repB, new Vector3(9.85f, 1.98f, -3.62f), -90f, pairRB: false);
-            PlaceReal("ClinicalProps", "IVSalineDrip", repB, new Vector3(17.00f, 1.98f, -0.10f), 90f, pairRB: false);
+            PlaceReal("ClinicalProps", "IVSalineDrip", repB, Ward102BedSlots[2].pos + new Vector3(-0.62f, 1.98f, -0.57f), -90f, pairRB: false);
+            PlaceReal("ClinicalProps", "IVSalineDrip", repB, Ward102BedSlots[5].pos + new Vector3(0.62f, 1.98f, 0.57f), 90f, pairRB: false);
 
-            // Nightstand lived-in personal items (water pitcher, bowl, medicine packets) in B (2005 operational!)
-            PlaceReal("WardLife", "PatientBedsideClutter", repB, new Vector3(9.79f, 0.785f, -7.41f), -90f, pairRB: false);
-            PlaceReal("WardLife", "PatientBedsideClutter", repB, new Vector3(9.79f, 0.785f, -5.60f), -90f, pairRB: false);
-            PlaceReal("WardLife", "PatientBedsideClutter", repB, new Vector3(17.06f, 0.785f, -5.63f), 90f, pairRB: false);
+            // Nightstand lived-in personal items (water pitcher, bowl, medicine packets) in B (synced to staggered cabinets!)
+            PlaceReal("WardLife", "PatientBedsideClutter", repB, Ward102BedSlots[0].pos + new Vector3(-0.68f, 0.785f, -0.74f), -88.5f, pairRB: false);
+            PlaceReal("WardLife", "PatientBedsideClutter", repB, Ward102BedSlots[1].pos + new Vector3(-0.68f, 0.785f, -0.74f), -92.0f, pairRB: false);
+            PlaceReal("WardLife", "PatientBedsideClutter", repB, Ward102BedSlots[3].pos + new Vector3(0.68f, 0.785f, 0.74f), 92.5f, pairRB: false);
 
             // Patient-family floor care items tucked outside center aisle (plastic tote, basin, rolled mat, sandals) in B!
             PlaceReal("WardLife", "FamilyCareCluster", repB, new Vector3(10.85f, 0f, -7.32f), 170f, pairRB: false);
@@ -392,7 +420,7 @@ namespace CTCC.Editor
             PlaceReal("ArchMEP", "WallPosterRules", loc03Perm, new Vector3(5.65f, 1.62f, 2.88f), -90f);
             PlaceReal("WardLife", "LabCoatRack", loc03Perm, new Vector3(-0.98f, 0f, 6.20f), -90f);
             // Active 2005 B-shift lived-in patient bedside items on Bed 1 (clear of Bed 3 interactive drawer & Bed 4 canon!)
-            PlaceReal("WardLife", "PatientBedsideClutter", loc03RepB, new Vector3(7.08f, 0.785f, 2.52f), 180f, pairRB: false);
+            // Bedside clusters are anchored to the actual cabinets in DressExistingProps.
 
             // --- LOC04 Emergency Threshold (x=[-1..9], z=[16..22]) ---
             var loc04Perm = Group("Realism · LOC04 Emergency", zones["LOC04"].permanent);
@@ -455,7 +483,8 @@ namespace CTCC.Editor
             PlaceReal("AdminArchive", "ArchiveBoxStack", perm, new Vector3(2.48f, 8.0f, 30.25f), 168f);
             PlaceReal("AdminArchive", "ArchiveBoxStack", perm, new Vector3(-2.45f, 8.0f, 37.82f), 8f);
             PlaceReal("AdminArchive", "ArchiveStepLadder", perm, new Vector3(1.55f, 8.0f, 32.85f), -35f);
-            PlaceReal("AdminArchive", "PedestalStandFan", perm, new Vector3(-2.85f, 8.0f, 32.15f), -125f);
+            // F-13 fix: moved clear of archive rack (previously clipping at x=-2.85, z=32.15!)
+            PlaceReal("AdminArchive", "PedestalStandFan", perm, new Vector3(-1.90f, 8.0f, 30.85f), -135f);
             PlaceReal("WardLife", "CorkNoticeBoard", perm, new Vector3(-1.45f, 9.58f, 29.60f), 180f);
             // Abandoned R-2012 spilled files & dust pools across archive floor!
             PlaceReal("AdminArchive", "SpilledFoldersFloor", realR, new Vector3(-1.85f, 8.0f, 34.15f), 22f, pairRB: false, forceAged: true);
@@ -517,8 +546,11 @@ namespace CTCC.Editor
             GroundShadow(perm, "LOC09 Switchgear", new Vector3(10.02f, b1, 35.70f), 0.90f, 2.35f);
             GroundShadow(perm, "LOC09 Workbench", new Vector3(5.05f, b1, 34.10f), 1.05f, 1.95f);
             Decal("LOC09 · Floor seepage", "DampFloor", new Vector3(7.45f, b1 + 0.012f, 38.6f), Vector3.up, 3.6f, 4.8f, 0.14f, perm, 0.72f, 14f);
+            Decal("LOC09 · PuddleMirror_Plant", "PuddleMirror", new Vector3(7.25f, b1 + 0.010f, 37.4f), Vector3.up, 2.35f, 1.85f, 0.10f, realR, 0.90f, -18f, 22f);
             Decal("LOC09 · Wall lime spall", "PlasterPeel", new Vector3(4.56f, b1 + 1.55f, 36.4f), Vector3.right, 1.9f, 1.7f, 0.14f, realR, 0.84f);
+            Decal("LOC09 · PlasterCrumb_W", "PlasterCrumbScatter", new Vector3(4.94f, b1 + 0.009f, 36.4f), Vector3.up, 1.55f, 0.92f, 0.09f, realR, 0.90f, 90f, 22f);
             Decal("LOC09 · Baseboard moss", "MossDamp", new Vector3(10.42f, b1 + 0.36f, 39.2f), Vector3.left, 2.8f, 0.75f, 0.14f, realR, 0.80f);
+            Decal("LOC09 · WindDrift_SE", "CornerWindDrift", new Vector3(9.85f, b1 + 0.009f, 32.1f), Vector3.up, 1.35f, 1.35f, 0.09f, realR, 0.88f, 180f, 22f);
             Lamp("LOC09 Technical Bulkhead Amber", LightType.Point, new Vector3(7.50f, b1 + 2.55f, 35.8f), 2.6f, 8.8f, new Color(0.92f, 0.74f, 0.46f), perm);
 
             // --- LOC10 Morgue (x=[-1.5..4.5], z=[36..42]) — cold clinical forensic realism! ---
@@ -534,6 +566,10 @@ namespace CTCC.Editor
             GroundShadow(perm, "LOC10 Autopsy", new Vector3(2.15f, b1, 40.68f), 2.45f, 1.15f);
             GroundShadow(perm, "LOC10 Gurney", new Vector3(0.28f, b1, 41.32f), 2.15f, 0.95f);
             Decal("LOC10 · Cold damp floor", "DampFloor", new Vector3(1.85f, b1 + 0.012f, 39.4f), Vector3.up, 3.2f, 2.6f, 0.14f, perm, 0.68f, -12f);
+            Decal("LOC10 · PuddleMirror_Autopsy", "PuddleMirror", new Vector3(2.05f, b1 + 0.010f, 39.95f), Vector3.up, 2.25f, 1.75f, 0.10f, realR, 0.92f, 8f, 22f);
+            Decal("LOC10 · PovidineSpill_Autopsy", "PovidineSpill", new Vector3(2.82f, b1 + 0.010f, 40.42f), Vector3.up, 0.88f, 0.78f, 0.10f, realR, 0.90f, -24f, 22f);
+            Decal("LOC10 · BedDragScuff_Gurney", "BedDragScuff", new Vector3(0.95f, b1 + 0.010f, 40.25f), Vector3.up, 1.55f, 1.75f, 0.09f, realR, 0.84f, 16f, 22f);
+            Decal("LOC10 · DoorKickGrime", "DoorKickGrime", new Vector3(4.42f, b1 + 0.34f, 38.95f), Vector3.left, 1.25f, 0.66f, 0.10f, realR, 0.86f, 0f, 22f);
             var autopsySpot = Lamp("LOC10 Autopsy Surgical Spot", LightType.Spot, new Vector3(2.15f, b1 + 2.45f, 40.68f), 4.2f, 6.2f, new Color(0.84f, 0.95f, 0.98f), perm);
             autopsySpot.transform.rotation = Quaternion.Euler(90f, 0f, 0f);
             autopsySpot.spotAngle = 72f;
@@ -555,7 +591,13 @@ namespace CTCC.Editor
                 PlaceReal("ArchMEP", "NurseCallHeadwall", perm, new Vector3(bx, b1 + 1.38f, 48.88f), 0f, pairRB: false, forceAged: true);
                 PlaceReal("AdminArchive", "SpilledFoldersFloor", perm, new Vector3(bx, b1, 41.8f + (bay % 2 == 0 ? -1.4f : 1.4f)), bay * 48f, pairRB: false, forceAged: true);
                 Decal($"LOC12 · Floor grime {bay}", "FloorScuffGrime", new Vector3(bx, b1 + 0.012f, 42.0f), Vector3.up, 3.6f, 4.4f, 0.14f, perm, 0.70f, bay * 20f);
+                // Break empty center aisle of abandoned B1 Wing C ward with clinical props & puddle reflections
+                PlaceReal("ClinicalProps", "MayoInstrumentStand", perm, new Vector3(bx + 1.15f, b1, 39.8f + (bay % 2) * 4.4f), 25f + bay * 42f, pairRB: false, forceAged: true);
+                PlaceBlenderModel("CTCC_LOC03_WardStool", perm, new Vector3(bx - 1.05f, b1, 44.1f - (bay % 2) * 4.1f), bay * 38f, pairRB: false, forceAged: true, castShadows: false);
+                if (bay == 1)
+                    PlaceBlenderModel("CTCC_PROP_HospitalWheelchair", perm, new Vector3(23.15f, b1, 43.25f), -52f, pairRB: false, forceAged: true, castShadows: false);
             }
+            Decal("LOC12 · PuddleMirror center", "PuddleMirror", new Vector3(25.2f, b1 + 0.010f, 42.2f), Vector3.up, 2.8f, 2.1f, 0.10f, realR, 0.90f, 12f, 22f);
         }
 
         // =========================================================================================
@@ -640,9 +682,47 @@ namespace CTCC.Editor
             GroundShadow(wingPerm, "KB Lab Bench N", new Vector3(-30.0f, kbY1, 26.8f), 2.65f, 1.05f);
             Decal("KB-Lab · Spill R", "DampFloor", new Vector3(-30.0f, kbY1 + 0.012f, 24.4f), Vector3.up, 3.2f, 2.8f, 0.14f, wingReal, 0.62f, -15f);
 
-            // 2F K-B Specialist desks dressed
-            foreach (float cz in new[] { -4.4f, 2.1f, 8.7f, 15.3f })
+            // F-06: 2F K-B Specialist Clinics & Corridor — full 3A lived-in dressing, structural beams, trim & R/B contrast!
+            foreach (float bz in new[] { 0.8f, 6.2f, 11.6f, 17.0f, 22.4f })
+                ArchBeam(wingPerm, $"KB-2F · Dầm {bz:0.0}", new Vector3(-30.0f, kbY2 + 3.58f, bz), 15.2f, true);
+            WallTrimRun(wingPerm, "KB-2F · Corr W", kbY2, false, -31.52f, 1f, 0.8f, 23.6f);
+            WallTrimRun(wingPerm, "KB-2F · Corr E", kbY2, false, -28.48f, -1f, -7.2f, 23.6f);
+            PlaceReal("ArchMEP", "FireHoseCabinet", wingPerm, new Vector3(-28.50f, kbY2 + 1.24f, 3.2f), 90f);
+            PlaceReal("ArchMEP", "FireHoseCabinet", wingPerm, new Vector3(-31.48f, kbY2 + 1.24f, 16.4f), -90f);
+            PlaceReal("WardLife", "CorkNoticeBoard", wingPerm, new Vector3(-28.50f, kbY2 + 1.62f, 9.8f), 90f);
+            PlaceReal("ArchMEP", "WallPosterRules", wingPerm, new Vector3(-31.48f, kbY2 + 1.60f, 6.8f), -90f);
+            PlaceReal("ArchMEP", "WallPosterHandwash", wingPerm, new Vector3(-28.50f, kbY2 + 1.60f, 14.5f), 90f);
+            PlaceReal("WardLife", "PottedIndoorPalm", wingPerm, new Vector3(-29.05f, kbY2, 23.2f), 32f);
+            PlaceReal("WardLife", "PottedIndoorPalm", wingPerm, new Vector3(-31.05f, kbY2, 1.4f), -25f);
+            PlaceLib("LIB-HYGN-020", wingPerm, new Vector3(-28.95f, kbY2, 12.6f), 90f);
+            Decal("KB-2F · Corr Wear R", "FloorScuffGrime", new Vector3(-30.0f, kbY2 + 0.012f, 10.5f), Vector3.up, 2.8f, 16.0f, 0.14f, wingReal, 0.58f, 4f);
+            Decal("KB-2F · Corr Spilled R", "WaterRun", new Vector3(-31.50f, kbY2 + 1.60f, 13.8f), Vector3.right, 1.1f, 2.0f, 0.14f, wingReal, 0.72f);
+            float[] kb2EastZ = { -4.4f, 2.1f, 8.7f, 15.3f, 21.4f };
+            for (int ei = 0; ei < kb2EastZ.Length; ei++)
+            {
+                float cz = kb2EastZ[ei];
                 PlaceReal("ClinicalProps", "DoctorDeskCluster", wingPerm, new Vector3(-25.0f, kbY2 + 0.882f, cz), -90f);
+                PlaceLib("LIB-ADMN-032", wingPerm, new Vector3(-25.0f, kbY2 + 0.882f, cz + 0.36f), -90f);
+                PlaceReal("ArchMEP", "WallPosterSnellen", wingPerm, new Vector3(-28.28f, kbY2 + 1.62f, cz - 0.85f), -90f);
+                PlaceReal("WardLife", "LabCoatRack", wingPerm, new Vector3(-28.28f, kbY2, cz + 1.65f), -90f);
+                PlaceLib("LIB-MEP-043", wingPerm, new Vector3(-22.45f, kbY2 + 2.60f, cz), 90f);
+                GroundShadow(wingPerm, $"KB-2F EDesk {ei}", new Vector3(-25.0f, kbY2, cz), 0.95f, 1.65f);
+            }
+            float[] kb2WestZ = { 2.1f, 8.7f, 15.3f, 21.4f };
+            for (int wi = 0; wi < kb2WestZ.Length; wi++)
+            {
+                float cz = kb2WestZ[wi];
+                PlaceReal("ClinicalProps", "DoctorDeskCluster", wingPerm, new Vector3(-33.4f, kbY2 + 0.882f, cz + 1.45f), 0f);
+                PlaceReal("ClinicalProps", "ExamScaleHeight", wingPerm, new Vector3(-32.25f, kbY2, cz - 1.55f), 90f);
+                PlaceLib("LIB-CLIN-015", wingPerm, new Vector3(-35.25f, kbY2, cz + 0.15f), -135f);
+                PlaceReal("ArchMEP", wi == 0 ? "WallPosterXRay" : "WallPosterHandwash", wingPerm, new Vector3(-31.72f, kbY2 + 1.62f, cz - 0.95f), 90f);
+                PlaceLib("LIB-MEP-043", wingPerm, new Vector3(-37.55f, kbY2 + 2.60f, cz), -90f);
+                if (wi == 1)
+                    PlaceLib("LIB-CLIN-016", wingPerm, new Vector3(-36.45f, kbY2, cz + 0.75f), -35f);
+                else if (wi == 3)
+                    PlaceLib("LIB-HYGN-004", wingPerm, new Vector3(-32.35f, kbY2, cz + 1.60f), 90f);
+                GroundShadow(wingPerm, $"KB-2F WCouch {wi}", new Vector3(-35.6f, kbY2, cz - 0.8f), 1.15f, 2.25f);
+            }
 
             // -------------------------------------------------------------------------------------
             // B. BLOCK K-C — 3-STORY INPATIENT WARD BLOCK (1F-3F Wards & Nursing Corridors)
@@ -664,6 +744,18 @@ namespace CTCC.Editor
                 PlaceReal("WardLife", "CorkNoticeBoard", wingPerm, new Vector3(33.55f, fy + 1.62f, 67.68f), 0f);
                 PlaceReal("ClinicalProps", "ExamScaleHeight", wingPerm, new Vector3(38.9f, fy, 67.35f), 0f);
                 PlaceReal("WardLife", "WetFloorAndMopSet", wingRepB, new Vector3(42.8f, fy, 67.15f), 30f, pairRB: false);
+                // F-06: Break empty K-C wide corridors & blank dayhall walls with boards, water cooler, palms & trim!
+                WallTrimRun(wingPerm, $"KC-F{f + 1} · CorrN", fy, true, 67.74f, -1f, 22.6f, 44.5f);
+                PlaceReal("WardLife", "CorkNoticeBoard", wingPerm, new Vector3(26.8f, fy + 1.62f, 67.68f), 0f);
+                PlaceReal("ArchMEP", "WallPosterRules", wingPerm, new Vector3(41.2f, fy + 1.60f, 67.68f), 0f);
+                PlaceLib("LIB-HYGN-020", wingPerm, new Vector3(31.2f, fy, 67.25f), 0f);
+                PlaceReal("WardLife", "PottedIndoorPalm", wingPerm, new Vector3(23.1f, fy, 67.20f), 30f + f * 24f);
+                PlaceReal("WardLife", "PottedIndoorPalm", wingPerm, new Vector3(44.1f, fy, 67.20f), -40f);
+                // Decorate blank corridor divider face (x=27.92/33.54/39.16 facing open dayhall!) so kc1-dayhall-diag isn't plain white!
+                PlaceReal("WardLife", "CorkNoticeBoard", wingPerm, new Vector3(28.04f, fy + 1.62f, 59.5f), -90f);
+                PlaceReal("ArchMEP", "WallPosterHandwash", wingPerm, new Vector3(33.66f, fy + 1.58f, 59.5f), -90f);
+                PlaceReal("ArchMEP", "WallPosterER", wingPerm, new Vector3(39.28f, fy + 1.62f, 59.5f), -90f);
+                Decal($"KC-F{f + 1} · Corr Wear R", "FloorScuffGrime", new Vector3(34.5f, fy + 0.012f, 65.1f), Vector3.up, 18.0f, 2.4f, 0.14f, wingReal, 0.54f, f * 5f);
                 GroundShadow(wingPerm, $"KC-F{f + 1} NurseDesk", new Vector3(35.0f, fy, 66.85f), 1.65f, 0.95f);
                 if (f == 0)
                     Lamp("KC-F1 Nurse Desk Warm Lamp B", LightType.Point, new Vector3(35.2f, fy + 1.48f, 66.75f), 1.55f, 5.2f, new Color(1.0f, 0.86f, 0.62f), wingRepB);
@@ -678,12 +770,18 @@ namespace CTCC.Editor
                     PlaceReal("ArchMEP", "WallPosterRules", wingPerm, new Vector3(x0 + 1.15f, fy + 1.56f, 51.55f), 0f);
                     PlaceReal("ArchMEP", "NurseCallHeadwall", wingPerm, new Vector3(x0 + 0.14f, fy + 1.38f, 47.62f), -90f);
                     PlaceReal("ArchMEP", "NurseCallHeadwall", wingPerm, new Vector3(x1 - 0.14f, fy + 1.38f, 47.62f), 90f);
-                    if (f == 0 || f == 1)
+                    if (f == 0 || f == 1 || (f == 2 && w % 2 == 0))
                     {
-                        PlaceReal("WardLife", "PatientBedsideClutter", wingRepB, new Vector3(x0 + 0.42f, fy + 0.785f, 48.35f), -90f, pairRB: false);
-                        PlaceReal("WardLife", "FamilyCareCluster", wingRepB, new Vector3(x0 + 1.45f, fy, 46.85f), 175f, pairRB: false);
-                        PlaceReal("ClinicalProps", "IVSalineDrip", wingRepB, new Vector3(cx - 0.4f, fy + 1.98f, 49.0f), 0f, pairRB: false);
+                        PlaceReal("WardLife", "PatientBedsideClutter", wingRepB, new Vector3(x0 + 0.42f, fy + 0.785f, 48.35f + (w % 2) * 0.45f), -90f, pairRB: false);
+                        PlaceReal("WardLife", "FamilyCareCluster", wingRepB, new Vector3(x0 + 1.45f + (w % 2) * 0.35f, fy, 46.85f), 160f + w * 18f, pairRB: false);
+                        PlaceReal("ClinicalProps", "IVSalineDrip", wingRepB, new Vector3(cx - 0.4f + (f - 1) * 0.25f, fy + 1.98f, 49.0f), w * 25f, pairRB: false);
                     }
+                    if ((f + w) % 3 == 0)
+                        PlaceLib("LIB-CLIN-013", wingPerm, new Vector3(cx + 0.45f, fy, 49.85f), 15f + w * 16f);
+                    else if ((f + w) % 3 == 1)
+                        PlaceLib("LIB-CLIN-015", wingPerm, new Vector3(cx - 0.65f, fy, 48.10f), -135f);
+                    else
+                        PlaceReal("WardLife", "CrutchesAndStools", wingPerm, new Vector3(x1 - 0.55f, fy, 50.85f), 120f + w * 22f);
                     Decal($"KC-F{f + 1}W{w + 1} · Wear R", "FloorScuffGrime", new Vector3(cx, fy + 0.012f, 49.0f), Vector3.up, 2.2f, 3.8f, 0.14f, wingReal, 0.52f, w * 12f);
                 }
             }
@@ -741,8 +839,10 @@ namespace CTCC.Editor
             PlaceReal("ArchMEP", "ACIndoorUnit", wingPerm, new Vector3(39.0f, kdY + 3.22f, 19.08f), 0f);
             PlaceReal("WardLife", "CrutchesAndStools", wingPerm, new Vector3(36.3f, kdY, 14.85f), 140f);
             GroundShadow(wingPerm, "KD XRay Table", new Vector3(38.8f, kdY, 16.6f), 2.85f, 1.85f);
-            // Wet Film Darkroom 3-Tank Developing Station + hanging clipped X-ray films + safelight!
+            // F-12: Wet Film Darkroom 3-Tank Developing Station + illuminated 4-bay X-ray film viewer + cool viewing glow!
             PlaceReal("ClinicalProps", "DarkroomTankAndRack", wingPerm, new Vector3(38.8f, kdY, 27.45f), 180f);
+            PlaceLib("LIB-CLIN-034", wingPerm, new Vector3(38.8f, kdY + 1.56f, 27.15f), 180f);
+            Lamp("KD Darkroom Viewbox Cool Glow", LightType.Point, new Vector3(38.8f, kdY + 1.56f, 27.85f), 1.4f, 4.2f, new Color(0.68f, 0.88f, 0.96f), wingPerm);
             PlaceReal("ArchMEP", "WallPosterXRay", wingPerm, new Vector3(35.52f, kdY + 1.62f, 30.65f), -90f);
 
             // -------------------------------------------------------------------------------------
@@ -764,13 +864,37 @@ namespace CTCC.Editor
             PlaceReal("AdminArchive", "PedestalStandFan", wingPerm, new Vector3(-26.9f, keY2, 47.6f), 95f);
             PlaceReal("ArchMEP", "ACIndoorUnit", wingPerm, new Vector3(-39.62f, keY2 + 3.05f, 49.8f), -90f);
             PlaceReal("ArchMEP", "ACIndoorUnit", wingPerm, new Vector3(-26.38f, keY2 + 3.05f, 49.8f), 90f);
+            // F-06: Two fully dressed Deputy Director Executive Offices (matching LOC08 quality!)
             PlaceReal("AdminArchive", "DirectorDeskDressing", wingPerm, new Vector3(-29.5f, keY2 + 0.882f, 60.2f), 0f);
+            PlaceLib("LIB-ADMN-032", wingPerm, new Vector3(-29.95f, keY2 + 0.882f, 60.2f), 0f);
+            PlaceLib("LIB-ADMN-035", wingPerm, new Vector3(-31.3f, keY2 + 0.44f, 58.65f), 0f);
+            PlaceReal("ArchMEP", "WallPosterCert", wingPerm, new Vector3(-26.38f, keY2 + 1.72f, 60.2f), 90f);
+            PlaceReal("ArchMEP", "ACIndoorUnit", wingPerm, new Vector3(-29.5f, keY2 + 3.05f, 62.58f), 180f);
+            PlaceReal("WardLife", "PottedIndoorPalm", wingPerm, new Vector3(-26.85f, keY2, 59.3f), -35f);
+            PlaceReal("AdminArchive", "PedestalStandFan", wingPerm, new Vector3(-32.2f, keY2, 61.5f), -125f);
+            Lamp("KE-2F Deputy East Banker Lamp", LightType.Point, new Vector3(-29.2f, keY2 + 1.38f, 60.2f), 1.6f, 4.5f, new Color(1.0f, 0.80f, 0.46f), wingRepB);
+
+            PlaceReal("AdminArchive", "DirectorDeskDressing", wingPerm, new Vector3(-36.5f, keY2 + 0.882f, 61.1f), 0f);
+            PlaceLib("LIB-ADMN-032", wingPerm, new Vector3(-36.95f, keY2 + 0.882f, 61.1f), 0f);
+            PlaceLib("LIB-ADMN-035", wingPerm, new Vector3(-36.5f, keY2 + 0.44f, 59.1f), 180f);
+            PlaceReal("ArchMEP", "WallPosterCert", wingPerm, new Vector3(-33.12f, keY2 + 1.72f, 60.0f), 90f);
+            PlaceReal("ArchMEP", "ACIndoorUnit", wingPerm, new Vector3(-36.5f, keY2 + 3.05f, 62.58f), 180f);
+            PlaceReal("WardLife", "PottedIndoorPalm", wingPerm, new Vector3(-39.05f, keY2, 58.3f), 30f);
+            PlaceReal("AdminArchive", "PedestalStandFan", wingPerm, new Vector3(-33.8f, keY2, 58.4f), 135f);
+            Lamp("KE-2F Deputy West Banker Lamp", LightType.Point, new Vector3(-36.2f, keY2 + 1.38f, 61.1f), 1.6f, 4.5f, new Color(1.0f, 0.80f, 0.46f), wingRepB);
+            WallTrimRun(wingPerm, "KE-2F · Deputy N", keY2, true, 62.56f, -1f, -39.5f, -26.5f);
             Lamp("KE-2F Stage Warm Wash B", LightType.Point, new Vector3(-33.0f, keY2 + 2.85f, 55.6f), 2.8f, 9.5f, new Color(1.0f, 0.88f, 0.68f), wingRepB);
-            // K-E 1F Admin desks & archive rooms
+            // F-03 fix: K-E 1F Admin desks & KHTH KE-102 dressing (NEVER place floating DoctorDeskCluster under the SW stair!)
+            PlaceReal("ClinicalProps", "DoctorDeskCluster", wingPerm, new Vector3(-35.65f, keY1 + 0.882f, 45.2f), 90f, scale: Vector3.one * 0.85f);
+            PlaceLib("LIB-ADMN-032", wingPerm, new Vector3(-35.65f, keY1 + 0.882f, 45.55f), 90f);
+            PlaceReal("WardLife", "CorkNoticeBoard", wingPerm, new Vector3(-36.90f, keY1 + 1.58f, 45.2f), -90f);
+            WallTrimRun(wingPerm, "KE-1F · Corr W", keY1, false, -34.42f, 1f, 41.6f, 62.4f);
+            WallTrimRun(wingPerm, "KE-1F · Corr E", keY1, false, -31.58f, -1f, 41.6f, 62.4f);
             foreach (float oz in new[] { 44.8f, 51.8f })
             {
                 PlaceReal("AdminArchive", "DirectorDeskDressing", wingPerm, new Vector3(-28.8f, keY1 + 0.882f, oz), -90f, scale: Vector3.one * 0.85f);
-                PlaceReal("ClinicalProps", "DoctorDeskCluster", wingPerm, new Vector3(-37.2f, keY1 + 0.882f, oz), 90f, scale: Vector3.one * 0.85f);
+                if (oz > 49.0f)
+                    PlaceReal("ClinicalProps", "DoctorDeskCluster", wingPerm, new Vector3(-37.2f, keY1 + 0.882f, oz), 90f, scale: Vector3.one * 0.85f);
             }
             PlaceReal("AdminArchive", "ArchiveBoxStack", wingPerm, new Vector3(-35.2f, keY1, 61.5f), 0f);
             PlaceReal("AdminArchive", "ArchiveBoxStack", wingPerm, new Vector3(-27.2f, keY1, 61.5f), 0f);
@@ -792,8 +916,9 @@ namespace CTCC.Editor
             GroundShadow(wingPerm, "KF Boiler", new Vector3(-11.2f, kfY, 68.5f), 1.65f, 2.75f);
             Decal("KF-Plant · Oil seepage", "DampFloor", new Vector3(-10.6f, kfY + 0.012f, 65.6f), Vector3.up, 3.8f, 4.6f, 0.14f, wingPerm, 0.68f, 12f);
 
-            // Bay 2: Hospital Laundry — Rolling Garment Rack of White Coats & Scrubs + Wet Floor Mop Set + Wall Rules!
+            // Bay 2: Hospital Laundry — Rolling Garment Rack of White Coats & Scrubs + Wet Floor Mop Set + Wall Rules + Folded Linen!
             PlaceReal("BasementService", "LaundryRackSet", wingPerm, new Vector3(-2.45f, kfY, 62.65f), 12f);
+            PlaceLib("LIB-SERV-019", wingPerm, new Vector3(-6.45f, kfY, 69.85f), -90f);
             PlaceReal("WardLife", "WetFloorAndMopSet", wingRepB, new Vector3(-5.85f, kfY, 63.85f), -35f, pairRB: false);
             PlaceReal("ArchMEP", "FireHoseCabinet", wingPerm, new Vector3(-7.04f, kfY + 1.24f, 64.2f), -90f);
             PlaceReal("ArchMEP", "WallPosterRules", wingPerm, new Vector3(-7.08f, kfY + 1.56f, 65.6f), -90f);
@@ -801,9 +926,12 @@ namespace CTCC.Editor
             GroundShadow(wingPerm, "KF LinenCart", new Vector3(-6.58f, kfY, 67.03f), 0.78f, 0.68f);
             Decal("KF-Laundry · Wet drain", "DrainStain", new Vector3(-4.1f, kfY + 0.012f, 67.4f), Vector3.up, 3.4f, 3.2f, 0.14f, wingPerm, 0.64f);
 
-            // Bay 3: Central Hospital Kitchen — Overhead Stainless Exhaust Hoods, Rice Sacks, Produce Crates & Meal Trays!
+            // Bay 3: Central Hospital Kitchen — Overhead Stainless Exhaust Hoods, Rice Sacks, Produce Crates, Meal Trays & Supply Racks!
             PlaceReal("BasementService", "KitchenStationSet", wingPerm, new Vector3(1.80f, kfY, 68.80f), 0f);
             PlaceReal("BasementService", "KitchenStationSet", wingPerm, new Vector3(2.20f, kfY, 63.40f), 180f);
+            PlaceReal("AdminArchive", "ArchiveBoxStack", wingPerm, new Vector3(4.35f, kfY, 69.60f), 90f);
+            PlaceReal("AdminArchive", "ArchiveBoxStack", wingPerm, new Vector3(0.05f, kfY, 71.25f), -90f);
+            PlaceReal("BasementService", "IndustrialDrumsAndPipes", wingPerm, new Vector3(4.25f, kfY, 60.45f), 18f);
             PlaceReal("ArchMEP", "WallPosterHandwash", wingPerm, new Vector3(-0.68f, kfY + 1.58f, 66.2f), -90f);
             PlaceReal("ArchMEP", "FireHoseCabinet", wingPerm, new Vector3(5.08f, kfY + 1.24f, 63.2f), 90f);
             GroundShadow(wingPerm, "KF Kettle N", new Vector3(1.80f, kfY, 68.80f), 2.25f, 1.15f);

@@ -259,25 +259,25 @@ def make_e10b_bay_manifest():
 
     d.rectangle((56, 56, W - 56, H - 56), outline=(102, 98, 86), width=3)
     d.text((92, 86), "TỜ KIỂM KÊ NGUỒN HỒ SƠ CỦA ÔNG BẢY  (VẬT CHỨNG E10b)", font=load_font(25, True), fill=ink)
-    d.text((92, 124), "Niêm phong ngày 15/11/2012 — Gửi kèm phong bì E10a ngoài cổng An Sinh", font=load_font(20), fill=(80, 76, 68))
+    d.text((92, 124), "Bản gốc 15–16/11/2012 (đã gửi kèm bộ ngoài) · Ghi chú bổ sung 17/11 chỉ có tại LOC08", font=load_font(19), fill=(80, 76, 68))
     d.line((92, 162, W - 92, 162), fill=ink, width=3)
 
-    y = 200
+    y = 196
     items = [
-        ("1. ĐỐI CHIẾU NGUỒN GỐC (H08):", "Toàn bộ giấy tờ trong hộp này do cô Lan lén gửi tôi giữ từ cuối năm 2005 và tôi thu thêm từ phòng giám đốc trước khi tòa nhà đóng cửa. Không có bản nào chép bịa."),
-        ("2. HẠN THÁO DỠ 7 NĂM:", "Ngày 18/11/2012 bệnh viện An Sinh chính thức tháo dỡ toàn khu. Sau đêm 17/11/2012, mọi dấu vết xây bít cửa Đông Khu C sẽ bị san phẳng vĩnh viễn."),
-        ("3. BỘ BẢN SAO NỘP ĐỘC LẬP:", "Tôi đã tự cất sẵn một bộ bản sao giấy tờ 2005–2006 (kèm bản kê E10b này) gửi bên ngoài để đề phòng bất trắc. Bộ đó KHÔNG có mặt sau phụ lục AS-05B (E01-B) và KHÔNG có liên chuyển 02:50 ở trong Khu C."),
-        ("4. CẢNH BÁO ĐÊM 16/11/2012:", "Hai đoạn đường liền có một chiếc xe biển lạ chạy chậm bám theo sau lưng tôi. Tôi buộc phải hẹn hoãn tin nhắn, bỏ chìa và phong bì E10a lại hòm thư ngoài cổng cho cậu tự đối chiếu.")
+        ("1. BẢN DANH MỤC GỐC (15–16/11 · ĐÃ GỬI NGOÀI):", "Bộ giấy gửi ngoài gồm bản sao 2005–2006 (E02, E04, E07, E09, giấy Lan) và phần danh mục gốc này. Tủ quyết toán LOC08 có tem niêm phong bàn giao 2006; danh sách tổ kiểm kê cuối 2012 không còn tên Vĩnh tại hiện trường."),
+        ("2. HẠN THÁO DỠ 7 NĂM:", "Ngày 18/11/2012 bệnh viện An Sinh chính thức bàn giao tháo dỡ — trùng khít hạn kết thúc theo dõi bảy năm."),
+        ("3. GHI CHÚ BỔ SUNG TẠI CHỖ (17/11 · CHỈ CÓ TẠI LOC08):", "Mở tủ niêm LOC08 thấy E01-A/B hai mặt, phiếu lệnh E06 và bản lưu thanh toán HD03. Gặp xe biển lạ bám theo hai đoạn đường nên tôi dừng chuyến đi giao — chưa có bản sao mới của E01-B hay PROP-XK12 được chuyển ra ngoài."),
+        ("4. BÀN LÀM VIỆC DỞ AN08 (CUỐI NGÀY 17/11):", "Rà tủ sắt LOC10 thấy liên hồng 02:50 (PROP-XK12) kẹt sau gáy tủ; đã mang xuống bàn kiểm kê cuối dãy LOC12 (AN08) để đối chiếu mã ngăn lạnh N-04 với nhãn N-04 mục #12 trên E04.")
     ]
     for head, body in items:
-        d.text((92, y), head, font=load_font(23, True), fill=red if "HẠN" in head or "CẢNH BÁO" in head else blue)
-        y += 34
-        y = draw_wrapped(d, body, 108, y, W - 208, load_font(22), ink, 35) + 26
+        d.text((92, y), head, font=load_font(22, True), fill=red if "HẠN" in head or "BỔ SUNG" in head else blue)
+        y += 32
+        y = draw_wrapped(d, body, 108, y, W - 208, load_font(21), ink, 34) + 22
 
-    d.rectangle((92, 1110, W - 92, 1280), fill=(218, 210, 192), outline=ink, width=2)
-    d.text((118, 1136), "“Cậu Minh: tôi không đứng ra phán xét cậu. Tôi chỉ đưa lại đủ giấy tờ", font=load_font(23, True), fill=ink)
-    d.text((118, 1176), "trước khi máy ủi vào sân sáng 18/11. Phần còn lại, tự tay cậu quyết.”", font=load_font(23, True), fill=ink)
-    d.text((660, 1228), "— Ông Bảy (bảo vệ cũ)", font=load_font(22, True), fill=blue)
+    d.rectangle((92, 1135, W - 92, 1295), fill=(218, 210, 192), outline=ink, width=2)
+    d.text((118, 1160), "“Cậu Minh: tôi không đứng ra phán xét cậu. Tôi chỉ đưa lại đủ giấy tờ", font=load_font(23, True), fill=ink)
+    d.text((118, 1200), "trước khi máy ủi vào sân sáng 18/11. Phần còn lại, tự tay cậu quyết.”", font=load_font(23, True), fill=ink)
+    d.text((660, 1248), "— Ông Bảy (bảo vệ cũ)", font=load_font(22, True), fill=blue)
 
     img.save(os.path.join(OUT_DIR, "Doc_Ch06_E10b_BayManifest.png"))
 
@@ -293,23 +293,26 @@ def make_hd03_contract():
     draw_three_broken_circles(d, 820, 210, 68, (64, 88, 104), width=5)
 
     d.rectangle((56, 56, W - 56, H - 56), outline=slate, width=3)
-    d.text((92, 88), "HỢP ĐỒNG TÀI TRỢ NGHIÊN CỨU · SỐ 01", font=load_font(23, True), fill=slate)
-    d.text((92, 126), "Ký kết năm 2003", font=load_font(19), fill=(86, 92, 98))
+    d.text((92, 88), "THỎA THUẬN TÀI TRỢ NGHIÊN CỨU · BẢN LƯU THANH TOÁN SỐ 02", font=load_font(22, True), fill=slate)
+    d.text((92, 126), "Ký kết tháng 07/2003 — Tách khỏi bộ hồ sơ nghiên cứu", font=load_font(19), fill=(86, 92, 98))
     d.line((92, 164, W - 92, 164), fill=slate, width=3)
 
-    d.text((92, 206), "THỎA THUẬN HỖ TRỢ CƠ SỞ VẬT CHẤT &", font=load_font(33, True), fill=ink)
+    d.text((92, 206), "THỎA THUẬN TÀI TRỢ CƠ SỞ VẬT CHẤT &", font=load_font(33, True), fill=ink)
     d.text((92, 250), "THEO DÕI LÂM SÀNG PHÁC ĐỒ AS-05", font=load_font(33, True), fill=ink)
 
     y = 330
     clauses = [
-        "• Bên tiếp nhận: Ban Giám đốc Bệnh viện Đa khoa An Sinh (đại diện: BS. Phạm Đức Vĩnh).",
-        "• Bên tài trợ: Quỹ hỗ trợ y tế tư nhân [tên pháp nhân bị bôi đen — chỉ còn dấu dập chìm 3 vòng tròn khuyết].",
-        "• Điều 4.2: Bên tài trợ cấp kinh phí cải tạo tầng hầm bán ngầm (Khu C) thành đơn vị theo dõi khép kín gồm 12 giường tách biệt khỏi luồng thăm nuôi thông thường.",
-        "• Điều 7.1: Mọi ca đáp ứng đặc biệt có thể điều chuyển thẳng về đơn vị tiếp nhận tuyến trên (mã định danh S-xx) theo lệnh liên ký nội bộ, không lưu sổ xuất viện thường quy.",
-        "• Điều 9.0: Toàn bộ tài liệu dự án tự động thu hồi khi cơ sở chấm dứt hoạt động."
+        "• Bên A (Đơn vị Tài trợ): Hội đồng Bảo trợ Tĩnh Tâm — Văn phòng Điều phối Đề án Bạch Hóa [dấu chìm ba vòng tròn khuyết].",
+        "• Bên B (Cơ sở Thực địa): Bệnh viện Từ thiện An Sinh (Đại diện: BS. Phạm Đức Vĩnh).",
+        "• Điều 4.2: Tài trợ kinh phí vận hành 88 giường công khai gắn kèm điều kiện duy trì Cơ sở Thực nghiệm Đáy Số 01 tại tầng bán hầm B1 (12 vị trí lưu trú kín, mã hóa ngoài sổ nhập viện thường quy).",
+        "• Điều 7.1: Theo dõi, hiệu chỉnh phác đồ AS-05 làm cơ sở đánh giá triển khai cho đơn vị tiếp nhận giai đoạn tiếp theo (Cơ sở 02); ca đáp ứng đặc biệt được điều chuyển theo lệnh liên ký nội bộ.",
+        "• Điều 9.0: Khi phát sinh rò rỉ thông tin mẫu thử ra khu công cộng hoặc chấm dứt hoạt động cơ sở, Bên A có quyền đình chỉ hạng mục và thu hồi toàn bộ hồ sơ nghiên cứu."
     ]
     for c in clauses:
-        y = draw_wrapped(d, c, 92, y, W - 184, load_font(23), ink, 38) + 22
+        y = draw_wrapped(d, c, 92, y, W - 184, load_font(22), ink, 36) + 20
+
+    d.text((92, 1180), "Ghi chú tay bên lề (BS. Phạm Đức Vĩnh — 07/2003):", font=load_font(20, True), fill=slate)
+    draw_wrapped(d, "“Khoa Nội–Nhi đã có đủ thuốc quý IV. Không được để rò rỉ làm mất nguồn viện trợ.”", 92, 1216, W - 184, load_font(22), (32, 48, 86), 34)
 
     img.save(os.path.join(OUT_DIR, "Doc_Ch06_HD03_Contract.png"))
 
@@ -322,30 +325,30 @@ def make_xk12_transfer_slip():
     blue = (28, 48, 92)
 
     d.rectangle((56, 56, W - 56, H - 56), outline=red, width=4)
-    d.text((92, 86), "LIÊN GIAO NHẬN CHUYỂN TUYẾN KHẨN  (VẬT CHỨNG PROP-XK12)", font=load_font(25, True), fill=red)
-    d.text((92, 124), "Tìm thấy trong túi niêm phong của ông Bảy cạnh Giường 12 — Khu C (LOC12)", font=load_font(20), fill=(86, 78, 66))
+    d.text((92, 86), "LIÊN GIAO NHẬN KHO · LOC10  (VẬT CHỨNG PROP-XK12)", font=load_font(25, True), fill=red)
+    d.text((92, 124), "Liên hồng lưu kho — đặt trong túi niêm phong trên bàn làm việc dở AN08 (LOC12)", font=load_font(19), fill=(86, 78, 66))
     d.line((92, 162, W - 92, 162), fill=ink, width=3)
 
-    d.text((92, 198), "BIÊN BẢN CHUYỂN NGƯỜI & XUẤT NGĂN LẠNH — 02:50", font=load_font(31, True), fill=ink)
-    d.text((92, 246), "Thời điểm lập: 02:50 rạng sáng 18/11/2005  (TRƯỚC báo cháy 02:58 đúng 8 phút)", font=load_font(22, True), fill=red)
+    d.text((92, 198), "BIÊN BẢN BÀN GIAO & XUẤT NGĂN LẠNH — 02:50", font=load_font(31, True), fill=ink)
+    d.text((92, 246), "Mốc bàn giao ghi trên liên: 02:50 ngày 18/11/2005  (Xe rời nhánh K-F lúc 02:56 · E09)", font=load_font(21, True), fill=red)
 
     # Split 2 boxes: C12 Alive transfer vs N-04 Substitute corpse
     d.rectangle((92, 306, W - 92, 620), fill=(242, 236, 220), outline=blue, width=3)
     d.text((118, 328), "PHẦN I — ĐIỀU CHUYỂN ĐỐI TƯỢNG CÒN SỐNG", font=load_font(24, True), fill=blue)
     y = 374
     y = draw_wrapped(d, "• Mã giường tại Khu C:   C12  (Họ tên: ĐỂ TRỐNG — Chưa xác định danh tính).", 118, y, W - 236, load_font(23, True), ink, 36) + 10
-    y = draw_wrapped(d, "• Mã tiếp nhận tuyến ngoài:   S-12   (Chuyển đi trong tình trạng CÒN SỐNG lúc 02:50 bằng xe chuyên dụng cổng sau).", 118, y, W - 236, load_font(23), blue, 36) + 10
+    y = draw_wrapped(d, "• Mã tiếp nhận tuyến ngoài:   S-12   (Bàn giao trong tình trạng CÒN SỐNG lúc 02:50; nơi nhận ghi trên liên: Cơ sở 02).", 118, y, W - 236, load_font(23), blue, 36) + 10
     draw_wrapped(d, "• Kỷ vật sót lại đáy hộp Giường 12: chỉ còn vết gỉ hình chiếc chìa khóa nhà đã mang theo người.", 118, y, W - 236, load_font(22), (76, 70, 62), 34)
 
     d.rectangle((92, 658, W - 92, 972), fill=(238, 226, 218), outline=red, width=3)
-    d.text((118, 680), "PHẦN II — XUẤT THI THỂ VÔ DANH TỪ NHÀ XÁC (THẾ THÂN)", font=load_font(24, True), fill=red)
+    d.text((118, 680), "PHẦN II — XUẤT NGĂN LẠNH NHÀ XÁC (MÃ N-04)", font=load_font(24, True), fill=red)
     y = 726
-    y = draw_wrapped(d, "• Nguồn xuất:   Ngăn lạnh N-04 (LOC10) — Nam vô danh nhập lưu ngày 14/11/2005 (đã tử vong 4 ngày trước hỏa hoạn).", 118, y, W - 236, load_font(23, True), ink, 36) + 10
-    y = draw_wrapped(d, "• Thời điểm đưa sang Khu C:   02:50  — khớp mục #12 trên Biên bản nhà xác E04.", 118, y, W - 236, load_font(23), red, 36) + 10
-    draw_wrapped(d, "• Đối chiếu toán học cuối cùng:  13 thi thể thu hồi = 12 người chết cháy (C01–C11 + Lan) + 01 thi thể thế thân N-04. Mã C12 KHÔNG nằm trong 13 người chết.", 118, y, W - 236, load_font(22, True), ink, 34)
+    y = draw_wrapped(d, "• Nguồn xuất:   Ngăn lạnh N-04 (LOC10) — Tử thi nam vô danh tiếp nhận lưu lạnh ngày 14/11/2005 (chết trước cháy).", 118, y, W - 236, load_font(23, True), ink, 36) + 10
+    y = draw_wrapped(d, "• Mối nối chứng minh trực tiếp:   Mã N-04 trên liên này ↔ nhãn N-04 đính kèm mục #12 trên Biên bản tiếp nhận E04 (kèm E09 xác nhận chuyến xe).", 118, y, W - 236, load_font(22), red, 36) + 10
+    draw_wrapped(d, "• Tổng 13 thi thể thu hồi = 12 người chết cháy (C01–C11 + Lan) + 01 thi thể vô danh N-04. Mã C12 KHÔNG nằm trong 13 người chết.", 118, y, W - 236, load_font(22, True), ink, 34)
 
     draw_stamp(d, 230, 1135, "02:50 · 18/11", "C12 → S-12", color=blue)
-    draw_stamp(d, 770, 1135, "XUẤT NGĂN", "N-04 → #12", color=red)
+    draw_stamp(d, 770, 1135, "XUẤT NGĂN", "N-04 · 14/11", color=red)
     d.text((92, 1300), "CHỨNG CỨ VẬT LÝ LỚP R — TỰ ĐỘNG GỘP VÀO BỘ HỒ SƠ NỘP (END03 / END04).", font=load_font(20, True), fill=blue)
 
     img.save(os.path.join(OUT_DIR, "Doc_Ch08_XK12_TransferSlip.png"))
@@ -358,8 +361,8 @@ def make_post_suspension_notice():
     slate = (42, 60, 78)
     red = (146, 36, 34)
 
-    # The symbol stays on the paper; its interpretation is gated by the inspected contract.
-    draw_three_broken_circles(d, 872, 180, 42, (136, 151, 164), width=3)
+    # DEC-V49-NARRATIVE-CANON-SYNC-01: Công văn cơ quan tiếp nhận hoàn toàn bình thường (KHÔNG in dấu FS24).
+    # Dấu ba vòng khuyết FS24 chuyển sang tờ giấy riêng của đầu mối y tế liên kết từng theo dõi Minh.
 
     d.rectangle((54, 54, W - 54, H - 54), outline=slate, width=4)
     d.text((92, 86), "CƠ QUAN TIẾP NHẬN HỒ SƠ", font=load_font(24, True), fill=slate)

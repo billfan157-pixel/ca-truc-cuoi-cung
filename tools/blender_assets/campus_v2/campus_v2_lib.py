@@ -46,18 +46,30 @@ H.PRINT_DIR = PRINT_DIR
 # --------------------------------------------------------------------------------------
 
 def _k_inox_brushed(b, A, P, gv, rnd, edge, cav):
-    """Hospital medical-grade 304 satin-brushed stainless steel (morgue banks, autopsy tables, kettles).
-    Calibrated satin metallic (0.62-0.68) so brushed inox reads crisply in both dim B1 & neutral daylight."""
-    brush = b.noise(b.vmath("MULTIPLY", P, (3.0, 95.0, 95.0)), 1.0, 4, 0.65)
-    tarnish = b.mapr(b.noise(P, 4.5, 4, 0.62), 0.45, 0.80)
-    col_b = b.mix(H.srgb(0.76, 0.79, 0.80), H.srgb(0.86, 0.88, 0.89), b.mapr(brush, 0.25, 0.75))
-    col_r = b.mix(H.srgb(0.60, 0.63, 0.62), H.srgb(0.72, 0.74, 0.72), b.mapr(brush, 0.25, 0.75))
-    col_r = b.mix(col_r, H.srgb(0.38, 0.37, 0.32), b.math("MULTIPLY", tarnish, 0.38))
+    """DEC-WORLD-20 P2-8: Scan-grade medical 304 directional brushed stainless steel (morgue cold bank,
+    autopsy table, sterilizer). Ultra-fine anisotropic horizontal hairline brush (no hammered noise!),
+    organic condensation water-film streaks & subtle wipe-cloth sheen modulation."""
+    # Ultra-fine horizontal anisotropic hairline polish along X across morgue doors
+    fine_brush = b.noise(b.vmath("MULTIPLY", P, (2.2, 185.0, 185.0)), 1.0, 5, 0.58)
+    micro_grain = b.noise(b.vmath("MULTIPLY", P, (4.5, 420.0, 420.0)), 1.0, 3, 0.50)
+    wipe_broad = b.noise(P, 3.6, 4, 0.55)
+    condense = b.mapr(b.noise(L._streak_coord(b, P, 7.5, 7.5, 0.55), 3.4, 4, 0.62), 0.52, 0.84)
+    tarnish = b.mapr(b.noise(P, 5.2, 4, 0.60), 0.50, 0.82)
+    brush = b.math("ADD", b.math("MULTIPLY", fine_brush, 0.72), b.math("MULTIPLY", micro_grain, 0.28))
+
+    col_b = b.mix(H.srgb(0.75, 0.78, 0.79), H.srgb(0.85, 0.87, 0.88), b.mapr(brush, 0.28, 0.74))
+    col_r = b.mix(H.srgb(0.58, 0.62, 0.62), H.srgb(0.70, 0.73, 0.72), b.mapr(brush, 0.28, 0.74))
+    col_r = b.mix(col_r, H.srgb(0.36, 0.37, 0.34), b.math("MULTIPLY", tarnish, 0.36))
+    col_r = b.mix(col_r, H.srgb(0.46, 0.50, 0.50), b.math("MULTIPLY", condense, 0.26))
     base = b.mix(col_b, col_r, A)
-    base = b.mix(base, H.srgb(0.28, 0.30, 0.30), b.math("MULTIPLY", cav, b.mixf(0.18, 0.40, A)))
-    rough = b.mixf(0.28, b.mixf(0.36, 0.54, tarnish), A)
-    metal = b.mixf(0.64, 0.52, A)
-    return base, rough, metal, brush, 0.08
+    base = b.mix(base, H.srgb(0.24, 0.26, 0.27), b.math("MULTIPLY", cav, b.mixf(0.22, 0.44, A)))
+    # Smooth satin roughness variation from wipe patches & condensation (prevents noisy specular sparkle!)
+    rough_b = b.mixf(0.24, 0.33, b.mapr(wipe_broad, 0.25, 0.75))
+    rough_r = b.mixf(0.28, 0.48, b.math("ADD", b.math("MULTIPLY", tarnish, 0.65), b.math("MULTIPLY", wipe_broad, 0.35)))
+    rough_r = b.mixf(rough_r, 0.20, b.math("MULTIPLY", condense, 0.40))
+    rough = b.mixf(rough_b, rough_r, A)
+    metal = b.mixf(0.76, 0.64, A)
+    return base, rough, metal, brush, 0.024
 
 
 def _k_enamel_red(b, A, P, gv, rnd, edge, cav):
@@ -72,27 +84,35 @@ def _k_enamel_red(b, A, P, gv, rnd, edge, cav):
 
 
 def _k_enamel_white_clinic(b, A, P, gv, rnd, edge, cav):
-    """Clinical ivory-white baked enamel (X-ray column, exam frames, cabinets, wall tiles)."""
-    broad = b.noise(P, 3.8, 4, 0.58)
-    grime = b.mapr(b.noise(L._streak_coord(b, P, 5.5, 5.5, 0.7), 3.2, 4, 0.64), 0.48, 0.78)
-    col_b = b.mix(H.srgb(0.80, 0.81, 0.77), H.srgb(0.86, 0.87, 0.83), b.mapr(broad, 0.25, 0.78))
-    col_r = b.mix(H.srgb(0.60, 0.61, 0.55), H.srgb(0.68, 0.69, 0.62), b.mapr(broad, 0.25, 0.78))
-    col_r = b.mix(col_r, H.srgb(0.32, 0.33, 0.27), b.math("MULTIPLY", grime, 0.52))
+    """Clean powder-coated medical ivory baked enamel (subtle micro orange-peel, zero cloudy mottling)."""
+    micro = b.noise(P, 190.0, 3, 0.50)
+    subtle_patina = b.mapr(b.noise(P, 7.5, 3, 0.52), 0.46, 0.82)
+    grime = b.mapr(b.noise(L._streak_coord(b, P, 8.5, 8.5, 0.55), 5.0, 3, 0.56), 0.58, 0.88)
+    col_b = b.mix(H.srgb(0.81, 0.82, 0.78), H.srgb(0.85, 0.86, 0.82), b.mapr(subtle_patina, 0.30, 0.75))
+    col_r = b.mix(H.srgb(0.68, 0.69, 0.64), H.srgb(0.73, 0.74, 0.68), b.mapr(subtle_patina, 0.30, 0.75))
+    col_r = b.mix(col_r, H.srgb(0.42, 0.42, 0.37), b.math("MULTIPLY", grime, 0.24))
     base = b.mix(col_b, col_r, A)
-    base = b.mix(base, H.srgb(0.22, 0.23, 0.20), b.math("MULTIPLY", cav, b.mixf(0.22, 0.48, A)))
-    return base, b.mixf(0.26, 0.48, A), 0.06, b.noise(P, 90.0, 3), 0.06
+    base = b.mix(base, H.srgb(0.28, 0.29, 0.26), b.math("MULTIPLY", cav, b.mixf(0.14, 0.34, A)))
+    base = b.mix(base, H.srgb(0.50, 0.51, 0.48), b.math("MULTIPLY", edge, b.mixf(0.06, 0.22, A)))
+    return base, b.mixf(0.32, 0.48, A), 0.08, micro, 0.025
 
 
 def _k_clinic_teal_vinyl(b, A, P, gv, rnd, edge, cav):
-    """1990s Vietnamese hospital teal-green vinyl (wheelchair, exam couch, cushions)."""
-    grain = b.noise(P, 130.0, 4, 0.66)
-    crease = b.noise(P, 9.0, 4, 0.56)
-    col_b = b.mix(H.srgb(0.12, 0.33, 0.28), H.srgb(0.17, 0.41, 0.35), b.mapr(crease, 0.25, 0.78))
-    col_r = b.mix(H.srgb(0.09, 0.22, 0.19), H.srgb(0.13, 0.28, 0.24), b.mapr(crease, 0.22, 0.78))
+    """DEC-WORLD-20 P2-8: Scan-grade pebbled medical leather/vinyl (wheelchair, exam couch, cushions)
+    with Voronoi leather-cell grain, tension compression creases & glossy seat-wear rub zones."""
+    pebble = b.voronoi(P, 260.0, "F1", 0.85, "Distance")
+    micro = b.noise(P, 180.0, 3, 0.60)
+    crease = b.noise(b.vmath("MULTIPLY", P, (8.0, 14.0, 10.0)), 1.4, 4, 0.62)
+    wear = b.mapr(b.noise(P, 3.2, 3, 0.55), 0.35, 0.78)
+    col_b = b.mix(H.srgb(0.11, 0.31, 0.26), H.srgb(0.17, 0.40, 0.34), b.mapr(crease, 0.25, 0.78))
+    col_r = b.mix(H.srgb(0.08, 0.20, 0.17), H.srgb(0.14, 0.29, 0.24), b.mapr(crease, 0.22, 0.78))
+    # Subtle pale cracked-vinyl rub patina along worn edges & folds in R
+    col_r = b.mix(col_r, H.srgb(0.24, 0.34, 0.30), b.math("MULTIPLY", edge, 0.34))
     base = b.mix(col_b, col_r, A)
-    base = b.mix(base, H.srgb(0.05, 0.09, 0.08), b.math("MULTIPLY", cav, 0.46))
-    h = b.math("ADD", b.math("MULTIPLY", grain, 0.48), b.math("MULTIPLY", crease, 0.52))
-    return base, b.mixf(0.34, 0.52, A), 0.0, h, 0.20
+    base = b.mix(base, H.srgb(0.04, 0.08, 0.07), b.math("MULTIPLY", cav, 0.52))
+    rough = b.mixf(b.mixf(0.30, 0.42, wear), b.mixf(0.42, 0.60, wear), A)
+    h = b.math("ADD", b.math("MULTIPLY", pebble, 0.46), b.math("ADD", b.math("MULTIPLY", crease, 0.36), b.math("MULTIPLY", micro, 0.18)))
+    return base, rough, 0.0, h, 0.18
 
 
 def _k_ind_pump_blue(b, A, P, gv, rnd, edge, cav):
@@ -473,7 +493,7 @@ def register_campus_v2_kinds():
 register_campus_v2_kinds()
 
 PASSTHROUGH_MATS = (
-    "Glass", "FrostedGlass", "DeadTube", "LiveTube", "WarmGlow",
+    "Glass", "FrostedGlass", "TulleSheer", "DeadTube", "LiveTube", "WarmGlow",
     "CrimsonGlow", "WindowDarkR", "WindowLitB", "TropicalLeaf", "TropicalShrub",
     "Sign_CampusMap", "ExteriorFacade", "BaseTrim", "CampusStuccoR", "DadoR",
     "Frame", "MetalOld", "WoodDoor", "CorrugatedRoof", "ConcreteRaw",

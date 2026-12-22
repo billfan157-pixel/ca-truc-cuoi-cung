@@ -218,79 +218,104 @@ def make_emergency_roof_sign():
 
 
 def make_campus_wayfinding_map():
-    """Original fictional 6-block An Sinh Hospital courtyard directory map board (1024x768)."""
+    """Original fictional 6-block An Sinh Hospital courtyard directory map board (1024x768, crisp high-contrast matte)."""
     w, h = 1024, 768
-    img = Image.new("RGB", (w, h), "#d9d6c2")
+    img = Image.new("RGB", (w, h), "#d1ceb8")
     draw = ImageDraw.Draw(img)
-    draw.rectangle((14, 14, w - 15, h - 15), outline="#1f4240", width=10)
-    draw.rectangle((14, 14, w - 15, 116), fill="#1c4441")
-    draw.text((512, 54), "SƠ ĐỒ TỔNG MẶT BẰNG · BỆNH VIỆN AN SINH", font=_font(36, True), fill="#f2efe1", anchor="mm")
-    draw.text((512, 94), "THÀNH LẬP 1987 · QUY HOẠCH KHUÔN VIÊN 6 KHỐI CHỨC NĂNG", font=_font(20, False), fill="#c8d8cf", anchor="mm")
+    draw.rectangle((12, 12, w - 13, h - 13), outline="#1a3936", width=10)
+    draw.rectangle((12, 12, w - 13, 118), fill="#173a37")
+    draw.text((512, 52), "SƠ ĐỒ TỔNG MẶT BẰNG · BỆNH VIỆN AN SINH", font=_font(36, True), fill="#f0ecd9", anchor="mm")
+    draw.text((512, 94), "THÀNH LẬP 1987  ·  QUY HOẠCH KHUÔN VIÊN 6 KHỐI CHỨC NĂNG", font=_font(19, False), fill="#c2d6cb", anchor="mm")
 
-    # Coordinate mapper: X in [-42..58] -> px [60..670], Z in [-30..80] -> py [700..155] (North up)
+    # Coordinate mapper: X in [-42..58] -> px [56..668], Z in [-30..80] -> py [680..150] (North up)
     def mp(x, z):
-        px = 65 + (x + 42.0) / 100.0 * 600.0
-        py = 700 - (z + 30.0) / 110.0 * 535.0
+        px = 56 + (x + 42.0) / 100.0 * 604.0
+        py = 678 - (z + 30.0) / 110.0 * 524.0
         return (int(px), int(py))
 
-    def draw_rect(x0, z0, x1, z1, fill, outline="#213533", width=3):
+    def draw_rect(x0, z0, x1, z1, fill, outline="#1f312f", width=3):
         p0 = mp(x0, z1)
         p1 = mp(x1, z0)
         draw.rectangle((p0[0], p0[1], p1[0], p1[1]), fill=fill, outline=outline, width=width)
 
-    # Site boundary & roads
-    draw_rect(-42, -30, 58, 80, "#c8ccb8", "#2d3f3c", 4)
-    draw_rect(-34, -30, -26, 40, "#a7ada3", "#888e84", 1)  # Public road
-    draw_rect(49, -30, 57, 45, "#b7a19a", "#8a6d65", 1)    # Ambulance road
-    draw_rect(10, 56, 18, 80, "#adaea8", "#7e807a", 1)     # Service road
-    draw_rect(-5, -20, 13, -8, "#b7bcb2", "#68706a", 2)    # Night courtyard LOC01
+    # Site boundary & segregated circulation roads
+    draw_rect(-42, -30, 58, 80, "#c2c7b1", "#253734", 4)
+    draw_rect(-34, -30, -26, 40, "#979f93", "#778075", 1)   # Public outpatient road
+    draw_rect(49, -30, 57, 74, "#a8918a", "#785d55", 1)     # Ambulance & East loop road
+    draw_rect(10, 56, 18, 80, "#9e9f98", "#6d706a", 1)      # North service road
+    draw_rect(-5, -20, 13, -8, "#acb3a8", "#58625c", 2)     # Night courtyard LOC01
+    draw_rect(37, 35, 52, 45, "#9ca29a", "#4e5652", 2)      # Rear sunken court (-1.90m)
 
-    # 6 Blocks
-    draw_rect(-15, -8, 18, 50, "#e3cfa0", "#554524", 4)    # K-A Main 3F
-    draw_rect(5.6, 8.1, 14.2, 14.1, "#9eb89e", "#3c5b3e", 2)  # Inner Light Court
-    draw_rect(-38, -8, -22, 28, "#b4d0c7", "#2c544b", 4)   # K-B Outpatient 2F
-    draw_rect(22, 45, 48, 67, "#b6c8d2", "#2c4657", 4)     # K-C Inpatient 3F
-    draw_rect(18, 14, 43, 32, "#dfb5ad", "#772f29", 4)     # K-D Emergency 1F
-    draw_rect(43, 16, 49, 29, "#c97468", "#772f29", 3)     # Ambulance canopy
-    draw_rect(-40, 41, -26, 63, "#ccc6b4", "#514a3b", 4)   # K-E Admin 2F
-    draw_rect(-14, 59, 10, 73, "#b9bab3", "#4c4d48", 4)    # K-F Logistics 1F
-    draw_rect(-22, 3, -15, 7, "#8ea49c", "#2c544b", 2)     # Link K-B to K-A
-    draw_rect(10, 46, 22, 50, "#8ea49c", "#2c4657", 2)     # Link K-A to K-C
+    # 6 Blocks + Covered links + Water Tower / Pump House KF-104
+    draw_rect(-15, -8, 18, 50, "#d9c28b", "#4c3c1d", 4)     # K-A Main 3F + B1
+    draw_rect(5.6, 8.1, 14.2, 14.1, "#89a88a", "#324d34", 2)  # Inner Light Court
+    draw_rect(-38, -8, -22, 28, "#9ec2b8", "#21463e", 4)    # K-B Outpatient 2F
+    draw_rect(22, 45, 48, 67, "#9eb5c4", "#223b4a", 4)      # K-C Inpatient 3F
+    draw_rect(18, 14, 43, 32, "#d49f96", "#6b2621", 4)      # K-D Emergency 1F
+    draw_rect(43, 16, 49, 29, "#b95f54", "#6b2621", 3)      # Ambulance canopy
+    draw_rect(-40, 41, -26, 63, "#bfb8a3", "#443d30", 4)    # K-E Admin 2F
+    draw_rect(-14, 59, 10, 73, "#a9aaa2", "#3e403b", 4)     # K-F Logistics 1F
+    draw_rect(-20.5, 64.5, -16.5, 68.5, "#8b989d", "#344247", 3)  # KF-104 Pump house / Water tower
+    draw_rect(-22, 3, -15, 7, "#7c948d", "#21463e", 2)      # Link K-B to K-A
+    draw_rect(10, 46, 22, 50, "#7c948d", "#223b4a", 2)      # Link K-A to K-C
 
-    f_blk = _font(17, True)
-    for label, cx, cz in (
-        ("NHÀ CHÍNH\n3 TẦNG + B1", 1, 24),
-        ("KHÁM BỆNH\n2 TẦNG", -30, 10),
-        ("NỘI TRÚ\n3 TẦNG", 35, 56),
-        ("CẤP CỨU", 30, 23),
-        ("HÀNH\nCHÍNH", -33, 52),
-        ("HẬU CẦN", -2, 66),
+    f_blk = _font(14, True)
+    f_blk_sm = _font(12, True)
+    for label, cx, cz, fnt in (
+        ("K-A · NHÀ CHÍNH\n3 TẦNG + B1", 1, 24, f_blk),
+        ("K-B\nKHÁM BỆNH\n2 TẦNG", -30, 10, f_blk_sm),
+        ("K-C · NỘI TRÚ\n3 TẦNG", 35, 56, f_blk),
+        ("K-D\nCẤP CỨU", 30.5, 23, f_blk),
+        ("K-E\nHÀNH\nCHÍNH", -33, 52, f_blk_sm),
+        ("K-F · HẬU CẦN", -2, 66, f_blk_sm),
     ):
-        draw.multiline_text(mp(cx, cz), label, font=f_blk, fill="#1a2626", anchor="mm", align="center")
+        draw.multiline_text(mp(cx, cz), label, font=fnt, fill="#111b1a", anchor="mm", align="center", spacing=2)
+
+    # Gate markers along bottom/top edges
+    f_gate = _font(12, True)
+    for label, gx, gz, bg_c in (
+        ("G1", -30, -29.5, "#1f5a75"),
+        ("G2", 4, -22, "#b5211c"),
+        ("G3", 53, -29.5, "#9c2420"),
+        ("G4", 14, 79, "#484d49"),
+    ):
+        gp = mp(gx, gz)
+        draw.rounded_rectangle((gp[0] - 16, gp[1] - 10, gp[0] + 16, gp[1] + 10), radius=4, fill=bg_c, outline="#f5f3e8", width=2)
+        draw.text(gp, label, font=f_gate, fill="#ffffff", anchor="mm")
 
     # You are here dot at Night Gate
-    yh = mp(4, -19)
-    draw.ellipse((yh[0] - 9, yh[1] - 9, yh[0] + 9, yh[1] + 9), fill="#b9221d", outline="#ffffff", width=3)
+    yh = mp(4, -18.5)
+    draw.ellipse((yh[0] - 9, yh[1] - 9, yh[0] + 9, yh[1] + 9), fill="#b9221d", outline="#f7f5eb", width=3)
+
+    # North compass arrow (clean minimal open lawn top-right of map area, clear of roads)
+    nx, ny = 582, 182
+    draw.polygon([(nx, ny - 16), (nx - 8, ny + 8), (nx, ny + 2), (nx + 8, ny + 8)], fill="#1a3936")
+    draw.text((nx, ny + 20), "B", font=_font(13, True), fill="#1a3936", anchor="mm")
 
     # Legend column on right
     lx = 690
-    draw.rectangle((lx - 12, 155, 996, 700), fill="#e6e2d1", outline="#324744", width=3)
-    draw.text((lx + 144, 185), "CHÚ DẪN KHU VỰC", font=_font(22, True), fill="#1b3a38", anchor="mm")
+    draw.rectangle((lx - 14, 150, 998, 682), fill="#e0dcc9", outline="#283d3a", width=3)
+    draw.rectangle((lx - 14, 150, 998, 198), fill="#214643")
+    draw.text((lx + 140, 174), "CHÚ DẪN KHU VỰC", font=_font(20, True), fill="#f2efe1", anchor="mm")
     legend = [
-        ("#e3cfa0", "Nhà chính (1987)\nTrực đêm, P.101, Khu B, B1"),
-        ("#b4d0c7", "Khoa Khám bệnh\nNgoại trú · Cổng chính"),
-        ("#dfb5ad", "Khoa Cấp cứu\nMái đón xe · Lối đông"),
-        ("#b6c8d2", "Khối Nội trú mới\n3 tầng · Cầu nối K-A"),
-        ("#ccc6b4", "Khối Hành chính\nQuản trị · Lưu trữ"),
-        ("#b9bab3", "Khu Hậu cần – Kỹ thuật\nCổng bắc · Nhà đại thể"),
-        ("#b9221d", "Vị trí hiện tại\nCổng phụ trực đêm"),
+        ("#d9c28b", "K-A · Nhà chính (1987)\nTrực đêm, P.101, Khu B, B1"),
+        ("#9ec2b8", "K-B · Khoa Khám bệnh\nNgoại trú · Cổng chính (G1)"),
+        ("#d49f96", "K-D · Khoa Cấp cứu\nMái đón xe · Cổng đông (G3)"),
+        ("#9eb5c4", "K-C · Khối Nội trú mới\n3 tầng · Cầu nối K-A"),
+        ("#bfb8a3", "K-E · Khối Hành chính\nKHTH · Kế toán · Hội trường"),
+        ("#a9aaa2", "K-F · Hậu cần & Đài nước\nNhà bơm KF-104 · Cổng bắc (G4)"),
+        ("#b9221d", "Vị trí hiện tại\nCổng phụ trực đêm (G2)"),
     ]
     for i, (col, text) in enumerate(legend):
-        y = 224 + i * 66
-        draw.rectangle((lx, y + 4, lx + 22, y + 26), fill=col, outline="#263230", width=2)
-        draw.multiline_text((lx + 32, y + 16), text, font=_font(15, False), fill="#1f2c2b", anchor="lm", spacing=3)
+        y = 216 + i * 64
+        draw.rectangle((lx, y + 6, lx + 22, y + 28), fill=col, outline="#1f2c2b", width=2)
+        draw.multiline_text((lx + 32, y + 17), text, font=_font(14, False), fill="#15201f", anchor="lm", spacing=3)
 
-    _weather_sign(img, 9099, strength=0.75)
+    # Bottom crisp status strip
+    draw.rectangle((56, 696, 998, 742), fill="#214643")
+    draw.text((527, 719), "G1: Khám ngoại trú   ·   G2: Trực đêm (21h–06h)   ·   G3: Cấp cứu 24/24   ·   G4: Hậu cần / Đại thể",
+              font=_font(16, True), fill="#ece9d7", anchor="mm")
+
     img.save(DEST / "Sign_CampusMap.png", optimize=True)
 
 

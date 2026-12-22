@@ -48,14 +48,21 @@ namespace CTCC.Editor
                 reportProps += report.childCount;
                 foreach (var renderer in root.GetComponentsInChildren<MeshRenderer>(true))
                 {
-                    if (region.finishes.Count(finish => finish.renderer == renderer && finish.real != null && finish.report != null) != 1)
+                    int slots = renderer.sharedMaterials.Length;
+                    bool Complete(Material[] layer) => layer != null && layer.Length == slots && layer.All(m => m != null);
+                    if (region.finishes.Count(f => f.renderer == renderer &&
+                            ((slots == 1 && f.real != null && f.report != null) ||
+                             (Complete(f.realMaterials) && Complete(f.reportMaterials)))) != 1)
                         issues.Add("R/B material binding: " + renderer.transform.parent.name);
                 }
                 foreach (var group in new[] { root, report })
                 foreach (var filter in group.GetComponentsInChildren<MeshFilter>(true))
                 {
-                    if (filter.sharedMesh == null || filter.sharedMesh.subMeshCount != 1)
-                        issues.Add("Mesh missing or multiple material slots: " + filter.name);
+                    var renderer = filter.GetComponent<MeshRenderer>();
+                    if (filter.sharedMesh == null || !renderer || filter.sharedMesh.subMeshCount is < 1 or > 3 ||
+                        filter.sharedMesh.subMeshCount != renderer.sharedMaterials.Length ||
+                        renderer.sharedMaterials.Any(m => !m))
+                        issues.Add("Missing mesh or invalid 1–3 slot binding: " + filter.name);
                     else
                         props.Add(filter.sharedMesh);
                 }

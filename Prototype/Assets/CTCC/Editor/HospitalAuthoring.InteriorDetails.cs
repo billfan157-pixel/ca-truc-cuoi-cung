@@ -43,19 +43,42 @@ namespace CTCC.Editor
                 if (model == null) throw new InvalidOperationException("Missing interior FBX: " + asset);
                 var item = (GameObject)PrefabUtility.InstantiatePrefab(model, rack);
                 var surfaces = item.GetComponentsInChildren<MeshRenderer>(true);
-                if (surfaces.Length != 1 || surfaces[0].sharedMaterials.Length != 1)
-                    throw new InvalidOperationException("Interior FBX must have one renderer and one atlased surface: " + asset);
+                if (surfaces.Length == 0 || surfaces.Length > 4)
+                    throw new InvalidOperationException("Interior FBX must have 1..4 renderers: " + asset);
 
                 var inUse = InteriorFinish(asset, "B");
                 var aged = InteriorFinish(asset, "R");
-                var surface = surfaces[0];
                 bool paired = parent == solid;
-                surface.sharedMaterial = paired ? aged : inUse;
-                surface.lightProbeUsage = LightProbeUsage.BlendProbes;
-                surface.reflectionProbeUsage = ReflectionProbeUsage.BlendProbes;
-                surface.shadowCastingMode = collisionSize == Vector3.zero ? ShadowCastingMode.Off : ShadowCastingMode.On;
-                PrefabUtility.RecordPrefabInstancePropertyModifications(surface);
-                if (paired) region.finishes.Add(new LayerFinish { renderer = surface, real = aged, report = inUse });
+                for (int rIdx = 0; rIdx < surfaces.Length; rIdx++)
+                {
+                    var surface = surfaces[rIdx];
+                    int slotCount = Mathf.Max(1, surface.sharedMaterials.Length);
+                    if (slotCount > 3)
+                        throw new InvalidOperationException("Interior FBX renderer exceeds 3-material Hero cap: " + asset);
+
+                    if (slotCount == 1 && rIdx == 0)
+                    {
+                        surface.sharedMaterial = paired ? aged : inUse;
+                        if (paired) region.finishes.Add(new LayerFinish { renderer = surface, real = aged, report = inUse });
+                    }
+                    else
+                    {
+                        var origMats = surface.sharedMaterials;
+                        var realArr = new Material[slotCount];
+                        var repArr = new Material[slotCount];
+                        for (int s = 0; s < slotCount; s++)
+                        {
+                            string slotName = origMats[s] != null ? origMats[s].name : string.Empty;
+                            ResolveHeroInteriorSlot(slotName, aged, inUse, out realArr[s], out repArr[s]);
+                        }
+                        surface.sharedMaterials = paired ? realArr : repArr;
+                        if (paired) region.finishes.Add(new LayerFinish { renderer = surface, realMaterials = realArr, reportMaterials = repArr });
+                    }
+                    surface.lightProbeUsage = LightProbeUsage.BlendProbes;
+                    surface.reflectionProbeUsage = ReflectionProbeUsage.BlendProbes;
+                    surface.shadowCastingMode = collisionSize == Vector3.zero ? ShadowCastingMode.Off : ShadowCastingMode.On;
+                    PrefabUtility.RecordPrefabInstancePropertyModifications(surface);
+                }
                 if (collisionSize != Vector3.zero)
                 {
                     rack.gameObject.layer = HospitalScene.SolidLayer;
@@ -146,10 +169,14 @@ namespace CTCC.Editor
                     foreach (var wc in permanentRoot.GetComponentsInChildren<Transform>(true)
                                  .Where(t => t.Find("Tay vịn vệ sinh") != null))
                         DressToilet(wc);
-                    foreach (float floor in new[] { .312f, 4.052f, 8.052f })
+                    for (int f = 0; f < 3; f++)
                     {
-                        Prep("K-C · Trạm điều dưỡng", new Vector3(36.69f, floor, 67.76f), 180f);
-                        Mount(working, "BedsideThings", "K-C · Vật dụng cạnh tủ", new Vector3(33.15f, floor + .784f, 48.42f), -24f);
+                        float floor = new[] { .312f, 4.052f, 8.052f }[f];
+                        var variant = new RoomVariation($"KC-F{f + 1}-W{f + 1}");
+                        float x = 22.30f + f * 5.62f + .39f;
+                        Prep($"K-C {f + 1} · Trạm điều dưỡng", new Vector3(36.69f + variant.Shift(6).x, floor, 67.76f), 180f);
+                        Mount(working, "BedsideThings", $"K-C {f + 1} · Vật dụng cạnh tủ",
+                            new Vector3(x, floor + .773f, 48.42f), variant.Yaw(7));
                     }
                     Wash("K-D · Phòng tiểu phẫu", new Vector3(35.22f, .212f, 30.63f), -90f);
                     Prep("K-D · Phòng tiểu phẫu", new Vector3(32.87f, .212f, 31.535f), 180f);
@@ -236,8 +263,9 @@ namespace CTCC.Editor
                 var filter = FilterMode.Trilinear;
                 int aniso = 16;
                 float mipBias = isText ? -0.45f : -0.20f;
+                const int maxHeroAtlasSize = 4096;
                 if (importer.textureType != type || importer.sRGBTexture != srgb || !importer.mipmapEnabled ||
-                    importer.wrapMode != TextureWrapMode.Clamp || importer.maxTextureSize != 2048 ||
+                    importer.wrapMode != TextureWrapMode.Clamp || importer.maxTextureSize != maxHeroAtlasSize ||
                     importer.textureCompression != TextureImporterCompression.CompressedHQ ||
                     importer.filterMode != filter || importer.anisoLevel != aniso ||
                     !Mathf.Approximately(importer.mipMapBias, mipBias))
@@ -246,7 +274,7 @@ namespace CTCC.Editor
                     importer.sRGBTexture = srgb;
                     importer.mipmapEnabled = true;
                     importer.wrapMode = TextureWrapMode.Clamp;
-                    importer.maxTextureSize = 2048;
+                    importer.maxTextureSize = maxHeroAtlasSize;
                     importer.textureCompression = TextureImporterCompression.CompressedHQ;
                     importer.filterMode = filter;
                     importer.anisoLevel = aniso;

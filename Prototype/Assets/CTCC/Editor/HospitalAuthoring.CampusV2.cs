@@ -234,20 +234,59 @@ namespace CTCC.Editor
                 staticArchitecture.Add(PlaceBlenderModel("CTCC_PROP_LabBenchSet", g, new Vector3(-30.0f, y1, 26.8f), 0f, pairRB: true, castShadows: false));
                 MountFluorescentUnderBeam(g, new Vector3(-30.0f, ClinicalLabBeamY, ClinicalLabBeamZ), alongX: true);
 
-                // 2F Specialist Clinics & Corridor Lights (clear of SW stairwell cutout at z<0.6!)
-                foreach (float cz in new[] { -4.4f, 2.1f, 8.7f, 15.3f, 21.4f })
+                // F-06: 2F Specialist Clinics (9 distinct clinical/diagnostic rooms + corridor waiting benches & lighting!)
+                // West rooms (x=[-37.7..-31.6]): 1=Ultrasound, 2=ECG, 3=ENT, 4=Dental/Procedure (clear of SW stairwell cutout z<0.6!)
+                float[] wCenters = { 2.1f, 8.7f, 15.3f, 21.4f };
+                for (int wi = 0; wi < wCenters.Length; wi++)
                 {
-                    if (cz > 1.0f)
-                        staticArchitecture.Add(PlaceBlenderPart("CTCC_PROP_OutpatientExamSet", "ExamCouch", g, new Vector3(-35.2f, y2, cz), 90f, pairRB: true));
+                    float cz = wCenters[wi];
+                    staticArchitecture.Add(PlaceBlenderPart("CTCC_PROP_OutpatientExamSet", "ExamCouch", g, new Vector3(-35.6f, y2, cz - 0.8f), 90f, pairRB: true));
+                    staticArchitecture.Add(PlaceBlenderPart("CTCC_PROP_OutpatientExamSet", "StepStool", g, new Vector3(-34.8f, y2, cz - 0.8f), 90f, pairRB: true));
+                    staticArchitecture.Add(PlaceBlenderPart("CTCC_PROP_OutpatientExamSet", "PrivacyScreen", g, new Vector3(-34.5f, y2, cz + 0.1f), 90f, pairRB: true));
+                    staticArchitecture.Add(PlaceBlenderModel("CTCC_LOC08_AdminDesk", g, new Vector3(-33.4f, y2, cz + 1.45f), 0f, pairRB: true, castShadows: false));
+                    staticArchitecture.Add(PlaceBlenderModel("CTCC_STAFF_NurseChair", g, new Vector3(-33.4f, y2, cz + 2.05f), 180f, pairRB: true, castShadows: false));
+                    staticArchitecture.Add(PlaceBlenderModel("CTCC_STAFF_WallMedCabinet", g, new Vector3(-37.55f, y2 + 1.56f, cz + 1.15f), -90f, pairRB: true, castShadows: false));
+                    if (wi == 0)
+                        staticArchitecture.Add(PlaceBlenderModel("CTCC_PROP_PatientMonitorCart", g, new Vector3(-36.4f, y2, cz + 0.55f), 65f, pairRB: true, castShadows: false));
+                    else if (wi == 1)
+                        staticArchitecture.Add(PlaceBlenderModel("CTCC_PROP_InstrumentTrolley", g, new Vector3(-36.2f, y2, cz + 0.70f), 20f, pairRB: true, castShadows: false));
+                    else if (wi == 2)
+                        staticArchitecture.Add(PlaceBlenderModel("CTCC_PROP_OxygenCylinderCart", g, new Vector3(-36.9f, y2, cz - 1.95f), 90f, pairRB: true, castShadows: false));
+                    else
+                        staticArchitecture.Add(PlaceBlenderModel("CTCC_PROP_LabBenchSet", g, new Vector3(-36.5f, y2, cz + 1.85f), 0f, pairRB: true, castShadows: false));
+                    staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_FluorescentFixture", g, new Vector3(-34.6f, y2 + 3.55f, cz), 90f, pairRB: true, castShadows: false));
+                }
+                // East rooms (x=[-28.4..-22.3]): Lab, Consultation, Head Doctor, Records, Specialist Diagnostics
+                float[] eCenters = { -4.4f, 2.1f, 8.7f, 15.3f, 21.4f };
+                for (int ei = 0; ei < eCenters.Length; ei++)
+                {
+                    float cz = eCenters[ei];
                     staticArchitecture.Add(PlaceBlenderModel("CTCC_LOC08_AdminDesk", g, new Vector3(-25.0f, y2, cz), -90f, pairRB: true, castShadows: false));
+                    staticArchitecture.Add(PlaceBlenderModel("CTCC_STAFF_NurseChair", g, new Vector3(-24.2f, y2, cz), 90f, pairRB: true, castShadows: false));
+                    staticArchitecture.Add(PlaceBlenderPart("CTCC_PROP_AdminOfficeSet", "FilingCabinet", g, new Vector3(-22.85f, y2, cz + 1.75f), 90f, pairRB: true));
+                    if (ei == 0 || ei == 3)
+                        staticArchitecture.Add(PlaceBlenderModel("CTCC_PROP_LabBenchSet", g, new Vector3(-26.8f, y2, cz - 1.95f), 0f, pairRB: true, castShadows: false));
+                    else if (ei == 1)
+                        staticArchitecture.Add(PlaceBlenderPart("CTCC_PROP_AdminOfficeSet", "GuestSofaSet", g, new Vector3(-27.0f, y2, cz - 1.85f), 0f, pairRB: true));
+                    else if (ei == 2)
+                        staticArchitecture.Add(PlaceBlenderPart("CTCC_PROP_AdminOfficeSet", "GlassBookcase", g, new Vector3(-28.05f, y2, cz + 1.45f), -90f, pairRB: true));
+                    else
+                        staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_ArchiveShelfRack", g, new Vector3(-23.2f, y2, cz - 1.85f), 90f, pairRB: true, castShadows: false));
+                    staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_FluorescentFixture", g, new Vector3(-25.4f, y2 + 3.55f, cz), 90f, pairRB: true, castShadows: false));
                     staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_FluorescentFixture", g, new Vector3(-30.0f, y2 + 3.55f, cz), 0f, pairRB: true, castShadows: false));
                 }
+                // Corridor waiting benches along central K-B 2F spine (leaving wide TCVN clear path!)
+                foreach (float bz in new[] { 4.2f, 11.4f, 18.2f })
+                    staticArchitecture.Add(PlaceBlenderModel("CTCC_LOC02_WaitingBench", g, new Vector3(-31.18f, y2, bz), -90f, pairRB: true, castShadows: false));
             }
 
-            // Operational B lighting inside K-B 1F Waiting/Pharmacy, Lab & 2F Clinics
+            // Operational B lighting inside K-B 1F Waiting/Pharmacy, Lab & 2F Clinics (+ subtle moonlight R for 3A atmosphere!)
             Lamp("KB-1F Waiting Hall Tubes B", LightType.Point, new Vector3(-29.5f, y1 + 3.1f, -2.5f), 5.2f, 18f, new Color(0.88f, 0.96f, 0.88f), gB);
             Lamp("KB-1F Clinical Lab Tubes B", LightType.Point, new Vector3(-30.0f, y1 + 3.1f, 23.8f), 4.6f, 15f, new Color(0.88f, 0.97f, 0.92f), gB);
             Lamp("KB-2F Specialist Corridor B", LightType.Point, new Vector3(-30.0f, y2 + 3.1f, 8.0f), 4.5f, 18f, new Color(0.86f, 0.96f, 0.88f), gB);
+            Lamp("KB-2F Specialist North B", LightType.Point, new Vector3(-30.0f, y2 + 3.1f, 18.5f), 3.6f, 15f, new Color(0.88f, 0.96f, 0.90f), gB);
+            Lamp("KB-2F West Clinics B", LightType.Point, new Vector3(-34.6f, y2 + 3.05f, 11.8f), 3.2f, 16f, new Color(0.90f, 0.96f, 0.91f), gB);
+            Lamp("KB-2F East Clinics B", LightType.Point, new Vector3(-25.4f, y2 + 3.05f, 11.8f), 3.2f, 16f, new Color(0.90f, 0.96f, 0.91f), gB);
         }
 
         // -----------------------------------------------------------------------------------------
@@ -295,9 +334,24 @@ namespace CTCC.Editor
                     if (art)
                     {
                         FurnishMeasuredWard(g, gB, id, fy, Rect.MinMaxRect(x0 + .08f, south + .08f, x1 - .08f, bedRoomEnd - .08f));
-                        AddWardWC(g, id + " · WC", new Vector3(x1 - 1.27f, fy, 52.75f), 0f, 2.30f, 2.30f);
+                        // Flush WC enclosure against WardDiv x1 (eliminates double stepped wall seam seen in kc1-dayhall-diag!)
+                        AddWardWC(g, id + " · WC", new Vector3(x1 - 1.20f, fy, 52.75f), 0f, 2.38f, 2.30f);
                         staticArchitecture.Add(PlaceBlenderModel("CTCC_LOC02_WaitingBench", g,
                             new Vector3(x0 + .67f, fy, 57.71f), -90f, pairRB: true, castShadows: false));
+                        // F-06: Vary K-C wide ward bay alcoves & corridors by floor/ward index (oxygen, wheelchairs, linen carts, benches!)
+                        int vIdx = f * 4 + ward;
+                        if (vIdx % 3 == 0)
+                            staticArchitecture.Add(PlaceBlenderModel("CTCC_LOC02_WaitingBench", g,
+                                new Vector3(x0 + .67f, fy, 60.45f), -90f, pairRB: true, castShadows: false));
+                        else if (vIdx % 3 == 1)
+                            staticArchitecture.Add(PlaceBlenderModel("CTCC_PROP_HospitalWheelchair", g,
+                                new Vector3(x0 + .95f, fy, 59.85f), -75f + (ward * 18f), pairRB: true, castShadows: false));
+                        else
+                            staticArchitecture.Add(PlaceBlenderModel("CTCC_PROP_OxygenCylinderCart", g,
+                                new Vector3(x0 + .82f, fy, 60.15f), 110f, pairRB: true, castShadows: false));
+                        if (ward % 2 == 1)
+                            staticArchitecture.Add(PlaceBlenderModel("CTCC_PROP_InstrumentTrolley", g,
+                                new Vector3(x1 - 1.15f, fy, 59.10f), 14f * (f + 1), pairRB: true, castShadows: false));
                     }
                 }
 
@@ -312,6 +366,8 @@ namespace CTCC.Editor
                     staticArchitecture.Add(PlaceBlenderModel("CTCC_STAFF_BedStatusBoard", g, new Vector3(32.5f, fy + 1.65f, 67.6f), 0f, pairRB: true, castShadows: false));
                 }
                 Lamp($"KC-F{f + 1} Ward Hall B", LightType.Point, new Vector3(35.0f, fy + 3.1f, 54.0f), 4.6f, 20f, new Color(0.86f, 0.96f, 0.87f), gB);
+                Lamp($"KC-F{f + 1} Corridor West B", LightType.Point, new Vector3(26.2f, fy + 3.1f, 65.2f), 3.4f, 16f, new Color(0.88f, 0.96f, 0.89f), gB);
+                Lamp($"KC-F{f + 1} Corridor East B", LightType.Point, new Vector3(41.8f, fy + 3.1f, 65.2f), 3.4f, 16f, new Color(0.88f, 0.96f, 0.89f), gB);
             }
 
             // East Concrete Staircase inside K-C stairwell core (x=[45.0..47.4], z=[54.5..62.0]) visible through breeze blocks!
@@ -428,6 +484,15 @@ namespace CTCC.Editor
                 staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_StairBalustrade", g, new Vector3(-38.35f, y2, 41.44f), 0f, pairRB: true, castShadows: false));
             }
 
+            // F-03: Enclosed SW Stairwell Core (x=[-39.7..-37.0], z=[41.3..48.2]) cleanly separating KE-Stair-1Fto2F from KHTH KE-102!
+            AddInteriorPartition(g, "KE-1F StairCore E", y1, 3.55f, false, -37.0f, 41.3f, 48.2f, doorCenter: 42.15f, doorWidth: 1.24f, doorHeight: 2.30f);
+            if (art)
+            {
+                AddInfrastructureDoorFrame(Group("KE-1F Stair Door Frame", g, new Vector3(-37.0f, y1, 42.15f)), 1.24f, 2.30f, 0.16f);
+                Lamp("KE-1F Stairwell Bulkhead", LightType.Point, new Vector3(-38.35f, y1 + 2.85f, 44.5f), 2.8f, 9.5f, new Color(0.95f, 0.88f, 0.72f), g);
+                staticArchitecture.Add(PlaceBlenderModel("CTCC_PROP_BulkheadLamp", g, new Vector3(-37.16f, y1 + 2.65f, 45.2f), 90f, pairRB: false, castShadows: false));
+            }
+
             // 1F Office Partitions (KHTH, Accounting, Personnel, Central Archive)
             AddInteriorPartition(g, "KE-1F Corr W", y1, 3.55f, false, -34.5f, 41.3f, 62.7f, doorCenter: 52.0f, doorWidth: 1.4f);
             AddInteriorPartition(g, "KE-1F Corr E", y1, 3.55f, false, -31.5f, 41.3f, 62.7f, doorCenter: 52.0f, doorWidth: 1.4f);
@@ -456,6 +521,18 @@ namespace CTCC.Editor
                         staticArchitecture.Add(PlaceBlenderPart("CTCC_PROP_AdminOfficeSet", "GlassBookcase", g, new Vector3(-39.2f, y1, oz - 1.4f), -90f, pairRB: true));
                     }
                 }
+                // F-03: Properly furnished KHTH office (KE-102, clear east of SW stairwell enclosure x=[-36.9..-34.6], z=[41.3..48.2]!)
+                staticArchitecture.Add(PlaceBlenderModel("CTCC_LOC08_AdminDesk", g, new Vector3(-35.65f, y1, 45.2f), 90f, pairRB: true, castShadows: false));
+                staticArchitecture.Add(PlaceBlenderModel("CTCC_STAFF_NurseChair", g, new Vector3(-36.28f, y1, 45.2f), -90f, pairRB: true, castShadows: false));
+                staticArchitecture.Add(PlaceBlenderPart("CTCC_PROP_AdminOfficeSet", "FilingCabinet", g, new Vector3(-35.35f, y1, 47.45f), 0f, pairRB: true));
+                staticArchitecture.Add(PlaceBlenderPart("CTCC_PROP_AdminOfficeSet", "GlassBookcase", g, new Vector3(-36.45f, y1, 47.45f), 0f, pairRB: true));
+                staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_FluorescentFixture", g, new Vector3(-35.75f, y1 + 3.45f, 44.8f), 0f, pairRB: true, castShadows: false));
+                // K-E 1F central corridor waiting benches & fluorescent lighting
+                staticArchitecture.Add(PlaceBlenderModel("CTCC_LOC02_WaitingBench", g, new Vector3(-33.85f, y1, 45.6f), -90f, pairRB: true, castShadows: false));
+                staticArchitecture.Add(PlaceBlenderModel("CTCC_LOC02_WaitingBench", g, new Vector3(-33.85f, y1, 56.8f), -90f, pairRB: true, castShadows: false));
+                foreach (float fz in new[] { 45.0f, 52.0f, 59.0f })
+                    staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_FluorescentFixture", g, new Vector3(-33.0f, y1 + 3.45f, fz), 0f, pairRB: true, castShadows: false));
+
                 // Accounting Steel Safe + Central Medical Records Archive rows
                 staticArchitecture.Add(PlaceBlenderPart("CTCC_PROP_AdminOfficeSet", "SteelSafe", g, new Vector3(-38.8f, y1, 53.8f), -90f, pairRB: true));
                 for (int r = 0; r < 3; r++)
@@ -475,15 +552,31 @@ namespace CTCC.Editor
                     foreach (float bx in cols)
                         staticArchitecture.Add(PlaceBlenderPart("CTCC_PROP_BriefingPodium", "MeetingRowBench", g, new Vector3(bx, y2, rz), 180f, pairRB: true));
                 }
-                // Deputy Director office guest salon & desk
+                // F-06: Two fully furnished Deputy Director Executive Offices (matching LOC08 polish!)
+                // East Deputy Office (x=[-32.9..-26.3], z=[57.6..62.7])
                 staticArchitecture.Add(PlaceBlenderModel("CTCC_LOC08_AdminDesk", g, new Vector3(-29.5f, y2, 60.2f), 0f, pairRB: true, castShadows: false));
-                staticArchitecture.Add(PlaceBlenderPart("CTCC_PROP_AdminOfficeSet", "GuestSofaSet", g, new Vector3(-36.5f, y2, 60.2f), 0f, pairRB: true));
+                staticArchitecture.Add(PlaceBlenderModel("CTCC_STAFF_NurseChair", g, new Vector3(-29.5f, y2, 60.9f), 180f, pairRB: true, castShadows: false));
+                staticArchitecture.Add(PlaceBlenderPart("CTCC_PROP_AdminOfficeSet", "GlassBookcase", g, new Vector3(-29.5f, y2, 62.35f), 0f, pairRB: true));
+                staticArchitecture.Add(PlaceBlenderPart("CTCC_PROP_AdminOfficeSet", "FilingCabinet", g, new Vector3(-26.85f, y2, 62.05f), 90f, pairRB: true));
+                staticArchitecture.Add(PlaceBlenderPart("CTCC_PROP_AdminOfficeSet", "SteelSafe", g, new Vector3(-26.85f, y2, 58.35f), 90f, pairRB: true));
+                staticArchitecture.Add(PlaceBlenderPart("CTCC_PROP_AdminOfficeSet", "GuestSofaSet", g, new Vector3(-31.3f, y2, 58.65f), 180f, pairRB: true));
+                staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_FluorescentFixture", g, new Vector3(-29.5f, y2 + 3.56f, 60.2f), 90f, pairRB: true, castShadows: false));
+                // West Deputy Office (x=[-39.7..-33.1], z=[57.6..62.7])
+                staticArchitecture.Add(PlaceBlenderPart("CTCC_PROP_AdminOfficeSet", "GuestSofaSet", g, new Vector3(-36.5f, y2, 59.1f), 180f, pairRB: true));
+                staticArchitecture.Add(PlaceBlenderModel("CTCC_LOC08_AdminDesk", g, new Vector3(-36.5f, y2, 61.1f), 0f, pairRB: true, castShadows: false));
+                staticArchitecture.Add(PlaceBlenderModel("CTCC_STAFF_NurseChair", g, new Vector3(-36.5f, y2, 61.8f), 180f, pairRB: true, castShadows: false));
+                staticArchitecture.Add(PlaceBlenderPart("CTCC_PROP_AdminOfficeSet", "GlassBookcase", g, new Vector3(-39.15f, y2, 60.4f), -90f, pairRB: true));
+                staticArchitecture.Add(PlaceBlenderPart("CTCC_PROP_AdminOfficeSet", "FilingCabinet", g, new Vector3(-33.65f, y2, 62.1f), 90f, pairRB: true));
+                staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_FluorescentFixture", g, new Vector3(-36.5f, y2 + 3.56f, 60.2f), 90f, pairRB: true, castShadows: false));
                 foreach (float fz in new[] { 45.0f, 51.0f, 55.5f })
                     staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_FluorescentFixture", g, new Vector3(-33.0f, y2 + 3.56f, fz), 90f, pairRB: true, castShadows: false));
             }
 
             Lamp("KE-1F Offices Tubes B", LightType.Point, new Vector3(-33.0f, y1 + 3.1f, 50.0f), 4.0f, 16f, new Color(0.86f, 0.95f, 0.86f), gB);
+            Lamp("KE-1F KHTH Room Tube B", LightType.Point, new Vector3(-35.75f, y1 + 3.05f, 44.8f), 3.2f, 10f, new Color(0.90f, 0.96f, 0.90f), gB);
             Lamp("KE-2F Briefing Hall B", LightType.Point, new Vector3(-33.0f, y2 + 3.2f, 50.5f), 5.2f, 18f, new Color(0.92f, 0.96f, 0.88f), gB);
+            Lamp("KE-2F Deputy East B", LightType.Point, new Vector3(-29.5f, y2 + 3.1f, 60.2f), 3.6f, 12f, new Color(0.95f, 0.94f, 0.86f), gB);
+            Lamp("KE-2F Deputy West B", LightType.Point, new Vector3(-36.5f, y2 + 3.1f, 60.2f), 3.6f, 12f, new Color(0.95f, 0.94f, 0.86f), gB);
         }
 
         // -----------------------------------------------------------------------------------------
@@ -512,9 +605,9 @@ namespace CTCC.Editor
                 staticArchitecture.Add(PlaceBlenderPart("CTCC_PROP_LogisticsMachinery", "BackupGenerator", g, new Vector3(-10.8f, y, 62.8f), 0f, pairRB: true));
                 staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_B1PipeRack", g, new Vector3(-10.5f, y + 3.65f, 66.0f), 0f, pairRB: true, castShadows: false));
 
-                // Bay 2: Hospital Laundry & Autoclave Sterilization
-                staticArchitecture.Add(PlaceBlenderPart("CTCC_PROP_LogisticsMachinery", "IndustrialWasher", g, new Vector3(-5.2f, y, 69.2f), 0f, pairRB: true));
-                staticArchitecture.Add(PlaceBlenderPart("CTCC_PROP_LogisticsMachinery", "IndustrialWasher", g, new Vector3(-3.0f, y, 69.2f), 0f, pairRB: true));
+                // Bay 2: Hospital Laundry & Autoclave Sterilization (yaw 180 faces 12-bolt porthole doors & control panels into room!)
+                staticArchitecture.Add(PlaceBlenderPart("CTCC_PROP_LogisticsMachinery", "IndustrialWasher", g, new Vector3(-5.2f, y, 69.2f), 180f, pairRB: true));
+                staticArchitecture.Add(PlaceBlenderPart("CTCC_PROP_LogisticsMachinery", "IndustrialWasher", g, new Vector3(-3.0f, y, 69.2f), 180f, pairRB: true));
                 staticArchitecture.Add(PlaceBlenderModel("CTCC_STAFF_LinenBin", g, new Vector3(-4.2f, y, 64.5f), 0f, pairRB: true, castShadows: false));
                 staticArchitecture.Add(PlaceBlenderModel("CTCC_STAFF_LinenBin", g, new Vector3(-3.2f, y, 64.5f), 15f, pairRB: true, castShadows: false));
 

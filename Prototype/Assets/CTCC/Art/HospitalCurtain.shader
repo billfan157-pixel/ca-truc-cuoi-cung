@@ -42,6 +42,40 @@ Shader "CTCC/HospitalCurtain"
             half _Translucency;
             half4 _TransTint;
         CBUFFER_END
+
+        // DEC-WORLD-20 P2-8: Real-time soft-cloth draft sway, curtain draw billow & player brush-past displacement
+        float4 _CtccPlayerClothPos;    // xyz = player chest world pos, w = horizontal speed (m/s)
+        float  _CtccClothDraftImpulse; // transient billow from sliding curtain track
+        float  _CtccClothReduced;      // 1 when Options.ReducedMotion is active
+
+        float3 ApplyCurtainClothWS(float3 posOS, float3 posWS)
+        {
+            // Lock aluminum rail (posOS.y >= 0) and brass grommets (posOS.y > -0.06) completely rigid!
+            float hangPin = smoothstep(0.08, 0.58, -posOS.y);
+            float motionEnable = 1.0 - saturate(_CtccClothReduced);
+            if (hangPin * motionEnable <= 0.0001) return posWS;
+
+            float t = _Time.y;
+            float phase = posWS.x * 2.35 + posWS.z * 2.10;
+            // Subtle dual-frequency corridor air-draft undulation
+            float breeze = sin(t * 1.15 + phase + posOS.y * 1.45) * 0.011
+                         + sin(t * 2.35 - phase * 1.6 + posOS.y * 2.8) * 0.0045;
+            // Curtain draw-open track inertia billow
+            float impulse = saturate(_CtccClothDraftImpulse) * sin(t * 6.5 + phase * 1.9 + posOS.y * 3.1) * 0.042;
+            float3 disp = float3(0.35, 0.0, 0.94) * ((breeze + impulse) * hangPin);
+
+            // Interactive soft shoulder brush-past when Minh walks right beside the curtain
+            float2 toVert = posWS.xz - _CtccPlayerClothPos.xz;
+            float distXZ = length(toVert);
+            float dy = abs(posWS.y - _CtccPlayerClothPos.y);
+            float nearMask = (1.0 - smoothstep(0.18, 0.88, distXZ)) * (1.0 - smoothstep(0.35, 1.15, dy));
+            float pushAmp = (0.042 + min(_CtccPlayerClothPos.w, 3.0) * 0.024) * nearMask * hangPin;
+            float2 pushDir = distXZ > 0.001 ? (toVert / distXZ) : float2(0.0, 1.0);
+            disp.xz += pushDir * pushAmp;
+            disp.y  += pushAmp * 0.14; // slight upward lift as cloth deflects out
+
+            return posWS + disp * motionEnable;
+        }
         ENDHLSL
 
         Pass
@@ -93,16 +127,16 @@ Shader "CTCC/HospitalCurtain"
             Varyings Vert(Attributes input)
             {
                 Varyings o;
-                VertexPositionInputs posInputs = GetVertexPositionInputs(input.positionOS.xyz);
+                float3 posWS = ApplyCurtainClothWS(input.positionOS.xyz, TransformObjectToWorld(input.positionOS.xyz));
                 VertexNormalInputs normInputs = GetVertexNormalInputs(input.normalOS, input.tangentOS);
-                o.positionCS = posInputs.positionCS;
-                o.positionWS = posInputs.positionWS;
+                o.positionWS = posWS;
+                o.positionCS = TransformWorldToHClip(posWS);
                 o.normalWS = normInputs.normalWS;
                 o.tangentWS = float4(normInputs.tangentWS, input.tangentOS.w * GetOddNegativeScale());
                 o.uv = TRANSFORM_TEX(input.uv, _BaseMap);
                 o.vertexSH = SampleSHVertex(normInputs.normalWS);
-                o.fogFactor = ComputeFogFactor(posInputs.positionCS.z);
-                o.shadowCoord = GetShadowCoord(posInputs);
+                o.fogFactor = ComputeFogFactor(o.positionCS.z);
+                o.shadowCoord = TransformWorldToShadowCoord(posWS);
                 return o;
             }
 
@@ -240,7 +274,7 @@ Shader "CTCC/HospitalCurtain"
             Varyings VertShadow(Attributes input)
             {
                 Varyings o;
-                float3 posWS = TransformObjectToWorld(input.positionOS.xyz);
+                float3 posWS = ApplyCurtainClothWS(input.positionOS.xyz, TransformObjectToWorld(input.positionOS.xyz));
                 float3 normWS = TransformObjectToWorldNormal(input.normalOS);
                 #if _CASTING_PUNCTUAL_LIGHT_SHADOW
                     float3 lightDir = normalize(_LightPosition - posWS);
@@ -279,7 +313,8 @@ Shader "CTCC/HospitalCurtain"
             Varyings VertDepth(Attributes input)
             {
                 Varyings o;
-                o.positionCS = TransformObjectToHClip(input.positionOS.xyz);
+                float3 posWS = ApplyCurtainClothWS(input.positionOS.xyz, TransformObjectToWorld(input.positionOS.xyz));
+                o.positionCS = TransformWorldToHClip(posWS);
                 return o;
             }
             half4 FragDepth(Varyings input) : SV_Target { return 0; }
@@ -304,7 +339,8 @@ Shader "CTCC/HospitalCurtain"
             Varyings VertDN(Attributes input)
             {
                 Varyings o;
-                o.positionCS = TransformObjectToHClip(input.positionOS.xyz);
+                float3 posWS = ApplyCurtainClothWS(input.positionOS.xyz, TransformObjectToWorld(input.positionOS.xyz));
+                o.positionCS = TransformWorldToHClip(posWS);
                 o.normalWS = TransformObjectToWorldNormal(input.normalOS);
                 return o;
             }

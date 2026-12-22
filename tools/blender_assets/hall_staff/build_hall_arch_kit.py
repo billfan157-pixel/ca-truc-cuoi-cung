@@ -90,6 +90,12 @@ def build_hall_corridor_beams():
         objs.append(H.box(f"SouthPortalRail_{sx}", (px, -7.90, 1.162), (0.16, 0.27, 0.036), "wood", bevel=0.005))
         objs.append(H.box(f"SouthPortalUpper_{sx}", (px, -7.90, 2.18), (0.14, 0.25, 2.00), "concrete_beam", bevel=0.010, seg=2))
         objs.append(H.box(f"SouthPortalGuard_{sx}", (px - sx * 0.068, -7.90, 0.72), (0.008, 0.256, 1.18), "satin_inox", bevel=0.002))
+    # Rolled stretcher kick guard + backing end plate & hex bolts at East south portal base (08_HALL hero-closeup)
+    objs.append(H.box("SouthPortalKickBack_E", (1.355, -7.90, 0.17), (0.014, 0.102, 0.262), "steel_dark", bevel=0.004, seg=2))
+    objs.append(H.box("SouthPortalKickGuard_E", (1.345, -7.90, 0.17), (0.018, 0.080, 0.240), "satin_inox", bevel=0.005, seg=2))
+    for bz in (0.081, 0.261):
+        objs.append(H.cyl(f"SouthPortalKickWash_{bz:.3f}", (1.336, -7.90, bz), (1.333, -7.90, bz), 0.0065, "steel_dark", seg=12))
+        objs.append(H.cyl(f"SouthPortalKickBolt_{bz:.3f}", (1.333, -7.90, bz), (1.329, -7.90, bz), 0.0045, "steel_dark", seg=6))
     objs.append(H.box("SouthPortalHeader", (0.0, -7.90, 3.39), (2.98, 0.28, 0.42), "concrete_beam", bevel=0.012, seg=2))
     objs.append(H.box("SouthPortalSoffitTrim", (0.0, -7.90, 3.175), (2.94, 0.30, 0.028), "paint_cream", bevel=0.004))
     # Flush inlaid brass terrazzo transition strip at z=0.00
@@ -188,6 +194,12 @@ def build_staff_corridor_arch():
             objs.append(H.box(f"StaffPilRail_{tag}_{pi}", (sx, py, 1.162), (0.078, 0.255, 0.030), "wood", bevel=0.004))
             objs.append(H.box(f"StaffPilUpper_{tag}_{pi}", (sx, py, 2.25), (0.065, 0.24, 2.12), "concrete_beam", bevel=0.008))
             objs.append(H.box(f"StaffPilCap_{tag}_{pi}", (sx, py, 3.32), (0.085, 0.27, 0.042), "paint_cream", bevel=0.004))
+        # Rolled stretcher kick guard + backing end plate & bolts at West pilaster base (09_STAFF hero-closeup)
+        objs.append(H.box(f"StaffPilKickBack_{pi}", (-0.984, py, 0.17), (0.014, 0.102, 0.262), "steel_dark", bevel=0.004, seg=2))
+        objs.append(H.box(f"StaffPilKickGuard_{pi}", (-0.974, py, 0.17), (0.018, 0.080, 0.240), "satin_inox", bevel=0.005, seg=2))
+        for bz in (0.081, 0.261):
+            objs.append(H.cyl(f"StaffPilKickWash_{pi}_{bz:.3f}", (-0.965, py, bz), (-0.962, py, bz), 0.0065, "steel_dark", seg=12))
+            objs.append(H.cyl(f"StaffPilKickBolt_{pi}_{bz:.3f}", (-0.962, py, bz), (-0.958, py, bz), 0.0045, "steel_dark", seg=6))
 
     # 4. Continuous Ceiling Perimeter Cornice Moldings between beams
     staff_spans = [(-7.26, -3.24), (-2.96, 0.81), (1.09, 4.71), (4.99, 7.74)]

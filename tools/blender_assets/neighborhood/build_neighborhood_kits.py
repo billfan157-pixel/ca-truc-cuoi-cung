@@ -63,6 +63,7 @@ for sub in ("", "loc02", "loc03", "hall_staff", "loc01", "campus_v2", "world_rea
     if p not in sys.path:
         sys.path.insert(0, p)
 
+import aaa_detail_lib as AD  # noqa: E402
 import common as C  # noqa: E402
 import hero_lib as H  # noqa: E402
 import loc01_lib as L  # noqa: E402
@@ -632,38 +633,68 @@ def build_bus_shelter():
 # ======================================================================================
 
 def build_street_props_kit():
-    # Part 1: TrafficSignHospital (QCVN 41 I.425 + No Honking + Street Name Plate 'PHỐ AN SINH')
+    k_ad = AD.Kit("hero")
+    # Part 1: TrafficSignHospital (QCVN 41 I.425 + No Honking + Street Name Plate 'PHỐ AN SINH' — AAA bolted clamps & plinth!)
     sign_hosp = [
-        H.cyl("TSH_Base", (0.0, 0.0, 0.0), (0.0, 0.0, 0.14), 0.12, "ext_concrete_washed", seg=12),
-        H.cyl("TSH_Pole", (0.0, 0.0, 0.12), (0.0, 0.0, 3.15), 0.038, "ext_galv_zinc", seg=10),
-        # Blue square I.425 Hospital sign at z=2.72
-        H.box("TSH_Board", (0.0, 0.0, 2.72), (0.64, 0.036, 0.64), "ext_galv_zinc", bevel=0.004),
+        H.cyl("TSH_Base", (0.0, 0.0, 0.0), (0.0, 0.0, 0.15), 0.135, "ext_concrete_washed", seg=24, bevel=0.008),
+        H.cyl("TSH_BaseFlange", (0.0, 0.0, 0.145), (0.0, 0.0, 0.172), 0.095, "ext_galv_zinc", seg=20, bevel=0.003),
+        H.cyl("TSH_Pole", (0.0, 0.0, 0.16), (0.0, 0.0, 3.24), 0.039, "ext_galv_zinc", seg=22),
+        H.sphere("TSH_TopCap", (0.0, 0.0, 3.25), (0.088, 0.088, 0.056), "ext_galv_zinc", seg=18, rings=10),
+        # Blue square I.425 Hospital sign at z=2.72 w/ rolled border rim
+        H.box("TSH_Board", (0.0, 0.0, 2.72), (0.64, 0.036, 0.64), "ext_galv_zinc", bevel=0.006, seg=2),
         H.print_quad("TSH_FaceF", (0.0, 0.022, 2.72), (0.60, 0.60), axis="Y", kind="print:urban_street_signs_atlas",
                      uv_rect=(0.005, 0.755, 0.245, 0.995), facing=1, flip_u=True),
         H.print_quad("TSH_FaceB", (0.0, -0.022, 2.72), (0.60, 0.60), axis="Y", kind="print:urban_street_signs_atlas",
                      uv_rect=(0.005, 0.755, 0.245, 0.995), facing=-1, flip_u=False),
         # Sub-plaque 'CẤM BÓP CÒI' at z=2.20
-        H.box("TSH_Sub", (0.0, 0.0, 2.20), (0.62, 0.030, 0.28), "ext_galv_zinc", bevel=0.003),
+        H.box("TSH_Sub", (0.0, 0.0, 2.20), (0.62, 0.030, 0.28), "ext_galv_zinc", bevel=0.005, seg=2),
         H.print_quad("TSH_SubF", (0.0, 0.018, 2.20), (0.58, 0.24), axis="Y", kind="print:urban_street_signs_atlas",
                      uv_rect=(0.755, 0.755, 0.995, 0.870), facing=1, flip_u=True),
-        # Street name plate 'PHỐ AN SINH' mounted high at z=3.26
-        H.box("TSH_StreetPlate", (0.28, 0.0, 3.24), (0.76, 0.032, 0.34), "ind_pump_blue", bevel=0.004),
+        # Street name plate 'PHỐ AN SINH' mounted high at z=3.24
+        H.box("TSH_StreetPlate", (0.28, 0.0, 3.24), (0.76, 0.032, 0.34), "ind_pump_blue", bevel=0.005, seg=2),
         H.print_quad("TSH_StreetF", (0.28, 0.020, 3.24), (0.72, 0.30), axis="Y", kind="print:urban_street_signs_atlas",
                      uv_rect=(0.755, 0.880, 0.995, 0.995), facing=1, flip_u=True),
         H.print_quad("TSH_StreetB", (0.28, -0.020, 3.24), (0.72, 0.30), axis="Y", kind="print:urban_street_signs_atlas",
                      uv_rect=(0.755, 0.880, 0.995, 0.995), facing=-1, flip_u=False),
     ]
+    for bi in range(4):
+        ang = bi * math.tau / 4.0 + 0.4
+        sign_hosp.append(H.cyl(f"TSH_FootBolt_{bi}", (math.cos(ang) * 0.072, math.sin(ang) * 0.072, 0.170),
+                               (math.cos(ang) * 0.072, math.sin(ang) * 0.072, 0.192), 0.009, "ext_iron_wrought", seg=6))
+    for bz in (0.52, 0.92, 1.32, 1.72):
+        sign_hosp.append(H.cyl(f"TSH_Band_{bz:.2f}", (0.0, 0.0, bz), (0.0, 0.0, bz + 0.18), 0.0415, "enamel_red", seg=22))
+    for cz in (2.12, 2.28, 2.54, 2.90, 3.16, 3.32):
+        sign_hosp.append(H.cyl(f"TSH_Clamp_{cz:.2f}", (0.0, 0.0, cz - 0.014), (0.0, 0.0, cz + 0.014), 0.048, "ext_iron_wrought", seg=18, bevel=0.002))
+        sign_hosp.append(H.box(f"TSH_ClampLug_{cz:.2f}", (0.0, -0.036, cz), (0.11, 0.022, 0.026), "ext_iron_wrought", bevel=0.002))
+        for sx in (-0.042, 0.042):
+            sign_hosp.append(H.cyl(f"TSH_ClampBolt_{cz:.2f}_{sx:+.3f}", (sx, -0.052, cz), (sx, -0.018, cz), 0.006, "satin_inox", seg=6))
+    AD.rect_ring(k_ad, sign_hosp, "TSH_BoardRim", 0.0, 0.0, 2.72, 0.652, 0.652, 0.016, 0.042, "ext_galv_zinc", bevel=0.003, seg=2, side="Y")
 
-    # Part 2: TrafficSignSpeed30 (QCVN 41 P.127 30 km/h speed-limit post)
+    # Part 2: TrafficSignSpeed30 (QCVN 41 P.127 30 km/h speed-limit post — AAA bolted plinth, stripe bands & clamps!)
     sign_30 = [
-        H.cyl("TS30_Base", (0.0, 0.0, 0.0), (0.0, 0.0, 0.14), 0.11, "ext_concrete_washed", seg=12),
-        H.cyl("TS30_Pole", (0.0, 0.0, 0.12), (0.0, 0.0, 2.90), 0.036, "ext_galv_zinc", seg=10),
-        H.cyl("TS30_Disc", (0.0, -0.018, 2.66), (0.0, 0.018, 2.66), 0.32, "ext_galv_zinc", seg=20),
-        H.print_quad("TS30_FaceF", (0.0, 0.022, 2.66), (0.58, 0.58), axis="Y", kind="print:urban_street_signs_atlas",
+        H.cyl("TS30_Base", (0.0, 0.0, 0.0), (0.0, 0.0, 0.15), 0.132, "ext_concrete_washed", seg=24, bevel=0.008),
+        H.cyl("TS30_Flange", (0.0, 0.0, 0.145), (0.0, 0.0, 0.172), 0.092, "ext_galv_zinc", seg=20, bevel=0.003),
+        H.cyl("TS30_Pole", (0.0, 0.0, 0.16), (0.0, 0.0, 2.94), 0.037, "ext_galv_zinc", seg=22),
+        H.sphere("TS30_TopCap", (0.0, 0.0, 2.95), (0.084, 0.084, 0.054), "ext_galv_zinc", seg=18, rings=10),
+        H.cyl("TS30_Disc", (0.0, -0.018, 2.66), (0.0, 0.018, 2.66), 0.325, "ext_galv_zinc", seg=36, bevel=0.004),
+        H.lathe("TS30_Rim", [(0.312, -0.022), (0.332, -0.022), (0.332, 0.022), (0.312, 0.022), (0.312, -0.022)],
+                (0.0, 0.0, 2.66), "enamel_red", seg=36, rot=(math.radians(90), 0, 0)),
+        H.print_quad("TS30_FaceF", (0.0, 0.023, 2.66), (0.58, 0.58), axis="Y", kind="print:urban_street_signs_atlas",
                      uv_rect=(0.255, 0.755, 0.495, 0.995), facing=1, flip_u=True),
-        H.print_quad("TS30_FaceB", (0.0, -0.022, 2.66), (0.58, 0.58), axis="Y", kind="print:urban_street_signs_atlas",
+        H.print_quad("TS30_FaceB", (0.0, -0.023, 2.66), (0.58, 0.58), axis="Y", kind="print:urban_street_signs_atlas",
                      uv_rect=(0.255, 0.755, 0.495, 0.995), facing=-1, flip_u=False),
     ]
+    for bi in range(4):
+        ang = bi * math.tau / 4.0 + 0.4
+        sign_30.append(H.cyl(f"TS30_Bolt_{bi}", (math.cos(ang) * 0.070, math.sin(ang) * 0.070, 0.170),
+                             (math.cos(ang) * 0.070, math.sin(ang) * 0.070, 0.192), 0.009, "ext_iron_wrought", seg=6))
+    for bz in (0.48, 0.88, 1.28, 1.68, 2.08):
+        sign_30.append(H.cyl(f"TS30_Band_{bz:.2f}", (0.0, 0.0, bz), (0.0, 0.0, bz + 0.18), 0.0395, "enamel_red", seg=22))
+    for cz in (2.48, 2.84):
+        sign_30.append(H.cyl(f"TS30_Clamp_{cz:.2f}", (0.0, 0.0, cz - 0.015), (0.0, 0.0, cz + 0.015), 0.046, "ext_iron_wrought", seg=18, bevel=0.002))
+        sign_30.append(H.box(f"TS30_Channel_{cz:.2f}", (0.0, -0.030, cz), (0.36, 0.022, 0.030), "ext_galv_zinc", bevel=0.003))
+        for sx in (-0.14, -0.042, 0.042, 0.14):
+            sign_30.append(H.cyl(f"TS30_Cbolt_{cz:.2f}_{sx:+.3f}", (sx, -0.044, cz), (sx, -0.014, cz), 0.006, "satin_inox", seg=6))
 
     # Part 3: AlleyArchSign (5.40m tubular steel Vietnamese neighborhood arch 'NGÕ 14 PHỐ AN SINH'!)
     alley_arch = []
@@ -705,57 +736,118 @@ def build_street_props_kit():
             for dy in (-0.09, 0.09):
                 tea.append(H.cyl(f"TeaSLeg_{idx}_{dx:+.1f}_{dy:+.1f}", (sx + dx * 1.15, sy + dy * 1.15, 0.0), (sx + dx, sy + dy, 0.25), 0.012, scol, seg=6))
 
-    # Part 5: FoodVendorCart (Vietnamese sidewalk glass-cabinet night porridge / pho pushcart!)
+    # Part 5: FoodVendorCart (AAA Vietnamese sidewalk night porridge / pho pushcart w/ spoked wheels, bowls & stove!)
     cart = [
-        # Lower painted steel cabinet on 4 wheels
-        H.box("CartBase", (0.0, 0.0, 0.54), (1.36, 0.72, 0.68), "inox_brushed", bevel=0.010),
-        H.box("CartCounter", (0.0, 0.0, 0.90), (1.44, 0.78, 0.05), "inox_brushed", bevel=0.006),
-        # Upper aluminum-framed glass food showcase w/ printed menu front
+        H.box("CartChassis", (0.0, 0.0, 0.21), (1.40, 0.74, 0.048), "ext_iron_wrought", bevel=0.005, seg=2),
+        H.box("CartBase", (0.0, 0.0, 0.55), (1.36, 0.72, 0.66), "inox_brushed", bevel=0.012, seg=2),
+        H.box("CartCounter", (0.0, 0.0, 0.90), (1.46, 0.80, 0.052), "inox_brushed", bevel=0.008, seg=2),
+        # Lower cabinet hinged doors + push handlebar on right end
+        H.box("CartDoorL", (-0.32, -0.365, 0.55), (0.58, 0.018, 0.56), "inox_brushed", bevel=0.004, seg=2),
+        H.box("CartDoorR", (0.32, -0.365, 0.55), (0.58, 0.018, 0.56), "inox_brushed", bevel=0.004, seg=2),
+        H.pipe("CartPushBar", [(0.72, -0.28, 0.90), (0.86, -0.28, 0.94), (0.86, 0.28, 0.94), (0.72, 0.28, 0.90)], 0.015, "inox_brushed", res=5),
+        # Upper aluminum-framed glass food showcase w/ interior shelf, stacked ceramic pho bowls, condiment jars & menu!
         H.box("CartGlassCab", (-0.18, 0.0, 1.32), (0.96, 0.66, 0.78), "Glass", bevel=0.002),
+        H.box("CartGlassShelf", (-0.18, 0.0, 1.28), (0.90, 0.58, 0.018), "inox_brushed", bevel=0.003),
         H.print_quad("CartMenuF", (-0.18, 0.34, 1.32), (0.86, 0.68), axis="Y", kind="print:urban_street_signs_atlas",
                      uv_rect=(0.755, 0.005, 0.995, 0.245), facing=1, flip_u=True),
-        # Broth pot sitting on right stove side + hanging warm night bulb + sloped corrugated roof
-        H.cyl("BrothPot", (0.46, 0.0, 0.92), (0.46, 0.0, 1.32), 0.19, "inox_brushed", seg=16),
-        H.box("CartRoof", (0.0, 0.0, 2.02), (1.72, 1.12, 0.06), "awning_red", bevel=0.004, rot=(math.radians(-6), 0, 0)),
-        H.sphere("CartBulb", (-0.10, 0.0, 1.84), (0.08, 0.08, 0.10), "UrbanShopGlowB", seg=8, rings=6),
+        # Broth pot with rolled rim, domed lid, side handles & ladle + sloped corrugated awning roof + ribs!
+        H.cyl("BrothPot", (0.46, 0.0, 0.92), (0.46, 0.0, 1.30), 0.195, "inox_brushed", seg=26, bevel=0.004),
+        H.cyl("BrothPotRim", (0.46, 0.0, 1.29), (0.46, 0.0, 1.315), 0.208, "inox_brushed", seg=26),
+        H.lathe("BrothLid", [(0, 1.36), (0.14, 1.345), (0.205, 1.315), (0.205, 1.305)], (0.46, 0.0, 0.0), "inox_brushed", seg=26),
+        H.cyl("BrothLadle", (0.34, -0.18, 1.04), (0.56, -0.06, 1.44), 0.008, "inox_brushed", seg=10),
+        H.box("CartRoof", (0.0, 0.0, 2.02), (1.74, 1.14, 0.052), "awning_red", bevel=0.006, seg=2, rot=(math.radians(-6), 0, 0)),
+        H.cyl("CartBulbCord", (-0.10, 0.0, 1.88), (-0.10, 0.0, 2.00), 0.005, "plastic_black", seg=8),
+        H.sphere("CartBulb", (-0.10, 0.0, 1.84), (0.085, 0.085, 0.105), "UrbanShopGlowB", seg=14, rings=8),
     ]
+    AD.rect_ring(k_ad, cart, "CartGlassTrimF", -0.18, 0.332, 1.32, 0.98, 0.80, 0.028, 0.022, "inox_brushed", bevel=0.003, seg=2, side="Y")
+    AD.rect_ring(k_ad, cart, "CartGlassTrimB", -0.18, -0.332, 1.32, 0.98, 0.80, 0.028, 0.022, "inox_brushed", bevel=0.003, seg=2, side="Y")
+    for bi in range(4):
+        cart.append(H.cyl(f"PhoBowl_{bi}", (-0.42, 0.0, 0.94 + bi * 0.055), (-0.42, 0.0, 0.99 + bi * 0.055), 0.085, "ceramic", seg=18, r2=0.062))
+    for ji, jx in enumerate((-0.14, -0.02, 0.10)):
+        cart.append(H.cyl(f"CondJar_{ji}", (jx, 0.02, 1.29), (jx, 0.02, 1.42), 0.036, "enamel_red" if ji == 0 else "ceramic", seg=14))
+    for ri in range(7):
+        rx = -0.78 + ri * 0.26
+        cart.append(H.box(f"CartRoofRib_{ri}", (rx, 0.0, 2.055), (0.024, 1.12, 0.020), "awning_red", bevel=0.002, rot=(math.radians(-6), 0, 0)))
     for cx in (-0.64, 0.64):
         for cy in (-0.32, 0.32):
-            cart.append(H.cyl(f"CartPost_{cx:+.1f}_{cy:+.1f}", (cx, cy, 0.90), (cx, cy, 2.00), 0.022, "inox_brushed", seg=8))
-            cart.append(H.cyl(f"CartWheel_{cx:+.1f}_{cy:+.1f}", (cx - 0.03, cy, 0.11), (cx + 0.03, cy, 0.11), 0.11, "rubber", seg=12))
+            cart.append(H.cyl(f"CartPost_{cx:+.1f}_{cy:+.1f}", (cx, cy, 0.90), (cx, cy, 2.00), 0.022, "inox_brushed", seg=14))
+            cart.append(H.box(f"CartFork_{cx:+.1f}_{cy:+.1f}", (cx, cy, 0.16), (0.052, 0.068, 0.11), "ext_iron_wrought", bevel=0.003))
+            cart.append(H.cyl(f"CartWheel_{cx:+.1f}_{cy:+.1f}", (cx - 0.032, cy, 0.11), (cx + 0.032, cy, 0.11), 0.11, "rubber", seg=22, bevel=0.006))
+            cart.append(H.cyl(f"CartHub_{cx:+.1f}_{cy:+.1f}", (cx - 0.038, cy, 0.11), (cx + 0.038, cy, 0.11), 0.055, "ext_moto_chrome", seg=18))
 
-    # Part 6: StreetUtilityCabinet (Municipal sidewalk LV power + telecom distribution cabinet)
+    # Part 6: StreetUtilityCabinet (AAA municipal LV power + telecom cabinet w/ hinges, louvers, latches & conduits!)
     cab = [
-        H.box("CabPlinth", (0.0, 0.0, 0.14), (1.28, 0.68, 0.28), "ext_concrete_washed", bevel=0.010),
-        H.box("CabMain", (-0.18, 0.0, 0.92), (0.82, 0.52, 1.28), "ind_olive_machinery", bevel=0.010),
-        H.box("CabCap", (-0.18, 0.0, 1.59), (0.88, 0.58, 0.07), "ind_olive_machinery", bevel=0.006),
-        H.box("CabTelecom", (0.44, 0.0, 0.74), (0.34, 0.38, 0.92), "breaker_grey", bevel=0.008),
-        H.box("CabWarn", (-0.18, 0.268, 1.12), (0.26, 0.015, 0.26), "yellow_hazard", bevel=0.002),
+        H.box("CabPlinth", (0.0, 0.0, 0.14), (1.30, 0.70, 0.28), "ext_concrete_washed", bevel=0.012, seg=2),
+        H.box("CabMain", (-0.18, 0.0, 0.92), (0.82, 0.52, 1.28), "ind_olive_machinery", bevel=0.012, seg=2),
+        H.box("CabCap", (-0.18, 0.0, 1.60), (0.90, 0.60, 0.075), "ind_olive_machinery", bevel=0.008, seg=2, rot=(math.radians(4), 0, 0)),
+        H.box("CabDoorL", (-0.38, 0.266, 0.92), (0.37, 0.022, 1.18), "ind_olive_machinery", bevel=0.006, seg=2),
+        H.box("CabDoorR", (0.02, 0.266, 0.92), (0.37, 0.022, 1.18), "ind_olive_machinery", bevel=0.006, seg=2),
+        H.box("CabHandleL", (-0.22, 0.286, 0.94), (0.028, 0.028, 0.12), "ext_moto_chrome", bevel=0.004),
+        H.box("CabHandleR", (-0.14, 0.286, 0.94), (0.028, 0.028, 0.12), "ext_moto_chrome", bevel=0.004),
+        H.box("CabTelecom", (0.44, 0.0, 0.74), (0.34, 0.38, 0.92), "breaker_grey", bevel=0.010, seg=2),
+        H.box("CabTeleDoor", (0.44, 0.196, 0.74), (0.30, 0.018, 0.84), "breaker_grey", bevel=0.005, seg=2),
+        H.box("CabTeleCap", (0.44, 0.0, 1.215), (0.38, 0.44, 0.044), "ext_galv_zinc", bevel=0.005, seg=2, rot=(math.radians(6), 0, 0)),
+        H.box("CabWarn", (-0.38, 0.282, 1.18), (0.24, 0.010, 0.24), "yellow_hazard", bevel=0.003),
     ]
+    for hz in (0.52, 1.32):
+        AD.hinge(k_ad, cab, f"CabHingeL_{hz:.2f}", (-0.57, 0.272, hz), axis="Z", length=0.072, leaf_dir=(1, 0, 0),
+                 knuckle_r=0.009, leaf_w=0.022, leaf_t=0.004, mat="ext_iron_wrought", pin_mat="satin_inox", knuckles=3, face_dir=(0, 1, 0))
+        AD.hinge(k_ad, cab, f"CabHingeR_{hz:.2f}", (0.21, 0.272, hz), axis="Z", length=0.072, leaf_dir=(1, 0, 0),
+                 knuckle_r=0.009, leaf_w=0.022, leaf_t=0.004, mat="ext_iron_wrought", pin_mat="satin_inox", knuckles=3, face_dir=(0, 1, 0))
+    for lx_v in (-0.38, 0.02):
+        for kz in range(5):
+            cab.append(H.box(f"CabLouv_{lx_v:+.2f}_{kz}", (lx_v, 0.280, 0.44 + kz * 0.036), (0.26, 0.014, 0.014),
+                             "b1_corroded_steel", bevel=0.002, rot=(math.radians(-26), 0, 0)))
+    for bx in (-0.56, 0.56):
+        for by in (-0.28, 0.28):
+            cab.append(H.cyl(f"CabAnchor_{bx:+.2f}_{by:+.2f}", (bx, by, 0.28), (bx, by, 0.305), 0.014, "ext_iron_wrought", seg=6))
 
-    # Part 7: TreeGrateCurb (TCXDVN 362:2005 1.36x1.36m concrete sidewalk tree pit curb!)
-    tree_curb = [
-        H.box("TC_North", (0.0, 0.64, 0.06), (1.38, 0.12, 0.12), "ext_concrete_washed", bevel=0.008),
-        H.box("TC_South", (0.0, -0.64, 0.06), (1.38, 0.12, 0.12), "ext_concrete_washed", bevel=0.008),
-        H.box("TC_West", (-0.64, 0.0, 0.06), (0.12, 1.16, 0.12), "ext_concrete_washed", bevel=0.008),
-        H.box("TC_East", (0.64, 0.0, 0.06), (0.12, 1.16, 0.12), "ext_concrete_washed", bevel=0.008),
-        H.box("TC_Soil", (0.0, 0.0, 0.03), (1.16, 1.16, 0.06), "ext_wet_soil", bevel=0.004),
-    ]
+    # Part 7: TreeGrateCurb (TCXDVN 362:2005 1.36x1.36m interlocking concrete tree pit curb + sculpted wet soil + cast grate!)
+    tree_curb = []
+    # 8 interlocking chamfered concrete curb blocks w/ expansion gaps + corner masonry miters
+    for sy in (-0.64, 0.64):
+        for sx in (-0.34, 0.34):
+            tree_curb.append(H.box(f"TC_H_{sy:+.2f}_{sx:+.2f}", (sx, sy, 0.062), (0.665, 0.125, 0.125), "ext_concrete_washed", bevel=0.010, seg=2))
+    for sx in (-0.64, 0.64):
+        for sy in (-0.29, 0.29):
+            tree_curb.append(H.box(f"TC_V_{sx:+.2f}_{sy:+.2f}", (sx, sy, 0.062), (0.125, 0.565, 0.125), "ext_concrete_washed", bevel=0.010, seg=2))
+    # Sculpted organic wet tropical soil mound + mossy pebbles + cast-iron slotted grate frame
+    def pit_soil_fn(u, v):
+        x, y = (u - 0.5) * 1.14, (v - 0.5) * 1.14
+        r = math.hypot(x, y)
+        z = 0.045 + 0.042 * math.exp(-(r / 0.45) ** 2) + 0.010 * math.sin(x * 7.5 + y * 5.2)
+        return (x, y, z)
+    tree_curb.append(H.sculpted_grid("TC_SoilMound", 16, 16, pit_soil_fn, "ext_wet_soil", thickness=0.025))
+    AD.rect_ring(k_ad, tree_curb, "TC_IronFrame", 0.0, 0.0, 0.095, 1.14, 1.14, 0.045, 0.022, "ext_iron_wrought", bevel=0.003, seg=2, side="Z")
+    for gi in range(6):
+        off = -0.44 + gi * 0.176
+        if abs(off) > 0.24:
+            tree_curb.append(H.box(f"TC_BarX_{gi}", (0.0, off, 0.095), (1.06, 0.022, 0.018), "ext_iron_wrought", bevel=0.002))
+            tree_curb.append(H.box(f"TC_BarY_{gi}", (off, 0.0, 0.095), (0.022, 1.06, 0.018), "ext_iron_wrought", bevel=0.002))
 
-    # Part 8: PublicTrashAndBlade (Municipal sidewalk trash bin + freestanding vertical noodle/tea shop sign)
+    # Part 8: PublicTrashAndBlade (AAA hooded sidewalk bin w/ swing mouth + bolted freestanding lightbox blade sign!)
     trash_blade = [
-        # Classic Vietnamese green/orange hooded street public bin
-        H.box("PubBinFoot", (-0.60, 0.0, 0.06), (0.44, 0.44, 0.12), "ext_concrete_washed", bevel=0.008),
-        H.box("PubBinBody", (-0.60, 0.0, 0.50), (0.38, 0.36, 0.76), "bio_green", bevel=0.012),
-        H.box("PubBinHood", (-0.60, 0.0, 0.96), (0.42, 0.40, 0.24), "yellow_hazard", bevel=0.014),
-        # Freestanding sidewalk illuminated vertical blade sign ('PHỞ BÒ · CHÁO ĐÊM')
-        H.box("BladeFoot", (0.45, 0.0, 0.06), (0.56, 0.44, 0.12), "ext_iron_wrought", bevel=0.006),
-        H.box("BladeFrame", (0.45, 0.0, 0.88), (0.52, 0.14, 1.48), "ext_iron_wrought", bevel=0.008),
-        H.print_quad("BladeF", (0.45, 0.075, 0.88), (0.46, 1.38), axis="Y", kind="print:urban_street_signs_atlas",
+        H.box("PubBinFoot", (-0.60, 0.0, 0.06), (0.45, 0.45, 0.12), "ext_concrete_washed", bevel=0.010, seg=2),
+        H.box("PubBinBody", (-0.60, 0.0, 0.49), (0.38, 0.36, 0.74), "bio_green", bevel=0.014, seg=2),
+        H.box("PubBinRim", (-0.60, 0.0, 0.85), (0.41, 0.39, 0.038), "bio_green", bevel=0.006, seg=2),
+        H.box("PubBinHood", (-0.60, 0.0, 0.99), (0.42, 0.40, 0.24), "yellow_hazard", bevel=0.018, seg=2),
+        H.box("PubBinMouth", (-0.60, 0.195, 0.96), (0.28, 0.028, 0.14), "plastic_black", bevel=0.004),
+        H.box("PubBinFlap", (-0.60, 0.185, 0.98), (0.25, 0.014, 0.10), "inox_brushed", bevel=0.003, rot=(0.24, 0, 0)),
+        # Freestanding sidewalk illuminated vertical blade sign ('PHỞ BÒ · CHÁO ĐÊM') w/ bolted truss base & bezel!
+        H.box("BladeFoot", (0.45, 0.0, 0.055), (0.60, 0.48, 0.11), "ext_iron_wrought", bevel=0.008, seg=2),
+        H.box("BladeFrame", (0.45, 0.0, 0.90), (0.52, 0.14, 1.48), "ext_iron_wrought", bevel=0.008, seg=2),
+        H.box("BladeRainCap", (0.45, 0.0, 1.655), (0.58, 0.22, 0.036), "ext_galv_zinc", bevel=0.005, seg=2),
+        H.print_quad("BladeF", (0.45, 0.076, 0.90), (0.46, 1.38), axis="Y", kind="print:urban_street_signs_atlas",
                      uv_rect=(0.255, 0.005, 0.495, 0.245), facing=1, flip_u=True),
-        H.print_quad("BladeB", (0.45, -0.075, 0.88), (0.46, 1.38), axis="Y", kind="print:urban_street_signs_atlas",
+        H.print_quad("BladeB", (0.45, -0.076, 0.90), (0.46, 1.38), axis="Y", kind="print:urban_street_signs_atlas",
                      uv_rect=(0.255, 0.005, 0.495, 0.245), facing=-1, flip_u=False),
     ]
+    for sx in (0.18, 0.72):
+        trash_blade.append(H.cyl(f"BladePost_{sx:.2f}", (sx, 0.0, 0.10), (sx, 0.0, 1.64), 0.018, "ext_iron_wrought", seg=14))
+        for sy in (-0.18, 0.18):
+            trash_blade.append(H.cyl(f"BladeFootBolt_{sx:.2f}_{sy:+.2f}", (sx, sy, 0.108), (sx, sy, 0.128), 0.010, "satin_inox", seg=6))
+    AD.rect_ring(k_ad, trash_blade, "BladeBezelF", 0.45, 0.075, 0.90, 0.53, 1.49, 0.028, 0.016, "ext_galv_zinc", bevel=0.004, seg=2, side="Y")
+    AD.rect_ring(k_ad, trash_blade, "BladeBezelB", 0.45, -0.075, 0.90, 0.53, 1.49, 0.028, 0.016, "ext_galv_zinc", bevel=0.004, seg=2, side="Y")
 
     return {
         "TrafficSignHospital": sign_hosp,
@@ -835,24 +927,58 @@ def build_street_vehicles():
         for wy in (-1.52, 1.26):
             _add_car_wheel(truck, f"TrkW_{sx:+.1f}_{wy:+.1f}", sx, wy, r_out=0.35, w=0.22)
 
-    # Part 3: OldBicycle (1.72m classic Vietnamese Thống Nhất-era steel bicycle w/ front basket & rear rack)
-    bike = [
-        # Front & rear thin spoked wheels (r=0.32m)
-        H.cyl("BikWF", (-0.024, -0.54, 0.32), (0.024, -0.54, 0.32), 0.32, "ext_moto_tire", seg=16),
-        H.cyl("BikWFRim", (-0.028, -0.54, 0.32), (0.028, -0.54, 0.32), 0.27, "ext_moto_chrome", seg=14),
-        H.cyl("BikWR", (-0.024, 0.54, 0.32), (0.024, 0.54, 0.32), 0.32, "ext_moto_tire", seg=16),
-        H.cyl("BikWRRim", (-0.028, 0.54, 0.32), (0.028, 0.54, 0.32), 0.27, "ext_moto_chrome", seg=14),
-        # Tubular step-through steel frame, fork, handlebars, saddle, front basket & rear luggage rack
-        H.cyl("BikFork", (0.0, -0.54, 0.32), (0.0, -0.34, 0.88), 0.018, "ind_pump_blue", seg=8),
-        H.cyl("BikDownTube", (0.0, -0.36, 0.72), (0.0, 0.06, 0.32), 0.018, "ind_pump_blue", seg=8),
-        H.cyl("BikSeatTube", (0.0, 0.06, 0.32), (0.0, 0.18, 0.82), 0.018, "ind_pump_blue", seg=8),
-        H.cyl("BikChainStay", (0.0, 0.06, 0.32), (0.0, 0.54, 0.32), 0.014, "ind_pump_blue", seg=8),
-        H.cyl("BikSeatStay", (0.0, 0.16, 0.72), (0.0, 0.54, 0.32), 0.012, "ind_pump_blue", seg=8),
-        H.cyl("BikBar", (-0.28, -0.30, 0.94), (0.28, -0.30, 0.94), 0.014, "ext_moto_chrome", seg=8),
-        H.box("BikSaddle", (0.0, 0.20, 0.88), (0.18, 0.26, 0.06), "ext_moto_leather", bevel=0.015),
-        H.box("BikBasket", (0.0, -0.48, 0.78), (0.28, 0.24, 0.22), "ext_iron_wrought", bevel=0.008),
-        H.box("BikRack", (0.0, 0.54, 0.68), (0.16, 0.44, 0.03), "ext_moto_chrome", bevel=0.004),
-    ]
+    # Part 3: OldBicycle (AAA 1.72m Vietnamese Thống Nhất steel commuter bicycle w/ spoked wheels, fenders, chainset & wire basket!)
+    bike = []
+    # Front & rear toroidal spoked wheels (r=0.32m, 16 spokes each, fenders & hubs!)
+    tire_p = [(0.300 + math.cos(k * math.tau / 12.0) * 0.022, math.sin(k * math.tau / 12.0) * 0.019) for k in range(13)]
+    rim_p = [(0.270, -0.012), (0.284, -0.012), (0.284, 0.012), (0.270, 0.012), (0.270, -0.012)]
+    for wy, tag in ((-0.54, "F"), (0.54, "R")):
+        bike.append(H.lathe(f"BikTire_{tag}", tire_p, (0.0, wy, 0.32), "ext_moto_tire", seg=28, rot=(0, math.radians(90), 0)))
+        bike.append(H.lathe(f"BikRim_{tag}", rim_p, (0.0, wy, 0.32), "ext_moto_chrome", seg=28, rot=(0, math.radians(90), 0)))
+        bike.append(H.cyl(f"BikHub_{tag}", (-0.045, wy, 0.32), (0.045, wy, 0.32), 0.022, "ext_moto_chrome", seg=16))
+        for sp in range(14):
+            ang = sp * math.tau / 14.0
+            side = -0.026 if sp % 2 == 0 else 0.026
+            bike.append(H.cyl(f"BikSpoke_{tag}_{sp}", (side, wy, 0.32),
+                              (0.0, wy + math.cos(ang) * 0.272, 0.32 + math.sin(ang) * 0.272), 0.0026, "ext_moto_chrome", seg=5))
+        # Curved wheel mudguard fender arc
+        f_pts = [(0.0, wy + math.cos(math.radians(a)) * 0.335, 0.32 + math.sin(math.radians(a)) * 0.335) for a in range(15, 166, 15)]
+        bike.append(H.pipe(f"BikFender_{tag}", f_pts, 0.020, "ind_pump_blue", res=4))
+    # Twin fork blades, frame tubes, crankset chainring, chain guard, pedals, curved handlebars w/ grips & brake levers!
+    for sx in (-0.036, 0.036):
+        bike.append(H.cyl(f"BikFork_{sx:+.3f}", (sx, -0.54, 0.32), (sx * 0.45, -0.36, 0.72), 0.012, "ind_pump_blue", seg=12))
+        bike.append(H.cyl(f"BikChainStay_{sx:+.3f}", (sx * 0.6, 0.06, 0.32), (sx, 0.54, 0.32), 0.011, "ind_pump_blue", seg=10))
+        bike.append(H.cyl(f"BikSeatStay_{sx:+.3f}", (sx * 0.5, 0.16, 0.74), (sx, 0.54, 0.32), 0.009, "ind_pump_blue", seg=10))
+    bike.extend([
+        H.cyl("BikHeadTube", (0.0, -0.36, 0.70), (0.0, -0.34, 0.90), 0.020, "ind_pump_blue", seg=14),
+        H.cyl("BikDownTube", (0.0, -0.36, 0.74), (0.0, 0.06, 0.32), 0.018, "ind_pump_blue", seg=14),
+        H.cyl("BikStepTube", (0.0, -0.35, 0.56), (0.0, 0.11, 0.44), 0.015, "ind_pump_blue", seg=12),
+        H.cyl("BikSeatTube", (0.0, 0.06, 0.32), (0.0, 0.18, 0.84), 0.018, "ind_pump_blue", seg=14),
+        H.cyl("BikChainring", (0.038, 0.06, 0.32), (0.048, 0.06, 0.32), 0.088, "ext_moto_chrome", seg=22),
+        H.box("BikChainGuard", (0.054, 0.28, 0.33), (0.018, 0.52, 0.11), "ind_pump_blue", bevel=0.006),
+        H.cyl("BikCrankR", (0.048, 0.06, 0.32), (0.062, -0.06, 0.24), 0.009, "ext_moto_chrome", seg=10),
+        H.box("BikPedalR", (0.105, -0.06, 0.24), (0.088, 0.062, 0.022), "rubber", bevel=0.004),
+        H.cyl("BikCrankL", (-0.048, 0.06, 0.32), (-0.062, 0.18, 0.40), 0.009, "ext_moto_chrome", seg=10),
+        H.box("BikPedalL", (-0.105, 0.18, 0.40), (0.088, 0.062, 0.022), "rubber", bevel=0.004),
+        H.pipe("BikHandlebar", [
+            (-0.27, -0.22, 0.94), (-0.24, -0.32, 0.95), (0.0, -0.34, 0.95), (0.24, -0.32, 0.95), (0.27, -0.22, 0.94)
+        ], 0.012, "ext_moto_chrome", res=5),
+        H.cyl("BikGripL", (-0.27, -0.22, 0.94), (-0.255, -0.295, 0.946), 0.017, "rubber", seg=12),
+        H.cyl("BikGripR", (0.27, -0.22, 0.94), (0.255, -0.295, 0.946), 0.017, "rubber", seg=12),
+        H.box("BikSaddle", (0.0, 0.20, 0.89), (0.19, 0.26, 0.068), "ext_moto_leather", bevel=0.022, seg=2),
+        H.box("BikRackDeck", (0.0, 0.54, 0.68), (0.17, 0.44, 0.022), "ext_moto_chrome", bevel=0.005, seg=2),
+        H.cyl("BikKickstand", (-0.03, 0.48, 0.32), (-0.18, 0.52, 0.01), 0.009, "ext_iron_wrought", seg=10),
+        # Open-mesh wire front basket (bottom tray + top rim + woven ribs!)
+        H.box("BikBaskBot", (0.0, -0.49, 0.68), (0.26, 0.22, 0.012), "ext_iron_wrought", bevel=0.002),
+    ])
+    for bz in (0.74, 0.81, 0.88):
+        bike.append(H.pipe(f"BikBaskRim_{bz:.2f}", [
+            (-0.14, -0.60, bz), (0.14, -0.60, bz), (0.14, -0.38, bz), (-0.14, -0.38, bz)
+        ], 0.005, "ext_iron_wrought", res=3, cyclic=True))
+    for k_r in range(5):
+        bx = -0.12 + k_r * 0.06
+        bike.append(H.cyl(f"BikBaskRibF_{k_r}", (bx, -0.60, 0.68), (bx, -0.60, 0.88), 0.004, "ext_iron_wrought", seg=6))
+        bike.append(H.cyl(f"BikBaskRibB_{k_r}", (bx, -0.38, 0.68), (bx, -0.38, 0.88), 0.004, "ext_iron_wrought", seg=6))
 
     return {
         "VintageSedan": sedan,

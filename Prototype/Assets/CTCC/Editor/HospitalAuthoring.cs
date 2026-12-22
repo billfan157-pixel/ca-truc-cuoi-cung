@@ -268,17 +268,47 @@ namespace CTCC.Editor
             PrepareMaterials();
         }
 
+        private HospitalAuthoring()
+        {
+            this.art = true;
+            this.multiScene = true;
+            Directory.CreateDirectory(Root + "/Generated");
+            Directory.CreateDirectory(Root + "/Generated/Materials");
+            PrepareMaterials();
+        }
+
+        public static void PrepareLibraryMaterials()
+        {
+            AssetDatabase.Refresh();
+            new HospitalAuthoring();
+            UpgradeMaterialRelief();
+            AssetDatabase.SaveAssets();
+        }
+
         [MenuItem("Ca Trực Cuối Cùng/1 — Dựng và kiểm mặt bằng")]
         public static void Greybox() => new HospitalAuthoring(false, multiScene: false).Generate(true);
 
         [MenuItem("Ca Trực Cuối Cùng/2 — Dựng cảnh M2 Vertical Slice (5 Additive Scenes)")]
         public static void ReferenceScene()
         {
+            ReferenceSceneGeometry();
+            BakeSurfaceLighting();
+            VerifyDressing();
+        }
+
+        public static void ReferenceSceneGeometry()
+        {
             AssetDatabase.Refresh();
             ConfigureAudioImporters();
+            ResetBeveledTrimAssets();
             new HospitalAuthoring(true, multiScene: true).Generate(true);
+            UpgradeMaterialRelief();
             UpdateRebirthTwo();
             UpdateWeathering();
+            ApplyArchitecturalTrimAllZones(promptSave: false);
+            FinalizeDressing();
+            OptimizeDressing();
+            VerifyDressing();
         }
 
         public static void PrepareAndTest()
@@ -322,6 +352,8 @@ namespace CTCC.Editor
                 options = isDevelopment ? BuildOptions.Development : BuildOptions.None,
                 extraScriptingDefines = isShipping ? new[] { "CTCC_SHIPPING_BUILD" } : Array.Empty<string>()
             };
+            if (Array.IndexOf(Environment.GetCommandLineArgs(), "-ctcc-compress") >= 0)
+                options.options |= BuildOptions.CompressWithLz4HC;
             var result = BuildPipeline.BuildPlayer(options);
             if (result.summary.result != BuildResult.Succeeded)
                 throw new InvalidOperationException("CTCC Windows build " + result.summary.result);
@@ -432,6 +464,9 @@ namespace CTCC.Editor
 
         private void Generate(bool verify)
         {
+            if (art && multiScene)
+                propLibrary = AssetDatabase.LoadAssetAtPath<HospitalPropLibraryAsset>(HospitalPropLibraryAsset.AssetPath)
+                    ?? throw new InvalidOperationException("Rebuild HospitalPropLibrary before the hospital.");
             BuildShell();
             BuildFurnishing();
             BuildM2ZoneDressing();
@@ -445,6 +480,8 @@ namespace CTCC.Editor
                     BuildInteriorDetails(slot.region);
                 BuildHospitalRealismOverhaul();
                 DressHospitalCloseups();
+                DressClutter();
+                BuildHeroStoryMoments();
             }
             MarkInteractions();
             LightAndStage();
@@ -486,8 +523,8 @@ namespace CTCC.Editor
 
             if (art)
             {
-                // Bake Dual-Scenario Indirect LightProbes (R 2012 & B 2005) + Multi-Scene Static Occlusion Culling!
-                BakeDualLightProbes();
+                // Bake SH with the final room geometry in BakeSurfaceLighting.
+                PlaceDualLightProbes();
                 BakeMultiSceneOcclusion();
                 world.Present(false, 0, false, false, false, false);
                 SaveAllScenes();

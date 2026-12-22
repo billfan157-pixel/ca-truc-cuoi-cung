@@ -77,13 +77,16 @@ namespace CTCC
 
         private float curtainBlend;
         private float curtainTargetBlend;
+        private float curtainVelocity;
         private float curtainDraftImpulse;
         private Quaternion curtainBaseRot = Quaternion.identity;
         private bool curtainBaseRotCaptured;
         private Transform cabinet;
         private Vector3 cabinetTarget;
+        private Vector3 cabinetVelocity;
         private bool cabinetMoving;
         private bool reducedMotion;
+        private static readonly int IdClothDraftImpulse = Shader.PropertyToID("_CtccClothDraftImpulse");
 
         // Active hold-and-drag state
         private string draggingId;
@@ -900,23 +903,43 @@ namespace CTCC
 
             if (curtainDraftImpulse > 0f)
                 curtainDraftImpulse = Mathf.MoveTowards(curtainDraftImpulse, 0f, dt * 0.42f);
+            Shader.SetGlobalFloat(IdClothDraftImpulse, reducedMotion ? 0f : curtainDraftImpulse);
 
             if (curtainCloth != null && draggingId != "CURTAIN-101")
             {
                 float target = curtainTargetBlend;
-                if (Mathf.Abs(curtainBlend - target) > 0.001f || curtainDraftImpulse > 0.001f)
+                if (Mathf.Abs(curtainBlend - target) > 0.001f || Mathf.Abs(curtainVelocity) > 0.01f || curtainDraftImpulse > 0.001f)
                 {
-                    curtainBlend = Mathf.MoveTowards(curtainBlend, target, dt * (reducedMotion ? 8f : 1.85f));
+                    if (reducedMotion)
+                    {
+                        curtainBlend = target;
+                        curtainVelocity = 0f;
+                    }
+                    else
+                    {
+                        // DEC-WORLD-20 P2-8: Track-ring inertia & billowing fabric follow-through wave
+                        float prevBlend = curtainBlend;
+                        curtainBlend = Mathf.SmoothDamp(curtainBlend, target, ref curtainVelocity, 0.24f, 2.2f, dt);
+                        curtainDraftImpulse = Mathf.Clamp01(Mathf.Max(curtainDraftImpulse, Mathf.Abs(curtainBlend - prevBlend) * 6.5f));
+                        if (Mathf.Abs(curtainBlend - target) < 0.0015f && Mathf.Abs(curtainVelocity) < 0.02f)
+                        {
+                            curtainBlend = target;
+                            curtainVelocity = 0f;
+                        }
+                    }
                     ApplyCurtainPose();
                 }
             }
 
             if (cabinetMoving && cabinet != null)
             {
-                cabinet.localPosition = Vector3.MoveTowards(cabinet.localPosition, cabinetTarget, dt * 1.25f);
-                if ((cabinet.localPosition - cabinetTarget).sqrMagnitude < 0.0004f)
+                // DEC-WORLD-20 P2-8: Heavy rolling steel medical cabinet caster inertia & damped stop
+                cabinet.localPosition = Vector3.SmoothDamp(cabinet.localPosition, cabinetTarget, ref cabinetVelocity,
+                    reducedMotion ? 0.04f : 0.36f, 1.35f, dt);
+                if ((cabinet.localPosition - cabinetTarget).sqrMagnitude < 0.0004f && cabinetVelocity.sqrMagnitude < 0.001f)
                 {
                     cabinet.localPosition = cabinetTarget;
+                    cabinetVelocity = Vector3.zero;
                     cabinetMoving = false;
                 }
                 syncPhysics = true;
@@ -937,10 +960,12 @@ namespace CTCC
                     continue;
                 }
                 if (!d.moving) continue;
-                // Critically-damped physical door hinge spring (heavy timber/iron weight + crisp latch deceleration!)
-                float smoothTime = reducedMotion ? 0.04f : 0.22f;
+                // DEC-WORLD-20 P2-8: Mass-aware physical hinge dynamics (heavy iron gate vs solid ironwood ward door!)
+                bool isHeavyGate = string.Equals(kv.Key, "GATE-CONG", System.StringComparison.OrdinalIgnoreCase);
+                float smoothTime = reducedMotion ? 0.04f : (isHeavyGate ? 0.34f : 0.24f);
+                float maxSpeed = isHeavyGate ? 155f : 230f;
                 float prevAngVel = Mathf.Abs(d.angularVelocity);
-                d.currentAngle = Mathf.SmoothDampAngle(d.currentAngle, d.targetAngle, ref d.angularVelocity, smoothTime, 240f, dt);
+                d.currentAngle = Mathf.SmoothDampAngle(d.currentAngle, d.targetAngle, ref d.angularVelocity, smoothTime, maxSpeed, dt);
                 d.pivot.localRotation = Quaternion.Euler(0f, d.currentAngle, 0f);
                 if (Mathf.Abs(Mathf.DeltaAngle(d.currentAngle, d.targetAngle)) < 0.25f && Mathf.Abs(d.angularVelocity) < 8f)
                 {
@@ -948,6 +973,12 @@ namespace CTCC
                     d.angularVelocity = 0f;
                     d.pivot.localRotation = Quaternion.Euler(0f, d.targetAngle, 0f);
                     d.moving = false;
+                    // Subtle damped latch recoil shudder when a heavy door closes into its frame
+                    if (!reducedMotion && Mathf.Abs(d.targetAngle) < 0.5f && prevAngVel > 28f)
+                    {
+                        d.rattleTime = 0.16f;
+                        d.rattleAmp = Mathf.Lerp(0.35f, 0.85f, Mathf.InverseLerp(28f, 140f, prevAngVel));
+                    }
                     SoundDoorLatch(d, prevAngVel);
                 }
                 syncPhysics = true;
@@ -957,9 +988,10 @@ namespace CTCC
             {
                 var dr = kv.Value;
                 if (!dr.moving || dr.transform == null || draggingId == kv.Key) continue;
-                float smoothTime = reducedMotion ? 0.04f : 0.16f;
+                bool isChair = string.Equals(kv.Key, "CHAIR-STAFF", System.StringComparison.OrdinalIgnoreCase);
+                float smoothTime = reducedMotion ? 0.04f : (isChair ? 0.26f : 0.19f);
                 float prevVel = Mathf.Abs(dr.velocity);
-                dr.currentOpen = Mathf.SmoothDamp(dr.currentOpen, dr.targetOpen, ref dr.velocity, smoothTime, 4.5f, dt);
+                dr.currentOpen = Mathf.SmoothDamp(dr.currentOpen, dr.targetOpen, ref dr.velocity, smoothTime, isChair ? 2.8f : 4.2f, dt);
                 PlaceSlide(dr, dr.currentOpen);
                 if (Mathf.Abs(dr.currentOpen - dr.targetOpen) < 0.0025f && Mathf.Abs(dr.velocity) < 0.08f)
                 {

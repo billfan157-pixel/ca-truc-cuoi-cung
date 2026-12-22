@@ -23,6 +23,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(HERE.parent / "loc02"))
 
+import aaa_detail_lib as AD  # noqa: E402
 import common as C  # noqa: E402
 import hero_lib as H  # noqa: E402
 import loc01_lib as L  # noqa: E402
@@ -631,24 +632,65 @@ def build_courtyard_props_pack():
         trash.append(H.box(f"TrashSlat_{k}", (math.cos(a) * 0.195, math.sin(a) * 0.195, 0.43),
                            (0.016, 0.048, 0.54), "ext_dado_green", bevel=0.003, rot=(0, 0, a)))
 
-    # 2) Weathered Concrete & Steel Approach Bollard (0.72m tall)
+    # 2) Weathered Concrete & Steel Approach Bollard (0.72m tall — AAA cast-iron dome, bolted flange & chain eyes)
+    k_ad = AD.Kit("hero")
     bollard = [
-        H.cyl("BolFoot", (0.0, 0.0, 0.0), (0.0, 0.0, 0.10), 0.135, "ext_concrete_washed", seg=14),
-        H.cyl("BolShaft", (0.0, 0.0, 0.08), (0.0, 0.0, 0.66), 0.095, "ext_concrete_washed", seg=14, r2=0.085),
-        H.cyl("BolReflectBand", (0.0, 0.0, 0.46), (0.0, 0.0, 0.56), 0.091, "pccc_red", seg=14, r2=0.089),
-        H.sphere("BolCap", (0.0, 0.0, 0.66), (0.17, 0.17, 0.11), "ext_cast_iron", seg=14, rings=8),
+        H.cyl("BolFoot", (0.0, 0.0, 0.0), (0.0, 0.0, 0.085), 0.142, "ext_concrete_washed", seg=28, bevel=0.008),
+        H.cyl("BolSteelFlange", (0.0, 0.0, 0.082), (0.0, 0.0, 0.104), 0.128, "ext_cast_iron", seg=28, bevel=0.003),
+        H.lathe("BolShaft", [
+            (0.098, 0.100), (0.098, 0.150), (0.094, 0.165), (0.090, 0.440),
+            (0.087, 0.445), (0.087, 0.565), (0.090, 0.570), (0.088, 0.635),
+            (0.096, 0.648), (0.096, 0.668), (0.0, 0.668)
+        ], (0.0, 0.0, 0.0), "ext_concrete_washed", seg=32),
+        H.cyl("BolReflectBandA", (0.0, 0.0, 0.452), (0.0, 0.0, 0.505), 0.0915, "pccc_red", seg=32, r2=0.0905),
+        H.cyl("BolReflectBandB", (0.0, 0.0, 0.520), (0.0, 0.0, 0.558), 0.0905, "enamel_white", seg=32, r2=0.0898),
+        H.sphere("BolCap", (0.0, 0.0, 0.665), (0.182, 0.182, 0.125), "ext_cast_iron", seg=28, rings=14),
+        H.cyl("BolFinial", (0.0, 0.0, 0.720), (0.0, 0.0, 0.742), 0.026, "ext_cast_iron", seg=16, r2=0.016),
     ]
+    for bi in range(4):
+        ang = bi * math.tau / 4.0 + 0.4
+        bx, by = math.cos(ang) * 0.114, math.sin(ang) * 0.114
+        bollard.append(H.cyl(f"BolAnchorNut_{bi}", (bx, by, 0.102), (bx, by, 0.120), 0.010, "ext_galv_zinc", seg=6))
+    for sgn in (-1.0, 1.0):
+        bollard.append(H.box(f"BolEyeBase_{sgn:+.0f}", (sgn * 0.092, 0.0, 0.595), (0.018, 0.032, 0.042), "ext_cast_iron", bevel=0.003))
+        bollard.append(H.pipe(f"BolChainEye_{sgn:+.0f}", [
+            (sgn * 0.096, 0.0, 0.612), (sgn * 0.124, 0.0, 0.608),
+            (sgn * 0.124, 0.0, 0.582), (sgn * 0.096, 0.0, 0.578)
+        ], 0.0065, "ext_iron_wrought", res=5))
 
     # 3) Outdoor Galvanized Yard Electrical Junction Cabinet (back at y=0, protrudes -Y)
     elec = [
-        H.box("ElecCabBody", (0.0, -0.10, 0.0), (0.44, 0.20, 0.58), "breaker_grey", bevel=0.006),
-        H.box("ElecCabHood", (0.0, -0.115, 0.305), (0.48, 0.24, 0.032), "ext_galv_zinc",
-              bevel=0.004, rot=(math.radians(-8), 0, 0)),
-        H.box("ElecCabDoor", (0.0, -0.206, 0.0), (0.39, 0.016, 0.52), "breaker_grey", bevel=0.004),
-        H.box("ElecCabHasp", (-0.155, -0.222, 0.0), (0.036, 0.024, 0.072), "ext_iron_wrought", bevel=0.002),
-        H.cyl("ElecConduitUp", (0.12, -0.06, 0.29), (0.12, -0.06, 0.92), 0.015, "ext_galv_zinc", seg=8),
-        H.cyl("ElecConduitDn", (-0.12, -0.06, -0.29), (-0.12, -0.06, -0.82), 0.015, "ext_galv_zinc", seg=8),
+        H.box("ElecWallGasket", (0.0, -0.003, 0.0), (0.452, 0.006, 0.592), "rubber", bevel=0.001, seg=1),
+        H.box("ElecCabBody", (0.0, -0.102, 0.0), (0.44, 0.20, 0.58), "breaker_grey", bevel=0.008, seg=2),
+        H.box("ElecCabHood", (0.0, -0.120, 0.308), (0.49, 0.26, 0.034), "ext_galv_zinc",
+              bevel=0.005, seg=2, rot=(math.radians(-8), 0, 0)),
+        H.box("ElecDoorGasket", (0.0, -0.202, 0.0), (0.405, 0.008, 0.535), "rubber", bevel=0.002),
+        H.box("ElecCabDoor", (0.0, -0.212, 0.0), (0.39, 0.018, 0.52), "breaker_grey", bevel=0.005, seg=2),
+        H.box("ElecCabHasp", (-0.158, -0.228, 0.0), (0.040, 0.026, 0.078), "ext_iron_wrought", bevel=0.003, seg=2),
+        H.box("ElecPadlock", (-0.158, -0.242, -0.050), (0.032, 0.022, 0.042), "brass", bevel=0.004, seg=2),
+        H.pipe("ElecShackle", [
+            (-0.166, -0.242, -0.030), (-0.166, -0.242, -0.006), (-0.158, -0.242, 0.002),
+            (-0.150, -0.242, -0.006), (-0.150, -0.242, -0.030)
+        ], 0.004, "satin_inox", res=5),
+        H.box("ElecWarnPlate", (0.0, -0.224, 0.08), (0.14, 0.006, 0.14), "pccc_red", bevel=0.002),
     ]
+    AD.rect_ring(k_ad, elec, "ElecDoorBead", 0.0, -0.223, 0.0, 0.362, 0.492, 0.014, 0.008, "breaker_grey", bevel=0.002, seg=2, side="Y")
+    for hz in (-0.16, 0.16):
+        AD.hinge(k_ad, elec, f"ElecHinge_{hz:+.2f}", (0.198, -0.216, hz), axis="Z", length=0.062,
+                 leaf_dir=(1, 0, 0), knuckle_r=0.0075, leaf_w=0.020, leaf_t=0.004, mat="ext_iron_wrought",
+                 pin_mat="satin_inox", knuckles=3, face_dir=(0, -1, 0))
+    AD.louver_vent(k_ad, elec, "ElecVentBot", (0.0, -0.223, -0.175), 0.24, 0.085, 4, "breaker_grey", "breaker_grey",
+                   back_mat="plastic_black", bar_w=0.012, depth=0.014, bevel=0.002, screws=True)
+    for sx in (-0.238, 0.238):
+        for sz in (-0.24, 0.24):
+            elec.append(H.box(f"ElecEar_{sx:+.3f}_{sz:+.2f}", (sx, -0.012, sz), (0.044, 0.018, 0.048), "ext_galv_zinc", bevel=0.003))
+            AD.screw(k_ad, elec, f"ElecEarScr_{sx:+.3f}_{sz:+.2f}", (sx, -0.022, sz), (0, -1, 0), mat="steel_dark", r=0.005, h=0.003, seg=8)
+    AD.conduit_run(k_ad, elec, "ElecConduitUp", [(0.12, -0.055, 0.29), (0.12, -0.055, 0.94)], 0.016,
+                   mat="ext_galv_zinc", clip_mat="ext_iron_wrought", clip_every=0.28, clip_normal=(0, -1, 0))
+    AD.conduit_run(k_ad, elec, "ElecConduitDn", [(-0.12, -0.055, -0.29), (-0.12, -0.055, -0.84)], 0.016,
+                   mat="ext_galv_zinc", clip_mat="ext_iron_wrought", clip_every=0.24, clip_normal=(0, -1, 0))
+    for cx, cz in ((0.12, 0.295), (-0.12, -0.295)):
+        elec.append(H.cyl(f"ElecGland_{cx:+.2f}", (cx, -0.055, cz - 0.014), (cx, -0.055, cz + 0.014), 0.024, "brass", seg=6))
     return {"TrashBin": trash, "Bollard": bollard, "ElectricalCabinet": elec}
 
 
@@ -773,7 +815,7 @@ def run_all():
         ("CTCC_LOC01_PlanterCurbAndWalkway",  build_courtyard_planter_hero,  {"LOC01_Planter":        {"res": 2048, "bake_r": True}}, True,  False, (1.45, -1.85, 1.15)),
         ("CTCC_LOC01_WalkwayCurbRun",         build_walkway_curb_run,        {"LOC01_CurbRun":        {"res": 1024, "bake_r": True}}, True,  False, (1.35, -1.55, 0.85)),
         ("CTCC_ENV_UtilityPoleAndLamp",       build_utility_pole_hero,       {"LOC01_UtilityPole":    {"res": 1024, "bake_r": True}}, True,  False, (1.45, -2.05, 0.42)),
-        ("CTCC_LOC01_CourtyardProps",         build_courtyard_props_pack,    {"LOC01_YardProps":      {"res": 1024, "bake_r": True}}, False, True,  (1.25, -1.75, 0.72)),
+        ("CTCC_LOC01_CourtyardProps",         build_courtyard_props_pack,    {"LOC01_YardProps":      {"res": 2048, "bake_r": True}}, False, True,  (1.25, -1.75, 0.72)),
         ("CTCC_ENV_CourtyardTree_A",          build_courtyard_tree_a_hero,   {"LOC01_TreeBark":       {"res": 1024, "bake_r": True}}, True,  False, (1.55, -2.15, 0.55)),
     ]
     only = set()
@@ -784,7 +826,7 @@ def run_all():
         if only and name not in only:
             continue
         print(f"=== BUILDING {name} ===", flush=True)
-        L.export_loc01_asset(name, fn, specs, make_lods=lods, separate_parts=sep, cam_dir=cam, render=True, ao_samples=10)
+        L.export_loc01_asset(name, fn, specs, make_lods=lods, separate_parts=sep, cam_dir=cam, render=False, ao_samples=10)
     print("LOC01_LANDSCAPE_PROPS_DONE", flush=True)
 
 

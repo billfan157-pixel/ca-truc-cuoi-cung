@@ -18,19 +18,19 @@ namespace CTCC.Editor
 
         private void PrepareMaterials()
         {
-            if (art)
+            if (art && Array.IndexOf(Environment.GetCommandLineArgs(), "-ctcc-reuse-imports") < 0)
             {
                 ConfigureAssetImporters();
             }
 
             // Physically calibrated PBR materials (ZERO smoothness override bug: smoothScale=1.0 preserves authored _Mask alpha!)
-            // Authentic Vietnamese smooth-troweled limewash & oil-painted wainscot upgraded to world-space CTCC/HospitalSurface!
-            HospitalSurf("PlasterR", "PlasterR", bump: 0.34f, ao: 0.84f, macro: 0.28f, macroScale: 0.24f, risingDamp: 0.18f, ceilGrime: 0.30f, floorWear: 0f, microGrain: 0.13f);
-            HospitalSurf("PlasterB", "PlasterB", bump: 0.24f, ao: 0.72f, macro: 0.15f, macroScale: 0.22f, risingDamp: 0.09f, ceilGrime: 0.12f, floorWear: 0f, microGrain: 0.09f);
-            HospitalSurf("DadoR", "DadoR", bump: 0.22f, ao: 0.80f, macro: 0.24f, macroScale: 0.26f, risingDamp: 0.36f, ceilGrime: 0.10f, floorWear: 0f, microGrain: 0.05f);
-            HospitalSurf("DadoB", "DadoB", bump: 0.16f, ao: 0.68f, macro: 0.12f, macroScale: 0.24f, risingDamp: 0.10f, ceilGrime: 0.04f, floorWear: 0f, microGrain: 0.04f);
-            HospitalSurf("FloorR", "FloorR", bump: 0.72f, ao: 0.88f, macro: 0.24f, macroScale: 0.28f, risingDamp: 0f, ceilGrime: 0f, floorWear: 0.24f, microGrain: 0.09f, tileCells: 8f);
-            HospitalSurf("FloorB", "FloorB", bump: 0.56f, ao: 0.78f, macro: 0.14f, macroScale: 0.26f, risingDamp: 0f, ceilGrime: 0f, floorWear: 0.17f, microGrain: 0.06f, tileCells: 8f);
+            // Authentic Vietnamese smooth-troweled limewash & oil-painted wainscot upgraded to AAA world-space CTCC/HospitalSurface!
+            HospitalSurf("PlasterR", "PlasterR", bump: 0.44f, ao: 0.88f, macro: 0.34f, macroScale: 0.24f, risingDamp: 0.24f, ceilGrime: 0.36f, floorWear: 0f, microGrain: 0.14f, dust: 0.36f, cracks: 0.46f, streaks: 0.44f, contactAO: 0.42f);
+            HospitalSurf("PlasterB", "PlasterB", bump: 0.32f, ao: 0.78f, macro: 0.22f, macroScale: 0.22f, risingDamp: 0.12f, ceilGrime: 0.16f, floorWear: 0f, microGrain: 0.11f, dust: 0.14f, cracks: 0.16f, streaks: 0.12f, contactAO: 0.26f);
+            HospitalSurf("DadoR", "DadoR", bump: 0.30f, ao: 0.84f, macro: 0.28f, macroScale: 0.26f, risingDamp: 0.40f, ceilGrime: 0.14f, floorWear: 0f, microGrain: 0.07f, dust: 0.30f, cracks: 0.26f, streaks: 0.38f, contactAO: 0.40f);
+            HospitalSurf("DadoB", "DadoB", bump: 0.22f, ao: 0.74f, macro: 0.16f, macroScale: 0.24f, risingDamp: 0.12f, ceilGrime: 0.06f, floorWear: 0f, microGrain: 0.05f, dust: 0.10f, cracks: 0.08f, streaks: 0.10f, contactAO: 0.24f);
+            HospitalSurf("FloorR", "FloorR", bump: 0.76f, ao: 0.90f, macro: 0.26f, macroScale: 0.28f, risingDamp: 0f, ceilGrime: 0f, floorWear: 0.28f, microGrain: 0.10f, tileCells: 8f, dust: 0.40f, cracks: 0.12f, contactAO: 0.38f, expansionJoint: 3.60f);
+            HospitalSurf("FloorB", "FloorB", bump: 0.60f, ao: 0.80f, macro: 0.16f, macroScale: 0.26f, risingDamp: 0f, ceilGrime: 0f, floorWear: 0.18f, microGrain: 0.06f, tileCells: 8f, dust: 0.10f, cracks: 0.04f, contactAO: 0.22f, expansionJoint: 3.60f);
             if (art && multiScene) PrepareChapterOneDetailMaterials();
             if (art && multiScene) PrepareCloseupMaterials();
             // Authentic Vietnamese cast-in-place architectural concrete trim (replaces oversized spotted Dalmatian terrazzo!)
@@ -100,16 +100,42 @@ namespace CTCC.Editor
             // Weathered matte concrete safety paint (kills glossy plastic specular on K-D canopy crash bases & curbs!)
             Lit("HazardYellow", 0.78f, 0.60f, 0.15f, maps: "ExteriorConcreteR", tint: true, bump: 0.34f, ao: 0.78f);
 
-            // Campus Exterior Window Backing (R 2012 dark moonlit reflective glass <-> B 2005 operational warm-green fluorescent glow!)
-            Lit("WindowDarkR", 0.055f, 0.085f, 0.105f, metal: 0.18f, smooth: 0.82f);
-            Mat("WindowDarkR").SetColor("_EmissionColor", new Color(0.03f, 0.055f, 0.075f) * 0.45f);
-            Mat("WindowDarkR").EnableKeyword("_EMISSION");
-            EditorUtility.SetDirty(Mat("WindowDarkR"));
+            // Campus Exterior & Interior Glazing Depth (3D Ray-Box Parallax Interior Rooms replacing flat solid cards!)
+            var interiorWinShader = art ? Shader.Find("CTCC/HospitalInteriorWindow") : null;
+            if (interiorWinShader != null)
+            {
+                var winR = MaterialAsset("WindowDarkR", interiorWinShader);
+                winR.SetFloat("_RoomDepth", 1.35f);
+                winR.SetFloat("_RoomAspect", 1.15f);
+                winR.SetFloat("_OperationalBoost", 1.0f);
+                winR.SetFloat("_ForceOperational", 0.0f);
+                winR.SetFloat("_DustStrength", 0.62f);
+                winR.SetFloat("_GlassReflect", 0.38f);
+                winR.SetFloat("_CurtainChance", 0.52f);
+                EditorUtility.SetDirty(winR);
 
-            Lit("WindowLitB", 0.86f, 0.94f, 0.84f, metal: 0.05f, smooth: 0.74f);
-            Mat("WindowLitB").SetColor("_EmissionColor", new Color(0.76f, 0.90f, 0.74f) * 1.35f);
-            Mat("WindowLitB").EnableKeyword("_EMISSION");
-            EditorUtility.SetDirty(Mat("WindowLitB"));
+                var winB = MaterialAsset("WindowLitB", interiorWinShader);
+                winB.SetFloat("_RoomDepth", 1.35f);
+                winB.SetFloat("_RoomAspect", 1.15f);
+                winB.SetFloat("_OperationalBoost", 1.15f);
+                winB.SetFloat("_ForceOperational", 1.0f);
+                winB.SetFloat("_DustStrength", 0.22f);
+                winB.SetFloat("_GlassReflect", 0.30f);
+                winB.SetFloat("_CurtainChance", 0.44f);
+                EditorUtility.SetDirty(winB);
+            }
+            else
+            {
+                Lit("WindowDarkR", 0.055f, 0.085f, 0.105f, metal: 0.18f, smooth: 0.82f);
+                Mat("WindowDarkR").SetColor("_EmissionColor", new Color(0.03f, 0.055f, 0.075f) * 0.45f);
+                Mat("WindowDarkR").EnableKeyword("_EMISSION");
+                EditorUtility.SetDirty(Mat("WindowDarkR"));
+
+                Lit("WindowLitB", 0.86f, 0.94f, 0.84f, metal: 0.05f, smooth: 0.74f);
+                Mat("WindowLitB").SetColor("_EmissionColor", new Color(0.76f, 0.90f, 0.74f) * 1.35f);
+                Mat("WindowLitB").EnableKeyword("_EMISSION");
+                EditorUtility.SetDirty(Mat("WindowLitB"));
+            }
 
             // 2048x2048 Wet Tropical Campus Lawn (velvety matte-damp tropical grass, zero icy aerial specular!)
             var lawnMat = HospitalSurf("CampusLawn", "CampusLawn", bump: 0.82f, ao: 0.84f, macro: 0.28f, macroScale: 0.09f, risingDamp: 0f, ceilGrime: 0f, floorWear: 0.04f, microGrain: 0.06f);
@@ -289,6 +315,8 @@ namespace CTCC.Editor
             // LOC03 Ward 101 & Store Room Hero Blender 4.5 Cloth-Sim + Cycles-Baked PBR Materials (Paired B 2005 <-> R 2012)
             HeroAtlasMat("LOC03_WardBed", hasR: true, bump: 0.80f, ao: 0.92f);
             HeroAtlasMat("LOC03_WardBedLived", hasR: true, bump: 0.80f, ao: 0.92f);
+            HeroAtlasMat("LOC03_WardBedCaregiver", hasR: true, bump: 0.80f, ao: 0.92f);
+            HeroAtlasMat("LOC03_Ward102Bed", hasR: true, bump: 0.80f, ao: 0.92f);
             HeroAtlasMat("LOC03_Curtain", hasR: true, bump: 0.72f, ao: 0.88f, twoSided: true);
             var curtainShader = Shader.Find("CTCC/HospitalCurtain");
             if (curtainShader != null)
@@ -422,12 +450,50 @@ namespace CTCC.Editor
             HeroAtlasMat("LOC04_GasManifold", hasR: true, bump: 0.76f, ao: 0.90f);
             HeroAtlasMat("LOC08_AdminDesk", hasR: true, bump: 0.78f, ao: 0.92f);
 
-            // Project An Sinh — Campus V2.0 Tileable Surfaces (B1 Pit Concrete, Lab Ceramic Tile, B1 Soot Plaster)
-            HospitalSurf("B1ConcretePitR", "B1ConcretePitR", bump: 0.62f, ao: 0.86f, macro: 0.28f, macroScale: 0.22f, risingDamp: 0.36f, ceilGrime: 0.20f, floorWear: 0.20f, microGrain: 0.08f);
-            HospitalSurf("B1ConcretePitB", "B1ConcretePitB", bump: 0.44f, ao: 0.74f, macro: 0.14f, macroScale: 0.22f, risingDamp: 0.10f, ceilGrime: 0.06f, floorWear: 0.10f, microGrain: 0.04f);
-            HospitalSurf("LabCeramicTileR", "LabCeramicTileR", bump: 0.42f, ao: 0.80f, macro: 0.18f, macroScale: 0.28f, risingDamp: 0.14f, ceilGrime: 0.08f, floorWear: 0.16f, microGrain: 0.04f);
-            HospitalSurf("LabCeramicTileB", "LabCeramicTileB", bump: 0.30f, ao: 0.70f, macro: 0.08f, macroScale: 0.28f, risingDamp: 0.04f, ceilGrime: 0.02f, floorWear: 0.08f, microGrain: 0.02f);
-            HospitalSurf("B1SootPlasterR", "B1SootPlasterR", bump: 0.46f, ao: 0.86f, macro: 0.30f, macroScale: 0.20f, risingDamp: 0.28f, ceilGrime: 0.42f, floorWear: 0f, microGrain: 0.09f);
+            // Project An Sinh — Campus V2.0 Tileable Surfaces (B1 Pit Concrete, Lab Ceramic Tile 2K, B1 Soot Plaster)
+            HospitalSurf("B1ConcretePitR", "B1ConcretePitR", bump: 0.62f, ao: 0.86f, macro: 0.28f, macroScale: 0.22f, risingDamp: 0.36f, ceilGrime: 0.20f, floorWear: 0.20f, microGrain: 0.08f, dust: 0.36f, cracks: 0.22f, contactAO: 0.36f, expansionJoint: 3.60f);
+            HospitalSurf("B1ConcretePitB", "B1ConcretePitB", bump: 0.44f, ao: 0.74f, macro: 0.14f, macroScale: 0.22f, risingDamp: 0.10f, ceilGrime: 0.06f, floorWear: 0.10f, microGrain: 0.04f, dust: 0.10f, cracks: 0.06f, contactAO: 0.22f, expansionJoint: 3.60f);
+            HospitalSurf("LabCeramicTileR", "LabCeramicTileR", bump: 0.56f, ao: 0.86f, macro: 0.24f, macroScale: 0.26f, risingDamp: 0.20f, ceilGrime: 0.12f, floorWear: 0.26f, microGrain: 0.06f, tileCells: 8f, dust: 0.34f, cracks: 0.14f, streaks: 0.22f, contactAO: 0.36f, expansionJoint: 3.60f);
+            HospitalSurf("LabCeramicTileB", "LabCeramicTileB", bump: 0.40f, ao: 0.76f, macro: 0.14f, macroScale: 0.26f, risingDamp: 0.06f, ceilGrime: 0.04f, floorWear: 0.12f, microGrain: 0.04f, tileCells: 8f, dust: 0.08f, cracks: 0.04f, streaks: 0.06f, contactAO: 0.22f, expansionJoint: 3.60f);
+            HospitalSurf("B1SootPlasterR", "B1SootPlasterR", bump: 0.52f, ao: 0.88f, macro: 0.34f, macroScale: 0.20f, risingDamp: 0.32f, ceilGrime: 0.46f, floorWear: 0f, microGrain: 0.10f, dust: 0.36f, cracks: 0.44f, streaks: 0.40f, contactAO: 0.44f);
+
+            // AAA 2048x2048 8-Band Architectural Trim Sheet (Terrazzo skirting, dado rail, crash rail, cornice, corner guard, expansion joint, beam chamfer, hardwood trim)
+            var propPbrShader = art ? Shader.Find("CTCC/HospitalPropPBR") : null;
+            foreach (string layer in new[] { "B", "R" })
+            {
+                string key = "ArchTrimSheet" + layer;
+                if (propPbrShader != null)
+                {
+                    var tm = MaterialAsset(key, propPbrShader);
+                    tm.SetColor("_BaseColor", Color.white);
+                    tm.SetTexture("_BaseMap", Tex(key + "_Color"));
+                    tm.SetTexture("_BumpMap", Tex(key + "_Normal"));
+                    tm.SetTexture("_MetallicGlossMap", Tex(key + "_Mask"));
+                    tm.SetFloat("_BumpScale", layer == "R" ? 0.92f : 0.78f);
+                    tm.SetFloat("_Metallic", 1.0f);
+                    tm.SetFloat("_Smoothness", 1.0f);
+                    tm.SetFloat("_OcclusionStrength", 0.90f);
+                    tm.SetFloat("_DustStrength", layer == "R" ? 0.34f : 0.10f);
+                    tm.SetFloat("_BaseGrime", layer == "R" ? 0.30f : 0.08f);
+                    tm.SetFloat("_CavityStrength", 0.28f);
+                    tm.SetFloat("_MicroGrain", 0.08f);
+                    EditorUtility.SetDirty(tm);
+                }
+                else
+                {
+                    Lit(key, 1f, 1f, 1f, maps: key, bump: 0.78f, ao: 0.86f);
+                }
+            }
+            // AAA Sculpted 3D Architectural Detail Kit (F-07: matte mineral-fiber ceilings, subtle bump/cavity, zero specular blotchiness)
+            CloseUpHeroAtlasMat("AAA_ArchDetails", hasR: true, microProfile: 1, microStrength: 0.08f, microScale: 92f, bump: 0.54f, ao: 0.90f, inkSpec: 0.02f);
+            foreach (string ak in new[] { "AAA_ArchDetailsB", "AAA_ArchDetailsR" })
+            {
+                if (materials.TryGetValue(ak, out var am) && am != null)
+                {
+                    am.SetFloat("_CavityStrength", 0.09f);
+                    EditorUtility.SetDirty(am);
+                }
+            }
 
             // Project An Sinh — Campus V2.0 Cycles-Baked PBR Kits (30 Paired B 2005 <-> R 2012 Atlases)
             HeroAtlasMat("CAMPUS2_KF_Bay", hasR: true, bump: 0.82f, ao: 0.92f);
@@ -788,8 +854,9 @@ namespace CTCC.Editor
             // Dusty interior cabinet & window glass: low specular reflectance so interior shelves show clearly!
             Lit("Glass", 0.18f, 0.24f, 0.22f, smooth: 0.42f, twoSided: true);
             Transparent(Mat("Glass"), new Color(0.18f, 0.24f, 0.22f, art ? 0.13f : 0.22f));
-            Lit("FrostedGlass", 0.64f, 0.72f, 0.68f, smooth: 0.32f, twoSided: true);
-            Transparent(Mat("FrostedGlass"), new Color(0.64f, 0.72f, 0.68f, 0.42f));
+            // F-10: Smoked translucent architectural door/bridge glass (reads cleanly as glass, never opaque milky white!)
+            Lit("FrostedGlass", 0.22f, 0.31f, 0.32f, smooth: 0.82f, twoSided: true);
+            Transparent(Mat("FrostedGlass"), new Color(0.22f, 0.31f, 0.32f, 0.28f));
             Lit("SalineFluid", 0.76f, 0.86f, 0.88f, smooth: 0.82f, twoSided: true);
             Transparent(Mat("SalineFluid"), new Color(0.76f, 0.86f, 0.88f, 0.32f));
 
@@ -806,7 +873,7 @@ namespace CTCC.Editor
 
             if (art)
             {
-                // Rain-streaked window glass shader
+                // Rain-streaked window glass shader (R 2012 monsoon + B 2005 realistic subtle interior glazing)
                 var rainGlassShader = Shader.Find("CTCC/RainWindowGlass");
                 if (rainGlassShader != null)
                 {
@@ -817,38 +884,101 @@ namespace CTCC.Editor
                     rg.SetFloat("_GrimeAmount", 0.42f);
                     rg.SetFloat("_StreakSpeed", 0.24f);
                     EditorUtility.SetDirty(rg);
+
+                    var wgB = MaterialAsset("WindowGlassB", rainGlassShader);
+                    wgB.SetColor("_BaseColor", new Color(0.14f, 0.22f, 0.23f, 0.16f));
+                    wgB.SetColor("_SpecularColor", new Color(0.68f, 0.82f, 0.88f, 1f));
+                    wgB.SetFloat("_RainIntensity", 0.04f);
+                    wgB.SetFloat("_GrimeAmount", 0.26f);
+                    wgB.SetFloat("_StreakSpeed", 0.06f);
+                    EditorUtility.SetDirty(wgB);
                 }
                 else
                 {
                     materials["RainGlassR"] = Mat("Glass");
+                    materials["WindowGlassB"] = Mat("Glass");
                 }
 
-                // Tropical courtyard tree & elephant-ear shrub alpha-clip wind-sway foliage shaders
+                // Sheer woven Vietnamese hospital mosquito-net tulle gauze shader (B 2005 clean ivory <-> R 2012 dusty yellowed)
+                var tulleShader = Shader.Find("CTCC/HospitalTulle");
+                if (tulleShader != null)
+                {
+                    var tb = MaterialAsset("TulleSheer", tulleShader);
+                    tb.SetColor("_BaseColor", new Color(0.95f, 0.97f, 0.94f, 1f));
+                    tb.SetColor("_SheenColor", new Color(0.99f, 1.0f, 0.98f, 1f));
+                    tb.SetColor("_TransTint", new Color(0.88f, 0.94f, 0.90f, 1f));
+                    tb.SetFloat("_MeshScale", 195f);
+                    tb.SetFloat("_BaseAlpha", 0.26f);
+                    tb.SetFloat("_EdgeAlpha", 0.76f);
+                    tb.SetFloat("_FresnelPower", 2.15f);
+                    tb.SetFloat("_SheenIntensity", 0.34f);
+                    tb.SetFloat("_Translucency", 0.44f);
+                    tb.SetFloat("_DustStain", 0.06f);
+                    EditorUtility.SetDirty(tb);
+
+                    var tr = MaterialAsset("TulleSheerR", tulleShader);
+                    tr.SetColor("_BaseColor", new Color(0.76f, 0.75f, 0.68f, 1f));
+                    tr.SetColor("_SheenColor", new Color(0.84f, 0.84f, 0.78f, 1f));
+                    tr.SetColor("_TransTint", new Color(0.66f, 0.70f, 0.64f, 1f));
+                    tr.SetFloat("_MeshScale", 195f);
+                    tr.SetFloat("_BaseAlpha", 0.30f);
+                    tr.SetFloat("_EdgeAlpha", 0.80f);
+                    tr.SetFloat("_FresnelPower", 2.10f);
+                    tr.SetFloat("_SheenIntensity", 0.22f);
+                    tr.SetFloat("_Translucency", 0.32f);
+                    tr.SetFloat("_DustStain", 0.42f);
+                    EditorUtility.SetDirty(tr);
+                }
+                else
+                {
+                    Lit("TulleSheer", 0.92f, 0.94f, 0.91f, smooth: 0.12f, twoSided: true);
+                    Transparent(Mat("TulleSheer"), new Color(0.92f, 0.94f, 0.91f, 0.36f));
+                    materials["TulleSheerR"] = Mat("TulleSheer");
+                }
+
+                // Tropical courtyard tree, elephant-ear shrub, cascading vines, 3D moss & Areca palm/fern foliage shaders (DEC-WORLD-20 P1-5)
                 var leafShader = Shader.Find("CTCC/TropicalFoliage");
                 if (leafShader != null)
                 {
-                    var lf = MaterialAsset("TropicalLeaf", leafShader);
-                    lf.SetTexture("_BaseMap", Tex("TropicalLeaf_Color"));
-                    lf.SetColor("_BaseColor", new Color(0.78f, 0.88f, 0.74f, 1f));
-                    lf.SetFloat("_Cutoff", 0.40f);
-                    lf.SetFloat("_WindSpeed", 1.65f);
-                    lf.SetFloat("_WindAmp", 0.055f);
-                    lf.SetFloat("_Wetness", 0.62f);
-                    EditorUtility.SetDirty(lf);
+                    void SetupFoliageMat(string matKey, string texStem, Color tint, float cutoff, float windSpeed, float windAmp,
+                        float wet, float bump, float sss, Color sssCol, float canopyAo)
+                    {
+                        var fm = MaterialAsset(matKey, leafShader);
+                        fm.SetTexture("_BaseMap", Tex(texStem + "_Color"));
+                        if (File.Exists(Maps + texStem + "_Normal.png"))
+                            fm.SetTexture("_BumpMap", Tex(texStem + "_Normal"));
+                        if (File.Exists(Maps + texStem + "_Mask.png"))
+                            fm.SetTexture("_MaskMap", Tex(texStem + "_Mask"));
+                        fm.SetColor("_BaseColor", tint);
+                        fm.SetFloat("_BumpScale", bump);
+                        fm.SetFloat("_Cutoff", cutoff);
+                        fm.SetFloat("_WindSpeed", windSpeed);
+                        fm.SetFloat("_WindAmp", windAmp);
+                        fm.SetFloat("_Wetness", wet);
+                        fm.SetFloat("_SSSStrength", sss);
+                        fm.SetColor("_SSSColor", sssCol);
+                        fm.SetFloat("_CanopyAO", canopyAo);
+                        EditorUtility.SetDirty(fm);
+                    }
 
-                    var sh = MaterialAsset("TropicalShrub", leafShader);
-                    sh.SetTexture("_BaseMap", Tex("TropicalShrub_Color"));
-                    sh.SetColor("_BaseColor", new Color(0.84f, 0.94f, 0.80f, 1f));
-                    sh.SetFloat("_Cutoff", 0.35f);
-                    sh.SetFloat("_WindSpeed", 1.45f);
-                    sh.SetFloat("_WindAmp", 0.042f);
-                    sh.SetFloat("_Wetness", 0.70f);
-                    EditorUtility.SetDirty(sh);
+                    SetupFoliageMat("TropicalLeaf", "TropicalLeaf", new Color(0.84f, 0.94f, 0.78f, 1f),
+                        0.38f, 1.65f, 0.058f, 0.64f, 0.92f, 0.56f, new Color(0.50f, 0.84f, 0.44f, 1f), 0.54f);
+                    SetupFoliageMat("TropicalShrub", "TropicalShrub", new Color(0.86f, 0.96f, 0.82f, 1f),
+                        0.34f, 1.45f, 0.044f, 0.72f, 0.96f, 0.62f, new Color(0.48f, 0.84f, 0.42f, 1f), 0.46f);
+                    SetupFoliageMat("TropicalVine", "TropicalVine", new Color(0.82f, 0.92f, 0.76f, 1f),
+                        0.36f, 1.85f, 0.068f, 0.68f, 0.95f, 0.54f, new Color(0.46f, 0.80f, 0.40f, 1f), 0.48f);
+                    SetupFoliageMat("TropicalMoss", "TropicalMoss", new Color(0.82f, 0.92f, 0.74f, 1f),
+                        0.28f, 0.45f, 0.006f, 0.30f, 1.15f, 0.24f, new Color(0.36f, 0.62f, 0.30f, 1f), 0.38f);
+                    SetupFoliageMat("TropicalPalm", "TropicalPalm", new Color(0.85f, 0.95f, 0.80f, 1f),
+                        0.35f, 1.55f, 0.072f, 0.66f, 0.92f, 0.66f, new Color(0.52f, 0.86f, 0.46f, 1f), 0.44f);
                 }
                 else
                 {
                     Lit("TropicalLeaf", 0.18f, 0.29f, 0.19f, smooth: 0.42f, twoSided: true);
                     Lit("TropicalShrub", 0.17f, 0.33f, 0.18f, smooth: 0.48f, twoSided: true);
+                    Lit("TropicalVine", 0.15f, 0.28f, 0.16f, smooth: 0.44f, twoSided: true);
+                    Lit("TropicalMoss", 0.14f, 0.24f, 0.12f, smooth: 0.22f, twoSided: true);
+                    Lit("TropicalPalm", 0.17f, 0.31f, 0.17f, smooth: 0.46f, twoSided: true);
                 }
 
                 foreach (string name in new[]
@@ -880,9 +1010,10 @@ namespace CTCC.Editor
                     "Sign_Shop_13", "Sign_Shop_14", "Sign_Shop_15", "Sign_Shop_16"
                 })
                 {
-                    var m = Lit(name, 1f, 1f, 1f, smooth: name is "Room101" or "Welcome" or "Emergency" or "Sign_HospitalGate" or "Sign_ReceptionWindow" or "Sign_NursingAlcove" or "Sign_MainArch" or "Sign_KB_Outpatient" or "Sign_KC_Inpatient" or "Sign_CampusMap" ? 0.42f : 0.14f, twoSided: true);
+                    var m = Lit(name, 1f, 1f, 1f, smooth: name == "Sign_CampusMap" ? 0.04f : (name is "Room101" or "Welcome" or "Emergency" or "Sign_HospitalGate" or "Sign_ReceptionWindow" or "Sign_NursingAlcove" or "Sign_MainArch" or "Sign_KB_Outpatient" or "Sign_KC_Inpatient" ? 0.42f : 0.14f), twoSided: true);
                     m.SetTexture("_BaseMap", Tex(name));
-                    m.SetColor("_BaseColor", name == "Sign_NursingAlcove" ? new Color(0.84f, 0.83f, 0.79f) : Color.white);
+                    m.SetColor("_BaseColor", name == "Sign_NursingAlcove" ? new Color(0.84f, 0.83f, 0.79f)
+                        : name == "Sign_CampusMap" ? new Color(0.82f, 0.81f, 0.78f) : Color.white);
                     if (name == "Sign_EmergencyBox" || name == "Sign_KD_Emergency")
                     {
                         m.SetTexture("_EmissionMap", Tex(name));
@@ -901,6 +1032,9 @@ namespace CTCC.Editor
 
                 // True URP DBuffer Decal Projector materials (Base_Map + Normal_Map!)
                 PrepareDecalMaterials();
+                foreach (var pair in materials) BindSurfaceRelief(pair.Value, pair.Key);
+                PrepareDressingDecals();
+                foreach (var mat in DressingMaterials()) materials[mat.name] = mat;
 
                 var beamShader = Shader.Find("CTCC/Window Light");
                 if (beamShader == null) throw new InvalidOperationException("CTCC window beam shader missing");
@@ -928,7 +1062,7 @@ namespace CTCC.Editor
                 var rakingShader = Shader.Find("CTCC/InspectPaperRaking");
                 if (rakingShader != null)
                 {
-                    world.rakingPaperShader = rakingShader;
+                    if (world != null) world.rakingPaperShader = rakingShader;
                     var rakingRef = MaterialAsset("InspectPaperRaking", rakingShader);
                     rakingRef.SetTexture("_BaseMap", Tex("ObsCard_Back"));
                     rakingRef.SetTexture("_IndentNormalMap", Tex("ObsCard_Back_Indent_Normal"));
@@ -941,7 +1075,7 @@ namespace CTCC.Editor
 
                 // Retain CTCC/CloseUpHeroPBR shader + Profile 4 archival paper template in standalone builds for PhysicalInspector & DiegeticAn02Surface!
                 var closeUpShader = Shader.Find("CTCC/CloseUpHeroPBR");
-                world.closeUpHeroShader = closeUpShader;
+                if (world != null) world.closeUpHeroShader = closeUpShader;
                 var inspectShader = closeUpShader ?? Shader.Find("Universal Render Pipeline/Lit");
                 if (inspectShader != null)
                 {
@@ -969,7 +1103,7 @@ namespace CTCC.Editor
                         inspectLit.SetFloat("_OcclusionStrength", 0.65f);
                     }
                     EditorUtility.SetDirty(inspectLit);
-                    world.inspectPaperTemplate = inspectLit;
+                    if (world != null) world.inspectPaperTemplate = inspectLit;
                 }
 
                 // Upgraded Real-Life 3D Envelope & Contained Objects CloseUpHeroPBR Materials (CTCC_PROP_EnvelopeInteractive & CTCC_PROP_WingCKey)
@@ -1100,6 +1234,7 @@ namespace CTCC.Editor
                 var importer = AssetImporter.GetAtPath(path) as TextureImporter;
                 if (importer == null) continue;
                 string fileName = Path.GetFileNameWithoutExtension(path);
+                if (ConfigureReliefMap(importer, fileName)) continue;
 
                 // Dedicated Spotlight Light Cookie import (e.g. WindowGrateCookie_R.png — grayscale -> URP cookie alpha!)
                 if (fileName.Contains("Cookie", StringComparison.Ordinal))
@@ -1128,6 +1263,9 @@ namespace CTCC.Editor
                 bool repeat = path.EndsWith("_Color.png", StringComparison.Ordinal) || normal || linearData;
                 bool leafOrHairAlpha = path.EndsWith("TropicalLeaf_Color.png", StringComparison.Ordinal) ||
                                        path.EndsWith("TropicalShrub_Color.png", StringComparison.Ordinal) ||
+                                       path.EndsWith("TropicalVine_Color.png", StringComparison.Ordinal) ||
+                                       path.EndsWith("TropicalMoss_Color.png", StringComparison.Ordinal) ||
+                                       path.EndsWith("TropicalPalm_Color.png", StringComparison.Ordinal) ||
                                        path.EndsWith("HairCards_Color.png", StringComparison.Ordinal) ||
                                        path.EndsWith("LanHair_Color.png", StringComparison.Ordinal) ||
                                        path.EndsWith("AnHair_Color.png", StringComparison.Ordinal) ||
@@ -1145,10 +1283,10 @@ namespace CTCC.Editor
                     or "LanEye" or "GatekeeperEye" or "LanTeeth" or "LanTongue" or "LanBadge" or "LanHair" or "AnHair"
                     or "GatekeeperHair" or "HairCards" or "LanEyebrow" or "LanEyelash" or "ObscuredFace"
                     or "ObsCard" or "F101" or "LOC01" or "LOC02" or "LOC03" or "LOC04" or "LOC08" or "HALL" or "STAFF" or "CAMPUS"
-                    or "CAMPUS2" or "B1" or "UPPER"
+                    or "CAMPUS2" or "B1" or "UPPER" or "URBAN" or "AAA"
                     or "FallenLeaves" or "MossDamp" or "RainSplashParticle" or "RoadCrosswalkMark" or "PlasterPeel" or "FloorScuffGrime"
                     or "B1FireSoot" or "DrainStain" || chapterDetailDecal;
-                bool heroAtlas = family is "LOC01" or "LOC02" or "LOC03" or "LOC04" or "LOC08" or "HALL" or "STAFF" or "CAMPUS" or "CAMPUS2" or "B1" or "UPPER";
+                bool heroAtlas = family is "LOC01" or "LOC02" or "LOC03" or "LOC04" or "LOC08" or "HALL" or "STAFF" or "CAMPUS" or "CAMPUS2" or "B1" or "UPPER" or "URBAN" or "AAA";
                 bool noStreamCloseupHero = textBearing || path.Contains("Doc_") || path.Contains("LOC01_Mailbox") || path.Contains("LOC01_Gatehouse")
                     || path.Contains("LOC01_GateArch")
                     || path.Contains("LOC01_Motorbike") || path.Contains("LOC01_KAGroundPrints")
@@ -1163,7 +1301,7 @@ namespace CTCC.Editor
                 bool stream = repeat && (!clampedAtlas || heroAtlas) && !noStreamCloseupHero && family is not ("WaterRun" or "PaintLoss" or "DampFloor" or "RustRun" or "WallBaseGrime" or "SkinMicroPore" or "TubeYellowStain" or "StretcherDragTrack" or "TerrazzoRainSeep" or "FallenLeaves" or "MossDamp" or "RainSplashParticle" or "RoadCrosswalkMark" or "PlasterPeel" or "FloorScuffGrime" or "B1FireSoot" or "DrainStain");
                 var wantedType = normal ? TextureImporterType.NormalMap : TextureImporterType.Default;
                 var wrap = repeat && !clampedAtlas ? TextureWrapMode.Repeat : TextureWrapMode.Clamp;
-                bool wantAlpha = !repeat || leafOrHairAlpha;
+                bool wantAlpha = (!repeat || leafOrHairAlpha) && !fileName.StartsWith("CAMPUS2_Dressing_", StringComparison.Ordinal);
                 var npotScale = textBearing ? TextureImporterNPOTScale.None : importer.npotScale;
                 var wantFilter = (textBearing || heroAtlas) ? FilterMode.Trilinear : FilterMode.Bilinear;
                 int wantAniso = (textBearing || heroAtlas) ? 16 : 8;
@@ -1319,11 +1457,21 @@ namespace CTCC.Editor
                 ("CH01_WetEntryTracks", "CH01_WetEntryTracks_Normal", 0.54f),
                 ("CH01_RustBracketDrip", "CH01_RustBracketDrip_Normal", 0.68f),
                 ("CH01_CeilingLeakStain", "CH01_CeilingLeakStain_Normal", 0.62f),
-                ("Interior_HandPolish", null, 0f),
+                ("Interior_HandPolish", "Interior_HandPolish_Normal", 0.45f),
                 ("Interior_CasterTurn", null, 0f),
                 ("Interior_DrainDeposit", "Interior_DrainDeposit_Normal", 0.48f),
                 ("Interior_ConduitRunoff", "Interior_ConduitRunoff_Normal", 0.53f),
                 ("Interior_SkirtingScars", "Interior_SkirtingScars_Normal", 0.50f),
+                ("PuddleMirror", "PuddleMirror_Normal", 0.36f),
+                ("PovidineSpill", "PovidineSpill_Normal", 0.62f),
+                ("PlasterCrumbScatter", "PlasterCrumbScatter_Normal", 0.96f),
+                ("CornerWindDrift", "CornerWindDrift_Normal", 0.90f),
+                ("StretcherWallGouge", "StretcherWallGouge_Normal", 0.92f),
+                ("BedDragScuff", "BedDragScuff_Normal", 0.78f),
+                ("DoorKickGrime", "DoorKickGrime_Normal", 0.72f),
+                ("MattressTideStain", "MattressTideStain_Normal", 0.48f),
+                ("Weathering_InventoryGhost", null, 0f),
+                ("Weathering_PavementJoint", null, 0f),
             })
             {
                 string path = Root + "/Generated/Materials/Decal_" + spec.key + ".mat";
@@ -1338,6 +1486,12 @@ namespace CTCC.Editor
                     mat.shader = decalShader;
                 }
                 mat.name = "Decal_" + spec.key;
+                if (WearDecals.Contains(spec.key))
+                {
+                    BindWearDecal(mat, spec.key);
+                    decalMaterials[spec.key] = mat;
+                    continue;
+                }
                 var baseTex = Tex(spec.key);
                 mat.SetTexture("Base_Map", baseTex);
                 mat.SetTexture("_BaseMap", baseTex);
@@ -1386,7 +1540,8 @@ namespace CTCC.Editor
 
         private Material HospitalSurf(string key, string maps, float bump = 0.45f, float ao = 0.80f,
             float macro = 0.22f, float macroScale = 0.22f, float risingDamp = 0.24f, float ceilGrime = 0.20f,
-            float floorWear = 0f, float microGrain = 0.08f, Color? tint = null, float tileCells = 0f)
+            float floorWear = 0f, float microGrain = 0.08f, Color? tint = null, float tileCells = 0f,
+            float dust = 0.14f, float cracks = 0.10f, float streaks = 0.10f, float contactAO = 0.28f, float expansionJoint = 0f)
         {
             var shader = art ? Shader.Find("CTCC/HospitalSurface") : null;
             if (shader == null)
@@ -1406,6 +1561,11 @@ namespace CTCC.Editor
             mat.SetFloat("_FloorWear", floorWear);
             mat.SetFloat("_MicroGrain", microGrain);
             mat.SetFloat("_TileCells", tileCells);
+            if (mat.HasProperty("_DustStrength")) mat.SetFloat("_DustStrength", dust);
+            if (mat.HasProperty("_CrackStrength")) mat.SetFloat("_CrackStrength", cracks);
+            if (mat.HasProperty("_StreakStrength")) mat.SetFloat("_StreakStrength", streaks);
+            if (mat.HasProperty("_ContactAO")) mat.SetFloat("_ContactAO", contactAO);
+            if (mat.HasProperty("_ExpansionJoint")) mat.SetFloat("_ExpansionJoint", expansionJoint);
             mat.SetColor("_DampTint", new Color(0.32f, 0.36f, 0.31f, 1f));
             EditorUtility.SetDirty(mat);
             return mat;
@@ -1606,8 +1766,11 @@ namespace CTCC.Editor
             var proj = go.AddComponent<DecalProjector>();
             proj.material = mat;
             proj.size = new Vector3(width, height, depth);
+            // Wear marks are authored at the receiver. URP's default 0.5 m
+            // pivot puts these shallow volumes entirely behind the surface.
+            if (WearDecals.Contains(decalKey)) FitWearProjector(proj);
             proj.fadeFactor = opacity;
-            proj.drawDistance = drawDistance;
+            proj.drawDistance = decalKey.StartsWith("Dressing", StringComparison.Ordinal) ? 22f : drawDistance;
             proj.fadeScale = 0.9f;
             proj.startAngleFade = 150f;
             proj.endAngleFade = 180f;
@@ -1716,6 +1879,7 @@ namespace CTCC.Editor
                     });
                 }
             }
+            AttachPropLODGroupIfEligible(holder, fbxName);
             return holder;
         }
 
@@ -1994,6 +2158,7 @@ namespace CTCC.Editor
                 "ExteriorConcrete" or "ExteriorConcreteR" => "ExteriorConcreteB",
                 "ConcretePavingR" => "ConcretePavingB",
                 "WindowDarkR" => "WindowLitB",
+                "TulleSheerR" => "TulleSheer",
                 "MonitorScreenR" => "MonitorScreen",
                 "XRayFilmMatR" => "XRayFilmMat",
                 _ => key
@@ -2036,6 +2201,7 @@ namespace CTCC.Editor
                 "ExteriorConcreteB" => "ExteriorConcreteR",
                 "ConcretePavingB" => "ConcretePavingR",
                 "WindowLitB" => "WindowDarkR",
+                "TulleSheer" => "TulleSheerR",
                 "MonitorScreen" => "MonitorScreenR",
                 "XRayFilmMat" => "XRayFilmMatR",
                 _ => reportKey
@@ -2102,8 +2268,11 @@ namespace CTCC.Editor
                     if (art)
                     {
                         proxy.GetComponent<MeshRenderer>().enabled = false;
-                        // Bed 2 uses lived-in hero variant (turned-back blue blanket + centered footboard frame aligned with OBS101C!)
-                        PlaceBlenderModel(bed.id == "2" ? "CTCC_LOC03_WardBedLived" : "CTCC_PROP_WardBed", root, Vector3.zero, 0f, pairRB: true);
+                        // Each Room 101 bed uses its own distinct sculpted hero mesh (Bed 1 neat, Bed 2 lived-in OBS101C, Bed 3 caregiver olive blanket + GIƯỜNG 03)!
+                        string bedModel = bed.id == "2" ? "CTCC_LOC03_WardBedLived"
+                            : bed.id == "3" ? "CTCC_LOC03_WardBedCaregiver"
+                            : "CTCC_PROP_WardBed";
+                        PlaceBlenderModel(bedModel, root, Vector3.zero, 0f, pairRB: true);
                         Decal("BedContact_" + bed.id, "BedContact", p + new Vector3(0, 0.01f, 0), Vector3.up, 1.38f, 2.48f, 0.24f, permanent, 0.88f);
 
                         var cabPos = p + new Vector3(0.74f, 0, bed.yaw == 0 ? 0.66f : -0.63f);
@@ -2111,7 +2280,10 @@ namespace CTCC.Editor
                         cabinetRoot.localRotation = root.localRotation;
                         var cabProxy = Box("Cabinet clearance", new Vector3(0, 0.36f, 0), new Vector3(0.54f, 0.72f, 0.45f), Mat("CabinetOld"), cabinetRoot, true);
                         cabProxy.GetComponent<Renderer>().enabled = false;
-                        PlaceBlenderModel("CTCC_PROP_BedsideCabinet", cabinetRoot, Vector3.zero, 0f, pairRB: true);
+                        if (multiScene)
+                            Ward101Cabinet(bed.id, cabPos, bed.yaw);
+                        else
+                            PlaceBlenderModel("CTCC_PROP_BedsideCabinet", cabinetRoot, Vector3.zero, 0f, pairRB: true);
                         Decal("CabContact_" + bed.id, "BedContact", cabPos + new Vector3(0, 0.01f, 0), Vector3.up, 0.72f, 0.64f, 0.22f, permanent, 0.78f);
 
                         // Iconic Vietnamese hospital ward storytelling props with authentic R (2012 abandoned) vs B (2005 operational) contrast!
@@ -2124,31 +2296,72 @@ namespace CTCC.Editor
                             Decal("IVStand1_AO", "BedContact", iv1Pos + new Vector3(0f, 0.01f, 0f), Vector3.up, 0.66f, 0.66f, 0.16f, report, 0.58f);
                             var mat1 = PlaceBlenderModel("CTCC_PROP_WashbasinAndMat", permanent, p + new Vector3(0.05f, 0f, -0.15f), 12f, pairRB: true, castShadows: false);
                             staticArchitecture.Add(mat1);
-                            PlaceBlenderModel("CTCC_PROP_CH01CareSupplies", ResolveParent(report, cabPos),
-                                cabPos + root.localRotation * new Vector3(.024f, .758f, -.014f), bed.yaw + 19f, pairRB: false, castShadows: false);
-                            // Classic Vietnamese hospital attendant stool tucked cleanly beside Bed 1 cabinet (clear of walkways!)
-                            var stool1 = PlaceBlenderModel("CTCC_LOC03_WardStool", permanent, new Vector3(8.02f, 0f, 6.92f), 18f, pairRB: true, castShadows: false);
-                            staticArchitecture.Add(stool1);
+                            // Classic Vietnamese hospital attendant stool: neat upright in B (2005), shoved & knocked flat in R (2012)!
+                            if (multiScene)
+                            {
+                                PlaceBlenderModel("CTCC_LOC03_WardStool", report, new Vector3(8.02f, 0f, 6.92f), 18f, pairRB: false, castShadows: false);
+                                var stool1R = PlaceBlenderModel("CTCC_LOC03_WardStool", real, new Vector3(8.22f, 0f, 6.56f), 54f, pairRB: false, forceAged: true, castShadows: false);
+                                GroundAt(stool1R, 0f, 92f);
+                            }
+                            else
+                            {
+                                var stool1 = PlaceBlenderModel("CTCC_LOC03_WardStool", permanent, new Vector3(8.02f, 0f, 6.92f), 18f, pairRB: true, castShadows: false);
+                                staticArchitecture.Add(stool1);
+                            }
                         }
                         else if (bed.id == "2")
                         {
-                            // Vacuum thermos flask (phích nước vỏ sắt) + blue-rimmed enamel mug + towel on Bed 2 cabinet!
-                            PlaceBlenderModel("CTCC_PROP_ThermosAndMug", cabinetRoot, new Vector3(0f, 0.758f, 0f), 18f, pairRB: true, castShadows: false);
-                            // Second rolling IV stand beside Bed 2 head
+                            // Vacuum thermos flask + enamel mug on Bed 2 cabinet: tidy in B (2005), pushed askew in R (2012) while keeping CH01_THERMOS upright!
+                            if (multiScene)
+                            {
+                                PlaceBlenderModel("CTCC_PROP_ThermosAndMug", report, cabPos + new Vector3(0f, 0.758f, 0f), bed.yaw + 18f, pairRB: false, castShadows: false);
+                                PlaceBlenderModel("CTCC_PROP_ThermosAndMug", real, cabPos + new Vector3(-0.04f, 0.758f, 0.05f), bed.yaw + 52f, pairRB: false, forceAged: true, castShadows: false);
+                            }
+                            else
+                            {
+                                PlaceBlenderModel("CTCC_PROP_ThermosAndMug", cabinetRoot, new Vector3(0f, 0.758f, 0f), 18f, pairRB: true, castShadows: false);
+                            }
+                            // Second rolling IV stand beside Bed 2 head: vertical in B (2005), bumped askew & tilted 5.5 deg in R (2012)!
                             var iv2Pos = p + new Vector3(-0.66f, 0f, 0.48f);
-                            var iv2 = PlaceBlenderModel("CTCC_PROP_IVStand", permanent, iv2Pos, -42f, pairRB: true);
-                            staticArchitecture.Add(iv2);
+                            if (multiScene)
+                            {
+                                PlaceBlenderModel("CTCC_PROP_IVStand", report, iv2Pos, -42f, pairRB: false);
+                                var iv2R = PlaceBlenderModel("CTCC_PROP_IVStand", real, iv2Pos + new Vector3(0.08f, 0f, -0.09f), -14f, pairRB: false, forceAged: true);
+                                iv2R.transform.localRotation *= Quaternion.Euler(4.5f, 0f, -3.5f);
+                            }
+                            else
+                            {
+                                var iv2 = PlaceBlenderModel("CTCC_PROP_IVStand", permanent, iv2Pos, -42f, pairRB: true);
+                                staticArchitecture.Add(iv2);
+                            }
                             Decal("IVStand2_AO", "BedContact", iv2Pos + new Vector3(0f, 0.01f, 0f), Vector3.up, 0.66f, 0.66f, 0.16f, permanent, 0.60f);
-                            // Iconic yellow Vietnamese honeycomb slippers (dép tổ ong) resting naturally beside Bed 2!
-                            PlaceBlenderModel("CTCC_PROP_HoneycombSlippers", permanent, p + new Vector3(0.66f, 0f, -0.08f), -18f, pairRB: true, castShadows: false);
-                            // Second hospital attendant stool tucked neatly under north narrow window east of Bed 2 cabinet
-                            var stool2 = PlaceBlenderModel("CTCC_LOC03_WardStool", permanent, new Vector3(11.72f, 0f, 7.56f), -34f, pairRB: true, castShadows: false);
-                            staticArchitecture.Add(stool2);
+                            // Iconic yellow Vietnamese honeycomb slippers beside Bed 2: neat pair in B, kicked askew in R!
+                            if (multiScene)
+                            {
+                                PlaceBlenderModel("CTCC_PROP_HoneycombSlippers", report, p + new Vector3(0.66f, 0f, -0.08f), 61f, pairRB: false, castShadows: false);
+                                PlaceBlenderModel("CTCC_PROP_HoneycombSlippers", real, p + new Vector3(0.46f, 0f, -0.34f), 146f, pairRB: false, forceAged: true, castShadows: false);
+                            }
+                            else
+                            {
+                                PlaceBlenderModel("CTCC_PROP_HoneycombSlippers", permanent, p + new Vector3(0.66f, 0f, -0.08f), 61f, pairRB: true, castShadows: false);
+                            }
+                            // Second hospital attendant stool: tucked upright in B (2005), knocked sideways in R (2012)!
+                            if (multiScene)
+                            {
+                                PlaceBlenderModel("CTCC_LOC03_WardStool", report, new Vector3(11.72f, 0f, 7.56f), -34f, pairRB: false, castShadows: false);
+                                var stool2R = PlaceBlenderModel("CTCC_LOC03_WardStool", real, new Vector3(11.46f, 0f, 7.36f), 22f, pairRB: false, forceAged: true, castShadows: false);
+                                GroundAt(stool2R, 0f, 88f);
+                            }
+                            else
+                            {
+                                var stool2 = PlaceBlenderModel("CTCC_LOC03_WardStool", permanent, new Vector3(11.72f, 0f, 7.56f), -34f, pairRB: true, castShadows: false);
+                                staticArchitecture.Add(stool2);
+                            }
                         }
                         else if (bed.id == "3")
                         {
                             // Under-bed washbasin & rolled sedge mat under Bed 3
-                            PlaceBlenderModel("CTCC_PROP_WashbasinAndMat", permanent, p + new Vector3(0f, 0f, 0.08f), 172f, pairRB: true, castShadows: false);
+                            PlaceBlenderModel("CTCC_PROP_WashbasinAndMat", real, p + new Vector3(0f, 0f, 0.08f), 172f, pairRB: false, forceAged: true, castShadows: false);
                         }
                     }
                 }
@@ -2273,13 +2486,25 @@ namespace CTCC.Editor
                 Flat("CH01_PR01_CornerTrace", "CH01_PR01_Corner", new Vector3(12.62f, 0.015f, 3.18f), Vector3.up, new Vector2(0.30f, 0.30f), refutedObj.transform);
                 Lamp("Refuted alcove cold highlight", LightType.Point, new Vector3(11.65f, 1.45f, 3.35f), 0.72f, 3.9f, new Color(0.60f, 0.80f, 0.88f), refutedObj.transform);
 
-                // Permanent curtain between Bed 1 & entrance sightline (shifted neatly clear of door swing, F101 clipboard & West ceiling fan!)
-                var midCurtain = PlaceBlenderModel("CTCC_ENV_CurtainAssembly", permanent, new Vector3(6.52f, 2.75f, 5.68f), 0f, pairRB: true, scale: new Vector3(0.52f, 1f, 1f));
-                RegisterCurtainMotion(midCurtain, wireInteractive: false);
+                // Curtain between Bed 1 & entrance sightline: permanent track + neat cloth in B (2005),
+                // replaced by slipped-ring diagonally sagging Curtain_R (LIB-WARD-037) in R (2012) via DressClutter()!
+                if (multiScene)
+                {
+                    PlaceBlenderPart("CTCC_ENV_CurtainAssembly", "CurtainTrack", permanent,
+                        new Vector3(6.52f, 2.75f, 5.68f), 0f, pairRB: true, scale: new Vector3(0.52f, 1f, 1f));
+                    var midCurtainB = PlaceBlenderPart("CTCC_ENV_CurtainAssembly", "CurtainCloth", report,
+                        new Vector3(6.52f, 2.75f, 5.68f), 0f, pairRB: false, scale: new Vector3(0.52f, 1f, 1f));
+                    RegisterCurtainMotion(midCurtainB, wireInteractive: false);
+                }
+                else
+                {
+                    var midCurtain = PlaceBlenderModel("CTCC_ENV_CurtainAssembly", permanent, new Vector3(6.52f, 2.75f, 5.68f), 0f, pairRB: true, scale: new Vector3(0.52f, 1f, 1f));
+                    RegisterCurtainMotion(midCurtain, wireInteractive: false);
+                }
 
                 // Aged tattered R curtain partially drawn near Bed 4 alcove
-                var rCurtain = PlaceBlenderModel("CTCC_ENV_CurtainAssembly", real, new Vector3(10.72f, 2.74f, 4.28f), 0f, pairRB: false, forceAged: true, scale: new Vector3(0.42f, 1f, 1f));
-                RegisterCurtainMotion(rCurtain, wireInteractive: false);
+                PlaceBlenderPart("CTCC_ENV_CurtainAssembly", "CurtainTrack", real,
+                    new Vector3(10.72f, 2.74f, 4.28f), 0f, pairRB: false, forceAged: true);
             }
             else
             {
@@ -2456,6 +2681,39 @@ namespace CTCC.Editor
                 staticArchitecture.Add(tree);
             }
 
+            // DEC-WORLD-20 P1-5: Lush tropical Areca palms, cascading facade vines, 3D moss cushions & monsoon ferns
+            // across LOC01 front courtyard, K-A South facade brise-soleil, portico canopy eaves & Inner Light Court!
+            if (art)
+            {
+                var loc01Perm = multiScene ? zones["LOC01"].permanent : permanent;
+                var loc01Real = multiScene ? zones["LOC01"].real : real;
+                // Areca palm clusters flanking K-A reception wings & Inner Light Court (visible from Room 101 windows!)
+                staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_ArecaPalmCluster", loc01Perm, new Vector3(-2.65f, 0f, -9.25f), 28f, pairRB: false, scale: Vector3.one * 0.94f, castShadows: false));
+                staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_ArecaPalmCluster", loc01Perm, new Vector3(10.85f, 0f, -9.35f), 142f, pairRB: false, scale: Vector3.one * 0.98f, castShadows: false));
+                staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_ArecaPalmCluster", loc01Perm, new Vector3(7.15f, 0.24f, -15.45f), 64f, pairRB: false, scale: Vector3.one * 0.88f, castShadows: false));
+                staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_ArecaPalmCluster", permanent, new Vector3(10.05f, 0.14f, 12.15f), 205f, pairRB: false, scale: Vector3.one * 0.86f, castShadows: false));
+                // Lush monsoon sword-fern clumps nestled under planters, portico corners & Inner Light Court
+                staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_TropicalFernClump", loc01Perm, new Vector3(9.65f, 0.24f, -13.95f), 15f, pairRB: false, scale: Vector3.one * 1.10f, castShadows: false));
+                staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_TropicalFernClump", loc01Perm, new Vector3(7.45f, 0.24f, -13.85f), 125f, pairRB: false, scale: Vector3.one * 0.96f, castShadows: false));
+                staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_TropicalFernClump", loc01Perm, new Vector3(-1.35f, 0f, -8.85f), 50f, pairRB: false, scale: Vector3.one * 1.05f, castShadows: false));
+                staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_TropicalFernClump", loc01Perm, new Vector3(9.35f, 0f, -8.85f), 220f, pairRB: false, scale: Vector3.one * 1.05f, castShadows: false));
+                staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_TropicalFernClump", permanent, new Vector3(7.25f, 0.14f, 11.45f), 85f, pairRB: false, scale: Vector3.one * 1.05f, castShadows: false));
+                staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_TropicalFernClump", permanent, new Vector3(12.25f, 0.14f, 11.35f), 265f, pairRB: false, scale: Vector3.one * 1.02f, castShadows: false));
+                // Cascading 3D architectural facade vines (trau ba / than lan) draping down K-A South brise-soleil, portico & light court (Layer R!)
+                staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_FacadeVineDrape", loc01Real, new Vector3(-3.25f, 7.65f, -8.28f), 90f, pairRB: false, scale: new Vector3(1f, 1.15f, 1.10f), castShadows: false));
+                staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_FacadeVineDrape", loc01Real, new Vector3(11.45f, 7.65f, -8.28f), 90f, pairRB: false, scale: new Vector3(1f, 1.08f, 1.05f), castShadows: false));
+                staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_FacadeVineDrape", loc01Real, new Vector3(1.55f, 3.36f, -10.95f), 90f, pairRB: false, scale: new Vector3(0.85f, 0.72f, 0.78f), castShadows: false));
+                staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_FacadeVineDrape", loc01Real, new Vector3(6.45f, 3.36f, -10.95f), 90f, pairRB: false, scale: new Vector3(0.85f, 0.68f, 0.72f), castShadows: false));
+                staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_FacadeVineDrape", real, new Vector3(9.85f, 4.15f, 13.85f), 90f, pairRB: false, scale: new Vector3(1f, 1.15f, 1.25f), castShadows: false));
+                // 3D velvety bryophyte damp moss cushions along planter curbs, canopy fascia & gate wall coping (Layer R!)
+                staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_WallMossClump", loc01Real, new Vector3(6.85f, 0.38f, -13.12f), 0f, pairRB: false, scale: Vector3.one * 1.05f, castShadows: false));
+                staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_WallMossClump", loc01Real, new Vector3(9.95f, 0.38f, -16.92f), 180f, pairRB: false, scale: Vector3.one * 1.12f, castShadows: false));
+                staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_WallMossClump", loc01Real, new Vector3(2.45f, 3.44f, -10.92f), 0f, pairRB: false, scale: Vector3.one * 0.92f, castShadows: false));
+                staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_WallMossClump", loc01Real, new Vector3(5.65f, 3.44f, -10.92f), 180f, pairRB: false, scale: Vector3.one * 0.88f, castShadows: false));
+                staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_WallMossClump", real, new Vector3(8.55f, 0.16f, 10.45f), 0f, pairRB: false, scale: Vector3.one * 1.08f, castShadows: false));
+                staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_WallMossClump", real, new Vector3(11.35f, 0.16f, 10.45f), 180f, pairRB: false, scale: Vector3.one * 1.02f, castShadows: false));
+            }
+
             // Enameled Beveled Institutional Signage (Room 101 sign sits crisply above overhead transom;
             // Emergency entrance uses the single 3D illuminated CTCC_PROP_EmergencyLightBox in DressLoc04Emergency — no duplicate flat sign!)
             Sign("Room 101 enamel", "Room101", new Vector3(5.485f, 3.08f, 4.75f), Vector3.left, new Vector2(0.68f, 0.255f));
@@ -2483,7 +2741,18 @@ namespace CTCC.Editor
             foreach (var b in loc02Benches)
             {
                 var sc = Mathf.Approximately(b.lenScale, 1f) ? (Vector3?)null : new Vector3(1f, 1f, b.lenScale);
-                var benchGo = PlaceBlenderModel("CTCC_LOC02_WaitingBench", permanent, b.pos, b.yaw, pairRB: true, scale: sc);
+                bool askew = multiScene && b.tag is "CenterE" or "EastS" or "SouthE";
+                var benchGo = PlaceBlenderModel("CTCC_LOC02_WaitingBench", askew ? report : permanent, b.pos, b.yaw, pairRB: !askew, scale: sc);
+                if (askew)
+                {
+                    var (rDelta, rYaw) = b.tag switch
+                    {
+                        "CenterE" => (new Vector3(0.05f, 0f, 0.07f), 11.5f),
+                        "EastS"   => (new Vector3(-0.08f, 0f, -0.05f), -8.5f),
+                        _         => (new Vector3(0.06f, 0f, 0.08f), 9.0f),
+                    };
+                    PlaceBlenderModel("CTCC_LOC02_WaitingBench", real, b.pos + rDelta, b.yaw + rYaw, false, true, scale: sc);
+                }
                 bool rotated = Mathf.Abs(b.yaw) > 45f;
                 float len = 2.08f * b.lenScale;
                 var colSize = rotated ? new Vector3(len, 0.76f, 0.56f) : new Vector3(0.56f, 0.76f, len);
@@ -2515,16 +2784,17 @@ namespace CTCC.Editor
             // Rain leak running down corridor pilaster conduit
             Decal("CorridorPipeWater", "WaterRun", new Vector3(2.50f, 1.48f, 4.39f), Vector3.right, 1.65f, 2.45f, 0.25f, real, 0.86f);
 
-            // 2. Glistening monsoon damp puddles on terrazzo floor beneath Room 101 north windows + corridor foot track!
-            Decal("WindowFloorDamp_1", "DampFloor", new Vector3(7.45f, 0.01f, 7.35f), Vector3.up, 2.10f, 1.25f, 0.22f, real, 0.90f);
-            Decal("WindowFloorDamp_2", "DampFloor", new Vector3(10.25f, 0.01f, 7.22f), Vector3.up, 2.45f, 1.45f, 0.22f, real, 0.95f);
+            // 2. Glistening mirror-wet monsoon puddles on terrazzo floor beneath Room 101 north windows + corridor foot track!
+            Decal("WindowFloorDamp_1", "PuddleMirror", new Vector3(7.45f, 0.01f, 7.35f), Vector3.up, 2.25f, 1.38f, 0.14f, real, 0.92f, 6f, 22f);
+            Decal("WindowFloorDamp_2", "PuddleMirror", new Vector3(10.25f, 0.01f, 7.22f), Vector3.up, 2.55f, 1.55f, 0.14f, real, 0.95f, -8f, 22f);
             Decal("CorridorFloorDamp", "DampFloor", new Vector3(4.55f, 0.01f, 5.45f), Vector3.up, 1.45f, 3.65f, 0.22f, real, 0.80f);
 
-            // 3. Blistered peeling limewash patches with raised normal relief (exposing ochre undercoat & grey mortar)
-            Decal("PaintLoss_East", "PaintLoss", new Vector3(13.70f, 1.55f, 6.25f), Vector3.left, 1.65f, 1.15f, 0.25f, real, 0.92f);
-            Decal("PaintLoss_South", "PaintLoss", new Vector3(8.85f, 1.48f, 2.00f), Vector3.forward, 1.45f, 1.05f, 0.25f, real, 0.85f);
-            Decal("PaintLoss_Corridor", "PaintLoss", new Vector3(5.50f, 1.65f, 6.55f), Vector3.left, 1.55f, 1.25f, 0.25f, real, 0.88f);
-            Decal("PaintLoss_DoorHeader", "PaintLoss", new Vector3(5.50f, 2.65f, 3.85f), Vector3.left, 1.10f, 0.85f, 0.25f, real, 0.80f);
+            // 3. Blistered peeling limewash patches with raised normal relief (exposing ochre undercoat, grey mortar & brick core)
+            // Keep PaintLoss_Corridor cleanly above the 1.15m dado border (y=1.82m, h=1.12m => 1.26..2.38m) so it never smears across the dado seam!
+            Decal("PaintLoss_East", "PaintLoss", new Vector3(13.70f, 1.82f, 6.25f), Vector3.left, 1.55f, 1.12f, 0.25f, real, 0.92f);
+            Decal("PaintLoss_South", "PaintLoss", new Vector3(8.85f, 1.80f, 2.00f), Vector3.forward, 1.45f, 1.05f, 0.25f, real, 0.85f);
+            Decal("PaintLoss_Corridor", "PaintLoss", new Vector3(5.50f, 1.82f, 6.55f), Vector3.left, 1.42f, 1.12f, 0.25f, real, 0.90f);
+            Decal("PaintLoss_DoorHeader", "PaintLoss", new Vector3(5.50f, 2.72f, 3.85f), Vector3.left, 1.05f, 0.82f, 0.25f, real, 0.82f);
 
             // 4. Capillary rising damp + chalky white efflorescence along floor skirting (authentic Vietnamese monsoon aging!)
             Decal("BaseGrime_North101", "WallBaseGrime", new Vector3(9.75f, 0.34f, 8.00f), Vector3.back, 7.60f, 0.68f, 0.25f, real, 0.85f);

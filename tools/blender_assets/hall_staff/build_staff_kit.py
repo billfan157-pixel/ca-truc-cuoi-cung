@@ -39,6 +39,7 @@ sys.path.insert(0, str(HERE.parent / "loc03"))
 
 import hero_lib as H  # noqa: E402
 import hall_staff_lib as HS  # noqa: E402
+import aaa_detail_lib as AD  # noqa: E402
 
 
 # --------------------------------------------------------------------------------------
@@ -399,21 +400,71 @@ def build_staff_wall_med_cabinet():
 #    LinenBin: floor-standing at Z=0, depth 0.30m along Y, width 0.42m along X (tucked against East wall!).
 # --------------------------------------------------------------------------------------
 def build_staff_utility_props(only: str | None = None):
+    k = AD.Kit("hero")
     # Part A: Framed Ward Bed Occupancy & Shift Board (0.98w x 0.74h) with aluminum chalk ledge & erasers!
     board = []
     if only in (None, "BedStatusBoard"):
         bw, bh = 0.98, 0.74
-        board.append(H.box("BSB_Back", (0.010, 0.0, 0.0), (0.020, bw - 0.02, bh - 0.02), "anodized_alu", bevel=0.003))
-        board.append(H.box("BSB_FrameT", (0.022, 0.0, bh * 0.5 - 0.018), (0.034, bw + 0.01, 0.036), "wood_light", bevel=0.004, grain="Y"))
-        board.append(H.box("BSB_FrameB", (0.022, 0.0, -bh * 0.5 + 0.018), (0.034, bw + 0.01, 0.036), "wood_light", bevel=0.004, grain="Y"))
-        board.append(H.box("BSB_FrameL", (0.022, -bw * 0.5 + 0.018, 0.0), (0.034, 0.036, bh - 0.072), "wood_light", bevel=0.004, grain="Z"))
-        board.append(H.box("BSB_FrameR", (0.022, bw * 0.5 - 0.018, 0.0), (0.034, 0.036, bh - 0.072), "wood_light", bevel=0.004, grain="Z"))
+        board.append(k.box("BSB_WallGasket", (0.002, 0.0, 0.0), (0.004, bw + 0.02, bh + 0.02), "rubber", bevel=0.0015, seg=1))
+        board.append(k.box("BSB_Back", (0.010, 0.0, 0.0), (0.020, bw - 0.02, bh - 0.02), "anodized_alu", bevel=0.003, seg=2))
+        AD.rect_ring(k, board, "BSB_Frame", 0.030, 0.0, 0.0, bw + 0.02, bh + 0.02, 0.045, 0.038,
+                     "wood_light", bevel=0.005, seg=1, side="X")
+        AD.rect_ring(k, board, "BSB_SightBead", 0.030, 0.0, 0.0, bw - 0.050, bh - 0.050, 0.012, 0.022,
+                     "wood_light", bevel=0.002, seg=1, side="X")
         bface = H.print_quad("BSB_Print", (0.0245, 0.0, 0.0), (bw - 0.074, bh - 0.074), axis="X", kind="print:staff_bed_board", facing=1)
         board.append(bface)
-        board.append(H.box("BSB_Tray", (0.056, 0.0, -bh * 0.5 + 0.012), (0.064, bw * 0.72, 0.012), "anodized_alu", bevel=0.002))
-        board.append(H.box("BSB_Eraser", (0.058, -0.14, -bh * 0.5 + 0.030), (0.036, 0.11, 0.026), "wood", bevel=0.004))
-        board.append(H.cyl("BSB_MarkerA", (0.058, 0.06, -bh * 0.5 + 0.024), (0.058, 0.19, -bh * 0.5 + 0.024), 0.007, "enamel_blue", seg=10))
-        board.append(H.cyl("BSB_MarkerB", (0.066, 0.09, -bh * 0.5 + 0.024), (0.066, 0.21, -bh * 0.5 + 0.024), 0.007, "pccc_red", seg=10))
+        # crown cap, chalk tray with front lip/end caps/brackets, shadow reveals
+        board.append(k.box("BSB_TopCap", (0.046, 0.0, bh * 0.5 + 0.020), (0.050, bw + 0.06, 0.026), "wood_light", bevel=0.005, seg=1))
+        board.append(k.box("BSB_Tray", (0.056, 0.0, -bh * 0.5 + 0.012), (0.064, bw * 0.72, 0.012), "anodized_alu", bevel=0.003, seg=1))
+        board.append(k.box("BSB_TrayLip", (0.089, 0.0, -bh * 0.5 + 0.026), (0.008, bw * 0.72, 0.024), "anodized_alu", bevel=0.002, seg=1))
+        for sy in (-1, 1):
+            board.append(k.box(f"BSB_TrayEnd_{sy:+d}", (0.060, sy * bw * 0.36, -bh * 0.5 + 0.022), (0.060, 0.008, 0.032),
+                               "anodized_alu", bevel=0.002, seg=1))
+        for sy in (-0.30, 0.30):
+            board.append(k.box(f"BSB_TrayBracket_{sy:+.2f}", (0.050, sy, -bh * 0.5 - 0.004), (0.032, 0.020, 0.050),
+                               "steel_dark", bevel=0.002, seg=1))
+        for sy in (-1, 1):
+            for sz in (-1, 1):
+                # Brass corner reinforcement L-brackets with twin rivets on frame perimeter
+                cy_c = sy * (bw * 0.5 - 0.006)
+                cz_c = sz * (bh * 0.5 - 0.006)
+                board.append(k.box(f"BSB_CornerH_{sy:+d}{sz:+d}", (0.050, cy_c - sy * 0.022, cz_c), (0.006, 0.056, 0.016),
+                                   "brass", bevel=0.0012, seg=1))
+                board.append(k.box(f"BSB_CornerV_{sy:+d}{sz:+d}", (0.050, cy_c, cz_c - sz * 0.022), (0.006, 0.016, 0.056),
+                                   "brass", bevel=0.0012, seg=1))
+                AD.screw(k, board, f"BSB_FrameScr_{sy:+d}{sz:+d}", (0.053, sy * (bw * 0.5 - 0.012), sz * (bh * 0.5 - 0.012)),
+                         (1, 0, 0), mat="brass", r=0.0055, h=0.0018, slot_mat="plastic_black", seg=10)
+                AD.rivet(k, board, f"BSB_CornerRivH_{sy:+d}{sz:+d}", (0.053, cy_c - sy * 0.036, cz_c), (1, 0, 0),
+                         mat="brass", r=0.0032, h=0.0014, seg=8)
+                AD.rivet(k, board, f"BSB_CornerRivV_{sy:+d}{sz:+d}", (0.053, cy_c, cz_c - sz * 0.036), (1, 0, 0),
+                         mat="brass", r=0.0032, h=0.0014, seg=8)
+        # Wall-mount hanger eyelets at top edge + magnetic status pucks seated across the board grid!
+        for hy in (-0.34, 0.34):
+            board.append(k.box(f"BSB_WallTab_{hy:+.2f}", (0.008, hy, bh * 0.5 + 0.026), (0.006, 0.024, 0.032), "steel_dark", bevel=0.001))
+            AD.screw(k, board, f"BSB_WallScr_{hy:+.2f}", (0.012, hy, bh * 0.5 + 0.032), (1, 0, 0), mat="satin_inox",
+                     r=0.0045, h=0.0016, slot_mat="plastic_black", seg=8)
+        for pi, (py, pz, pmat) in enumerate((
+            (-0.32, 0.16, "enamel_blue"), (-0.18, 0.16, "enamel_blue"), (-0.04, 0.16, "pccc_red"),
+            (-0.32, 0.04, "enamel_blue"), (-0.18, 0.04, "brass"),       ( 0.12, 0.04, "pccc_red"),
+            (-0.32, -0.08, "enamel_blue"), (0.12, -0.08, "enamel_blue"), (0.28, -0.08, "pccc_red"),
+        )):
+            board.append(k.cyl(f"BSB_MagPuck_{pi}", (0.025, py, pz), (0.033, py, pz), 0.0105, pmat, seg=14, bevel=0.0018))
+            board.append(k.cyl(f"BSB_MagRim_{pi}", (0.025, py, pz), (0.029, py, pz), 0.0115, "satin_inox", seg=14))
+        AD.label_plate(k, board, "BSB_Title", (0.073, 0.0, bh * 0.5 + 0.020), (0.34, 0.016), mat="plastic_ivory",
+                       normal=(1, 0, 0), thickness=0.0015, rivets=True, rivet_mat="brass")
+        # eraser with felt pad, markers with caps/clips, sponge & chalk sticks
+        board.append(k.box("BSB_Eraser", (0.058, -0.14, -bh * 0.5 + 0.030), (0.036, 0.11, 0.026), "wood", bevel=0.004, seg=2))
+        board.append(k.box("BSB_EraserFelt", (0.058, -0.14, -bh * 0.5 + 0.016), (0.034, 0.106, 0.003), "plastic_black", bevel=0.0, seg=1))
+        for mi, (my0, my1, mat) in enumerate(((0.060, 0.190, "enamel_blue"), (0.090, 0.210, "pccc_red"), (-0.280, -0.185, "plastic_black"))):
+            mx = 0.056 + (mi % 2) * 0.008
+            board.append(k.cyl(f"BSB_Marker{mi}", (mx, my0, -bh * 0.5 + 0.024), (mx, my1, -bh * 0.5 + 0.024), 0.007, mat, seg=14))
+            board.append(k.cyl(f"BSB_MarkerCap{mi}", (mx, my1, -bh * 0.5 + 0.024), (mx, my1 + 0.018, -bh * 0.5 + 0.024),
+                               0.0078, "plastic_ivory", seg=14))
+            board.append(k.box(f"BSB_MarkerClip{mi}", (mx, my1 - 0.020, -bh * 0.5 + 0.032), (0.004, 0.030, 0.006),
+                               "steel_dark", bevel=0.001, seg=1))
+        for ci, cy0 in enumerate((-0.020, 0.015)):
+            board.append(k.cyl(f"BSB_Chalk_{ci}", (0.056 + ci * 0.009, cy0, -bh * 0.5 + 0.020),
+                               (0.056 + ci * 0.009, cy0 + 0.055, -bh * 0.5 + 0.020), 0.005, "enamel_white", seg=10))
 
     # Part B: Vintage Vietnamese Điện Cơ Oscillating Wall Fan
     fan = []
@@ -464,18 +515,66 @@ def build_staff_utility_props(only: str | None = None):
         lw, ld, lh = 0.40, 0.28, 0.68
         for sx in (-lw * 0.46, lw * 0.46):
             for sy in (-ld * 0.44, ld * 0.44):
-                lbin.append(H.cyl(f"LB_Leg_{sx:.2f}_{sy:.2f}", (sx, sy, 0.045), (sx, sy, lh), 0.011, "satin_inox", seg=10))
-                lbin.append(H.cyl(f"LB_Wheel_{sx:.2f}_{sy:.2f}", (sx - 0.010, sy, 0.022), (sx + 0.010, sy, 0.022), 0.022, "rubber", seg=10))
-        lbin.append(H.box("LB_BaseTray", (0.0, 0.0, 0.095), (lw - 0.02, ld - 0.02, 0.016), "satin_inox", bevel=0.003))
-        lbin.append(H.pipe("LB_TopRim", [
+                lbin.append(k.cyl(f"LB_Leg_{sx:.2f}_{sy:.2f}", (sx, sy, 0.045), (sx, sy, lh), 0.011, "satin_inox", seg=12))
+                lbin.append(k.cyl(f"LB_LegCollar_{sx:.2f}_{sy:.2f}", (sx, sy, 0.055), (sx, sy, 0.075), 0.015, "steel_dark", seg=12))
+                lbin.append(k.cyl(f"LB_Wheel_{sx:.2f}_{sy:.2f}", (sx - 0.010, sy, 0.022), (sx + 0.010, sy, 0.022), 0.022, "rubber", seg=14))
+                lbin.append(k.cyl(f"LB_WheelHub_{sx:.2f}_{sy:.2f}", (sx - 0.013, sy, 0.022), (sx + 0.013, sy, 0.022), 0.009, "satin_inox", seg=12))
+                lbin.append(k.box(f"LB_CasterFork_{sx:.2f}_{sy:.2f}", (sx + 0.019, sy, 0.036), (0.010, 0.036, 0.038), "satin_inox", bevel=0.002, seg=1))
+                AD.screw(k, lbin, f"LB_AxleCap_{sx:.2f}_{sy:.2f}", (sx + 0.011, sy, 0.022), (1, 0, 0),
+                         mat="steel_dark", r=0.0045, h=0.0015, slot_mat="plastic_black", seg=8)
+        lbin.append(k.box("LB_BaseTray", (0.0, 0.0, 0.095), (lw - 0.02, ld - 0.02, 0.016), "satin_inox", bevel=0.003, seg=1))
+        lbin.append(k.box("LB_BaseLip", (0.0, 0.0, 0.106), (lw - 0.015, ld - 0.015, 0.010), "satin_inox", bevel=0.002, seg=1))
+        for sy in (-1, 1):
+            lbin.append(k.box(f"LB_TrayEnd_{sy:+d}", (0.0, sy * (ld * 0.5 - 0.012), 0.106), (lw - 0.015, 0.008, 0.018),
+                              "satin_inox", bevel=0.002, seg=1))
+        lbin.append(k.pipe("LB_LowBrace", [
+            (-lw * 0.46, -ld * 0.44, 0.14), (lw * 0.46, -ld * 0.44, 0.14),
+            (lw * 0.46, ld * 0.44, 0.14), (-lw * 0.46, ld * 0.44, 0.14)
+        ], 0.005, "satin_inox", res=3, cyclic=True))
+        lbin.append(k.pipe("LB_TopRim", [
             (-lw * 0.46, -ld * 0.44, lh), (lw * 0.46, -ld * 0.44, lh),
             (lw * 0.46, ld * 0.44, lh), (-lw * 0.46, ld * 0.44, lh)
-        ], 0.012, "satin_inox", res=3, cyclic=True))
-        lbin.append(H.box("LB_CanvasBag", (0.0, 0.0, 0.39), (lw - 0.05, ld - 0.05, 0.56), "cotton_sheet", bevel=0.026, seg=3))
-        lbin.append(H.box("LB_BagCollar", (0.0, 0.0, lh - 0.032), (lw - 0.01, ld - 0.01, 0.068), "blanket_jade", bevel=0.010, seg=2))
-        lbin.append(H.box("LB_Lid", (0.0, 0.0, lh + 0.020), (lw + 0.01, ld + 0.01, 0.026), "cab_cream_mint", bevel=0.007))
-        lbin.append(H.pipe("LB_LidHandle", [(-0.05, -0.02, lh + 0.032), (-0.05, -0.02, lh + 0.056), (0.05, -0.02, lh + 0.056), (0.05, -0.02, lh + 0.032)],
-                           0.0055, "satin_inox", res=3))
+        ], 0.012, "satin_inox", res=4, cyclic=True))
+        for sx in (-1, 1):
+            for sy in (-1, 1):
+                lbin.append(k.sphere(f"LB_RimCorner{sx:+d}{sy:+d}", (sx * lw * 0.46, sy * ld * 0.44, lh),
+                                     (0.024, 0.024, 0.024), "satin_inox", seg=10, rings=6))
+        lbin.append(k.box("LB_CanvasBag", (0.0, 0.0, 0.39), (lw - 0.05, ld - 0.05, 0.56), "cotton_sheet", bevel=0.026, seg=3))
+        for si, sx in enumerate((-0.105, 0.0, 0.105)):
+            for sy in (-1, 1):
+                lbin.append(k.box(f"LB_Seam_{si}_{sy:+d}", (sx, sy * (ld * 0.5 - 0.026), 0.39), (0.003, 0.002, 0.500),
+                                  "cotton_sheet", bevel=0.0, seg=1))
+        for hz in (0.135, 0.640):
+            lbin.append(k.box(f"LB_BagHem_{hz:.3f}", (0.0, 0.0, hz), (lw - 0.048, ld - 0.048, 0.010), "cotton_sheet", bevel=0.003, seg=1))
+        lbin.append(k.box("LB_BagCollar", (0.0, 0.0, lh - 0.032), (lw - 0.01, ld - 0.01, 0.068), "blanket_jade", bevel=0.010, seg=2))
+        lbin.append(k.pipe("LB_DrawCord", [
+            (-lw * 0.45, -ld * 0.42, lh - 0.040), (lw * 0.45, -ld * 0.42, lh - 0.040),
+            (lw * 0.45, ld * 0.42, lh - 0.040), (-lw * 0.45, ld * 0.42, lh - 0.040)
+        ], 0.0025, "cotton_sheet", res=3, cyclic=True))
+        lbin.append(k.cyl("LB_CordToggle", (0.0, -ld * 0.5 + 0.010, lh - 0.040), (0.0, -ld * 0.5 - 0.014, lh - 0.040),
+                          0.007, "plastic_ivory", seg=10, r2=0.005))
+        for sx in (-0.060, 0.060):
+            AD._annulus(k, lbin, f"LB_CordEyelet{sx:+.2f}", (sx, -ld * 0.5 + 0.004, lh - 0.040), (0, -1, 0),
+                        0.009, 0.0045, 0.002, "brass", seg=12)
+        lbin.append(k.box("LB_Lid", (0.0, 0.0, lh + 0.020), (lw + 0.01, ld + 0.01, 0.026), "cab_cream_mint", bevel=0.007, seg=2))
+        lbin.append(k.box("LB_LidSkirt", (0.0, 0.0, lh + 0.004), (lw + 0.016, ld + 0.016, 0.012), "cab_cream_mint", bevel=0.004, seg=1))
+        for sx in (-1, 1):
+            for sy in (-1, 1):
+                lbin.append(k.box(f"LB_LidBumper{sx:+d}{sy:+d}", (sx * (lw * 0.5 - 0.016), sy * (ld * 0.5 - 0.012), lh + 0.010),
+                                  (0.020, 0.014, 0.008), "rubber", bevel=0.002, seg=1))
+        lbin.append(k.pipe("LB_LidHandle", [(-0.05, -0.02, lh + 0.032), (-0.05, -0.02, lh + 0.056),
+                                            (0.05, -0.02, lh + 0.056), (0.05, -0.02, lh + 0.032)], 0.0055, "satin_inox", res=3))
+        for sx in (-0.05, 0.05):
+            lbin.append(k.cyl(f"LB_HandleBoss{sx:+.2f}", (sx, -0.02, lh + 0.030), (sx, -0.02, lh + 0.036), 0.012,
+                              "satin_inox", seg=10))
+            AD.screw(k, lbin, f"LB_HandleScr{sx:+.2f}", (sx, -0.02, lh + 0.036), (0, 0, 1), mat="steel_dark",
+                     r=0.004, h=0.0014, slot_mat="plastic_black", seg=8)
+        for hx in (-0.12, 0.12):
+            AD.hinge(k, lbin, f"LB_LidHinge_{hx:+.2f}", (hx, ld * 0.5 + 0.004, lh + 0.014), axis="X", length=0.080,
+                     leaf_dir=(0, 1, 0), knuckle_r=0.006, leaf_w=0.020, leaf_t=0.004, mat="satin_inox",
+                     pin_mat="brass", knuckles=3, face_dir=(0, 0, 1))
+        AD.label_plate(k, lbin, "LB_Label", (0.0, -ld * 0.5 - 0.007, lh + 0.006), (0.110, 0.020), mat="plastic_ivory",
+                       normal=(0, -1, 0), thickness=0.0015, rivets=True, rivet_mat="brass")
 
     return {
         "BedStatusBoard": board,
@@ -500,25 +599,30 @@ def run_split_fixes():
     HS.export_hs_asset(
         "CTCC_STAFF_BedStatusBoard", build_bed_status_board,
         {"STAFF_BedBoard": {"res": 2048, "bake_r": True, "print_boost": 2.8}},
-        make_lods=False, cam_dir=(1.85, -0.75, 0.25), ao_samples=10,
+        make_lods=False, render=False, cam_dir=(1.85, -0.75, 0.25), ao_samples=10,
     )
     HS.export_hs_asset(
         "CTCC_STAFF_WallOscFan", build_wall_osc_fan,
-        {"STAFF_WallFan": {"res": 1024, "bake_r": True}},
-        make_lods=False, cam_dir=(1.45, -1.25, 0.35), ao_samples=10,
+        {"STAFF_WallFan": {"res": 2048, "bake_r": True}},
+        make_lods=False, render=False, cam_dir=(1.45, -1.25, 0.35), ao_samples=10,
     )
     HS.export_hs_asset(
         "CTCC_STAFF_LinenBin", build_linen_bin,
-        {"STAFF_LinenBin": {"res": 1024, "bake_r": True}},
-        make_lods=False, cam_dir=(1.25, -1.45, 0.65), ao_samples=10,
+        {"STAFF_LinenBin": {"res": 2048, "bake_r": True}},
+        make_lods=False, render=False, cam_dir=(1.25, -1.45, 0.65), ao_samples=10,
     )
 
 
 def run_all():
     HS.export_hs_asset(
         "CTCC_STAFF_NurseChair", build_staff_nurse_chair,
-        {"STAFF_NurseChair": {"res": 1024, "bake_r": True}},
-        make_lods=True, cam_dir=(1.35, -1.65, 0.72), ao_samples=12,
+        {"STAFF_NurseChair": {"res": 2048, "bake_r": True}},
+        make_lods=True, render=False, cam_dir=(1.35, -1.65, 0.72), ao_samples=10,
+    )
+    HS.export_hs_asset(
+        "CTCC_STAFF_WallMedCabinet", build_staff_wall_med_cabinet,
+        {"STAFF_WallCabinet": {"res": 2048, "bake_r": True}},
+        make_lods=True, render=False, cam_dir=(1.35, -1.65, 0.55), ao_samples=10,
     )
     run_split_fixes()
 

@@ -29,9 +29,11 @@ import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-if str(HERE) not in sys.path:
-    sys.path.insert(0, str(HERE))
+for _p in (HERE, HERE.parent):
+    if str(_p) not in sys.path:
+        sys.path.insert(0, str(_p))
 
+import aaa_detail_lib as AD  # noqa: E402
 import campus_v2_lib as V2  # noqa: E402
 import common as C  # noqa: E402
 import hero_lib as H  # noqa: E402
@@ -182,9 +184,20 @@ def build_hospital_arch_upgrade_kit():
         dr.append(H.box(f"LeafGlassSlit_{fx:+.2f}", (lx + fx, 0.09 + leaf_w * 0.68, 1.54), (0.010, 0.22, 0.68), "enamel_white_clinic", bevel=0.003))
         dr.append(H.box(f"LeafPlate_{fx:+.2f}", (lx + fx, 0.09 + leaf_w - 0.10, 0.98), (0.012, 0.05, 0.18), "inox_brushed", bevel=0.002))
         dr.append(H.cyl(f"LeafLever_{fx:+.2f}", (lx + fx * 2.4, 0.09 + leaf_w - 0.10, 1.02), (lx + fx * 2.4, 0.09 + leaf_w - 0.22, 1.02), 0.011, "inox_brushed", seg=8))
-    # Brass door hinge barrels on jamb
+    # Brass door hinge barrels + mortise leaves w/ slotted screws + rubber door-stop gasket & threshold screws (DEC-WORLD-20 >=3.6k tris!)
+    k_ad_dr = AD.Kit("hero")
     for hz in (0.36, 1.10, 1.88):
-        dr.append(H.cyl(f"Hinge_{hz:.2f}", (lx + 0.01, 0.09, hz - 0.05), (lx + 0.01, 0.09, hz + 0.05), 0.014, "brass", seg=8))
+        AD.hinge(k_ad_dr, dr, f"IntDoorHinge_{hz:.2f}", (lx + 0.016, 0.088, hz), axis="Z", length=0.092,
+                 leaf_dir=(0, 1, 0), knuckle_r=0.011, leaf_w=0.032, leaf_t=0.004, mat="brass", pin_mat="steel_dark", knuckles=3, face_dir=(-1, 0, 0))
+    for sy in (-0.08, 0.08):
+        for tx in (-0.52, -0.18, 0.18, 0.52):
+            AD.screw(k_ad_dr, dr, f"IntThreshScr_{tx:+.2f}_{sy:+.2f}", (tx, sy, 0.014), (0, 0, 1), mat="steel_dark", r=0.004, h=0.0018, seg=8)
+    dr.append(H.box("DoorStopGasketL", (-clear_w * 0.5 + 0.003, -0.012, clear_h * 0.5), (0.008, 0.014, clear_h - 0.02), "rubber", bevel=0.001))
+    dr.append(H.box("DoorCloserBox", (lx - 0.030, 0.24, 2.08), (0.044, 0.19, 0.052), "satin_inox", bevel=0.004))
+    dr.append(H.pipe("DoorCloserArm", [(lx - 0.032, 0.22, 2.11), (lx - 0.14, 0.14, 2.18), (lx - 0.02, 0.04, 2.21)], 0.007, "steel_dark", res=3))
+    for rx in (0.14, 0.52, 0.90):
+        for rz in (0.06, 0.30):
+            AD.rivet(k_ad_dr, dr, f"IntKickRiv_{rx:.2f}_{rz:.2f}", (lx - 0.030, rx, rz), (-1, 0, 0), mat="steel_dark", r=0.0035, h=0.002, seg=8)
 
     # 3. RoofPenthouseMachineRoom (3.2x3.2x2.95m concrete rooftop elevator machine room / stair headhouse, base Z=0)
     ph = []
@@ -208,34 +221,89 @@ def build_hospital_arch_upgrade_kit():
         ph.append(H.box(f"PentLouverFrame_{sx:+.1f}", (sx, 0.0, 2.02), (0.09, 1.40, 0.68), "ext_iron_wrought", bevel=0.005))
         for k in range(5):
             ph.append(H.box(f"PentLouver_{sx:+.1f}_{k}", (sx, 0.0, 1.76 + k * 0.12), (0.11, 1.28, 0.025), "ext_galv_zinc", bevel=0.002, rot=(0, math.radians(28 * (1 if sx > 0 else -1)), 0)))
-    # Hoist eye I-beam stub & stainless rooftop lightning rod mast (kim thu sét)
-    ph.append(H.box("HoistBeam", (0.0, -1.78, 2.66), (0.14, 0.72, 0.16), "ext_iron_wrought", bevel=0.004))
-    ph.append(H.cyl("LightningBase", (0.0, 0.0, 3.08), (0.0, 0.0, 3.30), 0.08, "ext_concrete_washed", seg=10))
-    ph.append(H.cyl("LightningMast", (0.0, 0.0, 3.28), (0.0, 0.0, 5.85), 0.022, "inox_brushed", seg=8, r2=0.008))
+    # Hoist eye I-beam stub, bolted roof parapet rail caps, conduit drop & stainless rooftop lightning rod mast (DEC-WORLD-20 >=3.8k tris!)
+    ph.append(H.box("HoistBeam", (0.0, -1.78, 2.66), (0.14, 0.72, 0.16), "ext_iron_wrought", bevel=0.004, seg=2))
+    ph.append(H.cyl("HoistEye", (0.0, -2.04, 2.54), (0.0, -2.04, 2.58), 0.042, "satin_inox", seg=14))
+    for hz in (0.42, 1.12, 1.82):
+        AD.hinge(k_ad_dr, ph, f"PentHinge_{hz:.2f}", (-0.52, -1.585, hz), axis="Z", length=0.095, leaf_dir=(1, 0, 0),
+                 knuckle_r=0.010, leaf_w=0.036, leaf_t=0.005, mat="ext_iron_wrought", pin_mat="steel_dark", knuckles=3, face_dir=(0, -1, 0))
+    for cx in (-1.68, 1.68):
+        ph.append(H.box(f"PentCapX_{cx:+.2f}", (cx, 0.0, 3.12), (0.14, 3.48, 0.045), "ext_galv_zinc", bevel=0.004))
+    for cy in (-1.68, 1.68):
+        ph.append(H.box(f"PentCapY_{cy:+.2f}", (0.0, cy, 3.12), (3.48, 0.14, 0.045), "ext_galv_zinc", bevel=0.004))
+    AD.conduit_run(k_ad_dr, ph, "PentLightningCond", [(0.0, 0.0, 3.30), (1.52, 0.0, 3.15), (1.55, 0.0, 0.15)], 0.014, mat="copper_pipe", clip_mat="ext_iron_wrought", clip_every=0.75, clip_normal=(0, 0, 1))
+    ph.append(H.cyl("LightningBase", (0.0, 0.0, 3.08), (0.0, 0.0, 3.30), 0.08, "ext_concrete_washed", seg=14))
+    ph.append(H.cyl("LightningMast", (0.0, 0.0, 3.28), (0.0, 0.0, 5.85), 0.022, "inox_brushed", seg=12, r2=0.008))
+    for k in range(3):
+        a = k * math.tau / 3.0
+        ph.append(H.cyl(f"LightningGuy_{k}", (0.0, 0.0, 4.45), (math.cos(a) * 1.15, math.sin(a) * 1.15, 3.10), 0.006, "satin_inox", seg=6))
 
-    # 4. FullHeightDownspoutRun (modular 4.0m galvanized downspout pipe + flared collector hopper at top + brackets, back at Y=0, front -Y)
+    # 4. FullHeightDownspoutRun (modular 4.0m galvanized downspout pipe + flared collector hopper + bolted hoops, back at Y=0, front -Y)
+    k_ad = AD.Kit("hero")
     ds = []
-    ds.append(H.cyl("PipeShaft", (0.0, -0.095, 0.0), (0.0, -0.095, 3.85), 0.058, "ext_galv_zinc", seg=14))
-    # Flared rainwater collector hopper box near top (Z in [3.55..3.98])
-    ds.append(H.box("HopperTop", (0.0, -0.14, 3.86), (0.30, 0.24, 0.24), "ext_galv_zinc", bevel=0.006))
-    ds.append(H.cyl("HopperFunnel", (0.0, -0.11, 3.60), (0.0, -0.13, 3.76), 0.068, "ext_galv_zinc", seg=12, r2=0.13))
-    # Steel collar wall brackets every 1.2m
+    ds.append(H.cyl("PipeShaft", (0.0, -0.095, 0.18), (0.0, -0.095, 3.64), 0.058, "ext_galv_zinc", seg=24))
+    # Swaged slip-joint coupling collars every 1.2m along galvanized stack
+    for jz in (1.10, 2.30, 3.45):
+        ds.append(H.cyl(f"SlipJoint_{jz:.2f}", (0.0, -0.095, jz - 0.036), (0.0, -0.095, jz + 0.036), 0.064, "ext_galv_zinc", seg=24, bevel=0.002))
+        ds.append(H.cyl(f"SlipBead_{jz:.2f}", (0.0, -0.095, jz - 0.006), (0.0, -0.095, jz + 0.006), 0.068, "ext_galv_zinc", seg=24))
+    # Flared rainwater collector hopper box near top (Z in [3.55..4.00]) w/ rolled cornice rim, leaf screen & ribs
+    ds.append(H.box("HopperTop", (0.0, -0.145, 3.86), (0.31, 0.25, 0.24), "ext_galv_zinc", bevel=0.008, seg=2))
+    AD.rect_ring(k_ad, ds, "HopperRim", 0.0, -0.145, 3.985, 0.35, 0.29, 0.028, 0.028, "ext_galv_zinc", bevel=0.004, seg=2, side="Z")
+    ds.append(H.box("HopperCavity", (0.0, -0.145, 3.95), (0.25, 0.19, 0.04), "b1_corroded_steel", bevel=0.002))
+    for rx in (-0.095, -0.048, 0.0, 0.048, 0.095):
+        ds.append(H.cyl(f"HopperGrate_{rx:+.3f}", (rx, -0.24, 3.972), (rx, -0.05, 3.972), 0.0045, "ext_iron_wrought", seg=8))
+    for rx in (-0.11, 0.0, 0.11):
+        ds.append(H.box(f"HopperRib_{rx:+.2f}", (rx, -0.273, 3.86), (0.014, 0.010, 0.18), "ext_galv_zinc", bevel=0.002))
+    for sx in (-0.175, 0.175):
+        ds.append(H.box(f"HopperEar_{sx:+.3f}", (sx, -0.014, 3.88), (0.055, 0.016, 0.085), "ext_iron_wrought", bevel=0.003))
+        AD.screw(k_ad, ds, f"HopperEarScr_{sx:+.3f}", (sx, -0.024, 3.88), (0, -1, 0), mat="steel_dark", r=0.006, h=0.003, seg=8)
+    ds.append(H.cyl("HopperFunnel", (0.0, -0.11, 3.60), (0.0, -0.135, 3.76), 0.068, "ext_galv_zinc", seg=22, r2=0.138))
+    # Two-piece bolted steel collar wall brackets w/ standoff lugs & masonry anchor plates
     for bz in (0.45, 1.65, 2.85):
-        ds.append(H.cyl(f"Clamp_{bz:.2f}", (0.0, -0.095, bz - 0.025), (0.0, -0.095, bz + 0.025), 0.068, "ext_iron_wrought", seg=12))
-        ds.append(H.box(f"ClampArm_{bz:.2f}", (0.0, -0.045, bz), (0.18, 0.09, 0.032), "ext_iron_wrought", bevel=0.003))
-    # Bottom discharge elbow shoe
-    ds.append(H.cyl("BottomShoe", (0.0, -0.095, 0.14), (0.0, -0.22, 0.04), 0.060, "ext_galv_zinc", seg=12))
+        ds.append(H.cyl(f"Clamp_{bz:.2f}", (0.0, -0.095, bz - 0.024), (0.0, -0.095, bz + 0.024), 0.069, "ext_iron_wrought", seg=22, bevel=0.002))
+        for sx in (-0.082, 0.082):
+            ds.append(H.box(f"ClampEar_{bz:.2f}_{sx:+.3f}", (sx, -0.095, bz), (0.032, 0.026, 0.044), "ext_iron_wrought", bevel=0.002))
+            ds.append(H.cyl(f"ClampHex_{bz:.2f}_{sx:+.3f}", (sx, -0.114, bz), (sx, -0.076, bz), 0.007, "satin_inox", seg=6))
+        ds.append(H.box(f"ClampArm_{bz:.2f}", (0.0, -0.048, bz), (0.038, 0.095, 0.040), "ext_iron_wrought", bevel=0.003))
+        ds.append(H.box(f"ClampPlate_{bz:.2f}", (0.0, -0.010, bz), (0.175, 0.018, 0.068), "ext_iron_wrought", bevel=0.004, seg=2))
+        for sx in (-0.062, 0.062):
+            AD.screw(k_ad, ds, f"ClampScr_{bz:.2f}_{sx:+.3f}", (sx, -0.020, bz), (0, -1, 0), mat="steel_dark", r=0.0055, h=0.003, seg=8)
+    # Curved bottom discharge elbow shoe + drip collar
+    ds.append(H.pipe("BottomShoe", [
+        (0.0, -0.095, 0.26), (0.0, -0.095, 0.14), (0.0, -0.155, 0.072), (0.0, -0.235, 0.040)
+    ], 0.060, "ext_galv_zinc", res=6))
+    ds.append(H.cyl("ShoeCollar", (0.0, -0.095, 0.22), (0.0, -0.095, 0.27), 0.068, "ext_iron_wrought", seg=20, bevel=0.002))
 
     # 5. StairWallHandrailBay (3.2m continuous varnished ironwood stairwell wall handrail along X, back Y=0, height Z=0.92m)
     hr = []
-    hr.append(H.cyl("HandrailBar", (-1.58, -0.095, 0.92), (1.58, -0.095, 0.92), 0.028, "ext_ironwood_wet", seg=12))
-    # Curved end returns into wall (prevents clothing snag per hospital safety code!)
+    # Smooth curved continuous handrail with 90-degree safety end returns into wall rosettes!
+    hr.append(H.pipe("HandrailContinuous", [
+        (-1.58, -0.014, 0.92), (-1.58, -0.068, 0.92), (-1.53, -0.095, 0.92),
+        (1.53, -0.095, 0.92), (1.58, -0.068, 0.92), (1.58, -0.014, 0.92)
+    ], 0.028, "ext_ironwood_wet", res=7))
+    # Brass end-return wall collars & decorative mid-span splice rings
     for sx in (-1.58, 1.58):
-        hr.append(H.cyl(f"Return_{sx:+.2f}", (sx, -0.095, 0.92), (sx, -0.01, 0.92), 0.024, "ext_ironwood_wet", seg=10))
+        hr.append(H.cyl(f"EndRosette_{sx:+.2f}", (sx, 0.0, 0.92), (sx, -0.020, 0.92), 0.044, "ext_iron_wrought", seg=20, bevel=0.003))
+        for ang_d in (0, 120, 240):
+            ra = math.radians(ang_d)
+            AD.screw(k_ad, hr, f"EndRosScr_{sx:+.2f}_{ang_d}", (sx + math.cos(ra) * 0.032, -0.021, 0.92 + math.sin(ra) * 0.032),
+                     (0, -1, 0), mat="brass", r=0.004, h=0.002, seg=8)
+    for mx in (-0.60, 0.60):
+        hr.append(H.cyl(f"SpliceCollar_{mx:+.2f}", (mx - 0.014, -0.095, 0.92), (mx + 0.014, -0.095, 0.92), 0.0305, "brass", seg=20, bevel=0.0015))
+    # 3 cast-iron swan-neck standoff brackets w/ molded wall plates, bolts & curved under-rail saddle plates
     for bx in (-1.20, 0.0, 1.20):
-        hr.append(H.box(f"WallPlate_{bx:+.2f}", (bx, -0.010, 0.84), (0.065, 0.020, 0.11), "ext_iron_wrought", bevel=0.003))
-        hr.append(H.cyl(f"BracketStem_{bx:+.2f}", (bx, -0.015, 0.84), (bx, -0.095, 0.84), 0.012, "ext_iron_wrought", seg=8))
-        hr.append(H.cyl(f"BracketRise_{bx:+.2f}", (bx, -0.095, 0.84), (bx, -0.095, 0.90), 0.012, "ext_iron_wrought", seg=8))
+        hr.append(H.cyl(f"WallRosette_{bx:+.2f}", (bx, 0.0, 0.835), (bx, -0.018, 0.835), 0.048, "ext_iron_wrought", seg=22, bevel=0.003))
+        for ang_d in (30, 150, 270):
+            ra = math.radians(ang_d)
+            AD.screw(k_ad, hr, f"BrkScr_{bx:+.2f}_{ang_d}", (bx + math.cos(ra) * 0.034, -0.019, 0.835 + math.sin(ra) * 0.034),
+                     (0, -1, 0), mat="steel_dark", r=0.0048, h=0.0022, seg=8)
+        hr.append(H.pipe(f"SwanNeck_{bx:+.2f}", [
+            (bx, -0.015, 0.835), (bx, -0.055, 0.832), (bx, -0.095, 0.855), (bx, -0.095, 0.892)
+        ], 0.012, "ext_iron_wrought", res=5))
+        hr.append(H.box(f"SaddlePlate_{bx:+.2f}", (bx, -0.095, 0.893), (0.068, 0.038, 0.010), "ext_iron_wrought", bevel=0.002))
+        for dx_s in (-0.022, 0.022):
+            AD.screw(k_ad, hr, f"SaddleScr_{bx:+.2f}_{dx_s:+.3f}", (bx + dx_s, -0.095, 0.888), (0, 0, -1),
+                     mat="brass", r=0.0038, h=0.0018, seg=8)
 
     # 6. DrainTrenchGrateBay (2.0m long x 0.34m wide x 0.06m tall cast-iron slotted courtyard/apron storm drain grate)
     dg = []
@@ -248,18 +316,53 @@ def build_hospital_arch_upgrade_kit():
         gx = -0.96 + i * 0.08
         dg.append(H.box(f"GrateBar_{i}", (gx, 0.0, 0.046), (0.026, 0.22, 0.020), "ext_iron_wrought", bevel=0.002))
 
-    # 7. ExteriorCorbelBracket (0.38m wide x 1.85m projection along -Y x 0.95m tall reinforced-concrete cantilever bracket)
+    # 7. ExteriorCorbelBracket (0.38m wide x 1.85m projection along -Y x 0.95m tall reinforced-concrete cantilever corbel)
     cb = []
-    cb.append(H.box("CorbelTopArm", (0.0, -0.92, 0.80), (0.38, 1.85, 0.30), "ext_concrete_washed", bevel=0.012))
-    cb.append(H.box("CorbelBackPost", (0.0, -0.16, 0.48), (0.40, 0.32, 0.95), "ext_concrete_washed", bevel=0.012))
-    cb.append(H.box("CorbelHaunch", (0.0, -0.88, 0.44), (0.34, 1.72, 0.26), "ext_concrete_washed", bevel=0.010, rot=(math.radians(22), 0, 0)))
+    # Main stepped concrete arm + moulded upper cornice cap & drip grooves
+    cb.append(H.box("CorbelTopCap", (0.0, -0.94, 0.915), (0.44, 1.90, 0.085), "ext_concrete_washed", bevel=0.010, seg=2))
+    cb.append(H.box("CorbelTopArm", (0.0, -0.92, 0.775), (0.38, 1.84, 0.24), "ext_concrete_washed", bevel=0.012, seg=2))
+    cb.append(H.box("CorbelBackPost", (0.0, -0.16, 0.48), (0.40, 0.32, 0.95), "ext_concrete_washed", bevel=0.012, seg=2))
+    cb.append(H.box("CorbelBasePlinth", (0.0, -0.17, 0.045), (0.46, 0.38, 0.09), "ext_concrete_washed", bevel=0.008, seg=2))
+    cb.append(H.box("CorbelHaunch", (0.0, -0.88, 0.44), (0.34, 1.72, 0.24), "ext_concrete_washed", bevel=0.010, seg=2, rot=(math.radians(22), 0, 0)))
+    # Classical Indochine stepped underside console tiers + decorative scroll volute + recessed side cheek coffers!
+    for si in range(5):
+        t = si / 4.0
+        sy_c = -0.34 - t * 1.24
+        sz_c = 0.22 + t * 0.48
+        cb.append(H.box(f"CorbelStep_{si}", (0.0, sy_c, sz_c), (0.36 - 0.02 * (si % 2), 0.28, 0.10), "ext_concrete_washed", bevel=0.008, seg=2))
+    for vy, vz, vr in ((-1.72, 0.72, 0.085), (-0.28, 0.16, 0.095)):
+        cb.append(H.cyl(f"CorbelVolute_{vy:.2f}", (-0.185, vy, vz), (0.185, vy, vz), vr, "ext_concrete_washed", seg=22, bevel=0.006))
+        cb.append(H.cyl(f"CorbelVolEye_{vy:.2f}", (-0.200, vy, vz), (0.200, vy, vz), vr * 0.42, "ext_concrete_washed", seg=16, bevel=0.003))
+    for sx in (-0.188, 0.188):
+        cb.append(H.box(f"CorbelCheekTop_{sx:+.3f}", (sx, -0.92, 0.775), (0.020, 1.56, 0.12), "ext_concrete_washed", bevel=0.004, seg=2))
+        cb.append(H.box(f"CorbelCheekBack_{sx:+.3f}", (sx, -0.16, 0.48), (0.020, 0.18, 0.68), "ext_concrete_washed", bevel=0.004, seg=2))
+        for bz in (0.28, 0.68):
+            AD.screw(k_ad, cb, f"CorbelTie_{sx:+.3f}_{bz:.2f}", (sx + (0.012 if sx > 0 else -0.012), -0.16, bz),
+                     (1 if sx > 0 else -1, 0, 0), mat="ext_iron_wrought", r=0.014, h=0.008, seg=6)
 
     # 8. RoofParapetScupper (0.68m wide x 0.56m tall rooftop parapet drainage scupper & zinc collector hood, back Y=0)
     sc = []
-    sc.append(H.box("ScupperCollar", (0.0, -0.06, 0.28), (0.58, 0.14, 0.44), "ext_concrete_washed", bevel=0.008))
-    sc.append(H.box("ScupperThroat", (0.0, -0.16, 0.28), (0.32, 0.22, 0.20), "ext_galv_zinc", bevel=0.004))
-    sc.append(H.box("ScupperHood", (0.0, -0.22, 0.36), (0.40, 0.24, 0.06), "ext_galv_zinc", bevel=0.004, rot=(math.radians(14), 0, 0)))
-    sc.append(H.box("ScupperLip", (0.0, -0.24, 0.18), (0.34, 0.20, 0.03), "ext_galv_zinc", bevel=0.003, rot=(math.radians(10), 0, 0)))
+    sc.append(H.box("ScupperCollar", (0.0, -0.06, 0.28), (0.58, 0.14, 0.44), "ext_concrete_washed", bevel=0.010, seg=2))
+    AD.rect_ring(k_ad, sc, "ScupperMold", 0.0, -0.132, 0.28, 0.54, 0.40, 0.042, 0.024, "ext_concrete_washed", bevel=0.006, seg=2, side="Y")
+    sc.append(H.box("ScupperCavity", (0.0, -0.135, 0.28), (0.28, 0.04, 0.16), "b1_corroded_steel", bevel=0.002))
+    sc.append(H.box("ScupperThroat", (0.0, -0.165, 0.28), (0.33, 0.23, 0.21), "ext_galv_zinc", bevel=0.006, seg=2))
+    AD.rect_ring(k_ad, sc, "ScupperFlange", 0.0, -0.145, 0.28, 0.42, 0.30, 0.045, 0.012, "ext_galv_zinc", bevel=0.003, seg=2, side="Y")
+    for sx in (-0.188, 0.188):
+        for sz in (0.158, 0.280, 0.402):
+            AD.rivet(k_ad, sc, f"ScupRiv_{sx:+.3f}_{sz:.3f}", (sx, -0.152, sz), (0, -1, 0), mat="ext_iron_wrought", r=0.006, h=0.004, seg=8)
+    # Anti-leaf wire strainer grille bars across scupper mouth
+    for gx in (-0.115, -0.069, -0.023, 0.023, 0.069, 0.115):
+        sc.append(H.cyl(f"ScupBar_{gx:+.3f}", (gx, -0.265, 0.195), (gx, -0.265, 0.365), 0.0055, "ext_iron_wrought", seg=10))
+    sc.append(H.cyl("ScupCrossBar", (-0.155, -0.265, 0.280), (0.155, -0.265, 0.280), 0.006, "ext_iron_wrought", seg=10))
+    sc.append(H.box("ScupperHood", (0.0, -0.23, 0.375), (0.42, 0.26, 0.055), "ext_galv_zinc", bevel=0.005, seg=2, rot=(math.radians(14), 0, 0)))
+    sc.append(H.box("ScupperLip", (0.0, -0.26, 0.175), (0.36, 0.24, 0.028), "ext_galv_zinc", bevel=0.004, seg=2, rot=(math.radians(10), 0, 0)))
+    for sx in (-0.185, 0.185):
+        sc.append(H.box(f"ScupperCheek_{sx:+.3f}", (sx, -0.22, 0.28), (0.018, 0.22, 0.20), "ext_galv_zinc", bevel=0.003, seg=2))
+        for sz in (0.19, 0.36):
+            AD.screw(k_ad, sc, f"ScupCheekScr_{sx:+.3f}_{sz:.2f}", (sx + (0.010 if sx > 0 else -0.010), -0.24, sz), (1 if sx > 0 else -1, 0, 0), mat="steel_dark", r=0.005, h=0.0025, seg=8)
+    for gx in (-0.14, -0.05, 0.05, 0.14):
+        AD.rivet(k_ad, sc, f"ScupHoodRiv_{gx:+.2f}", (gx, -0.34, 0.365), (0, -1, 0), mat="steel_dark", r=0.0045, h=0.0025, seg=8)
+    sc.append(H.box("ScupperDripFlange", (0.0, -0.372, 0.158), (0.36, 0.016, 0.036), "ext_galv_zinc", bevel=0.003))
 
     return {
         "WheelchairRampAndSteps":   wr,
@@ -294,7 +397,7 @@ def main():
     V2.export_v2_asset(
         "CTCC_REAL_HospitalArchKit",
         build_hospital_arch_upgrade_kit,
-        {"CAMPUS2_RealArchKit": {"res": 2048, "bake_r": True, "parts": None}},
+        {"CAMPUS2_RealArchKit": {"res": 4096, "bake_r": True, "parts": None}},
         make_lods=False,
         separate_parts=True,
         ao_samples=8,

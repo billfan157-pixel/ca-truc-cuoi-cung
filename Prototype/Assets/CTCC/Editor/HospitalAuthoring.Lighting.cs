@@ -275,22 +275,22 @@ namespace CTCC.Editor
             VolumetricCone("Reception desk lamp cone", new Vector3(1.56f, 1.49f, -3.94f), new Vector3(1.56f, 1.12f, -3.45f), 0.10f, 0.56f, "BeamWarm", permanent, "CH01_DeskLampCone");
 
             // --- Filmic ACES Horror URP Post-Processing Profiles (Calibrated AAA Chiaroscuro R 2012 vs Clinical B 2005!) ---
-            world.realGrade = Grade("2012", exposure: .28f, saturation: -13f, contrast: 14f,
-                filter: new Color(.945f, .974f, 1f), vignette: .26f, grain: .13f, ca: .018f,
-                shadowTone: new Color(.34f, .43f, .49f), highlightTone: new Color(.70f, .60f, .50f),
-                bloomStrength: .30f, wbTemp: -7f, wbTint: 2f,
-                smhShadow: new Vector4(0.85f, 0.94f, 1.05f, -0.05f),
-                smhMid: new Vector4(0.97f, 1.00f, 0.99f, 0.0f),
-                smhHigh: new Vector4(1.07f, 1.01f, 0.93f, 0.02f),
-                flareStrength: 0.058f);
-            world.reportGrade = Grade("2005", exposure: .18f, saturation: -6f, contrast: 9f,
-                filter: new Color(.985f, 1f, .968f), vignette: .14f, grain: .055f, ca: .010f,
-                shadowTone: new Color(.44f, .51f, .49f), highlightTone: new Color(.58f, .56f, .51f),
-                bloomStrength: .18f, wbTemp: 2f, wbTint: -1f,
-                smhShadow: new Vector4(0.95f, 1.02f, 1.00f, -0.01f),
+            world.realGrade = Grade("2012", exposure: .30f, saturation: -11f, contrast: 16f,
+                filter: new Color(.950f, .976f, 1f), vignette: .27f, grain: .11f, ca: .022f,
+                shadowTone: new Color(.33f, .42f, .49f), highlightTone: new Color(.74f, .62f, .51f),
+                bloomStrength: .34f, wbTemp: -7f, wbTint: 2f,
+                smhShadow: new Vector4(0.86f, 0.93f, 1.03f, -0.04f),
+                smhMid: new Vector4(0.99f, 1.00f, 0.99f, 0.0f),
+                smhHigh: new Vector4(1.08f, 1.02f, 0.94f, 0.03f),
+                flareStrength: 0.068f);
+            world.reportGrade = Grade("2005", exposure: .20f, saturation: -5f, contrast: 11f,
+                filter: new Color(.988f, 1f, .970f), vignette: .15f, grain: .048f, ca: .012f,
+                shadowTone: new Color(.44f, .51f, .49f), highlightTone: new Color(.60f, .57f, .52f),
+                bloomStrength: .20f, wbTemp: 2f, wbTint: -1f,
+                smhShadow: new Vector4(0.95f, 1.01f, 0.99f, -0.01f),
                 smhMid: new Vector4(1.00f, 1.01f, 0.99f, 0.0f),
-                smhHigh: new Vector4(1.02f, 1.01f, 0.97f, 0.01f),
-                flareStrength: 0.028f);
+                smhHigh: new Vector4(1.03f, 1.01f, 0.97f, 0.01f),
+                flareStrength: 0.034f);
 
             var motion = Group("Ceiling fans and fabric", permanent).gameObject.AddComponent<EnvironmentMotion>();
             motion.blades = movingFans.ToArray();
@@ -302,12 +302,9 @@ namespace CTCC.Editor
             motion.stormAudio = world.atmosphere;
         }
 
-        /// <summary>
-        /// M2 Measured Indirect GI System: places a dense 3-tier LightProbeGroup spanning LOC01–LOC04,
-        /// runs Unity 6.3 Progressive CPU Lightmapper for BOTH R (2012) and B (2005) lighting scenarios,
-        /// and stores reusable LightProbes_R.asset & LightProbes_B.asset for atomic <0.05ms R<->B GI swaps!
-        /// </summary>
-        private void BakeDualLightProbes()
+        // The surface bake samples this group after all additive zones and their
+        // final materials have been saved. Keep SH asset GUIDs across regeneration.
+        private void PlaceDualLightProbes()
         {
             SceneManager.SetActiveScene(bootstrapScene);
             var probeHost = Group("Dual-Scenario GI LightProbes", permanent).gameObject;
@@ -368,87 +365,8 @@ namespace CTCC.Editor
             AddGrid(-13.5f, 16.5f, 5, -6.0f, 28.0f, 5, new[] { 9.55f });
 
             group.probePositions = pts.ToArray();
-
-            const string lsPath = Root + "/Generated/CTCC_ProbeGI.lighting";
-            var settings = AssetDatabase.LoadAssetAtPath<LightingSettings>(lsPath);
-            if (settings == null)
-            {
-                settings = new LightingSettings();
-                AssetDatabase.CreateAsset(settings, lsPath);
-            }
-            settings.bakedGI = true;
-            settings.realtimeGI = false;
-            settings.lightmapper = LightingSettings.Lightmapper.ProgressiveCPU;
-            settings.directSampleCount = 16;
-            settings.indirectSampleCount = 48;
-            settings.environmentSampleCount = 24;
-            settings.maxBounces = 2;
-            settings.lightmapResolution = 2f; // Low lightmap res since all dynamic R/B surfaces use ReceiveGI.LightProbes!
-            settings.ao = true;
-            settings.aoMaxDistance = 0.85f;
-            EditorUtility.SetDirty(settings);
-            Lightmapping.lightingSettings = settings;
-            Lightmapping.giWorkflowMode = Lightmapping.GIWorkflowMode.OnDemand;
-
-            // Collect all scene lights and temporarily set Mixed so Progressive CPU bounces their energy into LightProbes!
-            var allLights = UnityEngine.Object.FindObjectsByType<Light>(FindObjectsInactive.Include, FindObjectsSortMode.None);
-            var originalBakeTypes = new Dictionary<Light, LightmapBakeType>(allLights.Length);
-            foreach (var l in allLights)
-            {
-                originalBakeTypes[l] = l.lightmapBakeType;
-                l.lightmapBakeType = LightmapBakeType.Mixed;
-            }
-
-            try
-            {
-                // 1) Bake Scenario R (2012)
-                world.Present(false, 0, false, false, false, false);
-                var t0 = EditorApplication.timeSinceStartup;
-                bool okR = Lightmapping.Bake();
-                double secR = EditorApplication.timeSinceStartup - t0;
-                world.realLightProbes = SaveBakedProbesAsset(Root + "/Generated/LightProbes_R.asset");
-                Lightmapping.ClearLightingDataAsset();
-                Lightmapping.Clear();
-                EditorUtility.UnloadUnusedAssetsImmediate();
-                GC.Collect();
-
-                // 2) Bake Scenario B (2005)
-                world.Present(true, 0, true, true, false, false);
-                var t1 = EditorApplication.timeSinceStartup;
-                bool okB = Lightmapping.Bake();
-                double secB = EditorApplication.timeSinceStartup - t1;
-                world.reportLightProbes = SaveBakedProbesAsset(Root + "/Generated/LightProbes_B.asset");
-                Lightmapping.ClearLightingDataAsset();
-                Lightmapping.Clear();
-                EditorUtility.UnloadUnusedAssetsImmediate();
-                GC.Collect();
-
-                int countR = world.realLightProbes != null ? world.realLightProbes.count : 0;
-                int countB = world.reportLightProbes != null ? world.reportLightProbes.count : 0;
-                Debug.Log($"CTCC_GI_PROBES_BAKE okR={okR} ({secR:F1}s, {countR} probes) okB={okB} ({secB:F1}s, {countB} probes)");
-            }
-            finally
-            {
-                foreach (var kv in originalBakeTypes)
-                    if (kv.Key != null) kv.Key.lightmapBakeType = kv.Value;
-                world.Present(false, 0, false, false, false, false);
-                if (world.realLightProbes != null)
-                    LightmapSettings.lightProbes = world.realLightProbes;
-            }
-        }
-
-        private static LightProbes SaveBakedProbesAsset(string assetPath)
-        {
-            if (LightmapSettings.lightProbes == null || LightmapSettings.lightProbes.count == 0)
-                return null;
-            if (AssetDatabase.LoadAssetAtPath<LightProbes>(assetPath) != null)
-                AssetDatabase.DeleteAsset(assetPath);
-            var copy = UnityEngine.Object.Instantiate(LightmapSettings.lightProbes);
-            copy.name = Path.GetFileNameWithoutExtension(assetPath);
-            AssetDatabase.CreateAsset(copy, assetPath);
-            EditorUtility.SetDirty(copy);
-            AssetDatabase.SaveAssets();
-            return AssetDatabase.LoadAssetAtPath<LightProbes>(assetPath);
+            world.realLightProbes = AssetDatabase.LoadAssetAtPath<LightProbes>(Root + "/Generated/LightProbes_R.asset");
+            world.reportLightProbes = AssetDatabase.LoadAssetAtPath<LightProbes>(Root + "/Generated/LightProbes_B.asset");
         }
 
         private void ConfigureUrpPipeline()
@@ -505,10 +423,13 @@ namespace CTCC.Editor
                 EditorUtility.SetDirty(lowPipe);
             }
 
-            // Upgrade High-tier RP asset to HDR 32-bit LUT Color Grading & 1024px Light Cookies (never downgrades High!)
+            // Upgrade High-tier RP asset to HDR 32-bit LUT Color Grading, 3-cascade 40m shadows, 1024px Light Cookies & full SSAO/DBuffer/Probe prefilters!
             if (AssetDatabase.LoadAssetAtPath<UniversalRenderPipelineAsset>("Assets/Settings/PC_High_RPAsset.asset") is { } highPipe)
             {
                 highPipe.supportsCameraDepthTexture = true;
+                highPipe.supportsCameraOpaqueTexture = true;
+                highPipe.shadowDistance = 40f;
+                highPipe.shadowCascadeCount = 3;
                 var hSo = new SerializedObject(highPipe);
                 var cgMode = hSo.FindProperty("m_ColorGradingMode");
                 if (cgMode != null) cgMode.intValue = 1; // HighDynamicRange
@@ -518,6 +439,20 @@ namespace CTCC.Editor
                 if (supCookie != null) supCookie.boolValue = true;
                 var hCookieRes = hSo.FindProperty("m_AdditionalLightsCookieResolution");
                 if (hCookieRes != null) hCookieRes.intValue = 1024;
+                var hCascade3 = hSo.FindProperty("m_Cascade3Split");
+                if (hCascade3 != null) hCascade3.vector2Value = new Vector2(0.14f, 0.38f);
+                var hDepthBias = hSo.FindProperty("m_ShadowDepthBias");
+                if (hDepthBias != null) hDepthBias.floatValue = 0.06f;
+                var hNormBias = hSo.FindProperty("m_ShadowNormalBias");
+                if (hNormBias != null) hNormBias.floatValue = 0.34f;
+                foreach (string prefilter in new[] {
+                    "m_PrefilterSSAODepthNormals", "m_PrefilterSSAOBlueNoise", "m_PrefilterSSAOSampleCountHigh",
+                    "m_PrefilterDBufferMRT3", "m_PrefilterReflectionProbeBlending",
+                    "m_PrefilterReflectionProbeBoxProjection", "m_PrefilterReflectionProbeAtlas" })
+                {
+                    var p = hSo.FindProperty(prefilter);
+                    if (p != null) p.intValue = 1;
+                }
                 hSo.ApplyModifiedPropertiesWithoutUndo();
                 EditorUtility.SetDirty(highPipe);
             }
@@ -553,11 +488,11 @@ namespace CTCC.Editor
                         hasDecal = true;
                         var dso = new SerializedObject(feat);
                         var tech = dso.FindProperty("m_Settings.technique");
-                        if (tech != null) tech.enumValueIndex = 2; // ScreenSpace (eliminates full-scene DepthNormals prepass & DBuffer MRTs on Medium!)
+                        if (tech != null) tech.enumValueIndex = 1; // DBuffer for normal and smoothness on wet surfaces
                         var maxDist = dso.FindProperty("m_Settings.maxDrawDistance");
                         if (maxDist != null) maxDist.floatValue = 24f;
                         var dbuf = dso.FindProperty("m_Settings.dBufferSettings.surfaceData");
-                        if (dbuf != null) dbuf.enumValueIndex = 1;
+                        if (dbuf != null) dbuf.enumValueIndex = 2;
                         dso.ApplyModifiedPropertiesWithoutUndo();
                         EditorUtility.SetDirty(feat);
                     }
@@ -574,12 +509,12 @@ namespace CTCC.Editor
                         var tech = ds.FindPropertyRelative("technique");
                         if (tech != null) tech.enumValueIndex = 1;
                         var maxDist = ds.FindPropertyRelative("maxDrawDistance");
-                        if (maxDist != null) maxDist.floatValue = 35f;
+                        if (maxDist != null) maxDist.floatValue = 24f;
                         var dbuf = ds.FindPropertyRelative("dBufferSettings");
                         if (dbuf != null)
                         {
                             var surf = dbuf.FindPropertyRelative("surfaceData");
-                            if (surf != null) surf.enumValueIndex = 1;
+                            if (surf != null) surf.enumValueIndex = 2;
                         }
                         dso.ApplyModifiedPropertiesWithoutUndo();
                     }
@@ -598,12 +533,51 @@ namespace CTCC.Editor
 
             var highRenderer = AssetDatabase.LoadAssetAtPath<UniversalRendererData>("Assets/Settings/PC_High_Renderer.asset");
             if (highRenderer != null)
-                EnsureAtmosphereFeature(highRenderer);
+            {
+                foreach (var feat in highRenderer.rendererFeatures)
+                {
+                    if (feat == null) continue;
+                    if (feat is ScreenSpaceAmbientOcclusion ssao)
+                    {
+                        var so = new SerializedObject(ssao);
+                        var s = so.FindProperty("m_Settings");
+                        if (s != null)
+                        {
+                            s.FindPropertyRelative("AOMethod").enumValueIndex = 1; // BlueNoise
+                            s.FindPropertyRelative("Downsample").boolValue = false;
+                            s.FindPropertyRelative("AfterOpaque").boolValue = false;
+                            s.FindPropertyRelative("Source").enumValueIndex = 1; // DepthNormals
+                            s.FindPropertyRelative("NormalSamples").enumValueIndex = 2; // High
+                            s.FindPropertyRelative("Intensity").floatValue = 0.96f;
+                            s.FindPropertyRelative("DirectLightingStrength").floatValue = 0.42f;
+                            s.FindPropertyRelative("Radius").floatValue = 0.46f;
+                            s.FindPropertyRelative("Samples").enumValueIndex = 0; // High
+                            s.FindPropertyRelative("BlurQuality").enumValueIndex = 0; // High
+                            s.FindPropertyRelative("Falloff").floatValue = 85f;
+                            so.ApplyModifiedPropertiesWithoutUndo();
+                            EditorUtility.SetDirty(ssao);
+                        }
+                    }
+                    else if (feat.GetType().Name == "DecalRendererFeature")
+                    {
+                        var dso = new SerializedObject(feat);
+                        var tech = dso.FindProperty("m_Settings.technique");
+                        if (tech != null) tech.enumValueIndex = 1; // DBuffer
+                        var maxDist = dso.FindProperty("m_Settings.maxDrawDistance");
+                        if (maxDist != null) maxDist.floatValue = 42f;
+                        var dbuf = dso.FindProperty("m_Settings.dBufferSettings.surfaceData");
+                        if (dbuf != null) dbuf.enumValueIndex = 2; // AlbedoNormalSmoothness
+                        dso.ApplyModifiedPropertiesWithoutUndo();
+                        EditorUtility.SetDirty(feat);
+                    }
+                }
+                EnsureAtmosphereFeature(highRenderer, contactShadow: 0.58f, halo: 0.96f, fogR: 0.0165f, fogB: 0.0072f);
+            }
 
             AssetDatabase.SaveAssets();
         }
 
-        private static void EnsureAtmosphereFeature(UniversalRendererData rendererData)
+        private static void EnsureAtmosphereFeature(UniversalRendererData rendererData, float contactShadow = 0.48f, float halo = 0.92f, float fogR = 0.0155f, float fogB = 0.0075f)
         {
             var shader = Shader.Find("CTCC/AtmosphericHeightFog");
             CtccAtmosphereRendererFeature existing = null;
@@ -628,12 +602,12 @@ namespace CTCC.Editor
                 rso.ApplyModifiedPropertiesWithoutUndo();
             }
             existing.atmosphereShader = shader;
-            existing.fogDensityR = 0.0155f;
-            existing.fogDensityB = 0.0075f;
-            existing.heightFalloff = 0.52f;
-            existing.indoorFogStrength = 0.17f;
-            existing.haloStrength = 0.92f;
-            existing.contactShadowStrength = 0.48f;
+            existing.fogDensityR = fogR;
+            existing.fogDensityB = fogB;
+            existing.heightFalloff = 0.50f;
+            existing.indoorFogStrength = 0.18f;
+            existing.haloStrength = halo;
+            existing.contactShadowStrength = contactShadow;
             existing.SetActive(true);
             EditorUtility.SetDirty(existing);
             rendererData.SetDirty();
@@ -646,14 +620,14 @@ namespace CTCC.Editor
             probe.mode = ReflectionProbeMode.Realtime;
             probe.refreshMode = ReflectionProbeRefreshMode.ViaScripting;
             probe.timeSlicingMode = ReflectionProbeTimeSlicingMode.IndividualFaces;
-            probe.resolution = 128;
+            probe.resolution = 256;
             probe.boxProjection = true;
             probe.size = size;
-            probe.intensity = 0.85f;
+            probe.intensity = 1.05f;
             probe.shadowDistance = 0f;
-            probe.farClipPlane = pos.z < -8.0f ? 42f : 18f;
-            probe.clearFlags = ReflectionProbeClearFlags.SolidColor;
-            probe.backgroundColor = new Color(0.08f, 0.12f, 0.14f);
+            probe.farClipPlane = pos.z < -8.0f ? 48f : 22f;
+            probe.clearFlags = pos.z < -8.0f ? ReflectionProbeClearFlags.Skybox : ReflectionProbeClearFlags.SolidColor;
+            probe.backgroundColor = new Color(0.055f, 0.085f, 0.105f);
             return probe;
         }
 
@@ -753,9 +727,9 @@ namespace CTCC.Editor
 
             var bloom = Part<Bloom>();
             bloom.intensity.Override(bloomStrength);
-            bloom.threshold.Override(1.08f);
-            bloom.scatter.Override(0.68f);
-            bloom.clamp.Override(4.5f);
+            bloom.threshold.Override(1.04f);
+            bloom.scatter.Override(0.72f);
+            bloom.clamp.Override(4.8f);
             bloom.highQualityFiltering.Override(true);
 
             var flare = Part<ScreenSpaceLensFlare>();

@@ -24,6 +24,8 @@ namespace CTCC
         public MarkerPose[] pads = Array.Empty<MarkerPose>();
         public SceneAnchorEntry[] sceneAnchors = Array.Empty<SceneAnchorEntry>();
         public List<LayerFinish> finishes = new();
+        public BakedSurface[] bakedSurfaces = Array.Empty<BakedSurface>();
+        public RoomCapture[] roomCaptures = Array.Empty<RoomCapture>();
 
         public bool ContainsPoint(Vector3 worldPos) => zoneBounds.Contains(worldPos);
 
@@ -210,6 +212,7 @@ namespace CTCC
                 else if (part.real != null && part.report != null)
                     part.renderer.sharedMaterial = layerB ? part.report : part.real;
             }
+            if (pedalBin != null) pedalBin.SetRestPose(!layerB);
             Toggle(realProps, !layerB);
             Toggle(reportProps, layerB);
             Toggle(memoryProps, layerM);

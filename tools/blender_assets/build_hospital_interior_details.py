@@ -28,6 +28,7 @@ for sub in ("", "loc02", "loc03", "hall_staff", "loc01", "campus_v2"):
 import common as C  # noqa: E402
 import hero_lib as H  # noqa: E402
 import campus_v2_lib as V2  # noqa: E402
+import aaa_detail_lib as AD  # noqa: E402
 
 
 def cell_rect(col: int, row: int, pad: float = 0.014):
@@ -468,36 +469,101 @@ def build_clinical_supplies():
 # ======================================================================================
 
 def build_toilet_fittings():
+    k = AD.Kit("hero")
     objs = []
-    objs.append(H.box("RollBacking", (0, -0.014, 0.013), (0.186, 0.028, 0.136), "inox_brushed", bevel=0.005))
+    objs.append(k.box("RollWallGasket", (0, -0.002, 0.013), (0.194, 0.004, 0.144), "rubber", bevel=0.0015, seg=1))
+    objs.append(k.box("RollBacking", (0, -0.016, 0.013), (0.186, 0.028, 0.136), "inox_brushed", bevel=0.006, seg=2))
+    objs.append(k.box("RollBackingStep", (0, -0.032, 0.013), (0.166, 0.008, 0.116), "inox_brushed", bevel=0.004, seg=1))
+    for sx in (-0.068, 0.068):
+        for sz in (-0.040, 0.066):
+            fastener(objs, sx, -0.037, sz, 0.0045)
     for sx in (-0.071, 0.071):
-        fastener(objs, sx, -0.030, 0.053)
-        objs.append(H.box(f"RollArm_{sx:+.2f}", (sx, -0.070, -0.013), (0.022, 0.118, 0.102), "inox_brushed", bevel=0.006))
-    # Hinged curved stainless protective hood cover over paper roll
-    objs.append(H.box("RollHood", (0, -0.082, 0.036), (0.146, 0.108, 0.012), "ext_moto_chrome", bevel=0.004, rot=(0.24, 0, 0)))
-    objs.append(H.cyl("RollSpindle", (-0.084, -0.081, -0.029), (0.084, -0.081, -0.029), 0.014, "ext_moto_chrome", seg=12))
+        objs.append(k.box(f"RollArm_{sx:+.2f}", (sx, -0.070, -0.013), (0.022, 0.118, 0.102), "inox_brushed", bevel=0.006, seg=2))
+        objs.append(k.box(f"RollArmRib_{sx:+.2f}", (sx, -0.075, 0.020), (0.012, 0.090, 0.012), "ext_moto_chrome", bevel=0.003, seg=1))
+        for sz in (-0.052, 0.036):
+            fastener(objs, sx, -0.130, sz, 0.0038)
+    objs.append(k.cyl("RollSpindle", (-0.084, -0.081, -0.029), (0.084, -0.081, -0.029), 0.014, "ext_moto_chrome", seg=16))
+    for sx in (-1, 1):
+        objs.append(k.cyl(f"RollSpindleBoss{sx:+d}", (sx * 0.082, -0.081, -0.029), (sx * 0.093, -0.081, -0.029),
+                          0.019, "inox_brushed", seg=16))
+        objs.append(k.cyl(f"RollSpindleCap{sx:+d}", (sx * 0.093, -0.081, -0.029), (sx * 0.096, -0.081, -0.029),
+                          0.012, "ext_moto_chrome", seg=12))
+        AD.screw(k, objs, f"RollSpindleScr{sx:+d}", (sx * 0.0965, -0.081, -0.029), (sx, 0, 0),
+                 mat="ext_moto_chrome", r=0.004, h=0.0015, slot_mat="plastic_black", seg=8)
+    # hinged stainless protective hood: hinge barrel, top/front panels, side cheeks, lift tab
+    objs.append(k.cyl("RollHoodHinge", (-0.073, -0.034, 0.046), (0.073, -0.034, 0.046), 0.007, "ext_moto_chrome", seg=12))
+    for sx in (-1, 1):
+        objs.append(k.cyl(f"RollHoodHingeCap{sx:+d}", (sx * 0.074, -0.034, 0.046), (sx * 0.080, -0.034, 0.046),
+                          0.009, "inox_brushed", seg=12))
+    objs.append(k.box("RollHoodTop", (0, -0.071, 0.044), (0.146, 0.078, 0.006), "ext_moto_chrome",
+                      bevel=0.002, seg=1, rot=(math.radians(6), 0, 0)))
+    objs.append(k.box("RollHoodFront", (0, -0.110, 0.018), (0.146, 0.006, 0.052), "ext_moto_chrome", bevel=0.002, seg=1))
+    for sx in (-1, 1):
+        objs.append(k.box(f"RollHoodCheek{sx:+d}", (sx * 0.070, -0.073, 0.012), (0.006, 0.082, 0.058),
+                          "inox_brushed", bevel=0.002, seg=1))
+    objs.append(k.box("RollHoodLift", (0, -0.114, -0.010), (0.034, 0.014, 0.006), "inox_brushed", bevel=0.002, seg=1))
+    AD.label_plate(k, objs, "RollHoodLabel", (0, -0.1135, 0.030), (0.070, 0.012), mat="paper",
+                   normal=(0, -1, 0), thickness=0.001, rivets=False)
     return objs
 
 
 def build_toilet_paper():
+    k = AD.Kit("hero")
     objs = []
-    objs.append(H.cyl("PaperRoll", (-0.059, -0.081, -0.029), (0.059, -0.081, -0.029), 0.044, "paper", seg=24))
-    objs.append(H.cyl("CardboardCore", (-0.060, -0.081, -0.029), (0.060, -0.081, -0.029), 0.018, "kraft", seg=14))
-    objs.append(H.box("LooseTail", (0, -0.126, -0.076), (0.118, 0.0025, 0.098), "paper", bevel=0.0006, rot=(-0.10, 0, 0)))
+    objs.append(k.cyl("CardboardCore", (-0.060, -0.081, -0.029), (0.060, -0.081, -0.029), 0.018, "kraft", seg=18))
+    objs.append(k.cyl("CoreBore", (-0.0605, -0.081, -0.029), (0.0605, -0.081, -0.029), 0.0145, "plastic_black", seg=16))
+    for sx in (-1, 1):
+        AD._annulus(k, objs, f"CoreEnd{sx:+d}", (sx * 0.0598, -0.081, -0.029), (sx, 0, 0), 0.018, 0.0145, 0.002,
+                    "kraft", seg=18)
+    objs.append(k.cyl("PaperRoll", (-0.059, -0.081, -0.029), (0.059, -0.081, -0.029), 0.044, "paper", seg=28))
+    for sx in (-1, 1):
+        AD._annulus(k, objs, f"PaperEnd{sx:+d}", (sx * 0.0592, -0.081, -0.029), (sx, 0, 0), 0.044, 0.018, 0.0012,
+                    "paper", seg=24)
+    # perforation dash rows around the roll
+    for ri, ang in enumerate((0.35, 1.90, 3.50, 5.10)):
+        cy = -0.081 + 0.0442 * math.cos(ang)
+        cz = -0.029 + 0.0442 * math.sin(ang)
+        for di in range(6):
+            dx = -0.047 + di * 0.019
+            objs.append(k.box(f"Perf_{ri}_{di}", (dx, cy, cz), (0.011, 0.0012, 0.0012), "kraft",
+                              bevel=0.0, seg=1, rot=(ang, 0, 0)))
+    # draped loose tail built from three gently curled sheets + torn edge
+    objs.append(k.box("LooseTailA", (0, -0.124, -0.050), (0.118, 0.0025, 0.040), "paper",
+                      bevel=0.0006, seg=1, rot=(math.radians(-8), 0, 0)))
+    objs.append(k.box("LooseTailB", (0, -0.127, -0.092), (0.118, 0.0025, 0.050), "paper",
+                      bevel=0.0006, seg=1, rot=(math.radians(6), 0, 0)))
+    objs.append(k.box("LooseTailC", (0, -0.124, -0.128), (0.118, 0.0025, 0.026), "paper",
+                      bevel=0.0006, seg=1, rot=(math.radians(18), 0, 0)))
+    objs.append(k.box("LooseTailPerf", (0, -0.1285, -0.079), (0.112, 0.001, 0.0014), "kraft", bevel=0.0, seg=1))
+    for ti in range(6):
+        tx = -0.050 + ti * 0.020
+        tz = -0.141 - (0.006 if ti % 2 else 0.0)
+        objs.append(k.box(f"TornEdge_{ti}", (tx, -0.122, tz), (0.019, 0.0025, 0.012), "paper",
+                          bevel=0.0, seg=1, rot=(math.radians(18), 0, 0)))
     return objs
 
 
 def build_grab_rail():
+    k = AD.Kit("hero")
     objs = []
     for sx in (-0.245, 0.245):
-        objs.append(H.cyl(f"Esc_{sx:+.2f}", (sx, 0.0, 0.0), (sx, -0.014, 0.0), 0.042, "ext_moto_chrome", seg=20))
-        for sz in (-0.025, 0.025):
-            fastener(objs, sx, -0.015, sz, 0.0042)
+        AD._annulus(k, objs, f"EscGasket{sx:+.2f}", (sx, -0.001, 0), (0, -1, 0), 0.047, 0.038, 0.002,
+                    "rubber", seg=20)
+        objs.append(k.cyl(f"Esc_{sx:+.2f}", (sx, 0.0, 0.0), (sx, -0.012, 0.0), 0.042, "ext_moto_chrome", seg=20))
+        objs.append(k.cyl(f"EscStep{sx:+.2f}", (sx, -0.012, 0.0), (sx, -0.020, 0.0), 0.033, "ext_moto_chrome", seg=18))
+        objs.append(k.cyl(f"EscCollar{sx:+.2f}", (sx, -0.020, 0.0), (sx, -0.034, 0.0), 0.021, "inox_brushed", seg=16))
+        for ang in (45, 135, 225, 315):
+            a = math.radians(ang)
+            px, pz = sx + math.cos(a) * 0.036, math.sin(a) * 0.036
+            AD.screw(k, objs, f"EscScr{sx:+.2f}_{ang}", (px, -0.013, pz), (0, -1, 0),
+                     mat="inox_brushed", r=0.0038, h=0.0015, slot_mat="plastic_black", seg=8)
+        objs.append(k.cyl(f"BarWeld{sx:+.2f}", (sx, -0.092, 0.0), (sx, -0.082, 0.0), 0.0185,
+                          "ext_moto_chrome", seg=16))
     objs.append(H.pipe("GrabBar", [
         (-0.245, -0.013, 0), (-0.245, -0.100, 0), (-0.232, -0.123, 0),
         (-0.207, -0.132, 0), (0.207, -0.132, 0), (0.232, -0.123, 0),
         (0.245, -0.100, 0), (0.245, -0.013, 0),
-    ], 0.0165, "ext_moto_chrome", res=5))
+    ], 0.0165, "ext_moto_chrome", res=6))
     return objs
 
 
@@ -614,21 +680,21 @@ def build_linen_bag():
 
 
 ASSETS = (
-    ("WashSink",         build_wash_sink,         1024),
-    ("SoapAndTowel",     build_soap_and_towel,     512),
-    ("PedalBin",         build_pedal_bin,          512),
-    ("WaterStation",     build_water_station,     1024),
-    ("OverbedTable",     build_overbed_table,      512),
-    ("BedsideThings",    build_bedside_things,    1024),
-    ("PrepCabinet",      build_prep_cabinet,      1024),
-    ("ClinicalSupplies", build_clinical_supplies, 1024),
-    ("ToiletFittings",   build_toilet_fittings,    512),
-    ("ToiletPaper",      build_toilet_paper,       512),
-    ("GrabRail",         build_grab_rail,          512),
-    ("StockShelf",       build_stock_shelf,       1024),
-    ("StockCartons",     build_stock_cartons,     1024),
-    ("LinenCart",        build_linen_cart,         512),
-    ("LinenBag",         build_linen_bag,         1024),
+    ("WashSink",         build_wash_sink,         2048),
+    ("SoapAndTowel",     build_soap_and_towel,    2048),
+    ("PedalBin",         build_pedal_bin,         2048),
+    ("WaterStation",     build_water_station,     2048),
+    ("OverbedTable",     build_overbed_table,     2048),
+    ("BedsideThings",    build_bedside_things,    2048),
+    ("PrepCabinet",      build_prep_cabinet,      2048),
+    ("ClinicalSupplies", build_clinical_supplies, 2048),
+    ("ToiletFittings",   build_toilet_fittings,   2048),
+    ("ToiletPaper",      build_toilet_paper,      2048),
+    ("GrabRail",         build_grab_rail,         2048),
+    ("StockShelf",       build_stock_shelf,       2048),
+    ("StockCartons",     build_stock_cartons,     2048),
+    ("LinenCart",        build_linen_cart,        2048),
+    ("LinenBag",         build_linen_bag,         2048),
 )
 
 

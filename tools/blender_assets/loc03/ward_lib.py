@@ -103,6 +103,8 @@ def simulate_cloth_drape(
     wind_strength: float = 0.0,
     wind_dir=(0.0, 1.0, 0.0),
     cleanup_colliders: bool = False,
+    quality: int = 6,
+    collider_friction: float = 36.0,
 ):
     """Run real Blender 4.5 CLOTH physics simulation over `collider_objs` and bake the settled
     frame into a permanent clean mesh with optional solidify & smooth normals."""
@@ -118,7 +120,7 @@ def simulate_cloth_drape(
         mod = col.modifiers.new("TempClothCol", "COLLISION")
         col.collision.thickness_outer = collision_dist
         col.collision.thickness_inner = 0.015
-        col.collision.cloth_friction = 36.0
+        col.collision.cloth_friction = collider_friction
         added_col_mods.append((col, mod))
 
     wind_obj = None
@@ -131,7 +133,7 @@ def simulate_cloth_drape(
 
     cmod = cloth_obj.modifiers.new("ClothSim", "CLOTH")
     cs = cmod.settings
-    cs.quality = 6
+    cs.quality = quality
     cs.mass = mass
     cs.tension_stiffness = tension
     cs.compression_stiffness = tension * 0.8

@@ -768,6 +768,8 @@ namespace CTCC.Editor
                 // Iconic 17.5m Vietnamese Hospital Concrete Water Tower (Đài nước An Sinh) rising on north skyline!
                 var tower = PlaceBlenderModel("CTCC_ENV_WaterTowerAndRoofKit", g, new Vector3(-18.5f, 0f, 66.5f), 0f, pairRB: true, castShadows: false);
                 staticArchitecture.Add(tower);
+                // F-02: KF-104 Pump House beneath the 17.5m water tower (rect [-20.5..−16.5, 64.5..68.5] in campus-layout-concept.json)
+                BuildKF104PumpHouse(g, repRoot, new Vector3(-18.5f, 0f, 66.5f));
                 Sign("K-F Service Sign", "Sign_KF_Service", new Vector3(10.35f, 4.15f, 66f), Vector3.right, new Vector2(4.6f, 0.98f), g, metalBacking: true);
             }
             else
@@ -776,6 +778,94 @@ namespace CTCC.Editor
                 Box("K-F boiler chimney", new Vector3(-12.5f, 5.8f, 71.5f), new Vector3(1.15f, 11.6f, 1.15f), Mat("WeatheredBrick"), g, tile: 1.4f, isStatic: true);
             }
             Lamp("Water tower aviation red beacon", LightType.Point, new Vector3(-18.5f, 16.6f, 66.5f), 3.8f, 14f, new Color(0.95f, 0.18f, 0.14f), perm);
+        }
+
+        // F-02: Architectural 1-story reinforced-concrete & yellow-stucco Pump House (KF-104) seated cleanly inside
+        // the 6 hexagonal water-tower legs (leg radius = 2.05m at base, 1.92m at y=4.0m) with zero leg clipping and
+        // full clearance for the east steel access ladder at x=+1.92m.
+        private void BuildKF104PumpHouse(Transform perm, Transform repRoot, Vector3 center)
+        {
+            var ph = Group("KF-104 · Pump House (Nhà bơm Đài nước)", perm, center);
+            // Foundation plinth matching KF-104 footprint [-20.5..-16.5, 64.5..68.5] (4.0m x 4.0m)
+            Surface("KF-104 plinth pad", new Vector3(0f, 0.09f, 0f), new Vector3(4.02f, 0.22f, 4.02f),
+                "ConcretePavingR", "ConcretePavingB", solid: true, tile: 2.0f, isStatic: true, parent: ph);
+            // Main masonry enclosure (2.76m x 2.66m clear inside the 6 legs, y=0.58..3.32m)
+            const float bw = 2.76f, bd = 2.66f, y0 = 0.56f, bh = 2.76f, t = 0.20f;
+            // North, West, East solid stucco walls + base dado plinth
+            Surface("KF-104 Wall N", new Vector3(0f, y0 + bh * 0.5f, bd * 0.5f - t * 0.5f), new Vector3(bw, bh, t),
+                "ExteriorFacade", "ExteriorFacadeB", solid: true, tile: 1.8f, isStatic: true, parent: ph);
+            Surface("KF-104 Wall W", new Vector3(-bw * 0.5f + t * 0.5f, y0 + bh * 0.5f, 0f), new Vector3(t, bh, bd),
+                "ExteriorFacade", "ExteriorFacadeB", solid: true, tile: 1.8f, isStatic: true, parent: ph);
+            Surface("KF-104 Wall E", new Vector3(bw * 0.5f - t * 0.5f, y0 + bh * 0.5f, 0f), new Vector3(t, bh, bd),
+                "ExteriorFacade", "ExteriorFacadeB", solid: true, tile: 1.8f, isStatic: true, parent: ph);
+            // South wall split around double steel service doorway (width=1.24m, height=2.14m)
+            float doorW = 1.24f, sideW = (bw - doorW) * 0.5f;
+            Surface("KF-104 Wall SW", new Vector3(-(doorW + sideW) * 0.5f, y0 + bh * 0.5f, -bd * 0.5f + t * 0.5f), new Vector3(sideW, bh, t),
+                "ExteriorFacade", "ExteriorFacadeB", solid: true, tile: 1.6f, isStatic: true, parent: ph);
+            Surface("KF-104 Wall SE", new Vector3((doorW + sideW) * 0.5f, y0 + bh * 0.5f, -bd * 0.5f + t * 0.5f), new Vector3(sideW, bh, t),
+                "ExteriorFacade", "ExteriorFacadeB", solid: true, tile: 1.6f, isStatic: true, parent: ph);
+            Surface("KF-104 Wall S Header", new Vector3(0f, y0 + 2.14f + (bh - 2.14f) * 0.5f, -bd * 0.5f + t * 0.5f), new Vector3(doorW, bh - 2.14f, t),
+                "ExteriorFacade", "ExteriorFacadeB", solid: true, tile: 1.6f, isStatic: true, parent: ph);
+            // Concrete corner pilasters & weathered dark-green lower dado band wrapping exterior
+            foreach (float sx in new[] { -1f, 1f })
+            foreach (float sz in new[] { -1f, 1f })
+                Box("KF-104 Pilaster", new Vector3(sx * (bw * 0.5f - 0.04f), y0 + bh * 0.5f, sz * (bd * 0.5f - 0.04f)),
+                    new Vector3(0.24f, bh + 0.04f, 0.24f), Mat("BaseTrim"), ph, solid: true, isStatic: true);
+            Box("KF-104 Dado N", new Vector3(0f, y0 + 0.42f, bd * 0.5f + 0.01f), new Vector3(bw + 0.04f, 0.84f, 0.04f), Mat("DadoR"), ph, isStatic: true);
+            Box("KF-104 Dado W", new Vector3(-bw * 0.5f - 0.01f, y0 + 0.42f, 0f), new Vector3(0.04f, 0.84f, bd + 0.04f), Mat("DadoR"), ph, isStatic: true);
+            Box("KF-104 Dado E", new Vector3(bw * 0.5f + 0.01f, y0 + 0.42f, 0f), new Vector3(0.04f, 0.84f, bd + 0.04f), Mat("DadoR"), ph, isStatic: true);
+            // Projecting RC roof slab with perimeter drip coping & riser pipe flange collar embracing water tower risers
+            Surface("KF-104 Roof Slab", new Vector3(0f, y0 + bh + 0.10f, 0f), new Vector3(bw + 0.42f, 0.20f, bd + 0.42f),
+                "RooftopConcreteR", "RooftopConcreteB", solid: true, tile: 1.8f, isStatic: true, parent: ph);
+            Box("KF-104 Roof Coping Trim", new Vector3(0f, y0 + bh + 0.21f, 0f), new Vector3(bw + 0.48f, 0.06f, bd + 0.48f),
+                Mat("BaseTrim"), ph, isStatic: true);
+            Box("KF-104 Pipe Collar Main", new Vector3(0.22f, y0 + bh + 0.26f, 0f), new Vector3(0.32f, 0.12f, 0.32f), Mat("MetalOld"), ph, isStatic: true);
+            Box("KF-104 Pipe Collar Over", new Vector3(-0.24f, y0 + bh + 0.26f, 0.12f), new Vector3(0.24f, 0.12f, 0.24f), Mat("MetalOld"), ph, isStatic: true);
+            // Double steel technical service doors (locked slightly recessed) + door frame + handles + rain hood canopy
+            Box("KF-104 Door Frame L", new Vector3(-doorW * 0.5f, y0 + 1.07f, -bd * 0.5f + 0.02f), new Vector3(0.08f, 2.16f, 0.26f), Mat("Frame"), ph, solid: true, isStatic: true);
+            Box("KF-104 Door Frame R", new Vector3(doorW * 0.5f, y0 + 1.07f, -bd * 0.5f + 0.02f), new Vector3(0.08f, 2.16f, 0.26f), Mat("Frame"), ph, solid: true, isStatic: true);
+            Box("KF-104 Door Frame T", new Vector3(0f, y0 + 2.14f, -bd * 0.5f + 0.02f), new Vector3(doorW + 0.12f, 0.08f, 0.26f), Mat("Frame"), ph, solid: true, isStatic: true);
+            foreach (float ds in new[] { -1f, 1f })
+            {
+                Box("KF-104 Door Leaf", new Vector3(ds * (doorW * 0.25f), y0 + 1.06f, -bd * 0.5f + 0.08f), new Vector3(doorW * 0.48f, 2.10f, 0.055f), Mat("MetalOld"), ph, solid: true, isStatic: true);
+                Box("KF-104 Door Handle", new Vector3(ds * 0.09f, y0 + 1.02f, -bd * 0.5f + 0.03f), new Vector3(0.028f, 0.20f, 0.055f), Mat("Steel"), ph, isStatic: true);
+                // Slatted ventilation louvers inside upper door panel
+                for (int lv = 0; lv < 4; lv++)
+                    Box("KF-104 Door Louver", new Vector3(ds * (doorW * 0.25f), y0 + 1.50f + lv * 0.08f, -bd * 0.5f + 0.045f),
+                        new Vector3(doorW * 0.34f, 0.022f, 0.03f), Mat("Frame"), ph, isStatic: true);
+            }
+            Box("KF-104 Door Rain Canopy", new Vector3(0f, y0 + 2.28f, -bd * 0.5f - 0.30f), new Vector3(1.62f, 0.08f, 0.62f), Mat("CorrugatedRoofR"), ph, isStatic: true);
+            // Concrete entry steps descending cleanly to the ground south of the plinth
+            Box("KF-104 Entry Step A", new Vector3(0f, 0.42f, -bd * 0.5f - 0.28f), new Vector3(1.48f, 0.28f, 0.34f), Mat("BaseTrim"), ph, solid: true, isStatic: true);
+            Box("KF-104 Entry Step B", new Vector3(0f, 0.16f, -bd * 0.5f - 0.60f), new Vector3(1.48f, 0.32f, 0.34f), Mat("BaseTrim"), ph, solid: true, isStatic: true);
+            // Side louvered ventilation windows (West, East & North) + exterior electrical conduit
+            foreach (var (pos, size) in new[]
+            {
+                (new Vector3(-bw * 0.5f - 0.015f, y0 + 1.95f, 0f), new Vector3(0.06f, 0.66f, 1.18f)),
+                (new Vector3(bw * 0.5f + 0.015f, y0 + 1.95f, 0f), new Vector3(0.06f, 0.66f, 1.18f)),
+                (new Vector3(0f, y0 + 1.95f, bd * 0.5f + 0.015f), new Vector3(1.18f, 0.66f, 0.06f)),
+            })
+            {
+                Box("KF-104 Vent Frame", pos, size, Mat("Frame"), ph, isStatic: true);
+                for (int lv = 0; lv < 5; lv++)
+                {
+                    bool xSide = size.x < size.z;
+                    Vector3 s = xSide ? new Vector3(0.08f, 0.025f, 1.06f) : new Vector3(1.06f, 0.025f, 0.08f);
+                    Box("KF-104 Vent Slat", pos + Vector3.up * (-0.22f + lv * 0.11f), s, Mat("MetalOld"), ph, isStatic: true);
+                }
+            }
+            // Exterior galvanized booster manifold riser pipes connecting into pump room from East/South
+            Box("KF-104 Suction Pipe", new Vector3(-0.78f, y0 + 1.38f, -bd * 0.5f - 0.08f), new Vector3(0.09f, 1.85f, 0.09f), Mat("GreenOxygen"), ph, isStatic: true);
+            Box("KF-104 Discharge Pipe", new Vector3(0.78f, y0 + 1.48f, -bd * 0.5f - 0.08f), new Vector3(0.09f, 2.05f, 0.09f), Mat("EnamelBlue"), ph, isStatic: true);
+            Box("KF-104 Control Box", new Vector3(0.98f, y0 + 1.46f, -bd * 0.5f - 0.10f), new Vector3(0.36f, 0.48f, 0.16f), Mat("MetalOld"), ph, isStatic: true);
+            // Internal booster pump skid & signage + warm bulkhead practical lamp over doorway
+            if (art)
+            {
+                staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_BoosterPumpSkid", ph, new Vector3(0f, y0, 0.25f), 0f, pairRB: true, scale: new Vector3(0.84f, 0.84f, 0.84f), castShadows: false));
+                staticArchitecture.Add(PlaceBlenderModel("CTCC_PROP_BulkheadLamp", ph, new Vector3(0f, y0 + 2.48f, -bd * 0.5f - 0.06f), 0f, pairRB: false, castShadows: false));
+                Sign("KF-104 Pump House Plaque", "Sign_KF_Service", new Vector3(0f, y0 + 2.52f, -bd * 0.5f - 0.06f), Vector3.back, new Vector2(1.08f, 0.28f), ph, metalBacking: true);
+            }
+            Lamp("KF-104 Pump House Warm Bulkhead", LightType.Point, center + new Vector3(0f, y0 + 2.38f, -bd * 0.5f - 0.48f), 2.8f, 10.5f, new Color(1.0f, 0.78f, 0.42f), perm);
         }
 
         // -----------------------------------------------------------------------------------------
@@ -807,34 +897,70 @@ namespace CTCC.Editor
             Lamp("Link KB-KA fluorescent B", LightType.Point, new Vector3(-18.5f, 2.65f, 6.0f), 3.6f, 12f, new Color(0.86f, 0.96f, 0.86f), repRoot);
             Lamp("Link KA-KC fluorescent B", LightType.Point, new Vector3(16.0f, 2.65f, 48.0f), 3.6f, 13f, new Color(0.86f, 0.96f, 0.86f), repRoot);
 
-            // REAR SUNKEN COURT (Sân sau hạ cốt y = -1.90m: x=[37.2..49.0], z=[35.0..45.0]) — permanently in CAMPUS_EXT!
+            // F-01: REAR SUNKEN COURT (Sân sau hạ cốt y = -1.90m) — spans full terrain cutout x=[37.1..52.2], z=[34.8..45.2]
+            // Sealed on South, North, East, AND beneath both ramp cheek flanks so ZERO sky/terrain void is ever visible!
             var rc = Group("Rear Sunken Court (-1.90m)", perm);
-            Surface("Rear sunken court slab", new Vector3(43.1f, -2.00f, 40.0f), new Vector3(12.0f, 0.20f, 10.2f),
-                "B1ConcretePitR", "B1ConcretePitB", solid: false, tile: 2.2f, isStatic: true, parent: rc);
-            Box("Rear court retaining wall S", new Vector3(43.1f, -0.95f, 34.9f), new Vector3(12.2f, 2.0f, 0.28f), Mat("ExteriorConcreteR"), rc, isStatic: true);
-            Box("Rear court retaining wall N", new Vector3(43.1f, -0.95f, 45.1f), new Vector3(12.2f, 2.0f, 0.28f), Mat("ExteriorConcreteR"), rc, isStatic: true);
-            var ramp = Box("Rear court vehicle ramp", new Vector3(49.8f, -1.02f, 40.0f), new Vector3(5.6f, 0.22f, 4.6f), Mat("WetAsphalt"), rc, tile: 2.2f, isStatic: true);
-            ramp.transform.localRotation = Quaternion.Euler(0f, 0f, 19.5f);
+            Surface("Rear sunken court slab", new Vector3(44.7f, -2.00f, 40.0f), new Vector3(15.2f, 0.20f, 10.4f),
+                "B1ConcretePitR", "B1ConcretePitB", solid: true, tile: 2.2f, isStatic: true, parent: rc);
+            Box("Rear court retaining wall S", new Vector3(44.75f, -0.95f, 34.85f), new Vector3(15.5f, 2.18f, 0.34f), Mat("ExteriorConcreteR"), rc, isStatic: true);
+            Box("Rear court retaining wall N", new Vector3(44.75f, -0.95f, 45.15f), new Vector3(15.5f, 2.18f, 0.34f), Mat("ExteriorConcreteR"), rc, isStatic: true);
+            Box("Rear court retaining wall E", new Vector3(52.28f, -1.04f, 40.0f), new Vector3(0.36f, 2.00f, 10.6f), Mat("ExteriorConcreteR"), rc, isStatic: true);
+            // Perimeter coping lip bridging cleanly flush to CampusLawn y=-0.16 (hides raw terrain cutout edge!)
+            Box("Rear court coping S", new Vector3(44.75f, 0.04f, 34.82f), new Vector3(15.6f, 0.16f, 0.48f), Mat("BaseTrim"), rc, isStatic: true);
+            Box("Rear court coping N", new Vector3(44.75f, 0.04f, 45.18f), new Vector3(15.6f, 0.16f, 0.48f), Mat("BaseTrim"), rc, isStatic: true);
+            Box("Rear court coping E_S", new Vector3(52.28f, 0.02f, 36.25f), new Vector3(0.46f, 0.14f, 2.95f), Mat("BaseTrim"), rc, isStatic: true);
+            Box("Rear court coping E_N", new Vector3(52.28f, 0.02f, 43.75f), new Vector3(0.46f, 0.14f, 2.95f), Mat("BaseTrim"), rc, isStatic: true);
+            // Solid flanking earth/concrete infill walls under the East driveway lip on both sides of the vehicle ramp (zero floating edge!)
+            Box("Rear court flank fill S", new Vector3(49.85f, -0.96f, 36.30f), new Vector3(5.0f, 1.98f, 2.86f), Mat("ExteriorConcreteR"), rc, solid: true, isStatic: true);
+            Box("Rear court flank fill N", new Vector3(49.85f, -0.96f, 43.70f), new Vector3(5.0f, 1.98f, 2.86f), Mat("ExteriorConcreteR"), rc, solid: true, isStatic: true);
+            // Asphalt vehicle ramp connecting court floor (x=47.35, y=-1.90) flush up to east road (x=52.15, y=0.0)
+            var ramp = Box("Rear court vehicle ramp", new Vector3(49.75f, -1.03f, 40.0f), new Vector3(5.32f, 0.22f, 4.66f), Mat("WetAsphalt"), rc, tile: 2.2f, isStatic: true);
+            ramp.transform.localRotation = Quaternion.Euler(0f, 0f, 21.6f);
+            // Solid concrete triangular cheek walls + low wheel-guard curbs sealing both sloped ramp sides (eliminates sky void triangles!)
+            CreateSolidWedgeRampWall(rc, "Rear court ramp cheek S", 47.30f, 52.22f, -2.02f, 0.02f, 37.66f, 0.30f, Mat("ExteriorConcreteR"));
+            CreateSolidWedgeRampWall(rc, "Rear court ramp cheek N", 47.30f, 52.22f, -2.02f, 0.02f, 42.34f, 0.30f, Mat("ExteriorConcreteR"));
+            foreach (float cz in new[] { 37.66f, 42.34f })
+            {
+                var curb = Box("Rear court ramp curb", new Vector3(49.75f, -0.82f, cz), new Vector3(5.30f, 0.22f, 0.28f), Mat("HazardYellow"), rc, isStatic: true);
+                curb.transform.localRotation = Quaternion.Euler(0f, 0f, 21.6f);
+            }
+            // Trench drain grate across the foot of the ramp + weathered bulkhead lamp
+            Box("Rear court ramp drain grate", new Vector3(47.15f, -1.89f, 40.0f), new Vector3(0.32f, 0.04f, 4.7f), Mat("MetalOld"), rc, isStatic: true);
+            Lamp("Rear court security bulkhead", LightType.Point, new Vector3(46.2f, -0.35f, 44.3f), 2.8f, 12.5f, new Color(0.95f, 0.78f, 0.46f), perm);
 
-            // Discreet West Morgue Ramp descending from West Service Branch (-20, 40.4, y=0) toward LOC10 exterior wall (-1.5, 40.95, y=-3.4)
-            // Fully sealed retaining pit + sub-ramp concrete bed + edge curbs flush to lawn cutout [x:-20..-1.4, z:37.5..43.2] (zero sky void!)
-            Box("Morgue exterior service pit", new Vector3(-10.8f, -3.52f, 40.35f), new Vector3(19.0f, 0.24f, 6.0f), Mat("B1ConcretePitR"), rc, tile: 2.0f, isStatic: true);
-            Box("Morgue pit retaining N", new Vector3(-10.8f, -1.72f, 43.20f), new Vector3(19.2f, 3.72f, 0.44f), Mat("ExteriorConcreteR"), rc, isStatic: true);
-            Box("Morgue pit retaining S", new Vector3(-10.8f, -1.72f, 37.55f), new Vector3(19.2f, 3.72f, 0.44f), Mat("ExteriorConcreteR"), rc, isStatic: true);
+            // F-04: Discreet West Morgue Ramp descending from West Service Branch (-20, 40.4, y=0) toward LOC10 exterior wall (-1.5, 40.95, y=-3.4)
+            // Fully sealed retaining pit + NE/SE LOC10 closures + solid under-ramp cheek walls + concrete soffit under K-A slab (zero sky void & zero indoor tile soffit!)
+            Box("Morgue exterior service pit", new Vector3(-10.8f, -3.52f, 40.35f), new Vector3(19.2f, 0.24f, 6.0f), Mat("B1ConcretePitR"), rc, tile: 2.0f, isStatic: true);
+            Box("Morgue pit retaining N", new Vector3(-10.8f, -1.72f, 43.20f), new Vector3(19.4f, 3.72f, 0.44f), Mat("ExteriorConcreteR"), rc, isStatic: true);
+            Box("Morgue pit retaining S", new Vector3(-10.8f, -1.72f, 37.55f), new Vector3(19.4f, 3.72f, 0.44f), Mat("ExteriorConcreteR"), rc, isStatic: true);
             Box("Morgue pit retaining W", new Vector3(-20.1f, -1.72f, 40.35f), new Vector3(0.42f, 3.72f, 6.0f), Mat("ExteriorConcreteR"), rc, isStatic: true);
+            // F-04 closures bridging the ~1m NE gap between LOC10 west wall (z=36..42) and Morgue pit retaining N (z=42.98) & SE lip!
+            Box("Morgue pit closure NE", new Vector3(-1.46f, -1.72f, 42.65f), new Vector3(0.44f, 3.72f, 1.56f), Mat("ExteriorConcreteR"), rc, isStatic: true);
+            Box("Morgue pit closure SE", new Vector3(-1.46f, -1.72f, 37.65f), new Vector3(0.44f, 3.72f, 0.78f), Mat("ExteriorConcreteR"), rc, isStatic: true);
+            Box("Morgue pit closure TopE", new Vector3(-1.46f, -0.20f, 40.35f), new Vector3(0.44f, 0.68f, 6.0f), Mat("ExteriorConcreteR"), rc, isStatic: true);
+            // Concrete soffit liner underneath the overhanging K-A 1F slab above the morgue service pit (replaces exposed indoor tile underside!)
+            Surface("Morgue pit concrete soffit", new Vector3(-8.20f, -0.14f, 40.38f), new Vector3(13.5f, 0.14f, 5.42f),
+                "B1ConcretePitR", "B1ConcretePitB", solid: false, tile: 2.2f, isStatic: true, parent: rc);
             Box("Morgue pit curb N", new Vector3(-10.8f, 0.04f, 43.24f), new Vector3(19.4f, 0.22f, 0.52f), Mat("BaseTrim"), rc, isStatic: true);
             Box("Morgue pit curb S", new Vector3(-10.8f, 0.04f, 37.50f), new Vector3(19.4f, 0.22f, 0.52f), Mat("BaseTrim"), rc, isStatic: true);
-            var morgueRamp = Box("Morgue service ramp", new Vector3(-13.8f, -1.75f, 40.4f), new Vector3(11.6f, 0.22f, 5.2f), Mat("WetAsphalt"), rc, tile: 2.4f, isStatic: true);
+            var morgueRamp = Box("Morgue service ramp", new Vector3(-13.8f, -1.75f, 40.4f), new Vector3(11.6f, 0.22f, 5.36f), Mat("WetAsphalt"), rc, tile: 2.4f, isStatic: true);
             morgueRamp.transform.localRotation = Quaternion.Euler(0f, 0f, -17.5f);
+            // Solid triangular sub-ramp wedges flush against retaining walls so zero underside void shows!
+            CreateSolidWedgeRampWall(rc, "Morgue ramp cheek S", -19.4f, -8.2f, -3.50f, -0.12f, 37.82f, 0.26f, Mat("ExteriorConcreteR"), slopeDescendingX: true);
+            CreateSolidWedgeRampWall(rc, "Morgue ramp cheek N", -19.4f, -8.2f, -3.50f, -0.12f, 42.96f, 0.26f, Mat("ExteriorConcreteR"), slopeDescendingX: true);
+            Box("Morgue door drain grate", new Vector3(-2.15f, -3.39f, 40.4f), new Vector3(0.32f, 0.04f, 5.15f), Mat("MetalOld"), rc, isStatic: true);
+            Lamp("Morgue pit cool service lamp", LightType.Point, new Vector3(-3.0f, -1.1f, 40.4f), 2.4f, 11.0f, new Color(0.68f, 0.84f, 0.88f), perm);
 
             if (art)
             {
                 // Safety perimeter guardrails along grade-level drop lips of both sunken courts!
-                for (float gx = 38.2f; gx <= 48.2f; gx += 2.0f)
+                for (float gx = 38.2f; gx <= 50.8f; gx += 2.0f)
                 {
-                    staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_StairBalustrade", rc, new Vector3(gx, 0f, 34.85f), 0f, pairRB: true, castShadows: false));
-                    staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_StairBalustrade", rc, new Vector3(gx, 0f, 45.15f), 180f, pairRB: true, castShadows: false));
+                    staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_StairBalustrade", rc, new Vector3(gx, 0f, 34.82f), 0f, pairRB: true, castShadows: false));
+                    staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_StairBalustrade", rc, new Vector3(gx, 0f, 45.18f), 180f, pairRB: true, castShadows: false));
                 }
+                staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_StairBalustrade", rc, new Vector3(52.28f, 0f, 36.2f), 90f, pairRB: true, castShadows: false));
+                staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_StairBalustrade", rc, new Vector3(52.28f, 0f, 43.8f), 90f, pairRB: true, castShadows: false));
                 for (float mx = -9.0f; mx <= -3.0f; mx += 2.0f)
                 {
                     staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_StairBalustrade", rc, new Vector3(mx, 0f, 37.65f), 0f, pairRB: true, castShadows: false));
@@ -842,7 +968,59 @@ namespace CTCC.Editor
                 }
                 // Weather canopy over discreet West Morgue exterior door
                 Box("Morgue pit rain awning", new Vector3(-3.0f, -0.55f, 40.4f), new Vector3(3.4f, 0.14f, 5.2f), Mat("CorrugatedRoofR"), rc, isStatic: true);
+                if (multiScene)
+                {
+                    Decal("RearCourt_DrainWear", "DrainStain", new Vector3(46.2f, -1.89f, 40.0f), Vector3.up, 2.4f, 4.4f, 0.14f, rc, 0.72f);
+                    Decal("RearCourt_RampMossN", "MossDamp", new Vector3(44.0f, -1.35f, 44.95f), Vector3.back, 6.2f, 1.0f, 0.14f, rc, 0.72f);
+                }
             }
+        }
+
+        // Generates a watertight solid extruded right-triangular concrete cheek wall sealing sloped ramps (zero sky voids!).
+        private GameObject CreateSolidWedgeRampWall(Transform parent, string name, float xLow, float xHigh, float yBottom, float yTop,
+            float zCenter, float thickness, Material mat, bool slopeDescendingX = false)
+        {
+            var go = new GameObject(name);
+            go.transform.SetParent(parent, false);
+            float hz = thickness * 0.5f;
+            float yAtLow = slopeDescendingX ? yTop : yBottom;
+            float yAtHigh = slopeDescendingX ? yBottom : yTop;
+            var v = new Vector3[]
+            {
+                // Front face (z - hz)
+                new(xLow, yBottom, zCenter - hz), new(xHigh, yBottom, zCenter - hz),
+                new(xHigh, yAtHigh, zCenter - hz), new(xLow, yAtLow, zCenter - hz),
+                // Back face (z + hz)
+                new(xLow, yBottom, zCenter + hz), new(xHigh, yBottom, zCenter + hz),
+                new(xHigh, yAtHigh, zCenter + hz), new(xLow, yAtLow, zCenter + hz),
+            };
+            var uv = new Vector2[]
+            {
+                new(0,0), new(2,0), new(2, slopeDescendingX ? 0 : 1), new(0, slopeDescendingX ? 1 : 0),
+                new(0,0), new(2,0), new(2, slopeDescendingX ? 0 : 1), new(0, slopeDescendingX ? 1 : 0),
+            };
+            int[] tris =
+            {
+                0, 3, 2, 0, 2, 1,   // Front
+                4, 5, 6, 4, 6, 7,   // Back
+                3, 7, 6, 3, 6, 2,   // Sloped top
+                0, 1, 5, 0, 5, 4,   // Bottom
+                0, 4, 7, 0, 7, 3,   // West vertical end
+                1, 2, 6, 1, 6, 5,   // East vertical end
+            };
+            var mesh = new Mesh { name = name + "_Mesh", vertices = v, uv = uv, triangles = tris };
+            mesh.RecalculateNormals();
+            mesh.RecalculateBounds();
+            go.AddComponent<MeshFilter>().sharedMesh = mesh;
+            var mr = go.AddComponent<MeshRenderer>();
+            mr.sharedMaterial = mat;
+            mr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.On;
+            var mc = go.AddComponent<MeshCollider>();
+            mc.sharedMesh = mesh;
+            go.layer = HospitalScene.SolidLayer;
+            go.isStatic = true;
+            staticArchitecture.Add(go);
+            return go;
         }
 
         // -----------------------------------------------------------------------------------------
@@ -903,12 +1081,12 @@ namespace CTCC.Editor
                 // Carefully placed outside every doorway, road lane, sightline cone to K-B/K-A/K-D signs, and locked core!
                 var campusTrees = new (Vector3 pos, float yaw, float scale, bool varA)[]
                 {
-                    // West garden between K-B and K-A
-                    (new Vector3(-17.8f, 0f, -23.5f), 25f, 1.35f, true),
-                    (new Vector3(-19.2f, 0f, -10.5f), 110f, 1.20f, false),
-                    (new Vector3(-18.6f, 0f, 15.5f), 210f, 1.25f, true),
-                    (new Vector3(-18.4f, 0f, 29.0f), 65f, 1.30f, false),
-                    (new Vector3(-24.0f, 0f, 36.0f), 160f, 1.25f, true),
+                    // West garden between K-B and K-A (scaled & positioned strictly clear of K-B 2F windows at x=-22 and K-A at x=-15!)
+                    (new Vector3(-17.8f, 0f, -23.5f), 25f, 1.30f, true),
+                    (new Vector3(-18.8f, 0f, -12.6f), 110f, 1.05f, false),
+                    (new Vector3(-18.5f, 0f, 15.5f), 210f, 0.62f, true),
+                    (new Vector3(-21.2f, 0f, 33.2f), 65f, 1.05f, false),
+                    (new Vector3(-24.0f, 0f, 36.0f), 160f, 1.10f, true),
                     // East lawn framing K-D Emergency & Ambulance approach (kept low/wide so 'CẤP CỨU' sign stays clear!)
                     (new Vector3(22.5f, 0f, -24.5f), 85f, 1.35f, false),
                     (new Vector3(36.0f, 0f, -24.0f), 240f, 1.40f, true),
@@ -979,16 +1157,81 @@ namespace CTCC.Editor
                 };
                 foreach (var sp in campusShrubs)
                     staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_TropicalShrub", g, sp.p, sp.yaw, pairRB: false, scale: Vector3.one * sp.s, castShadows: false));
+
+                // DEC-WORLD-20 P1-5: Campus-wide Areca palms, monsoon ferns, architectural facade vines & 3D coping moss
+                var campusPalms = new (Vector3 p, float yaw, float s)[]
+                {
+                    (new Vector3(-13.8f, 0f, -9.4f), 40f, 1.06f),
+                    (new Vector3(17.8f, 0f, -9.6f), 155f, 1.08f),
+                    (new Vector3(24.5f, 0f, -4.6f), 72f, 1.02f),
+                    (new Vector3(-17.8f, 0f, -4.2f), 220f, 0.96f),
+                    (new Vector3(21.2f, 0f, 12.2f), 115f, 1.04f),
+                };
+                foreach (var cp in campusPalms)
+                {
+                    // Raised planter base beneath paved courtyard palms so trunks never pierce bare concrete!
+                    staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_CourtyardPlanter", g, cp.p, cp.yaw, pairRB: true,
+                        scale: new Vector3(0.56f, 0.62f, 0.56f), castShadows: false));
+                    staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_ArecaPalmCluster", g, cp.p + Vector3.up * 0.14f, cp.yaw, pairRB: false,
+                        scale: Vector3.one * cp.s, castShadows: false));
+                }
+
+                var campusFerns = new (Vector3 p, float yaw, float s)[]
+                {
+                    (new Vector3(-9.5f, 0f, -9.1f), 20f, 1.15f),
+                    (new Vector3(13.2f, 0f, -9.1f), 140f, 1.10f),
+                    (new Vector3(21.5f, 0f, -3.9f), 75f, 1.12f),
+                    (new Vector3(28.5f, 0f, -3.9f), 255f, 1.05f),
+                    (new Vector3(-17.4f, 0.24f, -22.8f), 45f, 1.02f),
+                    (new Vector3(23.1f, 0.24f, -23.9f), 185f, 1.04f),
+                };
+                foreach (var cf in campusFerns)
+                    staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_TropicalFernClump", g, cf.p, cf.yaw, pairRB: false, scale: Vector3.one * cf.s, castShadows: false));
+
+                // Cascading vines on K-A outer wings, K-B West Outpatient facade & K-D Emergency parapet (Layer R decay)
+                var campusVines = new (Vector3 p, float yaw, Vector3 s)[]
+                {
+                    (new Vector3(-10.8f, 7.65f, -8.32f), 90f, new Vector3(1f, 1.18f, 1.15f)),
+                    (new Vector3(15.6f, 7.65f, -8.32f), 90f, new Vector3(1f, 1.12f, 1.12f)),
+                    (new Vector3(-15.0f, 6.20f, -2.5f), 0f, new Vector3(1f, 1.05f, 1.10f)),
+                    (new Vector3(18.0f, 5.80f, 11.8f), 180f, new Vector3(1f, 1.05f, 1.08f)),
+                };
+                foreach (var cv in campusVines)
+                    staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_FacadeVineDrape", realRoot, cv.p, cv.yaw, pairRB: false, scale: cv.s, castShadows: false));
+
+                // 3D damp moss cushions along South perimeter fence coping & courtyard planter caps (Layer R)
+                var campusMoss = new (Vector3 p, float yaw, float s)[]
+                {
+                    (new Vector3(-3.5f, 1.00f, -20.0f), 0f, 1.15f),
+                    (new Vector3(12.2f, 1.00f, -20.0f), 180f, 1.12f),
+                    (new Vector3(18.5f, 1.00f, -20.0f), 0f, 1.08f),
+                    (new Vector3(-17.8f, 0.38f, -22.4f), 90f, 1.05f),
+                    (new Vector3(22.5f, 0.38f, -23.4f), 90f, 1.05f),
+                };
+                foreach (var cm in campusMoss)
+                    staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_WallMossClump", realRoot, cm.p, cm.yaw, pairRB: false, scale: Vector3.one * cm.s, castShadows: false));
             }
 
-            // Sculpted AAA horror chiaroscuro architectural moonlight fills (rich midnight shadow depth & silver rim contrast!)
-            Lamp("K-A Upper Facade Moon Wash R", LightType.Point, new Vector3(4.0f, 9.4f, -15.8f), 7.4f, 34f, new Color(0.42f, 0.65f, 0.88f), realRoot);
-            Lamp("K-A Upper Facade Flank W R", LightType.Point, new Vector3(-9.5f, 8.2f, -15.2f), 5.4f, 26f, new Color(0.40f, 0.63f, 0.86f), realRoot);
-            Lamp("K-A Upper Facade Flank E R", LightType.Point, new Vector3(15.5f, 8.2f, -15.2f), 5.4f, 26f, new Color(0.40f, 0.63f, 0.86f), realRoot);
+            // Sculpted AAA horror chiaroscuro architectural moonlight & facade depth fills (DEC-WORLD-20 P1-5/P1-7:
+            // raking silver-blue upper moonlight + subtle ground-wing rim fills give crisp 3D depth to brise-soleil,
+            // shutters, vines & wet masonry instead of flat black exterior shadows!)
+            Lamp("K-A Upper Facade Moon Wash R", LightType.Point, new Vector3(4.0f, 9.6f, -15.6f), 13.5f, 38f, new Color(0.46f, 0.69f, 0.92f), realRoot);
+            Lamp("K-A Upper Facade Flank W R", LightType.Point, new Vector3(-9.5f, 8.2f, -14.8f), 9.2f, 30f, new Color(0.44f, 0.67f, 0.90f), realRoot);
+            Lamp("K-A Upper Facade Flank E R", LightType.Point, new Vector3(15.5f, 8.2f, -14.8f), 9.2f, 30f, new Color(0.44f, 0.67f, 0.90f), realRoot);
+            Lamp("K-A Ground Wing Raking Rim W R", LightType.Point, new Vector3(-3.8f, 3.6f, -12.4f), 6.6f, 18f, new Color(0.48f, 0.68f, 0.88f), realRoot);
+            Lamp("K-A Ground Wing Raking Rim E R", LightType.Point, new Vector3(11.6f, 3.6f, -12.4f), 6.6f, 18f, new Color(0.48f, 0.68f, 0.88f), realRoot);
             Lamp("K-A Upper Facade Night Glow B", LightType.Point, new Vector3(4.0f, 8.6f, -15.5f), 16.5f, 42f, new Color(0.80f, 0.92f, 0.84f), repRoot);
-            Lamp("K-B Courtyard Moon Wash R", LightType.Point, new Vector3(-20.0f, 8.0f, -13.0f), 11.0f, 34f, new Color(0.46f, 0.68f, 0.86f), realRoot);
+            Lamp("K-B Courtyard Moon Wash R", LightType.Point, new Vector3(-20.0f, 8.0f, -13.0f), 11.8f, 35f, new Color(0.46f, 0.68f, 0.86f), realRoot);
             Lamp("K-B Courtyard Operational B", LightType.Point, new Vector3(-20.0f, 8.0f, -13.0f), 14.5f, 34f, new Color(0.80f, 0.92f, 0.84f), repRoot);
-            Lamp("Inner Light Court Moon Fill R", LightType.Point, new Vector3(9.9f, 5.4f, 11.1f), 9.2f, 19f, new Color(0.50f, 0.72f, 0.90f), realRoot);
+            // F-08: Architectural rim moonlight balancing shaded West/North facades of K-B, K-C and K-E!
+            Lamp("K-B West Facade Moon Fill R", LightType.Point, new Vector3(-43.5f, 6.8f, 10.0f), 11.5f, 32f, new Color(0.56f, 0.72f, 0.88f), realRoot);
+            Lamp("K-B West Facade Fill B", LightType.Point, new Vector3(-43.5f, 6.8f, 10.0f), 13.5f, 34f, new Color(0.82f, 0.90f, 0.88f), repRoot);
+            Lamp("K-B North Facade Fill B", LightType.Point, new Vector3(-30.0f, 6.5f, 34.0f), 10.5f, 28f, new Color(0.82f, 0.90f, 0.88f), repRoot);
+            Lamp("K-C North Facade Moon Fill R", LightType.Point, new Vector3(35.0f, 9.0f, 74.0f), 11.5f, 34f, new Color(0.54f, 0.70f, 0.88f), realRoot);
+            Lamp("K-C North Facade Fill B", LightType.Point, new Vector3(35.0f, 9.0f, 74.0f), 13.0f, 34f, new Color(0.82f, 0.90f, 0.88f), repRoot);
+            Lamp("K-E West Facade Moon Fill R", LightType.Point, new Vector3(-46.0f, 7.2f, 52.0f), 10.5f, 30f, new Color(0.54f, 0.70f, 0.88f), realRoot);
+            Lamp("K-E West Facade Fill B", LightType.Point, new Vector3(-46.0f, 7.2f, 52.0f), 12.0f, 32f, new Color(0.84f, 0.91f, 0.88f), repRoot);
+            Lamp("Inner Light Court Moon Fill R", LightType.Point, new Vector3(9.9f, 5.4f, 11.1f), 10.2f, 20f, new Color(0.50f, 0.72f, 0.90f), realRoot);
             Lamp("Inner Light Court Ward Glow B", LightType.Point, new Vector3(9.9f, 5.4f, 11.1f), 11.5f, 19f, new Color(0.84f, 0.94f, 0.86f), repRoot);
             Lamp("East Wing Overview Moon R", LightType.Point, new Vector3(26.0f, 9.0f, 3.0f), 12.0f, 36f, new Color(0.46f, 0.68f, 0.88f), realRoot);
             Lamp("Canopy Sign Subtle Wash", LightType.Point, new Vector3(4.0f, 3.85f, -12.6f), 3.6f, 9.5f, new Color(0.88f, 0.90f, 0.82f), perm);

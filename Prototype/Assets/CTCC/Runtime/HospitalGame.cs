@@ -582,6 +582,8 @@ namespace CTCC
 
         private void OnDestroy()
         {
+            if (mipTier >= 0 && mipTier == QualitySettings.GetQualityLevel())
+                QualitySettings.streamingMipmapsMemoryBudget = mipAllowances[mipTier];
             InspectionSharpnessGuard.ResetAll();
         }
 
@@ -765,6 +767,7 @@ namespace CTCC
 
         private void Update()
         {
+            RefreshMaterialStreaming();
             if (bootReady)
             {
                 TickAn02Clipboard3D();

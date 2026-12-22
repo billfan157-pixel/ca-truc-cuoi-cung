@@ -35,6 +35,7 @@ import common as C  # noqa: E402
 import hero_lib as H  # noqa: E402
 import ward_lib as W  # noqa: E402
 import hall_staff_lib as HS  # noqa: E402
+import aaa_detail_lib as AD  # noqa: E402
 
 ROOT = C.ROOT
 SRC_DIR = ROOT / "ArtSource" / "Blender" / "WorldRealism"
@@ -209,47 +210,92 @@ def build_loc04_ceiling_arch():
 # --------------------------------------------------------------------------------------
 
 def build_loc04_service_door():
+    """AAA Heavy Industrial 1987 B1 Technical Double Steel Door (S2 -> B1, CTCC_LOC04_ServiceDoor).
+    Integrates & surpasses hero-closeup S2 candidate inside Cycles PBR (LOC04_ServiceDoor 2048² B/R):
+    6 multi-knuckle bolted mortise pin hinges, beveled wear threshold w/ 5 anchor bolts, riveted
+    steel perimeter stiffeners, deep ventilation louvers, detailed crash bars w/ end-caps & dogging
+    locks, bolted security hasp + sculpted shackle padlock, and recessed vision-slit steel frames."""
     objs = []
     w, h = 2.66, 2.42
 
-    # Heavy welded structural steel door frame & industrial casing trim
-    objs.append(H.box("SD_JambL", (-w * 0.5 + 0.05, 0.0, h * 0.5), (0.10, 0.18, h), "steel_dark", bevel=0.006))
-    objs.append(H.box("SD_JambR", (w * 0.5 - 0.05, 0.0, h * 0.5), (0.10, 0.18, h), "steel_dark", bevel=0.006))
-    objs.append(H.box("SD_Header", (0.0, 0.0, h - 0.05), (w, 0.18, 0.10), "steel_dark", bevel=0.006))
-    # Outer flanged steel architrave protruding -Y into LOC04
-    objs.append(H.box("SD_TrimL", (-w * 0.5 - 0.012, -0.095, h * 0.5 + 0.01), (0.075, 0.030, h + 0.02), "breaker_grey", bevel=0.005))
-    objs.append(H.box("SD_TrimR", (w * 0.5 + 0.012, -0.095, h * 0.5 + 0.01), (0.075, 0.030, h + 0.02), "breaker_grey", bevel=0.005))
-    objs.append(H.box("SD_TrimTop", (0.0, -0.095, h + 0.022), (w + 0.10, 0.036, 0.080), "breaker_grey", bevel=0.005))
+    # Heavy welded structural steel door frame & stepped industrial casing trim w/ anchor bolts
+    objs.append(H.box("SD_JambL", (-w * 0.5 + 0.05, 0.0, h * 0.5), (0.10, 0.18, h), "steel_dark", bevel=0.006, seg=2))
+    objs.append(H.box("SD_JambR", (w * 0.5 - 0.05, 0.0, h * 0.5), (0.10, 0.18, h), "steel_dark", bevel=0.006, seg=2))
+    objs.append(H.box("SD_Header", (0.0, 0.0, h - 0.05), (w, 0.18, 0.10), "steel_dark", bevel=0.006, seg=2))
+    objs.append(H.box("SD_TrimL", (-w * 0.5 - 0.012, -0.095, h * 0.5 + 0.01), (0.078, 0.032, h + 0.02), "breaker_grey", bevel=0.005, seg=2))
+    objs.append(H.box("SD_TrimR", (w * 0.5 + 0.012, -0.095, h * 0.5 + 0.01), (0.078, 0.032, h + 0.02), "breaker_grey", bevel=0.005, seg=2))
+    objs.append(H.box("SD_TrimTop", (0.0, -0.095, h + 0.022), (w + 0.11, 0.038, 0.082), "breaker_grey", bevel=0.005, seg=2))
+    # Frame masonry expansion bolts along jamb trims
+    for side in (-1, 1):
+        for bz in (0.36, 0.96, 1.56, 2.16):
+            objs.append(H.cyl(f"SD_FrameWasher_{side}_{bz:.2f}", (side * (w * 0.5 + 0.012), -0.112, bz), (side * (w * 0.5 + 0.012), -0.110, bz), 0.009, "steel_dark", seg=14))
+            objs.append(H.cyl(f"SD_FrameBolt_{side}_{bz:.2f}", (side * (w * 0.5 + 0.012), -0.117, bz), (side * (w * 0.5 + 0.012), -0.111, bz), 0.0062, "satin_inox", seg=6, bevel=0.0008))
 
-    # Twin heavy-gauge riveted industrial steel leaves + center astragal bar
+    # AAA Low-profile beveled floor wear threshold plate w/ anti-slip grooves & 5 countersunk anchor bolts
+    objs.append(H.box("SD_FloorThreshold", (0.0, -0.088, 0.013), (w - 0.20, 0.125, 0.026), "satin_inox", bevel=0.007, seg=3))
+    for gy in (-0.115, -0.098, -0.080, -0.062):
+        objs.append(H.box(f"SD_ThreshGroove_{gy:.3f}", (0.0, gy, 0.0262), (w - 0.24, 0.004, 0.0025), "steel_dark", bevel=0.0))
+    for tx in (-1.02, -0.54, 0.0, 0.54, 1.02):
+        objs.append(H.cyl(f"SD_ThreshBolt_{tx:+.2f}", (tx, -0.088, 0.024), (tx, -0.088, 0.0295), 0.0065, "steel_dark", seg=6, bevel=0.0008))
+
+    # Twin heavy-gauge riveted industrial steel leaves + overlapping rubber-gasketed center astragal bar
     leaf_w = (w - 0.20) * 0.5 - 0.006
-    objs.append(H.box("SD_Astragal", (0.0, -0.068, 1.16), (0.052, 0.022, 2.28), "steel_dark", bevel=0.004))
+    objs.append(H.box("SD_Astragal", (0.0, -0.068, 1.16), (0.056, 0.024, 2.28), "steel_dark", bevel=0.0045, seg=2))
+    objs.append(H.box("SD_AstragalSeal", (0.0, -0.056, 1.16), (0.018, 0.012, 2.26), "rubber", bevel=0.002))
+    for az in (0.28, 0.72, 1.54, 1.98, 2.22):
+        objs.append(H.cyl(f"SD_AstragalBolt_{az:.2f}", (0.0, -0.083, az), (0.0, -0.078, az), 0.005, "satin_inox", seg=6, bevel=0.0006))
 
     for side in (-1, 1):
         xc = side * (leaf_w * 0.5 + 0.006)
-        objs.append(H.box(f"SD_Leaf_{side}", (xc, -0.022, 1.16), (leaf_w, 0.064, 2.30), "breaker_grey", bevel=0.006))
-        # Upper & lower recessed stiffener panel frames
-        objs.append(H.box(f"SD_UpFrame_{side}", (xc, -0.056, 1.72), (leaf_w - 0.22, 0.014, 0.78), "steel_dark", bevel=0.004))
-        objs.append(H.box(f"SD_UpInset_{side}", (xc, -0.052, 1.72), (leaf_w - 0.28, 0.016, 0.70), "breaker_grey", bevel=0.003))
-        # Stamped ventilation louver grille in upper panel
-        for k in range(7):
-            lz = 1.46 + k * 0.075
-            objs.append(H.box(f"SD_Louver_{side}_{k}", (xc, -0.066, lz), (leaf_w - 0.36, 0.018, 0.026),
-                              "breaker_grey", bevel=0.002, rot=(math.radians(-26), 0, 0)))
-        # Lower diagonal yellow-black industrial caution hazard kickplate (Z = 0.08..0.38)!
-        objs.append(H.box(f"SD_HazardKick_{side}", (xc, -0.058, 0.23), (leaf_w - 0.05, 0.010, 0.30), "hazard_stripe", bevel=0.003))
-        # Brushed steel horizontal panic crash bar + dual mounting brackets (Z = 1.04)
-        objs.append(H.cyl(f"SD_CrashBar_{side}", (xc - leaf_w * 0.34, -0.115, 1.04), (xc + leaf_w * 0.34, -0.115, 1.04), 0.017, "satin_inox", seg=12))
+        objs.append(H.box(f"SD_Leaf_{side}", (xc, -0.022, 1.16), (leaf_w, 0.064, 2.30), "breaker_grey", bevel=0.0065, seg=2))
+        # Upper recessed stiffener panel frame + bolted corner gussets + 9 deep beveled ventilation louvers
+        objs.append(H.box(f"SD_UpFrame_{side}", (xc, -0.056, 1.72), (leaf_w - 0.20, 0.016, 0.80), "steel_dark", bevel=0.0045, seg=2))
+        objs.append(H.box(f"SD_UpInset_{side}", (xc, -0.052, 1.72), (leaf_w - 0.26, 0.016, 0.72), "breaker_grey", bevel=0.003))
+        objs.append(H.box(f"SD_LouverBack_{side}", (xc, -0.059, 1.72), (leaf_w - 0.34, 0.006, 0.62), "plastic_black", bevel=0.0))
+        for k in range(9):
+            lz = 1.44 + k * 0.068
+            objs.append(H.box(f"SD_Louver_{side}_{k}", (xc, -0.068, lz), (leaf_w - 0.35, 0.022, 0.024),
+                              "breaker_grey", bevel=0.0025, seg=2, rot=(math.radians(-28), 0, 0)))
+        # Lower diagonal yellow-black industrial caution kickplate w/ 6 perimeter steel rivets
+        objs.append(H.box(f"SD_HazardKick_{side}", (xc, -0.058, 0.23), (leaf_w - 0.05, 0.011, 0.31), "hazard_stripe", bevel=0.0035, seg=2))
+        for rx_off in (-leaf_w * 0.44, 0.0, leaf_w * 0.44):
+            for rz in (0.10, 0.36):
+                objs.append(H.cyl(f"SD_KickRivet_{side}_{rx_off:+.2f}_{rz:.2f}", (xc + rx_off, -0.066, rz), (xc + rx_off, -0.061, rz), 0.0048, "satin_inox", seg=10))
+        # Brushed steel horizontal panic crash bar + sculpted end actuator housings + pivot arms + bolts
+        objs.append(H.cyl(f"SD_CrashBar_{side}", (xc - leaf_w * 0.34, -0.118, 1.04), (xc + leaf_w * 0.34, -0.118, 1.04), 0.0175, "satin_inox", seg=22, bevel=0.002))
         for bx in (-leaf_w * 0.34, leaf_w * 0.34):
-            objs.append(H.box(f"SD_BarMount_{side}_{bx:+.2f}", (xc + bx, -0.082, 1.04), (0.048, 0.068, 0.072), "steel_dark", bevel=0.004))
-        # 3 heavy welded steel barrel hinges along outer jamb
+            objs.append(H.box(f"SD_BarBase_{side}_{bx:+.2f}", (xc + bx, -0.064, 1.04), (0.068, 0.022, 0.115), "steel_dark", bevel=0.004, seg=2))
+            objs.append(H.box(f"SD_BarArm_{side}_{bx:+.2f}", (xc + bx, -0.092, 1.04), (0.044, 0.064, 0.068), "steel_dark", bevel=0.004, seg=2))
+            objs.append(H.cyl(f"SD_BarPivot_{side}_{bx:+.2f}", (xc + bx, -0.098, 1.002), (xc + bx, -0.098, 1.078), 0.006, "satin_inox", seg=12))
+            for bdz in (-0.042, 0.042):
+                objs.append(H.cyl(f"SD_BarBolt_{side}_{bx:+.2f}_{bdz:+.3f}", (xc + bx, -0.078, 1.04 + bdz), (xc + bx, -0.072, 1.04 + bdz), 0.0048, "satin_inox", seg=6))
+        # AAA 5-Knuckle Heavy Industrial Mortise Pin Hinges w/ bolted leaf plates & removable top/bottom cap pins!
         hx = side * (leaf_w + 0.008)
         for hz in (0.34, 1.18, 2.02):
-            objs.append(H.cyl(f"SD_Hinge_{side}_{hz:.2f}", (hx, -0.068, hz - 0.065), (hx, -0.068, hz + 0.065), 0.016, "steel_dark", seg=12))
+            for ki in range(5):
+                kz = hz - 0.056 + ki * 0.023
+                objs.append(H.cyl(f"SD_Knuckle_{side}_{hz:.2f}_{ki}", (hx, -0.074, kz), (hx, -0.074, kz + 0.021), 0.0135, "steel_dark", seg=22, bevel=0.0012))
+                lx = hx + side * (0.036 if ki % 2 == 0 else -0.032)
+                ly = -0.066 if ki % 2 == 0 else -0.056
+                objs.append(H.box(f"SD_HingeLeaf_{side}_{hz:.2f}_{ki}", (lx, ly, kz + 0.0105), (0.064, 0.012, 0.020), "steel_dark", bevel=0.0018))
+                if ki != 2:
+                    objs.append(H.cyl(f"SD_HingeBolt_{side}_{hz:.2f}_{ki}", (lx, ly - 0.011, kz + 0.0105), (lx, ly - 0.005, kz + 0.0105), 0.0048, "satin_inox", seg=6, bevel=0.0006))
+            objs.append(H.cyl(f"SD_HingePin_{side}_{hz:.2f}", (hx, -0.074, hz - 0.066), (hx, -0.074, hz + 0.068), 0.0068, "satin_inox", seg=16, bevel=0.0015))
+            for pz in (hz - 0.066, hz + 0.068):
+                objs.append(H.sphere(f"SD_PinTip_{side}_{hz:.2f}_{pz:.2f}", (hx, -0.074, pz), (0.019, 0.019, 0.014), "satin_inox", seg=14, rings=8))
 
-    # Heavy center padlock hasp & brass institutional padlock (visually reinforces B1 service gate!)
-    objs.append(H.box("SD_HaspPlate", (0.0, -0.082, 1.18), (0.14, 0.014, 0.064), "steel_dark", bevel=0.003))
-    objs.append(H.box("SD_Padlock", (0.0, -0.105, 1.14), (0.058, 0.028, 0.072), "brass", bevel=0.005))
+    # Heavy bolted center padlock hasp + staple loop + sculpted brass padlock body w/ curved hardened steel shackle & keyhole!
+    objs.append(H.box("SD_HaspPlate", (0.0, -0.084, 1.20), (0.165, 0.014, 0.072), "steel_dark", bevel=0.0035, seg=2))
+    for rx in (-0.065, 0.065):
+        for rz in (1.178, 1.222):
+            objs.append(H.cyl(f"SD_HaspBolt_{rx:+.3f}_{rz:.3f}", (rx, -0.095, rz), (rx, -0.089, rz), 0.0048, "satin_inox", seg=6))
+    objs.append(H.pipe("SD_StapleLoop", [(0.0, -0.088, 1.212), (0.0, -0.118, 1.212), (0.0, -0.118, 1.188), (0.0, -0.088, 1.188)], 0.006, "steel_dark", res=5))
+    objs.append(H.pipe("SD_PadlockShackle", [
+        (-0.019, -0.108, 1.168), (-0.019, -0.108, 1.214), (-0.012, -0.108, 1.228),
+        (0.0, -0.108, 1.232), (0.012, -0.108, 1.228), (0.019, -0.108, 1.214), (0.019, -0.108, 1.168)
+    ], 0.0062, "satin_inox", res=6))
+    objs.append(H.box("SD_PadlockBody", (0.0, -0.108, 1.132), (0.062, 0.030, 0.074), "brass", bevel=0.006, seg=3))
+    objs.append(H.cyl("SD_PadlockKeyCyl", (0.0, -0.108, 1.092), (0.0, -0.108, 1.098), 0.009, "steel_dark", seg=14))
     return objs
 
 
@@ -305,23 +351,57 @@ def build_loc04_exam_lamp():
 # --------------------------------------------------------------------------------------
 
 def build_loc04_xray_viewer():
+    k_ad = AD.Kit("hero")
     body = []
     screen = []
     w, h, d = 0.86, 0.58, 0.11
 
-    # Brushed stainless/cream-enameled sheet-metal viewer box + chamfered perimeter bezel
-    body.append(H.box("XRayCase", (0.0, -d * 0.5, 0.0), (w, d, h), "cab_cream_mint", bevel=0.006))
-    body.append(H.box("XRayBezelTop", (0.0, -d - 0.008, h * 0.5 - 0.025), (w + 0.016, 0.022, 0.050), "satin_inox", bevel=0.004))
-    body.append(H.box("XRayBezelBot", (0.0, -d - 0.008, -h * 0.5 + 0.032), (w + 0.016, 0.022, 0.064), "satin_inox", bevel=0.004))
+    # Wall rubber gasket + brushed stainless/cream-enameled sheet-metal viewer box + mitered stepped bezel
+    body.append(H.box("XRayWallGasket", (0.0, -0.002, 0.0), (w + 0.012, 0.004, h + 0.012), "rubber", bevel=0.001, seg=1))
+    body.append(H.box("XRayCase", (0.0, -d * 0.5, 0.0), (w, d, h), "cab_cream_mint", bevel=0.008, seg=2))
+    AD.rect_ring(k_ad, body, "XRayBezel", 0.0, -d - 0.010, 0.0, w + 0.020, h + 0.020, 0.044, 0.024,
+                 "satin_inox", bevel=0.005, seg=2, side="Y")
+    body.append(H.box("XRayControlStrip", (0.0, -d - 0.012, -h * 0.5 + 0.032), (w - 0.06, 0.022, 0.064), "satin_inox", bevel=0.004, seg=2))
+    # 8 perimeter stainless bezel screws + 4 corner wall mounting cleats
     for sx in (-1, 1):
-        body.append(H.box(f"XRayBezelSide_{sx}", (sx * (w * 0.5 - 0.018), -d - 0.008, 0.0), (0.038, 0.022, h), "satin_inox", bevel=0.004))
-    # Top spring-loaded chrome film retention bar + bottom small ledge + rocker switch & dimmer knob
-    body.append(H.cyl("FilmClipBar", (-w * 0.44, -d - 0.022, h * 0.5 - 0.044), (w * 0.44, -d - 0.022, h * 0.5 - 0.044), 0.008, "satin_inox", seg=10))
-    body.append(H.box("BottomLedge", (0.0, -d - 0.024, -h * 0.5 + 0.055), (w - 0.06, 0.032, 0.012), "satin_inox", bevel=0.002))
-    body.append(H.box("PowerSwitch", (-0.34, -d - 0.022, -h * 0.5 + 0.028), (0.024, 0.016, 0.032), "pccc_red", bevel=0.003))
-    body.append(H.cyl("DimmerKnob", (-0.26, -d - 0.014, -h * 0.5 + 0.028), (-0.26, -d - 0.036, -h * 0.5 + 0.028), 0.015, "plastic_black", seg=14))
-    # Hanging black power cord dropping cleanly down from bottom left
-    body.append(H.pipe("PowerCord", [(-0.36, -0.04, -h * 0.5), (-0.38, -0.02, -h * 0.5 - 0.22), (-0.34, -0.015, -h * 0.5 - 0.52)], 0.006, "rubber", res=3))
+        for sz in (-1, 1):
+            AD.screw(k_ad, body, f"XRayBezScr_{sx:+d}_{sz:+d}",
+                     (sx * (w * 0.5 - 0.016), -d - 0.022, sz * (h * 0.5 - 0.016)), (0, -1, 0),
+                     mat="steel_dark", r=0.0048, h=0.002, seg=8)
+            body.append(H.box(f"XRayWallCleat_{sx:+d}_{sz:+d}", (sx * (w * 0.5 + 0.018), -0.010, sz * (h * 0.5 - 0.07)),
+                              (0.036, 0.014, 0.056), "satin_inox", bevel=0.003))
+            AD.screw(k_ad, body, f"XRayCleatScr_{sx:+d}_{sz:+d}",
+                     (sx * (w * 0.5 + 0.022), -0.018, sz * (h * 0.5 - 0.07)), (0, -1, 0),
+                     mat="steel_dark", r=0.0045, h=0.002, seg=8)
+    # Center dual-bay divider trim + top spring-loaded roller film-retention bar w/ 6 roller clips!
+    body.append(H.box("XRayCenterMullion", (0.0, -d - 0.012, 0.006), (0.016, 0.016, h - 0.096), "satin_inox", bevel=0.003, seg=2))
+    body.append(H.cyl("FilmClipBar", (-w * 0.44, -d - 0.024, h * 0.5 - 0.044), (w * 0.44, -d - 0.024, h * 0.5 - 0.044), 0.009, "satin_inox", seg=16))
+    for fx in (-0.34, -0.20, -0.06, 0.06, 0.20, 0.34):
+        body.append(H.cyl(f"FilmRoller_{fx:+.2f}", (fx - 0.018, -d - 0.024, h * 0.5 - 0.044),
+                          (fx + 0.018, -d - 0.024, h * 0.5 - 0.044), 0.013, "rubber", seg=14, bevel=0.002))
+        body.append(H.box(f"FilmClipSpring_{fx:+.2f}", (fx, -d - 0.018, h * 0.5 - 0.032), (0.014, 0.014, 0.022), "satin_inox", bevel=0.002))
+    body.append(H.box("BottomLedge", (0.0, -d - 0.026, -h * 0.5 + 0.056), (w - 0.05, 0.036, 0.014), "satin_inox", bevel=0.003, seg=2))
+    # Dual bay power rockers, pilot indicator lamps, knurled dimmer & cooling louvers on both side cheeks!
+    for swx in (-0.34, 0.06):
+        body.append(H.box(f"PowerBezel_{swx:+.2f}", (swx, -d - 0.024, -h * 0.5 + 0.028), (0.034, 0.010, 0.042), "plastic_black", bevel=0.002))
+        body.append(H.box(f"PowerSwitch_{swx:+.2f}", (swx, -d - 0.028, -h * 0.5 + 0.028), (0.022, 0.016, 0.030), "pccc_red", bevel=0.003, rot=(0.18, 0, 0)))
+    body.append(H.cyl("PowerLedBezel", (-0.295, -d - 0.022, -h * 0.5 + 0.028), (-0.295, -d - 0.028, -h * 0.5 + 0.028), 0.0085, "satin_inox", seg=12))
+    body.append(H.cyl("PowerLed", (-0.295, -d - 0.027, -h * 0.5 + 0.028), (-0.295, -d - 0.033, -h * 0.5 + 0.028), 0.006, "oxygen_green", seg=12))
+    AD.knurled_collar(k_ad, body, "DimmerKnob", (-0.24, -d - 0.018, -h * 0.5 + 0.028), (-0.24, -d - 0.040, -h * 0.5 + 0.028), 0.016,
+                      "plastic_black", seg=16, ribs=12)
+    body.append(H.cyl("DimmerCap", (-0.24, -d - 0.038, -h * 0.5 + 0.028), (-0.24, -d - 0.043, -h * 0.5 + 0.028), 0.011, "satin_inox", seg=14))
+    AD.label_plate(k_ad, body, "XRayRatingPlate", (0.28, -d - 0.024, -h * 0.5 + 0.028), (0.12, 0.032), mat="paper",
+                   normal=(0, -1, 0), thickness=0.0018, rivets=True, rivet_mat="steel_dark")
+    for sx in (-w * 0.5 - 0.003, w * 0.5 + 0.003):
+        for kz in range(7):
+            body.append(H.box(f"XRaySideVent_{sx:+.3f}_{kz}", (sx, -d * 0.5, -0.14 + kz * 0.045),
+                              (0.008, 0.062, 0.012), "steel_dark", bevel=0.001))
+    # Strain-relief gland + hanging black power cord dropping cleanly down from bottom left
+    body.append(H.cyl("PowerGland", (-0.36, -0.04, -h * 0.5 + 0.004), (-0.36, -0.04, -h * 0.5 - 0.028), 0.012, "plastic_black", seg=12))
+    body.append(H.pipe("PowerCord", [
+        (-0.36, -0.04, -h * 0.5 - 0.022), (-0.38, -0.02, -h * 0.5 - 0.22),
+        (-0.36, -0.015, -h * 0.5 - 0.38), (-0.34, -0.015, -h * 0.5 - 0.52)
+    ], 0.0065, "rubber", res=5))
 
     # Crisp 0..1 planar-UV backlit radiograph face (passthrough material XRayFilmMat mapped in Unity!)
     screen.append(_passthrough_screen_quad("XRayAcrylicFace", (0.0, -d - 0.005, 0.006), (w - 0.08, h - 0.115),
@@ -510,18 +590,94 @@ def build_instrument_trolley_hero():
 
 
 def build_wall_gas_manifold_hero():
+    k = AD.Kit("hero")
     body = []
     glass = []
-    body.append(H.box("HeadwallStrip", (0, -0.045, 0), (1.42, 0.09, 0.24), "cab_cream_mint", bevel=0.008))
-    body.append(H.box("HeadwallTrimTop", (0, -0.050, 0.122), (1.44, 0.10, 0.018), "satin_inox", bevel=0.003))
-    body.append(H.box("HeadwallTrimBot", (0, -0.050, -0.122), (1.44, 0.10, 0.018), "satin_inox", bevel=0.003))
-    for ox, mat in ((-0.44, "oxygen_green"), (-0.14, "hazard_stripe"), (0.22, "monitor_ivory"), (0.48, "monitor_ivory")):
-        body.append(H.box(f"OutletBox_{ox:+.2f}", (ox, -0.092, 0), (0.135, 0.042, 0.135), mat, bevel=0.005))
-        body.append(H.cyl(f"OutletPort_{ox:+.2f}", (ox, -0.102, 0), (ox, -0.132, 0), 0.022, "satin_inox", seg=14))
-    glass.append(H.cyl("Flowmeter", (-0.44, -0.142, -0.10), (-0.44, -0.142, 0.085), 0.014, "Glass", seg=12))
-    glass.append(H.cyl("SuctionJar", (-0.14, -0.125, -0.37), (-0.14, -0.125, -0.14), 0.058, "SalineFluid", seg=18))
-    body.append(H.cyl("SuctionLid", (-0.14, -0.125, -0.14), (-0.14, -0.125, -0.112), 0.062, "plastic_black", seg=16))
-    body.append(H.pipe("SuctionTube", [(-0.14, -0.125, -0.11), (-0.01, -0.145, -0.05), (0.05, -0.135, -0.22), (-0.06, -0.135, -0.35)], 0.006, "monitor_ivory", res=3))
+    # wall gasket + extruded headwall trunking with shadow reveals
+    body.append(k.box("HeadwallGasket", (0, -0.002, 0), (1.38, 0.004, 0.222), "rubber", bevel=0.0015, seg=1))
+    body.append(k.box("HeadwallStrip", (0, -0.045, 0), (1.42, 0.09, 0.24), "cab_cream_mint", bevel=0.008, seg=2))
+    for rz in (-0.074, 0.074):
+        AD.joint_reveal(k, body, f"HeadwallGroove_{rz:+.3f}", (-0.70, -0.092, rz), (0.70, -0.092, rz),
+                        width=0.005, depth=0.003, mat="plastic_black", normal=(0, -1, 0))
+    # satin stainless bumper rails with end caps and countersunk fasteners
+    for s, rz in ((1, 0.122), (-1, -0.122)):
+        body.append(k.box(f"HeadwallTrim_{s:+d}", (0, -0.050, rz), (1.44, 0.104, 0.018), "satin_inox", bevel=0.004, seg=2))
+        body.append(k.box(f"HeadwallTrimStep_{s:+d}", (0, -0.056, rz + s * 0.013), (1.42, 0.090, 0.010),
+                          "satin_inox", bevel=0.002, seg=1))
+        for ex in (-0.715, 0.715):
+            body.append(k.box(f"HeadwallTrimCap_{s:+d}_{ex:+.2f}", (ex, -0.050, rz), (0.026, 0.108, 0.026),
+                              "satin_inox", bevel=0.004, seg=1))
+            AD.screw(k, body, f"HeadwallTrimScr_{s:+d}_{ex:+.2f}", (ex, -0.104, rz), (0, -1, 0),
+                     mat="steel_dark", r=0.0045, h=0.0015, slot_mat="plastic_black", seg=8)
+    # gas outlet stations: stepped bezel, quick-connect port, color-coded ring, label
+    stations = (
+        (-0.44, "oxygen_green", "oxygen_green"),
+        (-0.14, "hazard_stripe", "hazard_stripe"),
+        (0.24, "enamel_blue", "enamel_blue"),
+        (0.50, "monitor_ivory", "plastic_ivory"),
+    )
+    for ox, mat, ringmat in stations:
+        body.append(k.box(f"OutletBox_{ox:+.2f}", (ox, -0.092, 0), (0.135, 0.042, 0.135), mat, bevel=0.006, seg=2))
+        AD.rect_ring(k, body, f"OutletBead_{ox:+.2f}", ox, -0.118, 0, 0.118, 0.118, 0.014, 0.010,
+                     "monitor_ivory", bevel=0.002, seg=1, side="Y")
+        body.append(k.cyl(f"OutletPort_{ox:+.2f}", (ox, -0.108, 0), (ox, -0.140, 0), 0.022, "satin_inox", seg=16))
+        AD._annulus(k, body, f"OutletRing_{ox:+.2f}", (ox, -0.141, 0), (0, -1, 0), 0.027, 0.016, 0.005,
+                    ringmat, seg=18)
+        body.append(k.cyl(f"OutletBore_{ox:+.2f}", (ox, -0.140, 0), (ox, -0.145, 0), 0.015, "plastic_black", seg=14))
+        for pin in (-0.007, 0.007):
+            body.append(k.cyl(f"OutletPin_{ox:+.2f}_{pin:+.3f}", (ox + pin, -0.144, 0), (ox + pin, -0.149, 0),
+                              0.0028, "brass", seg=8))
+        for sx in (-1, 1):
+            for sz in (-1, 1):
+                AD.screw(k, body, f"OutletScr_{ox:+.2f}_{sx:+d}{sz:+d}",
+                         (ox + sx * 0.052, -0.114, sz * 0.052), (0, -1, 0), mat="steel_dark",
+                         r=0.004, h=0.0014, slot_mat="plastic_black", seg=8)
+        AD.label_plate(k, body, f"OutletLabel_{ox:+.2f}", (ox, -0.1138, -0.078), (0.092, 0.018),
+                       mat="plastic_ivory", normal=(0, -1, 0), thickness=0.0012, rivets=False)
+    # oxygen flowmeter: glass tube, scale backing, control knob, outlet nipple
+    body.append(k.box("FlowScaleBack", (-0.44, -0.128, -0.008), (0.036, 0.016, 0.196), "satin_inox", bevel=0.004, seg=1))
+    for gi in range(5):
+        body.append(k.box(f"FlowScaleTick_{gi}", (-0.4585, -0.137, -0.086 + gi * 0.038), (0.005, 0.002, 0.0018),
+                          "plastic_black", bevel=0.0, seg=1))
+    glass.append(k.cyl("Flowmeter", (-0.44, -0.146, -0.100), (-0.44, -0.146, 0.090), 0.014, "Glass", seg=16))
+    body.append(k.cyl("FlowBase", (-0.44, -0.146, -0.122), (-0.44, -0.146, -0.098), 0.020, "satin_inox", seg=14))
+    body.append(k.cyl("FlowTop", (-0.44, -0.146, 0.088), (-0.44, -0.146, 0.116), 0.020, "satin_inox", seg=14))
+    AD.knurled_collar(k, body, "FlowKnob", (-0.44, -0.146, 0.120), (-0.44, -0.146, 0.142), 0.017,
+                      "oxygen_green", seg=14, ribs=10)
+    body.append(k.cyl("FlowNipple", (-0.44, -0.158, -0.060), (-0.44, -0.172, -0.060), 0.006, "brass", seg=10))
+    # vacuum regulator: gauge dial, control knob, jar yoke, lid wing nuts, overflow trap
+    body.append(k.cyl("VacGaugeBody", (-0.14, -0.122, 0.048), (-0.14, -0.146, 0.048), 0.032, "satin_inox", seg=20))
+    body.append(k.cyl("VacGaugeFace", (-0.14, -0.146, 0.048), (-0.14, -0.149, 0.048), 0.026, "plastic_ivory", seg=18))
+    body.append(k.box("VacGaugeNeedle", (-0.14, -0.1505, 0.052), (0.003, 0.0012, 0.022), "pccc_red", bevel=0.0,
+                      seg=1, rot=(0, math.radians(30), 0)))
+    body.append(k.cyl("VacGaugeHub", (-0.14, -0.149, 0.048), (-0.14, -0.153, 0.048), 0.005, "steel_dark", seg=10))
+    AD.knurled_collar(k, body, "VacRegKnob", (-0.14, -0.145, -0.026), (-0.14, -0.168, -0.026), 0.018,
+                      "hazard_stripe", seg=14, ribs=12)
+    body.append(k.box("VacJarBracket", (-0.14, -0.095, -0.140), (0.150, 0.070, 0.022), "satin_inox", bevel=0.004, seg=1))
+    body.append(k.box("VacJarYoke", (-0.14, -0.132, -0.225), (0.132, 0.012, 0.022), "satin_inox", bevel=0.003, seg=1))
+    for sx in (-0.062, 0.062):
+        body.append(k.box(f"VacJarStrap_{sx:+.2f}", (-0.14 + sx, -0.095, -0.215), (0.010, 0.060, 0.155),
+                          "satin_inox", bevel=0.003, seg=1))
+    glass.append(k.cyl("SuctionJar", (-0.14, -0.125, -0.390), (-0.14, -0.125, -0.145), 0.058, "SalineFluid", seg=22))
+    glass.append(k.cyl("SuctionJarNeck", (-0.14, -0.125, -0.145), (-0.14, -0.125, -0.128), 0.036, "SalineFluid", seg=18))
+    body.append(k.cyl("SuctionLid", (-0.14, -0.125, -0.150), (-0.14, -0.125, -0.112), 0.062, "plastic_black", seg=20))
+    body.append(k.cyl("SuctionLidStep", (-0.14, -0.125, -0.112), (-0.14, -0.125, -0.100), 0.044, "plastic_black", seg=18))
+    for sx in (-0.040, 0.040):
+        body.append(k.cyl(f"SuctionWingNut_{sx:+.3f}", (-0.14 + sx, -0.125, -0.110), (-0.14 + sx, -0.125, -0.094),
+                          0.011, "brass", seg=8, bevel=0.002))
+    body.append(k.cyl("SuctionElbow", (-0.14, -0.125, -0.100), (-0.14, -0.125, -0.060), 0.014, "satin_inox", seg=12))
+    body.append(k.box("SuctionHanger", (0.10, -0.100, -0.080), (0.020, 0.056, 0.064), "satin_inox", bevel=0.003, seg=1))
+    body.append(H.pipe("SuctionTube", [(-0.14, -0.125, -0.062), (-0.03, -0.160, -0.030), (0.06, -0.155, -0.105),
+                                       (0.10, -0.130, -0.085), (0.10, -0.125, -0.060)], 0.006, "monitor_ivory", res=3))
+    # electrical socket station detail (rightmost ivory box)
+    body.append(k.box("ElecSwitch", (0.50, -0.117, 0), (0.036, 0.010, 0.052), "plastic_ivory", bevel=0.003, seg=1))
+    body.append(k.box("ElecSwitchRocker", (0.50, -0.123, 0.002), (0.022, 0.008, 0.034), "plastic_ivory", bevel=0.002,
+                      seg=1, rot=(0.10, 0, 0)))
+    # top conduit drop with compression fitting and saddle clamps
+    body.append(k.cyl("HeadwallConduit", (0.62, -0.045, 0.125), (0.62, -0.045, 0.360), 0.014, "galv_conduit", seg=14))
+    body.append(k.cyl("HeadwallConduitGland", (0.62, -0.045, 0.122), (0.62, -0.045, 0.158), 0.020, "satin_inox", seg=14))
+    body.append(k.cyl("HeadwallConduitCoupler", (0.62, -0.045, 0.270), (0.62, -0.045, 0.302), 0.019, "steel_dark", seg=6))
+    body.append(k.box("HeadwallConduitSaddle", (0.62, -0.020, 0.320), (0.052, 0.040, 0.018), "satin_inox", bevel=0.003, seg=1))
     return {"ManifoldBody": body, "ManifoldGlass": glass}
 
 
@@ -531,23 +687,69 @@ def build_wall_gas_manifold_hero():
 # --------------------------------------------------------------------------------------
 
 def build_loc02_info_cabinet():
+    k = AD.Kit("hero")
     body = []
     glass = []
     w, h = 1.24, 1.18
-    # Molded varnished Vietnamese ironwood display case + projecting glass door frame + brass hardware
-    body.append(H.box("CabCaseBack", (-0.018, 0.0, 0.0), (0.036, w - 0.02, h - 0.02), "wood", bevel=0.004, grain="Y"))
-    body.append(H.box("CabFrameTop", (-0.044, 0.0, h * 0.5 - 0.030), (0.068, w + 0.04, 0.060), "wood_light", bevel=0.006, grain="Y"))
-    body.append(H.box("CabFrameBot", (-0.044, 0.0, -h * 0.5 + 0.030), (0.068, w + 0.04, 0.060), "wood_light", bevel=0.006, grain="Y"))
-    for sy in (-1, 1):
-        body.append(H.box(f"CabFrameSide_{sy}", (-0.044, sy * (w * 0.5 - 0.030), 0.0), (0.066, 0.060, h - 0.12), "wood_light", bevel=0.006, grain="Z"))
+    # wall gasket + varnished ironwood display case
+    body.append(k.box("CabWallGasket", (-0.002, 0.0, 0.0), (0.004, w + 0.02, h + 0.02), "rubber", bevel=0.0015, seg=1))
+    body.append(k.box("CabCaseBack", (-0.018, 0.0, 0.0), (0.036, w - 0.02, h - 0.02), "wood", bevel=0.004, seg=2))
+    # layered outer case frame + raised glazed-door bead frame (facing -X)
+    AD.rect_ring(k, body, "CabFrame", -0.040, 0.0, 0.0, w + 0.04, h + 0.04, 0.060, 0.070,
+                 "wood_light", bevel=0.006, seg=2, side="X")
+    AD.rect_ring(k, body, "CabDoorSight", -0.074, 0.0, 0.0, w - 0.060, h - 0.060, 0.026, 0.014,
+                 "wood_light", bevel=0.003, seg=1, side="X")
+    AD.rect_ring(k, body, "CabGlassGasket", -0.069, 0.0, 0.0, w - 0.104, h - 0.104, 0.010, 0.006,
+                 "rubber", bevel=0.001, seg=1, side="X")
     # Crisp printed hospital directory sheet inside cabinet facing -X (axis='X', facing=-1 -> flip_u=True!)
     body.append(H.print_quad("DirectorySheet", (-0.042, 0.0, 0.0), (w - 0.12, h - 0.12),
                              axis="X", kind="print:loc02_directory", uv_rect=(0.0, 0.0, 1.0, 1.0), facing=-1, flip_u=True))
-    # Protective glass door pane + brass hinges & lock
+    # Protective glass door pane
     glass.append(H.box("CabGlassPane", (-0.066, 0.0, 0.0), (0.008, w - 0.11, h - 0.11), "Glass", bevel=0.0))
+    # stepped crown cornice with dentil course and top bead
+    body.append(k.box("CabCrownBase", (-0.040, 0.0, h * 0.5 + 0.002), (0.086, w + 0.065, 0.022), "wood_light", bevel=0.005, seg=1))
+    body.append(k.box("CabCrownCap", (-0.044, 0.0, h * 0.5 + 0.020), (0.100, w + 0.095, 0.020), "wood_light", bevel=0.006, seg=2))
+    n_dent = 21
+    span = w - 0.04
+    for di in range(n_dent):
+        dy = -span * 0.5 + span * di / (n_dent - 1)
+        body.append(k.box(f"CabDentil_{di:02d}", (-0.081, dy, h * 0.5 - 0.004), (0.016, 0.030, 0.020),
+                          "wood_light", bevel=0.002, seg=1))
+    # bottom plinth rail with stepped sill and bracket blocks
+    body.append(k.box("CabSill", (-0.042, 0.0, -h * 0.5 - 0.006), (0.092, w + 0.070, 0.026), "wood_light", bevel=0.005, seg=2))
+    body.append(k.box("CabSillStep", (-0.046, 0.0, -h * 0.5 - 0.022), (0.076, w + 0.040, 0.014), "wood_light", bevel=0.004, seg=1))
+    for sy in (-1, 1):
+        body.append(k.box(f"CabSillBlock_{sy:+d}", (-0.044, sy * (w * 0.5 - 0.105), -h * 0.5 - 0.036),
+                          (0.070, 0.070, 0.022), "wood_light", bevel=0.004, seg=1))
+    # brass corner plates with slotted screws
+    for sy in (-1, 1):
+        for sz in (-1, 1):
+            cy, cz = sy * (w * 0.5 - 0.010), sz * (h * 0.5 - 0.010)
+            body.append(k.box(f"CabCorner_{sy:+d}{sz:+d}", (-0.078, cy, cz), (0.012, 0.048, 0.048),
+                              "brass", bevel=0.003, seg=1))
+            AD.screw(k, body, f"CabCornerScr_{sy:+d}{sz:+d}", (-0.084, cy, cz), (-1, 0, 0),
+                     mat="satin_inox", r=0.0055, h=0.0018, slot_mat="plastic_black", seg=8)
+    # brass title plate on lower rail
+    AD.label_plate(k, body, "CabTitlePlate", (-0.0762, 0.0, -h * 0.5 + 0.030), (0.30, 0.024),
+                   mat="brass", normal=(-1, 0, 0), thickness=0.002, rivets=True, rivet_mat="satin_inox")
+    # brass barrel hinges on +Y door stile
     for hz in (-0.34, 0.34):
-        body.append(H.cyl(f"CabHinge_{hz:+.2f}", (-0.076, w * 0.5 - 0.004, hz - 0.025), (-0.076, w * 0.5 - 0.004, hz + 0.025), 0.006, "brass", seg=10))
-    body.append(H.cyl("CabLock", (-0.072, -w * 0.5 + 0.030, 0.0), (-0.084, -w * 0.5 + 0.030, 0.0), 0.010, "brass", seg=14))
+        AD.hinge(k, body, f"CabHinge_{hz:+.2f}", (-0.082, w * 0.5 - 0.042, hz), axis="Z", length=0.085,
+                 leaf_dir=(0, 1, 0), knuckle_r=0.008, leaf_w=0.026, leaf_t=0.004, mat="brass",
+                 pin_mat="satin_inox", knuckles=3, face_dir=(-1, 0, 0))
+    # brass cam lock with escutcheon, barrel and keyhole on -Y stile
+    ly = -w * 0.5 + 0.030
+    body.append(k.box("CabLockPlate", (-0.078, ly, 0.0), (0.010, 0.044, 0.088), "brass", bevel=0.004, seg=1))
+    AD.screw(k, body, "CabLockScrT", (-0.0835, ly, 0.030), (-1, 0, 0), mat="satin_inox", r=0.004, h=0.0014,
+             slot_mat="plastic_black", seg=8)
+    AD.screw(k, body, "CabLockScrB", (-0.0835, ly, -0.030), (-1, 0, 0), mat="satin_inox", r=0.004, h=0.0014,
+             slot_mat="plastic_black", seg=8)
+    body.append(k.cyl("CabLockBarrel", (-0.080, ly, 0.0), (-0.092, ly, 0.0), 0.013, "brass", seg=16))
+    body.append(k.cyl("CabLockFace", (-0.092, ly, 0.0), (-0.0945, ly, 0.0), 0.010, "satin_inox", seg=14))
+    body.append(k.box("CabKeySlot", (-0.0955, ly, -0.001), (0.0015, 0.004, 0.015), "plastic_black", bevel=0.0, seg=1))
+    body.append(k.box("CabCamBar", (-0.086, ly + 0.022, 0.020), (0.006, 0.032, 0.008), "brass", bevel=0.002, seg=1))
+    # inner backing felt/backing board shadow strip behind print
+    body.append(k.box("CabBackingStripe", (-0.039, 0.0, 0.0), (0.004, w - 0.14, h - 0.14), "paper", bevel=0.0, seg=1))
     return {"CabBody": body, "CabGlass": glass}
 
 
@@ -596,14 +798,14 @@ def main():
     )
     H.export_hero_asset(
         "CTCC_LOC04_ExamLamp", build_loc04_exam_lamp,
-        atlas_specs={"LOC04_ExamLamp": {"res": 1024, "bake_r": True, "parts": ["LampBody"]}},
-        make_lods=True, separate_parts=False, render=False, ao_samples=12,
+        atlas_specs={"LOC04_ExamLamp": {"res": 2048, "bake_r": True, "parts": ["LampBody"]}},
+        make_lods=True, separate_parts=False, render=False, ao_samples=10,
         passthrough_kinds=("WarmGlow",),
     )
     H.export_hero_asset(
         "CTCC_LOC04_XRayViewer", build_loc04_xray_viewer,
-        atlas_specs={"LOC04_XRayViewer": {"res": 1024, "bake_r": True, "parts": ["ViewerBody"]}},
-        make_lods=False, separate_parts=False, render=False, ao_samples=12,
+        atlas_specs={"LOC04_XRayViewer": {"res": 2048, "bake_r": True, "parts": ["ViewerBody"]}},
+        make_lods=False, separate_parts=False, render=False, ao_samples=10,
         passthrough_kinds=("XRayFilmMat",),
     )
     H.export_hero_asset(
@@ -614,8 +816,8 @@ def main():
     )
     H.export_hero_asset(
         "CTCC_ENV_StairwellBarrier", build_stairwell_barrier_hero,
-        atlas_specs={"LOC04_Barrier": {"res": 1024, "bake_r": True, "parts": None}},
-        make_lods=True, separate_parts=False, render=False, ao_samples=12,
+        atlas_specs={"LOC04_Barrier": {"res": 2048, "bake_r": True, "parts": None}},
+        make_lods=True, separate_parts=False, render=False, ao_samples=10,
     )
     H.export_hero_asset(
         "CTCC_PROP_EmergencyStretcher", build_emergency_stretcher_hero,
@@ -624,20 +826,20 @@ def main():
     )
     H.export_hero_asset(
         "CTCC_PROP_OxygenCylinderCart", build_oxygen_cylinder_cart_hero,
-        atlas_specs={"LOC04_O2Cart": {"res": 1024, "bake_r": True, "parts": ["O2Body"]}},
-        make_lods=True, separate_parts=False, render=False, ao_samples=12,
+        atlas_specs={"LOC04_O2Cart": {"res": 2048, "bake_r": True, "parts": ["O2Body"]}},
+        make_lods=True, separate_parts=False, render=False, ao_samples=10,
         passthrough_kinds=("SalineFluid",),
     )
     H.export_hero_asset(
         "CTCC_PROP_InstrumentTrolley", build_instrument_trolley_hero,
-        atlas_specs={"LOC04_Trolley": {"res": 1024, "bake_r": True, "parts": ["TrolleyBody"]}},
-        make_lods=True, separate_parts=False, render=False, ao_samples=12,
+        atlas_specs={"LOC04_Trolley": {"res": 2048, "bake_r": True, "parts": ["TrolleyBody"]}},
+        make_lods=True, separate_parts=False, render=False, ao_samples=10,
         passthrough_kinds=("Glass", "SalineFluid"),
     )
     H.export_hero_asset(
         "CTCC_PROP_WallGasManifold", build_wall_gas_manifold_hero,
-        atlas_specs={"LOC04_GasManifold": {"res": 1024, "bake_r": True, "parts": ["ManifoldBody"]}},
-        make_lods=False, separate_parts=False, render=False, ao_samples=12,
+        atlas_specs={"LOC04_GasManifold": {"res": 2048, "bake_r": True, "parts": ["ManifoldBody"]}},
+        make_lods=False, separate_parts=False, render=False, ao_samples=10,
         passthrough_kinds=("Glass", "SalineFluid"),
     )
     H.export_hero_asset(

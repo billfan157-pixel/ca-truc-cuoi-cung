@@ -19,6 +19,7 @@ Shader "CTCC/RainWindowGlass"
             Cull Off
 
             HLSLPROGRAM
+            #pragma target 3.5
             #pragma vertex Vert
             #pragma fragment Frag
             #pragma multi_compile_fragment _ _REFLECTION_PROBE_BLENDING
@@ -26,6 +27,8 @@ Shader "CTCC/RainWindowGlass"
             #pragma multi_compile _ _CLUSTER_LIGHT_LOOP
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
+            #include "ReflectionTrace.hlsl"
+            float _CtccGlassTrace;
 
             CBUFFER_START(UnityPerMaterial)
                 half4 _BaseColor;
@@ -123,6 +126,12 @@ Shader "CTCC/RainWindowGlass"
                 #else
                     half3 envRefl = GlossyEnvironmentReflection(reflDir, input.positionWS, lerp(0.08h, 0.32h, _GrimeAmount), 1.0h);
                 #endif
+
+                if (_CtccGlassTrace > .5 && distance(input.positionWS, _WorldSpaceCameraPos) < 9)
+                {
+                    half4 hit = TraceHospitalReflection(input.positionWS, dropN, viewDir, .9h - _GrimeAmount * .3h);
+                    envRefl = lerp(envRefl, hit.rgb, hit.a * .62h * (1 - _GrimeAmount * .5h));
+                }
 
                 // Subtle grime & moisture condensation around sash corners
                 float edgeX = abs(input.uv.x - 0.5) * 2.0;

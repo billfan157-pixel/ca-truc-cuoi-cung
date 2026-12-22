@@ -24,6 +24,7 @@ from mathutils import Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import common as C
+import aaa_detail_lib as AD
 
 
 def build_commuter_motorbike():
@@ -97,16 +98,37 @@ def build_commuter_motorbike():
 
 
 def build_terrazzo_bench():
-    """Classic Vietnamese public hospital courtyard terrazzo bench (ghế đá mài: 1.55m wide, curved concrete legs & back)."""
+    """Classic Vietnamese public hospital courtyard terrazzo bench (ghế đá mài: 1.55m wide, sculpted curved concrete
+    legs with stepped plinths, stainless carriage bolts, perimeter granite bevel trim & under-seat tie beam)."""
     objs = []
-    # Two curved sculptural cast-concrete legs
+    # Two curved sculptural cast-concrete legs with stepped plinths, arched side gussets & mortise cleats
     for sx in (-0.54, 0.54):
-        objs.append(C.make_box(f"BenchLegBase_{sx:.2f}", (sx, 0.0, 0.05), (0.10, 0.52, 0.10), "TerrazzoBench", bevel=0.012))
-        objs.append(C.make_box(f"BenchLegUpright_{sx:.2f}", (sx, 0.02, 0.24), (0.09, 0.40, 0.34), "TerrazzoBench", bevel=0.014))
-        objs.append(C.make_box(f"BenchBackSupport_{sx:.2f}", (sx, 0.22, 0.62), (0.085, 0.09, 0.48), "TerrazzoBench", bevel=0.012, rot=(math.radians(-14), 0, 0)))
-    # Smooth polished terrazzo seat slab & slightly reclined backrest slab
-    objs.append(C.make_box("BenchSeat", (0, -0.02, 0.43), (1.56, 0.44, 0.065), "TerrazzoBench", bevel=0.018, segments=3))
-    objs.append(C.make_box("BenchBack", (0, 0.23, 0.72), (1.56, 0.055, 0.34), "TerrazzoBench", bevel=0.016, segments=3, rot=(math.radians(-14), 0, 0)))
+        objs.append(C.make_box(f"BenchLegPad_{sx:.2f}", (sx, 0.0, 0.022), (0.135, 0.56, 0.044), "BaseTrim", bevel=0.008, segments=2))
+        objs.append(C.make_box(f"BenchLegBase_{sx:.2f}", (sx, 0.0, 0.068), (0.105, 0.52, 0.075), "TerrazzoBench", bevel=0.012, segments=2))
+        objs.append(C.make_box(f"BenchLegUpright_{sx:.2f}", (sx, 0.02, 0.24), (0.092, 0.40, 0.34), "TerrazzoBench", bevel=0.016, segments=3))
+        objs.append(C.make_box(f"BenchLegKneeF_{sx:.2f}", (sx, -0.175, 0.37), (0.084, 0.095, 0.085), "TerrazzoBench", bevel=0.012, segments=2, rot=(math.radians(28), 0, 0)))
+        objs.append(C.make_box(f"BenchLegKneeB_{sx:.2f}", (sx, 0.215, 0.37), (0.084, 0.095, 0.085), "TerrazzoBench", bevel=0.012, segments=2, rot=(math.radians(-28), 0, 0)))
+        objs.append(C.make_box(f"BenchBackSupport_{sx:.2f}", (sx, 0.23, 0.62), (0.086, 0.092, 0.48), "TerrazzoBench", bevel=0.014, segments=3, rot=(math.radians(-14), 0, 0)))
+        # Recessed decorative side oval boss & forged steel anchor brackets
+        objs.append(C.make_cylinder(f"LegMedallion_{sx:.2f}", (sx - 0.052, 0.02, 0.23), (sx + 0.052, 0.02, 0.23), 0.068, "BaseTrim", segments=18, bevel=0.006))
+        for sy in (-0.16, 0.16):
+            objs.append(C.make_box(f"SeatBracket_{sx:.2f}_{sy:+.2f}", (sx, sy, 0.392), (0.125, 0.055, 0.018), "MetalOld", bevel=0.002))
+            objs.append(C.make_cylinder(f"SeatBolt_{sx:.2f}_{sy:+.2f}", (sx, sy, 0.378), (sx, sy, 0.405), 0.009, "Steel", segments=8))
+            objs.append(C.make_cylinder(f"FootAnchor_{sx:.2f}_{sy:+.2f}", (sx + (0.060 if sx > 0 else -0.060), sy * 1.4, 0.040),
+                                        (sx + (0.060 if sx > 0 else -0.060), sy * 1.4, 0.056), 0.0085, "MetalOld", segments=6))
+        for bz in (0.62, 0.80):
+            by = 0.23 + (bz - 0.62) * math.tan(math.radians(14)) + 0.048
+            objs.append(C.make_cylinder(f"BackBolt_{sx:.2f}_{bz:.2f}", (sx, by - 0.012, bz), (sx, by + 0.014, bz), 0.009, "Steel", segments=8))
+    # Under-seat concrete tie beam bracing both legs cleanly
+    objs.append(C.make_box("BenchCrossTie", (0.0, 0.02, 0.21), (1.06, 0.078, 0.088), "TerrazzoBench", bevel=0.010, segments=2))
+    # Smooth polished terrazzo seat slab w/ rolled waterfall front bullnose & dark inlay perimeter groove
+    objs.append(C.make_box("BenchSeat", (0, -0.02, 0.43), (1.56, 0.44, 0.065), "TerrazzoBench", bevel=0.020, segments=3))
+    objs.append(C.make_box("BenchSeatInlay", (0, -0.02, 0.461), (1.44, 0.34, 0.006), "BaseTrim", bevel=0.002))
+    objs.append(C.make_cylinder("BenchFrontRoll", (-0.77, -0.232, 0.428), (0.77, -0.232, 0.428), 0.032, "TerrazzoBench", segments=16))
+    # Slightly reclined terrazzo backrest slab w/ recessed shadow plaque border & rounded end caps
+    objs.append(C.make_box("BenchBack", (0, 0.23, 0.72), (1.56, 0.055, 0.34), "TerrazzoBench", bevel=0.018, segments=3, rot=(math.radians(-14), 0, 0)))
+    objs.append(C.make_box("BenchBackPlaque", (0, 0.201, 0.72), (1.36, 0.008, 0.24), "BaseTrim", bevel=0.003, rot=(math.radians(-14), 0, 0)))
+    objs.append(C.make_cylinder("BenchBackTopRoll", (-0.77, 0.270, 0.885), (0.77, 0.270, 0.885), 0.028, "TerrazzoBench", segments=16))
     return objs
 
 
@@ -345,10 +367,25 @@ def build_emergency_lightbox():
     return objs
 
 
+def _pin_shrub_leaf_uv(obj, uv=(0.4375, 0.3438)):
+    """Map solid stem/midrib UVs onto a fully opaque leaf texel so the cutout foliage
+    material (Reference_TropicalShrub, alpha cutoff 0.35) never clips them."""
+    mesh = obj.data
+    if not mesh.uv_layers:
+        mesh.uv_layers.new(name="UVMap")
+    for layer in mesh.uv_layers:
+        for datum in layer.data:
+            datum.uv = uv
+    return obj
+
+
 def build_tropical_shrub():
-    """Lush curved 3D monsoon courtyard undergrowth (elephant-ear cây ráy & ferns) using curved alpha-clip frond cards."""
+    """Lush curved 3D monsoon courtyard undergrowth (elephant-ear cây ráy & ferns):
+    dense arched alpha-clip frond cards with 3D midribs, woody petiole stems, sheathing
+    clump base and fresh unfurling spear shoots."""
+    k = AD.Kit("common")
     objs = []
-    # 7 crossing arched frond planes radiating naturally from root cluster
+    # 9 crossing arched frond planes radiating naturally from root cluster
     specs = [
         (0.0, 0.0, 0.0, 1.05, 0.98, 0.18),
         (0.18, 0.12, 0.95, 0.92, 0.88, 0.26),
@@ -357,25 +394,32 @@ def build_tropical_shrub():
         (-0.18, -0.15, 4.30, 0.90, 0.86, 0.22),
         (0.05, 0.22, 5.25, 0.78, 0.74, 0.32),
         (-0.08, -0.22, 1.50, 0.76, 0.72, 0.30),
+        (0.24, -0.05, 0.60, 0.62, 0.58, 0.30),
+        (-0.26, 0.02, 3.90, 0.60, 0.56, 0.34),
     ]
     for idx, (ox, oy, yaw, w, h, droop) in enumerate(specs):
         ca, sa = math.cos(yaw), math.sin(yaw)
-        nx, ny = 4, 5
+        nx, ny = 8, 10
         verts, faces = [], []
         for j in range(ny + 1):
             for i in range(nx + 1):
                 u = i / float(nx)
                 v = j / float(ny)
                 lx = (u - 0.5) * w
-                # Outward arch + tip droop like real monsoon elephant-ear leaves!
+                # Outward arch + tip droop like real monsoon elephant-ear leaves;
+                # scalloped margin wave + V-fold crease along the central vein.
+                edge_wave = 0.026 * math.sin(v * math.pi * 4.0 + idx * 0.7) * abs(u - 0.5) * 2.0
                 ly = v * 0.45 * droop + (v * v) * 0.32
-                lz = v * h - (v * v * v) * droop * 0.48 - abs(u - 0.5) * 0.09
+                lz = (v * h - (v * v * v) * droop * 0.48 - abs(u - 0.5) * 0.11
+                      + edge_wave * v)
+                # gentle side-to-side sickle curve
+                lx += 0.035 * (v * v) * math.sin(idx * 1.3 + 0.4)
                 wx = ox + lx * ca - ly * sa
                 wy = oy + lx * sa + ly * ca
                 verts.append((wx, wy, max(0.0, lz)))
                 if i and j:
-                    k = j * (nx + 1) + i
-                    faces.append((k - nx - 2, k - nx - 1, k, k - 1))
+                    kk = j * (nx + 1) + i
+                    faces.append((kk - nx - 2, kk - nx - 1, kk, kk - 1))
         mesh = bpy.data.meshes.new(f"ShrubCard_{idx}_mesh")
         mesh.from_pydata(verts, [], faces)
         mesh.update()
@@ -384,12 +428,52 @@ def build_tropical_shrub():
             poly.use_smooth = True
             for li in poly.loop_indices:
                 vi = mesh.loops[li].vertex_index
-                j, i = divmod(vi, nx + 1)
-                uv.data[li].uv = (i / float(nx), j / float(ny))
+                jj, ii = divmod(vi, nx + 1)
+                uv.data[li].uv = (ii / float(nx), jj / float(ny))
         obj = bpy.data.objects.new(f"ShrubCard_{idx}", mesh)
         bpy.context.collection.objects.link(obj)
         C.assign_mat(obj, "TropicalShrub")
         objs.append(obj)
+        # 3D central midrib + lateral rib ridges following the card arch
+        rib_pts = []
+        for rj in range(7):
+            v = rj / 6.0
+            ly = v * 0.45 * droop + (v * v) * 0.32
+            lz = max(0.015, v * h - (v * v * v) * droop * 0.48)
+            lx = 0.035 * (v * v) * math.sin(idx * 1.3 + 0.4)
+            rib_pts.append((ox + lx * ca - ly * sa, oy + lx * sa + ly * ca, lz))
+        objs.append(_pin_shrub_leaf_uv(k.pipe(f"ShrubMidrib_{idx}", rib_pts, 0.0065 + 0.002 * (idx % 3 == 0),
+                                              "TropicalShrub", res=2)))
+        # curved woody petiole from central crown to the frond root
+        if abs(ox) + abs(oy) > 0.02:
+            p0 = (ox * 0.22, oy * 0.22, 0.025)
+            p1 = (ox * 0.62, oy * 0.62, 0.075 + 0.03 * (idx % 3))
+            p2 = (ox, oy, 0.02)
+            objs.append(k.pipe(f"ShrubPetiole_{idx}", [p0, p1, p2], 0.016 + 0.003 * (idx % 2),
+                               "Bark", res=3))
+    # central fibrous crown / bulbous sheathing base
+    objs.append(k.lathe("ShrubCrownBulb", [(0.0, 0.0), (0.085, 0.0), (0.105, 0.035),
+                                           (0.088, 0.105), (0.060, 0.175), (0.030, 0.238),
+                                           (0.0, 0.26)], (0.02, 0.01, 0), "Bark", seg=16))
+    # overlapping sheathing petiole husks around the crown
+    for hi, (ang, tilt, hh) in enumerate(((0.4, 0.34, 0.24), (1.9, 0.42, 0.21), (3.3, 0.30, 0.25),
+                                          (4.6, 0.38, 0.22), (5.7, 0.46, 0.19))):
+        rr = 0.070
+        hx, hy = 0.02 + rr * math.cos(ang), 0.01 + rr * math.sin(ang)
+        objs.append(_pin_shrub_leaf_uv(k.lathe(f"ShrubHusk_{hi}", [(0.0, 0.0), (0.040, 0.0), (0.034, hh * 0.55),
+                                                                  (0.016, hh), (0.008, hh * 0.96), (0.026, hh * 0.55),
+                                                                  (0.030, 0.02), (0.0, 0.02)],
+                                      (hx, hy, 0.0), "TropicalShrub", seg=8,
+                                      rot=(tilt * math.sin(ang), -tilt * math.cos(ang), 0.0))))
+    # fresh unfurling leaf spear shoots in the centre
+    for si, (sx, sy, tilt_x, tilt_y, scale) in enumerate(((0.015, 0.015, 0.18, 0.10, 1.0),
+                                                          (-0.035, 0.030, -0.12, -0.22, 0.80),
+                                                          (0.055, -0.035, 0.24, 0.16, 0.72))):
+        H_ = 0.46 * scale
+        objs.append(_pin_shrub_leaf_uv(k.lathe(f"ShrubSpear_{si}", [(0.0, 0.0), (0.024 * scale, 0.0), (0.027 * scale, H_ * 0.42),
+                                                                   (0.015 * scale, H_ * 0.80), (0.0, H_ * 0.98)],
+                                      (0.01 + sx, 0.005 + sy, 0.11), "TropicalShrub", seg=8,
+                                      rot=(tilt_x, tilt_y, si * 1.1))))
     return objs
 
 
@@ -404,7 +488,8 @@ def run_all():
     C.export_asset("CTCC_PROP_DismantledBedFrame", build_dismantled_bed_frame, make_lods=True, cam_dir=(1.1, -1.8, 0.65))
     C.export_asset("CTCC_PROP_ReceptionDetails", build_reception_details, make_lods=False, separate_parts=True, cam_dir=(1.4, -1.5, 0.75))
     C.export_asset("CTCC_PROP_EmergencyLightBox", build_emergency_lightbox, make_lods=False, cam_dir=(0.8, -1.8, 0.35))
-    C.export_asset("CTCC_ENV_TropicalShrub", build_tropical_shrub, make_lods=False, cam_dir=(1.3, -1.5, 0.85))
+    C.export_asset("CTCC_ENV_TropicalShrub", build_tropical_shrub, make_lods=False, cam_dir=(1.3, -1.5, 0.85),
+                   material_order=("TropicalShrub", "Bark"))
 
 
 if __name__ == "__main__":

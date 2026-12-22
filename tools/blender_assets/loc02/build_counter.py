@@ -69,6 +69,28 @@ def build_counter():
                                (0.007, 0.072, 0.078), "brass", bevel=0.0018))
         top_parts.append(H.box(f"TopCornerBrassB_{sy:.2f}", (0.710, sy, 1.0875),
                                (0.072, 0.007, 0.078), "brass", bevel=0.0018))
+        for sz in (1.066, 1.109):
+            top_parts.append(H.cyl(f"TopCornerScrew_{sy:.2f}_{sz:.3f}", (0.748, sy - sgn * 0.052, sz),
+                                   (0.752, sy - sgn * 0.052, sz), 0.0038, "brass", seg=12))
+    # AAA Hero-Closeup Hardware: countersunk slotted brass trim fasteners along visitor bullnose edge
+    for fy in (-1.62, -1.18, -0.74, -0.26, 0.22, 0.68, 1.14, 1.61):
+        top_parts.append(H.cyl(f"BullnoseWasher_{fy:+.2f}", (0.742, fy, 1.072), (0.745, fy, 1.072), 0.0072, "brass", seg=18, bevel=0.0008))
+        top_parts.append(H.cyl(f"BullnoseScrew_{fy:+.2f}", (0.744, fy, 1.072), (0.7485, fy, 1.072), 0.0052, "brass", seg=18, bevel=0.0008))
+        top_parts.append(H.box(f"BullnoseSlot_{fy:+.2f}", (0.749, fy, 1.072), (0.0012, 0.0072, 0.0014), "steel_dark", bevel=0.0))
+    # Desktop circular cable pass-through grommet behind Lan's phone/lamp zone (west wing, clear of ledger!)
+    top_parts.append(H.lathe("DeskCableGrommet", [
+        (0.020, 1.124), (0.028, 1.124), (0.032, 1.129), (0.024, 1.131), (0.020, 1.129)
+    ], (-0.42, -1.18, 0.0), "plastic_black", seg=24))
+    top_parts.append(H.cyl("DeskCableWell", (-0.42, -1.18, 1.100), (-0.42, -1.18, 1.126), 0.021, "steel_dark", seg=20))
+    # Three heavy steel sub-top mounting plates w/ 4 hex bolts each on underside (clear of kneehole)
+    for my in (-1.36, 0.22, 1.42):
+        top_parts.append(H.box(f"SubTopPlate_{my:+.2f}", (-0.54, my, 1.036), (0.112, 0.092, 0.009), "steel_dark", bevel=0.0025, seg=2))
+        for dx in (-0.032, 0.032):
+            for dy in (-0.026, 0.026):
+                top_parts.append(H.cyl(f"SubTopWasher_{my:+.2f}_{dx:+.3f}_{dy:+.3f}", (-0.54 + dx, my + dy, 1.029),
+                                       (-0.54 + dx, my + dy, 1.032), 0.0068, "steel", seg=12))
+                top_parts.append(H.cyl(f"SubTopBolt_{my:+.2f}_{dx:+.3f}_{dy:+.3f}", (-0.54 + dx, my + dy, 1.024),
+                                       (-0.54 + dx, my + dy, 1.0295), 0.0048, "steel", seg=6, bevel=0.0006))
 
     # =========================================================================
     # 2. LOWER ACCESSIBLE COUNTER WING TOP (local (0.05, -2.32, 0), exact top z = 0.815)

@@ -19,11 +19,17 @@ Shader "CTCC/ReceptionGlazing"
             Cull Back
 
             HLSLPROGRAM
+            #pragma target 3.5
             #pragma vertex Vert
             #pragma fragment Frag
+            #pragma multi_compile_fragment _ _REFLECTION_PROBE_BLENDING
+            #pragma multi_compile_fragment _ _REFLECTION_PROBE_BOX_PROJECTION
+            #pragma multi_compile _ _CLUSTER_LIGHT_LOOP
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DeclareOpaqueTexture.hlsl"
+            #include "ReflectionTrace.hlsl"
+            float _CtccGlassTrace;
 
             CBUFFER_START(UnityPerMaterial)
                 half4 _Tint;
@@ -162,9 +168,13 @@ Shader "CTCC/ReceptionGlazing"
                                          0.26 * fineDust + 0.16 * wipe * sillSoil + streaks * effEdgeSoil);
 
                 half3 R = reflect(-V, Nw);
-                half mip = saturate(0.06 + deposits * effDustRough * 0.72) * 5.0;
-                half4 encodedIrradiance = SAMPLE_TEXTURECUBE_LOD(unity_SpecCube0, samplerunity_SpecCube0, R, mip);
-                half3 envRefl = DecodeHDREnvironment(encodedIrradiance, unity_SpecCube0_HDR);
+                half rough = saturate(0.06 + deposits * effDustRough * 0.72);
+                half3 envRefl = GlossyEnvironmentReflection(R, input.positionWS, rough, 1.0h, GetNormalizedScreenSpaceUV(input.positionCS));
+                if (_CtccGlassTrace > .5 && overrideW < .01 && _CtccB02SilhouetteMist < .01)
+                {
+                    half4 hit = TraceHospitalReflection(input.positionWS, Nw, V, 1 - rough);
+                    envRefl = lerp(envRefl, hit.rgb, hit.a * (1 - rough) * .65h);
+                }
 
                 half3 L_overhead = normalize(half3(0.45, 0.82, -0.35));
                 half3 H = normalize(L_overhead + V);

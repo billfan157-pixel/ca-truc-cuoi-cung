@@ -86,12 +86,12 @@ namespace CTCC
             SaveCheckpoint(() => ChapterEight.DiscoverBayBagPt06Async(transaction, inspectedIn3D: false), () =>
             {
                 PresentLine("CH08-D02");
-                ui.Show("TÚI NIÊM PHONG ÔNG BẢY · PT06 (B02)", "Liên giao nhận 02:50 — PROP-XK12 đã gộp vào hồ sơ R",
-                    "Đối chiếu PROP-XK12 + Sổ trực E09 + Biên bản nhà xác E04 (#12 ngăn lạnh N-04):\n\n" +
-                    "• 02:50 (trước báo cháy 02:58): đối tượng C12 (chưa rõ tên) bị chuyển đi CÒN SỐNG theo tuyến ngoài dưới mã mới S-12.\n" +
-                    "• Cùng lúc 02:50: thi thể nam vô danh nhập lưu ngày 14/11/2005 từ ngăn lạnh N-04 được đưa vào phòng để chốt đủ sĩ số.\n\n" +
+                ui.Show("TÚI NIÊM PHONG ÔNG BẢY · PT06 (B02)", "Bàn làm việc dở AN08 — Liên bàn giao 02:50 (PROP-XK12) đã gộp hồ sơ R",
+                    "Mối nối chứng minh trực tiếp: Mã N-04 trên PROP-XK12 ↔ Nhãn N-04 mục #12 trên E04 (kèm E09 xác nhận chuyến xe; vị trí giường 12 chỉ cho ngữ cảnh):\n\n" +
+                    "• Mốc bàn giao 02:50 trên PROP-XK12 (xe rời 02:56 trên E09, trước báo cháy 02:58): đối tượng C12 (chưa rõ tên) được bàn giao CÒN SỐNG theo mã S-12.\n" +
+                    "• Cùng mốc xuất ngăn 02:50: tử thi nam vô danh nhập lưu lạnh ngày 14/11/2005 (ngăn N-04) trùng trực tiếp với nhãn N-04 đính kèm mục #12 trên biên bản E04.\n\n" +
                     "★ ĐỐI CHIẾU TOÁN HỌC CUỐI CÙNG:\n" +
-                    "  – 13 thi thể thu hồi = 12 người chết cháy (C01–C11 + điều dưỡng Lan) + 01 thi thể thế thân tử vong trước cháy (N-04).\n" +
+                    "  – 13 thi thể thu hồi = 12 người chết cháy (C01–C11 + điều dưỡng Lan) + 01 thi thể vô danh tử vong trước cháy (N-04).\n" +
                     "  – Mã C12 KHÔNG nằm trong 13 người chết và vẫn không có danh tính.\n" +
                     "  – 06 bệnh nhân Khu B đã sơ tán an toàn qua cầu thang S1 là nhóm hoàn toàn tách biệt.",
                     new[]
@@ -110,10 +110,10 @@ namespace CTCC
                 var tex = Image("Doc_Ch08_XK12_TransferSlip");
                 inspector.Open(null, tex, 1024f / 1448f, ActiveVolume(),
                     observationId: EvidenceRegistry.TransferSlipXk12, standaloneCenter: false);
-                ui.ShowInspectSidebar("PROP-XK12 · LIÊN GIAO NHẬN 02:50", "Chứng cứ vật lý lớp R (đã gộp danh mục nộp)",
-                    "• Phần I: Điều chuyển C12 (chưa xác định tên) → S-12 trong tình trạng còn sống lúc 02:50.\n" +
-                    "• Phần II: Xuất ngăn lạnh N-04 (nhập lưu 14/11/2005) vào vị trí #12 biên bản nhà xác E04.\n" +
-                    "• Liên gốc này chỉ nằm trong Khu C — không có trong bản sao ông Bảy gửi ngoài.",
+                ui.ShowInspectSidebar("PROP-XK12 · LIÊN GIAO NHẬN 02:50", "Chứng cứ vật lý lớp R (bàn làm việc dở AN08)",
+                    "• Phần I: Bàn giao C12 (chưa xác định tên) → S-12 trong tình trạng còn sống lúc 02:50 (xe rời 02:56 trên E09).\n" +
+                    "• Phần II: Xuất ngăn lạnh N-04 (nhập lưu 14/11/2005) — nối trực tiếp mã N-04 với nhãn N-04 mục #12 trên biên bản tiếp nhận E04.\n" +
+                    "• Chưa có bản sao mới của liên này được chuyển ra ngoài — chỉ có trong túi đặt dở trên bàn AN08.",
                     new[]
                     {
                         new ActionChoice("Đóng & nói chuyện với Lan tại AN08", () => { inspector.Close(); Ch08LanFinalDialogue(); }),
@@ -252,7 +252,7 @@ namespace CTCC
         private void PresentCh08Ending(EndingId ending)
         {
             int verifiedNames = ChapterEight.CountVerifiedWingCPatients(State);
-            string bayCoda = "CH08-D08 (Coda ông Bảy): Sáng 18/11/2012, trước khi máy ủi vào sân An Sinh, ông Bảy gửi bộ bản sao 2005–2006 cùng danh mục E10b tới cơ quan chức năng (bộ bản sao này không có mặt sau E01-B và không có liên PROP-XK12).";
+            string bayCoda = "CH08-D08 (Coda ông Bảy): Sáng 18/11/2012, trước khi máy ủi vào sân An Sinh, ông Bảy chuyển bộ bản sao 2005–2006 cùng bản danh mục gốc E10b bên ngoài tới cơ quan tiếp nhận (chưa có bản sao mới của E01-B, PROP-XK12 hay ghi chú bổ sung 17/11 tại LOC08).";
 
             if (ending == EndingId.END01)
             {
@@ -275,7 +275,7 @@ namespace CTCC
                 PresentLine("CH08-D18");
                 ui.Show("END02 · NHỮNG NGƯỜI KHÔNG ĐƯỢC NHỚ ĐẾN", "Giữ riêng gói hồ sơ vật lý — Không nộp ra ngoài",
                     "• (CH08-D18): Minh cất toàn bộ xấp giấy gốc cùng phụ lục E01-B và liên 02:50 vào cặp da rồi bước qua cổng sắt An Sinh (G08).\n" +
-                    "• (CH08-D19): Tại phòng khám tư nhiều tháng sau, Minh nhận ra chiếc vòng tay nhựa in mã «AS-06» kẹp quên trong ngăn hồ sơ — lời nhắc lặng lẽ về những cái tên chưa từng được gọi lên trước công luận.\n\n" +
+                    "• (CH08-D19): Tại phòng khám tư năm 2013, một vị khách mới bước vào khám; tay áo vén lên để lộ miếng băng y tế trắng chỉ in gọn mã «AS-06».\n\n" +
                     "• " + bayCoda + "\n\n" +
                     "(Cảnh sau credit Cơ sở 02 KHÔNG phát ở kết cục này.)",
                     new[]
@@ -367,9 +367,10 @@ namespace CTCC
                     observationId: "POST_SUSPENSION_NOTICE", standaloneCenter: false);
                 PresentLine("POST-D01");
                 PresentLine("POST-D02");
-                string copy = Line("POST-D01");
+                string copy = Line("POST-D01") +
+                    "\n\n(Công văn tiếp nhận hoàn toàn bình thường. Kẹp bên cạnh là tờ giấy hẹn định kỳ của đầu mối y tế liên kết từng theo dõi Minh bảy năm qua.)";
                 if (State.Has(EvidenceRegistry.SponsorContractHd03))
-                    copy += "\n\nDấu ba vòng khuyết trùng với dấu trên hợp đồng tài trợ năm 2003.";
+                    copy += "\n\nTrên tờ giấy của đầu mối y tế ấy có dấu ba vòng khuyết trùng với hợp đồng tài trợ năm 2003 (chỉ gợi liên hệ, không chứng minh đầu mối y tế là người trì hoãn công văn).";
                 ui.ShowInspectSidebar("THÔNG BÁO XỬ LÝ HỒ SƠ", "18/11/2013", copy,
                     new[]
                     {

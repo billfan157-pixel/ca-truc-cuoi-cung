@@ -265,8 +265,8 @@ namespace CTCC.Editor
             if (region.bed4TubeLight != null) region.bed4TubeLight.intensity = 1.31f;
             TuneDecal(region, "WindowWaterRun_1", .83f, 12f);
             TuneDecal(region, "WindowWaterRun_2", .49f, 12f);
-            TuneDecal(region, "WindowFloorDamp_1", .78f, 12f);
-            TuneDecal(region, "WindowFloorDamp_2", .74f, 12f);
+            TuneDecal(region, "WindowFloorDamp_1", .78f, 22f);
+            TuneDecal(region, "WindowFloorDamp_2", .74f, 22f);
             TuneDecal(region, "RefutedBed4DampWall", .78f, 10f);
             var drips = region.roomLoops.Single(loop => loop.source.name == "Loop · Drips");
             drips.source.transform.position = new Vector3(9.05f, .30f, 7.70f);

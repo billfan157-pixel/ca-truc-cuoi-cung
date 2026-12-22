@@ -21,6 +21,26 @@ namespace CTCC
         {
             Directory.CreateDirectory(qaFolder);
             live=true;
+            if (Argument("-ctcc-qa-probe") == "dressing")
+            {
+                yield return FinishVerification(VerifyDressingViews(), qaFolder);
+                yield break;
+            }
+            if (Argument("-ctcc-qa-probe") == "material-relief")
+            {
+                yield return FinishVerification(VerifyMaterialRelief(), qaFolder);
+                yield break;
+            }
+            if (Argument("-ctcc-qa-probe") == "mainblock-aaa")
+            {
+                yield return FinishVerification(VerifyMainBlockAAA(), qaFolder);
+                yield break;
+            }
+            if (Argument("-ctcc-qa-probe") == "surface-gi")
+            {
+                yield return FinishVerification(VerifySurfaceLighting(), qaFolder);
+                yield break;
+            }
             if (Argument("-ctcc-qa-probe") == "hands")
             {
                 yield return FinishVerification(VerifyHandContact(), qaFolder);

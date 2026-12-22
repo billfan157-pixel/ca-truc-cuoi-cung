@@ -21,69 +21,111 @@ from mathutils import Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import common as C
+import aaa_detail_lib as AD
 
 
 def build_thermos_and_mug():
     """Iconic Vietnamese 2L tin-cased vacuum thermos (phích nước vỏ sắt Ø14x39 cm, non-branded per AR03)
-    + white enamel mug with classic dark-blue rim (ca men) + folded washcloth."""
+    + white enamel mug with classic dark-blue rim (ca men) + stainless spoon + folded washcloth.
+    DEC-WORLD-20 close-up upgrade (>=3.5k tris)."""
+    k_ad = AD.Kit("common")
     objs = []
-    # Vacuum thermos at (-0.07, 0.02, 0)
     tx, ty = -0.07, 0.02
     objs.append(C.make_lathe("ThermosBody", [
         (0.0, 0.0), (0.068, 0.0), (0.072, 0.015), (0.070, 0.024),
         (0.070, 0.295), (0.072, 0.305), (0.050, 0.345), (0.036, 0.355), (0.036, 0.370)
-    ], (tx, ty, 0), "MetalPaint", segments=24))
-    # Aluminum shoulder & base trim bands
-    objs.append(C.make_cylinder("ThermosBaseRing", (tx, ty, 0.0), (tx, ty, 0.022), 0.0725, "Steel", segments=24))
-    objs.append(C.make_lathe("ThermosShoulder", [(0.0715, 0.298), (0.052, 0.345), (0.037, 0.355), (0.037, 0.372)], (tx, ty, 0), "Steel", segments=24))
-    # Overturned plastic/enamel cup lid & cork stopper hint
-    objs.append(C.make_lathe("ThermosCap", [(0.044, 0.342), (0.041, 0.398), (0.036, 0.404), (0.0, 0.404)], (tx, ty, 0), "RedPaint", segments=22))
-    # Curved wire side handle
+    ], (tx, ty, 0), "MetalPaint", segments=32))
+    objs.append(C.make_cylinder("ThermosBaseRing", (tx, ty, 0.0), (tx, ty, 0.022), 0.0725, "Steel", segments=32))
+    objs.append(C.make_lathe("ThermosShoulder", [(0.0715, 0.298), (0.052, 0.345), (0.037, 0.355), (0.037, 0.372)], (tx, ty, 0), "Steel", segments=32))
+    objs.append(C.make_box("ThermosSeamBead", (tx + 0.0705, ty, 0.16), (0.003, 0.006, 0.272), "Steel", bevel=0.0008))
+    for rz in (0.045, 0.160, 0.275):
+        AD.rivet(k_ad, objs, f"ThermosSeamRiv_{rz:.3f}", (tx + 0.071, ty, rz), (1, 0, 0), mat="Steel", r=0.0028, h=0.0018, seg=8)
+    for kz in (0.026, 0.294):
+        objs.append(C.make_cylinder(f"ThermosRib_{kz:.3f}", (tx, ty, kz), (tx, ty, kz + 0.006), 0.0718, "Brass", segments=32))
+    objs.append(C.make_lathe("ThermosCap", [(0.044, 0.342), (0.041, 0.398), (0.036, 0.404), (0.0, 0.404)], (tx, ty, 0), "RedPaint", segments=28))
+    for k in range(12):
+        a = k * math.tau / 12.0
+        objs.append(C.make_box(f"CapRib_{k}", (tx + math.cos(a) * 0.0435, ty + math.sin(a) * 0.0435, 0.368),
+                               (0.003, 0.003, 0.040), "RedPaint", bevel=0.0008, rot=(0, 0, a)))
     objs.append(C.make_pipe("ThermosHandle", [(tx - 0.068, ty, 0.275), (tx - 0.118, ty, 0.255),
-                                              (tx - 0.120, ty, 0.120), (tx - 0.068, ty, 0.095)], 0.007, "PlasticIvory", bevel_res=4))
+                                              (tx - 0.120, ty, 0.120), (tx - 0.068, ty, 0.095)], 0.007, "PlasticIvory", bevel_res=5))
+    for hz in (0.095, 0.275):
+        objs.append(C.make_box(f"HandleEar_{hz:.3f}", (tx - 0.071, ty, hz), (0.012, 0.028, 0.024), "Steel", bevel=0.002))
+        AD.rivet(k_ad, objs, f"HandleRiv_{hz:.3f}", (tx - 0.076, ty, hz), (-1, 0, 0), mat="Brass", r=0.0032, h=0.0018, seg=8)
 
-    # White enamel mug with dark blue lip (ca men viền xanh) at (0.095, -0.02, 0)
     mx, my = 0.095, -0.02
     objs.append(C.make_lathe("EnamelMug", [
         (0.0, 0.0), (0.042, 0.0), (0.044, 0.008), (0.044, 0.088),
         (0.048, 0.094), (0.044, 0.096), (0.039, 0.088), (0.039, 0.008), (0.0, 0.008)
-    ], (mx, my, 0), "Ceramic", segments=24))
-    objs.append(C.make_lathe("MugBlueRim", [(0.0435, 0.089), (0.049, 0.094), (0.0435, 0.097), (0.039, 0.090)], (mx, my, 0), "EnamelBlue", segments=24))
+    ], (mx, my, 0), "Ceramic", segments=32))
+    objs.append(C.make_lathe("MugBlueRim", [(0.0435, 0.089), (0.049, 0.094), (0.0435, 0.097), (0.039, 0.090)], (mx, my, 0), "EnamelBlue", segments=32))
     objs.append(C.make_pipe("MugHandle", [(mx + 0.042, my, 0.076), (mx + 0.074, my, 0.068),
-                                          (mx + 0.072, my, 0.026), (mx + 0.042, my, 0.020)], 0.0055, "Ceramic", bevel_res=3))
+                                          (mx + 0.072, my, 0.026), (mx + 0.042, my, 0.020)], 0.0055, "Ceramic", bevel_res=4))
+    objs.append(C.make_pipe("MugSpoonStem", [(mx - 0.014, my - 0.008, 0.012), (mx + 0.018, my + 0.012, 0.118)], 0.0026, "Steel", bevel_res=3))
+    objs.append(C.make_sphere("MugSpoonBowl", (mx - 0.016, my - 0.010, 0.016), (0.018, 0.028, 0.006), "Steel", segs=12, rings=6))
 
-    # Folded cotton face towel beside mug
-    objs.append(C.make_box("FoldedTowelA", (0.07, 0.085, 0.013), (0.17, 0.12, 0.024), "Cotton", bevel=0.010, segments=3, rot=(0, 0, 0.12)))
-    objs.append(C.make_box("FoldedTowelB", (0.072, 0.082, 0.035), (0.16, 0.115, 0.022), "Textile", bevel=0.010, segments=3, rot=(0, 0, 0.06)))
+    objs.append(C.make_box("FoldedTowelA", (0.07, 0.085, 0.013), (0.17, 0.12, 0.024), "Cotton", bevel=0.010, segments=4, rot=(0, 0, 0.12)))
+    objs.append(C.make_box("FoldedTowelB", (0.072, 0.082, 0.035), (0.16, 0.115, 0.022), "Textile", bevel=0.010, segments=4, rot=(0, 0, 0.06)))
+    objs.append(C.make_box("TowelHem", (0.072, 0.028, 0.036), (0.158, 0.010, 0.008), "EnamelBlue", bevel=0.002, rot=(0, 0, 0.06)))
     return objs
 
 
 def build_washbasin_and_mat():
-    """Under-bed Vietnamese hospital attendant staples: enameled washbasin (chậu men) & rolled woven sedge mat (chiếu cói)."""
+    """Under-bed Vietnamese hospital attendant staples: enameled washbasin (chậu men), soap dish & rolled sedge mat (chiếu cói).
+    DEC-WORLD-20 close-up upgrade (>=3.5k tris)."""
     objs = []
-    # Enameled washbasin with rolled rim
     objs.append(C.make_lathe("Washbasin", [
-        (0.0, 0.0), (0.135, 0.0), (0.155, 0.022), (0.195, 0.112), (0.214, 0.122),
+        (0.0, 0.0), (0.132, 0.0), (0.140, 0.006), (0.155, 0.022), (0.195, 0.112), (0.214, 0.122),
         (0.218, 0.115), (0.192, 0.108), (0.150, 0.020), (0.130, 0.006), (0.0, 0.006)
-    ], (0, 0, 0), "Ceramic", segments=28))
-    objs.append(C.make_lathe("BasinBlueRim", [(0.205, 0.118), (0.219, 0.122), (0.219, 0.113), (0.205, 0.111)], (0, 0, 0), "EnamelBlue", segments=28))
+    ], (0, 0, 0), "Ceramic", segments=36))
+    objs.append(C.make_lathe("BasinBlueRim", [(0.205, 0.118), (0.219, 0.122), (0.219, 0.113), (0.205, 0.111)], (0, 0, 0), "EnamelBlue", segments=36))
+    objs.append(C.make_lathe("BasinFootRing", [(0.126, 0.0), (0.138, 0.0), (0.138, 0.007), (0.126, 0.007)], (0, 0, 0), "EnamelBlue", segments=32))
+    objs.append(C.make_box("BasinClothA", (-0.175, -0.06, 0.095), (0.095, 0.13, 0.016), "Cotton", bevel=0.006, segments=3, rot=(0.15, 0.85, 0.25)))
+    objs.append(C.make_box("SoapDish", (0.04, -0.03, 0.018), (0.115, 0.082, 0.022), "PlasticIvory", bevel=0.007, segments=2, rot=(0, 0, 0.35)))
+    for ri in range(4):
+        objs.append(C.make_box(f"SoapRib_{ri}", (0.015 + ri * 0.018, -0.03, 0.029), (0.006, 0.064, 0.005), "PlasticIvory", bevel=0.001, rot=(0, 0, 0.35)))
+    objs.append(C.make_box("SoapBar", (0.04, -0.03, 0.042), (0.082, 0.052, 0.024), "Cotton", bevel=0.008, segments=3, rot=(0, 0, 0.42)))
 
-    # Rolled woven sedge mat (chiếu cói) lying beside basin (0.95 m long, Ø11 cm)
-    objs.append(C.make_cylinder("ReedMatRoll", (-0.32, 0.34, 0.056), (0.62, 0.30, 0.056), 0.055, "ReedMat", segments=22, bevel=0.006))
-    # Red fabric cloth trim bindings on mat ends & twine cord in middle
-    for mx in (-0.31, 0.61):
-        objs.append(C.make_cylinder(f"MatBinding_{mx:.2f}", (mx, 0.32, 0.056), (mx + 0.024, 0.319, 0.056), 0.0565, "RedPaint", segments=22))
-    objs.append(C.make_cylinder("MatTwine", (0.14, 0.321, 0.056), (0.155, 0.320, 0.056), 0.0575, "KraftPaper", segments=20))
+    objs.append(C.make_cylinder("ReedMatRoll", (-0.32, 0.34, 0.056), (0.62, 0.30, 0.056), 0.055, "ReedMat", segments=28, bevel=0.006))
+    for end_x, end_y in ((-0.322, 0.340), (0.622, 0.300)):
+        for r_ring in (0.042, 0.028, 0.014):
+            objs.append(C.make_cylinder(f"MatSpiral_{end_x:+.2f}_{r_ring:.3f}", (end_x - 0.006, end_y, 0.056),
+                                        (end_x + 0.006, end_y, 0.056), r_ring, "Black" if r_ring == 0.014 else "ReedMat", segments=18))
+    for mx, my_c in ((-0.31, 0.339), (0.60, 0.301)):
+        objs.append(C.make_cylinder(f"MatBinding_{mx:.2f}", (mx, my_c, 0.056), (mx + 0.024, my_c - 0.001, 0.056), 0.0568, "RedPaint", segments=28))
+    for tx_c in (0.125, 0.155):
+        objs.append(C.make_cylinder(f"MatTwine_{tx_c:.3f}", (tx_c, 0.321, 0.056), (tx_c + 0.008, 0.320, 0.056), 0.0575, "KraftPaper", segments=22))
+    objs.append(C.make_sphere("MatTwineKnot", (0.144, 0.264, 0.072), (0.018, 0.014, 0.014), "KraftPaper", segs=10, rings=6))
     return objs
 
 
 def build_honeycomb_slippers():
     """Pair of iconic Vietnamese ivory-yellow honeycomb rubber slippers (dép tổ ong), placed slightly askew.
-    Direct visual anchor for patient humanity & SFX-AN slipper cues! Uses contoured anatomical sole & hollow arched strap."""
+    Direct visual anchor for patient humanity & SFX-AN slipper cues!
+    DEC-WORLD-20 AAA close-up upgrade (>=3.3k tris): contoured anatomical sole, raised vamp welt,
+    3D recessed honeycomb perforation cells & anti-slip sole tread ribs."""
     from build_ch01r_props import _make_contoured_slipper
     objs = []
-    objs.extend(_make_contoured_slipper("AdultL_", (-0.075, -0.02, 0.0), yaw=0.16, scale=1.0, mirror=1.0))
-    objs.extend(_make_contoured_slipper("AdultR_", (0.085, 0.04, 0.0), yaw=-0.24, scale=1.0, mirror=-1.0))
+    for prefix, pos, yaw, mirror in (
+        ("AdultL_", (-0.075, -0.02, 0.0), 0.16, 1.0),
+        ("AdultR_", (0.085, 0.04, 0.0), -0.24, -1.0),
+    ):
+        objs.extend(_make_contoured_slipper(prefix, pos, yaw=yaw, scale=1.0, mirror=mirror))
+        cx, cy, cz = pos
+        ca, sa = math.cos(yaw), math.sin(yaw)
+        def _pt(lx, ly, lz):
+            rx = lx * mirror
+            return (cx + rx * ca - ly * sa, cy + rx * sa + ly * ca, cz + lz)
+        for r_i, ly in enumerate((-0.028, 0.002, 0.032)):
+            for c_i in range(-2, 3):
+                lx = c_i * 0.0155 + (0.0075 if r_i % 2 else 0.0)
+                arch_z = 0.056 - (lx * lx) * 14.5 - abs(ly) * 0.14
+                if arch_z > 0.030:
+                    objs.append(C.make_cylinder(f"{prefix}Cell_{r_i}_{c_i}", _pt(lx, ly, arch_z - 0.003), _pt(lx, ly, arch_z + 0.0025), 0.0046, "Rubber", segments=6))
+        for t_i in range(-5, 6):
+            ly = t_i * 0.021
+            w_bar = 0.068 - abs(t_i) * 0.0035
+            objs.append(C.make_box(f"{prefix}Tread_{t_i}", _pt(0.0, ly, 0.003), (w_bar, 0.007, 0.005), "PlasticIvory", bevel=0.001, rot=(0, 0, yaw)))
     return objs
 
 
@@ -315,17 +357,36 @@ def build_exterior_gate():
 
 
 def build_bulkhead_lamp():
-    """Exterior caged oval cast-metal hospital courtyard bulkhead wall lamp (đèn bão ốp tường)."""
+    """Exterior/B1 caged oval cast-metal hospital bulkhead wall lamp (đèn bão ốp tường).
+    DEC-WORLD-20 AAA close-up upgrade (>=3.5k tris): cast flange w/ mounting ears, rubber gasket,
+    4 wing-nut clamp bolts, 6-rib + dual-ring welded wire cage, inner bulb diffuser & top conduit gland."""
+    k_ad = AD.Kit("common")
     objs = []
-    objs.append(C.make_lathe("BulkheadBack", [(0.0, 0.0), (0.115, 0.0), (0.115, -0.025), (0.095, -0.032)],
-                             (0, 0, 0), "Frame", segments=24, rot=(math.radians(90), 0, 0)))
-    objs.append(C.make_sphere("BulkheadDome", (0, -0.055, 0), (0.175, 0.11, 0.235), "LiveTube", segs=20, rings=12))
-    # Protective metal wire cage ribs over glass dome
-    for ang_deg in (0, 60, 120):
+    objs.append(C.make_lathe("BulkheadGasket", [(0.0, 0.0), (0.122, 0.0), (0.122, -0.006), (0.105, -0.006)],
+                             (0, 0, 0), "Rubber", segments=28, rot=(math.radians(90), 0, 0)))
+    objs.append(C.make_lathe("BulkheadBack", [(0.0, -0.004), (0.118, -0.004), (0.118, -0.026), (0.104, -0.036), (0.094, -0.036)],
+                             (0, 0, 0), "Frame", segments=32, rot=(math.radians(90), 0, 0)))
+    for sz in (-0.122, 0.122):
+        objs.append(C.make_box(f"BulkheadEar_{sz:+.3f}", (0, -0.012, sz), (0.048, 0.016, 0.034), "Frame", bevel=0.003))
+        AD.screw(k_ad, objs, f"BulkheadMountScr_{sz:+.3f}", (0, -0.020, sz), (0, -1, 0), mat="Steel", r=0.0045, h=0.0022, slot_mat="Black", seg=8)
+    objs.append(C.make_cylinder("BulkheadGland", (0, -0.016, 0.110), (0, -0.016, 0.145), 0.014, "Brass", segments=10))
+    objs.append(C.make_cylinder("BulkheadConduit", (0, -0.016, 0.142), (0, -0.016, 0.360), 0.0095, "Steel", segments=12))
+    for ang_d in (45, 135, 225, 315):
+        a = math.radians(ang_d)
+        lx, lz = math.cos(a) * 0.106, math.sin(a) * 0.124
+        objs.append(C.make_box(f"BulkheadLug_{ang_d}", (lx, -0.028, lz), (0.022, 0.026, 0.022), "Frame", bevel=0.003, rot=(0, a, 0)))
+        AD.screw(k_ad, objs, f"BulkheadClampScr_{ang_d}", (lx, -0.042, lz), (0, -1, 0), mat="Brass", r=0.0048, h=0.0024, slot_mat="Black", seg=8)
+    objs.append(C.make_sphere("BulkheadDome", (0, -0.056, 0), (0.175, 0.112, 0.235), "LiveTube", segs=28, rings=16))
+    objs.append(C.make_cylinder("BulkheadRimSeal", (0, -0.032, 0), (0, -0.042, 0), 0.095, "Rubber", segments=28))
+    for ang_deg in (0, 30, 60, 90, 120, 150):
         a = math.radians(ang_deg)
-        pts = [(math.cos(t) * 0.092 * math.cos(a), -0.028 - math.sin(t) * 0.072, math.cos(t) * 0.122 * math.sin(a))
-               for t in [k * math.pi / 12.0 for k in range(13)]]
-        objs.append(C.make_pipe(f"CageRib_{ang_deg}", pts, 0.0045, "Frame", bevel_res=3))
+        pts = [(math.cos(t) * 0.094 * math.cos(a), -0.030 - math.sin(t) * 0.078, math.cos(t) * 0.124 * math.sin(a))
+               for t in [k * math.pi / 14.0 for k in range(15)]]
+        objs.append(C.make_pipe(f"CageRib_{ang_deg}", pts, 0.0042, "Frame", bevel_res=3))
+    for ring_y, rx, rz in ((-0.048, 0.096, 0.126), (-0.088, 0.068, 0.090)):
+        ring_pts = [(math.cos(k * math.tau / 24.0) * rx, ring_y, math.sin(k * math.tau / 24.0) * rz) for k in range(24)]
+        objs.append(C.make_pipe(f"CageRing_{ring_y:.3f}", ring_pts, 0.0040, "Frame", bevel_res=3, cyclic=True))
+    objs.append(C.make_cylinder("CageApexBoss", (0, -0.104, 0), (0, -0.112, 0), 0.015, "Frame", segments=14))
     return objs
 
 

@@ -230,6 +230,8 @@ namespace CTCC
         private int reflectionVersion;
         private int renderingVersion;
         private int nextProbe;
+        private Vector3 probeOrigin;
+        private readonly HashSet<ReflectionProbe> refreshedProbes = new();
 
         public bool IsAdditiveMode => additiveZoneScenes != null && additiveZoneScenes.Length > 0;
         public int LoadedZoneCount => registeredZones.Count;
@@ -407,6 +409,7 @@ namespace CTCC
                 if (region.isActiveAndEnabled) RegisterZone(region);
             RebuildPadLookup();
             RebuildProbeLookup();
+            if (themeReady) ApplyIndirectLighting(showedReport, showedMemory);
         }
 
         public IEnumerator EnsureRegionalZonesStreamedAsync()
@@ -443,6 +446,7 @@ namespace CTCC
             foreach (var root in sc.GetRootGameObjects())
                 foreach (var region in root.GetComponentsInChildren<ZoneRegion>())
                     if (region.isActiveAndEnabled) RegisterZone(region);
+            if (themeReady) ApplyIndirectLighting(showedReport, showedMemory);
             // Keep themeReady intact when already synchronized so background zone streaming does not trigger
             // a full-hospital material rebind and 6-probe realtime reflection storm mid-walk.
             bool restoreSmooth = smoothPresentation;
@@ -486,6 +490,7 @@ namespace CTCC
             finally
             {
                 unloading.Remove(sceneName);
+                if (themeReady) ApplyIndirectLighting(showedReport, showedMemory);
                 float? currentDoorOpenness = !string.Equals(sceneName, "LOC03_Ward101", StringComparison.Ordinal) &&
                     interactables != null && roomDoor?.pivot != null
                     ? interactables.IntendedOpenness("DOOR-101")
@@ -722,7 +727,11 @@ namespace CTCC
 
             // Sync visuals immediately to the current committed reality layer
             if (themeReady)
+            {
                 region.ApplyLayerVisuals(showedReport, showedMemory);
+                if (loading.Count == 0) ApplyIndirectLighting(showedReport, showedMemory);
+                reflectionVersion++;
+            }
             return true;
         }
 
@@ -818,6 +827,7 @@ namespace CTCC
             if (AnVoiceAnchor == region.anVoiceAnchor) AnVoiceAnchor = null;
             RebuildPadLookup();
             RebuildProbeLookup();
+            if (themeReady && unloading.Count == 0 && isActiveAndEnabled) ApplyIndirectLighting(showedReport, showedMemory);
         }
 
         private static void ClearOwned<T>(ref T binding, T owner) where T : class
@@ -889,7 +899,7 @@ namespace CTCC
                 if (z == null) continue;
                 if (z.reflectionProbes != null)
                     foreach (var rp in z.reflectionProbes)
-                        if (rp != null && !allProbes.Contains(rp)) allProbes.Add(rp);
+                        if (rp != null && rp.mode == ReflectionProbeMode.Realtime && !allProbes.Contains(rp)) allProbes.Add(rp);
                 if (z.emergencyRedLights != null)
                     foreach (var el in z.emergencyRedLights)
                         if (el != null && !allEmergencyLights.Contains(el)) allEmergencyLights.Add(el);
@@ -1258,7 +1268,7 @@ namespace CTCC
         private void EnsureWardMirrorMaterials()
         {
             if (wardMirrorRealMat != null && wardMirrorReportMat != null) return;
-            var lit = Shader.Find("Universal Render Pipeline/Lit");
+            var lit = Shader.Find("CTCC/CloseUpHeroPBR") ?? Shader.Find("Universal Render Pipeline/Lit");
             if (lit == null) return;
 
             const int sz = 128;
@@ -1282,11 +1292,12 @@ namespace CTCC
                     float n1 = Mathf.PerlinNoise(u * 7.3f + 1.7f, v * 7.9f + 3.1f);
                     float n2 = Mathf.PerlinNoise(u * 21.4f + 5.2f, v * 19.8f + 8.4f);
                     float splashRim = Mathf.Clamp01((1f - v) * 1.45f - 0.82f) * (0.55f + 0.45f * n1);
-                    float frameRot = Mathf.SmoothStep(0.76f, 0.99f, edge + (n2 - 0.5f) * 0.14f);
-                    float tarnish = Mathf.Clamp01(frameRot * 0.88f + splashRim * 0.65f + Mathf.Max(0f, n1 * 0.6f + n2 * 0.4f - 0.72f) * 1.35f);
+                    float frameRot = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(.84f, .99f, edge + (n2 - .5f) * .10f));
+                    float tarnish = Mathf.Clamp01(frameRot * 0.85f + splashRim * 0.45f + Mathf.Max(0f, n1 * 0.55f + n2 * 0.45f - 0.78f) * 1.15f);
 
-                    Color silver = Color.Lerp(new Color(0.68f, 0.73f, 0.74f), new Color(0.09f, 0.10f, 0.09f), tarnish);
-                    float smoothAlpha = Mathf.Lerp(0.94f, 0.22f, tarnish);
+                    // F-09: Deeper realistic silvered mercury tone so mirrors never wash out milky white without SSR/probes
+                    Color silver = Color.Lerp(new Color(0.46f, 0.52f, 0.52f), new Color(0.08f, 0.09f, 0.085f), tarnish);
+                    float smoothAlpha = Mathf.Lerp(0.95f, 0.28f, tarnish);
                     px[y * sz + x] = new Color(silver.r, silver.g, silver.b, smoothAlpha);
                 }
             }
@@ -1296,18 +1307,28 @@ namespace CTCC
             // Layer R (2012): Damp desilvered mercury mirror reflecting real dark Ward 101 & Minh's flashlight
             wardMirrorRealMat = new Material(lit) { name = "Ward101_MercuryMirror_R" };
             wardMirrorRealMat.SetTexture("_BaseMap", wardMirrorFoxedTex);
-            wardMirrorRealMat.SetColor("_BaseColor", new Color(0.58f, 0.63f, 0.64f, 1f));
-            wardMirrorRealMat.SetFloat("_Metallic", 0.92f);
-            wardMirrorRealMat.SetFloat("_Smoothness", 0.72f);
+            wardMirrorRealMat.SetColor("_BaseColor", new Color(0.42f, 0.46f, 0.47f, 1f));
+            wardMirrorRealMat.SetFloat("_Metallic", 0.94f);
+            wardMirrorRealMat.SetFloat("_Smoothness", 0.82f);
             wardMirrorRealMat.SetFloat("_SmoothnessTextureChannel", 1f);
 
             // Layer B (2005): Clean clinical hospital silvered glass with subtle frame edge seal
             wardMirrorReportMat = new Material(lit) { name = "Ward101_ClinicalMirror_B" };
             wardMirrorReportMat.SetTexture("_BaseMap", wardMirrorFoxedTex);
-            wardMirrorReportMat.SetColor("_BaseColor", new Color(0.84f, 0.88f, 0.87f, 1f));
+            wardMirrorReportMat.SetColor("_BaseColor", new Color(0.60f, 0.65f, 0.64f, 1f));
             wardMirrorReportMat.SetFloat("_Metallic", 0.96f);
-            wardMirrorReportMat.SetFloat("_Smoothness", 0.91f);
+            wardMirrorReportMat.SetFloat("_Smoothness", 0.93f);
             wardMirrorReportMat.SetFloat("_SmoothnessTextureChannel", 1f);
+            if (lit.name == "CTCC/CloseUpHeroPBR")
+            {
+                foreach (var m in new[] { wardMirrorRealMat, wardMirrorReportMat })
+                {
+                    m.SetTexture("_MetallicGlossMap", wardMirrorFoxedTex);
+                    m.SetFloat("_MicroStrength", 0);
+                    m.SetFloat("_OcclusionStrength", 0);
+                    m.SetFloat("_CavityStrength", 0);
+                }
+            }
         }
 
         private void CreateOpeningRake()
@@ -1742,6 +1763,7 @@ namespace CTCC
 
         private void ApplyIndirectLighting(bool layerB, bool layerM = false)
         {
+            BindSurfaceLighting(layerB, layerM);
             currentIndirectLayerR = !layerB && !layerM;
             monsoonLightningTimer = 0f;
             monsoonLightningStrength = 0f;
@@ -1780,7 +1802,7 @@ namespace CTCC
                 RenderSettings.fogDensity = 0.0022f;
             }
 
-            // Mode 2: Dual-Scenario Pre-Baked LightProbes SH L2 (atomic 0.05 ms swap on R<->B!)
+            // Moving meshes use the SH solution from the same bake as the static surfaces.
             if (giMode == "dual-probes")
             {
                 var probes = layerB ? reportLightProbes : realLightProbes;
@@ -1810,7 +1832,7 @@ namespace CTCC
             for (int i = 0; i < allProbes.Count; i++)
             {
                 var p = allProbes[i];
-                if (p == null || p.resolution == targetRes) continue;
+                if (p == null || p.mode != ReflectionProbeMode.Realtime || p.resolution == targetRes) continue;
                 p.resolution = targetRes;
                 changed = true;
             }
@@ -1969,12 +1991,19 @@ namespace CTCC
             }
             if (renderingProbe != null && renderingProbe.isActiveAndEnabled && !renderingProbe.IsFinishedRendering(reflectionRequest)) return;
             renderingProbe = null;
-            if (renderingVersion != reflectionVersion)
+            var mainCam = Camera.main;
+            if (!mainCam || allProbes.Count == 0) return;
+            bool changed = renderingVersion != reflectionVersion;
+            // Revisit probes skipped as distant when the player enters a new room.
+            // Movement only changes priority, it does not invalidate finished faces.
+            if (changed || (mainCam.transform.position - probeOrigin).sqrMagnitude > 12.25f)
             {
+                if (changed) refreshedProbes.Clear();
+                probeOrigin = mainCam.transform.position;
                 renderingVersion = reflectionVersion;
                 nextProbe = 0;
                 // Prioritize reflection probes nearest to the live camera first so active room reflections update first
-                var cam = Camera.main;
+                var cam = mainCam;
                 if (cam != null && allProbes.Count > 1)
                 {
                     Vector3 cp = cam.transform.position;
@@ -1988,11 +2017,10 @@ namespace CTCC
             }
             // Space probe cubemap renders by 2 frames so a layer swap never triggers back-to-back GPU spikes!
             if (Time.frameCount < nextProbeReadyFrame) return;
-            var mainCam = Camera.main;
             while (nextProbe < allProbes.Count)
             {
                 var probe = allProbes[nextProbe++];
-                if (probe == null || !probe.isActiveAndEnabled) continue;
+                if (probe == null || !probe.isActiveAndEnabled || refreshedProbes.Contains(probe)) continue;
                 // Skip far exterior/upper probes (>26m away) unless they are the only probe
                 if (mainCam != null && nextProbe > 1 && (probe.transform.position - mainCam.transform.position).sqrMagnitude > 676f)
                     continue;
@@ -2000,6 +2028,7 @@ namespace CTCC
                 reflectionRequest = probe.RenderProbe();
                 if (reflectionRequest >= 0)
                 {
+                    refreshedProbes.Add(probe);
                     renderingProbe = probe;
                     nextProbeReadyFrame = Time.frameCount + 2;
                 }
@@ -2016,7 +2045,13 @@ namespace CTCC
             if (wardMirrorRealMat != null) Destroy(wardMirrorRealMat);
             if (wardMirrorReportMat != null) Destroy(wardMirrorReportMat);
             if (wardMirrorFoxedTex != null) Destroy(wardMirrorFoxedTex);
-            if (Instance == this) Instance = null;
+            if (Instance == this)
+            {
+                Instance = null;
+                Shader.SetGlobalFloat("_AnSinhFinishEnabled", 0f);
+                Shader.SetGlobalTexture("_AnSinhContacts", null);
+                Shader.SetGlobalTexture("_AnSinhFinish", null);
+            }
             ReleasePortalNavLinks();
             if (navigation.valid) navigation.Remove();
             foreach (var snapshot in navigationCache)

@@ -260,14 +260,23 @@ def build_ceiling_beams():
 # --------------------------------------------------------------------------------------
 def build_ceiling_fan():
     mount = []
-    # Top ceiling bell canopy + rubber damper collar + sturdy painted steel downrod (50cm drop!)
+    # Top ceiling bell canopy + rubber damper collar + J-hook shackle + sturdy painted steel downrod (50cm drop!)
     mount.append(H.lathe("FanTopCanopy", [
         (0.014, 0.0), (0.078, -0.004), (0.074, -0.026), (0.026, -0.088), (0.015, -0.098)
-    ], (0, 0, 0), "enamel_white", seg=32))
-    mount.append(H.cyl("FanDownrod", (0, 0, -0.02), (0, 0, -0.44), 0.012, "paint_olive", seg=18))
+    ], (0, 0, 0), "enamel_white", seg=36))
+    mount.append(H.cyl("FanCanopyCollar", (0, 0, -0.094), (0, 0, -0.106), 0.019, "rubber", seg=20))
+    mount.append(H.cyl("FanCanopyScrew", (0.012, 0, -0.099), (0.024, 0, -0.099), 0.0038, "brass", seg=10))
+    mount.append(H.cyl("FanDownrod", (0, 0, -0.02), (0, 0, -0.44), 0.012, "paint_olive", seg=24))
+    # Braided safety cable & electrical lead grommet emerging along downrod
+    mount.append(H.pipe("FanWireLead", [
+        (0.015, 0.0, -0.08), (0.017, 0.008, -0.18), (0.016, -0.004, -0.34), (0.012, 0.0, -0.41)
+    ], 0.0035, "plastic_black", res=4))
+    mount.append(H.cyl("FanClevisPin", (-0.022, 0, -0.422), (0.022, 0, -0.422), 0.0042, "steel", seg=12))
     mount.append(H.lathe("FanLowCanopy", [
         (0.014, -0.34), (0.028, -0.36), (0.062, -0.415), (0.058, -0.432)
-    ], (0, 0, 0), "enamel_white", seg=32))
+    ], (0, 0, 0), "enamel_white", seg=36))
+    # Rectangular starting capacitor housing clipped under lower canopy
+    mount.append(H.box("FanCapBox", (0.028, 0.0, -0.402), (0.032, 0.044, 0.024), "plastic_black", bevel=0.003, seg=2))
 
     rotor = []
     mz = -0.475
@@ -275,27 +284,44 @@ def build_ceiling_fan():
     rotor.append(H.lathe("FanMotorBell", [
         (0.018, mz + 0.052), (0.082, mz + 0.048), (0.126, mz + 0.028), (0.132, mz + 0.004),
         (0.130, mz - 0.016), (0.114, mz - 0.034), (0.068, mz - 0.044), (0.0, mz - 0.046)
-    ], (0, 0, 0), "paint_olive", seg=36))
+    ], (0, 0, 0), "paint_olive", seg=44))
     rotor.append(H.lathe("FanTrimRing", [
         (0.130, mz + 0.007), (0.136, mz + 0.003), (0.136, mz - 0.006), (0.130, mz - 0.010)
-    ], (0, 0, 0), "brass", seg=36))
+    ], (0, 0, 0), "brass", seg=44))
     rotor.append(H.lathe("FanBottomCap", [
         (0.0, mz - 0.044), (0.052, mz - 0.044), (0.044, mz - 0.054), (0.0, mz - 0.056)
-    ], (0, 0, 0), "brass", seg=24))
-    # 3 classic 1400mm stamped enameled steel blades with bolted steel root forks & aerodynamic pitch
+    ], (0, 0, 0), "brass", seg=28))
+    # 12 stamped upper cooling vent louver slots & lower motor screws around stator bell
+    for vi in range(12):
+        va = vi * math.tau / 12.0
+        cv, sv = math.cos(va), math.sin(va)
+        rotor.append(H.box(f"FanVentSlot_{vi}", (cv * 0.092, sv * 0.092, mz + 0.042),
+                           (0.028, 0.009, 0.006), "steel_dark", bevel=0.001, rot=(0, 0, va)))
+        if vi % 2 == 0:
+            rotor.append(H.cyl(f"FanMotorScr_{vi}", (cv * 0.072, sv * 0.072, mz - 0.047),
+                               (cv * 0.072, sv * 0.072, mz - 0.038), 0.0035, "brass", seg=8))
+    # 3 classic 1400mm stamped enameled steel blades with bolted steel root forks, balance tabs & aerodynamic pitch
     for i in range(3):
         ang = math.radians(i * 120.0)
         ca, sa = math.cos(ang), math.sin(ang)
         rotor.append(H.box(f"FanArm_{i}", (ca * 0.185, sa * 0.185, mz - 0.016),
-                           (0.165, 0.054, 0.011), "steel_dark", bevel=0.002, rot=(math.radians(7.5), 0, ang)))
+                           (0.165, 0.054, 0.011), "steel_dark", bevel=0.0025, seg=2, rot=(math.radians(7.5), 0, ang)))
+        rotor.append(H.box(f"FanArmFlange_{i}", (ca * 0.238, sa * 0.238, mz - 0.024),
+                           (0.068, 0.092, 0.008), "steel_dark", bevel=0.002, seg=2, rot=(math.radians(8.0), 0, ang)))
         rotor.append(H.box(f"FanBlade_{i}", (ca * 0.465, sa * 0.465, mz - 0.022),
-                           (0.52, 0.142, 0.0055), "enamel_white", bevel=0.0025, rot=(math.radians(8.5), math.radians(1.5), ang)))
-        # Decorative lengthwise stiffening ribs pressed into each blade
-        rotor.append(H.box(f"FanBladeRib_{i}", (ca * 0.455, sa * 0.455, mz - 0.018),
-                           (0.46, 0.018, 0.004), "paint_olive", bevel=0.001, rot=(math.radians(8.5), math.radians(1.5), ang)))
-        for bo in (-0.018, 0.018):
-            rx, ry = ca * 0.242 - sa * bo, sa * 0.242 + ca * bo
-            rotor.append(H.cyl(f"FanBolt_{i}_{bo:.3f}", (rx, ry, mz - 0.032), (rx, ry, mz - 0.008), 0.0055, "brass", seg=10))
+                           (0.52, 0.142, 0.0055), "enamel_white", bevel=0.0028, seg=2, rot=(math.radians(8.5), math.radians(1.5), ang)))
+        # Decorative lengthwise stiffening ribs & stamped tip fold on each blade
+        for ro in (-0.036, 0.0, 0.036):
+            rx, ry = ca * 0.455 - sa * ro, sa * 0.455 + ca * ro
+            rotor.append(H.box(f"FanBladeRib_{i}_{ro:+.3f}", (rx, ry, mz - 0.0175),
+                               (0.45, 0.012 if ro == 0.0 else 0.008, 0.0035), "paint_olive" if ro == 0.0 else "enamel_white",
+                               bevel=0.001, rot=(math.radians(8.5), math.radians(1.5), ang)))
+        # 4 hex bolts + washers securing blade root to steel fork
+        for br in (0.222, 0.258):
+            for bo in (-0.024, 0.024):
+                rx, ry = ca * br - sa * bo, sa * br + ca * bo
+                rotor.append(H.cyl(f"FanWasher_{i}_{br:.3f}_{bo:+.3f}", (rx, ry, mz - 0.030), (rx, ry, mz - 0.026), 0.0085, "steel", seg=10))
+                rotor.append(H.cyl(f"FanBolt_{i}_{br:.3f}_{bo:+.3f}", (rx, ry, mz - 0.035), (rx, ry, mz - 0.006), 0.0052, "brass", seg=8))
 
     return {"FanMount": mount, "FanRotor": rotor}
 

@@ -89,8 +89,9 @@ SUBFAMILIES: dict[str, tuple[str, str, str, str]] = {
 }
 
 ITEM_SUBFAMILY_MAP: dict[str, str] = {
-    # 01 Ward (21)
+    # 01 Ward (40)
     "LIB-WARD-001": "01A", "LIB-WARD-002": "01A", "LIB-WARD-003": "01A", "LIB-WARD-004": "01A",
+    "LIB-WARD-040": "01A",
     "LIB-WARD-005": "01B", "LIB-WARD-006": "01B",
     "LIB-WARD-007": "01C", "LIB-WARD-008": "01C", "LIB-WARD-009": "01C", "LIB-WARD-015": "01C",
     "LIB-WARD-021": "01C", "LIB-WARD-022": "01C",
@@ -167,6 +168,7 @@ ITEM_SUBFAMILY_MAP: dict[str, str] = {
     "LIB-EXT-047": "07E",
     "LIB-EXT-048": "07D", "LIB-EXT-049": "07D", "LIB-EXT-050": "07D",
     "LIB-EXT-051": "07C", "LIB-EXT-052": "07B",
+    "LIB-EXT-053": "07C", "LIB-EXT-054": "07C", "LIB-EXT-055": "07C", "LIB-EXT-056": "07C",
     # 08 Modular Architecture (61)
     "LIB-ARCH-001": "08A", "LIB-ARCH-002": "08A", "LIB-ARCH-003": "08A", "LIB-ARCH-004": "08A",
     "LIB-ARCH-005": "08A", "LIB-ARCH-006": "08A", "LIB-ARCH-007": "08A", "LIB-ARCH-008": "08A",
@@ -223,7 +225,23 @@ def _build_source_trace_maps() -> tuple[dict[str, str], dict[str, str]]:
     return blends, py_texts
 
 
+# Assets whose active builder differs from same-named legacy/reference builders in the tree.
+_GENERATOR_SCRIPT_OVERRIDES = {
+    "CTCC_PROP_BedsideCabinet": "tools/blender_assets/loc03/build_ward_furniture_arch.py",
+    "CTCC_PROP_Ward102Bed": "tools/blender_assets/build_ward102_bed.py",
+    "CTCC_LOC03_WardBedCaregiver": "tools/blender_assets/loc03/build_ward_beds_curtain.py",
+    "CTCC_ENV_WallOutlet": "tools/blender_assets/loc03/build_ward_furniture_arch.py",
+    "CTCC_PROP_CH01CareSupplies": "tools/blender_assets/loc03/build_ward_props_store.py",
+    "CTCC_HALL_BladeSign": "tools/blender_assets/hall_staff/build_hall_doors_mep.py",
+    "CTCC_STAFF_BedStatusBoard": "tools/blender_assets/hall_staff/build_staff_kit.py",
+}
+
+
 def _resolve_generator_script(fbx: str, py_texts: dict[str, str]) -> str:
+    if fbx.startswith("CTCC_REAL_Dressing"):
+        return "tools/blender_assets/build_dressing.py"
+    if fbx in _GENERATOR_SCRIPT_OVERRIDES:
+        return _GENERATOR_SCRIPT_OVERRIDES[fbx]
     if fbx.startswith("CTCC_INTERIOR_"):
         return "tools/blender_assets/build_hospital_interior_details.py"
     # Prefer direct blender_assets/ or character_pipeline/ scripts over audit scripts
@@ -299,6 +317,38 @@ def build_catalog_entries() -> tuple[list[dict], list[dict], list[dict]]:
     items: list[dict] = []
     add = items.append
 
+    # DEC-WORLD-15. Reserve an adjacent B/R pair for each independent silhouette.
+    for kit, family, number, entries, rooms in [
+        ("Clinical", "02D", 37, [
+            ("Tray", "Khay thuốc", "Tabletop"), ("Blister", "Vỉ thuốc", "Tabletop"),
+            ("Kidney", "Khay quả đậu", "Tabletop"), ("Bottle", "Chai dịch", "Tabletop"),
+            ("Line1", "Dây truyền thả", "Wall"), ("Line2", "Dây truyền vòng", "Wall"),
+            ("Line3", "Dây truyền rối", "Wall"), ("Gauze", "Băng gạc", "Tabletop"),
+            ("Bedpan", "Bô dẹt inox", "Floor"), ("Urinal", "Bô vịt", "Floor")], ["Ward", "InjectionRoom"]),
+        ("Textile", "01D", 28, [
+            ("Fold", "Chăn gấp", "Tabletop"), ("Thrown", "Chăn hất lệch", "Tabletop"),
+            ("Crushed", "Chăn nhàu và gối xẹp", "Tabletop"), ("Towel", "Khăn vắt", "Wall"),
+            ("Curtain", "Rèm lửng", "Ceiling"), ("Tote", "Túi vải người nhà", "Floor")], ["Ward", "Reception"]),
+        ("Cable", "04A", 51, [
+            ("Coil", "Dây điện thoại xoắn", "Tabletop"), ("Lead", "Dây nguồn", "Wall"),
+            ("Strip", "Ổ chia điện", "Floor"), ("Duct", "Máng dây điện", "Wall")], ["Reception", "Ward", "Corridor"]),
+        ("Waste", "03B", 21, [
+            ("Yellow", "Túi y tế vàng", "Floor"), ("Black", "Túi rác đen", "Floor"),
+            ("Carton", "Thùng hồ sơ", "Floor"), ("Cart", "Xe inox", "Floor"),
+            ("Debris", "Giấy vụn và vữa", "Floor"), ("Cups", "Cốc giấy", "Tabletop")], ["Reception", "Corridor", "Ward"]),
+        ("Wet", "03C", 33, [
+            ("Scratch", "Trầy sơn", "Wall"), ("Stain", "Vệt dịch", "Floor"),
+            ("Step", "Dấu chân ẩm", "Floor"), ("Puddle", "Nước đọng", "Floor")], ["Reception", "Corridor", "Ward"]),
+    ]:
+        for tag, title, mount in entries:
+            for layer, mode in [("B", "ReportBOnly"), ("R", "RealROnly")]:
+                key = f"{SUBFAMILIES[family][0]}-{number:03d}"
+                ITEM_SUBFAMILY_MAP[key] = family
+                add(_entry(key, title+" · "+layer, tag+" "+layer, "CTCC_REAL_Dressing"+kit, tag+"_"+layer,
+                           mount, mode, rooms, ["R105", "R108"], era="2005" if layer == "B" else "2012",
+                           notes="DEC-WORLD-15 · " + ("URP DecalProjector / preview" if kit == "Wet" else "Cycles atlas 2K")))
+                number += 1
+
     # =========================================================================
     # 01 · WARD FURNITURE & PATIENT LIFE (LIB-WARD)
     # =========================================================================
@@ -311,6 +361,9 @@ def build_catalog_entries() -> tuple[list[dict], list[dict], list[dict]]:
     add(_entry("LIB-WARD-003", "Giường bệnh có chăn gối sinh hoạt (biến thể sống)", "Lived-In Hospital Ward Bed",
                "CTCC_LOC03_WardBedLived", None, "Floor", "PermanentRB", ["Ward"], ["R74", "R80"],
                collider="SolidBox", clearance_m=0.90, notes="Nệm có nếp nhăn, chăn gấp & dấu vết sinh hoạt thực tế."))
+    add(_entry("LIB-WARD-040", "Giường bệnh nhân số 03 có chăn gấp lệch & khăn người nhà", "Caregiver-Attended Ward Bed (Bed 03)",
+               "CTCC_LOC03_WardBedCaregiver", None, "Floor", "PermanentRB", ["Ward"], ["R74", "R80"],
+               collider="SolidBox", clearance_m=0.90, notes="Biến thể Giường 03 Phòng 101 riêng biệt (bảng số GIƯỜNG 03, phiếu bệnh án 03, chăn olive gấp mở & khăn vắt thành đầu giường)."))
     add(_entry("LIB-WARD-004", "Khung giường bệnh đã tháo rời (kho/bỏ hoang R)", "Dismantled Hospital Bed Frame",
                "CTCC_PROP_DismantledBedFrame", None, "Floor", "RealROnly", ["Storage", "Ward"], ["R67", "R72"],
                notes="Dùng cho kho dự trữ hoặc buồng bệnh tháo dỡ thực tại R 2012."))
@@ -911,6 +964,19 @@ def build_catalog_entries() -> tuple[list[dict], list[dict], list[dict]]:
     add(_entry("LIB-EXT-052", "Chốt ghi vé gửi xe đạp/xe máy 500đ–1.000đ & 2 xe đạp khung thép 2005", "2005 Hospital Bike Parking Ticket Desk (500d/1000d) & 2 Bicycles",
                "CTCC_REAL_VN2005ArchSignage", "ParkingTicketBoothAndBikes", "ExteriorGround", "PermanentRB", ["Courtyard"], ["R109"], era="1995-2005",
                notes="Bàn gỗ ghi phấn vé gửi xe, ghế nhựa bảo vệ, biển giá 2005 (500đ xe đạp / 1.000đ xe máy) và 2 xe đạp cổ điển."))
+    # DEC-WORLD-20 P1-5 Tropical Flora, Vines & Moss Overhaul
+    add(_entry("LIB-EXT-053", "Khóm cau cảnh nhiệt đới 5 thân đốt tre (Areca Palm)", "Multi-Stem Tropical Areca Palm Cluster",
+               "CTCC_ENV_ArecaPalmCluster", None, "ExteriorGround", "PermanentRB", ["Courtyard"], ["R73"], era="1987-2012",
+               notes="5 thân cau cảnh có đốt lá và 18 tàu lá lông chim uốn vòm 3D dùng atlas 2K TropicalPalm (DEC-WORLD-20 P1-5)."))
+    add(_entry("LIB-EXT-054", "Màn dây leo trầu bà / thằn lằn rủ mặt tiền & lam chắn nắng", "Cascading Architectural Facade Vine Drape",
+               "CTCC_ENV_FacadeVineDrape", None, "WallMount", "RealR", ["Courtyard", "Facade"], ["R73"], era="2005-2012",
+               notes="Thân dây leo gỗ bám tường + 8 lớp màn lá trầu bà/thằn lằn 3D rủ sâu 2,5 m dùng atlas 2K TropicalVine."))
+    add(_entry("LIB-EXT-055", "Đệm rêu nhung nhiệt đới 3D bám gờ tường rào & bồn cây", "3D Velvet Tropical Bryophyte Moss Clump",
+               "CTCC_ENV_WallMossClump", None, "ExteriorGround", "RealR", ["Courtyard", "Facade"], ["R73"], era="2005-2012",
+               notes="7 múi rêu nhung 3D kèm viền rêu lông chim bán trong suốt bám đỉnh bồn cây, mái đón và gờ tường rào."))
+    add(_entry("LIB-EXT-056", "Bụi dương xỉ nhiệt đới 16 tàu lá uốn vòm", "Radial Tropical Monsoon Sword-Fern Clump",
+               "CTCC_ENV_TropicalFernClump", None, "ExteriorGround", "PermanentRB", ["Courtyard"], ["R73"], era="1987-2012",
+               notes="16 tàu lá dương xỉ 2 tầng với gân lá 3D và normal map giọt nước dùng atlas 2K TropicalPalm."))
 
     # =========================================================================
     # 08 · MODULAR HOSPITAL ARCHITECTURE (LIB-ARCH)
@@ -1000,7 +1066,9 @@ def build_catalog_entries() -> tuple[list[dict], list[dict], list[dict]]:
         ("CTCC_CHR_AnApparition", "CharacterRig", "Nhân vật Bé An C01 (Digital Human P0)"),
         ("CTCC_CHR_Gatekeeper", "CharacterRig", "Nhân vật Kẻ Giữ Cửa CHAR005 (Digital Human P0)"),
         ("CTCC_CHR_MinhHand_FP", "CharacterRig", "Bàn tay góc nhìn thứ nhất của Minh (F101 Signing)"),
+        ("CTCC_CHR_MinhHand_Left_FP", "CharacterRig", "Bàn tay trái góc nhìn thứ nhất của Minh (tương tác vật thể · DEC-HANDS-01)"),
         ("CTCC_VFX_B08Echo", "StoryVFX", "Ấn tích nhận thức B08 độc quyền cuối CH01"),
+        ("CTCC_ARCH_AAADetails", "ArchitecturalTrim", "Bộ chi tiết kiến trúc AAA (phào chỉ, gờ bảo vệ góc, nắp hộp kỹ thuật — HospitalAuthoring.AAAArchitecture.cs)"),
         # Story-Exclusive Interactive Clues / Cutscene / Locked Drawers (DO NOT duplicate across rooms!)
         ("CTCC_PROP_ClipboardF101", "StoryExclusive", "Phiếu F101 độc quyền AN02 (CH01/02/06)"),
         ("CTCC_PROP_BayEnvelope", "StoryExclusive", "Phong bì ông Bảy B01 (tĩnh)"),
@@ -1027,6 +1095,7 @@ def build_catalog_entries() -> tuple[list[dict], list[dict], list[dict]]:
         ("CTCC_PROP_CH01DrawerContents", "StoryExclusive", "Đồ trong ngăn kéo bàn trực CH01"),
         ("CTCC_PROP_InteractiveDrawer", "StoryExclusive", "Ngăn kéo tương tác cơ học CH01"),
         ("CTCC_LOC02_DeskDrawer", "StoryExclusive", "Ngăn kéo bàn lễ tân LOC02"),
+        ("CTCC_LOC02_S1DoorWorking", "StoryExclusive", "Cửa S1 vận hành LOC02 có cánh bắc khép sau Lan (cutscene AN01 · DEC-V48-AN01-AAA-01)"),
         ("CTCC_LOC02_SpareBattery", "StoryExclusive", "Pin dự phòng quầy trực LOC02"),
         ("CTCC_LOC02_WallFittings", "StoryExclusive", "Cụm phụ kiện tường riêng LOC02"),
         ("CTCC_LOC03_Bed3Drawer", "StoryExclusive", "Ngăn kéo Giường 3 Phòng 101 (E11)"),
@@ -1256,7 +1325,7 @@ def build_catalog_entries() -> tuple[list[dict], list[dict], list[dict]]:
         },
     ]
 
-    return items, governed_records, presets
+    return sorted(items, key=lambda it: (it["categoryFolder"], it["libId"])), governed_records, presets
 
 
 def _load_unity_metrics() -> dict[str, dict]:
@@ -1360,7 +1429,7 @@ def build_manifest() -> dict:
     room_types = sorted({r for it in items for r in it["roomTypes"]})
     return {
         "schemaVersion": "2.4.0",
-        "decisionRef": "DEC-WORLD-08 / DEC-WORLD-09 / DEC-WORLD-11 / DEC-WORLD-12 / DEC-WORLD-13",
+        "decisionRef": "DEC-WORLD-08 / DEC-WORLD-09 / DEC-WORLD-11 / DEC-WORLD-12 / DEC-WORLD-13 / DEC-WORLD-14 / DEC-WORLD-15",
         "project": "Ca trực cuối cùng — Bệnh viện Đa khoa An Sinh (1987–2012)",
         "managementDirectories": {
             "unityPrefabLibrary": "Prototype/Assets/CTCC/Art/Library/",

@@ -48,11 +48,15 @@ namespace CTCC.Editor
                 "P102 · Bo sàn sứt và bụi giữ dưới tủ", "P102 · Vòng ố trên áo nệm");
             WeatheringSurface(detail, "Vữa nở phía sau ghế chờ", "Weathering_LimeSpall",
                 new(8.992f, 1.49f, -5.70f), Vector3.left, 1.80f, 1.69f);
+            WeatheringSurface(detail, "Vữa vụn rơi sau ghế chờ", "PlasterCrumbScatter",
+                new(8.62f, .008f, -5.70f), Vector3.up, 1.55f, .95f, -90f);
             WeatheringSurface(detail, "Mép trần đầu sảnh bị dột", "CH01_CeilingLeakStain",
                 new(7.43f, 3.592f, -6.93f), Vector3.down, 2.44f, 1.79f, -23f);
 
             WeatheringSurface(detail, "P102 · Sơn tróc từ góc dột", "Weathering_LimeSpall",
                 new(17.711f, 2.36f, -4.06f), Vector3.left, 1.44f, 2.47f);
+            WeatheringSurface(detail, "P102 · Vữa vụn chân tường đông", "PlasterCrumbScatter",
+                new(17.36f, .008f, -4.08f), Vector3.up, 1.48f, .92f, -90f);
             WeatheringSurface(detail, "P102 · Nước xuống chân tường đông", "CH01_LimeRunoff",
                 new(17.706f, .76f, -4.13f), Vector3.left, 1.21f, 1.44f);
             WeatheringSurface(detail, "P102 · Mốc ở chân tường ẩm", "MossDamp",
@@ -81,10 +85,14 @@ namespace CTCC.Editor
                 "HALL R · Bảng treo rút đi sau kiểm kê", "P101 R · Sơn bong dưới bậu xa hốc giường 4");
             WeatheringSurface(detail, "Hành lang · Vữa bong theo đường ẩm sát dầm", "Weathering_LimeSpall",
                 new(5.492f, 2.60f, 10.78f), Vector3.left, 2.03f, 1.52f);
+            WeatheringSurface(detail, "Hành lang · Vữa vụn rơi sát tường đông", "PlasterCrumbScatter",
+                new(5.16f, .008f, 10.78f), Vector3.up, 1.52f, .72f, -90f);
             WeatheringSurface(detail, "Hành lang · Dấu bảng đã tháo", "Weathering_InventoryGhost",
                 new(2.507f, 1.70f, 11.49f), Vector3.right, .74f, .90f);
             WeatheringSurface(detail, "P101 · Sơn bong dưới bậu", "Weathering_LimeSpall",
                 new(7.54f, .69f, 7.993f), Vector3.back, 1.45f, .99f);
+            WeatheringSurface(detail, "P101 · Vữa vụn dưới bậu bắc", "PlasterCrumbScatter",
+                new(7.54f, .008f, 7.64f), Vector3.up, 1.48f, .82f, 0f);
         }
 
         private static void DressWeatheredFacade(ZoneRegion region)
@@ -111,32 +119,58 @@ namespace CTCC.Editor
         private static void WeatheringSurface(Transform parent, string name, string texture, Vector3 at,
             Vector3 normal, float width, float height, float roll = 0f)
         {
-            // Place the wear on the receiving plane so it reads with the flashlight on all renderer presets.
-            var quad = GameObject.CreatePrimitive(PrimitiveType.Quad);
-            quad.name = name;
-            quad.transform.SetParent(parent, false);
-            quad.transform.localPosition = at;
-            Vector3 up = Mathf.Abs(normal.y) > .92f ? Vector3.forward : Vector3.up;
-            quad.transform.localRotation = Quaternion.LookRotation(-normal, up) * Quaternion.Euler(0, 0, roll);
-            quad.transform.localScale = new Vector3(width, height, 1f);
-            Object.DestroyImmediate(quad.GetComponent<MeshCollider>());
-            string path = Root + "/Generated/Materials/SurfaceWeathering_" + texture + ".mat";
-            var surface = AssetDatabase.LoadAssetAtPath<Material>(path);
-            bool create = surface == null;
-            if (create)
+            // DEC-WORLD-18: Zero legacy flat weathering Quads — ALL weathering surfaces use real URP DBuffer DecalProjectors
+            // with 2048² PBR height/normal/gloss maps so walls, floors and mattresses react genuinely to the flashlight!
+            string decalKey = texture switch
             {
-                surface = new Material(Shader.Find("Universal Render Pipeline/Lit"));
-                surface.SetTexture("_BaseMap", Tex(texture));
-                surface.SetFloat("_Smoothness", .10f);
+                "DampFloor" => "PuddleMirror",
+                "Weathering_LimeSpall" => "PlasterPeel",
+                "CH01_LimeRunoff" => "WaterRun",
+                "MossDamp" => "MossDamp",
+                "CH01_CeilingLeakStain" => "CH01_CeilingLeakStain",
+                "FloorScuffGrime" => "BedDragScuff",
+                "Weathering_MattressTide" => "MattressTideStain",
+                "PlasterCrumbScatter" => "PlasterCrumbScatter",
+                _ => texture
+            };
+            string matPath = Root + "/Generated/Materials/Decal_" + decalKey + ".mat";
+            var mat = AssetDatabase.LoadAssetAtPath<Material>(matPath);
+            if (mat == null)
+            {
+                var template = AssetDatabase.LoadAssetAtPath<Material>(
+                    "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Decal.mat");
+                var shader = template != null ? template.shader : Shader.Find("Shader Graphs/Decal");
+                mat = template != null ? new Material(template) : new Material(shader);
+                mat.name = "Decal_" + decalKey;
+                var baseTex = Tex(texture);
+                mat.SetTexture("Base_Map", baseTex);
+                mat.SetTexture("_BaseMap", baseTex);
+                mat.SetFloat("Normal_Blend", 0f);
+                AssetDatabase.CreateAsset(mat, matPath);
+                EditorUtility.SetDirty(mat);
             }
-            // Reflections must fade with the stain so the clear border does not show under the torch.
-            surface.SetFloat("_BlendModePreserveSpecular", 0f);
-            surface.DisableKeyword("_ALPHAPREMULTIPLY_ON");
-            Transparent(surface, Color.white);
-            if (create) AssetDatabase.CreateAsset(surface, path);
-            var renderer = quad.GetComponent<MeshRenderer>();
-            renderer.sharedMaterial = surface;
-            renderer.shadowCastingMode = ShadowCastingMode.Off;
+            var go = Group(name, parent, at).gameObject;
+            Vector3 up = Mathf.Abs(normal.y) > .92f ? Vector3.forward : Vector3.up;
+            go.transform.localRotation = Quaternion.LookRotation(-normal, up) * Quaternion.Euler(0, 0, roll);
+            var projector = go.AddComponent<UnityEngine.Rendering.Universal.DecalProjector>();
+            projector.material = mat;
+            float depth = decalKey is "PuddleMirror" or "BedDragScuff" or "PlasterCrumbScatter" ? .10f
+                : decalKey == "MattressTideStain" ? .18f : .14f;
+            projector.size = new Vector3(width, height, depth);
+            projector.pivot = Vector3.zero;
+            projector.drawDistance = 22f;
+            projector.fadeScale = .90f;
+            projector.startAngleFade = 150f;
+            projector.endAngleFade = 180f;
+            projector.fadeFactor = decalKey switch
+            {
+                "PuddleMirror" => .88f,
+                "PlasterPeel" => .90f,
+                "PlasterCrumbScatter" => .92f,
+                "MattressTideStain" => .86f,
+                "WaterRun" => .82f,
+                _ => .86f
+            };
         }
     }
 }

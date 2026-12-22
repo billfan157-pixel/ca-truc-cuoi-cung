@@ -3,7 +3,8 @@ param(
     [switch]$SkipGenerate,
     [switch]$SkipBuild,
     [switch]$Development,
-    [switch]$Shipping
+    [switch]$Shipping,
+    [switch]$Compress
 )
 
 $ErrorActionPreference = 'Stop'
@@ -78,7 +79,7 @@ sys.exit(p.returncode)
 
 if (!$SkipGenerate) {
     $genLog = Join-Path $outAbs 'generate-scenes.log'
-    Write-Host "[CTCC] Generating hospital regions, dual GI LightProbes & multi-scene occlusion..."
+    Write-Host "[CTCC] Generating regions, multi-scene occlusion and both R/B lightmap, SH and room probe sets..."
     $rc = Invoke-CleanUnity -WorkDir $project -ArgsList @(
         '-batchmode', '-quit', '-job-worker-count', '4',
         '-projectPath', $project,
@@ -93,6 +94,8 @@ if (!$SkipGenerate) {
 }
 
 if (!$SkipBuild) {
+    & $python (Join-Path $repo 'tools\verify_surface_gi.py')
+    if ($LASTEXITCODE -ne 0) { throw "Surface lighting preflight failed (exit $LASTEXITCODE)." }
     Invoke-PrewarmTypeDb -ProjectDir $project
     $exe = Join-Path $outAbs 'CaTrucCuoiCung.exe'
     $buildLog = Join-Path $outAbs 'build.log'
@@ -105,6 +108,7 @@ if (!$SkipBuild) {
     )
     if ($Development) { $buildArgs += '-ctcc-development' }
     if ($Shipping) { $buildArgs += '-ctcc-shipping' }
+    if ($Compress) { $buildArgs += '-ctcc-compress' }
     Write-Host "[M2] Building Windows x64 Player (Shipping=$Shipping) -> $exe ..."
     $rc = Invoke-CleanUnity -WorkDir $project -ArgsList $buildArgs
     if ($rc -ne 0 -or !(Select-String -LiteralPath $buildLog -Quiet -Pattern '^CTCC_BUILD ')) {
@@ -122,6 +126,7 @@ if (!$SkipBuild) {
         "revision=$revision",
         "development=$Development",
         "shipping=$Shipping",
+        "compress=$Compress",
         "unity=$version",
         "prototype_diff=$protoDiff",
         "assembly_sha256=$((Get-FileHash -LiteralPath $managed).Hash.ToLowerInvariant())"

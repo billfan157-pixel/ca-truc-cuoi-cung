@@ -247,6 +247,8 @@ namespace CTCC.Editor
         {
             var ward = Group(id + " · Kit 4 giường", perm);
             var family = Group(id + " · Đồ người nhà (B)", reported);
+            var variant = new RoomVariation(id);
+            var vacant = Group(id + " · R", zones["CAMPUS_WINGS"].real);
             float near = room.yMin + 1.18f;
             float far = room.yMax - 1.16f;
             for (int side = 0; side < 2; side++)
@@ -258,29 +260,24 @@ namespace CTCC.Editor
                 {
                     float z = row == 0 ? near : far;
                     var bed = new Vector3(headX + intoRoom * 1.13f, y, z);
-                    if (row == 0 && side == 0)
-                    {
-                        staticArchitecture.Add(PlaceBlenderPart("CTCC_PROP_Ward102Bed", "Frame", ward, bed, bedYaw,
-                            castShadows: false));
-                        PlaceBlenderPart("CTCC_PROP_Ward102Bed", "Mattress", ward, bed, bedYaw, castShadows: false);
-                        AddWardTextiles(family, bed, bedYaw, tucked: Mathf.RoundToInt(room.xMin + y) % 2 == 0);
-                    }
+                    bool modular = row == 0 && side == 0;
+                    VariedBed(variant, side * 2 + row, ward, family, vacant, bed, bedYaw, modular);
+                    if (modular) AddWardTextiles(family, bed, bedYaw, tucked: variant.Tucked(0));
+                    var cabinet = new Vector3(headX + intoRoom * .31f, y, z + (row == 0 ? .78f : -.78f));
+                    if (id.StartsWith("P20") || id.StartsWith("KC-F"))
+                        DressBay(variant, side * 2 + row, family, vacant, bed, bedYaw, cabinet);
                     else
-                        staticArchitecture.Add(PlaceBlenderModel("CTCC_PROP_WardBed", ward, bed, bedYaw,
-                            pairRB: true, castShadows: false));
-                    staticArchitecture.Add(PlaceBlenderModel("CTCC_PROP_BedsideCabinet", ward,
-                        new Vector3(headX + intoRoom * .31f, y, z + (row == 0 ? .78f : -.78f)), bedYaw,
-                        pairRB: true, castShadows: false));
+                        staticArchitecture.Add(PlaceBlenderModel("CTCC_PROP_BedsideCabinet", ward, cabinet, bedYaw, true, castShadows: false));
                     AddBedGasRail(ward, new Vector3(headX + intoRoom * .015f, y + 1.42f, z), -bedYaw);
                     InfrastructureSign("Bed" + (2 * side + row + 1), bed + new Vector3(intoRoom * 1.01f, .73f, 0),
                         Vector3.right * intoRoom, new Vector2(.21f, .066f), ward);
                 }
                 Vector3 railAt = new Vector3(headX + (side == 0 ? 2.04f : -.14f), y + 2.74f, (near + far) * .5f);
                 PlaceBlenderPart("CTCC_ENV_CurtainAssembly", "CurtainTrack", ward, railAt, 0f, scale: new Vector3(.80f, 1f, 1f));
-                PlaceBlenderPart("CTCC_ENV_CurtainAssembly", "CurtainCloth", ward, railAt, 0f, scale: new Vector3(.29f, 1f, .85f));
+                PlaceBlenderPart("CTCC_ENV_CurtainAssembly", "CurtainCloth", ward, railAt, 0f, scale: new Vector3(variant.Curtain(side), 1f, .85f));
             }
             var familyAt = new Vector3(room.xMin + .55f, y, (near + far) * .5f);
-            PlaceBlenderModel("CTCC_LOC03_WardStool", ward, familyAt, 8f, pairRB: true, castShadows: false);
+            PlaceBlenderModel("CTCC_LOC03_WardStool", ward, familyAt + variant.Shift(0), variant.Yaw(0), pairRB: true, castShadows: false);
             PlaceBlenderModel("CTCC_PROP_PatientBag", family, familyAt + new Vector3(.44f, 0, .24f), -20f,
                 pairRB: false, castShadows: false);
             InfrastructureSign("Family", new Vector3(room.xMin + .015f, y + 1.10f, familyAt.z), Vector3.right, new Vector2(.40f, .13f), ward);

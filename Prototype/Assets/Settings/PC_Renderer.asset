@@ -73,10 +73,11 @@ MonoBehaviour:
   atmosphereShader: {fileID: 4800000, guid: 40e7fa74fbe725248952669e0aa41eb0, type: 3}
   fogDensityR: 0.0155
   fogDensityB: 0.0075
-  heightFalloff: 0.52
-  indoorFogStrength: 0.17
+  heightFalloff: 0.5
+  indoorFogStrength: 0.18
   haloStrength: 0.92
   contactShadowStrength: 0.48
+  volumetricShaftStrength: 1.05
 --- !u!114 &6618209436517684002
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -91,11 +92,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.DecalRendererFeature
   m_Active: 1
   m_Settings:
-    technique: 2
+    technique: 1
     maxDrawDistance: 24
     decalLayers: 0
     dBufferSettings:
-      surfaceData: 1
+      surfaceData: 2
     screenSpaceSettings:
       normalBlend: 0
 --- !u!114 &7833122117494664109

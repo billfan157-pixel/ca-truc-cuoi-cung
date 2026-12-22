@@ -8,6 +8,7 @@ Shader "CTCC/AtmosphericHeightFog"
         _IndoorFogStrength("Indoor Far Corridor Haze", Range(0.0, 0.45)) = 0.17
         _HaloStrength("Volumetric Light Halo Strength", Range(0.0, 1.5)) = 0.92
         _ContactShadowStrength("Screen-Space Contact Shadow Strength", Range(0.0, 0.85)) = 0.48
+        _VolumetricShaftStrength("Volumetric Shadowed Shaft Strength", Range(0.0, 1.5)) = 1.0
     }
 
     SubShader
@@ -30,9 +31,11 @@ Shader "CTCC/AtmosphericHeightFog"
             #pragma target 3.5
             #pragma vertex Vert
             #pragma fragment Frag
+            #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE _MAIN_LIGHT_SHADOWS_SCREEN
 
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DeclareDepthTexture.hlsl"
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Shadows.hlsl"
 
             CBUFFER_START(UnityPerMaterial)
                 half _FogDensityR;
@@ -41,6 +44,7 @@ Shader "CTCC/AtmosphericHeightFog"
                 half _IndoorFogStrength;
                 half _HaloStrength;
                 half _ContactShadowStrength;
+                half _VolumetricShaftStrength;
             CBUFFER_END
 
             // Driven globally by HospitalScene.ApplyIndirectLighting, FirstPerson & EnvironmentMotion
@@ -68,6 +72,10 @@ Shader "CTCC/AtmosphericHeightFog"
             // Driven zero-copy by DEC-V43-AUDIO-UX-ID-01 (safe-zone tungsten warmth & focused-listening rim; 0 at idle/QA!)
             float _CtccSanctuaryWarmth;
             float _CtccListeningFocus;
+            // DEC-WORLD-20 P1-7: Beat-by-beat atmospheric volumetric & color-temperature modulation (0 at idle/QA -> 1.0x default!)
+            float _CtccBeatLightWarmth;
+            float _CtccBeatVolumetricScale;
+            float _CtccBeatShadowDepth;
 
             struct Varyings
             {
@@ -102,14 +110,59 @@ Shader "CTCC/AtmosphericHeightFog"
                 return falloff * falloff * depthVisibility * viewFade * scatterBoost;
             }
 
+            // Henyey-Greenstein Mie forward-scattering phase function for dusty/humid hospital air
+            float HenyeyGreenstein(float cosTheta, float g)
+            {
+                float g2 = g * g;
+                float denom = max(0.001, 1.0 + g2 - 2.0 * g * cosTheta);
+                return (1.0 - g2) / (4.0 * 3.14159265 * pow(denom, 1.5));
+            }
+
+            // Layered 3D drifting volumetric dust/mist density (strictly frozen when Reduced Motion is active)
+            float VolumetricDustNoise(float3 p, float t)
+            {
+                float n1 = sin(p.x * 1.35 + t * 0.72) * cos(p.y * 1.70 - t * 0.44) * sin(p.z * 1.28 + t * 0.58);
+                float n2 = cos(p.x * 2.90 - p.z * 2.40 + t * 0.35) * sin(p.y * 2.65 + t * 0.51);
+                return saturate(0.76 + 0.18 * n1 + 0.10 * n2);
+            }
+
+            // 2-tap screen-space volumetric shadow occlusion along segment from sampleWS toward flashlight emitter
+            // Carves crisp shadow shafts behind bed rails, IV poles, curtains, and door frames!
+            float SampleBeamOcclusion(float3 sampleWS, float3 lightPosWS)
+            {
+                float vis = 1.0;
+                [unroll]
+                for (int k = 1; k <= 2; k++)
+                {
+                    float fracK = (float)k * 0.36;
+                    float3 probeWS = lerp(sampleWS, lightPosWS, fracK);
+                    float4 probeCS = TransformWorldToHClip(probeWS);
+                    if (probeCS.w <= 0.08) continue;
+                    float4 sp = ComputeScreenPos(probeCS);
+                    float2 uv = sp.xy / sp.w;
+                    if (any(uv < 0.01) || any(uv > 0.99)) continue;
+                    float sceneEye = LinearEyeDepth(SampleSceneDepth(uv), _ZBufferParams);
+                    float deltaEye = probeCS.w - sceneEye;
+                    if (deltaEye > 0.05 && deltaEye < 1.85)
+                    {
+                        vis *= smoothstep(0.05, 0.28, 0.28 - min(deltaEye, 0.28)) * 0.22 + 0.14;
+                    }
+                }
+                return saturate(vis);
+            }
+
             // 1.0 when point is outdoors (courtyard, street, campus, or open Inner Light Court), 0.0 inside buildings
             float ExteriorMask(float3 p)
             {
-                // Main Hospital K-A Ground Floor interior box: x in [-1.05..17.15], z in [-8.02..22.05], y in [-0.25..3.65]
-                float inMainX = step(-1.05, p.x) * step(p.x, 17.15);
-                float inMainZ = step(-8.02, p.z) * step(p.z, 22.05);
-                float inMainY = step(-0.35, p.y) * step(p.y, 3.68);
-                float inMain = inMainX * inMainZ * inMainY;
+                // Main Hospital K-A Ground Floor exact multi-wing interior boxes (y in [-0.35..3.68]):
+                float in1FY = step(-0.35, p.y) * step(p.y, 3.68);
+                // South/Center main block (LOC02, HALL, P.101, KA-102W, KA-101W, KA-103W, KA-106E, KA-KD-LINK)
+                float inKA1F_S = step(-14.92, p.x) * step(p.x, 17.92) * step(-7.95, p.z) * step(p.z, 22.05);
+                // North clinical wing (KA-107N, S2/S3, KA-108E1, KA-108E2, KA-108W-S, KA-108-HallS)
+                float inKA1F_M = step(-7.95, p.x) * step(p.x, 17.92) * step(22.05, p.z) * step(p.z, 39.92);
+                // North K-C link wing (KA-108W-N, KA-108-HallN)
+                float inKA1F_N = step(-5.92, p.x) * step(p.x, 9.92) * step(39.92, p.z) * step(p.z, 49.85);
+                float inMain = saturate(inKA1F_S + inKA1F_M + inKA1F_N) * in1FY;
 
                 // Inner Light Court (Sân sáng) is open to monsoon rain & mist!
                 float inLightCourt = step(5.58, p.x) * step(p.x, 14.22) * step(8.08, p.z) * step(p.z, 14.12);
@@ -220,10 +273,10 @@ Shader "CTCC/AtmosphericHeightFog"
                 half3 finalFogCol = lerp(extFogCol, indoorCol, (half)saturate(indoorMask));
 
                 // --- 2B. ZERO-COPY SCREEN-SPACE CONTACT SHADOWS (grounds small props, binders, bottles, slippers & tires!) ---
-                // Short-range screen-space depth march strictly within 0.35m..10.5m; High=6 steps, Medium=4 steps, Low=off.
+                // Short-range screen-space depth march strictly within 0.22m..12.0m; High=8 steps, Medium=4 steps, Low=off.
                 half contactShadowMul = 1.0h;
                 float contactFade = (!isSky && _ContactShadowStrength > 0.01 && quality > 0.25)
-                    ? smoothstep(0.32, 0.58, dist) * smoothstep(10.8, 5.2, dist)
+                    ? smoothstep(0.22, 0.44, dist) * smoothstep(12.5, 5.8, dist)
                     : 0.0;
                 if (contactFade > 0.01)
                 {
@@ -232,21 +285,21 @@ Shader "CTCC/AtmosphericHeightFog"
                     float3 keyDirWS = extWeight > 0.5
                         ? moonDir
                         : (layerB > 0.5 ? normalize(float3(0.14, 0.96, 0.22))
-                            : (_CtccTorchIntensity > 0.05 ? normalize(-_CtccTorchDir.xyz + float3(0.0, 0.42, 0.0))
+                            : (_CtccTorchIntensity > 0.05 ? normalize(-_CtccTorchDir.xyz + float3(0.0, 0.44, 0.0))
                                 : normalize(float3(0.18, 0.92, 0.34))));
                     if (dot(_CtccContactLightDir.xyz, _CtccContactLightDir.xyz) > 0.1)
                         keyDirWS = normalize(_CtccContactLightDir.xyz);
 
-                    int steps = quality > 0.75 ? 6 : 4;
-                    float rayLen = lerp(0.16, 0.28, saturate(dist / 7.0));
-                    float thickness = lerp(0.045, 0.135, saturate(dist / 8.0));
+                    int steps = quality > 0.75 ? 8 : 4;
+                    float rayLen = lerp(0.14, 0.34, saturate(dist / 6.5));
+                    float thickness = lerp(0.036, 0.140, saturate(dist / 7.5));
                     // Interleaved gradient noise per pixel breaks up step banding cleanly at zero texture cost!
                     float dither = frac(52.9829189 * frac(dot(input.positionCS.xy, float2(0.06711056, 0.00583715))));
                     float occ = 0.0;
                     [loop]
                     for (int s = 0; s < steps; s++)
                     {
-                        float fracT = ((float)s + 0.35 + dither * 0.65) / (float)steps;
+                        float fracT = ((float)s + 0.30 + dither * 0.70) / (float)steps;
                         float3 sampleWS = worldPos + keyDirWS * (rayLen * fracT);
                         float4 sampleCS = TransformWorldToHClip(sampleWS);
                         if (sampleCS.w <= 0.001) break;
@@ -259,20 +312,21 @@ Shader "CTCC/AtmosphericHeightFog"
                         float rayEye = sampleCS.w;
                         float deltaEye = rayEye - sceneEye;
                         // Hit if scene geometry sits in front of the marched ray within thin local contact shell!
-                        if (deltaEye > 0.008 && deltaEye < thickness)
+                        if (deltaEye > 0.006 && deltaEye < thickness)
                         {
-                            float weight = (1.0 - fracT * 0.55) * (1.0 - deltaEye / thickness);
+                            float weight = (1.0 - fracT * 0.50) * (1.0 - deltaEye / thickness);
                             occ = max(occ, weight);
                         }
                     }
                     // Keep Layer B slightly softer than dramatic R chiaroscuro
-                    float csPower = _ContactShadowStrength * lerp(1.0, 0.68, layerB) * lerp(0.65, 1.0, quality) * contactFade;
+                    float csPower = _ContactShadowStrength * lerp(1.0, 0.72, layerB) * lerp(0.65, 1.0, quality) * contactFade;
                     contactShadowMul = (half)saturate(1.0 - occ * csPower);
                 }
 
                 // --- 3. ANALYTICAL VOLUMETRIC PRACTICAL LIGHT HALOS + HANDHELD FLASHLIGHT DUST SCATTER ---
                 half3 haloAdd = half3(0.0h, 0.0h, 0.0h);
-                float haloScale = _HaloStrength * lerp(0.52, 1.0, quality);
+                float beatVolMul = (_CtccBeatVolumetricScale > 0.05) ? clamp(_CtccBeatVolumetricScale, 0.65, 1.45) : 1.0;
+                float haloScale = _HaloStrength * lerp(0.52, 1.0, quality) * beatVolMul;
                 float maxHaloDist = isSky ? 90.0 : dist;
 
                 if (haloScale > 0.01)
@@ -291,9 +345,37 @@ Shader "CTCC/AtmosphericHeightFog"
                         // Distant K-D Emergency roof crimson rain-haze beacon!
                         float hKD = PointHalo(camPos, rayDir, maxHaloDist, float3(24.5, 5.20, 12.2), 4.20, 0.30 * lerp(1.0, 0.65, layerB));
                         haloAdd += half3(0.94, 0.16, 0.12) * (half)(hKD * haloScale * extWeight);
+                        // Exterior shadowed moonlight volumetric shafts (real MainLight shadow-map raymarch in monsoon mist!)
+                        #if defined(_MAIN_LIGHT_SHADOWS) || defined(_MAIN_LIGHT_SHADOWS_CASCADE)
+                        if (quality > 0.75 && _VolumetricShaftStrength > 0.01 && layerB < 0.85)
+                        {
+                            float moonDither = frac(52.9829189 * frac(dot(input.positionCS.xy, float2(0.06711056, 0.00583715))));
+                            float moonMaxD = min(maxHaloDist, 24.0);
+                            float moonStartD = 2.2;
+                            if (moonMaxD > moonStartD + 0.5)
+                            {
+                                float moonAccum = 0.0;
+                                float moonPhase = HenyeyGreenstein(dot(rayDir, moonDir), 0.56);
+                                float moonStep = (moonMaxD - moonStartD) / 6.0;
+                                [unroll]
+                                for (int ms = 0; ms < 6; ms++)
+                                {
+                                    float mt = moonStartD + ((float)ms + moonDither) * moonStep;
+                                    float3 mPos = camPos + rayDir * mt;
+                                    float4 sc = TransformWorldToShadowCoord(mPos);
+                                    float sh = MainLightRealtimeShadow(sc);
+                                    float hWeight = exp(-max(0.0, mPos.y) * (_HeightFalloff * 0.75));
+                                    moonAccum += sh * hWeight * VolumetricDustNoise(mPos * 0.35, t * 1.2);
+                                }
+                                float moonShaft = (moonAccum / 6.0) * moonPhase * saturate((moonMaxD - moonStartD) / 16.0)
+                                                * (1.0 - layerB) * _VolumetricShaftStrength * haloScale * extWeight * 0.055;
+                                haloAdd += half3(0.54, 0.74, 0.94) * (half)moonShaft;
+                            }
+                        }
+                        #endif
                     }
 
-                    // Indoor HALL & STAFF crimson CẤP CỨU volumetric glow (only visible inside corridors when facing north!)
+                    // Indoor HALL, STAFF & Main Block K-A 1F volumetric light pools (strictly room-gated, zero wall bleed!)
                     if (indoorMask > 0.1)
                     {
                         float erBoost = lerp(1.0, 0.34, layerB);
@@ -302,18 +384,95 @@ Shader "CTCC/AtmosphericHeightFog"
                         float hHallER = PointHalo(camPos, rayDir, maxHaloDist, float3(4.0, 2.86, 15.55), 1.95, 0.30 * erBoost) * hallCorr;
                         float hStaffER = PointHalo(camPos, rayDir, maxHaloDist, float3(0.05, 2.86, 15.55), 1.65, 0.26 * erBoost) * staffCorr;
                         haloAdd += half3(0.94, 0.18, 0.13) * (half)((hHallER + hStaffER) * haloScale);
+
+                        // Subtle overhead fluorescent (B) / cold damp air-shaft (R) volumetric halos in K-A 1F clinical zones
+                        float clinBoost = lerp(0.11, 0.085, layerB) * haloScale;
+                        half3 clinCol = lerp(half3(0.46, 0.66, 0.78), half3(0.76, 0.90, 0.82), (half)layerB);
+                        float inKA1F = step(-0.30, camPos.y) * step(camPos.y, 3.65);
+                        if (inKA1F > 0.5)
+                        {
+                            float hKDLink = PointHalo(camPos, rayDir, maxHaloDist, float3(13.60, 3.35, 18.10), 2.15, 0.22 * lerp(1.0, 0.36, layerB))
+                                          * step(9.10, camPos.x) * step(14.10, camPos.z) * step(camPos.z, 22.10);
+                            haloAdd += lerp(half3(0.92, 0.24, 0.18), half3(0.76, 0.90, 0.82), (half)layerB) * (half)(hKDLink * haloScale);
+
+                            float hFluoro = 0.0;
+                            // HALL mid fluorescent pool
+                            hFluoro += PointHalo(camPos, rayDir, maxHaloDist, float3(4.0, 3.38, 7.60), 1.75, 0.75) * hallCorr;
+                            // KA-102W Injection/Dressing
+                            hFluoro += PointHalo(camPos, rayDir, maxHaloDist, float3(-12.90, 3.32, -3.60), 1.85, 0.90)
+                                     * step(camPos.x, -10.8) * step(camPos.z, 0.60);
+                            // KA-103W Sluice
+                            hFluoro += PointHalo(camPos, rayDir, maxHaloDist, float3(-4.70, 3.32, 6.90), 1.80, 0.90)
+                                     * step(-8.40, camPos.x) * step(camPos.x, -1.0) * step(3.70, camPos.z) * step(camPos.z, 10.20);
+                            // KA-107N Doctor Duty
+                            hFluoro += PointHalo(camPos, rayDir, maxHaloDist, float3(-3.20, 3.25, 24.60), 1.95, 0.85)
+                                     * step(-8.0, camPos.x) * step(camPos.x, 2.55) * step(22.0, camPos.z) * step(camPos.z, 32.10);
+                            // KA-108E1 Sterilization
+                            hFluoro += PointHalo(camPos, rayDir, maxHaloDist, float3(13.15, 3.32, 26.50), 1.95, 0.90)
+                                     * step(8.40, camPos.x) * step(22.0, camPos.z) * step(camPos.z, 31.20);
+                            // KA-101W Lift Lobby
+                            hFluoro += PointHalo(camPos, rayDir, maxHaloDist, float3(-12.90, 3.32, 5.20), 1.90, 0.85)
+                                     * step(camPos.x, -8.20) * step(0.30, camPos.z) * step(camPos.z, 9.80);
+                            // Room 101 north moonlight window air-shafts (x=[6..13.5], z=7.85) & P.102 east window mist
+                            float inWard101 = step(5.55, camPos.x) * step(camPos.x, 13.85) * step(1.90, camPos.z) * step(camPos.z, 8.15);
+                            if (inWard101 > 0.5 && layerB < 0.75)
+                            {
+                                float hW1 = PointHalo(camPos, rayDir, maxHaloDist, float3(7.45, 2.20, 7.82), 1.65, 0.16 * (1.0 - layerB));
+                                float hW2 = PointHalo(camPos, rayDir, maxHaloDist, float3(10.55, 2.20, 7.82), 1.65, 0.16 * (1.0 - layerB));
+                                haloAdd += half3(0.46, 0.68, 0.88) * (half)((hW1 + hW2) * haloScale);
+                            }
+                            float inWard102 = step(9.05, camPos.x) * step(camPos.x, 17.85) * step(-7.80, camPos.z) * step(camPos.z, 1.65);
+                            if (inWard102 > 0.5 && layerB < 0.75)
+                            {
+                                float hE102 = PointHalo(camPos, rayDir, maxHaloDist, float3(17.45, 2.15, -5.40), 1.75, 0.15 * (1.0 - layerB));
+                                haloAdd += half3(0.46, 0.68, 0.88) * (half)(hE102 * haloScale);
+                            }
+                            haloAdd += clinCol * (half)(hFluoro * clinBoost);
+                        }
                     }
 
-                    // Analytical volumetric flashlight dust/mist scatter (strictly depth-clamped, zero close-wall washout!)
-                    if (_CtccTorchIntensity > 0.05 && dist > 1.35)
+                    // AAA 3D Volumetric Raymarched Flashlight Beam with Shadow Occlusion & Dust Turbulence
+                    if (_CtccTorchIntensity > 0.05 && dist > 0.65 && _VolumetricShaftStrength > 0.01)
                     {
+                        float3 tPos = _CtccTorchPos.xyz;
                         float3 tDir = normalize(_CtccTorchDir.xyz);
-                        float coneAlign = saturate(dot(rayDir, tDir));
-                        // Tight dusty cone shaft peaking along beam core & fading gracefully beyond 9m
-                        float shaft = pow(coneAlign, 14.0) * smoothstep(1.35, 3.6, dist) * saturate(1.0 - max(0.0, dist - 7.5) / 14.0);
-                        float dustPulse = 0.86 + 0.14 * sin((worldPos.x + worldPos.z) * 1.4 + _Time.y * 0.45 * motion);
-                        float torchVol = shaft * dustPulse * saturate(_CtccTorchIntensity) * lerp(0.038, 0.008, layerB) * haloScale;
-                        haloAdd += half3(1.0, 0.90, 0.72) * (half)torchVol;
+                        float vDither = frac(52.9829189 * frac(dot(input.positionCS.xy, float2(0.06711056, 0.00583715))));
+                        int vSteps = quality > 0.75 ? 12 : 6;
+                        float tStart = 0.45;
+                        float tEnd = min(dist, 12.0);
+                        float segLen = max(0.0, tEnd - tStart);
+                        if (segLen > 0.15)
+                        {
+                            float stepSize = segLen / (float)vSteps;
+                            float phase = HenyeyGreenstein(dot(rayDir, tDir), 0.56);
+                            float dustTime = _Time.y * 0.42 * motion;
+                            float volAccum = 0.0;
+                            [loop]
+                            for (int vs = 0; vs < vSteps; vs++)
+                            {
+                                float marchT = tStart + ((float)vs + vDither) * stepSize;
+                                float3 sampleWS = camPos + rayDir * marchT;
+                                float3 toSample = sampleWS - tPos;
+                                float lDist = length(toSample);
+                                if (lDist < 0.30 || lDist > 12.5) continue;
+                                float cosCone = dot(toSample / lDist, tDir);
+                                // Match parabolic halogen cone (core ~20 deg + wide outer spill ~34 deg)
+                                float outerCone = smoothstep(0.805, 0.945, cosCone);
+                                if (outerCone <= 0.001) continue;
+                                float coreCone = smoothstep(0.940, 0.992, cosCone);
+                                float coneProfile = outerCone * 0.46 + coreCone * 0.54;
+                                float rangeAtten = 1.0 / (1.0 + lDist * lDist * 0.22);
+                                float dust = VolumetricDustNoise(sampleWS * 1.15, dustTime);
+                                float occ = (quality > 0.75 && lDist > 1.15) ? SampleBeamOcclusion(sampleWS, tPos) : 1.0;
+                                volAccum += coneProfile * rangeAtten * dust * occ * stepSize;
+                            }
+                            // Smooth near-camera fade so walls/documents < 1.35m never wash out
+                            float nearGuard = smoothstep(0.75, 2.35, dist);
+                            float torchVol = volAccum * (0.35 + 0.65 * saturate(phase)) * nearGuard
+                                           * saturate(_CtccTorchIntensity) * lerp(0.036, 0.007, layerB)
+                                           * haloScale * _VolumetricShaftStrength;
+                            haloAdd += half3(1.0, 0.90, 0.72) * (half)min(torchVol, 0.24);
+                        }
                     }
                 }
 

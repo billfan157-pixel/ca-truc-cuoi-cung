@@ -121,8 +121,8 @@ namespace CTCC.Editor
                 .GetComponent<Renderer>().enabled = false;
             Flat("Campus directory graphic", "Sign_CampusMap", new Vector3(0f, 1.38f, -0.036f), Vector3.back, new Vector2(1.56f, 1.16f), mapBoard);
             staticArchitecture.Add(dirKiosk);
-            // Calibrated restrained vitrine glow (DEC-V39-POV-FIDELITY-01): readable up close inside courtyard without blowing out white behind fence from AP00!
-            Lamp("Directory kiosk cabinet glow", LightType.Point, new Vector3(-3.20f, 1.92f, -15.11f), 0.56f, 3.2f,
+            // F-05: Calibrated restrained overhead vitrine glow (readable cleanly under daylight/neutral, R & B without blowing out white!)
+            Lamp("Directory kiosk cabinet glow", LightType.Point, new Vector3(-3.26f, 2.02f, -15.05f), 0.30f, 2.8f,
                 new Color(0.96f, 0.80f, 0.52f), perm);
 
             // Hero Cycles-Baked Perimeter Brick & Forged-Iron Fence Bays seated cleanly on ground y=0 (zero overlap!)
@@ -512,6 +512,16 @@ namespace CTCC.Editor
             Decal("ER_WestPlasterPeelR", "PlasterPeel", new Vector3(-0.98f, 2.25f, 17.95f), Vector3.right, 1.45f, 1.10f, 0.16f, realRoot, 0.74f);
             Decal("ER_DoorScuffGrimeR", "FloorScuffGrime", new Vector3(4.00f, 0.014f, 17.20f), Vector3.up, 2.15f, 1.85f, 0.10f, realRoot, 0.76f, -8f);
             Decal("ER_StretcherScuff", "FloorScuffGrime", new Vector3(7.20f, 0.013f, 18.95f), Vector3.up, 1.65f, 2.55f, 0.10f, perm, 0.58f, 14f);
+            // DEC-WORLD-18: Dense multi-layer ER horror decals (iodine spills, wet reflections, rubble scatter, stretcher gouges, door kicks)
+            Decal("ER_PovidineSpill_Stretcher", "PovidineSpill", new Vector3(6.62f, 0.010f, 18.75f), Vector3.up, 0.92f, 0.84f, 0.10f, realRoot, 0.92f, 19f, 22f);
+            Decal("ER_PovidineSpill_Trolley", "PovidineSpill", new Vector3(1.55f, 0.010f, 19.35f), Vector3.up, 0.76f, 0.68f, 0.10f, realRoot, 0.88f, -26f, 22f);
+            Decal("ER_PuddleMirror_Center", "PuddleMirror", new Vector3(4.25f, 0.010f, 18.85f), Vector3.up, 2.15f, 1.65f, 0.10f, realRoot, 0.90f, 12f, 22f);
+            Decal("ER_PlasterCrumb_East", "PlasterCrumbScatter", new Vector3(8.56f, 0.009f, 20.65f), Vector3.up, 1.48f, 0.88f, 0.09f, realRoot, 0.90f, -90f, 22f);
+            Decal("ER_PlasterCrumb_West", "PlasterCrumbScatter", new Vector3(-0.56f, 0.009f, 17.95f), Vector3.up, 1.42f, 0.84f, 0.09f, realRoot, 0.88f, 90f, 22f);
+            Decal("ER_StretcherWallGouge_W", "StretcherWallGouge", new Vector3(-0.98f, 0.86f, 19.65f), Vector3.right, 2.40f, 0.48f, 0.12f, realRoot, 0.90f, 0f, 22f);
+            Decal("ER_BedDragScuff_Triage", "BedDragScuff", new Vector3(5.85f, 0.010f, 18.95f), Vector3.up, 1.65f, 1.85f, 0.10f, realRoot, 0.84f, 16f, 22f);
+            Decal("ER_WindDrift_NE", "CornerWindDrift", new Vector3(8.35f, 0.009f, 21.35f), Vector3.up, 1.25f, 1.25f, 0.09f, realRoot, 0.86f, 270f, 22f);
+            Decal("ER_DoorKickGrime_Main", "DoorKickGrime", new Vector3(4.00f, 0.34f, 16.05f), Vector3.forward, 1.65f, 0.68f, 0.10f, realRoot, 0.86f, 0f, 22f);
 
             // Illuminated Crimson Emergency Light Boxes above BOTH Door A (x=4.0) and Door B (x=0.05) facing corridor!
             var redLights = new List<Light>();
@@ -642,7 +652,13 @@ namespace CTCC.Editor
                 staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_HandrailBay", ward, new Vector3(2.68f, 0f, 34.5f), 0f, pairRB: true, castShadows: false));
                 staticArchitecture.Add(PlaceBlenderModel("CTCC_ENV_HandrailBay", ward, new Vector3(5.32f, 0f, 34.5f), 180f, pairRB: true, castShadows: false));
                 Decal("LOC05_WallPeelR", "PlasterPeel", new Vector3(7.48f, 2.10f, 29.0f), Vector3.left, 1.6f, 1.2f, 0.16f, wardR, 0.72f);
+                Decal("LOC05_PlasterCrumbR", "PlasterCrumbScatter", new Vector3(7.08f, 0.009f, 29.0f), Vector3.up, 1.45f, 0.84f, 0.09f, wardR, 0.88f, -90f, 22f);
+                Decal("LOC05_PuddleMirrorR", "PuddleMirror", new Vector3(4.25f, 0.010f, 28.6f), Vector3.up, 1.85f, 1.45f, 0.10f, wardR, 0.86f, 14f, 22f);
+                Decal("LOC06_StretcherGougeE", "StretcherWallGouge", new Vector3(5.32f, 0.86f, 34.4f), Vector3.left, 2.35f, 0.46f, 0.12f, wardR, 0.88f, 0f, 22f);
+                Decal("LOC06_WindDriftR", "CornerWindDrift", new Vector3(2.98f, 0.009f, 36.2f), Vector3.up, 1.18f, 1.18f, 0.09f, wardR, 0.86f, 0f, 22f);
                 Decal("LOC07_FloorScuffR", "FloorScuffGrime", new Vector3(-0.65f, 0.015f, 32.2f), Vector3.up, 1.8f, 1.6f, 0.10f, realRoot, 0.70f);
+                Decal("LOC07_WindDriftR", "CornerWindDrift", new Vector3(-2.65f, 0.009f, 35.8f), Vector3.up, 1.25f, 1.25f, 0.09f, realRoot, 0.86f, 90f, 22f);
+                Decal("LOC07_BedDragScuffR", "BedDragScuff", new Vector3(-0.85f, 0.010f, 33.4f), Vector3.up, 1.48f, 1.38f, 0.09f, realRoot, 0.82f, -22f, 22f);
             }
             Box("Pad · brass archive marker", new Vector3(-0.6f, 0.008f, 32.2f), new Vector3(0.88f, 0.014f, 0.092f),
                 Mat("Brass"), perm, isStatic: true);

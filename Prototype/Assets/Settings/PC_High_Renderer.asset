@@ -71,12 +71,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CTCC.CtccAtmosphereRendererFeature
   m_Active: 1
   atmosphereShader: {fileID: 4800000, guid: 40e7fa74fbe725248952669e0aa41eb0, type: 3}
-  fogDensityR: 0.0155
-  fogDensityB: 0.0075
-  heightFalloff: 0.52
-  indoorFogStrength: 0.17
-  haloStrength: 0.92
-  contactShadowStrength: 0.48
+  fogDensityR: 0.0165
+  fogDensityB: 0.0072
+  heightFalloff: 0.5
+  indoorFogStrength: 0.18
+  haloStrength: 0.96
+  contactShadowStrength: 0.58
+  volumetricShaftStrength: 1.15
 --- !u!114 &6618209436517684002
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -92,7 +93,7 @@ MonoBehaviour:
   m_Active: 1
   m_Settings:
     technique: 1
-    maxDrawDistance: 35
+    maxDrawDistance: 42
     decalLayers: 0
     dBufferSettings:
       surfaceData: 2
@@ -112,15 +113,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Active: 1
   m_Settings:
-    AOMethod: 0
+    AOMethod: 1
     Downsample: 0
     AfterOpaque: 0
     Source: 1
-    NormalSamples: 1
-    Intensity: 0.86
-    DirectLightingStrength: 0.34
-    Radius: 0.56
+    NormalSamples: 2
+    Intensity: 0.96
+    DirectLightingStrength: 0.42
+    Radius: 0.46
     Samples: 0
     BlurQuality: 0
-    Falloff: 100
+    Falloff: 85
     SampleCount: -1

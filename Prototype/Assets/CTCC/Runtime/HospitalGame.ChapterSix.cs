@@ -230,14 +230,14 @@ namespace CTCC
                 inspector.Open(null, tex, 1024f / 1448f, ActiveVolume(),
                     observationId: EvidenceRegistry.BayInventoryE10b, standaloneCenter: false);
                 voice?.Present("CH06-D05", "Bảy (Ghi chú)",
-                    "Thư là của Lan, tôi ghi ngày hẹn. Lệnh phá dỡ 18/11 trùng đúng hạn bảy năm trên tờ phụ lục. Có xe biển lạ bám theo hai đoạn đường—dù xảy ra chuyện gì, bộ giấy tôi cất bên ngoài vẫn sẽ được gửi đi.",
+                    Line("CH06-D05"),
                     DialoguePresentationMode.UI_NON_VO, showSpeakerPrefix: false);
-                ui.Caption("CH06-D16: Ông Bảy gửi sẵn bản sao 2005–2006 bên ngoài để phòng bất trắc, nhưng bản gốc E01-B chỉ nằm trong hộp này.", 5.5f, false);
-                ui.ShowInspectSidebar("E10b · DANH MỤC KIỂM KÊ ÔNG BẢY", "Nguồn gốc hồ sơ & hạn tháo dỡ 18/11/2012",
-                    "• Xác nhận nguồn giấy tờ do Lan lén gửi cuối năm 2005.\n" +
-                    "• Mốc 18/11/2012: tòa nhà An Sinh bị tháo dỡ sau tròn 7 năm.\n" +
-                    "• Ông Bảy đã giữ riêng bản sao 2005–2006 ở ngoài (KHÔNG có E01-B và KHÔNG có giấy tờ bên trong Khu C).\n" +
-                    "• Cảnh báo: có xe biển lạ bám theo ông Bảy hai đoạn đường liền.",
+                ui.Caption("CH06-D16: Bộ bản sao 2005–2006 và danh mục gốc E10b đã cất ngoài; chưa có bản sao mới của E01-B hay PROP-XK12 được chuyển ra ngoài.", 5.5f, false);
+                ui.ShowInspectSidebar("E10b · DANH MỤC KIỂM KÊ ÔNG BẢY", "Bản gốc 15–16/11 (gửi ngoài) & Ghi chú bổ sung 17/11 (chỉ tại LOC08)",
+                    "• Bản danh mục gốc (đã gửi kèm bộ bản sao 2005–2006 ngoài): ghi tủ quyết toán LOC08 có tem niêm phong bàn giao 2006 và danh sách tổ kiểm kê cuối 2012 không còn tên Vĩnh.\n" +
+                    "• Mốc 18/11/2012: hạn bàn giao tháo dỡ trùng khít hạn theo dõi 7 năm.\n" +
+                    "• Ghi chú bổ sung tại chỗ (17/11 · chỉ có trên bản tại LOC08): gặp xe biển lạ bám theo hai đoạn đường nên dừng chuyến giao — chưa có bản sao mới của E01-B hay PROP-XK12 được chuyển ra ngoài.\n" +
+                    "• Bàn làm việc dở AN08 (LOC12): nơi Bảy đặt túi niêm phong chứa PROP-XK12 để đối chiếu mã N-04 với E04 #12.",
                     new[] { new ActionChoice("Quay lại hộp AN06", () => { inspector.Close(); Ch06BayBoxAn06(); }) },
                     () => { inspector.Close(); Ch06BayBoxAn06(); });
             }
@@ -255,11 +255,11 @@ namespace CTCC
                 var tex = Image("Doc_Ch06_HD03_Contract");
                 inspector.Open(null, tex, 1024f / 1448f, ActiveVolume(),
                     observationId: EvidenceRegistry.SponsorContractHd03, standaloneCenter: false);
-                ui.Caption("CH06-D13 (Tùy chọn · FS24): Hợp đồng tài trợ năm 2003 mang dấu dập chìm 3 vòng tròn đồng tâm bị khuyết.", 5.5f, false);
-                ui.ShowInspectSidebar("PROP-HD03 · HỢP ĐỒNG TÀI TRỢ 2003", "Vật chứng tùy chọn · Dấu chìm FS24",
-                    "• Bên tài trợ cải tạo tầng hầm Khu C bị bôi đen tên pháp nhân.\n" +
-                    "• Chỉ còn dấu dập chìm: BA VÒNG TRÒN ĐỒNG TÂM BỊ KHUYẾT (FS24).\n" +
-                    "• Điều 7.1 cho phép điều chuyển đối tượng đáp ứng đặc biệt sang tuyến trên mang mã S-xx.\n" +
+                ui.Caption("CH06-D13 (Tùy chọn · FS24): Bản lưu thanh toán hợp đồng tài trợ năm 2003 mang dấu dập chìm 3 vòng tròn đồng tâm bị khuyết.", 5.5f, false);
+                ui.ShowInspectSidebar("PROP-HD03 · HỢP ĐỒNG TÀI TRỢ 2003", "Bản lưu thanh toán tách khỏi bộ nghiên cứu · Dấu chìm FS24",
+                    "• Bên tài trợ: Hội đồng Bảo trợ Tĩnh Tâm — Văn phòng Điều phối Đề án Bạch Hóa (dấu chìm ba vòng tròn khuyết FS24).\n" +
+                    "• Phạm vi: tài trợ 88 giường công khai gắn kèm Cơ sở Thực nghiệm Đáy Số 01 tại B1 (12 vị trí mã hóa, phác đồ AS-05) và ghi chú tay tiền thuốc quý IV của BS. Vĩnh.\n" +
+                    "• Điều khoản thu hồi: đình chỉ hạng mục và thu hồi hồ sơ nghiên cứu khi phát sinh rò rỉ hoặc chấm dứt hoạt động.\n" +
                     "• Tờ hợp đồng này hoàn toàn tùy chọn — không khóa cổng G06.",
                     new[] { new ActionChoice("Quay lại hộp AN06", () => { inspector.Close(); Ch06BayBoxAn06(); }) },
                     () => { inspector.Close(); Ch06BayBoxAn06(); });

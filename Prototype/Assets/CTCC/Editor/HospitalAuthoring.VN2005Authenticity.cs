@@ -24,7 +24,7 @@ namespace CTCC.Editor
         ///   - Crimson-and-gold slogans ("LƯƠNG Y NHƯ TỪ MẪU", "TẤT CẢ VÌ SỨC KHỎE NGƯỜI BỆNH"),
         ///     "12 ĐIỀU Y ĐỨC" (QĐ 2088/BYT-QĐ), 2005 Fee/BHYT Schedule, and Health Education Posters.
         ///
-        /// 100% AR03 brand-free, zero spoilers, zero intrusion into Room 101 (LOC03), LOC02 reception
+        /// 100% AR03 brand-free, zero spoilers, zero intrusion into the Bed 4 alcove (DEC-WORLD-15), LOC02 reception
         /// sightlines/Lan/ledger, P.102 sweeps, Light Court open-sky shaft, NavMesh, or Save v7.
         /// </summary>
         private void BuildVN2005HospitalAuthenticity()
@@ -45,6 +45,7 @@ namespace CTCC.Editor
             BuildVN2005_BlockKB_OutpatientCulture(wingPerm, wingRepB);
             BuildVN2005_BlockKC_InpatientWardLife(wingPerm, wingRepB);
             BuildVN2005_BlockKD_And_KE_Culture(wingPerm, wingRepB);
+            DressExistingProps();
         }
 
         // =========================================================================================
@@ -156,20 +157,24 @@ namespace CTCC.Editor
             PlaceLib("LIB-HYGN-020", loc02Perm, new Vector3(-0.52f, 0f, -6.25f), -90f);   // 20L water filter clear of benches
             GroundShadow(loc02Perm, "LOC02 WaterFilter20L", new Vector3(-0.52f, 0f, -6.25f), 0.48f, 0.48f);
 
-            // --- 1F Ward P.102 (non-solid Layer-B VN2005 ward life — 100% clear of 1.20m/2.80m sweeps!) ---
-            // Mosquito-net frames & tied-back white tulle canopies on fitted beds 0, 1, 3, 4
-            PlaceLib("LIB-WARD-022", loc02RepB, new Vector3(10.47f, 0f, -6.67f), -90f, pairRBOverride: false);
-            PlaceLib("LIB-WARD-022", loc02RepB, new Vector3(10.47f, 0f, -4.86f), -90f, pairRBOverride: false);
-            PlaceLib("LIB-WARD-022", loc02RepB, new Vector3(16.38f, 0f, -6.37f), 90f, pairRBOverride: false);
-            PlaceLib("LIB-WARD-022", loc02RepB, new Vector3(16.38f, 0f, -3.69f), 90f, pairRBOverride: false);
+            // --- 1F Ward P.102 (non-solid Layer-B VN2005 ward life — 100% synced to staggered Ward102BedSlots!) ---
+            // Sheer tulle mosquito-net frames & tied-back canopies on fitted beds 0, 1, 3, 4 (varied orientation/height to prevent cloning)
+            foreach (var (slotIdx, flipNet, hScale) in new[] { (0, 0f, 1.00f), (1, 180f, 0.985f), (3, 180f, 1.012f), (4, 0f, 0.992f) })
+            {
+                var bSlot = Ward102BedSlots[slotIdx];
+                PlaceLib("LIB-WARD-022", loc02RepB, bSlot.pos, bSlot.yaw + flipNet, pairRBOverride: false, scale: new Vector3(1f, hScale, 1f));
+            }
             // Red-bordered woven sedge mats & striped pillows on beds 2 & 4 (no AddWardTextiles overlap!)
-            PlaceLib("LIB-WARD-023", loc02RepB, new Vector3(10.47f, 0.722f, -3.05f), -90f, pairRBOverride: false);
-            PlaceLib("LIB-WARD-023", loc02RepB, new Vector3(16.38f, 0.722f, -3.69f), 90f, pairRBOverride: false);
+            foreach (int slotIdx in new[] { 2, 4 })
+            {
+                var bSlot = Ward102BedSlots[slotIdx];
+                PlaceLib("LIB-WARD-023", loc02RepB, bSlot.pos + Vector3.up * 0.722f, bSlot.yaw, pairRBOverride: false);
+            }
             // Floral 2L thermos, 3-tier stainless tiffin & orange/milk care basket on Bed 4 cabinet (no Overbed duplicate!)
-            PlaceLib("LIB-WARD-024", loc02RepB, new Vector3(17.06f, 0.785f, -4.22f), 90f, pairRBOverride: false);
+            PlaceLib("LIB-WARD-024", loc02RepB, Ward102BedSlots[4].pos + new Vector3(0.68f, 0.785f, -0.74f), 87.5f, pairRBOverride: false);
             // Stacked blue/red VN plastic stools & folded caregiver cot outside center aisle [x:12.15..14.95]
-            PlaceLib("LIB-WARD-025", loc02RepB, new Vector3(11.35f, 0f, -5.68f), 18f, pairRBOverride: false);
-            PlaceLib("LIB-WARD-025", loc02RepB, new Vector3(15.52f, 0f, -2.05f), -32f, pairRBOverride: false);
+            PlaceLib("LIB-WARD-025", loc02RepB, new Vector3(11.38f, 0f, -5.64f), 22f, pairRBOverride: false);
+            PlaceLib("LIB-WARD-025", loc02RepB, new Vector3(15.48f, 0f, -2.02f), -36f, pairRBOverride: false);
             PlaceLib("LIB-WARD-026", loc02RepB, new Vector3(16.92f, 0f, 1.05f), 0f, pairRBOverride: false);
             PlaceLib("LIB-MEP-044", loc02Perm, new Vector3(12.25f, 1.38f, 1.46f), 0f);
 
@@ -204,43 +209,19 @@ namespace CTCC.Editor
             {
                 float x0 = p2Edges[i], x1 = p2Edges[i + 1], cx = (x0 + x1) * 0.5f;
                 const float wy = 4.03f;
-                float xW = x0 + 1.21f, xE = x1 - 1.21f;
-                // 3 Mosquito-net frames + 3 Sedge mats (strictly skipping (side=0,row=0) AddWardTextiles!)
-                PlaceLib("LIB-WARD-022", wingRepB, new Vector3(xW, wy, -6.50f), -90f, pairRBOverride: false);
-                PlaceLib("LIB-WARD-022", wingRepB, new Vector3(xE, wy, -6.50f), 90f, pairRBOverride: false);
-                PlaceLib("LIB-WARD-022", wingRepB, new Vector3(xE, wy, -3.84f), 90f, pairRBOverride: false);
-                PlaceLib("LIB-WARD-023", wingRepB, new Vector3(xW, wy + 0.722f, -3.84f), -90f, pairRBOverride: false);
-                PlaceLib("LIB-WARD-023", wingRepB, new Vector3(xE, wy + 0.722f, -6.50f), 90f, pairRBOverride: false);
-                PlaceLib("LIB-WARD-023", wingRepB, new Vector3(xE, wy + 0.722f, -3.84f), 90f, pairRBOverride: false);
-                PlaceLib("LIB-WARD-024", wingRepB, new Vector3(x1 - 0.39f, wy + 0.785f, -5.72f), 90f, pairRBOverride: false);
-                PlaceLib("LIB-WARD-025", wingRepB, new Vector3(x0 + 1.62f, wy, -5.18f), 24f, pairRBOverride: false);
-                PlaceLib("LIB-WARD-026", wingRepB, new Vector3(cx - 0.85f, wy, -7.22f), 180f, pairRBOverride: false);
+                DressFamilyBay("P20" + (i + 1), wingRepB, wingPerm, wy, x0, x1, -6.50f, -3.84f, false);
                 PlaceLib("LIB-MEP-044", wingPerm, new Vector3(cx - 0.72f, wy + 1.38f, -2.72f), 0f);
             }
 
             // --- 2F K-A Measured Wards P.205, P.206, P.207 (y = 4.0f, AddMeasuredFourBedWardRoom) ---
-            var p2NorthWards = new (float x0, float x1, float z0, float z1)[]
+            foreach (var (id, x0, x1, z0, z1) in new[]
             {
-                (10.08f, 17.70f, 14.28f, 22.90f), // P.205
-                (10.08f, 17.70f, 23.04f, 31.80f), // P.207
-                (-10.70f, -2.24f, 14.28f, 22.90f), // P.206
-            };
-            foreach (var (x0, x1, z0, z1) in p2NorthWards)
-            {
-                float cx = (x0 + x1) * 0.5f;
-                float zA = z0 + 1.55f, zB = z1 - 1.55f;
-                float xW = x0 + 1.22f, xE = x1 - 1.22f;
-                PlaceLib("LIB-WARD-022", wingRepB, new Vector3(xW, y2, zA), -90f, pairRBOverride: false);
-                PlaceLib("LIB-WARD-022", wingRepB, new Vector3(xW, y2, zB), -90f, pairRBOverride: false);
-                PlaceLib("LIB-WARD-022", wingRepB, new Vector3(xE, y2, zA), 90f, pairRBOverride: false);
-                PlaceLib("LIB-WARD-022", wingRepB, new Vector3(xE, y2, zB), 90f, pairRBOverride: false);
-                PlaceLib("LIB-WARD-023", wingRepB, new Vector3(xW, y2 + 0.722f, zB), -90f, pairRBOverride: false);
-                PlaceLib("LIB-WARD-023", wingRepB, new Vector3(xE, y2 + 0.722f, zB), 90f, pairRBOverride: false);
-                PlaceLib("LIB-WARD-024", wingRepB, new Vector3(x1 - 0.44f, y2 + 0.785f, zB - 0.78f), 90f, pairRBOverride: false);
-                PlaceLib("LIB-WARD-025", wingRepB, new Vector3(cx - 0.85f, y2, zA + 0.35f), 18f, pairRBOverride: false);
-                PlaceLib("LIB-WARD-026", wingRepB, new Vector3(cx + 0.85f, y2, z1 - 0.42f), 0f, pairRBOverride: false);
-                PlaceLib("LIB-MEP-044", wingPerm, new Vector3(cx - 0.42f, y2 + 1.38f, z0 + 0.11f), 180f);
-            }
+                ("P204", -8.16f, -2.22f, .50f, 7.88f),
+                ("P205", 10.08f, 17.70f, 14.28f, 22.90f),
+                ("P206", -10.70f, -2.24f, 14.28f, 22.90f),
+                ("P207", 10.08f, 17.70f, 23.04f, 31.80f)
+            })
+                DressFamilyBay(id, wingRepB, wingPerm, y2, x0, x1, z0 + 1.55f, z1 - 1.55f, true);
 
             // --- 3F K-A Briefing Hall (KA-301), Chief Office, On-Call Dorm (KA-303) & LOC08 Director ---
             const float y3 = ArchiveLevel;
@@ -331,21 +312,7 @@ namespace CTCC.Editor
                     PlaceLib("LIB-MEP-043", wingPerm, new Vector3(x1 - 1.15f, fy + 2.66f, 51.55f), 0f);
                     PlaceLib("LIB-MEP-044", wingPerm, new Vector3(x0 + 1.85f, fy + 1.38f, 51.55f), 0f);
 
-                    // Active 1F & 2F Layer-B wards (8 wards = 32 beds): Mosquito nets, sedge mats, thermoses, stools & cots!
-                    if (f == 0 || f == 1)
-                    {
-                        float xW = x0 + 1.21f, xE = x1 - 1.21f;
-                        const float zNear = 47.64f, zFar = 50.41f;
-                        PlaceLib("LIB-WARD-022", wingRepB, new Vector3(xW, fy, zNear), -90f, pairRBOverride: false);
-                        PlaceLib("LIB-WARD-022", wingRepB, new Vector3(xE, fy, zNear), 90f, pairRBOverride: false);
-                        PlaceLib("LIB-WARD-022", wingRepB, new Vector3(xE, fy, zFar), 90f, pairRBOverride: false);
-                        // Sedge mats on WardBed slots (skipping (side=0,row=0) AddWardTextiles!)
-                        PlaceLib("LIB-WARD-023", wingRepB, new Vector3(xW, fy + 0.722f, zFar), -90f, pairRBOverride: false);
-                        PlaceLib("LIB-WARD-023", wingRepB, new Vector3(xE, fy + 0.722f, zNear), 90f, pairRBOverride: false);
-                        PlaceLib("LIB-WARD-024", wingRepB, new Vector3(x1 - 0.39f, fy + 0.785f, 48.42f), 90f, pairRBOverride: false);
-                        PlaceLib("LIB-WARD-025", wingRepB, new Vector3(x1 - 1.20f, fy, 49.02f), -25f, pairRBOverride: false);
-                        PlaceLib("LIB-WARD-026", wingRepB, new Vector3(cx, fy, 46.92f), 180f, pairRBOverride: false);
-                    }
+                    DressFamilyBay($"KC-F{f + 1}-W{w + 1}", wingRepB, wingPerm, fy, x0, x1, 47.64f, 50.41f, false);
                 }
             }
         }
@@ -458,22 +425,9 @@ namespace CTCC.Editor
             Check("VN2005_COURTYARD_AND_ANTIHEAT_ROOFS", whitewashTrees == 13 && parkingBooths >= 2 && antiHeatRoofs >= 5,
                 $"whitewashedTrees={whitewashTrees}/13, parkingBooths={parkingBooths}, antiHeatRoofs={antiHeatRoofs}");
 
-            // 8. Canon Lock Guard: ZERO VN2005 props injected inside Room 101 (LOC03 zone)
-            int loc03Leak = 0;
-            if (zones.TryGetValue("LOC03", out var z03))
-            {
-                foreach (Transform r in new[] { z03.permanent, z03.real, z03.report })
-                {
-                    if (r == null) continue;
-                    foreach (var tr in r.GetComponentsInChildren<Transform>(true))
-                        if (tr.name.StartsWith("VN2005", StringComparison.Ordinal) ||
-                            tr.name.StartsWith("LIB-WARD-022", StringComparison.Ordinal) ||
-                            tr.name.StartsWith("LIB-MEP-046", StringComparison.Ordinal))
-                            loc03Leak++;
-                }
-            }
-            Check("VN2005_CANON_ROOM101_PURITY", loc03Leak == 0,
-                loc03Leak == 0 ? "0 VN2005 props in LOC03 Room 101 (DEC-V361-CH01-01 preserved)" : $"leak={loc03Leak}");
+            // DEC-WORLD-15: measure occupied space instead of relying on three name prefixes.
+            int loc03Leak = CountAlcoveIntrusions();
+            Check("VN2005_CANON_ROOM101_PURITY", loc03Leak == 0, $"Bed 4 intrusions={loc03Leak}");
 
             Debug.Log($"CTCC_VN2005_AUTH_SUMMARY\tpassed={passed}\tfailed={failed}\ttotal={passed + failed}\tstatus={(failed == 0 ? "PASS" : "FAIL")}");
             if (failed > 0)

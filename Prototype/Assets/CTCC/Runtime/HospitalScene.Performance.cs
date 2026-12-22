@@ -82,11 +82,16 @@ namespace CTCC
         private Vector3 lastBudgetCamPos;
         private bool hasLastBudgetCamPos;
         private int lastAppliedShadowTierQuality = -1;
-        private Camera logisticsOcclusionOverride;
+        private Camera roomOcclusionOverride;
 
         // K-F's single-storey loading, utility and laundry bays in Campus V2.
         private static readonly Bounds LogisticsWingView = new(
             new Vector3(-.9f, 1.98f, 66f), new Vector3(27f, 4.28f, 14.8f));
+
+        // KA-103W: at the west entrance the baked visibility set omits the
+        // east/north walls and fixtures. Use the physical room bounds, only on 1F.
+        private static readonly Bounds SluiceView = new(
+            new Vector3(-4.70f, 1.80f, 6.95f), new Vector3(7.12f, 3.60f, 6.16f));
 
         internal void SetShadowsAblated(bool ablated)
         {
@@ -128,33 +133,41 @@ namespace CTCC
             {
                 RenderPipelineManager.beginCameraRendering -= OnBeginCameraRenderingBudget;
                 RenderPipelineManager.endCameraRendering -= OnEndCameraRenderingBudget;
-                if (logisticsOcclusionOverride != null)
-                    logisticsOcclusionOverride.useOcclusionCulling = true;
-                logisticsOcclusionOverride = null;
+                if (roomOcclusionOverride != null)
+                    roomOcclusionOverride.useOcclusionCulling = true;
+                roomOcclusionOverride = null;
                 performanceBudgetSubscribed = false;
             }
         }
 
         private void OnBeginCameraRenderingBudget(ScriptableRenderContext context, Camera cam)
         {
+            Shader.SetGlobalFloat("_CtccGlassTrace", 0);
             if (cam == null || cam.cameraType != CameraType.Game || !cam.CompareTag("MainCamera"))
                 return;
+            bool trace = Shader.GetGlobalFloat("_CtccAtmosQuality") > .95f && cam.GetUniversalAdditionalCameraData().requiresColorTexture;
+#if !CTCC_SHIPPING_BUILD
+            trace &= !CtccAtmosphereRendererFeature.BypassGlossForQA;
+#endif
+            if (trace)
+                Shader.SetGlobalFloat("_CtccGlassTrace", 1);
             var viewpoint = cam.transform.position;
             // The existing bake drops interior partitions and fixtures from several positions in K-F.
             // Keep frustum culling and the existing render budget active in those bays.
-            if (LogisticsWingView.Contains(viewpoint) && cam.useOcclusionCulling)
+            if (cam.useOcclusionCulling && (LogisticsWingView.Contains(viewpoint) || SluiceView.Contains(viewpoint)))
             {
                 cam.useOcclusionCulling = false;
-                logisticsOcclusionOverride = cam;
+                roomOcclusionOverride = cam;
             }
             UpdateRenderBudgetForPosition(viewpoint);
         }
 
         private void OnEndCameraRenderingBudget(ScriptableRenderContext context, Camera cam)
         {
-            if (logisticsOcclusionOverride == null || cam != logisticsOcclusionOverride) return;
+            Shader.SetGlobalFloat("_CtccGlassTrace", 0);
+            if (roomOcclusionOverride == null || cam != roomOcclusionOverride) return;
             cam.useOcclusionCulling = true;
-            logisticsOcclusionOverride = null;
+            roomOcclusionOverride = null;
         }
 
         private void RegisterPerformanceEntries(ZoneRegion region)

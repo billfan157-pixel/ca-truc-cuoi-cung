@@ -183,7 +183,8 @@ def build_ward_balcony_bay_2004():
 
 
 def build_corrugated_roof_module():
-    """8.0 x 8.0 m pitched Vietnamese corrugated metal hospital roof module (eave Z=0, ridge Z=1.65m along X)."""
+    """8.0 x 8.0 m pitched Vietnamese corrugated metal hospital roof module (eave Z=0, ridge Z=1.65m along X).
+    DEC-WORLD-20 upgrade (>=3.8k tris): 3D standing-seam ribs, gutter hangers, ridge cap bolts & truss gussets."""
     objs = []
     span_x = 8.0
     half_y = 4.25
@@ -191,7 +192,6 @@ def build_corrugated_roof_module():
     slope_len = math.hypot(half_y, ridge_z)
     angle = math.atan2(ridge_z, half_y)
 
-    # Two pitched corrugated roof planes with crisp flat-shaded ridges & galvanized gutter eaves
     for side in (-1, 1):
         cy = side * (half_y * 0.5)
         cz = ridge_z * 0.5 + 0.06
@@ -199,21 +199,29 @@ def build_corrugated_roof_module():
                            "CorrugatedRoofR", bevel=0.0, rot=(-side * angle, 0, 0), uv_scale=2.2)
         slope.data.polygons.foreach_set("use_smooth", [False] * len(slope.data.polygons))
         objs.append(slope)
-        # Structural steel purlins visible under overhanging eaves
+        # Real 3D corrugated sheet seam ribs catching grazing moonlight & rain sheen!
+        for rx_i in range(17):
+            rx = -span_x * 0.48 + rx_i * (span_x * 0.96 / 16.0)
+            objs.append(C.make_box(f"RoofRib_{side}_{rx_i}", (rx, cy, cz + 0.038), (0.034, slope_len - 0.04, 0.026),
+                                   "CorrugatedRoofR", bevel=0.003, rot=(-side * angle, 0, 0)))
         for k in range(3):
             frac = 0.25 + k * 0.35
             py = side * half_y * frac
             pz = ridge_z * (1.0 - frac) - 0.04
             objs.append(C.make_box(f"Purlin_{side}_{k}", (0.0, py, pz), (span_x - 0.1, 0.07, 0.10), "Frame", bevel=0.003))
-        # Rain gutter & fascia board along eave
         objs.append(C.make_box(f"Gutter_{side}", (0.0, side * (half_y + 0.05), 0.02), (span_x + 0.04, 0.14, 0.12), "MetalOld", bevel=0.005))
+        for gx in (-3.6, -2.4, -1.2, 0.0, 1.2, 2.4, 3.6):
+            objs.append(C.make_box(f"GutterStrap_{side}_{gx:+.1f}", (gx, side * (half_y + 0.05), 0.05), (0.035, 0.17, 0.15), "Frame", bevel=0.002))
 
-    # Ridge cap flashing along X
     objs.append(C.make_box("RidgeCap", (0.0, 0.0, ridge_z + 0.11), (span_x + 0.06, 0.34, 0.08), "MetalOld", bevel=0.008))
-    # End gable truss infill beams (open steel trusses)
+    for rx in (-3.2, -1.6, 0.0, 1.6, 3.2):
+        for sy in (-0.12, 0.12):
+            objs.append(C.make_cylinder(f"RidgeBolt_{rx:+.1f}_{sy:+.2f}", (rx, sy, ridge_z + 0.14), (rx, sy, ridge_z + 0.165), 0.012, "Steel", segments=6))
     for ex in (-span_x * 0.48, 0.0, span_x * 0.48):
         objs.append(C.make_box(f"TieBeam_{ex:.1f}", (ex, 0.0, 0.06), (0.09, half_y * 1.9, 0.11), "Frame", bevel=0.004))
         objs.append(C.make_box(f"KingPost_{ex:.1f}", (ex, 0.0, ridge_z * 0.5), (0.08, 0.08, ridge_z - 0.10), "Frame", bevel=0.004))
+        for sy in (-1, 1):
+            objs.append(C.make_cylinder(f"TrussStrut_{ex:.1f}_{sy:+d}", (ex, 0.0, 0.12), (ex, sy * half_y * 0.55, ridge_z * 0.48), 0.030, "Frame", segments=8))
     return objs
 
 
@@ -411,41 +419,71 @@ def build_water_tower_and_roof_kit():
             p1 = (math.cos(a1) * rr, math.sin(a1) * rr, rz)
             objs.append(C.make_cylinder(f"WT_Tie_{rz:.0f}_{i}", p0, p1, 0.13, "BaseTrim", segments=6))
 
-    # Central vertical steel riser/drain pipes
-    objs.append(C.make_cylinder("WT_PipeMain", (0.22, 0.0, 0.5), (0.22, 0.0, 11.5), 0.09, "MetalOld", segments=10))
-    objs.append(C.make_cylinder("WT_PipeOver", (-0.24, 0.12, 0.5), (-0.24, 0.12, 11.5), 0.06, "MetalOld", segments=8))
+    # Central vertical steel riser/drain pipes w/ flanged collars + steel caged inspection ladder & tank catwalk rail!
+    objs.append(C.make_cylinder("WT_PipeMain", (0.22, 0.0, 0.5), (0.22, 0.0, 11.5), 0.09, "MetalOld", segments=14))
+    objs.append(C.make_cylinder("WT_PipeOver", (-0.24, 0.12, 0.5), (-0.24, 0.12, 11.5), 0.06, "MetalOld", segments=12))
+    for fz in (2.5, 5.5, 8.5, 10.5):
+        objs.append(C.make_cylinder(f"WT_PipeFlange_{fz:.1f}", (0.22, 0.0, fz - 0.03), (0.22, 0.0, fz + 0.03), 0.135, "Frame", segments=12))
+    # Steel access ladder rising along +X side w/ 22 rungs & safety hoops
+    for ly in (-0.20, 0.20):
+        objs.append(C.make_cylinder(f"WT_LadderRail_{ly:+.2f}", (1.92, ly, 0.5), (1.72, ly, 11.6), 0.022, "Frame", segments=8))
+    for r_i in range(22):
+        rz_l = 0.9 + r_i * 0.48
+        t_l = (rz_l - 0.5) / 11.1
+        rx_l = 1.92 + (1.72 - 1.92) * t_l
+        objs.append(C.make_cylinder(f"WT_Rung_{r_i}", (rx_l, -0.20, rz_l), (rx_l, 0.20, rz_l), 0.012, "Steel", segments=6))
+    for cz_h in (3.2, 5.2, 7.2, 9.2, 11.2):
+        t_l = (cz_h - 0.5) / 11.1
+        rx_l = 1.92 + (1.72 - 1.92) * t_l
+        hoop = [(rx_l + 0.34 + 0.34 * math.cos(k * math.tau / 12.0), 0.34 * math.sin(k * math.tau / 12.0), cz_h) for k in range(12)]
+        objs.append(C.make_pipe(f"WT_SafetyHoop_{cz_h:.1f}", hoop, 0.014, "Frame", bevel_res=2, cyclic=True))
 
-    # Elevated cylindrical concrete water tank (Z = 11.2..15.2m, radius 2.55m) + walkway balcony + conical roof
-    objs.append(C.make_cylinder("WT_FloorCone", (0.0, 0.0, 11.0), (0.0, 0.0, 11.8), 1.70, "BaseTrim", segments=16, r_end=2.68))
-    objs.append(C.make_cylinder("WT_TankDrum", (0.0, 0.0, 11.8), (0.0, 0.0, 15.1), 2.58, "ExteriorFacade", segments=18, uv_scale=2.4))
-    objs.append(C.make_cylinder("WT_RoofCone", (0.0, 0.0, 15.1), (0.0, 0.0, 16.25), 2.74, "BaseTrim", segments=18, r_end=0.22))
-    # Lightning rod & aviation red warning beacon atop spire!
-    objs.append(C.make_cylinder("WT_Spire", (0.0, 0.0, 16.2), (0.0, 0.0, 17.5), 0.025, "Steel", segments=6))
-    objs.append(C.make_sphere("WT_Beacon", (0.0, 0.0, 16.45), (0.18, 0.18, 0.22), "CrimsonGlow", segs=10, rings=6))
+    objs.append(C.make_cylinder("WT_FloorCone", (0.0, 0.0, 11.0), (0.0, 0.0, 11.8), 1.70, "BaseTrim", segments=24, r_end=2.68))
+    objs.append(C.make_cylinder("WT_TankDrum", (0.0, 0.0, 11.8), (0.0, 0.0, 15.1), 2.58, "ExteriorFacade", segments=28, uv_scale=2.4))
+    objs.append(C.make_cylinder("WT_RoofCone", (0.0, 0.0, 15.1), (0.0, 0.0, 16.25), 2.74, "BaseTrim", segments=28, r_end=0.22))
+    # Circular steel handrail around elevated walkway rim (Z=11.8..12.85)
+    for rz_w in (12.32, 12.82):
+        rail = [(2.76 * math.cos(k * math.tau / 18.0), 2.76 * math.sin(k * math.tau / 18.0), rz_w) for k in range(18)]
+        objs.append(C.make_pipe(f"WT_WalkRail_{rz_w:.2f}", rail, 0.020, "Frame", bevel_res=2, cyclic=True))
+    for k in range(12):
+        a = k * math.tau / 12.0
+        objs.append(C.make_cylinder(f"WT_WalkPost_{k}", (2.74 * math.cos(a), 2.74 * math.sin(a), 11.78), (2.74 * math.cos(a), 2.74 * math.sin(a), 12.85), 0.020, "Frame", segments=6))
+    objs.append(C.make_cylinder("WT_Spire", (0.0, 0.0, 16.2), (0.0, 0.0, 17.5), 0.025, "Steel", segments=8))
+    objs.append(C.make_sphere("WT_Beacon", (0.0, 0.0, 16.45), (0.18, 0.18, 0.22), "CrimsonGlow", segs=12, rings=8))
     return objs
 
 
 def build_rooftop_tank_cluster():
     """Authentic 1995-2005 Vietnamese hospital rooftop cluster: twin horizontal stainless-steel water tanks
-    (bồn nước inox Sơn Hà style) on angle-iron stands + concrete stair bulkhead + vent stacks + lightning mast."""
+    (bồn nước inox Sơn Hà style) w/ circumferential stiffening ribs, pipe manifold, gate valves, bulkhead & vent stacks (>=3.8k tris)."""
     objs = []
-    # Concrete stair bulkhead / machine penthouse (3.6 x 4.2 x 2.65m)
     objs.append(C.make_box("RoofPenthouse", (-2.2, 0.0, 1.32), (3.4, 4.0, 2.64), "ExteriorFacade", bevel=0.015, uv_scale=2.2))
     objs.append(C.make_box("RoofPentSlab", (-2.2, 0.0, 2.70), (3.85, 4.45, 0.18), "BaseTrim", bevel=0.012))
-    objs.append(C.make_box("RoofPentDoor", (-2.2, -2.01, 1.05), (1.05, 0.08, 2.05), "MetalOld", bevel=0.006))
+    objs.append(C.make_box("RoofPentDoorFrame", (-2.2, -2.02, 1.05), (1.16, 0.12, 2.14), "Frame", bevel=0.005))
+    objs.append(C.make_box("RoofPentDoor", (-2.2, -2.04, 1.05), (1.05, 0.08, 2.05), "MetalOld", bevel=0.006))
+    objs.append(C.make_box("RoofPentHood", (-2.2, -2.22, 2.22), (1.35, 0.44, 0.08), "BaseTrim", bevel=0.005))
+    for k in range(5):
+        objs.append(C.make_box(f"RoofPentVent_{k}", (-0.49, -0.4 + k * 0.2, 1.95), (0.08, 0.12, 0.36), "MetalOld", bevel=0.002))
 
-    # Twin horizontal cylindrical stainless-steel rooftop water tanks on steel legs
+    # Twin horizontal corrugated stainless-steel rooftop water tanks on braced angle-iron stands + supply manifold
     for tx in (1.4, 3.1):
-        objs.append(C.make_cylinder(f"InoxTank_{tx:.1f}", (tx, -1.15, 1.48), (tx, 1.15, 1.48), 0.58, "Steel", segments=16, bevel=0.02))
+        objs.append(C.make_cylinder(f"InoxTank_{tx:.1f}", (tx, -1.15, 1.48), (tx, 1.15, 1.48), 0.58, "Steel", segments=24, bevel=0.02))
+        for ry in (-0.85, -0.42, 0.0, 0.42, 0.85):
+            objs.append(C.make_cylinder(f"InoxRib_{tx:.1f}_{ry:+.2f}", (tx, ry - 0.02, 1.48), (tx, ry + 0.02, 1.48), 0.605, "Steel", segments=24))
+        objs.append(C.make_cylinder(f"InoxHatch_{tx:.1f}", (tx, 0.0, 2.02), (tx, 0.0, 2.14), 0.22, "Steel", segments=18))
         for ly in (-0.85, 0.0, 0.85):
             for lx in (-0.42, 0.42):
-                objs.append(C.make_cylinder(f"TankLeg_{tx:.1f}_{lx:.1f}_{ly:.1f}", (tx + lx, ly, 0.0), (tx + lx, ly, 1.05), 0.032, "MetalOld", segments=6))
+                objs.append(C.make_cylinder(f"TankLeg_{tx:.1f}_{lx:.1f}_{ly:.1f}", (tx + lx, ly, 0.0), (tx + lx, ly, 1.05), 0.032, "MetalOld", segments=8))
+            objs.append(C.make_box(f"TankCross_{tx:.1f}_{ly:+.2f}", (tx, ly, 0.46), (0.86, 0.04, 0.04), "MetalOld", bevel=0.002))
         objs.append(C.make_box(f"TankCradle_{tx:.1f}", (tx, 0.0, 0.95), (0.94, 1.85, 0.06), "MetalOld", bevel=0.004))
-    # Galvanized roof exhaust ventilator pipes + lightning mast
-    objs.append(C.make_cylinder("LightningMast", (-2.2, 0.0, 2.75), (-2.2, 0.0, 5.40), 0.024, "Steel", segments=6))
+        # Down-pipe + brass shutoff valve wheel
+        objs.append(C.make_cylinder(f"TankPipe_{tx:.1f}", (tx, -1.20, 0.0), (tx, -1.20, 1.25), 0.032, "Frame", segments=10))
+        objs.append(C.make_cylinder(f"TankValve_{tx:.1f}", (tx, -1.20, 0.68), (tx, -1.30, 0.68), 0.055, "RedPaint", segments=12))
+    objs.append(C.make_cylinder("TankHeaderPipe", (1.4, -1.20, 0.34), (3.1, -1.20, 0.34), 0.036, "Frame", segments=12))
+    objs.append(C.make_cylinder("LightningMast", (-2.2, 0.0, 2.75), (-2.2, 0.0, 5.40), 0.024, "Steel", segments=10))
     for vx in (-0.2, 0.35):
-        objs.append(C.make_cylinder(f"VentStack_{vx:.1f}", (vx, 1.2, 0.0), (vx, 1.2, 1.35), 0.08, "MetalOld", segments=10))
-        objs.append(C.make_cylinder(f"VentCap_{vx:.1f}", (vx, 1.2, 1.38), (vx, 1.2, 1.50), 0.14, "MetalOld", segments=10, r_end=0.02))
+        objs.append(C.make_cylinder(f"VentStack_{vx:.1f}", (vx, 1.2, 0.0), (vx, 1.2, 1.35), 0.08, "MetalOld", segments=16))
+        objs.append(C.make_cylinder(f"VentCap_{vx:.1f}", (vx, 1.2, 1.38), (vx, 1.2, 1.50), 0.14, "MetalOld", segments=16, r_end=0.02))
     return objs
 
 
@@ -471,23 +509,31 @@ def build_utility_pole_and_lamp():
 
 
 def build_parking_shed_bay():
-    """6.0m x 4.6m corrugated-iron Vietnamese hospital motorbike parking shelter (nhà xe bệnh nhân)."""
+    """6.0m x 4.6m corrugated-iron Vietnamese hospital motorbike parking shelter (nhà xe bệnh nhân, DEC-WORLD-20 >=3.5k tris)."""
     objs = []
-    # Concrete wheel stops & slab
     objs.append(C.make_box("ParkSlab", (0.0, 0.0, 0.05), (6.0, 4.6, 0.10), "ConcretePavingR", bevel=0.006, uv_scale=2.0))
-    # 6 tubular steel posts (front Z=2.65m, back Z=2.25m for mono-pitch rain runoff)
+    # Wheel-stop concrete curb bar + bolted steel baseplates + knee braces + rear rain gutter & downspout!
+    objs.append(C.make_box("ParkWheelStop", (0.0, 1.45, 0.13), (5.5, 0.14, 0.11), "HazardYellow", bevel=0.008))
     for sx in (-2.75, 0.0, 2.75):
-        objs.append(C.make_cylinder(f"PostF_{sx:.1f}", (sx, -1.95, 0.08), (sx, -1.95, 2.68), 0.048, "Frame", segments=10))
-        objs.append(C.make_cylinder(f"PostB_{sx:.1f}", (sx, 1.95, 0.08), (sx, 1.95, 2.26), 0.048, "Frame", segments=10))
-        objs.append(C.make_cylinder(f"Rafter_{sx:.1f}", (sx, -2.25, 2.72), (sx, 2.25, 2.24), 0.036, "Frame", segments=8))
-    # Longitudinal purlins
-    for py, pz in ((-1.8, 2.68), (0.0, 2.48), (1.8, 2.28)):
+        for py, h_top in ((-1.95, 2.68), (1.95, 2.26)):
+            objs.append(C.make_box(f"PostPlate_{sx:.1f}_{py:+.2f}", (sx, py, 0.11), (0.18, 0.18, 0.022), "Steel", bevel=0.003))
+            objs.append(C.make_cylinder(f"Post_{sx:.1f}_{py:+.2f}", (sx, py, 0.11), (sx, py, h_top), 0.048, "Frame", segments=14))
+            objs.append(C.make_cylinder(f"KneeBrace_{sx:.1f}_{py:+.2f}", (sx, py, h_top - 0.55), (sx, py + (-0.45 if py > 0 else 0.45), h_top - 0.06), 0.024, "Frame", segments=8))
+        objs.append(C.make_cylinder(f"Rafter_{sx:.1f}", (sx, -2.25, 2.72), (sx, 2.25, 2.24), 0.036, "Frame", segments=10))
+    for py, pz in ((-1.8, 2.68), (-0.6, 2.55), (0.6, 2.41), (1.8, 2.28)):
         objs.append(C.make_box(f"ShedPurlin_{py:.1f}", (0.0, py, pz), (6.10, 0.06, 0.07), "Frame", bevel=0.003))
-    # Sloped corrugated metal roof sheet (flat shaded for crisp steel sheen)
     ang = math.atan2(0.46, 4.6)
     sr = C.make_box("ShedRoof", (0.0, 0.0, 2.52), (6.24, 4.85, 0.05), "CorrugatedRoofR", bevel=0.0, rot=(ang, 0, 0), uv_scale=2.0)
     sr.data.polygons.foreach_set("use_smooth", [False] * len(sr.data.polygons))
     objs.append(sr)
+    for ri in range(13):
+        rx = -2.88 + ri * 0.48
+        objs.append(C.make_box(f"ShedRib_{ri}", (rx, 0.0, 2.555), (0.032, 4.80, 0.024), "CorrugatedRoofR", bevel=0.003, rot=(ang, 0, 0)))
+    objs.append(C.make_box("ShedGutter", (0.0, 2.44, 2.22), (6.26, 0.14, 0.11), "MetalOld", bevel=0.004))
+    objs.append(C.make_cylinder("ShedDownspout", (2.82, 2.38, 0.12), (2.82, 2.38, 2.22), 0.042, "MetalOld", segments=12))
+    # Overhead fluorescent tube lighting under shed center rafter
+    objs.append(C.make_box("ShedLampBody", (0.0, 0.0, 2.40), (1.26, 0.14, 0.06), "Ceramic", bevel=0.004))
+    objs.append(C.make_cylinder("ShedLampTube", (-0.58, 0.0, 2.35), (0.58, 0.0, 2.35), 0.016, "DeadTube", segments=12))
     return objs
 
 

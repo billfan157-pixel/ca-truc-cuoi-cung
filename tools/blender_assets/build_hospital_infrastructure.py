@@ -6,6 +6,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import common as C
+import aaa_detail_lib as AD
 
 
 def toilet():
@@ -29,17 +30,35 @@ def toilet():
 
 
 def enamel_cup():
+    k = AD.Kit("common")
     lip = [(0.0475 * cos(i * pi / 16), 0.0475 * sin(i * pi / 16), 0.0945) for i in range(32)]
-    return [
-        C.make_lathe("Ivory enamel body", [(0, 0.002), (0.035, 0.002), (0.042, 0.012),
-                                          (0.049, 0.092), (0.047, 0.094), (0.045, 0.086),
-                                          (0.039, 0.014), (0, 0.014)], (0, 0, 0), "Ceramic"),
-        C.make_pipe("Blue rim", lip, 0.0028, "EnamelBlue", cyclic=True),
-        C.make_pipe("Handle", [(0.044, 0, 0.077), (0.067, 0, 0.081), (0.079, 0, 0.064),
-                               (0.078, 0, 0.043), (0.063, 0, 0.029), (0.043, 0, 0.031)], 0.005, "Ceramic"),
+    inner_lip = [(0.0458 * cos(i * pi / 16), 0.0458 * sin(i * pi / 16), 0.0928) for i in range(32)]
+    foot = [(0.036 * cos(i * pi / 12), 0.036 * sin(i * pi / 12), 0.0045) for i in range(24)]
+    objs = [
+        k.lathe("Ivory enamel body", [(0, 0.002), (0.035, 0.002), (0.042, 0.012),
+                                      (0.049, 0.092), (0.047, 0.094), (0.045, 0.086),
+                                      (0.039, 0.014), (0, 0.014)], (0, 0, 0), "Ceramic", seg=32),
+        k.pipe("Blue rim", lip, 0.0028, "EnamelBlue", res=4, cyclic=True),
+        k.pipe("Inner lip bead", inner_lip, 0.0015, "Ceramic", res=3, cyclic=True),
+        k.pipe("Foot ring", foot, 0.0024, "Ceramic", res=3, cyclic=True),
+        k.pipe("Handle", [(0.044, 0, 0.077), (0.067, 0, 0.081), (0.079, 0, 0.064),
+                          (0.078, 0, 0.043), (0.063, 0, 0.029), (0.043, 0, 0.031)], 0.005, "Ceramic", res=4),
     ]
+    # thin blue pinstripe band below the lip and base band
+    objs.append(k.cyl("Blue Pinstripe", (0, 0, 0.0735), (0, 0, 0.0785), 0.04775, "EnamelBlue", seg=32))
+    objs.append(k.cyl("Base Blue Band", (0, 0, 0.016), (0, 0, 0.0205), 0.04255, "EnamelBlue", seg=32))
+    # ceramic handle scallop bosses hiding the joins
+    objs.append(k.sphere("Handle Boss Top", (0.0435, 0, 0.0765), (0.014, 0.018, 0.018), "Ceramic", seg=12, rings=8))
+    objs.append(k.sphere("Handle Boss Bot", (0.0425, 0, 0.0315), (0.014, 0.018, 0.017), "Ceramic", seg=12, rings=8))
+    # small dark-blue enamel chip on the rim + hairline glaze crack (keeps the original 2-slot material contract)
+    objs.append(k.sphere("Rim Chip", (-0.020, -0.044, 0.0942), (0.010, 0.008, 0.0045), "EnamelBlue", seg=10, rings=6,
+                         rot=(0.2, 0.1, 0.35)))
+    AD.joint_reveal(k, objs, "GlazeHairline", (-0.0267, -0.0403, 0.088), (-0.0255, -0.0385, 0.062),
+                    width=0.0012, depth=0.0015, mat="EnamelBlue", normal=(-0.55, -0.83, 0.0))
+    return objs
 
 
 if __name__ == "__main__":
     C.export_asset("CTCC_PROP_WardToilet", toilet, make_lods=False, render=False)
-    C.export_asset("CTCC_PROP_WardEnamelCup", enamel_cup, make_lods=False, render=False)
+    C.export_asset("CTCC_PROP_WardEnamelCup", enamel_cup, make_lods=False, render=False,
+                   material_order=("Ceramic", "EnamelBlue"))

@@ -143,6 +143,7 @@ namespace CTCC.Editor
             float y, float x0, float x1, float z0, float z1, bool doorOnSouth, bool doorOnWest, bool doorOnEast)
         {
             var g = Group(id + " · Buồng bệnh 4 giường", perm);
+            var variation = new RoomVariation(signKey.Substring(3));
             float cx = (x0 + x1) * 0.5f, cz = (z0 + z1) * 0.5f;
             float w = x1 - x0, d = z1 - z0;
 
@@ -163,27 +164,26 @@ namespace CTCC.Editor
                     foreach (var (bz, row) in new[] { (zA, 0), (zB, 1) })
                     {
                         var bedPos = new Vector3(wallX + into * 1.12f, y, bz);
-                        PlaceBlenderPart("CTCC_PROP_Ward102Bed", "Frame", g, bedPos, bedYaw, castShadows: false);
-                        PlaceBlenderPart("CTCC_PROP_Ward102Bed", "Mattress", g, bedPos, bedYaw, castShadows: false);
-                        AddWardTextiles(repB, bedPos, bedYaw, tucked: (side + row) % 2 == 0);
+                        VariedBed(variation, 2 * side + row, g, repB, realR, bedPos, bedYaw, true);
+                        if (side == row && (side == 0 || variation.Story != RoomArchetype.Crowded))
+                            AddWardTextiles(repB, bedPos, bedYaw, tucked: variation.Tucked(2 * side + row));
                         GroundShadow(g, $"{id} Bed{side}{row}", bedPos, 2.35f, 1.15f);
                         var cabPos = new Vector3(wallX + into * 0.34f, y, bz + (row == 0 ? 0.78f : -0.78f));
-                        PlaceLib("LIB-WARD-005", g, cabPos, bedYaw);
+                        DressBay(variation, 2 * side + row, repB, realR, bedPos, bedYaw, cabPos);
                         PlaceLib("LIB-MEP-001", g, new Vector3(wallX + into * 0.02f, y + 1.48f, bz), bedYaw);
                         PlaceLib("LIB-WARD-021", repB, new Vector3(wallX + into * 0.03f, y + 1.24f, bz + (row == 0 ? -0.64f : 0.64f)), bedYaw, pairRBOverride: false);
-                        if (row == 0)
-                            PlaceLib("LIB-WARD-011", repB, cabPos + Vector3.up * 0.785f, bedYaw, pairRBOverride: false);
                     }
                     // Privacy curtain track & cloth running cleanly perpendicular between the two beds!
                     Vector3 railAt = new Vector3(wallX + into * 1.15f, y + 2.74f, cz);
                     PlaceBlenderPart("CTCC_ENV_CurtainAssembly", "CurtainTrack", g, railAt, 0f, scale: new Vector3(0.76f, 1f, 1f));
-                    PlaceBlenderPart("CTCC_ENV_CurtainAssembly", "CurtainCloth", repB, railAt, 0f, pairRB: false, scale: new Vector3(0.30f, 1f, 0.85f));
+                    PlaceBlenderPart("CTCC_ENV_CurtainAssembly", "CurtainCloth", repB, railAt, 0f, pairRB: false, scale: new Vector3(variation.Curtain(side), 1f, 0.85f));
                 }
                 // Rolling overbed table + IV stand + saline drip + family care tote (B)
                 PlaceLib("LIB-WARD-006", repB, new Vector3(x0 + 1.55f, y, zA + 0.68f), 12f, pairRBOverride: false);
                 PlaceLib("LIB-WARD-010", repB, new Vector3(x0 + 1.55f, y + 0.86f, zA + 0.68f), -18f, pairRBOverride: false);
-                PlaceLib("LIB-WARD-007", g, new Vector3(x1 - 1.55f, y, zB - 0.74f), 28f);
-                PlaceLib("LIB-WARD-008", repB, new Vector3(x1 - 1.55f, y + 1.96f, zB - 0.74f), 28f, pairRBOverride: false);
+                var pole = new Vector3(x1 - 1.55f, y, zB - .74f) + variation.Shift(8);
+                PlaceLib("LIB-WARD-007", g, pole, variation.Yaw(8));
+                PlaceLib("LIB-WARD-008", repB, pole + Vector3.up * 1.96f, variation.Yaw(8), pairRBOverride: false);
                 PlaceLib("LIB-WARD-012", repB, new Vector3(x0 + 1.25f, y, cz), 90f, pairRBOverride: false);
                 PlaceLib("LIB-WARD-014", g, new Vector3(x1 - 1.05f, y, cz), -20f);
             }
@@ -305,9 +305,10 @@ namespace CTCC.Editor
             AddClinicalRoomEnvelope(g, "KA-103W-WC", 0f, 3.60f, -8.22f, -1.16f, -2.38f, 3.85f, buildFloor: true, buildCeiling: true, ceramicFloor: true, beamCount: 1, beamsAlongX: true);
             AddClinicalRoomEnvelope(g, "KA-103W-Sluice", 0f, 3.60f, -8.22f, -1.16f, 3.85f, 10.02f, buildFloor: true, buildCeiling: true, ceramicFloor: true, beamCount: 1, beamsAlongX: true);
             AddClinicalRoomEnvelope(g, "KA-103W-Clean", 0f, 3.60f, -7.88f, -1.16f, 10.02f, 15.84f, buildFloor: true, buildCeiling: true, ceramicFloor: false, beamCount: 1, beamsAlongX: true);
-            // Complete enclosed west partition closing WC, Sluice & Clean Store cleanly (eliminates corner gap behind Sluice Hopper!)
+            // Complete enclosed west & east partitions closing WC, Sluice & Clean Store cleanly (eliminates corner gap & cross-zone occlusion look-through!)
             AddInteriorPartition(g, "KA-103W · Vách Tây WC", 0f, 3.60f, false, -8.24f, -2.38f, 3.88f, doorCenter: 1.55f, doorWidth: 1.20f, doorHeight: 2.64f);
             AddInteriorPartition(g, "KA-103W · Vách Tây Sluice", 0f, 3.60f, false, -8.24f, 3.88f, 10.02f, doorCenter: 6.10f, doorWidth: 1.20f, doorHeight: 2.64f);
+            AddInteriorPartition(g, "KA-103W · Vách Đông Kín", 0f, 3.60f, false, -1.16f, -2.38f, 15.84f);
             AddInteriorPartition(g, "KA-103W · Vách ngăn WC-Sluice", 0f, 3.60f, true, 3.88f, -8.22f, -1.16f, doorCenter: -4.60f, doorWidth: 1.15f, doorHeight: 2.64f);
             AddInteriorPartition(g, "KA-103W · Vách ngăn Bẩn-Sạch (TCVN 4470)", 0f, 3.60f, true, 10.02f, -8.24f, -1.16f); // Solid clean/dirty barrier!
             AddInteriorPartition(g, "KA-103W · Vách ngăn buồng WC 1", 0f, 2.45f, false, -5.65f, -2.35f, 0.35f);
@@ -465,6 +466,9 @@ namespace CTCC.Editor
             AddEquipmentDrain("CAMPUS_WINGS", "KA-108E1 · Phễu sàn tiệt khuẩn", new Vector3(15.65f, 0.005f, 24.40f));
             InfrastructureSign("KA_TietKhuan", new Vector3(10.65f, 2.82f, 31.12f), Vector3.forward, new Vector2(0.92f, 0.28f), g);
             Lamp("KA-108E1 Steril Tubes B", LightType.Point, new Vector3(13.15f, 3.15f, 26.50f), 3.6f, 11.5f, new Color(0.92f, 0.98f, 0.94f), repB);
+            // F-07: Balanced ceiling bay fill matching the northern bay so all 3 DroppedCeilingBay_2x2 read evenly!
+            Lamp("KA-108E1 South Bay W Fill B", LightType.Point, new Vector3(11.45f, 2.95f, 24.80f), 2.1f, 7.5f, new Color(0.92f, 0.98f, 0.94f), repB);
+            Lamp("KA-108E1 South Bay E Fill B", LightType.Point, new Vector3(15.10f, 2.95f, 24.80f), 2.1f, 7.5f, new Color(0.92f, 0.98f, 0.94f), repB);
 
             // --- 3) KA-108E2 · PHÒNG VẬT LÝ TRỊ LIỆU & PHỤC HỒI CHỨC NĂNG (x=[8.52..17.82], z=[31.02..39.85]) ---
             AddClinicalRoomEnvelope(g, "KA-108E2-Rehab", 0f, 3.60f, 8.52f, 17.82f, 31.02f, 39.85f, buildFloor: true, buildCeiling: true, ceramicFloor: false, beamCount: 2, beamsAlongX: true);
@@ -644,6 +648,9 @@ namespace CTCC.Editor
             AddClinicalRoomEnvelope(g, "KA-2F-WestAlcove", y, 3.60f, -10.75f, -8.28f, 0.50f, 5.45f, buildFloor: false, buildCeiling: true, beamCount: 1, beamsAlongX: true);
             PlaceLib("LIB-SERV-019", g, new Vector3(-9.50f, y, 4.85f), 0f);
             PlaceLib("LIB-SERV-018", g, new Vector3(-9.55f, y, 2.25f), 160f);
+            PlaceLib("LIB-HYGN-019", g, new Vector3(-8.42f, y, 3.65f), 90f);
+            PlaceLib("LIB-MEP-041", g, new Vector3(-8.40f, y + 1.56f, 2.10f), 90f);
+            PlaceLib("LIB-HYGN-004", g, new Vector3(-10.35f, y, 3.45f), -90f);
             PlaceLib("LIB-MEP-010", g, new Vector3(-9.50f, y + 3.55f, 3.00f), 0f);
 
             // --- C. KA-2F-NS · TRẠM ĐIỀU DƯỠNG KHOA NỘI 2F (x=[-2.10..5.45], z=[0.50..7.90]) + SẢNH CHỜ ĐÔNG (x=[5.55..11.80], z=[2.90..7.90]) ---
@@ -1023,8 +1030,12 @@ namespace CTCC.Editor
             PlaceLib("LIB-MEP-036", g, new Vector3(10.12f, y + 2.42f, 27.50f), 90f);
             PlaceLib("LIB-MEP-035", g, new Vector3(-14.72f, y + 2.98f, 27.50f), -90f);
             PlaceLib("LIB-ADMN-010", g, new Vector3(-6.50f, y, 11.10f), 0f);
+            PlaceLib("LIB-ADMN-010", g, new Vector3(-2.40f, y, 11.10f), 0f);
             PlaceLib("LIB-ADMN-010", g, new Vector3(1.50f, y, 11.10f), 0f);
+            PlaceLib("LIB-ADMN-029", g, new Vector3(4.55f, y, 13.45f), 25f);
+            PlaceLib("LIB-HYGN-020", g, new Vector3(-10.25f, y, 13.55f), 0f);
             PlaceLib("LIB-MEP-010", g, new Vector3(-4.50f, y + 3.55f, 11.10f), 90f);
+            PlaceLib("LIB-MEP-010", g, new Vector3(1.80f, y + 3.55f, 11.10f), 90f);
             Lamp("KA-303 Dorm & Equip B", LightType.Point, new Vector3(-9.50f, y + 3.15f, 20.50f), 3.4f, 13f, new Color(0.94f, 0.94f, 0.86f), repB);
             Lamp("KA-303 Equip Store B", LightType.Point, new Vector3(5.80f, y + 3.15f, 20.50f), 3.4f, 13f, new Color(0.90f, 0.96f, 0.92f), repB);
             Lamp("KA-303 North Corr B", LightType.Point, new Vector3(-2.00f, y + 3.15f, 27.50f), 3.2f, 14f, new Color(0.90f, 0.95f, 0.89f), repB);

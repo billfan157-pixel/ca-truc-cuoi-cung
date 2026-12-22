@@ -27,9 +27,11 @@ from pathlib import Path
 import bpy
 
 HERE = Path(__file__).resolve().parent
-if str(HERE) not in sys.path:
-    sys.path.insert(0, str(HERE))
+for _p in (HERE, HERE.parent):
+    if str(_p) not in sys.path:
+        sys.path.insert(0, str(_p))
 
+import aaa_detail_lib as AD  # noqa: E402
 import campus_v2_lib as V2  # noqa: E402
 import hero_lib as H  # noqa: E402
 
@@ -98,13 +100,41 @@ def build_hospital_wheelchair():
         objs.append(H.cyl(f"FrontWheel_{side:+.0f}", (sx - 0.014, -0.30, 0.085), (sx + 0.014, -0.30, 0.085), 0.085, "rubber", seg=18))
         objs.append(H.cyl(f"FrontHub_{side:+.0f}", (sx - 0.017, -0.30, 0.085), (sx + 0.017, -0.30, 0.085), 0.042, "inox_brushed", seg=12))
 
-    # Folding X-crossbrace under seat
-    objs.append(H.cyl("CrossA", (-0.23, 0.02, 0.27), (0.23, 0.02, 0.46), 0.010, "ext_moto_chrome", seg=8))
-    objs.append(H.cyl("CrossB", (0.23, 0.02, 0.27), (-0.23, 0.02, 0.46), 0.010, "ext_moto_chrome", seg=8))
-    # Contoured hospital teal-green vinyl sling seat + padded backrest w/ rear chart pocket
-    objs.append(H.box("VinylSeat", (0.0, 0.01, 0.49), (0.45, 0.44, 0.036), "clinic_teal_vinyl", bevel=0.010))
-    objs.append(H.box("VinylBack", (0.0, 0.235, 0.69), (0.45, 0.034, 0.38), "clinic_teal_vinyl", bevel=0.010))
-    objs.append(H.box("BackPocket", (0.0, 0.258, 0.65), (0.34, 0.016, 0.24), "clinic_teal_vinyl", bevel=0.005))
+    # Folding X-crossbrace under seat w/ central pivot bolt + hand brake toggle levers
+    objs.append(H.cyl("CrossA", (-0.23, 0.02, 0.27), (0.23, 0.02, 0.46), 0.010, "ext_moto_chrome", seg=10))
+    objs.append(H.cyl("CrossB", (0.23, 0.02, 0.27), (-0.23, 0.02, 0.46), 0.010, "ext_moto_chrome", seg=10))
+    objs.append(H.cyl("CrossPivotBolt", (0.0, -0.005, 0.365), (0.0, 0.045, 0.365), 0.009, "brass", seg=10))
+    for side in (-1.0, 1.0):
+        # Mechanical tire-lock hand brake lever + rubber tip knob on both sides!
+        bx = side * 0.255
+        objs.append(H.box(f"BrakeClamp_{side:+.0f}", (bx, -0.05, 0.46), (0.026, 0.042, 0.036), "inox_brushed", bevel=0.003))
+        objs.append(H.cyl(f"BrakeLever_{side:+.0f}", (bx, -0.04, 0.46), (bx + side * 0.025, -0.09, 0.575), 0.0065, "ext_moto_chrome", seg=10))
+        objs.append(H.cyl(f"BrakeKnob_{side:+.0f}", (bx + side * 0.020, -0.082, 0.555), (bx + side * 0.032, -0.102, 0.602), 0.011, "rubber", seg=12))
+    # Sculpted softly sagging hospital teal-green vinyl sling seat & lumbar-creased backrest w/ piped stitch seams!
+    def seat_sling(u, v):
+        x = (u - 0.5) * 0.46
+        y = -0.21 + v * 0.44
+        sag = -0.018 * math.sin(u * math.pi) * math.sin(v * math.pi)
+        wrinkle = 0.004 * math.sin(u * 13.0 + v * 9.0) * math.sin(u * math.pi) * math.sin(v * math.pi)
+        return (x, y, 0.492 + sag + wrinkle)
+
+    def back_sling(u, v):
+        x = (u - 0.5) * 0.46
+        z = 0.50 + v * 0.38
+        curve = 0.022 * math.sin(u * math.pi) * math.sin(v * math.pi)
+        wrinkle = 0.0035 * math.cos(u * 11.0 - v * 15.0) * math.sin(u * math.pi) * math.sin(v * math.pi)
+        return (x, 0.232 + curve + wrinkle, z)
+
+    objs.append(H.sculpted_grid("VinylSeat", 16, 16, seat_sling, "clinic_teal_vinyl", thickness=0.024))
+    objs.append(H.sculpted_grid("VinylBack", 16, 14, back_sling, "clinic_teal_vinyl", thickness=0.022))
+    # Riveted upholstery retaining strips along both chrome frame rails
+    for side in (-1.0, 1.0):
+        for ri in range(5):
+            objs.append(H.cyl(f"SeatRiv_{side:+.0f}_{ri}", (side * 0.228, -0.16 + ri * 0.085, 0.488),
+                              (side * 0.228, -0.16 + ri * 0.085, 0.504), 0.0042, "ext_moto_chrome", seg=8))
+            objs.append(H.cyl(f"BackRiv_{side:+.0f}_{ri}", (side * 0.228, 0.222, 0.54 + ri * 0.075),
+                              (side * 0.228, 0.246, 0.54 + ri * 0.075), 0.0042, "ext_moto_chrome", seg=8))
+    objs.append(H.box("BackPocket", (0.0, 0.264, 0.65), (0.34, 0.018, 0.24), "clinic_teal_vinyl", bevel=0.006, seg=2))
     objs.append(H.box("CalfStrap", (0.0, -0.34, 0.22), (0.42, 0.012, 0.075), "plastic_black", bevel=0.003))
     return objs
 
@@ -114,38 +144,86 @@ def build_hospital_wheelchair():
 # ======================================================================================
 
 def build_morgue_cold_bank():
-    """2.60m wide x 2.15m deep x 2.22m tall brushed 304 stainless steel 6-compartment (3x2)
-    hospital morgue cold storage cabinet w/ heavy lever latches, thermometer dials & condenser hood."""
+    """DEC-WORLD-20 P2-8 AAA Hero 2.60m x 2.15m x 2.22m brushed 304 stainless steel 6-bay (3x2)
+    morgue refrigerated body storage bank w/ recessed stainless trim mullions, bellows rubber seals,
+    cast-chrome cam compression levers + strikers, multi-knuckle strap hinges w/ hex bolts, riveted brass
+    ID card holders, louvered top refrigeration condenser shroud, copper manifold & analog thermostat."""
+    k_ad = AD.Kit("hero")
     objs = []
-    # Main insulated stainless steel box cabinet + top refrigeration condenser shroud
-    objs.append(H.box("ColdBankBody", (0.0, 0.0, 1.00), (2.56, 2.08, 1.96), "inox_brushed", bevel=0.012))
-    objs.append(H.box("ColdBankPlinth", (0.0, 0.0, 0.05), (2.60, 2.12, 0.10), "b1_corroded_steel", bevel=0.008))
-    objs.append(H.box("CondenserHood", (0.0, 0.18, 2.11), (2.42, 1.66, 0.28), "ind_olive_machinery", bevel=0.010))
-    # Front louvered vent slits on top condenser hood
-    for i in range(6):
-        vx = -0.95 + i * 0.38
-        objs.append(H.box(f"HoodVent_{i}", (vx, -0.66, 2.11), (0.28, 0.03, 0.18), "plastic_black", bevel=0.003))
-    # 6 insulated morgue compartment doors (3 columns x 2 rows) on front face (-Y = -1.04)
+    # Main insulated stainless steel cabinet carcass + recessed front mullion dividers + bolted plinth base
+    objs.append(H.box("ColdBankBody", (0.0, 0.0, 1.00), (2.56, 2.08, 1.96), "inox_brushed", bevel=0.014, seg=3))
+    objs.append(H.box("ColdBankPlinth", (0.0, 0.0, 0.05), (2.60, 2.12, 0.10), "b1_corroded_steel", bevel=0.008, seg=2))
+    objs.append(H.box("ColdBankDripLip", (0.0, -1.06, 0.11), (2.56, 0.05, 0.022), "inox_brushed", bevel=0.003, seg=2))
+    # Vertical & horizontal structural front stainless stile mullions framing the 6 bay openings
+    for mx in (-1.22, -0.40, 0.40, 1.22):
+        objs.append(H.box(f"FrontMullionV_{mx:+.2f}", (mx, -1.045, 1.01), (0.068, 0.026, 1.84), "inox_brushed", bevel=0.004, seg=2))
+    for mz in (0.14, 1.01, 1.88):
+        objs.append(H.box(f"FrontMullionH_{mz:.2f}", (0.0, -1.045, mz), (2.52, 0.028, 0.065), "inox_brushed", bevel=0.004, seg=2))
+    # Top refrigeration condenser shroud with genuine 3D angled cooling louver slats, service hatch & copper pipes
+    objs.append(H.box("CondenserHood", (0.0, 0.18, 2.11), (2.42, 1.66, 0.28), "ind_olive_machinery", bevel=0.012, seg=2))
+    for i in range(4):
+        vx = -0.84 + i * 0.56
+        objs.append(H.box(f"HoodVentRecess_{i}", (vx, -0.652, 2.11), (0.44, 0.022, 0.20), "plastic_black", bevel=0.002))
+        for si in range(5):
+            sz = 2.03 + si * 0.038
+            objs.append(H.box(f"HoodLouver_{i}_{si}", (vx, -0.668, sz), (0.42, 0.020, 0.009), "ind_olive_machinery",
+                              bevel=0.0015, rot=(math.radians(32), 0, 0)))
+    # Exposed copper refrigeration suction/discharge pipes entering right top corner + shutoff brass valve
+    for px_off in (1.23, 1.29):
+        objs.append(H.pipe(f"RefrigCopper_{px_off:.2f}", [
+            (px_off, -0.25, 2.14), (px_off + 0.06, -0.25, 2.14), (px_off + 0.06, -0.25, 1.45), (px_off - 0.02, -0.25, 1.45)
+        ], 0.012, "copper_pipe", res=4))
+    objs.append(H.cyl("RefrigValveWheel", (1.29, -0.34, 1.72), (1.29, -0.36, 1.72), 0.038, "enamel_red", seg=14))
+
+    # 6 heavily insulated morgue compartment doors (3 columns x 2 rows) on front face (-Y = -1.04)
     col_xs = (-0.80, 0.0, 0.80)
     row_zs = (0.58, 1.44)
     for r_idx, rz in enumerate(row_zs):
         for c_idx, cx in enumerate(col_xs):
             tag = f"R{r_idx}C{c_idx}"
-            # Rubber perimeter gasket + thick beveled stainless cold door
-            objs.append(H.box(f"Gasket_{tag}", (cx, -1.055, rz), (0.74, 0.035, 0.78), "rubber", bevel=0.004))
-            objs.append(H.box(f"Door_{tag}", (cx, -1.095, rz), (0.71, 0.065, 0.75), "inox_brushed", bevel=0.010))
-            # Heavy chrome compression cam-latch lever handle (right side) & 2 strap hinges (left side)
-            objs.append(H.box(f"LatchBase_{tag}", (cx + 0.26, -1.135, rz), (0.065, 0.035, 0.18), "ext_moto_chrome", bevel=0.005))
-            objs.append(H.cyl(f"LatchHandle_{tag}", (cx + 0.26, -1.16, rz + 0.04), (cx + 0.26, -1.19, rz - 0.12), 0.015, "ext_moto_chrome", seg=8))
+            # Double-ribbed compressible black neoprene bellows perimeter gasket
+            objs.append(H.box(f"GasketOuter_{tag}", (cx, -1.055, rz), (0.745, 0.028, 0.785), "rubber", bevel=0.005, seg=2))
+            objs.append(H.box(f"GasketInner_{tag}", (cx, -1.074, rz), (0.728, 0.018, 0.768), "rubber", bevel=0.004, seg=2))
+            # Thick insulated beveled stainless cold door + subtle recessed stamped front border lip
+            objs.append(H.box(f"Door_{tag}", (cx, -1.102, rz), (0.710, 0.058, 0.750), "inox_brushed", bevel=0.012, seg=3))
+            AD.rect_ring(k_ad, objs, f"DoorTrimBead_{tag}", cx, -1.132, rz, 0.655, 0.695, 0.014, 0.006,
+                         "inox_brushed", bevel=0.002, seg=1, side="Y")
+            # Cast-chrome compression cam-latch body + striker catch + sculpted ergonomic lever handle + padlock eye!
+            lx = cx + 0.268
+            objs.append(H.box(f"LatchStriker_{tag}", (cx + 0.365, -1.088, rz), (0.044, 0.048, 0.095), "ext_moto_chrome", bevel=0.004, seg=2))
+            objs.append(H.box(f"LatchBase_{tag}", (lx, -1.142, rz), (0.072, 0.032, 0.195), "ext_moto_chrome", bevel=0.006, seg=2))
+            objs.append(H.cyl(f"LatchCam_{tag}", (lx + 0.032, -1.132, rz), (lx + 0.072, -1.104, rz), 0.011, "ext_moto_chrome", seg=10))
+            objs.append(H.pipe(f"LatchLever_{tag}", [
+                (lx, -1.152, rz + 0.045), (lx, -1.195, rz + 0.032),
+                (lx, -1.212, rz - 0.055), (lx, -1.196, rz - 0.135)
+            ], 0.013, "ext_moto_chrome", res=5))
+            objs.append(H.cyl(f"LatchTip_{tag}", (lx, -1.196, rz - 0.132), (lx, -1.192, rz - 0.168), 0.0155, "rubber", seg=12))
+            for bz in (rz - 0.072, rz + 0.072):
+                AD.screw(k_ad, objs, f"LatchBolt_{tag}_{bz:.2f}", (lx, -1.159, bz), (0, -1, 0),
+                         mat="inox_brushed", r=0.006, h=0.0025, slot_mat="plastic_black", seg=8)
+            # Heavy 2x cast-chrome strap hinges (left side) with cylindrical knuckle barrel, brass pin & 3 hex bolts
             for hz in (rz - 0.22, rz + 0.22):
-                objs.append(H.box(f"Hinge_{tag}_{hz:.2f}", (cx - 0.31, -1.13, hz), (0.085, 0.04, 0.055), "ext_moto_chrome", bevel=0.004))
-            # Brass compartment number card holder frame at top center of each door
-            objs.append(H.box(f"CardHolder_{tag}", (cx, -1.132, rz + 0.22), (0.14, 0.012, 0.085), "brass", bevel=0.003))
-            objs.append(H.box(f"CardPaper_{tag}", (cx, -1.139, rz + 0.22), (0.11, 0.004, 0.060), "paper", bevel=0.0))
-    # Analog temperature dial gauge & red indicator light on upper header bar
-    objs.append(H.cyl("TempDial", (-0.98, -1.04, 1.91), (-0.98, -1.09, 1.91), 0.055, "brass", seg=16))
-    objs.append(H.cyl("TempFace", (-0.98, -1.088, 1.91), (-0.98, -1.095, 1.91), 0.046, "paper", seg=16))
-    objs.append(H.box("PowerBox", (0.98, -1.06, 1.91), (0.18, 0.06, 0.10), "ind_olive_machinery", bevel=0.004))
+                objs.append(H.box(f"HingeWall_{tag}_{hz:.2f}", (cx - 0.365, -1.088, hz), (0.045, 0.045, 0.068), "ext_moto_chrome", bevel=0.004, seg=2))
+                objs.append(H.cyl(f"HingePin_{tag}_{hz:.2f}", (cx - 0.352, -1.124, hz - 0.038), (cx - 0.352, -1.124, hz + 0.038), 0.011, "brass", seg=12))
+                objs.append(H.box(f"HingeStrap_{tag}_{hz:.2f}", (cx - 0.292, -1.138, hz), (0.128, 0.022, 0.054), "ext_moto_chrome", bevel=0.004, seg=2))
+                for hx_b in (cx - 0.315, cx - 0.255):
+                    AD.screw(k_ad, objs, f"HingeBolt_{tag}_{hz:.2f}_{hx_b:.3f}", (hx_b, -1.150, hz), (0, -1, 0),
+                             mat="inox_brushed", r=0.0055, h=0.0022, slot_mat="plastic_black", seg=8)
+            # Riveted brass compartment ID card holder frame + slightly yellowed paper tag at top center of each door
+            objs.append(H.box(f"CardHolder_{tag}", (cx, -1.136, rz + 0.22), (0.152, 0.014, 0.092), "brass", bevel=0.003, seg=2))
+            objs.append(H.box(f"CardPaper_{tag}", (cx, -1.144, rz + 0.22), (0.122, 0.004, 0.064), "paper", bevel=0.0))
+            for crx in (-0.066, 0.066):
+                for crz in (-0.036, 0.036):
+                    AD.rivet(k_ad, objs, f"CardRiv_{tag}_{crx:+.3f}_{crz:+.3f}", (cx + crx, -1.144, rz + 0.22 + crz),
+                             (0, -1, 0), mat="brass", r=0.0032, h=0.0018, seg=8)
+
+    # Analog temperature dial gauge w/ chrome bezel, capillary tube & electrical defrost control box on upper header
+    objs.append(H.cyl("TempDialBezel", (-0.98, -1.045, 1.91), (-0.98, -1.098, 1.91), 0.062, "ext_moto_chrome", seg=22, bevel=0.004))
+    objs.append(H.cyl("TempFace", (-0.98, -1.096, 1.91), (-0.98, -1.102, 1.91), 0.050, "paper", seg=22))
+    objs.append(H.box("TempNeedle", (-0.972, -1.105, 1.922), (0.036, 0.003, 0.005), "enamel_red", rot=(0, math.radians(38), 0)))
+    objs.append(H.box("PowerBox", (0.98, -1.072, 1.91), (0.22, 0.072, 0.115), "ind_olive_machinery", bevel=0.005, seg=2))
+    objs.append(H.cyl("PowerPilotRed", (0.92, -1.106, 1.91), (0.92, -1.122, 1.91), 0.011, "enamel_red", seg=12))
+    objs.append(H.cyl("PowerSwitch", (1.03, -1.106, 1.91), (1.03, -1.128, 1.91), 0.014, "plastic_black", seg=10))
     return objs
 
 
@@ -278,41 +356,90 @@ def build_crash_cart():
 def build_outpatient_exam_set():
     """Modular outpatient clinic furniture set for K-B Clinics & K-D Minor Surgery."""
     couch = []
-    # White tubular hospital exam couch (1.92m x 0.68m x 0.76m) w/ raised headrest & paper roll
+    # White tubular hospital exam couch (1.92m x 0.68m x 0.76m) w/ contoured vinyl cushions, ratchet backrest & paper roll
     for lx in (-0.82, 0.82):
         for ly in (-0.28, 0.28):
-            couch.append(H.cyl(f"CouchLeg_{lx:+.2f}_{ly:+.2f}", (lx, ly, 0.0), (lx, ly, 0.68), 0.020, "enamel_white_clinic", seg=10))
-            couch.append(H.cyl(f"CouchFoot_{lx:+.2f}_{ly:+.2f}", (lx, ly, 0.0), (lx, ly, 0.03), 0.024, "rubber", seg=10))
-    couch.append(H.box("CouchFrame", (0.0, 0.0, 0.67), (1.74, 0.60, 0.045), "enamel_white_clinic", bevel=0.005))
-    couch.append(H.box("CouchCross", (0.0, 0.0, 0.26), (1.64, 0.03, 0.03), "enamel_white_clinic", bevel=0.003))
-    couch.append(H.box("CouchMatMain", (0.24, 0.0, 0.74), (1.36, 0.66, 0.095), "clinic_teal_vinyl", bevel=0.018))
-    couch.append(H.box("CouchMatHead", (-0.68, 0.0, 0.84), (0.54, 0.66, 0.090), "clinic_teal_vinyl", bevel=0.018, rot=(0, math.radians(-22), 0)))
-    # Draped white paper examination sheet + cylindrical bolster pillow + folded green clinic blanket!
-    couch.append(H.box("ExamPaperSheet", (0.12, 0.0, 0.793), (1.16, 0.54, 0.006), "paper", bevel=0.002))
-    couch.append(H.cyl("CouchBolster", (-0.74, -0.24, 0.94), (-0.74, 0.24, 0.94), 0.068, "doctor_blouse", seg=16))
-    couch.append(H.box("FoldedClinicBlanket", (0.72, 0.0, 0.825), (0.34, 0.56, 0.068), "curtain_mint", bevel=0.018))
-    couch.append(H.cyl("ExamPaperRoll", (-0.96, -0.28, 0.68), (-0.96, 0.28, 0.68), 0.045, "paper", seg=14))
+            couch.append(H.cyl(f"CouchLeg_{lx:+.2f}_{ly:+.2f}", (lx, ly, 0.025), (lx, ly, 0.68), 0.021, "enamel_white_clinic", seg=16))
+            couch.append(H.cyl(f"CouchLegCollar_{lx:+.2f}_{ly:+.2f}", (lx, ly, 0.028), (lx, ly, 0.048), 0.024, "ext_moto_chrome", seg=16))
+            couch.append(H.cyl(f"CouchFoot_{lx:+.2f}_{ly:+.2f}", (lx, ly, 0.0), (lx, ly, 0.032), 0.026, "rubber", seg=16))
+        couch.append(H.cyl(f"CouchEndTie_{lx:+.2f}", (lx, -0.28, 0.26), (lx, 0.28, 0.26), 0.015, "enamel_white_clinic", seg=12))
+    couch.append(H.box("CouchFrame", (0.0, 0.0, 0.67), (1.74, 0.60, 0.045), "enamel_white_clinic", bevel=0.006, seg=2))
+    couch.append(H.box("CouchCross", (0.0, 0.0, 0.26), (1.64, 0.032, 0.032), "enamel_white_clinic", bevel=0.004, seg=2))
+    # Notched chrome backrest ratchet support struts under headrest
+    for sy in (-0.22, 0.22):
+        couch.append(H.cyl(f"HeadRatchet_{sy:+.2f}", (-0.52, sy, 0.68), (-0.72, sy, 0.84), 0.009, "ext_moto_chrome", seg=10))
+    # Soft sculpted teal vinyl exam mattress w/ subtle body impression & stitched welt piping!
+    def exam_pad_fn(u, v):
+        x = -0.44 + u * 1.36
+        y = (v - 0.5) * 0.66
+        crown = 0.014 * math.sin(u * math.pi) * math.sin(v * math.pi)
+        dip = -0.012 * math.exp(-(((u - 0.45) / 0.24) ** 2 + ((v - 0.5) / 0.28) ** 2))
+        return (x, y, 0.778 + crown + dip)
+    couch.append(H.box("CouchMatMain", (0.24, 0.0, 0.735), (1.36, 0.66, 0.088), "clinic_teal_vinyl", bevel=0.022, seg=4))
+    couch.append(H.sculpted_grid("CouchMatTop", 18, 14, exam_pad_fn, "clinic_teal_vinyl", thickness=0.018))
+    couch.append(H.box("CouchMatHead", (-0.68, 0.0, 0.84), (0.54, 0.66, 0.090), "clinic_teal_vinyl", bevel=0.022, seg=4, rot=(0, math.radians(-22), 0)))
+    # Draped white paper examination sheet + cylindrical bolster pillow + folded green clinic blanket + stainless paper dispenser brackets!
+    couch.append(H.box("ExamPaperSheet", (0.12, 0.0, 0.795), (1.16, 0.54, 0.006), "paper", bevel=0.002))
+    couch.append(H.cyl("CouchBolster", (-0.74, -0.24, 0.94), (-0.74, 0.24, 0.94), 0.068, "doctor_blouse", seg=22, bevel=0.012))
+    couch.append(H.box("FoldedClinicBlanket", (0.72, 0.0, 0.825), (0.34, 0.56, 0.068), "curtain_mint", bevel=0.020, seg=3))
+    couch.append(H.cyl("ExamPaperRoll", (-0.96, -0.28, 0.68), (-0.96, 0.28, 0.68), 0.045, "paper", seg=18))
+    for py in (-0.30, 0.30):
+        couch.append(H.pipe(f"PaperArm_{py:+.2f}", [(-0.84, py, 0.67), (-0.96, py, 0.68)], 0.009, "ext_moto_chrome", res=3))
 
+    k_ad = AD.Kit("hero")
     stool = []
-    # Two-step inox patient step stool (0.44m x 0.48m x 0.38m)
+    # Two-step inox patient step stool (0.44m x 0.48m x 0.38m) — AAA tubular frame, cross braces, ribbed non-slip treads!
     for lx in (-0.19, 0.19):
-        stool.append(H.cyl(f"StLegF_{lx:+.2f}", (lx, -0.20, 0.0), (lx, -0.20, 0.19), 0.012, "ext_moto_chrome", seg=8))
-        stool.append(H.cyl(f"StLegB_{lx:+.2f}", (lx, 0.20, 0.0), (lx, 0.20, 0.37), 0.012, "ext_moto_chrome", seg=8))
-    stool.append(H.box("Step1", (0.0, -0.12, 0.19), (0.42, 0.22, 0.024), "rubber", bevel=0.005))
-    stool.append(H.box("Step2", (0.0, 0.11, 0.37), (0.42, 0.22, 0.024), "rubber", bevel=0.005))
+        stool.append(H.cyl(f"StLegF_{lx:+.2f}", (lx, -0.20, 0.024), (lx, -0.20, 0.19), 0.013, "ext_moto_chrome", seg=18))
+        stool.append(H.cyl(f"StLegM_{lx:+.2f}", (lx, -0.01, 0.024), (lx, -0.01, 0.37), 0.013, "ext_moto_chrome", seg=18))
+        stool.append(H.cyl(f"StLegB_{lx:+.2f}", (lx, 0.20, 0.024), (lx, 0.20, 0.37), 0.013, "ext_moto_chrome", seg=18))
+        stool.append(H.pipe(f"StRail_{lx:+.2f}", [
+            (lx, -0.20, 0.185), (lx, -0.01, 0.185), (lx, -0.01, 0.365), (lx, 0.20, 0.365)
+        ], 0.012, "ext_moto_chrome", res=5))
+        stool.append(H.cyl(f"StTie_{lx:+.2f}", (lx, -0.20, 0.085), (lx, 0.20, 0.085), 0.009, "ext_moto_chrome", seg=12))
+        for ly in (-0.20, -0.01, 0.20):
+            stool.append(H.cyl(f"StFoot_{lx:+.2f}_{ly:+.2f}", (lx, ly, 0.0), (lx, ly, 0.032), 0.018, "rubber", seg=16, bevel=0.003))
+    stool.append(H.cyl("StCrossF", (-0.19, -0.20, 0.085), (0.19, -0.20, 0.085), 0.009, "ext_moto_chrome", seg=12))
+    stool.append(H.cyl("StCrossB", (-0.19, 0.20, 0.085), (0.19, 0.20, 0.085), 0.009, "ext_moto_chrome", seg=12))
+    for s_idx, (sy_s, sz_s) in enumerate(((-0.115, 0.190), (0.105, 0.370))):
+        stool.append(H.box(f"StepDeck_{s_idx}", (0.0, sy_s, sz_s - 0.006), (0.43, 0.228, 0.018), "inox_brushed", bevel=0.005, seg=2))
+        stool.append(H.box(f"StepMat_{s_idx}", (0.0, sy_s, sz_s + 0.006), (0.405, 0.204, 0.010), "rubber", bevel=0.003, seg=2))
+        for ri in range(6):
+            ry = sy_s - 0.075 + ri * 0.030
+            stool.append(H.box(f"StepRib_{s_idx}_{ri}", (0.0, ry, sz_s + 0.0125), (0.38, 0.010, 0.004), "rubber", bevel=0.001))
+        for rx in (-0.185, 0.185):
+            for ry in (sy_s - 0.088, sy_s + 0.088):
+                AD.rivet(k_ad, stool, f"StepRiv_{s_idx}_{rx:+.3f}_{ry:+.3f}", (rx, ry, sz_s + 0.012), (0, 0, 1),
+                         mat="ext_moto_chrome", r=0.0045, h=0.002, seg=8)
 
     screen = []
-    # 3-panel wheeled hospital folding privacy screen (width ~1.95m, height 1.72m)
+    # 3-panel wheeled hospital folding privacy screen (width ~1.95m, height 1.72m) w/ pleated draped cotton curtains & folding hinges
     panels = [(-0.66, 0.10, math.radians(16)), (0.0, 0.0, 0.0), (0.66, 0.10, math.radians(-16))]
     for idx, (px, py, yaw) in enumerate(panels):
         c, s = math.cos(yaw), math.sin(yaw)
         for end in (-0.31, 0.31):
             vx, vy = px + end * c, py + end * s
-            screen.append(H.cyl(f"ScrPost_{idx}_{end:+.2f}", (vx, vy, 0.08), (vx, vy, 1.72), 0.012, "inox_brushed", seg=8))
-            screen.append(H.cyl(f"ScrWheel_{idx}_{end:+.2f}", (vx, vy, 0.0), (vx, vy, 0.08), 0.026, "rubber", seg=8))
-        screen.append(H.box(f"ScrTop_{idx}", (px, py, 1.70), (0.64, 0.024, 0.024), "inox_brushed", bevel=0.003, rot=(0, 0, yaw)))
-        screen.append(H.box(f"ScrBot_{idx}", (px, py, 0.36), (0.64, 0.024, 0.024), "inox_brushed", bevel=0.003, rot=(0, 0, yaw)))
-        screen.append(H.box(f"ScrCloth_{idx}", (px, py, 1.03), (0.58, 0.016, 1.28), "curtain_mint", bevel=0.004, rot=(0, 0, yaw)))
+            screen.append(H.cyl(f"ScrPost_{idx}_{end:+.2f}", (vx, vy, 0.08), (vx, vy, 1.72), 0.013, "inox_brushed", seg=14))
+            screen.append(H.sphere(f"ScrCap_{idx}_{end:+.2f}", (vx, vy, 1.73), (0.028, 0.028, 0.028), "ext_moto_chrome", seg=10, rings=6))
+            screen.append(H.box(f"ScrCasterFork_{idx}_{end:+.2f}", (vx, vy, 0.058), (0.036, 0.036, 0.045), "ext_moto_chrome", bevel=0.003))
+            screen.append(H.cyl(f"ScrWheel_{idx}_{end:+.2f}", (vx - 0.012, vy, 0.026), (vx + 0.012, vy, 0.026), 0.026, "rubber", seg=14))
+        screen.append(H.box(f"ScrTop_{idx}", (px, py, 1.70), (0.64, 0.024, 0.024), "inox_brushed", bevel=0.004, seg=2, rot=(0, 0, yaw)))
+        screen.append(H.box(f"ScrBot_{idx}", (px, py, 0.36), (0.64, 0.024, 0.024), "inox_brushed", bevel=0.004, seg=2, rot=(0, 0, yaw)))
+        # Pleated hanging hospital cotton panel with organic gathered waves + 7 curtain rings along top bar!
+        def scr_cloth_fn(u, v, _px=px, _py=py, _c=c, _s=s, _idx=idx):
+            lx = (u - 0.5) * 0.58
+            pleat = 0.016 * math.sin(u * math.pi * 11.0 + _idx * 0.8) * (0.45 + 0.55 * math.sin(v * math.pi))
+            z = 0.38 + v * 1.29
+            return (_px + lx * _c - pleat * _s, _py + lx * _s + pleat * _c, z)
+        screen.append(H.sculpted_grid(f"ScrCloth_{idx}", 22, 10, scr_cloth_fn, "curtain_mint", thickness=0.008))
+        for ri in range(7):
+            rx_l = -0.25 + ri * (0.50 / 6.0)
+            screen.append(H.cyl(f"ScrRing_{idx}_{ri}", (px + rx_l * c, py + rx_l * s, 1.685),
+                                (px + rx_l * c, py + rx_l * s, 1.715), 0.015, "ext_moto_chrome", seg=10))
+    # Folding hinge knuckles joining side panels to center frame
+    for hx in (-0.33, 0.33):
+        for hz in (0.52, 1.54):
+            screen.append(H.cyl(f"ScrHinge_{hx:+.2f}_{hz:.2f}", (hx, 0.01, hz - 0.032), (hx, 0.01, hz + 0.032), 0.011, "brass", seg=12))
 
     return {"ExamCouch": couch, "StepStool": stool, "PrivacyScreen": screen}
 
@@ -498,7 +625,7 @@ def build_lab_bench_set():
 
 def export_lab_bench_set(render=False):
     return V2.export_v2_asset("CTCC_PROP_LabBenchSet", build_lab_bench_set,
-                              {"CAMPUS2_LabBench": {"res": 1024, "bake_r": True, "parts": None}},
+                              {"CAMPUS2_LabBench": {"res": 2048, "bake_r": True, "parts": None}},
                               make_lods=True, render=render, ao_samples=8, cam_dir=(0.95, -1.90, 1.15))
 
 
@@ -548,14 +675,40 @@ def build_admin_office_set():
     for cx in (0.12, 0.24):
         sofa.append(H.cyl(f"Cup_{cx:.2f}", (cx, -0.30, 0.50), (cx, -0.30, 0.555), 0.026, "ceramic", seg=10))
 
+    k_ad = AD.Kit("hero")
     safe = []
-    # Heavy 1990s Vietnamese olive-grey steel document safe (0.62m x 0.56m x 0.96m) w/ chrome dial!
-    safe.append(H.box("SafeBody", (0.0, 0.0, 0.50), (0.62, 0.56, 0.92), "ind_olive_machinery", bevel=0.014))
-    safe.append(H.box("SafeFoot", (0.0, 0.0, 0.03), (0.66, 0.60, 0.06), "b1_corroded_steel", bevel=0.006))
-    safe.append(H.box("SafeDoor", (0.0, -0.29, 0.50), (0.54, 0.04, 0.84), "ind_olive_machinery", bevel=0.008))
-    safe.append(H.cyl("SafeDial", (0.0, -0.31, 0.58), (0.0, -0.345, 0.58), 0.055, "ext_moto_chrome", seg=16))
-    safe.append(H.cyl("SafeHandleHub", (0.15, -0.31, 0.46), (0.15, -0.355, 0.46), 0.025, "ext_moto_chrome", seg=10))
-    safe.append(H.cyl("SafeLever", (0.15, -0.35, 0.46), (0.15, -0.35, 0.34), 0.012, "ext_moto_chrome", seg=8))
+    # Heavy 1990s Vietnamese olive-grey steel document safe (0.62m x 0.56m x 0.96m) w/ vault hinges, dial & 3-spoke wheel!
+    safe.append(H.box("SafeBody", (0.0, 0.0, 0.51), (0.62, 0.56, 0.90), "ind_olive_machinery", bevel=0.014, seg=2))
+    safe.append(H.box("SafeFoot", (0.0, 0.0, 0.045), (0.65, 0.59, 0.055), "b1_corroded_steel", bevel=0.008, seg=2))
+    for cx in (-0.25, 0.25):
+        for cy in (-0.22, 0.22):
+            safe.append(H.cyl(f"SafeWheel_{cx:+.2f}_{cy:+.2f}", (cx - 0.018, cy, 0.022), (cx + 0.018, cy, 0.022), 0.022, "b1_corroded_steel", seg=16))
+    AD.rect_ring(k_ad, safe, "SafeFrontBezel", 0.0, -0.282, 0.51, 0.60, 0.88, 0.036, 0.020, "ind_olive_machinery", bevel=0.005, seg=2, side="Y")
+    safe.append(H.box("SafeDoorSeam", (0.0, -0.280, 0.51), (0.552, 0.010, 0.852), "plastic_black", bevel=0.002))
+    safe.append(H.box("SafeDoor", (0.0, -0.296, 0.51), (0.535, 0.042, 0.835), "ind_olive_machinery", bevel=0.010, seg=2))
+    AD.rect_ring(k_ad, safe, "SafeDoorBead", 0.0, -0.318, 0.51, 0.495, 0.795, 0.016, 0.008, "ind_olive_machinery", bevel=0.003, seg=2, side="Y")
+    # Heavy bolted external cast-iron vault hinges on left stile
+    for hz in (0.24, 0.78):
+        AD.hinge(k_ad, safe, f"SafeHinge_{hz:.2f}", (-0.282, -0.312, hz), axis="Z", length=0.095,
+                 leaf_dir=(1, 0, 0), knuckle_r=0.014, leaf_w=0.036, leaf_t=0.008, mat="b1_corroded_steel",
+                 pin_mat="ext_moto_chrome", knuckles=3, face_dir=(0, -1, 0))
+    # Graduated chrome combination dial + knurled grip ring + keylock cylinder + 3-spoke vault handle!
+    safe.append(H.cyl("SafeDialRing", (-0.04, -0.316, 0.60), (-0.04, -0.332, 0.60), 0.068, "ext_moto_chrome", seg=28, bevel=0.003))
+    safe.append(H.cyl("SafeDialFace", (-0.04, -0.330, 0.60), (-0.04, -0.338, 0.60), 0.056, "plastic_black", seg=24))
+    AD.knurled_collar(k_ad, safe, "SafeDialKnob", (-0.04, -0.338, 0.60), (-0.04, -0.362, 0.60), 0.038,
+                      "ext_moto_chrome", seg=22, ribs=16)
+    safe.append(H.cyl("SafeKeyEsc", (-0.04, -0.316, 0.46), (-0.04, -0.330, 0.46), 0.024, "brass", seg=18, bevel=0.002))
+    safe.append(H.box("SafeKeySlot", (-0.04, -0.331, 0.46), (0.006, 0.004, 0.022), "plastic_black", bevel=0.0))
+    # 3-spoke vault locking handle on right
+    safe.append(H.cyl("SafeHandleRose", (0.145, -0.316, 0.50), (0.145, -0.334, 0.50), 0.036, "ext_moto_chrome", seg=20, bevel=0.003))
+    safe.append(H.cyl("SafeHandleHub", (0.145, -0.334, 0.50), (0.145, -0.372, 0.50), 0.022, "ext_moto_chrome", seg=18, bevel=0.003))
+    for k_sp in range(3):
+        ang = math.radians(k_sp * 120 - 30)
+        ex, ez = 0.145 + math.cos(ang) * 0.105, 0.50 + math.sin(ang) * 0.105
+        safe.append(H.cyl(f"SafeSpoke_{k_sp}", (0.145, -0.362, 0.50), (ex, -0.362, ez), 0.010, "ext_moto_chrome", seg=12))
+        safe.append(H.sphere(f"SafeSpokeTip_{k_sp}", (ex, -0.362, ez), (0.026, 0.026, 0.026), "plastic_black", seg=12, rings=8))
+    AD.label_plate(k_ad, safe, "SafeBrandPlate", (0.0, -0.320, 0.80), (0.20, 0.056), mat="brass",
+                   normal=(0, -1, 0), thickness=0.003, rivets=True, rivet_mat="ext_moto_chrome")
 
     cabinet = []
     # 4-drawer vertical institutional steel filing cabinet (0.48m x 0.64m x 1.34m)
@@ -676,20 +829,48 @@ def build_logistics_machinery():
     gen.append(H.print_quad("GenHV", (0.68, -0.542, 1.18), (0.24, 0.24), "Y", "print:labels_medical_atlas", uv_rect=(0.26, 0.26, 0.49, 0.49), facing=-1))
     gen.append(H.box("GenHazard", (0.0, -0.532, 0.24), (2.26, 0.02, 0.12), "hazard_stripes", bevel=0.002))
 
+    k_ad = AD.Kit("hero")
     washer = []
-    # Industrial hospital rotary stainless laundry washer / autoclave w/ bolted chrome porthole, dials & pipes!
-    washer.append(H.box("WashPlinth", (0.0, 0.0, 0.05), (1.30, 1.06, 0.10), "b1_corroded_steel", bevel=0.006))
-    washer.append(H.box("WashBody", (0.0, 0.0, 0.78), (1.26, 1.02, 1.40), "inox_brushed", bevel=0.012))
-    washer.append(H.cyl("WashDoorRing", (0.0, -0.52, 0.78), (0.0, -0.57, 0.78), 0.35, "ext_moto_chrome", seg=24))
-    washer.append(H.cyl("WashDoorGlass", (0.0, -0.562, 0.78), (0.0, -0.575, 0.78), 0.27, "saline_glass", seg=22))
-    washer.append(H.box("WashLatch", (0.33, -0.575, 0.78), (0.06, 0.055, 0.18), "ext_moto_chrome", bevel=0.005))
-    washer.append(H.box("WashPanel", (0.0, -0.52, 1.32), (1.14, 0.045, 0.24), "ind_pump_blue", bevel=0.006))
-    for kx in (-0.38, -0.18, 0.18, 0.38):
-        washer.append(H.cyl(f"WashKnob_{kx:+.2f}", (kx, -0.542, 1.32), (kx, -0.568, 1.32), 0.028, "plastic_black", seg=12))
-    washer.append(H.print_quad("WashGauge", (0.0, -0.546, 1.32), (0.14, 0.14), "Y", "print:dials_instruments_atlas", uv_rect=(0.01, 0.51, 0.49, 0.99), facing=-1))
-    # Rear steam & hot water supply pipes with shutoff valves
+    # Industrial hospital rotary stainless laundry washer / autoclave w/ 12-bolt chrome porthole, inner drum, louver vents & valves!
+    washer.append(H.box("WashPlinth", (0.0, 0.0, 0.05), (1.30, 1.06, 0.10), "b1_corroded_steel", bevel=0.008, seg=2))
+    washer.append(H.box("WashBody", (0.0, 0.0, 0.78), (1.26, 1.02, 1.40), "inox_brushed", bevel=0.014, seg=2))
+    AD.rect_ring(k_ad, washer, "WashFrontBead", 0.0, -0.512, 0.68, 1.18, 1.08, 0.024, 0.014, "inox_brushed", bevel=0.004, seg=2, side="Y")
+    # Heavy bolted chrome porthole flange w/ 12 perimeter hex bolts, rubber gasket & recessed inner perforated drum!
+    washer.append(H.cyl("WashDoorCollar", (0.0, -0.512, 0.76), (0.0, -0.545, 0.76), 0.385, "inox_brushed", seg=32, bevel=0.004))
+    washer.append(H.cyl("WashDoorGasket", (0.0, -0.542, 0.76), (0.0, -0.555, 0.76), 0.365, "rubber", seg=32))
+    washer.append(H.cyl("WashDoorRing", (0.0, -0.550, 0.76), (0.0, -0.592, 0.76), 0.355, "ext_moto_chrome", seg=32, bevel=0.005))
+    washer.append(H.cyl("WashDoorGlass", (0.0, -0.578, 0.76), (0.0, -0.598, 0.76), 0.268, "saline_glass", seg=28))
+    washer.append(H.cyl("WashInnerDrum", (0.0, -0.552, 0.76), (0.0, -0.574, 0.76), 0.258, "b1_corroded_steel", seg=24))
+    for bi in range(12):
+        ang = bi * math.tau / 12.0
+        bx, bz = math.cos(ang) * 0.322, 0.76 + math.sin(ang) * 0.322
+        washer.append(H.cyl(f"WashPortBolt_{bi}", (bx, -0.590, bz), (bx, -0.606, bz), 0.011, "satin_inox", seg=6))
+    AD.hinge(k_ad, washer, "WashDoorHinge", (-0.375, -0.555, 0.76), axis="Z", length=0.18,
+             leaf_dir=(1, 0, 0), knuckle_r=0.016, leaf_w=0.042, leaf_t=0.010, mat="ext_moto_chrome",
+             pin_mat="steel_dark", knuckles=3, face_dir=(0, -1, 0))
+    washer.append(H.box("WashLatchBase", (0.365, -0.572, 0.76), (0.068, 0.045, 0.16), "ext_moto_chrome", bevel=0.006, seg=2))
+    washer.append(H.pipe("WashLatchBar", [
+        (0.365, -0.595, 0.82), (0.405, -0.630, 0.81), (0.405, -0.630, 0.71), (0.365, -0.595, 0.70)
+    ], 0.012, "ext_moto_chrome", res=5))
+    # Upper control panel w/ knurled selector dials, pilot lamps, gauge & soap dispenser hopper on top!
+    washer.append(H.box("WashPanel", (0.0, -0.522, 1.33), (1.14, 0.048, 0.24), "ind_pump_blue", bevel=0.008, seg=2))
+    for kx in (-0.42, -0.22, 0.22, 0.42):
+        AD.knurled_collar(k_ad, washer, f"WashKnob_{kx:+.2f}", (kx, -0.544, 1.33), (kx, -0.578, 1.33), 0.028,
+                          "plastic_black", seg=18, ribs=12)
+        washer.append(H.cyl(f"WashKnobCap_{kx:+.2f}", (kx, -0.576, 1.33), (kx, -0.584, 1.33), 0.018, "ext_moto_chrome", seg=16))
+    for lx, lcol in ((-0.52, "enamel_red"), (0.52, "bio_green")):
+        washer.append(H.cyl(f"WashPilot_{lx:+.2f}", (lx, -0.544, 1.33), (lx, -0.562, 1.33), 0.014, lcol, seg=14))
+    washer.append(H.cyl("WashGaugeRim", (0.0, -0.542, 1.33), (0.0, -0.560, 1.33), 0.084, "ext_moto_chrome", seg=24))
+    washer.append(H.print_quad("WashGauge", (0.0, -0.562, 1.33), (0.14, 0.14), "Y", "print:dials_instruments_atlas", uv_rect=(0.01, 0.51, 0.49, 0.99), facing=-1))
+    washer.append(H.box("WashSoapHopper", (-0.36, -0.22, 1.52), (0.28, 0.24, 0.10), "inox_brushed", bevel=0.008, seg=2))
+    washer.append(H.cyl("WashSoapHandle", (-0.44, -0.34, 1.55), (-0.28, -0.34, 1.55), 0.009, "ext_moto_chrome", seg=12))
+    # Rear steam & hot water supply pipes with flanged gate valves & handwheels
+    wh_w = [(0.055, -0.009), (0.072, -0.009), (0.072, 0.009), (0.055, 0.009), (0.055, -0.009)]
     for px, col in ((-0.32, "enamel_red"), (0.32, "ind_pump_blue")):
-        washer.append(H.pipe(f"WashPipe_{px:+.2f}", [(px, 0.52, 1.15), (px, 0.64, 1.15), (px, 0.64, 2.25)], 0.026, col, res=3))
+        washer.append(H.pipe(f"WashPipe_{px:+.2f}", [(px, 0.51, 1.15), (px, 0.65, 1.15), (px, 0.65, 2.25)], 0.028, col, res=5))
+        washer.append(H.cyl(f"WashFlange_{px:+.2f}", (px, 0.51, 1.15), (px, 0.54, 1.15), 0.052, "b1_corroded_steel", seg=16))
+        washer.append(H.cyl(f"WashValveStem_{px:+.2f}", (px, 0.65, 1.58), (px + (0.10 if px > 0 else -0.10), 0.65, 1.58), 0.012, "brass", seg=12))
+        washer.append(H.lathe(f"WashValveWheel_{px:+.2f}", wh_w, (px + (0.10 if px > 0 else -0.10), 0.65, 1.58), col, seg=18, rot=(0, math.radians(90), 0)))
 
     kettle = []
     # Authentic Vietnamese hospital stainless jacketed steam cauldron + hinged domed lid + brass spigot + cluttered prep table!
@@ -732,16 +913,45 @@ def build_logistics_machinery():
 
 def build_briefing_podium():
     """Vietnamese hospital meeting/briefing hall furniture (Hội trường Giao ban K-E 2F)."""
+    k_ad = AD.Kit("hero")
     podium = []
-    podium.append(H.box("PodBase", (0.0, 0.0, 0.05), (0.76, 0.56, 0.10), "ext_ironwood_wet", bevel=0.008))
-    podium.append(H.box("PodBody", (0.0, 0.0, 0.60), (0.64, 0.44, 1.02), "ext_ironwood_wet", bevel=0.010))
-    podium.append(H.box("PodCloth", (0.0, -0.228, 0.64), (0.52, 0.018, 0.82), "cloth_maroon", bevel=0.004))
-    podium.append(H.box("PodFringe", (0.0, -0.236, 0.23), (0.52, 0.016, 0.04), "brass", bevel=0.003))
-    podium.append(H.box("PodDesk", (0.0, -0.02, 1.14), (0.78, 0.54, 0.05), "wood", bevel=0.008, rot=(math.radians(10), 0, 0)))
-    podium.append(H.box("PodNotes", (-0.06, -0.02, 1.175), (0.34, 0.24, 0.016), "paper", bevel=0.002, rot=(math.radians(10), 0, 0)))
-    podium.append(H.cyl("PodWaterGlass", (-0.28, -0.14, 1.15), (-0.28, -0.14, 1.24), 0.030, "saline_glass", seg=12))
-    podium.append(H.pipe("PodMic", [(0.18, -0.10, 1.16), (0.14, -0.04, 1.33), (0.03, 0.04, 1.37)], 0.007, "plastic_black", res=4))
-    podium.append(H.sphere("PodMicFoam", (0.02, 0.05, 1.375), (0.026, 0.038, 0.026), "rubber", seg=10, rings=6))
+    # Stepped molded hardwood base plinth + fluted corner pilasters + sculpted pleated maroon velvet drape!
+    podium.append(H.box("PodBaseLow", (0.0, 0.0, 0.035), (0.80, 0.60, 0.07), "ext_ironwood_wet", bevel=0.008, seg=2))
+    podium.append(H.box("PodBaseTop", (0.0, 0.0, 0.095), (0.72, 0.52, 0.055), "ext_ironwood_wet", bevel=0.008, seg=2))
+    podium.append(H.box("PodBody", (0.0, 0.0, 0.61), (0.64, 0.44, 1.00), "ext_ironwood_wet", bevel=0.010, seg=2))
+    podium.append(H.box("PodCollar", (0.0, 0.0, 1.09), (0.72, 0.50, 0.055), "ext_ironwood_wet", bevel=0.008, seg=2))
+    for sx in (-0.305, 0.305):
+        podium.append(H.box(f"PodPilaster_{sx:+.3f}", (sx, -0.222, 0.61), (0.064, 0.030, 0.96), "wood", bevel=0.005, seg=2))
+        for fi in (-0.014, 0.0, 0.014):
+            podium.append(H.box(f"PodFlute_{sx:+.3f}_{fi:+.3f}", (sx + fi, -0.238, 0.61), (0.006, 0.006, 0.86), "ext_ironwood_wet", bevel=0.001))
+    # Sculpted pleated maroon ceremonial velvet lectern banner + brass tassels & star emblem!
+    def pod_cloth_fn(u, v):
+        x = (u - 0.5) * 0.50
+        y = -0.228 - 0.014 * math.sin(u * math.tau * 5.0) * (1.0 - 0.35 * v)
+        z = 0.25 + v * 0.80
+        return (x, y, z)
+    podium.append(H.sculpted_grid("PodCloth", 24, 14, pod_cloth_fn, "cloth_maroon", thickness=0.012))
+    podium.append(H.box("PodFringeBar", (0.0, -0.238, 0.25), (0.52, 0.018, 0.036), "brass", bevel=0.004, seg=2))
+    for ti in range(11):
+        tx = -0.225 + ti * 0.045
+        podium.append(H.cyl(f"PodTassel_{ti}", (tx, -0.240, 0.195), (tx, -0.240, 0.238), 0.008, "brass", seg=10, r2=0.005))
+    podium.append(H.cyl("PodEmblem", (0.0, -0.236, 0.72), (0.0, -0.252, 0.72), 0.075, "brass", seg=24, bevel=0.003))
+    # Sloped reading desk + book-stop lip + open briefing dossier + pen + water glass + dual condenser mics!
+    podium.append(H.box("PodDesk", (0.0, -0.02, 1.14), (0.80, 0.56, 0.048), "wood", bevel=0.009, seg=2, rot=(math.radians(10), 0, 0)))
+    podium.append(H.box("PodDeskLip", (0.0, 0.245, 1.115), (0.78, 0.024, 0.038), "ext_ironwood_wet", bevel=0.004, seg=2, rot=(math.radians(10), 0, 0)))
+    podium.append(H.box("PodFolder", (-0.04, -0.02, 1.174), (0.36, 0.26, 0.018), "cloth_navy", bevel=0.003, rot=(math.radians(10), 0, 0)))
+    podium.append(H.box("PodNotes", (-0.04, -0.02, 1.186), (0.33, 0.23, 0.008), "paper", bevel=0.001, rot=(math.radians(10), 0, 0.04)))
+    podium.append(H.cyl("PodPen", (0.14, 0.04, 1.178), (0.20, -0.08, 1.198), 0.005, "brass", seg=10))
+    podium.append(H.lathe("PodWaterGlass", [(0, 0), (0.026, 0), (0.031, 0.095), (0.029, 0.095), (0.024, 0.008), (0, 0.008)],
+                          (-0.29, -0.14, 1.155), "saline_glass", seg=22))
+    for mx, side_s in ((0.18, 1.0), (-0.18, -1.0)):
+        podium.append(H.cyl(f"PodMicBase_{mx:+.2f}", (mx, -0.14, 1.15), (mx, -0.14, 1.182), 0.024, "plastic_black", seg=16))
+        podium.append(H.pipe(f"PodMic_{mx:+.2f}", [
+            (mx, -0.14, 1.18), (mx * 0.85, -0.08, 1.29), (mx * 0.35, -0.01, 1.36), (mx * 0.16, 0.05, 1.38)
+        ], 0.0065, "plastic_black", res=6))
+        podium.append(H.sphere(f"PodMicFoam_{mx:+.2f}", (mx * 0.14, 0.06, 1.385), (0.028, 0.042, 0.028), "rubber", seg=14, rings=10))
+    # Rear interior storage shelf
+    podium.append(H.box("PodBackShelf", (0.0, 0.06, 0.72), (0.56, 0.34, 0.026), "wood", bevel=0.004))
 
     bench = []
     # 3-seat linked Vietnamese wooden/steel hospital auditorium row (1.68m x 0.54m x 0.84m)
@@ -771,31 +981,51 @@ def build_briefing_podium():
 
 def main():
     t0 = time.time()
-    print("=== Campus V2.0 Medical, Morgue, Clinic, Admin & Logistics Equipment Kit ===", flush=True)
+    only: set[str] | None = None
+    if "--only" in sys.argv:
+        idx = sys.argv.index("--only")
+        if idx + 1 < len(sys.argv):
+            only = {s.strip() for s in sys.argv[idx + 1].split(",") if s.strip()}
+    def want(tag: str) -> bool:
+        return only is None or tag in only
 
-    V2.export_v2_asset("CTCC_PROP_HospitalWheelchair", build_hospital_wheelchair,
-                       {"CAMPUS2_Wheelchair": {"res": 1024, "bake_r": True, "parts": None}}, make_lods=True, ao_samples=8)
-    V2.export_v2_asset("CTCC_PROP_MorgueColdBank", build_morgue_cold_bank,
-                       {"B1_MorgueColdBank": {"res": 1024, "bake_r": True, "parts": None}}, make_lods=True, ao_samples=8)
-    V2.export_v2_asset("CTCC_PROP_AutopsyTable", build_autopsy_table,
-                       {"B1_AutopsyTable": {"res": 1024, "bake_r": True, "parts": None}}, make_lods=True, ao_samples=8)
-    V2.export_v2_asset("CTCC_PROP_XRayMachine", build_xray_machine,
-                       {"CAMPUS2_XRayMachine": {"res": 1024, "bake_r": True, "parts": ["Body"]}}, make_lods=True, ao_samples=8)
-    V2.export_v2_asset("CTCC_PROP_CrashCart", build_crash_cart,
-                       {"CAMPUS2_CrashCart": {"res": 1024, "bake_r": True, "parts": None}}, make_lods=True, ao_samples=8)
-    V2.export_v2_asset("CTCC_PROP_OutpatientExamSet", build_outpatient_exam_set,
-                       {"CAMPUS2_ExamSet": {"res": 1024, "bake_r": True, "parts": None}}, make_lods=False, separate_parts=True, ao_samples=8)
-    V2.export_v2_asset("CTCC_PROP_PharmacyCounter", build_pharmacy_counter,
-                       {"CAMPUS2_Pharmacy": {"res": 1024, "bake_r": True, "parts": ["Body"]}}, make_lods=True, ao_samples=8)
-    export_lab_bench_set()
-    V2.export_v2_asset("CTCC_PROP_AdminOfficeSet", build_admin_office_set,
-                       {"UPPER_AdminSet": {"res": 1024, "bake_r": True, "parts": None}}, make_lods=False, separate_parts=True, ao_samples=8)
-    V2.export_v2_asset("CTCC_PROP_ArchiveEquipment", build_archive_equipment,
-                       {"UPPER_ArchiveEquip": {"res": 1024, "bake_r": True, "parts": None}}, make_lods=False, separate_parts=True, ao_samples=8)
-    V2.export_v2_asset("CTCC_PROP_LogisticsMachinery", build_logistics_machinery,
-                       {"CAMPUS2_Logistics": {"res": 1024, "bake_r": True, "parts": None}}, make_lods=False, separate_parts=True, ao_samples=8)
-    V2.export_v2_asset("CTCC_PROP_BriefingPodium", build_briefing_podium,
-                       {"CAMPUS2_Briefing": {"res": 1024, "bake_r": True, "parts": None}}, make_lods=False, separate_parts=True, ao_samples=8)
+    print("=== Campus V2.0 Medical, Morgue, Clinic, Admin & Logistics Equipment Kit (2048^2) ===", flush=True)
+
+    if want("Wheelchair"):
+        V2.export_v2_asset("CTCC_PROP_HospitalWheelchair", build_hospital_wheelchair,
+                           {"CAMPUS2_Wheelchair": {"res": 2048, "bake_r": True, "parts": None}}, make_lods=True, ao_samples=8)
+    if want("MorgueColdBank"):
+        V2.export_v2_asset("CTCC_PROP_MorgueColdBank", build_morgue_cold_bank,
+                           {"B1_MorgueColdBank": {"res": 2048, "bake_r": True, "parts": None}}, make_lods=True, ao_samples=8)
+    if want("AutopsyTable"):
+        V2.export_v2_asset("CTCC_PROP_AutopsyTable", build_autopsy_table,
+                           {"B1_AutopsyTable": {"res": 2048, "bake_r": True, "parts": None}}, make_lods=True, ao_samples=8)
+    if want("XRayMachine"):
+        V2.export_v2_asset("CTCC_PROP_XRayMachine", build_xray_machine,
+                           {"CAMPUS2_XRayMachine": {"res": 2048, "bake_r": True, "parts": ["Body"]}}, make_lods=True, ao_samples=8)
+    if want("CrashCart"):
+        V2.export_v2_asset("CTCC_PROP_CrashCart", build_crash_cart,
+                           {"CAMPUS2_CrashCart": {"res": 2048, "bake_r": True, "parts": None}}, make_lods=True, ao_samples=8)
+    if want("ExamSet"):
+        V2.export_v2_asset("CTCC_PROP_OutpatientExamSet", build_outpatient_exam_set,
+                           {"CAMPUS2_ExamSet": {"res": 2048, "bake_r": True, "parts": None}}, make_lods=False, separate_parts=True, ao_samples=8)
+    if want("Pharmacy"):
+        V2.export_v2_asset("CTCC_PROP_PharmacyCounter", build_pharmacy_counter,
+                           {"CAMPUS2_Pharmacy": {"res": 2048, "bake_r": True, "parts": ["Body"]}}, make_lods=True, ao_samples=8)
+    if want("LabBench"):
+        export_lab_bench_set()
+    if want("AdminSet"):
+        V2.export_v2_asset("CTCC_PROP_AdminOfficeSet", build_admin_office_set,
+                           {"UPPER_AdminSet": {"res": 2048, "bake_r": True, "parts": None}}, make_lods=False, separate_parts=True, ao_samples=8)
+    if want("ArchiveEquip"):
+        V2.export_v2_asset("CTCC_PROP_ArchiveEquipment", build_archive_equipment,
+                           {"UPPER_ArchiveEquip": {"res": 2048, "bake_r": True, "parts": None}}, make_lods=False, separate_parts=True, ao_samples=8)
+    if want("Logistics"):
+        V2.export_v2_asset("CTCC_PROP_LogisticsMachinery", build_logistics_machinery,
+                           {"CAMPUS2_Logistics": {"res": 2048, "bake_r": True, "parts": None}}, make_lods=False, separate_parts=True, ao_samples=8)
+    if want("Briefing"):
+        V2.export_v2_asset("CTCC_PROP_BriefingPodium", build_briefing_podium,
+                           {"CAMPUS2_Briefing": {"res": 2048, "bake_r": True, "parts": None}}, make_lods=False, separate_parts=True, ao_samples=8)
 
     print(f"\n[CAMPUS V2 EQUIPMENT KIT COMPLETE] Elapsed: {time.time() - t0:.1f}s", flush=True)
 

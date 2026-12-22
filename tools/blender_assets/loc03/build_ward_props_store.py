@@ -29,76 +29,168 @@ sys.path.insert(0, str(HERE.parent / "loc02"))
 import common as C  # noqa: E402
 import hero_lib as H  # noqa: E402
 import ward_lib as W  # noqa: E402
+import aaa_detail_lib as AD  # noqa: E402
 from build_ward_beds_curtain import _make_contoured_slipper_hero  # noqa: E402
 
 
+def _catmull_rom_chain(ctrl_pts, steps_per_seg=10):
+    """Smooth C1 Catmull-Rom spline interpolation for realistic gravity-draped IV tubing (zero angular kinks!)."""
+    pts = [ctrl_pts[0]] + list(ctrl_pts) + [ctrl_pts[-1]]
+    out = []
+    for i in range(1, len(pts) - 2):
+        p0, p1, p2, p3 = pts[i - 1], pts[i], pts[i + 1], pts[i + 2]
+        for s in range(steps_per_seg):
+            t = s / float(steps_per_seg)
+            t2, t3 = t * t, t * t * t
+            coord = []
+            for c in range(3):
+                v = 0.5 * (
+                    (2.0 * p1[c])
+                    + (-p0[c] + p2[c]) * t
+                    + (2.0 * p0[c] - 5.0 * p1[c] + 4.0 * p2[c] - p3[c]) * t2
+                    + (-p0[c] + 3.0 * p1[c] - 3.0 * p2[c] + p3[c]) * t3
+                )
+                coord.append(v)
+            out.append(tuple(coord))
+    out.append(ctrl_pts[-1])
+    return out
+
+
 def build_iv_stand():
-    """Satin stainless 5-wheel rolling hospital IV pole (1.92 m) with matte cast-iron central base hub,
-    gusseted brushed-chrome 5-star legs, real swivel caster forks/hoods touching z=0, & NaCl 0,9% bottle."""
+    """AAA satin stainless 5-wheel rolling hospital IV pole (1.92 m): ribbed cast-iron central hub,
+    5 gusseted chrome star legs with hooded swivel casters & axle bolts, knurled telescopic lock collar,
+    graduated 500ml NaCl 0.9% glass/PP bottle w/ crimp seal & fluid meniscus, multi-part drip chamber,
+    smooth Catmull-Rom spline IV tubing draped cleanly over stand clamp, anatomical roller clamp w/ wheel,
+    Y-injection port & capped Luer-lock connector!"""
     objs = []
-    # Matte weighted cast-iron central hub + machined chrome pole clamping collar (kills grazing glare on hub!)
+    # Ribbed matte cast-iron 5-star hub + bolted pole clamping collar + hex set-screw
     objs.append(H.lathe("BaseHub", [
-        (0.0, 0.068), (0.044, 0.068), (0.048, 0.082), (0.042, 0.118),
-        (0.028, 0.132), (0.024, 0.144), (0.0, 0.144)
-    ], (0, 0, 0), "cast_iron_base", seg=20))
-    objs.append(H.cyl("BasePoleCollar", (0, 0, 0.140), (0, 0, 0.165), 0.021, "satin_inox", seg=16, bevel=0.002))
+        (0.0, 0.066), (0.048, 0.066), (0.052, 0.080), (0.046, 0.118),
+        (0.032, 0.132), (0.026, 0.146), (0.0, 0.146)
+    ], (0, 0, 0), "cast_iron_base", seg=32))
+    objs.append(H.cyl("BasePoleCollar", (0, 0, 0.142), (0, 0, 0.172), 0.022, "satin_inox", seg=24, bevel=0.0025))
+    objs.append(H.cyl("BaseSetScrew", (0.020, 0, 0.156), (0.032, 0, 0.156), 0.0055, "steel_dark", seg=6, bevel=0.0008))
     for i in range(5):
         ang = math.radians(i * 72.0)
         ca, sa = math.cos(ang), math.sin(ang)
-        # Welded tubular chrome star arm + end socket ferrule cleanly housing the swivel caster stem
+        # Cast-iron stiffening gusset rib + welded chrome star arm + end socket ferrule
+        objs.append(H.box(f"HubRib_{i}", (ca * 0.054, sa * 0.054, 0.106), (0.046, 0.012, 0.034), "cast_iron_base", bevel=0.002, rot=(0, 0, ang)))
         objs.append(H.pipe(f"StarLeg_{i}", [
             (ca * 0.032, sa * 0.032, 0.100), (ca * 0.145, sa * 0.145, 0.086), (ca * 0.255, sa * 0.255, 0.074)
-        ], 0.0125, "satin_inox", res=4))
+        ], 0.013, "satin_inox", res=6))
         cx, cy = ca * 0.255, sa * 0.255
-        objs.append(H.cyl(f"IVLegSocket_{i}", (cx, cy, 0.064), (cx, cy, 0.086), 0.0155, "cast_iron_base", seg=12, bevel=0.002))
-        # Real swivel caster stem + stamped steel fork hood + twin cheek yokes + steel axle + matte rubber wheel touching z=0!
-        objs.append(H.cyl(f"IVWheelPin_{i}", (cx, cy, 0.048), (cx, cy, 0.068), 0.0075, "satin_inox", seg=10))
-        objs.append(H.box(f"IVForkCrown_{i}", (cx, cy, 0.050), (0.034, 0.036, 0.008), "satin_inox", bevel=0.0015, rot=(0, 0, ang)))
+        objs.append(H.cyl(f"IVLegSocket_{i}", (cx, cy, 0.062), (cx, cy, 0.088), 0.0165, "cast_iron_base", seg=18, bevel=0.0025))
+        objs.append(H.cyl(f"IVBearingRing_{i}", (cx, cy, 0.052), (cx, cy, 0.064), 0.0135, "satin_inox", seg=18, bevel=0.0015))
+        objs.append(H.box(f"IVForkCrown_{i}", (cx, cy, 0.051), (0.036, 0.038, 0.0085), "satin_inox", bevel=0.002, rot=(0, 0, ang)))
         for side in (-1, 1):
-            ox, oy = -sa * 0.015 * side, ca * 0.015 * side
-            objs.append(H.box(f"IVForkYoke_{i}_{side}", (cx + ox, cy + oy, 0.036), (0.026, 0.005, 0.032), "satin_inox", bevel=0.001, rot=(0, 0, ang)))
-        objs.append(H.cyl(f"IVWheel_{i}", (cx - sa * 0.011, cy + ca * 0.011, 0.024),
-                          (cx + sa * 0.011, cy - ca * 0.011, 0.024), 0.024, "rubber", seg=16, bevel=0.003))
-        objs.append(H.cyl(f"IVWheelHub_{i}", (cx - sa * 0.013, cy + ca * 0.013, 0.024),
-                          (cx + sa * 0.013, cy - ca * 0.013, 0.024), 0.011, "satin_inox", seg=12))
-        objs.append(H.cyl(f"IVWheelAxle_{i}", (cx - sa * 0.019, cy + ca * 0.019, 0.024),
-                          (cx + sa * 0.019, cy - ca * 0.019, 0.024), 0.0045, "steel_dark", seg=8))
+            ox, oy = -sa * 0.0155 * side, ca * 0.0155 * side
+            objs.append(H.box(f"IVForkYoke_{i}_{side}", (cx + ox, cy + oy, 0.036), (0.028, 0.0055, 0.033), "satin_inox", bevel=0.0015, rot=(0, 0, ang)))
+        objs.append(H.cyl(f"IVWheel_{i}", (cx - sa * 0.0115, cy + ca * 0.0115, 0.024),
+                          (cx + sa * 0.0115, cy - ca * 0.0115, 0.024), 0.024, "rubber", seg=24, bevel=0.004))
+        objs.append(H.cyl(f"IVWheelHub_{i}", (cx - sa * 0.0135, cy + ca * 0.0135, 0.024),
+                          (cx + sa * 0.0135, cy - ca * 0.0135, 0.024), 0.012, "satin_inox", seg=18))
+        objs.append(H.cyl(f"IVWheelAxle_{i}", (cx - sa * 0.020, cy + ca * 0.020, 0.024),
+                          (cx + sa * 0.020, cy - ca * 0.020, 0.024), 0.0048, "steel_dark", seg=8))
 
-    objs.append(H.cyl("OuterPole", (0, 0, 0.12), (0, 0, 1.18), 0.014, "satin_inox", seg=14))
-    objs.append(H.cyl("LockCollar", (0, 0, 1.155), (0, 0, 1.215), 0.021, "plastic_black", seg=14, bevel=0.003))
-    objs.append(H.cyl("ThumbScrew", (0.018, 0, 1.185), (0.052, 0, 1.185), 0.006, "satin_inox", seg=10))
-    objs.append(H.cyl("ThumbKnob", (0.048, 0, 1.185), (0.062, 0, 1.185), 0.015, "plastic_black", seg=12, bevel=0.003))
-    objs.append(H.cyl("InnerPole", (0, 0, 1.18), (0, 0, 1.90), 0.0095, "satin_inox", seg=14))
-    objs.append(H.sphere("TopFinial", (0, 0, 1.905), (0.026, 0.026, 0.026), "satin_inox", seg=14, rings=10))
+    # Telescopic stainless pole + machined transition sleeves + 20-rib knurled ergonomic lock knob!
+    objs.append(H.cyl("OuterPole", (0, 0, 0.12), (0, 0, 1.18), 0.0145, "satin_inox", seg=22))
+    objs.append(H.lathe("LowerSleeve", [
+        (0.014, 0.30), (0.021, 0.305), (0.022, 0.335), (0.016, 0.345), (0.014, 0.345)
+    ], (0, 0, 0), "satin_inox", seg=24))
+    objs.append(H.lathe("LockCollar", [
+        (0.010, 1.148), (0.022, 1.152), (0.023, 1.162), (0.0215, 1.170),
+        (0.023, 1.185), (0.023, 1.208), (0.017, 1.220), (0.010, 1.222)
+    ], (0, 0, 0), "plastic_black", seg=28))
+    objs.append(H.cyl("ThumbScrewShank", (0.018, 0, 1.185), (0.052, 0, 1.185), 0.0058, "satin_inox", seg=14))
+    objs.append(H.cyl("ThumbKnob", (0.044, 0, 1.185), (0.064, 0, 1.185), 0.0135, "rubber", seg=24, bevel=0.0025))
+    for ki in range(18):
+        ka = ki * math.tau / 18.0
+        objs.append(H.cyl(f"KnurlRib_{ki}", (0.046, math.cos(ka) * 0.0132, 1.185 + math.sin(ka) * 0.0132),
+                          (0.062, math.cos(ka) * 0.0132, 1.185 + math.sin(ka) * 0.0132), 0.0012, "rubber", seg=6))
+    # Pole-mounted tubing keeper clip arm at z=1.185 (-X side) so IV tubing wraps cleanly onto real hardware!
+    objs.append(H.pipe("TubeKeeperHook", [(0.0, 0.0, 1.215), (0.036, 0.016, 1.215), (0.052, 0.022, 1.202), (0.042, 0.022, 1.192)], 0.0032, "satin_inox", res=5))
 
+    objs.append(H.cyl("InnerPole", (0, 0, 1.18), (0, 0, 1.90), 0.0098, "satin_inox", seg=20))
+    objs.append(H.lathe("TopFinialHub", [
+        (0.0, 1.868), (0.015, 1.872), (0.016, 1.896), (0.014, 1.912), (0.0, 1.918)
+    ], (0, 0, 0), "satin_inox", seg=24))
     for s in (-1, 1):
         objs.append(H.pipe(f"IVHook_{s}", [
-            (0, 0, 1.88), (s * 0.075, 0, 1.88), (s * 0.125, 0, 1.845),
-            (s * 0.145, 0, 1.875), (s * 0.120, 0, 1.905)
-        ], 0.0045, "satin_inox", res=3))
+            (0, 0, 1.882), (s * 0.058, 0, 1.882), (s * 0.105, 0, 1.862),
+            (s * 0.130, 0, 1.844), (s * 0.148, 0, 1.876), (s * 0.125, 0, 1.908)
+        ], 0.0046, "satin_inox", res=6))
+        objs.append(H.sphere(f"IVHookBall_{s}", (s * 0.125, 0, 1.908), (0.013, 0.013, 0.013), "satin_inox", seg=14, rings=10))
 
+    # AAA 500ml NaCl 0.9% Bottle: smooth 36-seg lathed body, molded volume graduation rings, aluminum crimp seal,
+    # rubber septum stopper, internal translucent saline fluid meniscus & braided hanging basket strap!
     bx = 0.128
-    objs.append(H.pipe("BottleStrap", [
-        (bx, 0, 1.855), (bx, 0.039, 1.79), (bx, 0.039, 1.675),
-        (bx, -0.039, 1.675), (bx, -0.039, 1.79), (bx, 0, 1.855)
-    ], 0.003, "plastic_ivory", res=3))
+    for ay in (-1, 1):
+        objs.append(H.pipe(f"BottleStrap_{ay}", [
+            (bx, 0.0, 1.855), (bx + ay * 0.004, ay * 0.036, 1.805), (bx, ay * 0.0415, 1.745),
+            (bx, ay * 0.0415, 1.668), (bx, 0.0, 1.652)
+        ], 0.0026, "plastic_ivory", res=5))
+    objs.append(H.pipe("BottleStrapBelt", [
+        (bx + 0.0418 * math.cos(k * math.tau / 24), 0.0418 * math.sin(k * math.tau / 24), 1.672) for k in range(24)
+    ], 0.0025, "plastic_ivory", res=4, cyclic=True))
     objs.append(H.lathe("SalineBottle", [
-        (0.0, 1.815), (0.036, 1.812), (0.039, 1.795), (0.039, 1.665),
-        (0.026, 1.635), (0.015, 1.622), (0.015, 1.595), (0.0, 1.595)
-    ], (bx, 0, 0), "SalineFluid", seg=20))
-    objs.append(H.cyl("BottleStopper", (bx, 0, 1.585), (bx, 0, 1.608), 0.016, "rubber", seg=12))
-    # Printed cylindrical NaCl 0.9% label band wrapped around saline bottle!
-    lbl = H.cyl("BottleLabel", (bx, 0, 1.682), (bx, 0, 1.772), 0.0404, "print:saline_label", seg=20, cap=False)
-    H.set_cylindrical_print_uv(lbl, 1.682, 1.772, angle_offset=math.pi * 0.5)
+        (0.0, 1.812), (0.022, 1.815), (0.036, 1.812), (0.0405, 1.795), (0.0405, 1.665),
+        (0.034, 1.644), (0.020, 1.628), (0.0165, 1.622), (0.0165, 1.594), (0.0, 1.594)
+    ], (bx, 0, 0), "SalineFluid", seg=36))
+    # Molded graduation tick ridges on bottle shoulder/body
+    for gz in (1.680, 1.710, 1.740, 1.770):
+        objs.append(H.cyl(f"BottleGradRing_{gz:.3f}", (bx, 0, gz), (bx, 0, gz + 0.002), 0.0409, "SalineFluid", seg=28))
+    # Internal liquid meniscus level (~60% full)
+    objs.append(H.cyl("SalineMeniscus", (bx, 0, 1.652), (bx, 0, 1.734), 0.0365, "SalineFluid", seg=28))
+    # Aluminum crimp overseal + rubber septum stopper
+    objs.append(H.cyl("BottleCrimpSeal", (bx, 0, 1.592), (bx, 0, 1.610), 0.0176, "satin_inox", seg=24, bevel=0.0015))
+    objs.append(H.cyl("BottleStopper", (bx, 0, 1.584), (bx, 0, 1.595), 0.0145, "rubber", seg=20))
+    # Printed cylindrical NaCl 0.9% label band wrapped cleanly around saline bottle
+    lbl = H.cyl("BottleLabel", (bx, 0, 1.682), (bx, 0, 1.774), 0.0411, "print:saline_label", seg=36, cap=False)
+    H.set_cylindrical_print_uv(lbl, 1.682, 1.774, angle_offset=math.pi * 0.5)
     objs.append(lbl)
 
-    objs.append(H.cyl("DripChamber", (bx, 0, 1.51), (bx, 0, 1.582), 0.0085, "SalineFluid", seg=12))
-    objs.append(H.pipe("IVTubing", [
-        (bx, 0, 1.51), (bx - 0.01, 0.015, 1.38), (bx - 0.045, 0.032, 1.24),
-        (bx - 0.095, 0.025, 1.12), (bx - 0.055, -0.025, 1.05), (bx + 0.015, -0.035, 1.15),
-        (bx + 0.045, -0.010, 1.28), (bx + 0.020, 0.025, 1.16)
-    ], 0.0032, "SalineFluid", res=3))
-    objs.append(H.box("RollerClamp", (bx - 0.028, 0.024, 1.30), (0.016, 0.014, 0.042), "plastic_ivory", bevel=0.002))
+    # AAA Multi-part Translucent Drip Chamber (piercing spike collar, snap air-vent cap, cylindrical chamber, fluid drop & filter base)
+    objs.append(H.cyl("DripSpikeCollar", (bx, 0, 1.572), (bx, 0, 1.586), 0.0092, "plastic_ivory", seg=18, bevel=0.0015))
+    objs.append(H.box("DripAirVent", (bx + 0.011, 0, 1.578), (0.010, 0.008, 0.014), "plastic_red", bevel=0.0015))
+    objs.append(H.lathe("DripChamber", [
+        (0.0, 1.574), (0.0092, 1.572), (0.0096, 1.522), (0.0072, 1.512), (0.0046, 1.504), (0.0, 1.504)
+    ], (bx, 0, 0), "SalineFluid", seg=24))
+    objs.append(H.cyl("DripFluidLevel", (bx, 0, 1.514), (bx, 0, 1.540), 0.0076, "SalineFluid", seg=18))
+    objs.append(H.cyl("DripLowerHub", (bx, 0, 1.498), (bx, 0, 1.510), 0.0056, "plastic_ivory", seg=16))
+
+    # AAA SMOOTH CATMULL-ROM SPLINE IV TUBING (96 smooth steps, 12-sided circular profile — ZERO angular zig-zags!)
+    # Hangs organically from drip chamber, passes through roller clamp, loops gracefully down & hooks onto TubeKeeperHook!
+    ctrl_pts = [
+        (bx, 0.0, 1.500),
+        (bx - 0.004, 0.006, 1.410),
+        (bx - 0.012, 0.014, 1.320),
+        (bx - 0.032, 0.022, 1.210),
+        (bx - 0.068, 0.026, 1.075),
+        (bx - 0.088, 0.014, 0.985),
+        (bx - 0.066, -0.014, 0.960),
+        (bx - 0.022, -0.024, 1.015),
+        (bx + 0.008, -0.010, 1.115),
+        (0.044, 0.020, 1.200),
+        (0.062, 0.024, 1.170),
+        (0.066, 0.018, 1.060),
+    ]
+    smooth_pts = _catmull_rom_chain(ctrl_pts, steps_per_seg=9)
+    objs.append(H.pipe("IVTubing", smooth_pts, 0.0029, "SalineFluid", res=6))
+
+    # Detailed anatomical IV Roller Clamp (tapered slotted housing + protruding ridged thumb roller wheel!)
+    rc_pos = (bx - 0.012, 0.014, 1.320)
+    objs.append(H.box("RollerClampBody", rc_pos, (0.015, 0.018, 0.046), "plastic_ivory", bevel=0.0028, seg=2, rot=(0.08, -0.10, 0.0)))
+    objs.append(H.box("RollerClampSlot", (rc_pos[0] + 0.005, rc_pos[1], rc_pos[2]), (0.007, 0.010, 0.036), "steel_dark", bevel=0.001, rot=(0.08, -0.10, 0.0)))
+    objs.append(H.cyl("RollerWheel", (rc_pos[0] + 0.006, rc_pos[1] - 0.008, rc_pos[2] + 0.003),
+                      (rc_pos[0] + 0.006, rc_pos[1] + 0.008, rc_pos[2] + 0.003), 0.0095, "enamel_blue", seg=20, bevel=0.0015))
+    # Y-injection port with amber latex septum cap + terminal Luer-lock cap at free end of IV tubing
+    y_pt = smooth_pts[-18]
+    objs.append(H.cyl("YPortMain", (y_pt[0], y_pt[1], y_pt[2] - 0.014), (y_pt[0], y_pt[1], y_pt[2] + 0.014), 0.0052, "SalineFluid", seg=14))
+    objs.append(H.cyl("YPortBranch", (y_pt[0], y_pt[1], y_pt[2]), (y_pt[0] + 0.014, y_pt[1] + 0.006, y_pt[2] + 0.016), 0.0044, "SalineFluid", seg=12))
+    objs.append(H.cyl("YPortCap", (y_pt[0] + 0.012, y_pt[1] + 0.005, y_pt[2] + 0.014), (y_pt[0] + 0.018, y_pt[1] + 0.008, y_pt[2] + 0.021), 0.0054, "amber_glass", seg=12))
+    end_pt = smooth_pts[-1]
+    objs.append(H.cyl("LuerLockHub", (end_pt[0], end_pt[1], end_pt[2] - 0.018), (end_pt[0], end_pt[1], end_pt[2] + 0.004), 0.0048, "plastic_ivory", seg=14))
+    objs.append(H.cyl("LuerLockCap", (end_pt[0], end_pt[1], end_pt[2] - 0.032), (end_pt[0], end_pt[1], end_pt[2] - 0.016), 0.0044, "plastic_red", seg=14, bevel=0.001))
     return objs
 
 
@@ -166,32 +258,87 @@ def build_honeycomb_slippers():
 
 
 def build_care_supplies():
-    """Bed 1 bedside tray: enameled dressing bowl, cotton gauze pads & labeled CỒN 70° / POVIDON-IOD amber bottles."""
+    """Bed 1 bedside tray: enameled dressing bowl with rolled rim & worn chips, layered
+    cotton gauze packets with paper band and cloth nap, plus labeled CỒN 70° / POVIDON-IOD
+    amber glass bottles (knurled phenolic caps, rubber dropper bulb). Baked LOC03_CareProps
+    single-slot B-only atlas; overall footprint stays 0.342 x 0.222 x 0.134 m."""
+    k = AD.Kit("hero")
     objs = []
-    objs.append(H.lathe("EnamelBowl", [
+    # --- Enameled dressing bowl: body, blue rim lip, rolled rim bead, foot ring & chips ---
+    bowl_c = (-0.071, 0.0, 0.0)
+    objs.append(k.lathe("EnamelBowl", [
         (0, 0.008), (0.078, 0.008), (0.082, 0.016), (0.104, 0.062), (0.110, 0.069),
         (0.102, 0.069), (0.097, 0.060), (0.074, 0.020), (0, 0.020)
-    ], (-0.071, 0, 0), "enamel_white", seg=24))
-    objs.append(H.lathe("BowlBlueRim", [(0.101, 0.066), (0.111, 0.070), (0.105, 0.071), (0.099, 0.065)], (-0.071, 0, 0), "enamel_blue", seg=24))
-    objs.append(H.box("GauzeStack", (-0.076, 0.010, 0.038), (0.091, 0.073, 0.028), "cotton_sheet", bevel=0.009, seg=2, rot=(0, 0, math.radians(11))))
+    ], bowl_c, "enamel_white", seg=28))
+    objs.append(k.lathe("BowlBlueRim", [(0.101, 0.066), (0.111, 0.070), (0.105, 0.071), (0.099, 0.065)],
+                        bowl_c, "enamel_blue", seg=28))
+    rim_pts = [(-0.071 + 0.1076 * math.cos(a * math.tau / 28.0),
+                0.1076 * math.sin(a * math.tau / 28.0), 0.0698) for a in range(28)]
+    objs.append(k.pipe("BowlRolledRim", rim_pts, 0.0028, "enamel_blue", res=3, cyclic=True))
+    foot_pts = [(-0.071 + 0.052 * math.cos(a * math.tau / 24.0),
+                 0.052 * math.sin(a * math.tau / 24.0), 0.0082) for a in range(24)]
+    objs.append(k.pipe("BowlFootRing", foot_pts, 0.0022, "satin_inox", res=3, cyclic=True))
+    # chipped enamel exposed-iron spots along the outer rim (dark oxide, tiny raised lips)
+    for ci, (ang, rr) in enumerate(((2.45, 0.1092), (3.55, 0.1088), (-0.55, 0.1090))):
+        cx, cy = -0.071 + rr * math.cos(ang), rr * math.sin(ang)
+        objs.append(k.sphere(f"BowlChip_{ci}", (cx, cy, 0.056 + 0.006 * (ci % 2)),
+                             (0.011, 0.008, 0.005), "steel_dark", seg=10, rings=6, rot=(0, 0.2, ang)))
+    # faint inner glaze hairline crack
+    AD.joint_reveal(k, objs, "BowlGlazeCrack", (-0.150, -0.040, 0.052), (-0.136, -0.028, 0.046),
+                    width=0.0011, depth=0.0010, mat="steel_dark", normal=(-0.5, -0.86, 0.15))
 
+    # --- Layered folded cotton gauze packets, paper band + red cross tick, cloth nap ---
+    gx, gy = -0.076, 0.010
+    for gi, (z, yaw, dx, dy) in enumerate(((0.0295, 11.0, 0.0, 0.0), (0.0398, 6.5, 0.0015, -0.0015),
+                                           (0.0500, 13.0, -0.0012, 0.0010))):
+        objs.append(k.box(f"GauzePacket_{gi}", (gx + dx, gy + dy, z), (0.091, 0.073, 0.010),
+                          "cotton_sheet", bevel=0.0042, seg=2, rot=(0, 0, math.radians(yaw))))
+    objs.append(k.box("GauzePaperBand", (gx, gy, 0.0395), (0.0935, 0.019, 0.0305), "paper",
+                      bevel=0.003, seg=2, rot=(0, 0, math.radians(10.5))))
+    objs.append(k.box("GauzeBandRedTickV", (gx, gy, 0.0552), (0.0042, 0.016, 0.0008), "thermos_red",
+                      bevel=0.0, seg=1, rot=(0, 0, math.radians(10.5))))
+    objs.append(k.box("GauzeBandRedTickH", (gx, gy, 0.0552), (0.015, 0.0042, 0.0008), "thermos_red",
+                      bevel=0.0, seg=1, rot=(0, 0, math.radians(10.5))))
+    AD.cloth_nap(k, objs, "GauzeTopNap", (gx - 0.003, gy + 0.004, 0.0582), 0.082, 0.061,
+                 mat="cotton_sheet", folds=2, fold_h=0.0030, thickness=0.0024, seed=0.3)
+
+    # --- Labeled CỒN 70° / POVIDON-IOD amber glass bottles ---
     for idx, (x, y, h, rect) in enumerate([
         (0.085, 0.040, 0.125, (0.02, 0.76, 0.48, 0.98)),
         (0.134, -0.033, 0.106, (0.02, 0.51, 0.48, 0.73)),
     ]):
-        objs.append(H.lathe(f"AmberBottle_{idx}", [
+        objs.append(k.lathe(f"AmberBottle_{idx}", [
             (0, 0), (0.022, 0), (0.025, 0.007), (0.025, h - 0.025),
             (0.012, h - 0.011), (0.012, h), (0, h)
-        ], (x, y, 0), "amber_glass", seg=16))
-        objs.append(H.cyl(f"PhenolicCap_{idx}", (x, y, h - 0.007), (x, y, h + 0.009), 0.014, "plastic_black", seg=14))
+        ], (x, y, 0), "amber_glass", seg=20))
+        # moulded heel bead + neck collar ring at the shoulder taper
+        objs.append(k.cyl(f"BottleHeel_{idx}", (x, y, 0.001), (x, y, 0.0062), 0.0257, "amber_glass", seg=20))
+        objs.append(k.cyl(f"BottleNeckRing_{idx}", (x, y, h - 0.0145), (x, y, h - 0.008), 0.0128,
+                          "amber_glass", seg=16))
+        # original printed label wrap (canon text CỒN 70° / POVIDON-IOD) + UV sub-rect preserved
         lbl = H.cyl(f"MedLbl_{idx}", (x, y, 0.024), (x, y, h - 0.032), 0.0258, "print:med_labels", seg=16, cap=False)
         H.set_cylindrical_print_uv(lbl, 0.024, h - 0.032)
-        # Remap cylindrical [0..1] UVs cleanly into the bottle's exact label sub-rect!
         ru0, rv0, ru1, rv1 = rect
         puv = lbl.data.uv_layers["PRINT"].data
         for l in puv:
             l.uv = (ru0 + l.uv[0] * (ru1 - ru0), rv0 + l.uv[1] * (rv1 - rv0))
         objs.append(lbl)
+        # thin ink trim bands framing the paper label (outside the printed z span)
+        objs.append(k.cyl(f"MedLblBotTrim_{idx}", (x, y, 0.0188), (x, y, 0.024), 0.0261, "thermos_red", seg=16))
+        objs.append(k.cyl(f"MedLblTopTrim_{idx}", (x, y, h - 0.032), (x, y, h - 0.0268), 0.0261,
+                          "thermos_red", seg=16))
+        # phenolic cap with tamper skirt, knurled grip collar
+        objs.append(k.cyl(f"PhenolicCap_{idx}", (x, y, h - 0.007), (x, y, h + 0.009), 0.014, "plastic_black", seg=16))
+        objs.append(k.cyl(f"CapTamperRing_{idx}", (x, y, h - 0.0125), (x, y, h - 0.0085), 0.0158,
+                          "plastic_black", seg=16))
+        AD.knurled_collar(k, objs, f"CapKnurl_{idx}", (x, y, h - 0.002), (x, y, h + 0.006), 0.0147,
+                          mat="plastic_black", seg=14, ribs=12)
+        # rubber dropper bulb on the shorter bottle (keeps overall prop height at 0.134 m)
+        if idx == 1:
+            objs.append(k.cyl(f"DropperCollar_{idx}", (x, y, h + 0.009), (x, y, h + 0.0125), 0.0095,
+                              "plastic_black", seg=12))
+            objs.append(k.sphere(f"DropperBulb_{idx}", (x, y, h + 0.0205), (0.0155, 0.0155, 0.0160),
+                                 "rubber", seg=12, rings=8))
     return objs
 
 
@@ -396,27 +543,27 @@ def build_patient_bag():
 
 def run_all():
     W.export_ward_asset("CTCC_PROP_IVStand", build_iv_stand,
-                        {"LOC03_IVStand": {"res": 1024, "bake_r": True}}, make_lods=True, cam_dir=(1.40, -1.50, 0.45), ao_samples=8)
+                        {"LOC03_IVStand": {"res": 2048, "bake_r": True}}, make_lods=True, render=False, cam_dir=(1.40, -1.50, 0.45), ao_samples=10)
     W.export_ward_asset("CTCC_PROP_ThermosAndMug", build_thermos_and_mug,
-                        {"LOC03_ThermosMug": {"res": 1024, "bake_r": True}}, make_lods=True, cam_dir=(1.20, -1.55, 0.85), ao_samples=8)
+                        {"LOC03_ThermosMug": {"res": 2048, "bake_r": True}}, make_lods=True, render=False, cam_dir=(1.20, -1.55, 0.85), ao_samples=8)
     W.export_ward_asset("CTCC_PROP_WashbasinAndMat", build_washbasin_and_mat,
-                        {"LOC03_WashbasinMat": {"res": 1024, "bake_r": True}}, make_lods=True, cam_dir=(1.25, -1.55, 0.95), ao_samples=8)
+                        {"LOC03_WashbasinMat": {"res": 2048, "bake_r": True}}, make_lods=True, render=False, cam_dir=(1.25, -1.55, 0.95), ao_samples=8)
     W.export_ward_asset("CTCC_PROP_HoneycombSlippers", build_honeycomb_slippers,
-                        {"LOC03_Slippers": {"res": 512, "bake_r": True}}, make_lods=False, cam_dir=(1.10, -1.45, 0.95), ao_samples=8)
+                        {"LOC03_Slippers": {"res": 2048, "bake_r": True}}, make_lods=False, render=False, cam_dir=(1.10, -1.45, 0.95), ao_samples=8)
     W.export_ward_asset("CTCC_PROP_CH01CareSupplies", build_care_supplies,
-                        {"LOC03_CareProps": {"res": 1024, "bake_r": False}}, make_lods=False, cam_dir=(1.25, -1.45, 0.95), ao_samples=8)
+                        {"LOC03_CareProps": {"res": 2048, "bake_r": False}}, make_lods=False, render=False, cam_dir=(1.25, -1.45, 0.95), ao_samples=8)
     W.export_ward_asset("CTCC_PROP_PedalBinWorking", build_pedal_bin_working,
-                        {"LOC03_PedalBin": {"res": 1024, "bake_r": True}}, make_lods=False, separate_parts=True, cam_dir=(1.25, -1.55, 0.75), ao_samples=8)
+                        {"LOC03_PedalBin": {"res": 2048, "bake_r": True}}, make_lods=False, separate_parts=True, render=False, cam_dir=(1.25, -1.55, 0.75), ao_samples=8)
     W.export_ward_asset("CTCC_PROP_ClipboardF101", build_clipboard_f101,
-                        {"LOC03_Clipboard": {"res": 1024, "bake_r": False}}, make_lods=False, cam_dir=(0.45, -1.90, 0.30), ao_samples=8)
+                        {"LOC03_Clipboard": {"res": 1024, "bake_r": False}}, make_lods=False, render=False, cam_dir=(0.45, -1.90, 0.30), ao_samples=8)
     W.export_ward_asset("CTCC_PROP_Bed4ChartHolder", build_bed4_chart_holder,
-                        {"LOC03_ChartHolder": {"res": 1024, "bake_r": False}}, make_lods=False, cam_dir=(0.75, -1.85, 0.45), ao_samples=8)
+                        {"LOC03_ChartHolder": {"res": 1024, "bake_r": False}}, make_lods=False, render=False, cam_dir=(0.75, -1.85, 0.45), ao_samples=8)
     W.export_ward_asset("CTCC_PROP_DryShelf", build_dry_shelf,
-                        {"LOC03_DryShelf": {"res": 1024, "bake_r": True}}, make_lods=True, cam_dir=(0.85, 1.95, 0.55), ao_samples=8)
+                        {"LOC03_DryShelf": {"res": 2048, "bake_r": True}}, make_lods=True, render=False, cam_dir=(0.85, 1.95, 0.55), ao_samples=8)
     W.export_ward_asset("CTCC_PROP_DismantledBedFrame", build_dismantled_bed_frame,
-                        {"LOC03_StorePayoff": {"res": 2048, "bake_r": True}}, make_lods=True, cam_dir=(1.05, -1.85, 0.65), ao_samples=8)
+                        {"LOC03_StorePayoff": {"res": 2048, "bake_r": True}}, make_lods=True, render=False, cam_dir=(1.05, -1.85, 0.65), ao_samples=8)
     W.export_ward_asset("CTCC_PROP_PatientBag", build_patient_bag,
-                        {"LOC03_PatientBag": {"res": 1024, "bake_r": True}}, make_lods=False, cam_dir=(1.15, -1.50, 0.95), ao_samples=8)
+                        {"LOC03_PatientBag": {"res": 2048, "bake_r": True}}, make_lods=False, render=False, cam_dir=(1.15, -1.50, 0.95), ao_samples=8)
 
 
 if __name__ == "__main__":

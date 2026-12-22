@@ -19,13 +19,13 @@ namespace CTCC
                     "SỔ CHÌA CA ĐÊM 17–18/11/2005\n" +
                     "• 22:00 ngày 17/11: người nhận BS.TT Nguyễn Hoàng Minh, chìa C-01.\n" +
                     "• 23:10: Minh ghi khóa thường lệ sau khi Lan đã vào.\n" +
-                    "• 02:50: mở kiểm kê vật tư theo lệnh giám đốc. Người giữ chìa không đổi. Đã khóa lại.\n" +
+                    "• Trước 02:50 (giờ mở cụ thể chờ kiểm tuyến): mở cửa LOC11 kiểm kê vật tư theo lệnh giám đốc. Người giữ chìa không đổi. Đã khóa lại trước 02:58.\n" +
                     "• 04:15: trả chìa tại bàn chỉ huy ngoài sân.\n" +
                     "Quy chế: Khu C khóa ngoài sau 23:00; người bên trong không giữ chìa riêng.")),
                 new(hasE09 ? "Đọc lại sổ trực ca đêm · E09" : "Chép sổ ca đêm · E09", () => ReadDutyItem(EvidenceRegistry.DutyLog,
                     "SỔ TRỰC KHỐI K-A · ĐÊM 17–18/11/2005\n" +
                     "• 23:10: Lan trong C, Minh đã khóa cửa thường lệ.\n" +
-                    "• 02:50: xe nhà tài trợ đến nhánh K-F, khai giao nhận vật tư LOC10. Đã làm việc theo lệnh tại cửa C. Xe rời 02:56.\n" +
+                    "• Trước 02:50 (giờ xe đến cụ thể chờ kiểm tuyến): xe nhà tài trợ đến nhánh K-F, khai giao nhận vật tư LOC10; làm việc theo lệnh tại cửa C. Mốc bàn giao trên liên kho: 02:50. Xe rời 02:56.\n" +
                     "• 02:58: báo cháy LOC09, có mùi dung môi lạ, gọi cứu hỏa.\n" +
                     "• 03:05: lệnh giữ khóa của Vĩnh (E06).\n" +
                     "• 03:09: tín hiệu xin mở cửa C.\n" +
@@ -37,7 +37,7 @@ namespace CTCC
             if (State.chapter == "CH04")
                 choices.Add(new ActionChoice("Xem lịch đẩy xe thuốc Khu B", Ch04OrderlySchedule));
             if (CanCompareInventoryTime())
-                choices.Add(new ActionChoice("Đối chiếu mốc 02:50", Ch04CompareInventoryTime));
+                choices.Add(new ActionChoice("Đối chiếu ca kiểm kê trước cháy", Ch04CompareInventoryTime));
             choices.Add(new("Rời phòng trực", CloseModal));
             string dutyPrompt = State.chapter == "CH05"
                 ? "Phòng trực Khu B (tầng 2): có thể xem lại sổ bàn giao chìa khóa (E02), sổ trực đêm 02:58 (E09) và cuộn băng họp (E06a)."
