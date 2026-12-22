@@ -142,9 +142,9 @@ MonoBehaviour:
   subFamilyFolder: 04A_Medical_Gas_And_Power
   mountType: 1
   defaultLayer: 0
-  measuredSizeMeters: {x: 0.154, y: 0.06017898, z: 0.124}
-  triangleCount: 820
+  measuredSizeMeters: {x: 0.156, y: 0.0685, z: 0.13499999}
+  triangleCount: 3756
   sourceFbx: CTCC_ENV_WallOutlet
   subPart: 
   sourceBlend: ArtSource/Blender/LOC03/CTCC_ENV_WallOutlet.blend
-  generatorScript: tools/blender_assets/build_architecture.py
+  generatorScript: tools/blender_assets/loc03/build_ward_furniture_arch.py

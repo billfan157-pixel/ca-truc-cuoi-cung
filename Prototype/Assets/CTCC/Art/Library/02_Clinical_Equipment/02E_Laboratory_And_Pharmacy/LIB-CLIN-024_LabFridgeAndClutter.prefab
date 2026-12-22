@@ -53,8 +53,8 @@ MonoBehaviour:
   subFamilyFolder: 02E_Laboratory_And_Pharmacy
   mountType: 0
   defaultLayer: 0
-  measuredSizeMeters: {x: 1.2264425, y: 1.56, z: 0.6930001}
-  triangleCount: 686
+  measuredSizeMeters: {x: 1.2503, y: 1.727, z: 0.712538}
+  triangleCount: 7434
   sourceFbx: CTCC_REAL_ClinicalProps
   subPart: LabFridgeAndClutter
   sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_ClinicalProps.blend

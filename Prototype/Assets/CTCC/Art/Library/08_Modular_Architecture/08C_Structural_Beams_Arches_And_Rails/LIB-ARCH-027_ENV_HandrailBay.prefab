@@ -66,7 +66,12 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 97ae961f6b7903e4aab0a67acd41fca6, type: 2}
+  - {fileID: 2100000, guid: 5fdab1c44a987084e89866f7f3b1d460, type: 2}
+  - {fileID: 2100000, guid: 5f38643dc7b517348a84cbd20aeac5fe, type: 2}
+  - {fileID: 2100000, guid: 677a32887ff95524c9d7349da980f9b1, type: 2}
+  - {fileID: 2100000, guid: 97af9ca4795a1af4e82963f43677dd39, type: 2}
+  - {fileID: 2100000, guid: 5e82010949fbc8248869b7570a108e8c, type: 2}
+  - {fileID: 2100000, guid: 30637ebead929464289c9ae3287d1f5b, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -156,7 +161,12 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 97ae961f6b7903e4aab0a67acd41fca6, type: 2}
+  - {fileID: 2100000, guid: 5fdab1c44a987084e89866f7f3b1d460, type: 2}
+  - {fileID: 2100000, guid: 5f38643dc7b517348a84cbd20aeac5fe, type: 2}
+  - {fileID: 2100000, guid: 677a32887ff95524c9d7349da980f9b1, type: 2}
+  - {fileID: 2100000, guid: 97af9ca4795a1af4e82963f43677dd39, type: 2}
+  - {fileID: 2100000, guid: 5e82010949fbc8248869b7570a108e8c, type: 2}
+  - {fileID: 2100000, guid: 30637ebead929464289c9ae3287d1f5b, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -246,7 +256,12 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 97ae961f6b7903e4aab0a67acd41fca6, type: 2}
+  - {fileID: 2100000, guid: 5fdab1c44a987084e89866f7f3b1d460, type: 2}
+  - {fileID: 2100000, guid: 5f38643dc7b517348a84cbd20aeac5fe, type: 2}
+  - {fileID: 2100000, guid: 677a32887ff95524c9d7349da980f9b1, type: 2}
+  - {fileID: 2100000, guid: 97af9ca4795a1af4e82963f43677dd39, type: 2}
+  - {fileID: 2100000, guid: 5e82010949fbc8248869b7570a108e8c, type: 2}
+  - {fileID: 2100000, guid: 30637ebead929464289c9ae3287d1f5b, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -323,8 +338,8 @@ MonoBehaviour:
   subFamilyFolder: 08C_Structural_Beams_Arches_And_Rails
   mountType: 5
   defaultLayer: 0
-  measuredSizeMeters: {x: 0.09911505, y: 0.27500045, z: 3.8052075}
-  triangleCount: 3580
+  measuredSizeMeters: {x: 0.09611475, y: 0.23983341, z: 3.8119998}
+  triangleCount: 4302
   sourceFbx: CTCC_ENV_HandrailBay
   subPart: 
   sourceBlend: ArtSource/Blender/HALL_STAFF/CTCC_ENV_HandrailBay.blend
@@ -372,8 +387,8 @@ LODGroup:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3561268164175398461}
   serializedVersion: 2
-  m_LocalReferencePoint: {x: -0.04955752, y: 0.7844998, z: -0.00000011920929}
-  m_Size: 3.805207
+  m_LocalReferencePoint: {x: -0.0480229, y: 0.7849163, z: -0.00000011920929}
+  m_Size: 3.8119993
   m_FadeMode: 0
   m_AnimateCrossFading: 0
   m_LastLODIsBillboard: 0

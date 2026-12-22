@@ -174,8 +174,8 @@ MonoBehaviour:
   subFamilyFolder: 02C_Outpatient_And_Diagnostics
   mountType: 0
   defaultLayer: 0
-  measuredSizeMeters: {x: 1.9679823, y: 1.7199999, z: 0.23744777}
-  triangleCount: 1308
+  measuredSizeMeters: {x: 1.9519823, y: 1.7439998, z: 0.23614402}
+  triangleCount: 6476
   sourceFbx: CTCC_PROP_OutpatientExamSet
   subPart: PrivacyScreen
   sourceBlend: ArtSource/Blender/CampusV2/CTCC_PROP_OutpatientExamSet.blend

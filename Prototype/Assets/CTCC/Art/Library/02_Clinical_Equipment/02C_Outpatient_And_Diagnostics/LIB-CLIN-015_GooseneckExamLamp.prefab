@@ -85,8 +85,8 @@ MonoBehaviour:
   subFamilyFolder: 02C_Outpatient_And_Diagnostics
   mountType: 0
   defaultLayer: 0
-  measuredSizeMeters: {x: 0.42598373, y: 1.5395246, z: 0.696147}
-  triangleCount: 1524
+  measuredSizeMeters: {x: 0.43798372, y: 1.5395246, z: 0.6967989}
+  triangleCount: 5744
   sourceFbx: CTCC_REAL_MedicalStandardKit
   subPart: GooseneckExamLamp
   sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_MedicalStandardKit.blend

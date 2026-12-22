@@ -175,8 +175,8 @@ MonoBehaviour:
   subFamilyFolder: 04B_HVAC_Lighting_And_Plumbing
   mountType: 1
   defaultLayer: 0
-  measuredSizeMeters: {x: 1.0318315, y: 0.44183153, z: 0.24298052}
-  triangleCount: 1064
+  measuredSizeMeters: {x: 1.048, y: 0.48052323, z: 0.24298051}
+  triangleCount: 3156
   sourceFbx: CTCC_REAL_ArchMEP
   subPart: ACIndoorUnit
   sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_ArchMEP.blend

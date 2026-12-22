@@ -52,8 +52,8 @@ MonoBehaviour:
   subFamilyFolder: 08A_Exterior_Facades_And_Canopies
   mountType: 5
   defaultLayer: 0
-  measuredSizeMeters: {x: 13.380001, y: 6.2600007, z: 6.7900004}
-  triangleCount: 8226
+  measuredSizeMeters: {x: 13.38, y: 6.2800007, z: 6.7900004}
+  triangleCount: 19970
   sourceFbx: CTCC_ENV_AmbulanceCanopy
   subPart: 
   sourceBlend: ArtSource/Blender/CTCC_ENV_AmbulanceCanopy.blend
@@ -101,8 +101,8 @@ LODGroup:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5771236422088091515}
   serializedVersion: 2
-  m_LocalReferencePoint: {x: -0.00000023841858, y: 3.1299999, z: 3.2849987}
-  m_Size: 13.380001
+  m_LocalReferencePoint: {x: 0, y: 3.12, z: 3.2849987}
+  m_Size: 13.38
   m_FadeMode: 0
   m_AnimateCrossFading: 0
   m_LastLODIsBillboard: 0
@@ -190,11 +190,12 @@ MeshRenderer:
   - {fileID: 2100000, guid: 6e5f65f58022b6942961a0d506b946d0, type: 2}
   - {fileID: 2100000, guid: 1f53e2931684f004f8b1f98b2fe2a26f, type: 2}
   - {fileID: 2100000, guid: 72a61f9056358294a8e6e85b9833e653, type: 2}
-  - {fileID: 2100000, guid: 5e82010949fbc8248869b7570a108e8c, type: 2}
+  - {fileID: 2100000, guid: 677a32887ff95524c9d7349da980f9b1, type: 2}
+  - {fileID: 2100000, guid: dac2a5e4fd97dee4597ece6712fcea57, type: 2}
   - {fileID: 2100000, guid: 5a23b74a1c1371b4c89f8fc5fa6db6bd, type: 2}
   - {fileID: 2100000, guid: c57e50fef860f7a4cbfdb2acc56940c8, type: 2}
+  - {fileID: 2100000, guid: 5e82010949fbc8248869b7570a108e8c, type: 2}
   - {fileID: 2100000, guid: a6d680d26355b5144b44f3d8ab1842f4, type: 2}
-  - {fileID: 2100000, guid: dac2a5e4fd97dee4597ece6712fcea57, type: 2}
   - {fileID: 2100000, guid: 72be9becb0692d946af4bcbc9346ca52, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
@@ -289,11 +290,12 @@ MeshRenderer:
   - {fileID: 2100000, guid: 6e5f65f58022b6942961a0d506b946d0, type: 2}
   - {fileID: 2100000, guid: 1f53e2931684f004f8b1f98b2fe2a26f, type: 2}
   - {fileID: 2100000, guid: 72a61f9056358294a8e6e85b9833e653, type: 2}
-  - {fileID: 2100000, guid: 5e82010949fbc8248869b7570a108e8c, type: 2}
+  - {fileID: 2100000, guid: 677a32887ff95524c9d7349da980f9b1, type: 2}
+  - {fileID: 2100000, guid: dac2a5e4fd97dee4597ece6712fcea57, type: 2}
   - {fileID: 2100000, guid: 5a23b74a1c1371b4c89f8fc5fa6db6bd, type: 2}
   - {fileID: 2100000, guid: c57e50fef860f7a4cbfdb2acc56940c8, type: 2}
+  - {fileID: 2100000, guid: 5e82010949fbc8248869b7570a108e8c, type: 2}
   - {fileID: 2100000, guid: a6d680d26355b5144b44f3d8ab1842f4, type: 2}
-  - {fileID: 2100000, guid: dac2a5e4fd97dee4597ece6712fcea57, type: 2}
   - {fileID: 2100000, guid: 72be9becb0692d946af4bcbc9346ca52, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
@@ -388,11 +390,12 @@ MeshRenderer:
   - {fileID: 2100000, guid: 6e5f65f58022b6942961a0d506b946d0, type: 2}
   - {fileID: 2100000, guid: 1f53e2931684f004f8b1f98b2fe2a26f, type: 2}
   - {fileID: 2100000, guid: 72a61f9056358294a8e6e85b9833e653, type: 2}
-  - {fileID: 2100000, guid: 5e82010949fbc8248869b7570a108e8c, type: 2}
+  - {fileID: 2100000, guid: 677a32887ff95524c9d7349da980f9b1, type: 2}
+  - {fileID: 2100000, guid: dac2a5e4fd97dee4597ece6712fcea57, type: 2}
   - {fileID: 2100000, guid: 5a23b74a1c1371b4c89f8fc5fa6db6bd, type: 2}
   - {fileID: 2100000, guid: c57e50fef860f7a4cbfdb2acc56940c8, type: 2}
+  - {fileID: 2100000, guid: 5e82010949fbc8248869b7570a108e8c, type: 2}
   - {fileID: 2100000, guid: a6d680d26355b5144b44f3d8ab1842f4, type: 2}
-  - {fileID: 2100000, guid: dac2a5e4fd97dee4597ece6712fcea57, type: 2}
   - {fileID: 2100000, guid: 72be9becb0692d946af4bcbc9346ca52, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0

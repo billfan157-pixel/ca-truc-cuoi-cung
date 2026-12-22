@@ -175,8 +175,8 @@ MonoBehaviour:
   subFamilyFolder: 02C_Outpatient_And_Diagnostics
   mountType: 0
   defaultLayer: 0
-  measuredSizeMeters: {x: 0.5139334, y: 0.93249995, z: 0.43049577}
-  triangleCount: 1388
+  measuredSizeMeters: {x: 0.5149334, y: 0.9325, z: 0.43200013}
+  triangleCount: 4764
   sourceFbx: CTCC_REAL_MedicalStandardKit
   subPart: DesktopECGCart
   sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_MedicalStandardKit.blend

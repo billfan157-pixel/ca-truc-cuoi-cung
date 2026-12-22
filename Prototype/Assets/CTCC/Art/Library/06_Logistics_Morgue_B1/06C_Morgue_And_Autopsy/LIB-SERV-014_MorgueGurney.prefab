@@ -176,7 +176,7 @@ MonoBehaviour:
   mountType: 0
   defaultLayer: 0
   measuredSizeMeters: {x: 0.8000001, y: 0.8757155, z: 1.98}
-  triangleCount: 2064
+  triangleCount: 3712
   sourceFbx: CTCC_REAL_BasementService
   subPart: MorgueGurney
   sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_BasementService.blend

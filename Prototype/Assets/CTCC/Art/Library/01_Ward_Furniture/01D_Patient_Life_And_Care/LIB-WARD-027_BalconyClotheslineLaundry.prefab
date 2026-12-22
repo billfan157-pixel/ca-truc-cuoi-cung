@@ -53,8 +53,8 @@ MonoBehaviour:
   subFamilyFolder: 01D_Patient_Life_And_Care
   mountType: 0
   defaultLayer: 1
-  measuredSizeMeters: {x: 2.7266297, y: 1.5599998, z: 0.38604483}
-  triangleCount: 2084
+  measuredSizeMeters: {x: 2.7886329, y: 1.58, z: 0.40400016}
+  triangleCount: 4700
   sourceFbx: CTCC_REAL_VN2005WardLife
   subPart: BalconyClotheslineLaundry
   sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_VN2005WardLife.blend

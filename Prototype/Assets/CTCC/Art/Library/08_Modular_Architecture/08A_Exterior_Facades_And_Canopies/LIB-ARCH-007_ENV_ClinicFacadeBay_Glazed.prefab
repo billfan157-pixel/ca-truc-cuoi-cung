@@ -43,8 +43,8 @@ LODGroup:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 511731016975873820}
   serializedVersion: 2
-  m_LocalReferencePoint: {x: 0, y: 1.9999996, z: 0.10015601}
-  m_Size: 4.1
+  m_LocalReferencePoint: {x: 0, y: 2.0044994, z: 0.106999725}
+  m_Size: 4.165
   m_FadeMode: 0
   m_AnimateCrossFading: 0
   m_LastLODIsBillboard: 0
@@ -114,8 +114,8 @@ MonoBehaviour:
   subFamilyFolder: 08A_Exterior_Facades_And_Canopies
   mountType: 5
   defaultLayer: 0
-  measuredSizeMeters: {x: 4.1, y: 3.9999998, z: 0.780313}
-  triangleCount: 1086
+  measuredSizeMeters: {x: 4.165, y: 4.0089993, z: 0.7940004}
+  triangleCount: 17066
   sourceFbx: CTCC_ENV_ClinicFacadeBay_Glazed
   subPart: 
   sourceBlend: ArtSource/Blender/CampusV2/CTCC_ENV_ClinicFacadeBay_Glazed.blend
@@ -189,11 +189,16 @@ MeshRenderer:
   - {fileID: 2100000, guid: 5a23b74a1c1371b4c89f8fc5fa6db6bd, type: 2}
   - {fileID: 2100000, guid: c2599298d729b3a45839be23ef597577, type: 2}
   - {fileID: 2100000, guid: ae6c797e697db7146850d4e38f66f53a, type: 2}
+  - {fileID: 2100000, guid: 5e82010949fbc8248869b7570a108e8c, type: 2}
   - {fileID: 2100000, guid: dac2a5e4fd97dee4597ece6712fcea57, type: 2}
   - {fileID: 2100000, guid: efb02b51c9943784db72533750ac4ea6, type: 2}
   - {fileID: 2100000, guid: 2c0c952272afd3843ad5770683c93487, type: 2}
-  - {fileID: 2100000, guid: 5e82010949fbc8248869b7570a108e8c, type: 2}
+  - {fileID: 2100000, guid: 97af9ca4795a1af4e82963f43677dd39, type: 2}
   - {fileID: 2100000, guid: c57e50fef860f7a4cbfdb2acc56940c8, type: 2}
+  - {fileID: 2100000, guid: e394b7e883f222a49a528499b8c007cc, type: 2}
+  - {fileID: 2100000, guid: 677a32887ff95524c9d7349da980f9b1, type: 2}
+  - {fileID: 2100000, guid: 30637ebead929464289c9ae3287d1f5b, type: 2}
+  - {fileID: 2100000, guid: 6e5f65f58022b6942961a0d506b946d0, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -286,11 +291,16 @@ MeshRenderer:
   - {fileID: 2100000, guid: 5a23b74a1c1371b4c89f8fc5fa6db6bd, type: 2}
   - {fileID: 2100000, guid: c2599298d729b3a45839be23ef597577, type: 2}
   - {fileID: 2100000, guid: ae6c797e697db7146850d4e38f66f53a, type: 2}
+  - {fileID: 2100000, guid: 5e82010949fbc8248869b7570a108e8c, type: 2}
   - {fileID: 2100000, guid: dac2a5e4fd97dee4597ece6712fcea57, type: 2}
   - {fileID: 2100000, guid: efb02b51c9943784db72533750ac4ea6, type: 2}
   - {fileID: 2100000, guid: 2c0c952272afd3843ad5770683c93487, type: 2}
-  - {fileID: 2100000, guid: 5e82010949fbc8248869b7570a108e8c, type: 2}
+  - {fileID: 2100000, guid: 97af9ca4795a1af4e82963f43677dd39, type: 2}
   - {fileID: 2100000, guid: c57e50fef860f7a4cbfdb2acc56940c8, type: 2}
+  - {fileID: 2100000, guid: e394b7e883f222a49a528499b8c007cc, type: 2}
+  - {fileID: 2100000, guid: 677a32887ff95524c9d7349da980f9b1, type: 2}
+  - {fileID: 2100000, guid: 30637ebead929464289c9ae3287d1f5b, type: 2}
+  - {fileID: 2100000, guid: 6e5f65f58022b6942961a0d506b946d0, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -383,11 +393,16 @@ MeshRenderer:
   - {fileID: 2100000, guid: 5a23b74a1c1371b4c89f8fc5fa6db6bd, type: 2}
   - {fileID: 2100000, guid: c2599298d729b3a45839be23ef597577, type: 2}
   - {fileID: 2100000, guid: ae6c797e697db7146850d4e38f66f53a, type: 2}
+  - {fileID: 2100000, guid: 5e82010949fbc8248869b7570a108e8c, type: 2}
   - {fileID: 2100000, guid: dac2a5e4fd97dee4597ece6712fcea57, type: 2}
   - {fileID: 2100000, guid: efb02b51c9943784db72533750ac4ea6, type: 2}
   - {fileID: 2100000, guid: 2c0c952272afd3843ad5770683c93487, type: 2}
-  - {fileID: 2100000, guid: 5e82010949fbc8248869b7570a108e8c, type: 2}
+  - {fileID: 2100000, guid: 97af9ca4795a1af4e82963f43677dd39, type: 2}
   - {fileID: 2100000, guid: c57e50fef860f7a4cbfdb2acc56940c8, type: 2}
+  - {fileID: 2100000, guid: e394b7e883f222a49a528499b8c007cc, type: 2}
+  - {fileID: 2100000, guid: 677a32887ff95524c9d7349da980f9b1, type: 2}
+  - {fileID: 2100000, guid: 30637ebead929464289c9ae3287d1f5b, type: 2}
+  - {fileID: 2100000, guid: 6e5f65f58022b6942961a0d506b946d0, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

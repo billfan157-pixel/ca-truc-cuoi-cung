@@ -85,8 +85,8 @@ MonoBehaviour:
   subFamilyFolder: 04D_Signage_Posters_And_Clocks
   mountType: 1
   defaultLayer: 0
-  measuredSizeMeters: {x: 2.75, y: 0.65999997, z: 0.059000075}
-  triangleCount: 542
+  measuredSizeMeters: {x: 2.766, y: 0.71999997, z: 0.06998288}
+  triangleCount: 2362
   sourceFbx: CTCC_REAL_VN2005ArchSignage
   subPart: RedSloganBannerLuongY
   sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_VN2005ArchSignage.blend

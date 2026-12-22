@@ -99,6 +99,7 @@ MeshRenderer:
   m_RendererPriority: 0
   m_Materials:
   - {fileID: 2100000, guid: 13ee09501fc636549aa1c67cc58d6d78, type: 2}
+  - {fileID: 2100000, guid: 85c08c99edf54dc43b4fc2eaf2a736c8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -175,8 +176,8 @@ MonoBehaviour:
   subFamilyFolder: 01C_IV_Curtains_And_Charts
   mountType: 0
   defaultLayer: 1
-  measuredSizeMeters: {x: 1.0038755, y: 1.564, z: 2.066}
-  triangleCount: 2028
+  measuredSizeMeters: {x: 1.034013, y: 1.5770003, z: 2.087936}
+  triangleCount: 16392
   sourceFbx: CTCC_REAL_VN2005WardLife
   subPart: MosquitoNetBedCanopy
   sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_VN2005WardLife.blend

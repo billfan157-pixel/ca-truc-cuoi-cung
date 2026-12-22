@@ -43,7 +43,7 @@ LODGroup:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 933108940398698159}
   serializedVersion: 2
-  m_LocalReferencePoint: {x: 0, y: 8.749998, z: -0.045503378}
+  m_LocalReferencePoint: {x: 0.018022418, y: 8.749998, z: -0.027884245}
   m_Size: 17.499996
   m_FadeMode: 0
   m_AnimateCrossFading: 0
@@ -130,8 +130,9 @@ MeshRenderer:
   m_Materials:
   - {fileID: 2100000, guid: ae6c797e697db7146850d4e38f66f53a, type: 2}
   - {fileID: 2100000, guid: dac2a5e4fd97dee4597ece6712fcea57, type: 2}
-  - {fileID: 2100000, guid: 1e77fec43c53e3b4b89f7a9088490543, type: 2}
+  - {fileID: 2100000, guid: c57e50fef860f7a4cbfdb2acc56940c8, type: 2}
   - {fileID: 2100000, guid: 97af9ca4795a1af4e82963f43677dd39, type: 2}
+  - {fileID: 2100000, guid: 1e77fec43c53e3b4b89f7a9088490543, type: 2}
   - {fileID: 2100000, guid: 16f126552d149db49b1fd1c7f3f81ac5, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
@@ -224,8 +225,9 @@ MeshRenderer:
   m_Materials:
   - {fileID: 2100000, guid: ae6c797e697db7146850d4e38f66f53a, type: 2}
   - {fileID: 2100000, guid: dac2a5e4fd97dee4597ece6712fcea57, type: 2}
-  - {fileID: 2100000, guid: 1e77fec43c53e3b4b89f7a9088490543, type: 2}
+  - {fileID: 2100000, guid: c57e50fef860f7a4cbfdb2acc56940c8, type: 2}
   - {fileID: 2100000, guid: 97af9ca4795a1af4e82963f43677dd39, type: 2}
+  - {fileID: 2100000, guid: 1e77fec43c53e3b4b89f7a9088490543, type: 2}
   - {fileID: 2100000, guid: 16f126552d149db49b1fd1c7f3f81ac5, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
@@ -302,8 +304,8 @@ MonoBehaviour:
   subFamilyFolder: 08B_Roofs_Chimney_And_Site_Walls
   mountType: 5
   defaultLayer: 0
-  measuredSizeMeters: {x: 5.396746, y: 17.499998, z: 5.57843}
-  triangleCount: 1724
+  measuredSizeMeters: {x: 5.5960445, y: 17.499998, z: 5.5757685}
+  triangleCount: 6262
   sourceFbx: CTCC_ENV_WaterTowerAndRoofKit
   subPart: 
   sourceBlend: ArtSource/Blender/CTCC_ENV_WaterTowerAndRoofKit.blend
@@ -376,8 +378,9 @@ MeshRenderer:
   m_Materials:
   - {fileID: 2100000, guid: ae6c797e697db7146850d4e38f66f53a, type: 2}
   - {fileID: 2100000, guid: dac2a5e4fd97dee4597ece6712fcea57, type: 2}
-  - {fileID: 2100000, guid: 1e77fec43c53e3b4b89f7a9088490543, type: 2}
+  - {fileID: 2100000, guid: c57e50fef860f7a4cbfdb2acc56940c8, type: 2}
   - {fileID: 2100000, guid: 97af9ca4795a1af4e82963f43677dd39, type: 2}
+  - {fileID: 2100000, guid: 1e77fec43c53e3b4b89f7a9088490543, type: 2}
   - {fileID: 2100000, guid: 16f126552d149db49b1fd1c7f3f81ac5, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0

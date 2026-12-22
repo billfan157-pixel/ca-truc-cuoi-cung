@@ -175,8 +175,8 @@ MonoBehaviour:
   subFamilyFolder: 01D_Patient_Life_And_Care
   mountType: 3
   defaultLayer: 1
-  measuredSizeMeters: {x: 0.83, y: 0.13400021, z: 1.8399999}
-  triangleCount: 514
+  measuredSizeMeters: {x: 0.835, y: 0.12767024, z: 1.8619999}
+  triangleCount: 7786
   sourceFbx: CTCC_REAL_VN2005WardLife
   subPart: SedgeMatAndBlanketSet
   sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_VN2005WardLife.blend

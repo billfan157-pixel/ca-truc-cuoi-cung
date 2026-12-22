@@ -143,7 +143,7 @@ MonoBehaviour:
   mountType: 5
   defaultLayer: 0
   measuredSizeMeters: {x: 2.121, y: 16.04, z: 3.6000001}
-  triangleCount: 12528
+  triangleCount: 13560
   sourceFbx: CTCC_STAFF_CorridorArch
   subPart: 
   sourceBlend: ArtSource/Blender/HALL_STAFF/CTCC_STAFF_CorridorArch.blend

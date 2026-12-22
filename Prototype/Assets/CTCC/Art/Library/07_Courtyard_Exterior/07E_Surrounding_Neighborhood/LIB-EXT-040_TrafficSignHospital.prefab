@@ -175,8 +175,8 @@ MonoBehaviour:
   subFamilyFolder: 07E_Surrounding_Neighborhood
   mountType: 4
   defaultLayer: 0
-  measuredSizeMeters: {x: 0.97999996, y: 3.4099998, z: 0.24000038}
-  triangleCount: 414
+  measuredSizeMeters: {x: 0.98599994, y: 3.4099998, z: 0.2700004}
+  triangleCount: 4270
   sourceFbx: CTCC_URBAN_StreetPropsKit
   subPart: TrafficSignHospital
   sourceBlend: ArtSource/Blender/Neighborhood/CTCC_URBAN_StreetPropsKit.blend

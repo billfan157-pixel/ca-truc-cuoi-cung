@@ -43,8 +43,8 @@ LODGroup:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2285782489141639237}
   serializedVersion: 2
-  m_LocalReferencePoint: {x: 0, y: 0.45428473, z: 0.009096026}
-  m_Size: 1.0431789
+  m_LocalReferencePoint: {x: 0, y: 0.4539167, z: 0.010201842}
+  m_Size: 1.0395961
   m_FadeMode: 0
   m_AnimateCrossFading: 0
   m_LastLODIsBillboard: 0
@@ -114,8 +114,8 @@ MonoBehaviour:
   subFamilyFolder: 06D_Internal_Transport
   mountType: 0
   defaultLayer: 0
-  measuredSizeMeters: {x: 0.67200005, y: 0.91976225, z: 1.043179}
-  triangleCount: 8159
+  measuredSizeMeters: {x: 0.67200005, y: 0.9204983, z: 1.0395963}
+  triangleCount: 13156
   sourceFbx: CTCC_PROP_HospitalWheelchair
   subPart: 
   sourceBlend: ArtSource/Blender/CampusV2/CTCC_PROP_HospitalWheelchair.blend

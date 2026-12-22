@@ -85,8 +85,8 @@ MonoBehaviour:
   subFamilyFolder: 01D_Patient_Life_And_Care
   mountType: 0
   defaultLayer: 1
-  measuredSizeMeters: {x: 0.7017727, y: 0.57268745, z: 0.37177274}
-  triangleCount: 2280
+  measuredSizeMeters: {x: 0.78590655, y: 0.55300003, z: 0.4459066}
+  triangleCount: 17616
   sourceFbx: CTCC_REAL_VN2005WardLife
   subPart: PlasticStoolStackVN
   sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_VN2005WardLife.blend

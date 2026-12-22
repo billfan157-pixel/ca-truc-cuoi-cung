@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CTCC.HospitalPropLibraryAsset
   schemaVersion: 2.4.0
   decisionRef: DEC-WORLD-08 / DEC-WORLD-09 / DEC-WORLD-11 / DEC-WORLD-12 / DEC-WORLD-13
+    / DEC-WORLD-14 / DEC-WORLD-15
   entries:
   - libId: LIB-WARD-001
     categoryCode: LIB-WARD
@@ -35,8 +36,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: SolidBox
     recommendedClearanceM: 0.9
-    measuredSizeMeters: {x: 0.95216113, y: 1.1409671, z: 2.0879998}
-    triangleCount: 30666
+    measuredSizeMeters: {x: 0.906, y: 1.1414909, z: 2.1060448}
+    triangleCount: 109335
     roomTypes:
     - Ward
     - ER_Obs
@@ -58,7 +59,7 @@ MonoBehaviour:
     era: 1987-2005
     sourceFbx: CTCC_PROP_Ward102Bed
     subPart: 
-    sourceBlend: ArtSource/Blender/CTCC_PROP_Ward102Bed.blend
+    sourceBlend: ArtSource/Blender/LOC03/CTCC_PROP_Ward102Bed.blend
     generatorScript: tools/blender_assets/build_ward102_bed.py
     prefabPath: Assets/CTCC/Art/Library/01_Ward_Furniture/01A_Beds_And_Frames/LIB-WARD-002_PROP_Ward102Bed.prefab
     thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-WARD-002.png
@@ -67,8 +68,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: SolidBox
     recommendedClearanceM: 0.9
-    measuredSizeMeters: {x: 0.9759796, y: 1.1409671, z: 2.087}
-    triangleCount: 19584
+    measuredSizeMeters: {x: 0.906, y: 1.1414663, z: 2.106}
+    triangleCount: 66052
     roomTypes:
     - Ward
     researchRefs:
@@ -99,8 +100,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: SolidBox
     recommendedClearanceM: 0.9
-    measuredSizeMeters: {x: 0.9589471, y: 1.1409671, z: 2.0879998}
-    triangleCount: 30483
+    measuredSizeMeters: {x: 0.9295622, y: 1.1414663, z: 2.1060448}
+    triangleCount: 118088
     roomTypes:
     - Ward
     researchRefs:
@@ -154,7 +155,7 @@ MonoBehaviour:
     sourceFbx: CTCC_PROP_BedsideCabinet
     subPart: 
     sourceBlend: ArtSource/Blender/LOC03/CTCC_PROP_BedsideCabinet.blend
-    generatorScript: tools/blender_assets/build_furniture.py
+    generatorScript: tools/blender_assets/loc03/build_ward_furniture_arch.py
     prefabPath: Assets/CTCC/Art/Library/01_Ward_Furniture/01B_Bedside_And_Tables/LIB-WARD-005_PROP_BedsideCabinet.prefab
     thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-WARD-005.png
     prefab: {fileID: 4232272971153921181, guid: f2dc28de230038f429ca9917a0a61611, type: 3}
@@ -162,8 +163,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: SolidBox
     recommendedClearanceM: 0.45
-    measuredSizeMeters: {x: 0.60677147, y: 0.8027241, z: 0.49322605}
-    triangleCount: 7070
+    measuredSizeMeters: {x: 0.5947337, y: 0.827, z: 0.49588543}
+    triangleCount: 14888
     roomTypes:
     - Ward
     - ER_Obs
@@ -223,8 +224,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.5289257, y: 1.9194555, z: 0.5525577}
-    triangleCount: 4424
+    measuredSizeMeters: {x: 0.51028407, y: 1.9180751, z: 0.53534806}
+    triangleCount: 28932
     roomTypes:
     - Ward
     - ER_Trauma
@@ -256,8 +257,8 @@ MonoBehaviour:
     defaultLayer: 1
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.08985317, y: 1.0811023, z: 0.07940763}
-    triangleCount: 466
+    measuredSizeMeters: {x: 0.0946321, y: 1.1116443, z: 0.09160013}
+    triangleCount: 3142
     roomTypes:
     - Ward
     - ER_Trauma
@@ -288,8 +289,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 2.4960003, y: 2.7864993, z: 0.13302281}
-    triangleCount: 4824
+    measuredSizeMeters: {x: 2.5019999, y: 2.796425, z: 0.14884175}
+    triangleCount: 24364
     roomTypes:
     - Ward
     - ER_Obs
@@ -351,8 +352,8 @@ MonoBehaviour:
     defaultLayer: 1
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.3350585, y: 0.17800002, z: 0.29955542}
-    triangleCount: 672
+    measuredSizeMeters: {x: 0.3509766, y: 0.18300001, z: 0.29955542}
+    triangleCount: 5284
     roomTypes:
     - Ward
     researchRefs:
@@ -382,8 +383,8 @@ MonoBehaviour:
     defaultLayer: 1
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.76, y: 0.3968054, z: 0.8002925}
-    triangleCount: 1200
+    measuredSizeMeters: {x: 0.75899994, y: 0.39680547, z: 0.8002925}
+    triangleCount: 7048
     roomTypes:
     - Ward
     researchRefs:
@@ -413,8 +414,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.7600001, y: 1.2223809, z: 0.30200016}
-    triangleCount: 1000
+    measuredSizeMeters: {x: 0.77459884, y: 1.2233199, z: 0.31700012}
+    triangleCount: 3496
     roomTypes:
     - Ward
     - XRay
@@ -446,8 +447,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.30983233, y: 0.4839881, z: 0.31039357}
-    triangleCount: 2148
+    measuredSizeMeters: {x: 0.31043586, y: 0.48402536, z: 0.31029657}
+    triangleCount: 7608
     roomTypes:
     - Ward
     researchRefs:
@@ -476,8 +477,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.658, y: 1.1939999, z: 0.36459607}
-    triangleCount: 3872
+    measuredSizeMeters: {x: 0.66999996, y: 1.1939999, z: 0.36600012}
+    triangleCount: 7248
     roomTypes:
     - NurseStation
     - Ward
@@ -509,8 +510,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.37008727, y: 0.40413982, z: 0.22391954}
-    triangleCount: 2783
+    measuredSizeMeters: {x: 0.36921847, y: 0.22254694, z: 0.404}
+    triangleCount: 4648
     roomTypes:
     - Ward
     - NurseStation
@@ -540,8 +541,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.9502844, y: 0.1284068, z: 0.6150254}
-    triangleCount: 2210
+    measuredSizeMeters: {x: 0.9560001, y: 0.61475074, z: 0.14066286}
+    triangleCount: 3196
     roomTypes:
     - Ward
     researchRefs:
@@ -568,8 +569,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.2759062, y: 0.30592018, z: 0.059}
-    triangleCount: 1400
+    measuredSizeMeters: {x: 0.27931133, y: 0.2871248, z: 0.059}
+    triangleCount: 4376
     roomTypes:
     - Ward
     - WC
@@ -598,7 +599,7 @@ MonoBehaviour:
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
     measuredSizeMeters: {x: 0.13410036, y: 0.1006, z: 0.095300004}
-    triangleCount: 1244
+    triangleCount: 3108
     roomTypes:
     - Ward
     - Reception
@@ -619,7 +620,7 @@ MonoBehaviour:
     sourceFbx: CTCC_PROP_CH01CareSupplies
     subPart: 
     sourceBlend: ArtSource/Blender/LOC03/CTCC_PROP_CH01CareSupplies.blend
-    generatorScript: tools/blender_assets/build_ch01_art.py
+    generatorScript: tools/blender_assets/loc03/build_ward_props_store.py
     prefabPath: Assets/CTCC/Art/Library/01_Ward_Furniture/01D_Patient_Life_And_Care/LIB-WARD-020_PROP_CH01CareSupplies.prefab
     thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-WARD-020.png
     prefab: {fileID: 4860942459256434445, guid: 6434811beceb3b846ac8d54fa0c2afa0, type: 3}
@@ -627,8 +628,8 @@ MonoBehaviour:
     defaultLayer: 1
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.34180003, y: 0.222, z: 0.134}
-    triangleCount: 1076
+    measuredSizeMeters: {x: 0.34210002, y: 0.222, z: 0.1345}
+    triangleCount: 5084
     roomTypes:
     - Ward
     researchRefs:
@@ -656,8 +657,8 @@ MonoBehaviour:
     defaultLayer: 1
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.28, y: 0.3845767, z: 0.08800004}
-    triangleCount: 402
+    measuredSizeMeters: {x: 0.33, y: 0.391, z: 0.09265744}
+    triangleCount: 1050
     roomTypes:
     - Ward
     - ER_Obs
@@ -688,8 +689,8 @@ MonoBehaviour:
     defaultLayer: 1
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 1.0038755, y: 1.564, z: 2.066}
-    triangleCount: 2028
+    measuredSizeMeters: {x: 1.034013, y: 1.5770003, z: 2.087936}
+    triangleCount: 16392
     roomTypes:
     - Ward
     researchRefs:
@@ -719,8 +720,8 @@ MonoBehaviour:
     defaultLayer: 1
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.83, y: 0.13400021, z: 1.8399999}
-    triangleCount: 514
+    measuredSizeMeters: {x: 0.835, y: 0.12767024, z: 1.8619999}
+    triangleCount: 7786
     roomTypes:
     - Ward
     researchRefs:
@@ -749,8 +750,8 @@ MonoBehaviour:
     defaultLayer: 1
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.4895, y: 0.374, z: 0.297}
-    triangleCount: 2122
+    measuredSizeMeters: {x: 0.499, y: 0.376, z: 0.30500004}
+    triangleCount: 6832
     roomTypes:
     - Ward
     - NurseStation
@@ -782,8 +783,8 @@ MonoBehaviour:
     defaultLayer: 1
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.7017727, y: 0.57268745, z: 0.37177274}
-    triangleCount: 2280
+    measuredSizeMeters: {x: 0.78590655, y: 0.55300003, z: 0.4459066}
+    triangleCount: 17616
     roomTypes:
     - Ward
     - Reception
@@ -816,8 +817,8 @@ MonoBehaviour:
     defaultLayer: 1
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 1.1193148, y: 1.0416679, z: 0.43713078}
-    triangleCount: 816
+    measuredSizeMeters: {x: 1.13, y: 1.0441195, z: 0.45818242}
+    triangleCount: 5692
     roomTypes:
     - Ward
     researchRefs:
@@ -846,8 +847,8 @@ MonoBehaviour:
     defaultLayer: 1
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 2.7266297, y: 1.5599998, z: 0.38604483}
-    triangleCount: 2084
+    measuredSizeMeters: {x: 2.7886329, y: 1.58, z: 0.40400016}
+    triangleCount: 4700
     roomTypes:
     - Ward
     - Courtyard
@@ -857,6 +858,398 @@ MonoBehaviour:
     license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
     notes: "H\xECnh \u1EA3nh \u0111\u1EB7c tr\u01B0ng l\xF4-gia ban c\xF4ng d\xE3y
       n\u1ED9i tr\xFA Kh\u1ED1i K-C 2005."
+  - libId: LIB-WARD-028
+    categoryCode: LIB-WARD
+    categoryFolder: 01_Ward_Furniture
+    subFamilyCode: 01D
+    subFamilyFolder: 01D_Patient_Life_And_Care
+    subFamilyViName: "\u0110\u1EDDi s\u1ED1ng b\u1EC7nh nh\xE2n & Th\u0103m nu\xF4i"
+    viName: "Ch\u0103n g\u1EA5p \xB7 B"
+    enName: Fold B
+    era: 2005
+    sourceFbx: CTCC_REAL_DressingTextile
+    subPart: Fold_B
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_DressingTextile.blend
+    generatorScript: tools/blender_assets/build_dressing.py
+    prefabPath: Assets/CTCC/Art/Library/01_Ward_Furniture/01D_Patient_Life_And_Care/LIB-WARD-028_Fold_B.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-WARD-028.png
+    prefab: {fileID: 6511194857284943290, guid: 55184c080e38df14e82f6fc809f76296, type: 3}
+    mountType: 3
+    defaultLayer: 1
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.71, y: 0.10983622, z: 0.36999997}
+    triangleCount: 3156
+    roomTypes:
+    - Ward
+    - Reception
+    researchRefs:
+    - R105
+    - R108
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "DEC-WORLD-15 \xB7 Cycles atlas 2K"
+  - libId: LIB-WARD-029
+    categoryCode: LIB-WARD
+    categoryFolder: 01_Ward_Furniture
+    subFamilyCode: 01D
+    subFamilyFolder: 01D_Patient_Life_And_Care
+    subFamilyViName: "\u0110\u1EDDi s\u1ED1ng b\u1EC7nh nh\xE2n & Th\u0103m nu\xF4i"
+    viName: "Ch\u0103n g\u1EA5p \xB7 R"
+    enName: Fold R
+    era: 2012
+    sourceFbx: CTCC_REAL_DressingTextile
+    subPart: Fold_R
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_DressingTextile.blend
+    generatorScript: tools/blender_assets/build_dressing.py
+    prefabPath: Assets/CTCC/Art/Library/01_Ward_Furniture/01D_Patient_Life_And_Care/LIB-WARD-029_Fold_R.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-WARD-029.png
+    prefab: {fileID: 3117575293250591267, guid: 665874623e7deeb48a034b6fdcf2f02e, type: 3}
+    mountType: 3
+    defaultLayer: 2
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.71, y: 0.076885365, z: 0.36999997}
+    triangleCount: 3156
+    roomTypes:
+    - Ward
+    - Reception
+    researchRefs:
+    - R105
+    - R108
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "DEC-WORLD-15 \xB7 Cycles atlas 2K"
+  - libId: LIB-WARD-030
+    categoryCode: LIB-WARD
+    categoryFolder: 01_Ward_Furniture
+    subFamilyCode: 01D
+    subFamilyFolder: 01D_Patient_Life_And_Care
+    subFamilyViName: "\u0110\u1EDDi s\u1ED1ng b\u1EC7nh nh\xE2n & Th\u0103m nu\xF4i"
+    viName: "Ch\u0103n h\u1EA5t l\u1EC7ch \xB7 B"
+    enName: Thrown B
+    era: 2005
+    sourceFbx: CTCC_REAL_DressingTextile
+    subPart: Thrown_B
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_DressingTextile.blend
+    generatorScript: tools/blender_assets/build_dressing.py
+    prefabPath: Assets/CTCC/Art/Library/01_Ward_Furniture/01D_Patient_Life_And_Care/LIB-WARD-030_Thrown_B.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-WARD-030.png
+    prefab: {fileID: 378834793560244732, guid: 1d134b9fb265a224ba0c52cd9891f291, type: 3}
+    mountType: 3
+    defaultLayer: 1
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.9319077, y: 0.13318102, z: 1.0259949}
+    triangleCount: 3156
+    roomTypes:
+    - Ward
+    - Reception
+    researchRefs:
+    - R105
+    - R108
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "DEC-WORLD-15 \xB7 Cycles atlas 2K"
+  - libId: LIB-WARD-031
+    categoryCode: LIB-WARD
+    categoryFolder: 01_Ward_Furniture
+    subFamilyCode: 01D
+    subFamilyFolder: 01D_Patient_Life_And_Care
+    subFamilyViName: "\u0110\u1EDDi s\u1ED1ng b\u1EC7nh nh\xE2n & Th\u0103m nu\xF4i"
+    viName: "Ch\u0103n h\u1EA5t l\u1EC7ch \xB7 R"
+    enName: Thrown R
+    era: 2012
+    sourceFbx: CTCC_REAL_DressingTextile
+    subPart: Thrown_R
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_DressingTextile.blend
+    generatorScript: tools/blender_assets/build_dressing.py
+    prefabPath: Assets/CTCC/Art/Library/01_Ward_Furniture/01D_Patient_Life_And_Care/LIB-WARD-031_Thrown_R.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-WARD-031.png
+    prefab: {fileID: 3878082898768842682, guid: af7c896ef8fec8345bd6ea44029ccf98, type: 3}
+    mountType: 3
+    defaultLayer: 2
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.9319077, y: 0.09322675, z: 1.0259949}
+    triangleCount: 3156
+    roomTypes:
+    - Ward
+    - Reception
+    researchRefs:
+    - R105
+    - R108
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "DEC-WORLD-15 \xB7 Cycles atlas 2K"
+  - libId: LIB-WARD-032
+    categoryCode: LIB-WARD
+    categoryFolder: 01_Ward_Furniture
+    subFamilyCode: 01D
+    subFamilyFolder: 01D_Patient_Life_And_Care
+    subFamilyViName: "\u0110\u1EDDi s\u1ED1ng b\u1EC7nh nh\xE2n & Th\u0103m nu\xF4i"
+    viName: "Ch\u0103n nh\xE0u v\xE0 g\u1ED1i x\u1EB9p \xB7 B"
+    enName: Crushed B
+    era: 2005
+    sourceFbx: CTCC_REAL_DressingTextile
+    subPart: Crushed_B
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_DressingTextile.blend
+    generatorScript: tools/blender_assets/build_dressing.py
+    prefabPath: Assets/CTCC/Art/Library/01_Ward_Furniture/01D_Patient_Life_And_Care/LIB-WARD-032_Crushed_B.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-WARD-032.png
+    prefab: {fileID: 2008398083345969318, guid: f244f718845c90b40ab08d05fb0db57e, type: 3}
+    mountType: 3
+    defaultLayer: 1
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.92381537, y: 0.15652576, z: 1.0859898}
+    triangleCount: 4416
+    roomTypes:
+    - Ward
+    - Reception
+    researchRefs:
+    - R105
+    - R108
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "DEC-WORLD-15 \xB7 Cycles atlas 2K"
+  - libId: LIB-WARD-033
+    categoryCode: LIB-WARD
+    categoryFolder: 01_Ward_Furniture
+    subFamilyCode: 01D
+    subFamilyFolder: 01D_Patient_Life_And_Care
+    subFamilyViName: "\u0110\u1EDDi s\u1ED1ng b\u1EC7nh nh\xE2n & Th\u0103m nu\xF4i"
+    viName: "Ch\u0103n nh\xE0u v\xE0 g\u1ED1i x\u1EB9p \xB7 R"
+    enName: Crushed R
+    era: 2012
+    sourceFbx: CTCC_REAL_DressingTextile
+    subPart: Crushed_R
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_DressingTextile.blend
+    generatorScript: tools/blender_assets/build_dressing.py
+    prefabPath: Assets/CTCC/Art/Library/01_Ward_Furniture/01D_Patient_Life_And_Care/LIB-WARD-033_Crushed_R.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-WARD-033.png
+    prefab: {fileID: 7454697904581483038, guid: 506563a88be49454e93ea7dae9abe914, type: 3}
+    mountType: 3
+    defaultLayer: 2
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.92381537, y: 0.10956807, z: 1.0859898}
+    triangleCount: 4416
+    roomTypes:
+    - Ward
+    - Reception
+    researchRefs:
+    - R105
+    - R108
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "DEC-WORLD-15 \xB7 Cycles atlas 2K"
+  - libId: LIB-WARD-034
+    categoryCode: LIB-WARD
+    categoryFolder: 01_Ward_Furniture
+    subFamilyCode: 01D
+    subFamilyFolder: 01D_Patient_Life_And_Care
+    subFamilyViName: "\u0110\u1EDDi s\u1ED1ng b\u1EC7nh nh\xE2n & Th\u0103m nu\xF4i"
+    viName: "Kh\u0103n v\u1EAFt \xB7 B"
+    enName: Towel B
+    era: 2005
+    sourceFbx: CTCC_REAL_DressingTextile
+    subPart: Towel_B
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_DressingTextile.blend
+    generatorScript: tools/blender_assets/build_dressing.py
+    prefabPath: Assets/CTCC/Art/Library/01_Ward_Furniture/01D_Patient_Life_And_Care/LIB-WARD-034_Towel_B.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-WARD-034.png
+    prefab: {fileID: 7579957635968014824, guid: a77850be4cbd1004bbd4ad188e60a5f3, type: 3}
+    mountType: 1
+    defaultLayer: 1
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.278, y: 0.39530805, z: 0.09255598}
+    triangleCount: 2816
+    roomTypes:
+    - Ward
+    - Reception
+    researchRefs:
+    - R105
+    - R108
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "DEC-WORLD-15 \xB7 Cycles atlas 2K"
+  - libId: LIB-WARD-035
+    categoryCode: LIB-WARD
+    categoryFolder: 01_Ward_Furniture
+    subFamilyCode: 01D
+    subFamilyFolder: 01D_Patient_Life_And_Care
+    subFamilyViName: "\u0110\u1EDDi s\u1ED1ng b\u1EC7nh nh\xE2n & Th\u0103m nu\xF4i"
+    viName: "Kh\u0103n v\u1EAFt \xB7 R"
+    enName: Towel R
+    era: 2012
+    sourceFbx: CTCC_REAL_DressingTextile
+    subPart: Towel_R
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_DressingTextile.blend
+    generatorScript: tools/blender_assets/build_dressing.py
+    prefabPath: Assets/CTCC/Art/Library/01_Ward_Furniture/01D_Patient_Life_And_Care/LIB-WARD-035_Towel_R.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-WARD-035.png
+    prefab: {fileID: 5227781537673525020, guid: ec99d4a66f5ad194b99fdf57cefaadf3, type: 3}
+    mountType: 1
+    defaultLayer: 2
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.296, y: 0.41970935, z: 0.092555985}
+    triangleCount: 2816
+    roomTypes:
+    - Ward
+    - Reception
+    researchRefs:
+    - R105
+    - R108
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "DEC-WORLD-15 \xB7 Cycles atlas 2K"
+  - libId: LIB-WARD-036
+    categoryCode: LIB-WARD
+    categoryFolder: 01_Ward_Furniture
+    subFamilyCode: 01D
+    subFamilyFolder: 01D_Patient_Life_And_Care
+    subFamilyViName: "\u0110\u1EDDi s\u1ED1ng b\u1EC7nh nh\xE2n & Th\u0103m nu\xF4i"
+    viName: "R\xE8m l\u1EEDng \xB7 B"
+    enName: Curtain B
+    era: 2005
+    sourceFbx: CTCC_REAL_DressingTextile
+    subPart: Curtain_B
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_DressingTextile.blend
+    generatorScript: tools/blender_assets/build_dressing.py
+    prefabPath: Assets/CTCC/Art/Library/01_Ward_Furniture/01D_Patient_Life_And_Care/LIB-WARD-036_Curtain_B.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-WARD-036.png
+    prefab: {fileID: 3286173639683566870, guid: da198596967cfdf42acf6012434ad5d8, type: 3}
+    mountType: 2
+    defaultLayer: 1
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 1.452, y: 1.9877603, z: 0.15548228}
+    triangleCount: 4928
+    roomTypes:
+    - Ward
+    - Reception
+    researchRefs:
+    - R105
+    - R108
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "DEC-WORLD-15 \xB7 Cycles atlas 2K"
+  - libId: LIB-WARD-037
+    categoryCode: LIB-WARD
+    categoryFolder: 01_Ward_Furniture
+    subFamilyCode: 01D
+    subFamilyFolder: 01D_Patient_Life_And_Care
+    subFamilyViName: "\u0110\u1EDDi s\u1ED1ng b\u1EC7nh nh\xE2n & Th\u0103m nu\xF4i"
+    viName: "R\xE8m l\u1EEDng \xB7 R"
+    enName: Curtain R
+    era: 2012
+    sourceFbx: CTCC_REAL_DressingTextile
+    subPart: Curtain_R
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_DressingTextile.blend
+    generatorScript: tools/blender_assets/build_dressing.py
+    prefabPath: Assets/CTCC/Art/Library/01_Ward_Furniture/01D_Patient_Life_And_Care/LIB-WARD-037_Curtain_R.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-WARD-037.png
+    prefab: {fileID: 6561968290707285902, guid: b83b9ab82735feb4e93604c7dcd5d769, type: 3}
+    mountType: 2
+    defaultLayer: 2
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 1.012, y: 2.2484744, z: 0.22569783}
+    triangleCount: 5160
+    roomTypes:
+    - Ward
+    - Reception
+    researchRefs:
+    - R105
+    - R108
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "DEC-WORLD-15 \xB7 Cycles atlas 2K"
+  - libId: LIB-WARD-038
+    categoryCode: LIB-WARD
+    categoryFolder: 01_Ward_Furniture
+    subFamilyCode: 01D
+    subFamilyFolder: 01D_Patient_Life_And_Care
+    subFamilyViName: "\u0110\u1EDDi s\u1ED1ng b\u1EC7nh nh\xE2n & Th\u0103m nu\xF4i"
+    viName: "T\xFAi v\u1EA3i ng\u01B0\u1EDDi nh\xE0 \xB7 B"
+    enName: Tote B
+    era: 2005
+    sourceFbx: CTCC_REAL_DressingTextile
+    subPart: Tote_B
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_DressingTextile.blend
+    generatorScript: tools/blender_assets/build_dressing.py
+    prefabPath: Assets/CTCC/Art/Library/01_Ward_Furniture/01D_Patient_Life_And_Care/LIB-WARD-038_Tote_B.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-WARD-038.png
+    prefab: {fileID: 4893226420021890073, guid: 5b8f0c2aec754054eb9c990bfd2d45dd, type: 3}
+    mountType: 0
+    defaultLayer: 1
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.40332425, y: 0.34778336, z: 0.23538217}
+    triangleCount: 3384
+    roomTypes:
+    - Ward
+    - Reception
+    researchRefs:
+    - R105
+    - R108
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "DEC-WORLD-15 \xB7 Cycles atlas 2K"
+  - libId: LIB-WARD-039
+    categoryCode: LIB-WARD
+    categoryFolder: 01_Ward_Furniture
+    subFamilyCode: 01D
+    subFamilyFolder: 01D_Patient_Life_And_Care
+    subFamilyViName: "\u0110\u1EDDi s\u1ED1ng b\u1EC7nh nh\xE2n & Th\u0103m nu\xF4i"
+    viName: "T\xFAi v\u1EA3i ng\u01B0\u1EDDi nh\xE0 \xB7 R"
+    enName: Tote R
+    era: 2012
+    sourceFbx: CTCC_REAL_DressingTextile
+    subPart: Tote_R
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_DressingTextile.blend
+    generatorScript: tools/blender_assets/build_dressing.py
+    prefabPath: Assets/CTCC/Art/Library/01_Ward_Furniture/01D_Patient_Life_And_Care/LIB-WARD-039_Tote_R.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-WARD-039.png
+    prefab: {fileID: 7666578405224297349, guid: 84d51e4d4d9e91243bbcda8f26ee1494, type: 3}
+    mountType: 0
+    defaultLayer: 2
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.40332425, y: 0.17221488, z: 0.23538214}
+    triangleCount: 3384
+    roomTypes:
+    - Ward
+    - Reception
+    researchRefs:
+    - R105
+    - R108
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "DEC-WORLD-15 \xB7 Cycles atlas 2K"
+  - libId: LIB-WARD-040
+    categoryCode: LIB-WARD
+    categoryFolder: 01_Ward_Furniture
+    subFamilyCode: 01A
+    subFamilyFolder: 01A_Beds_And_Frames
+    subFamilyViName: "Gi\u01B0\u1EDDng b\u1EC7nh & Khung gi\u01B0\u1EDDng"
+    viName: "Gi\u01B0\u1EDDng b\u1EC7nh nh\xE2n s\u1ED1 03 c\xF3 ch\u0103n g\u1EA5p
+      l\u1EC7ch & kh\u0103n ng\u01B0\u1EDDi nh\xE0"
+    enName: Caregiver-Attended Ward Bed (Bed 03)
+    era: 1987-2005
+    sourceFbx: CTCC_LOC03_WardBedCaregiver
+    subPart: 
+    sourceBlend: ArtSource/Blender/LOC03/CTCC_LOC03_WardBedCaregiver.blend
+    generatorScript: tools/blender_assets/loc03/build_ward_beds_curtain.py
+    prefabPath: Assets/CTCC/Art/Library/01_Ward_Furniture/01A_Beds_And_Frames/LIB-WARD-040_LOC03_WardBedCaregiver.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-WARD-040.png
+    prefab: {fileID: 5609020717551452822, guid: de070d0758a70ba4aa2a6319b4ff95e4, type: 3}
+    mountType: 0
+    defaultLayer: 0
+    colliderPolicy: SolidBox
+    recommendedClearanceM: 0.9
+    measuredSizeMeters: {x: 0.906, y: 1.1650385, z: 2.1359715}
+    triangleCount: 107485
+    roomTypes:
+    - Ward
+    researchRefs:
+    - R74
+    - R80
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "Bi\u1EBFn th\u1EC3 Gi\u01B0\u1EDDng 03 Ph\xF2ng 101 ri\xEAng bi\u1EC7t
+      (b\u1EA3ng s\u1ED1 GI\u01AF\u1EDCNG 03, phi\u1EBFu b\u1EC7nh \xE1n 03, ch\u0103n
+      olive g\u1EA5p m\u1EDF & kh\u0103n v\u1EAFt th\xE0nh \u0111\u1EA7u gi\u01B0\u1EDDng)."
   - libId: LIB-CLIN-001
     categoryCode: LIB-CLIN
     categoryFolder: 02_Clinical_Equipment
@@ -968,8 +1361,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.876, y: 0.15, z: 1.1007987}
-    triangleCount: 902
+    measuredSizeMeters: {x: 0.93200004, y: 0.15400001, z: 1.1109126}
+    triangleCount: 5950
     roomTypes:
     - XRay
     - Clinic
@@ -1158,8 +1551,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: SolidBox
     recommendedClearanceM: 0.9
-    measuredSizeMeters: {x: 1.9238718, y: 1.008, z: 0.66000015}
-    triangleCount: 1048
+    measuredSizeMeters: {x: 1.9243164, y: 1.008, z: 0.66000015}
+    triangleCount: 3528
     roomTypes:
     - Clinic
     - Surgery
@@ -1188,8 +1581,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.42000002, y: 0.38200003, z: 0.45000005}
-    triangleCount: 328
+    measuredSizeMeters: {x: 0.43, y: 0.38450003, z: 0.44800004}
+    triangleCount: 3880
     roomTypes:
     - Clinic
     - Surgery
@@ -1219,8 +1612,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 1.9679823, y: 1.7199999, z: 0.23744777}
-    triangleCount: 1308
+    measuredSizeMeters: {x: 1.9519823, y: 1.7439998, z: 0.23614402}
+    triangleCount: 6476
     roomTypes:
     - Clinic
     - ER_Trauma
@@ -1251,8 +1644,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.92100006, y: 1.005, z: 0.5201948}
-    triangleCount: 2654
+    measuredSizeMeters: {x: 0.92700005, y: 1.005, z: 0.5220001}
+    triangleCount: 6030
     roomTypes:
     - Ward
     - NurseStation
@@ -1289,8 +1682,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.51942563, y: 1.003, z: 0.5220001}
-    triangleCount: 1512
+    measuredSizeMeters: {x: 0.5627279, y: 1.003, z: 0.5785001}
+    triangleCount: 5720
     roomTypes:
     - Surgery
     - Laundry
@@ -1322,8 +1715,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.42598373, y: 1.5395246, z: 0.696147}
-    triangleCount: 1524
+    measuredSizeMeters: {x: 0.43798372, y: 1.5395246, z: 0.6967989}
+    triangleCount: 5744
     roomTypes:
     - Clinic
     - Surgery
@@ -1354,8 +1747,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.5139334, y: 0.93249995, z: 0.43049577}
-    triangleCount: 1388
+    measuredSizeMeters: {x: 0.5149334, y: 0.9325, z: 0.43200013}
+    triangleCount: 4764
     roomTypes:
     - ER_Trauma
     - Clinic
@@ -1387,8 +1780,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.54, y: 0.672, z: 0.4930001}
-    triangleCount: 836
+    measuredSizeMeters: {x: 0.554, y: 0.7279999, z: 0.504}
+    triangleCount: 6332
     roomTypes:
     - Surgery
     - Lab
@@ -1488,7 +1881,7 @@ MonoBehaviour:
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
     measuredSizeMeters: {x: 0.54, y: 1.072, z: 0.52800006}
-    triangleCount: 1416
+    triangleCount: 3064
     roomTypes:
     - ER_Trauma
     - Surgery
@@ -1521,7 +1914,7 @@ MonoBehaviour:
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
     measuredSizeMeters: {x: 0.44, y: 0.947971, z: 0.3706709}
-    triangleCount: 1250
+    triangleCount: 2898
     roomTypes:
     - ER_Trauma
     - Surgery
@@ -1551,8 +1944,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.48, y: 2, z: 0.4830002}
-    triangleCount: 756
+    measuredSizeMeters: {x: 0.525, y: 2, z: 0.5075002}
+    triangleCount: 3204
     roomTypes:
     - Clinic
     - NurseStation
@@ -1614,8 +2007,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 1.2264425, y: 1.56, z: 0.6930001}
-    triangleCount: 686
+    measuredSizeMeters: {x: 1.2503, y: 1.727, z: 0.712538}
+    triangleCount: 7434
     roomTypes:
     - Lab
     - Pharmacy
@@ -1744,8 +2137,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: SolidBox
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.549278, y: 2.06, z: 1.3760003}
-    triangleCount: 19412
+    measuredSizeMeters: {x: 0.54930365, y: 2.060041, z: 1.3877118}
+    triangleCount: 46504
     roomTypes:
     - Ward
     - Clinic
@@ -1839,8 +2232,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.54229796, y: 0.7849009, z: 0.0850001}
-    triangleCount: 602
+    measuredSizeMeters: {x: 0.554, y: 0.8352557, z: 0.093266755}
+    triangleCount: 4358
     roomTypes:
     - NurseStation
     researchRefs:
@@ -1907,8 +2300,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.7699999, y: 0.93104756, z: 0.6751995}
-    triangleCount: 1044
+    measuredSizeMeters: {x: 0.7699999, y: 0.93499994, z: 0.6751995}
+    triangleCount: 2512
     roomTypes:
     - InjectionRoom
     - Clinic
@@ -1940,8 +2333,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 1.54, y: 0.55999994, z: 0.13800004}
-    triangleCount: 1300
+    measuredSizeMeters: {x: 1.556, y: 0.6000474, z: 0.14000006}
+    triangleCount: 4096
     roomTypes:
     - BriefingHall
     - DoctorOffice
@@ -1972,8 +2365,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.33388922, y: 0.512, z: 0.33600003}
-    triangleCount: 788
+    measuredSizeMeters: {x: 0.344, y: 0.522, z: 0.34400004}
+    triangleCount: 3616
     roomTypes:
     - Clinic
     - InjectionRoom
@@ -2020,6 +2413,606 @@ MonoBehaviour:
     notes: "T\u1EE7 2 t\u1EA7ng c\xE1nh k\xEDnh chia \xF4 tr\xEAn, ng\u0103n g\u1ED7
       s\u01A1n b\u1EA1c h\xE0 d\u01B0\u1EDBi x\u1EBFp \u0111\u1EA7y chai l\u1ECD
       thu\u1ED1c m\xE0u h\u1ED5 ph\xE1ch."
+  - libId: LIB-CLIN-037
+    categoryCode: LIB-CLIN
+    categoryFolder: 02_Clinical_Equipment
+    subFamilyCode: 02D
+    subFamilyFolder: 02D_Treatment_And_Sterilization
+    subFamilyViName: "Ti\xEAm truy\u1EC1n, Th\u1EE7 thu\u1EADt & Ti\u1EC7t khu\u1EA9n"
+    viName: "Khay thu\u1ED1c \xB7 B"
+    enName: Tray B
+    era: 2005
+    sourceFbx: CTCC_REAL_DressingClinical
+    subPart: Tray_B
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_DressingClinical.blend
+    generatorScript: tools/blender_assets/build_dressing.py
+    prefabPath: Assets/CTCC/Art/Library/02_Clinical_Equipment/02D_Treatment_And_Sterilization/LIB-CLIN-037_Tray_B.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-CLIN-037.png
+    prefab: {fileID: 232756346586858291, guid: 26e2a4b9a76ca4646aedfacdd1423315, type: 3}
+    mountType: 3
+    defaultLayer: 1
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.3345761, y: 0.06000002, z: 0.20642827}
+    triangleCount: 3684
+    roomTypes:
+    - Ward
+    - InjectionRoom
+    researchRefs:
+    - R105
+    - R108
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "DEC-WORLD-15 \xB7 Cycles atlas 2K"
+  - libId: LIB-CLIN-038
+    categoryCode: LIB-CLIN
+    categoryFolder: 02_Clinical_Equipment
+    subFamilyCode: 02D
+    subFamilyFolder: 02D_Treatment_And_Sterilization
+    subFamilyViName: "Ti\xEAm truy\u1EC1n, Th\u1EE7 thu\u1EADt & Ti\u1EC7t khu\u1EA9n"
+    viName: "Khay thu\u1ED1c \xB7 R"
+    enName: Tray R
+    era: 2012
+    sourceFbx: CTCC_REAL_DressingClinical
+    subPart: Tray_R
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_DressingClinical.blend
+    generatorScript: tools/blender_assets/build_dressing.py
+    prefabPath: Assets/CTCC/Art/Library/02_Clinical_Equipment/02D_Treatment_And_Sterilization/LIB-CLIN-038_Tray_R.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-CLIN-038.png
+    prefab: {fileID: 8052822555976128215, guid: 1f19a70ec9802874e842e3109f99338a, type: 3}
+    mountType: 3
+    defaultLayer: 2
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.3345761, y: 0.037730027, z: 0.20642827}
+    triangleCount: 4068
+    roomTypes:
+    - Ward
+    - InjectionRoom
+    researchRefs:
+    - R105
+    - R108
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "DEC-WORLD-15 \xB7 Cycles atlas 2K"
+  - libId: LIB-CLIN-039
+    categoryCode: LIB-CLIN
+    categoryFolder: 02_Clinical_Equipment
+    subFamilyCode: 02D
+    subFamilyFolder: 02D_Treatment_And_Sterilization
+    subFamilyViName: "Ti\xEAm truy\u1EC1n, Th\u1EE7 thu\u1EADt & Ti\u1EC7t khu\u1EA9n"
+    viName: "V\u1EC9 thu\u1ED1c \xB7 B"
+    enName: Blister B
+    era: 2005
+    sourceFbx: CTCC_REAL_DressingClinical
+    subPart: Blister_B
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_DressingClinical.blend
+    generatorScript: tools/blender_assets/build_dressing.py
+    prefabPath: Assets/CTCC/Art/Library/02_Clinical_Equipment/02D_Treatment_And_Sterilization/LIB-CLIN-039_Blister_B.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-CLIN-039.png
+    prefab: {fileID: 8866648853602700420, guid: 6922d85743066b942a08fc2166ec1ec9, type: 3}
+    mountType: 3
+    defaultLayer: 1
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.14838944, y: 0.012600014, z: 0.11719046}
+    triangleCount: 4216
+    roomTypes:
+    - Ward
+    - InjectionRoom
+    researchRefs:
+    - R105
+    - R108
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "DEC-WORLD-15 \xB7 Cycles atlas 2K"
+  - libId: LIB-CLIN-040
+    categoryCode: LIB-CLIN
+    categoryFolder: 02_Clinical_Equipment
+    subFamilyCode: 02D
+    subFamilyFolder: 02D_Treatment_And_Sterilization
+    subFamilyViName: "Ti\xEAm truy\u1EC1n, Th\u1EE7 thu\u1EADt & Ti\u1EC7t khu\u1EA9n"
+    viName: "V\u1EC9 thu\u1ED1c \xB7 R"
+    enName: Blister R
+    era: 2012
+    sourceFbx: CTCC_REAL_DressingClinical
+    subPart: Blister_R
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_DressingClinical.blend
+    generatorScript: tools/blender_assets/build_dressing.py
+    prefabPath: Assets/CTCC/Art/Library/02_Clinical_Equipment/02D_Treatment_And_Sterilization/LIB-CLIN-040_Blister_R.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-CLIN-040.png
+    prefab: {fileID: 5747394920334198025, guid: 9676b6f802ddac349924c8c201475cf5, type: 3}
+    mountType: 3
+    defaultLayer: 2
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.14838944, y: 0.011400013, z: 0.11719046}
+    triangleCount: 3488
+    roomTypes:
+    - Ward
+    - InjectionRoom
+    researchRefs:
+    - R105
+    - R108
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "DEC-WORLD-15 \xB7 Cycles atlas 2K"
+  - libId: LIB-CLIN-041
+    categoryCode: LIB-CLIN
+    categoryFolder: 02_Clinical_Equipment
+    subFamilyCode: 02D
+    subFamilyFolder: 02D_Treatment_And_Sterilization
+    subFamilyViName: "Ti\xEAm truy\u1EC1n, Th\u1EE7 thu\u1EADt & Ti\u1EC7t khu\u1EA9n"
+    viName: "Khay qu\u1EA3 \u0111\u1EADu \xB7 B"
+    enName: Kidney B
+    era: 2005
+    sourceFbx: CTCC_REAL_DressingClinical
+    subPart: Kidney_B
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_DressingClinical.blend
+    generatorScript: tools/blender_assets/build_dressing.py
+    prefabPath: Assets/CTCC/Art/Library/02_Clinical_Equipment/02D_Treatment_And_Sterilization/LIB-CLIN-041_Kidney_B.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-CLIN-041.png
+    prefab: {fileID: 1912059835284592095, guid: 4502d21ed67af3441aba029c46ceea4a, type: 3}
+    mountType: 3
+    defaultLayer: 1
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.239, y: 0.05551439, z: 0.18309748}
+    triangleCount: 2876
+    roomTypes:
+    - Ward
+    - InjectionRoom
+    researchRefs:
+    - R105
+    - R108
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "DEC-WORLD-15 \xB7 Cycles atlas 2K"
+  - libId: LIB-CLIN-042
+    categoryCode: LIB-CLIN
+    categoryFolder: 02_Clinical_Equipment
+    subFamilyCode: 02D
+    subFamilyFolder: 02D_Treatment_And_Sterilization
+    subFamilyViName: "Ti\xEAm truy\u1EC1n, Th\u1EE7 thu\u1EADt & Ti\u1EC7t khu\u1EA9n"
+    viName: "Khay qu\u1EA3 \u0111\u1EADu \xB7 R"
+    enName: Kidney R
+    era: 2012
+    sourceFbx: CTCC_REAL_DressingClinical
+    subPart: Kidney_R
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_DressingClinical.blend
+    generatorScript: tools/blender_assets/build_dressing.py
+    prefabPath: Assets/CTCC/Art/Library/02_Clinical_Equipment/02D_Treatment_And_Sterilization/LIB-CLIN-042_Kidney_R.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-CLIN-042.png
+    prefab: {fileID: 8166134111148820170, guid: 04cd2948956e697448cee465e11e4a83, type: 3}
+    mountType: 3
+    defaultLayer: 2
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.239, y: 0.03849457, z: 0.18309748}
+    triangleCount: 3260
+    roomTypes:
+    - Ward
+    - InjectionRoom
+    researchRefs:
+    - R105
+    - R108
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "DEC-WORLD-15 \xB7 Cycles atlas 2K"
+  - libId: LIB-CLIN-043
+    categoryCode: LIB-CLIN
+    categoryFolder: 02_Clinical_Equipment
+    subFamilyCode: 02D
+    subFamilyFolder: 02D_Treatment_And_Sterilization
+    subFamilyViName: "Ti\xEAm truy\u1EC1n, Th\u1EE7 thu\u1EADt & Ti\u1EC7t khu\u1EA9n"
+    viName: "Chai d\u1ECBch \xB7 B"
+    enName: Bottle B
+    era: 2005
+    sourceFbx: CTCC_REAL_DressingClinical
+    subPart: Bottle_B
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_DressingClinical.blend
+    generatorScript: tools/blender_assets/build_dressing.py
+    prefabPath: Assets/CTCC/Art/Library/02_Clinical_Equipment/02D_Treatment_And_Sterilization/LIB-CLIN-043_Bottle_B.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-CLIN-043.png
+    prefab: {fileID: 5455404204650348496, guid: 057a5270ce1ddd24ca8267b534af0ac0, type: 3}
+    mountType: 3
+    defaultLayer: 1
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.10683176, y: 0.23595056, z: 0.097050585}
+    triangleCount: 3612
+    roomTypes:
+    - Ward
+    - InjectionRoom
+    researchRefs:
+    - R105
+    - R108
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "DEC-WORLD-15 \xB7 Cycles atlas 2K"
+  - libId: LIB-CLIN-044
+    categoryCode: LIB-CLIN
+    categoryFolder: 02_Clinical_Equipment
+    subFamilyCode: 02D
+    subFamilyFolder: 02D_Treatment_And_Sterilization
+    subFamilyViName: "Ti\xEAm truy\u1EC1n, Th\u1EE7 thu\u1EADt & Ti\u1EC7t khu\u1EA9n"
+    viName: "Chai d\u1ECBch \xB7 R"
+    enName: Bottle R
+    era: 2012
+    sourceFbx: CTCC_REAL_DressingClinical
+    subPart: Bottle_R
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_DressingClinical.blend
+    generatorScript: tools/blender_assets/build_dressing.py
+    prefabPath: Assets/CTCC/Art/Library/02_Clinical_Equipment/02D_Treatment_And_Sterilization/LIB-CLIN-044_Bottle_R.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-CLIN-044.png
+    prefab: {fileID: 8525164889062194025, guid: 69b1084b436851043a126638275cc40d, type: 3}
+    mountType: 3
+    defaultLayer: 2
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.106824115, y: 0.24683271, z: 0.095200025}
+    triangleCount: 4072
+    roomTypes:
+    - Ward
+    - InjectionRoom
+    researchRefs:
+    - R105
+    - R108
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "DEC-WORLD-15 \xB7 Cycles atlas 2K"
+  - libId: LIB-CLIN-045
+    categoryCode: LIB-CLIN
+    categoryFolder: 02_Clinical_Equipment
+    subFamilyCode: 02D
+    subFamilyFolder: 02D_Treatment_And_Sterilization
+    subFamilyViName: "Ti\xEAm truy\u1EC1n, Th\u1EE7 thu\u1EADt & Ti\u1EC7t khu\u1EA9n"
+    viName: "D\xE2y truy\u1EC1n th\u1EA3 \xB7 B"
+    enName: Line1 B
+    era: 2005
+    sourceFbx: CTCC_REAL_DressingClinical
+    subPart: Line1_B
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_DressingClinical.blend
+    generatorScript: tools/blender_assets/build_dressing.py
+    prefabPath: Assets/CTCC/Art/Library/02_Clinical_Equipment/02D_Treatment_And_Sterilization/LIB-CLIN-045_Line1_B.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-CLIN-045.png
+    prefab: {fileID: 8566957707314859882, guid: e8f98fa508a85da4ab6df9a67a2f840f, type: 3}
+    mountType: 1
+    defaultLayer: 1
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.2333892, y: 1.0492978, z: 0.113796696}
+    triangleCount: 3280
+    roomTypes:
+    - Ward
+    - InjectionRoom
+    researchRefs:
+    - R105
+    - R108
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "DEC-WORLD-15 \xB7 Cycles atlas 2K"
+  - libId: LIB-CLIN-046
+    categoryCode: LIB-CLIN
+    categoryFolder: 02_Clinical_Equipment
+    subFamilyCode: 02D
+    subFamilyFolder: 02D_Treatment_And_Sterilization
+    subFamilyViName: "Ti\xEAm truy\u1EC1n, Th\u1EE7 thu\u1EADt & Ti\u1EC7t khu\u1EA9n"
+    viName: "D\xE2y truy\u1EC1n th\u1EA3 \xB7 R"
+    enName: Line1 R
+    era: 2012
+    sourceFbx: CTCC_REAL_DressingClinical
+    subPart: Line1_R
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_DressingClinical.blend
+    generatorScript: tools/blender_assets/build_dressing.py
+    prefabPath: Assets/CTCC/Art/Library/02_Clinical_Equipment/02D_Treatment_And_Sterilization/LIB-CLIN-046_Line1_R.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-CLIN-046.png
+    prefab: {fileID: 1125597716265167662, guid: 936ddfa20c5a59347b46c1cdfca683a1, type: 3}
+    mountType: 1
+    defaultLayer: 2
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.23979656, y: 1.0492882, z: 0.11379636}
+    triangleCount: 3280
+    roomTypes:
+    - Ward
+    - InjectionRoom
+    researchRefs:
+    - R105
+    - R108
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "DEC-WORLD-15 \xB7 Cycles atlas 2K"
+  - libId: LIB-CLIN-047
+    categoryCode: LIB-CLIN
+    categoryFolder: 02_Clinical_Equipment
+    subFamilyCode: 02D
+    subFamilyFolder: 02D_Treatment_And_Sterilization
+    subFamilyViName: "Ti\xEAm truy\u1EC1n, Th\u1EE7 thu\u1EADt & Ti\u1EC7t khu\u1EA9n"
+    viName: "D\xE2y truy\u1EC1n v\xF2ng \xB7 B"
+    enName: Line2 B
+    era: 2005
+    sourceFbx: CTCC_REAL_DressingClinical
+    subPart: Line2_B
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_DressingClinical.blend
+    generatorScript: tools/blender_assets/build_dressing.py
+    prefabPath: Assets/CTCC/Art/Library/02_Clinical_Equipment/02D_Treatment_And_Sterilization/LIB-CLIN-047_Line2_B.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-CLIN-047.png
+    prefab: {fileID: 8010891658191073803, guid: d3e70af4f5d1db64c8bef1c9c4b3c182, type: 3}
+    mountType: 1
+    defaultLayer: 1
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.23328349, y: 1.0495262, z: 0.12655428}
+    triangleCount: 3280
+    roomTypes:
+    - Ward
+    - InjectionRoom
+    researchRefs:
+    - R105
+    - R108
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "DEC-WORLD-15 \xB7 Cycles atlas 2K"
+  - libId: LIB-CLIN-048
+    categoryCode: LIB-CLIN
+    categoryFolder: 02_Clinical_Equipment
+    subFamilyCode: 02D
+    subFamilyFolder: 02D_Treatment_And_Sterilization
+    subFamilyViName: "Ti\xEAm truy\u1EC1n, Th\u1EE7 thu\u1EADt & Ti\u1EC7t khu\u1EA9n"
+    viName: "D\xE2y truy\u1EC1n v\xF2ng \xB7 R"
+    enName: Line2 R
+    era: 2012
+    sourceFbx: CTCC_REAL_DressingClinical
+    subPart: Line2_R
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_DressingClinical.blend
+    generatorScript: tools/blender_assets/build_dressing.py
+    prefabPath: Assets/CTCC/Art/Library/02_Clinical_Equipment/02D_Treatment_And_Sterilization/LIB-CLIN-048_Line2_R.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-CLIN-048.png
+    prefab: {fileID: 2185031397541210907, guid: 2d225017409e6b647906a7ff248810a5, type: 3}
+    mountType: 1
+    defaultLayer: 2
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.24423909, y: 1.0495161, z: 0.12655394}
+    triangleCount: 3280
+    roomTypes:
+    - Ward
+    - InjectionRoom
+    researchRefs:
+    - R105
+    - R108
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "DEC-WORLD-15 \xB7 Cycles atlas 2K"
+  - libId: LIB-CLIN-049
+    categoryCode: LIB-CLIN
+    categoryFolder: 02_Clinical_Equipment
+    subFamilyCode: 02D
+    subFamilyFolder: 02D_Treatment_And_Sterilization
+    subFamilyViName: "Ti\xEAm truy\u1EC1n, Th\u1EE7 thu\u1EADt & Ti\u1EC7t khu\u1EA9n"
+    viName: "D\xE2y truy\u1EC1n r\u1ED1i \xB7 B"
+    enName: Line3 B
+    era: 2005
+    sourceFbx: CTCC_REAL_DressingClinical
+    subPart: Line3_B
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_DressingClinical.blend
+    generatorScript: tools/blender_assets/build_dressing.py
+    prefabPath: Assets/CTCC/Art/Library/02_Clinical_Equipment/02D_Treatment_And_Sterilization/LIB-CLIN-049_Line3_B.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-CLIN-049.png
+    prefab: {fileID: 7642335655671939987, guid: 664328e21292c974a93d50d2834d70a9, type: 3}
+    mountType: 1
+    defaultLayer: 1
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.23316626, y: 1.0497323, z: 0.13931064}
+    triangleCount: 3280
+    roomTypes:
+    - Ward
+    - InjectionRoom
+    researchRefs:
+    - R105
+    - R108
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "DEC-WORLD-15 \xB7 Cycles atlas 2K"
+  - libId: LIB-CLIN-050
+    categoryCode: LIB-CLIN
+    categoryFolder: 02_Clinical_Equipment
+    subFamilyCode: 02D
+    subFamilyFolder: 02D_Treatment_And_Sterilization
+    subFamilyViName: "Ti\xEAm truy\u1EC1n, Th\u1EE7 thu\u1EADt & Ti\u1EC7t khu\u1EA9n"
+    viName: "D\xE2y truy\u1EC1n r\u1ED1i \xB7 R"
+    enName: Line3 R
+    era: 2012
+    sourceFbx: CTCC_REAL_DressingClinical
+    subPart: Line3_R
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_DressingClinical.blend
+    generatorScript: tools/blender_assets/build_dressing.py
+    prefabPath: Assets/CTCC/Art/Library/02_Clinical_Equipment/02D_Treatment_And_Sterilization/LIB-CLIN-050_Line3_R.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-CLIN-050.png
+    prefab: {fileID: 8624945524013544790, guid: 0401aed373e9e4642a4c89652cf60fa5, type: 3}
+    mountType: 1
+    defaultLayer: 2
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.24867013, y: 1.049722, z: 0.1393103}
+    triangleCount: 3280
+    roomTypes:
+    - Ward
+    - InjectionRoom
+    researchRefs:
+    - R105
+    - R108
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "DEC-WORLD-15 \xB7 Cycles atlas 2K"
+  - libId: LIB-CLIN-051
+    categoryCode: LIB-CLIN
+    categoryFolder: 02_Clinical_Equipment
+    subFamilyCode: 02D
+    subFamilyFolder: 02D_Treatment_And_Sterilization
+    subFamilyViName: "Ti\xEAm truy\u1EC1n, Th\u1EE7 thu\u1EADt & Ti\u1EC7t khu\u1EA9n"
+    viName: "B\u0103ng g\u1EA1c \xB7 B"
+    enName: Gauze B
+    era: 2005
+    sourceFbx: CTCC_REAL_DressingClinical
+    subPart: Gauze_B
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_DressingClinical.blend
+    generatorScript: tools/blender_assets/build_dressing.py
+    prefabPath: Assets/CTCC/Art/Library/02_Clinical_Equipment/02D_Treatment_And_Sterilization/LIB-CLIN-051_Gauze_B.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-CLIN-051.png
+    prefab: {fileID: 742642565408655459, guid: 7a525c1706d9453488998d3a9b143328, type: 3}
+    mountType: 3
+    defaultLayer: 1
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.214, y: 0.06201243, z: 0.1114683}
+    triangleCount: 2568
+    roomTypes:
+    - Ward
+    - InjectionRoom
+    researchRefs:
+    - R105
+    - R108
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "DEC-WORLD-15 \xB7 Cycles atlas 2K"
+  - libId: LIB-CLIN-052
+    categoryCode: LIB-CLIN
+    categoryFolder: 02_Clinical_Equipment
+    subFamilyCode: 02D
+    subFamilyFolder: 02D_Treatment_And_Sterilization
+    subFamilyViName: "Ti\xEAm truy\u1EC1n, Th\u1EE7 thu\u1EADt & Ti\u1EC7t khu\u1EA9n"
+    viName: "B\u0103ng g\u1EA1c \xB7 R"
+    enName: Gauze R
+    era: 2012
+    sourceFbx: CTCC_REAL_DressingClinical
+    subPart: Gauze_R
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_DressingClinical.blend
+    generatorScript: tools/blender_assets/build_dressing.py
+    prefabPath: Assets/CTCC/Art/Library/02_Clinical_Equipment/02D_Treatment_And_Sterilization/LIB-CLIN-052_Gauze_R.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-CLIN-052.png
+    prefab: {fileID: 3121080554801806480, guid: 6151ab2d3523b09428785d5ff1698721, type: 3}
+    mountType: 3
+    defaultLayer: 2
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.214, y: 0.06201243, z: 0.1114683}
+    triangleCount: 2568
+    roomTypes:
+    - Ward
+    - InjectionRoom
+    researchRefs:
+    - R105
+    - R108
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "DEC-WORLD-15 \xB7 Cycles atlas 2K"
+  - libId: LIB-CLIN-053
+    categoryCode: LIB-CLIN
+    categoryFolder: 02_Clinical_Equipment
+    subFamilyCode: 02D
+    subFamilyFolder: 02D_Treatment_And_Sterilization
+    subFamilyViName: "Ti\xEAm truy\u1EC1n, Th\u1EE7 thu\u1EADt & Ti\u1EC7t khu\u1EA9n"
+    viName: "B\xF4 d\u1EB9t inox \xB7 B"
+    enName: Bedpan B
+    era: 2005
+    sourceFbx: CTCC_REAL_DressingClinical
+    subPart: Bedpan_B
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_DressingClinical.blend
+    generatorScript: tools/blender_assets/build_dressing.py
+    prefabPath: Assets/CTCC/Art/Library/02_Clinical_Equipment/02D_Treatment_And_Sterilization/LIB-CLIN-053_Bedpan_B.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-CLIN-053.png
+    prefab: {fileID: 4271897985745142737, guid: b63698adf683110488a284f77bcda0a9, type: 3}
+    mountType: 0
+    defaultLayer: 1
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.365, y: 0.09050002, z: 0.25946337}
+    triangleCount: 2936
+    roomTypes:
+    - Ward
+    - InjectionRoom
+    researchRefs:
+    - R105
+    - R108
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "DEC-WORLD-15 \xB7 Cycles atlas 2K"
+  - libId: LIB-CLIN-054
+    categoryCode: LIB-CLIN
+    categoryFolder: 02_Clinical_Equipment
+    subFamilyCode: 02D
+    subFamilyFolder: 02D_Treatment_And_Sterilization
+    subFamilyViName: "Ti\xEAm truy\u1EC1n, Th\u1EE7 thu\u1EADt & Ti\u1EC7t khu\u1EA9n"
+    viName: "B\xF4 d\u1EB9t inox \xB7 R"
+    enName: Bedpan R
+    era: 2012
+    sourceFbx: CTCC_REAL_DressingClinical
+    subPart: Bedpan_R
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_DressingClinical.blend
+    generatorScript: tools/blender_assets/build_dressing.py
+    prefabPath: Assets/CTCC/Art/Library/02_Clinical_Equipment/02D_Treatment_And_Sterilization/LIB-CLIN-054_Bedpan_R.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-CLIN-054.png
+    prefab: {fileID: 7818617544012508523, guid: 466f48b6a026e814c9478134234abfe9, type: 3}
+    mountType: 0
+    defaultLayer: 2
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.365, y: 0.09050002, z: 0.25946337}
+    triangleCount: 3320
+    roomTypes:
+    - Ward
+    - InjectionRoom
+    researchRefs:
+    - R105
+    - R108
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "DEC-WORLD-15 \xB7 Cycles atlas 2K"
+  - libId: LIB-CLIN-055
+    categoryCode: LIB-CLIN
+    categoryFolder: 02_Clinical_Equipment
+    subFamilyCode: 02D
+    subFamilyFolder: 02D_Treatment_And_Sterilization
+    subFamilyViName: "Ti\xEAm truy\u1EC1n, Th\u1EE7 thu\u1EADt & Ti\u1EC7t khu\u1EA9n"
+    viName: "B\xF4 v\u1ECBt \xB7 B"
+    enName: Urinal B
+    era: 2005
+    sourceFbx: CTCC_REAL_DressingClinical
+    subPart: Urinal_B
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_DressingClinical.blend
+    generatorScript: tools/blender_assets/build_dressing.py
+    prefabPath: Assets/CTCC/Art/Library/02_Clinical_Equipment/02D_Treatment_And_Sterilization/LIB-CLIN-055_Urinal_B.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-CLIN-055.png
+    prefab: {fileID: 4106635151423196682, guid: d075f5eba1e8a8940a5008f3586e811e, type: 3}
+    mountType: 0
+    defaultLayer: 1
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.2915355, y: 0.179, z: 0.1339722}
+    triangleCount: 2580
+    roomTypes:
+    - Ward
+    - InjectionRoom
+    researchRefs:
+    - R105
+    - R108
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "DEC-WORLD-15 \xB7 Cycles atlas 2K"
+  - libId: LIB-CLIN-056
+    categoryCode: LIB-CLIN
+    categoryFolder: 02_Clinical_Equipment
+    subFamilyCode: 02D
+    subFamilyFolder: 02D_Treatment_And_Sterilization
+    subFamilyViName: "Ti\xEAm truy\u1EC1n, Th\u1EE7 thu\u1EADt & Ti\u1EC7t khu\u1EA9n"
+    viName: "B\xF4 v\u1ECBt \xB7 R"
+    enName: Urinal R
+    era: 2012
+    sourceFbx: CTCC_REAL_DressingClinical
+    subPart: Urinal_R
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_DressingClinical.blend
+    generatorScript: tools/blender_assets/build_dressing.py
+    prefabPath: Assets/CTCC/Art/Library/02_Clinical_Equipment/02D_Treatment_And_Sterilization/LIB-CLIN-056_Urinal_R.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-CLIN-056.png
+    prefab: {fileID: 8165286473102063553, guid: 0d4941fb9928c2d4e8fc404877f4d3e0, type: 3}
+    mountType: 0
+    defaultLayer: 2
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.2915355, y: 0.179, z: 0.1339722}
+    triangleCount: 2580
+    roomTypes:
+    - Ward
+    - InjectionRoom
+    researchRefs:
+    - R105
+    - R108
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "DEC-WORLD-15 \xB7 Cycles atlas 2K"
   - libId: LIB-HYGN-001
     categoryCode: LIB-HYGN
     categoryFolder: 03_Hygiene_Sanitation
@@ -2147,8 +3140,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 1.24, y: 0.472, z: 0.34300002}
-    triangleCount: 1844
+    measuredSizeMeters: {x: 1.24, y: 0.476, z: 0.35300002}
+    triangleCount: 6516
     roomTypes:
     - Corridor
     - ER_Trauma
@@ -2182,7 +3175,7 @@ MonoBehaviour:
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
     measuredSizeMeters: {x: 1.167, y: 1.7400001, z: 0.4570002}
-    triangleCount: 21923
+    triangleCount: 14959
     roomTypes:
     - Ward
     researchRefs:
@@ -2209,8 +3202,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.12070634, y: 0.14, z: 0.28}
-    triangleCount: 732
+    measuredSizeMeters: {x: 0.127, y: 0.148, z: 0.319}
+    triangleCount: 3036
     roomTypes:
     - Corridor
     - Ward
@@ -2270,8 +3263,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.186, y: 0.13492766, z: 0.145}
-    triangleCount: 748
+    measuredSizeMeters: {x: 0.19698282, y: 0.13399999, z: 0.14899999}
+    triangleCount: 2332
     roomTypes:
     - WC
     researchRefs:
@@ -2298,8 +3291,8 @@ MonoBehaviour:
     defaultLayer: 1
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.12, y: 0.0950757, z: 0.1398201}
-    triangleCount: 252
+    measuredSizeMeters: {x: 0.123600006, y: 0.09379366, z: 0.16809261}
+    triangleCount: 1412
     roomTypes:
     - WC
     researchRefs:
@@ -2327,8 +3320,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.574, y: 0.14825433, z: 0.084}
-    triangleCount: 916
+    measuredSizeMeters: {x: 0.584, y: 0.14825433, z: 0.094}
+    triangleCount: 1420
     roomTypes:
     - WC
     researchRefs:
@@ -2455,8 +3448,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.41000003, y: 0.28999996, z: 0.7398891}
-    triangleCount: 956
+    measuredSizeMeters: {x: 0.41600004, y: 0.32310003, z: 0.7398891}
+    triangleCount: 4004
     roomTypes:
     - NurseStation
     - Laundry
@@ -2485,8 +3478,8 @@ MonoBehaviour:
     defaultLayer: 1
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.8637321, y: 1.3889688, z: 0.45000023}
-    triangleCount: 1246
+    measuredSizeMeters: {x: 0.8637321, y: 1.3889688, z: 0.4515002}
+    triangleCount: 4286
     roomTypes:
     - Reception
     - Corridor
@@ -2519,8 +3512,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: SolidBox
     recommendedClearanceM: 0.9
-    measuredSizeMeters: {x: 0.64, y: 1.7199999, z: 0.5600001}
-    triangleCount: 1186
+    measuredSizeMeters: {x: 0.66, y: 1.737, z: 0.58000016}
+    triangleCount: 2902
     roomTypes:
     - SluiceUtility
     researchRefs:
@@ -2551,8 +3544,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: SolidBox
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 1.078253, y: 1.2399999, z: 0.41000015}
-    triangleCount: 1154
+    measuredSizeMeters: {x: 1.089, y: 1.2399999, z: 0.41000015}
+    triangleCount: 2786
     roomTypes:
     - SluiceUtility
     researchRefs:
@@ -2581,8 +3574,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.5, y: 0.38, z: 0.15500003}
-    triangleCount: 654
+    measuredSizeMeters: {x: 0.512, y: 0.392, z: 0.16700003}
+    triangleCount: 1986
     roomTypes:
     - Corridor
     - Ward
@@ -2617,8 +3610,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.76, y: 1.9999999, z: 0.43700022}
-    triangleCount: 1226
+    measuredSizeMeters: {x: 0.76, y: 2.0199997, z: 0.46331063}
+    triangleCount: 7674
     roomTypes:
     - SluiceUtility
     - WC
@@ -2662,6 +3655,638 @@ MonoBehaviour:
     notes: "B\xECnh l\u1ECDc n\u01B0\u1EDBc 2 t\u1EA7ng tr\u1EAFng\u2013xanh k\xE8m
       v\xF2i b\u1EA5m \u0111\u1EB7t tr\xEAn ch\xE2n s\u1EAFt/inox b\u1ED1n ch\xE2n
       \u0111\u1EB7c tr\u01B0ng n\u0103m 2005."
+  - libId: LIB-HYGN-021
+    categoryCode: LIB-HYGN
+    categoryFolder: 03_Hygiene_Sanitation
+    subFamilyCode: 03B
+    subFamilyFolder: 03B_Medical_Waste_And_Linen
+    subFamilyViName: "Ph\xE2n lo\u1EA1i r\xE1c y t\u1EBF & \u0110\u1ED3 v\u1EA3i
+      b\u1EA9n"
+    viName: "T\xFAi y t\u1EBF v\xE0ng \xB7 B"
+    enName: Yellow B
+    era: 2005
+    sourceFbx: CTCC_REAL_DressingWaste
+    subPart: Yellow_B
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_DressingWaste.blend
+    generatorScript: tools/blender_assets/build_dressing.py
+    prefabPath: Assets/CTCC/Art/Library/03_Hygiene_Sanitation/03B_Medical_Waste_And_Linen/LIB-HYGN-021_Yellow_B.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-HYGN-021.png
+    prefab: {fileID: 6497070657654523565, guid: ef0aa41cb440baa4db6de5e0fc45a914, type: 3}
+    mountType: 0
+    defaultLayer: 1
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.38465732, y: 0.4213178, z: 0.31855154}
+    triangleCount: 1808
+    roomTypes:
+    - Reception
+    - Corridor
+    - Ward
+    researchRefs:
+    - R105
+    - R108
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "DEC-WORLD-15 \xB7 Cycles atlas 2K"
+  - libId: LIB-HYGN-022
+    categoryCode: LIB-HYGN
+    categoryFolder: 03_Hygiene_Sanitation
+    subFamilyCode: 03B
+    subFamilyFolder: 03B_Medical_Waste_And_Linen
+    subFamilyViName: "Ph\xE2n lo\u1EA1i r\xE1c y t\u1EBF & \u0110\u1ED3 v\u1EA3i
+      b\u1EA9n"
+    viName: "T\xFAi y t\u1EBF v\xE0ng \xB7 R"
+    enName: Yellow R
+    era: 2012
+    sourceFbx: CTCC_REAL_DressingWaste
+    subPart: Yellow_R
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_DressingWaste.blend
+    generatorScript: tools/blender_assets/build_dressing.py
+    prefabPath: Assets/CTCC/Art/Library/03_Hygiene_Sanitation/03B_Medical_Waste_And_Linen/LIB-HYGN-022_Yellow_R.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-HYGN-022.png
+    prefab: {fileID: 9167964492970488115, guid: 92af4153d8785c64f83e5f2c3aed9d5a, type: 3}
+    mountType: 0
+    defaultLayer: 2
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.41632, y: 0.44614288, z: 0.31855154}
+    triangleCount: 2732
+    roomTypes:
+    - Reception
+    - Corridor
+    - Ward
+    researchRefs:
+    - R105
+    - R108
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "DEC-WORLD-15 \xB7 Cycles atlas 2K"
+  - libId: LIB-HYGN-023
+    categoryCode: LIB-HYGN
+    categoryFolder: 03_Hygiene_Sanitation
+    subFamilyCode: 03B
+    subFamilyFolder: 03B_Medical_Waste_And_Linen
+    subFamilyViName: "Ph\xE2n lo\u1EA1i r\xE1c y t\u1EBF & \u0110\u1ED3 v\u1EA3i
+      b\u1EA9n"
+    viName: "T\xFAi r\xE1c \u0111en \xB7 B"
+    enName: Black B
+    era: 2005
+    sourceFbx: CTCC_REAL_DressingWaste
+    subPart: Black_B
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_DressingWaste.blend
+    generatorScript: tools/blender_assets/build_dressing.py
+    prefabPath: Assets/CTCC/Art/Library/03_Hygiene_Sanitation/03B_Medical_Waste_And_Linen/LIB-HYGN-023_Black_B.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-HYGN-023.png
+    prefab: {fileID: 9127029566179049961, guid: 6917be5efb1016e4cbe4a9f6cdbe4991, type: 3}
+    mountType: 0
+    defaultLayer: 1
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.38465732, y: 0.4213178, z: 0.31855154}
+    triangleCount: 1808
+    roomTypes:
+    - Reception
+    - Corridor
+    - Ward
+    researchRefs:
+    - R105
+    - R108
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "DEC-WORLD-15 \xB7 Cycles atlas 2K"
+  - libId: LIB-HYGN-024
+    categoryCode: LIB-HYGN
+    categoryFolder: 03_Hygiene_Sanitation
+    subFamilyCode: 03B
+    subFamilyFolder: 03B_Medical_Waste_And_Linen
+    subFamilyViName: "Ph\xE2n lo\u1EA1i r\xE1c y t\u1EBF & \u0110\u1ED3 v\u1EA3i
+      b\u1EA9n"
+    viName: "T\xFAi r\xE1c \u0111en \xB7 R"
+    enName: Black R
+    era: 2012
+    sourceFbx: CTCC_REAL_DressingWaste
+    subPart: Black_R
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_DressingWaste.blend
+    generatorScript: tools/blender_assets/build_dressing.py
+    prefabPath: Assets/CTCC/Art/Library/03_Hygiene_Sanitation/03B_Medical_Waste_And_Linen/LIB-HYGN-024_Black_R.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-HYGN-024.png
+    prefab: {fileID: 6750464393675434928, guid: a9f0a2ec0c11a7f47aa823c67c52dcc5, type: 3}
+    mountType: 0
+    defaultLayer: 2
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.41632, y: 0.44614288, z: 0.31855154}
+    triangleCount: 2732
+    roomTypes:
+    - Reception
+    - Corridor
+    - Ward
+    researchRefs:
+    - R105
+    - R108
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "DEC-WORLD-15 \xB7 Cycles atlas 2K"
+  - libId: LIB-HYGN-025
+    categoryCode: LIB-HYGN
+    categoryFolder: 03_Hygiene_Sanitation
+    subFamilyCode: 03B
+    subFamilyFolder: 03B_Medical_Waste_And_Linen
+    subFamilyViName: "Ph\xE2n lo\u1EA1i r\xE1c y t\u1EBF & \u0110\u1ED3 v\u1EA3i
+      b\u1EA9n"
+    viName: "Th\xF9ng h\u1ED3 s\u01A1 \xB7 B"
+    enName: Carton B
+    era: 2005
+    sourceFbx: CTCC_REAL_DressingWaste
+    subPart: Carton_B
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_DressingWaste.blend
+    generatorScript: tools/blender_assets/build_dressing.py
+    prefabPath: Assets/CTCC/Art/Library/03_Hygiene_Sanitation/03B_Medical_Waste_And_Linen/LIB-HYGN-025_Carton_B.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-HYGN-025.png
+    prefab: {fileID: 5905205380027627095, guid: 9d5dfef68fbab004da516d288393d062, type: 3}
+    mountType: 0
+    defaultLayer: 1
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.443, y: 0.308, z: 0.3255}
+    triangleCount: 1336
+    roomTypes:
+    - Reception
+    - Corridor
+    - Ward
+    researchRefs:
+    - R105
+    - R108
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "DEC-WORLD-15 \xB7 Cycles atlas 2K"
+  - libId: LIB-HYGN-026
+    categoryCode: LIB-HYGN
+    categoryFolder: 03_Hygiene_Sanitation
+    subFamilyCode: 03B
+    subFamilyFolder: 03B_Medical_Waste_And_Linen
+    subFamilyViName: "Ph\xE2n lo\u1EA1i r\xE1c y t\u1EBF & \u0110\u1ED3 v\u1EA3i
+      b\u1EA9n"
+    viName: "Th\xF9ng h\u1ED3 s\u01A1 \xB7 R"
+    enName: Carton R
+    era: 2012
+    sourceFbx: CTCC_REAL_DressingWaste
+    subPart: Carton_R
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_DressingWaste.blend
+    generatorScript: tools/blender_assets/build_dressing.py
+    prefabPath: Assets/CTCC/Art/Library/03_Hygiene_Sanitation/03B_Medical_Waste_And_Linen/LIB-HYGN-026_Carton_R.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-HYGN-026.png
+    prefab: {fileID: 7592622094801095198, guid: c8ba0990503d46843a1cfb655a61d033, type: 3}
+    mountType: 0
+    defaultLayer: 2
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.43699998, y: 0.4394858, z: 0.5085109}
+    triangleCount: 2088
+    roomTypes:
+    - Reception
+    - Corridor
+    - Ward
+    researchRefs:
+    - R105
+    - R108
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "DEC-WORLD-15 \xB7 Cycles atlas 2K"
+  - libId: LIB-HYGN-027
+    categoryCode: LIB-HYGN
+    categoryFolder: 03_Hygiene_Sanitation
+    subFamilyCode: 03B
+    subFamilyFolder: 03B_Medical_Waste_And_Linen
+    subFamilyViName: "Ph\xE2n lo\u1EA1i r\xE1c y t\u1EBF & \u0110\u1ED3 v\u1EA3i
+      b\u1EA9n"
+    viName: "Xe inox \xB7 B"
+    enName: Cart B
+    era: 2005
+    sourceFbx: CTCC_REAL_DressingWaste
+    subPart: Cart_B
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_DressingWaste.blend
+    generatorScript: tools/blender_assets/build_dressing.py
+    prefabPath: Assets/CTCC/Art/Library/03_Hygiene_Sanitation/03B_Medical_Waste_And_Linen/LIB-HYGN-027_Cart_B.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-HYGN-027.png
+    prefab: {fileID: 318872154713651663, guid: 864cd694bdceafb468f56171fdcb15a6, type: 3}
+    mountType: 0
+    defaultLayer: 1
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.69, y: 0.9575292, z: 0.2954373}
+    triangleCount: 4528
+    roomTypes:
+    - Reception
+    - Corridor
+    - Ward
+    researchRefs:
+    - R105
+    - R108
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "DEC-WORLD-15 \xB7 Cycles atlas 2K"
+  - libId: LIB-HYGN-028
+    categoryCode: LIB-HYGN
+    categoryFolder: 03_Hygiene_Sanitation
+    subFamilyCode: 03B
+    subFamilyFolder: 03B_Medical_Waste_And_Linen
+    subFamilyViName: "Ph\xE2n lo\u1EA1i r\xE1c y t\u1EBF & \u0110\u1ED3 v\u1EA3i
+      b\u1EA9n"
+    viName: "Xe inox \xB7 R"
+    enName: Cart R
+    era: 2012
+    sourceFbx: CTCC_REAL_DressingWaste
+    subPart: Cart_R
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_DressingWaste.blend
+    generatorScript: tools/blender_assets/build_dressing.py
+    prefabPath: Assets/CTCC/Art/Library/03_Hygiene_Sanitation/03B_Medical_Waste_And_Linen/LIB-HYGN-028_Cart_R.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-HYGN-028.png
+    prefab: {fileID: 7911369723681534875, guid: dc37ef5f6fa6c2741a2391e115121232, type: 3}
+    mountType: 0
+    defaultLayer: 2
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.73021686, y: 0.9575292, z: 0.33546832}
+    triangleCount: 4744
+    roomTypes:
+    - Reception
+    - Corridor
+    - Ward
+    researchRefs:
+    - R105
+    - R108
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "DEC-WORLD-15 \xB7 Cycles atlas 2K"
+  - libId: LIB-HYGN-029
+    categoryCode: LIB-HYGN
+    categoryFolder: 03_Hygiene_Sanitation
+    subFamilyCode: 03B
+    subFamilyFolder: 03B_Medical_Waste_And_Linen
+    subFamilyViName: "Ph\xE2n lo\u1EA1i r\xE1c y t\u1EBF & \u0110\u1ED3 v\u1EA3i
+      b\u1EA9n"
+    viName: "Gi\u1EA5y v\u1EE5n v\xE0 v\u1EEFa \xB7 B"
+    enName: Debris B
+    era: 2005
+    sourceFbx: CTCC_REAL_DressingWaste
+    subPart: Debris_B
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_DressingWaste.blend
+    generatorScript: tools/blender_assets/build_dressing.py
+    prefabPath: Assets/CTCC/Art/Library/03_Hygiene_Sanitation/03B_Medical_Waste_And_Linen/LIB-HYGN-029_Debris_B.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-HYGN-029.png
+    prefab: {fileID: 7862556347944120830, guid: 51b83ad7dd135914995855df23835eba, type: 3}
+    mountType: 0
+    defaultLayer: 1
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.6263337, y: 0.038479418, z: 0.2599009}
+    triangleCount: 3060
+    roomTypes:
+    - Reception
+    - Corridor
+    - Ward
+    researchRefs:
+    - R105
+    - R108
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "DEC-WORLD-15 \xB7 Cycles atlas 2K"
+  - libId: LIB-HYGN-030
+    categoryCode: LIB-HYGN
+    categoryFolder: 03_Hygiene_Sanitation
+    subFamilyCode: 03B
+    subFamilyFolder: 03B_Medical_Waste_And_Linen
+    subFamilyViName: "Ph\xE2n lo\u1EA1i r\xE1c y t\u1EBF & \u0110\u1ED3 v\u1EA3i
+      b\u1EA9n"
+    viName: "Gi\u1EA5y v\u1EE5n v\xE0 v\u1EEFa \xB7 R"
+    enName: Debris R
+    era: 2012
+    sourceFbx: CTCC_REAL_DressingWaste
+    subPart: Debris_R
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_DressingWaste.blend
+    generatorScript: tools/blender_assets/build_dressing.py
+    prefabPath: Assets/CTCC/Art/Library/03_Hygiene_Sanitation/03B_Medical_Waste_And_Linen/LIB-HYGN-030_Debris_R.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-HYGN-030.png
+    prefab: {fileID: 7994829451217935082, guid: 6ac4b0334d7f8794ca97ad670f0b6a75, type: 3}
+    mountType: 0
+    defaultLayer: 2
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.6263337, y: 0.038479418, z: 0.2599009}
+    triangleCount: 3060
+    roomTypes:
+    - Reception
+    - Corridor
+    - Ward
+    researchRefs:
+    - R105
+    - R108
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "DEC-WORLD-15 \xB7 Cycles atlas 2K"
+  - libId: LIB-HYGN-031
+    categoryCode: LIB-HYGN
+    categoryFolder: 03_Hygiene_Sanitation
+    subFamilyCode: 03B
+    subFamilyFolder: 03B_Medical_Waste_And_Linen
+    subFamilyViName: "Ph\xE2n lo\u1EA1i r\xE1c y t\u1EBF & \u0110\u1ED3 v\u1EA3i
+      b\u1EA9n"
+    viName: "C\u1ED1c gi\u1EA5y \xB7 B"
+    enName: Cups B
+    era: 2005
+    sourceFbx: CTCC_REAL_DressingWaste
+    subPart: Cups_B
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_DressingWaste.blend
+    generatorScript: tools/blender_assets/build_dressing.py
+    prefabPath: Assets/CTCC/Art/Library/03_Hygiene_Sanitation/03B_Medical_Waste_And_Linen/LIB-HYGN-031_Cups_B.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-HYGN-031.png
+    prefab: {fileID: 3461895718917377756, guid: 8a2465463fa0e0f4bb0c47df00b4716a, type: 3}
+    mountType: 3
+    defaultLayer: 1
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.084800005, y: 0.149, z: 0.07680001}
+    triangleCount: 2220
+    roomTypes:
+    - Reception
+    - Corridor
+    - Ward
+    researchRefs:
+    - R105
+    - R108
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "DEC-WORLD-15 \xB7 Cycles atlas 2K"
+  - libId: LIB-HYGN-032
+    categoryCode: LIB-HYGN
+    categoryFolder: 03_Hygiene_Sanitation
+    subFamilyCode: 03B
+    subFamilyFolder: 03B_Medical_Waste_And_Linen
+    subFamilyViName: "Ph\xE2n lo\u1EA1i r\xE1c y t\u1EBF & \u0110\u1ED3 v\u1EA3i
+      b\u1EA9n"
+    viName: "C\u1ED1c gi\u1EA5y \xB7 R"
+    enName: Cups R
+    era: 2012
+    sourceFbx: CTCC_REAL_DressingWaste
+    subPart: Cups_R
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_DressingWaste.blend
+    generatorScript: tools/blender_assets/build_dressing.py
+    prefabPath: Assets/CTCC/Art/Library/03_Hygiene_Sanitation/03B_Medical_Waste_And_Linen/LIB-HYGN-032_Cups_R.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-HYGN-032.png
+    prefab: {fileID: 8527175029037642981, guid: 31126aa5cb8d32f44bb38035b6c2c796, type: 3}
+    mountType: 3
+    defaultLayer: 2
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.17058733, y: 0.121000014, z: 0.13679005}
+    triangleCount: 2220
+    roomTypes:
+    - Reception
+    - Corridor
+    - Ward
+    researchRefs:
+    - R105
+    - R108
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "DEC-WORLD-15 \xB7 Cycles atlas 2K"
+  - libId: LIB-HYGN-033
+    categoryCode: LIB-HYGN
+    categoryFolder: 03_Hygiene_Sanitation
+    subFamilyCode: 03C
+    subFamilyFolder: 03C_Ward_WC_Water_And_Cleaning
+    subFamilyViName: "WC b\u1EC7nh nh\xE2n, N\u01B0\u1EDBc u\u1ED1ng & V\u1EC7 sinh"
+    viName: "Tr\u1EA7y s\u01A1n \xB7 B"
+    enName: Scratch B
+    era: 2005
+    sourceFbx: CTCC_REAL_DressingWet
+    subPart: Scratch_B
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_DressingWet.blend
+    generatorScript: tools/blender_assets/build_dressing.py
+    prefabPath: Assets/CTCC/Art/Library/03_Hygiene_Sanitation/03C_Ward_WC_Water_And_Cleaning/LIB-HYGN-033_Scratch_B.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-HYGN-033.png
+    prefab: {fileID: 5738119279886518696, guid: fe7c60a09b5da814c990b7207c2387b0, type: 3}
+    mountType: 1
+    defaultLayer: 1
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.78, y: 0.008968414, z: 0.7799999}
+    triangleCount: 1344
+    roomTypes:
+    - Reception
+    - Corridor
+    - Ward
+    researchRefs:
+    - R105
+    - R108
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "DEC-WORLD-15 \xB7 URP DecalProjector / preview"
+  - libId: LIB-HYGN-034
+    categoryCode: LIB-HYGN
+    categoryFolder: 03_Hygiene_Sanitation
+    subFamilyCode: 03C
+    subFamilyFolder: 03C_Ward_WC_Water_And_Cleaning
+    subFamilyViName: "WC b\u1EC7nh nh\xE2n, N\u01B0\u1EDBc u\u1ED1ng & V\u1EC7 sinh"
+    viName: "Tr\u1EA7y s\u01A1n \xB7 R"
+    enName: Scratch R
+    era: 2012
+    sourceFbx: CTCC_REAL_DressingWet
+    subPart: Scratch_R
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_DressingWet.blend
+    generatorScript: tools/blender_assets/build_dressing.py
+    prefabPath: Assets/CTCC/Art/Library/03_Hygiene_Sanitation/03C_Ward_WC_Water_And_Cleaning/LIB-HYGN-034_Scratch_R.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-HYGN-034.png
+    prefab: {fileID: 3074830505416967272, guid: 2895995a8842eed4691a93c4bd95ca71, type: 3}
+    mountType: 1
+    defaultLayer: 2
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.78, y: 0.008968414, z: 0.7799999}
+    triangleCount: 1344
+    roomTypes:
+    - Reception
+    - Corridor
+    - Ward
+    researchRefs:
+    - R105
+    - R108
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "DEC-WORLD-15 \xB7 URP DecalProjector / preview"
+  - libId: LIB-HYGN-035
+    categoryCode: LIB-HYGN
+    categoryFolder: 03_Hygiene_Sanitation
+    subFamilyCode: 03C
+    subFamilyFolder: 03C_Ward_WC_Water_And_Cleaning
+    subFamilyViName: "WC b\u1EC7nh nh\xE2n, N\u01B0\u1EDBc u\u1ED1ng & V\u1EC7 sinh"
+    viName: "V\u1EC7t d\u1ECBch \xB7 B"
+    enName: Stain B
+    era: 2005
+    sourceFbx: CTCC_REAL_DressingWet
+    subPart: Stain_B
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_DressingWet.blend
+    generatorScript: tools/blender_assets/build_dressing.py
+    prefabPath: Assets/CTCC/Art/Library/03_Hygiene_Sanitation/03C_Ward_WC_Water_And_Cleaning/LIB-HYGN-035_Stain_B.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-HYGN-035.png
+    prefab: {fileID: 8040212490058256025, guid: 3a9d0a509d37b2840a8d04a7435d836e, type: 3}
+    mountType: 0
+    defaultLayer: 1
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.78, y: 0.008968414, z: 0.7799999}
+    triangleCount: 1344
+    roomTypes:
+    - Reception
+    - Corridor
+    - Ward
+    researchRefs:
+    - R105
+    - R108
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "DEC-WORLD-15 \xB7 URP DecalProjector / preview"
+  - libId: LIB-HYGN-036
+    categoryCode: LIB-HYGN
+    categoryFolder: 03_Hygiene_Sanitation
+    subFamilyCode: 03C
+    subFamilyFolder: 03C_Ward_WC_Water_And_Cleaning
+    subFamilyViName: "WC b\u1EC7nh nh\xE2n, N\u01B0\u1EDBc u\u1ED1ng & V\u1EC7 sinh"
+    viName: "V\u1EC7t d\u1ECBch \xB7 R"
+    enName: Stain R
+    era: 2012
+    sourceFbx: CTCC_REAL_DressingWet
+    subPart: Stain_R
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_DressingWet.blend
+    generatorScript: tools/blender_assets/build_dressing.py
+    prefabPath: Assets/CTCC/Art/Library/03_Hygiene_Sanitation/03C_Ward_WC_Water_And_Cleaning/LIB-HYGN-036_Stain_R.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-HYGN-036.png
+    prefab: {fileID: 7083059123992489278, guid: c76e2f2fb6611ac4181ae079aed3de1c, type: 3}
+    mountType: 0
+    defaultLayer: 2
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.78, y: 0.008968414, z: 0.7799999}
+    triangleCount: 1344
+    roomTypes:
+    - Reception
+    - Corridor
+    - Ward
+    researchRefs:
+    - R105
+    - R108
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "DEC-WORLD-15 \xB7 URP DecalProjector / preview"
+  - libId: LIB-HYGN-037
+    categoryCode: LIB-HYGN
+    categoryFolder: 03_Hygiene_Sanitation
+    subFamilyCode: 03C
+    subFamilyFolder: 03C_Ward_WC_Water_And_Cleaning
+    subFamilyViName: "WC b\u1EC7nh nh\xE2n, N\u01B0\u1EDBc u\u1ED1ng & V\u1EC7 sinh"
+    viName: "D\u1EA5u ch\xE2n \u1EA9m \xB7 B"
+    enName: Step B
+    era: 2005
+    sourceFbx: CTCC_REAL_DressingWet
+    subPart: Step_B
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_DressingWet.blend
+    generatorScript: tools/blender_assets/build_dressing.py
+    prefabPath: Assets/CTCC/Art/Library/03_Hygiene_Sanitation/03C_Ward_WC_Water_And_Cleaning/LIB-HYGN-037_Step_B.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-HYGN-037.png
+    prefab: {fileID: 6268916232376913875, guid: e5e66a0be5d48134fa879dce8548ae0c, type: 3}
+    mountType: 0
+    defaultLayer: 1
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.78, y: 0.008968414, z: 0.7799999}
+    triangleCount: 1344
+    roomTypes:
+    - Reception
+    - Corridor
+    - Ward
+    researchRefs:
+    - R105
+    - R108
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "DEC-WORLD-15 \xB7 URP DecalProjector / preview"
+  - libId: LIB-HYGN-038
+    categoryCode: LIB-HYGN
+    categoryFolder: 03_Hygiene_Sanitation
+    subFamilyCode: 03C
+    subFamilyFolder: 03C_Ward_WC_Water_And_Cleaning
+    subFamilyViName: "WC b\u1EC7nh nh\xE2n, N\u01B0\u1EDBc u\u1ED1ng & V\u1EC7 sinh"
+    viName: "D\u1EA5u ch\xE2n \u1EA9m \xB7 R"
+    enName: Step R
+    era: 2012
+    sourceFbx: CTCC_REAL_DressingWet
+    subPart: Step_R
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_DressingWet.blend
+    generatorScript: tools/blender_assets/build_dressing.py
+    prefabPath: Assets/CTCC/Art/Library/03_Hygiene_Sanitation/03C_Ward_WC_Water_And_Cleaning/LIB-HYGN-038_Step_R.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-HYGN-038.png
+    prefab: {fileID: 2025064956979979939, guid: 48e6777e2025a9a43b0410832ba4d7fe, type: 3}
+    mountType: 0
+    defaultLayer: 2
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.78, y: 0.008968414, z: 0.7799999}
+    triangleCount: 1344
+    roomTypes:
+    - Reception
+    - Corridor
+    - Ward
+    researchRefs:
+    - R105
+    - R108
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "DEC-WORLD-15 \xB7 URP DecalProjector / preview"
+  - libId: LIB-HYGN-039
+    categoryCode: LIB-HYGN
+    categoryFolder: 03_Hygiene_Sanitation
+    subFamilyCode: 03C
+    subFamilyFolder: 03C_Ward_WC_Water_And_Cleaning
+    subFamilyViName: "WC b\u1EC7nh nh\xE2n, N\u01B0\u1EDBc u\u1ED1ng & V\u1EC7 sinh"
+    viName: "N\u01B0\u1EDBc \u0111\u1ECDng \xB7 B"
+    enName: Puddle B
+    era: 2005
+    sourceFbx: CTCC_REAL_DressingWet
+    subPart: Puddle_B
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_DressingWet.blend
+    generatorScript: tools/blender_assets/build_dressing.py
+    prefabPath: Assets/CTCC/Art/Library/03_Hygiene_Sanitation/03C_Ward_WC_Water_And_Cleaning/LIB-HYGN-039_Puddle_B.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-HYGN-039.png
+    prefab: {fileID: 6986409410296174289, guid: 6e24e725d95b74e45995f5ea860d5d72, type: 3}
+    mountType: 0
+    defaultLayer: 1
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.78, y: 0.008968414, z: 0.7799999}
+    triangleCount: 1344
+    roomTypes:
+    - Reception
+    - Corridor
+    - Ward
+    researchRefs:
+    - R105
+    - R108
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "DEC-WORLD-15 \xB7 URP DecalProjector / preview"
+  - libId: LIB-HYGN-040
+    categoryCode: LIB-HYGN
+    categoryFolder: 03_Hygiene_Sanitation
+    subFamilyCode: 03C
+    subFamilyFolder: 03C_Ward_WC_Water_And_Cleaning
+    subFamilyViName: "WC b\u1EC7nh nh\xE2n, N\u01B0\u1EDBc u\u1ED1ng & V\u1EC7 sinh"
+    viName: "N\u01B0\u1EDBc \u0111\u1ECDng \xB7 R"
+    enName: Puddle R
+    era: 2012
+    sourceFbx: CTCC_REAL_DressingWet
+    subPart: Puddle_R
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_DressingWet.blend
+    generatorScript: tools/blender_assets/build_dressing.py
+    prefabPath: Assets/CTCC/Art/Library/03_Hygiene_Sanitation/03C_Ward_WC_Water_And_Cleaning/LIB-HYGN-040_Puddle_R.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-HYGN-040.png
+    prefab: {fileID: 5511318547721267411, guid: 6346c4229bb2c844cb0e3f1a8ed3c1b7, type: 3}
+    mountType: 0
+    defaultLayer: 2
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.78, y: 0.008968414, z: 0.7799999}
+    triangleCount: 1344
+    roomTypes:
+    - Reception
+    - Corridor
+    - Ward
+    researchRefs:
+    - R105
+    - R108
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "DEC-WORLD-15 \xB7 URP DecalProjector / preview"
   - libId: LIB-MEP-001
     categoryCode: LIB-MEP
     categoryFolder: 04_MEP_Signage_Safety
@@ -2683,8 +4308,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.94, y: 0.6975, z: 0.20600009}
-    triangleCount: 1096
+    measuredSizeMeters: {x: 0.955, y: 0.6975, z: 0.20900007}
+    triangleCount: 2536
     roomTypes:
     - Ward
     - ER_Trauma
@@ -2717,8 +4342,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 1.44, y: 0.18699999, z: 0.501}
-    triangleCount: 1212
+    measuredSizeMeters: {x: 1.456, y: 0.19100001, z: 0.75}
+    triangleCount: 6232
     roomTypes:
     - ER_Trauma
     - Surgery
@@ -2748,8 +4373,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.76340616, y: 0.785, z: 0.25500005}
-    triangleCount: 1306
+    measuredSizeMeters: {x: 0.79195, y: 1.3307499, z: 0.26476675}
+    triangleCount: 3974
     roomTypes:
     - Corridor
     - Reception
@@ -2816,8 +4441,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.94, y: 2.3799999, z: 0.61650026}
-    triangleCount: 1232
+    measuredSizeMeters: {x: 0.94159997, y: 2.3799999, z: 0.61650026}
+    triangleCount: 4876
     roomTypes:
     - B1_Tech
     - BoilerPlant
@@ -2845,8 +4470,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.145, y: 0.48, z: 1.9200001}
-    triangleCount: 844
+    measuredSizeMeters: {x: 0.16600001, y: 0.526375, z: 1.95}
+    triangleCount: 6594
     roomTypes:
     - Corridor
     - NurseStation
@@ -2903,8 +4528,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 1.0318315, y: 0.44183153, z: 0.24298052}
-    triangleCount: 1064
+    measuredSizeMeters: {x: 1.048, y: 0.48052323, z: 0.24298051}
+    triangleCount: 3156
     roomTypes:
     - Ward
     - Clinic
@@ -2939,8 +4564,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.89745176, y: 0.907, z: 0.4100001}
-    triangleCount: 1556
+    measuredSizeMeters: {x: 0.897856, y: 0.907, z: 0.4100001}
+    triangleCount: 3392
     roomTypes:
     - Courtyard
     researchRefs:
@@ -3005,7 +4630,7 @@ MonoBehaviour:
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
     measuredSizeMeters: {x: 1.147725, y: 0.531, z: 1.324027}
-    triangleCount: 2484
+    triangleCount: 6076
     roomTypes:
     - Ward
     - Reception
@@ -3065,8 +4690,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.48000002, y: 1.5199999, z: 0.44000015}
-    triangleCount: 844
+    measuredSizeMeters: {x: 0.49198887, y: 1.5259943, z: 0.45600015}
+    triangleCount: 5560
     roomTypes:
     - BriefingHall
     - Archive
@@ -3097,8 +4722,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.23, y: 0.14200002, z: 0.235}
-    triangleCount: 1328
+    measuredSizeMeters: {x: 0.244, y: 0.1482, z: 0.499}
+    triangleCount: 5068
     roomTypes:
     - B1_Tech
     - B1_Morgue
@@ -3182,7 +4807,7 @@ MonoBehaviour:
     sourceFbx: CTCC_ENV_WallOutlet
     subPart: 
     sourceBlend: ArtSource/Blender/LOC03/CTCC_ENV_WallOutlet.blend
-    generatorScript: tools/blender_assets/build_architecture.py
+    generatorScript: tools/blender_assets/loc03/build_ward_furniture_arch.py
     prefabPath: Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04A_Medical_Gas_And_Power/LIB-MEP-017_ENV_WallOutlet.prefab
     thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-MEP-017.png
     prefab: {fileID: 8132679643946879237, guid: ecf3bd99a3e1a0646a4e9c7a50753884, type: 3}
@@ -3190,8 +4815,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.154, y: 0.06017898, z: 0.124}
-    triangleCount: 820
+    measuredSizeMeters: {x: 0.156, y: 0.0685, z: 0.13499999}
+    triangleCount: 3756
     roomTypes:
     - Ward
     - NurseStation
@@ -3222,8 +4847,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.024349779, y: 0.44, z: 0.24}
-    triangleCount: 1200
+    measuredSizeMeters: {x: 0.07063269, y: 0.523, z: 0.28}
+    triangleCount: 2580
     roomTypes:
     - Corridor
     - NurseStation
@@ -3345,8 +4970,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.49, y: 0.62999994, z: 0.028000074}
-    triangleCount: 218
+    measuredSizeMeters: {x: 0.518, y: 0.65799993, z: 0.048319075}
+    triangleCount: 2054
     roomTypes:
     - Ward
     - Clinic
@@ -3381,8 +5006,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.51, y: 0.66999996, z: 0.02800008}
-    triangleCount: 218
+    measuredSizeMeters: {x: 0.538, y: 0.69799995, z: 0.04831908}
+    triangleCount: 2054
     roomTypes:
     - Clinic
     researchRefs:
@@ -3410,8 +5035,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.81, y: 0.60999995, z: 0.028000072}
-    triangleCount: 218
+    measuredSizeMeters: {x: 0.838, y: 0.63799995, z: 0.04831907}
+    triangleCount: 2054
     roomTypes:
     - ER_Trauma
     - Surgery
@@ -3444,8 +5069,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.57, y: 0.72999996, z: 0.028000087}
-    triangleCount: 218
+    measuredSizeMeters: {x: 0.598, y: 0.75799996, z: 0.048319086}
+    triangleCount: 2054
     roomTypes:
     - Ward
     - Corridor
@@ -3476,8 +5101,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.53, y: 0.5299999, z: 0.028000062}
-    triangleCount: 218
+    measuredSizeMeters: {x: 0.55799997, y: 0.5579999, z: 0.048319064}
+    triangleCount: 2054
     roomTypes:
     - XRay
     - Darkroom
@@ -3506,8 +5131,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.69, y: 0.5299999, z: 0.028000062}
-    triangleCount: 218
+    measuredSizeMeters: {x: 0.718, y: 0.5579999, z: 0.048319064}
+    triangleCount: 2054
     roomTypes:
     - DirectorOffice
     - BriefingHall
@@ -3537,8 +5162,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.056, y: 1.08, z: 0.78}
-    triangleCount: 686
+    measuredSizeMeters: {x: 0.09235, y: 1.12795, z: 0.894}
+    triangleCount: 2790
     roomTypes:
     - Corridor
     - Reception
@@ -3559,7 +5184,7 @@ MonoBehaviour:
     sourceFbx: CTCC_HALL_BladeSign
     subPart: 
     sourceBlend: ArtSource/Blender/HALL_STAFF/CTCC_HALL_BladeSign.blend
-    generatorScript: tools/blender_assets/hall_staff/build_all.py
+    generatorScript: tools/blender_assets/hall_staff/build_hall_doors_mep.py
     prefabPath: Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04D_Signage_Posters_And_Clocks/LIB-MEP-029_HALL_BladeSign.prefab
     thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-MEP-029.png
     prefab: {fileID: 3145131490564223163, guid: d609f1eec6d1d6e47916024ad9cf5483, type: 3}
@@ -3567,8 +5192,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.98, y: 0.056, z: 0.804}
-    triangleCount: 304
+    measuredSizeMeters: {x: 1.006, y: 0.15, z: 0.8203897}
+    triangleCount: 2552
     roomTypes:
     - Corridor
     - Reception
@@ -3596,8 +5221,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 1, y: 0.018000003, z: 0.38}
-    triangleCount: 252
+    measuredSizeMeters: {x: 1, y: 0.0265828, z: 0.38}
+    triangleCount: 3020
     roomTypes:
     - Corridor
     - Ward
@@ -3652,7 +5277,7 @@ MonoBehaviour:
     sourceFbx: CTCC_STAFF_BedStatusBoard
     subPart: 
     sourceBlend: ArtSource/Blender/HALL_STAFF/CTCC_STAFF_BedStatusBoard.blend
-    generatorScript: tools/blender_assets/hall_staff/build_all.py
+    generatorScript: tools/blender_assets/hall_staff/build_staff_kit.py
     prefabPath: Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04D_Signage_Posters_And_Clocks/LIB-MEP-032_STAFF_BedStatusBoard.prefab
     thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-MEP-032.png
     prefab: {fileID: 367309848272355351, guid: bbf424d981765e243a342155b1aae181, type: 3}
@@ -3660,8 +5285,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.08800001, y: 0.99, z: 0.74}
-    triangleCount: 830
+    measuredSizeMeters: {x: 0.093, y: 1.04, z: 0.811}
+    triangleCount: 4486
     roomTypes:
     - NurseStation
     - Ward
@@ -3690,8 +5315,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.14, y: 0.14, z: 0.09000001}
-    triangleCount: 792
+    measuredSizeMeters: {x: 0.152, y: 0.31599995, z: 0.10100002}
+    triangleCount: 2784
     roomTypes:
     - Corridor
     - Ward
@@ -3755,8 +5380,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.31317872, y: 0.30723843, z: 0.11890561}
-    triangleCount: 584
+    measuredSizeMeters: {x: 0.31994778, y: 0.32439795, z: 0.13700978}
+    triangleCount: 1812
     roomTypes:
     - Corridor
     - Reception
@@ -3790,8 +5415,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.47, y: 0.43383193, z: 0.37753028}
-    triangleCount: 788
+    measuredSizeMeters: {x: 0.476, y: 0.44240034, z: 0.38136303}
+    triangleCount: 1896
     roomTypes:
     - Corridor
     researchRefs:
@@ -3820,8 +5445,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.56, y: 1.4099998, z: 0.21000016}
-    triangleCount: 578
+    measuredSizeMeters: {x: 0.6, y: 1.4479998, z: 0.23313709}
+    triangleCount: 3518
     roomTypes:
     - Corridor
     - B1_Tech
@@ -3852,8 +5477,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 3.6, y: 0.24000002, z: 0.28}
-    triangleCount: 1022
+    measuredSizeMeters: {x: 3.624, y: 0.25800002, z: 0.294}
+    triangleCount: 3998
     roomTypes:
     - Corridor
     - B1_Tech
@@ -3884,8 +5509,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.36, y: 0.35999998, z: 0.10502642}
-    triangleCount: 916
+    measuredSizeMeters: {x: 0.392, y: 0.49, z: 0.12747242}
+    triangleCount: 1500
     roomTypes:
     - WC
     - SluiceUtility
@@ -3919,8 +5544,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.508, y: 0.6679999, z: 0.02800008}
-    triangleCount: 218
+    measuredSizeMeters: {x: 0.53999996, y: 0.7, z: 0.052982874}
+    triangleCount: 2106
     roomTypes:
     - InjectionRoom
     - NurseStation
@@ -3952,8 +5577,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.688, y: 0.52799994, z: 0.028000062}
-    triangleCount: 218
+    measuredSizeMeters: {x: 0.72, y: 0.5599999, z: 0.05298286}
+    triangleCount: 2106
     roomTypes:
     - Corridor
     - Reception
@@ -3983,8 +5608,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.508, y: 0.6679999, z: 0.02800008}
-    triangleCount: 218
+    measuredSizeMeters: {x: 0.53999996, y: 0.7, z: 0.052982874}
+    triangleCount: 2106
     roomTypes:
     - Corridor
     - Reception
@@ -4051,8 +5676,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.3625, y: 1.1324998, z: 0.102000125}
-    triangleCount: 1062
+    measuredSizeMeters: {x: 0.367, y: 1.1369998, z: 0.10500012}
+    triangleCount: 4170
     roomTypes:
     - Ward
     - Clinic
@@ -4086,8 +5711,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.31, y: 0.49999997, z: 0.044000056}
-    triangleCount: 218
+    measuredSizeMeters: {x: 0.322, y: 0.5523871, z: 0.059000064}
+    triangleCount: 2402
     roomTypes:
     - Reception
     - NurseStation
@@ -4123,8 +5748,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 2.75, y: 0.65999997, z: 0.059000075}
-    triangleCount: 542
+    measuredSizeMeters: {x: 2.766, y: 0.71999997, z: 0.06998288}
+    triangleCount: 2362
     roomTypes:
     - Reception
     - NurseStation
@@ -4157,8 +5782,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 2.6000001, y: 0.61999995, z: 0.05900007}
-    triangleCount: 542
+    measuredSizeMeters: {x: 2.6160002, y: 0.67999995, z: 0.06998287}
+    triangleCount: 2218
     roomTypes:
     - Reception
     - NurseStation
@@ -4190,8 +5815,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 1.02, y: 1.3399999, z: 0.05600016}
-    triangleCount: 542
+    measuredSizeMeters: {x: 1.036, y: 1.3999999, z: 0.066982955}
+    triangleCount: 1930
     roomTypes:
     - Reception
     - NurseStation
@@ -4223,8 +5848,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 1.6800001, y: 1.1199999, z: 0.056000132}
-    triangleCount: 542
+    measuredSizeMeters: {x: 1.696, y: 1.1799998, z: 0.06698293}
+    triangleCount: 2074
     roomTypes:
     - Reception
     - Clinic
@@ -4255,8 +5880,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 1.9000001, y: 0.7799999, z: 0.03400009}
-    triangleCount: 330
+    measuredSizeMeters: {x: 1.96, y: 0.792, z: 0.04731909}
+    triangleCount: 2322
     roomTypes:
     - Reception
     - Clinic
@@ -4268,6 +5893,254 @@ MonoBehaviour:
     notes: "3 khung \xE1p ph\xEDch xanh d\u01B0\u01A1ng \u0111\u1EB7c tr\u01B0ng:
       Ph\xF2ng S\u1ED1t xu\u1EA5t huy\u1EBFt, Ti\xEAm ch\u1EE7ng m\u1EDF r\u1ED9ng
       7 b\u1EC7nh, Gi\u1EDD th\u0103m & C\u1EA5m h\xFAt thu\u1ED1c."
+  - libId: LIB-MEP-051
+    categoryCode: LIB-MEP
+    categoryFolder: 04_MEP_Signage_Safety
+    subFamilyCode: 04A
+    subFamilyFolder: 04A_Medical_Gas_And_Power
+    subFamilyViName: "Kh\xED y t\u1EBF, \u0110i\u1EC7n ngu\u1ED3n & M\xE1ng c\xE1p"
+    viName: "D\xE2y \u0111i\u1EC7n tho\u1EA1i xo\u1EAFn \xB7 B"
+    enName: Coil B
+    era: 2005
+    sourceFbx: CTCC_REAL_DressingCable
+    subPart: Coil_B
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_DressingCable.blend
+    generatorScript: tools/blender_assets/build_dressing.py
+    prefabPath: Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04A_Medical_Gas_And_Power/LIB-MEP-051_Coil_B.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-MEP-051.png
+    prefab: {fileID: 5627496942812603619, guid: e8a727cebfdaadd4ba08630b4bafe694, type: 3}
+    mountType: 3
+    defaultLayer: 1
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.29, y: 0.03848748, z: 0.033279926}
+    triangleCount: 3136
+    roomTypes:
+    - Reception
+    - Ward
+    - Corridor
+    researchRefs:
+    - R105
+    - R108
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "DEC-WORLD-15 \xB7 Cycles atlas 2K"
+  - libId: LIB-MEP-052
+    categoryCode: LIB-MEP
+    categoryFolder: 04_MEP_Signage_Safety
+    subFamilyCode: 04A
+    subFamilyFolder: 04A_Medical_Gas_And_Power
+    subFamilyViName: "Kh\xED y t\u1EBF, \u0110i\u1EC7n ngu\u1ED3n & M\xE1ng c\xE1p"
+    viName: "D\xE2y \u0111i\u1EC7n tho\u1EA1i xo\u1EAFn \xB7 R"
+    enName: Coil R
+    era: 2012
+    sourceFbx: CTCC_REAL_DressingCable
+    subPart: Coil_R
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_DressingCable.blend
+    generatorScript: tools/blender_assets/build_dressing.py
+    prefabPath: Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04A_Medical_Gas_And_Power/LIB-MEP-052_Coil_R.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-MEP-052.png
+    prefab: {fileID: 7433533477882145055, guid: ee8566044a551ff4a975b53b03ca41b3, type: 3}
+    mountType: 3
+    defaultLayer: 2
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.29, y: 0.075506315, z: 0.033288352}
+    triangleCount: 3136
+    roomTypes:
+    - Reception
+    - Ward
+    - Corridor
+    researchRefs:
+    - R105
+    - R108
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "DEC-WORLD-15 \xB7 Cycles atlas 2K"
+  - libId: LIB-MEP-053
+    categoryCode: LIB-MEP
+    categoryFolder: 04_MEP_Signage_Safety
+    subFamilyCode: 04A
+    subFamilyFolder: 04A_Medical_Gas_And_Power
+    subFamilyViName: "Kh\xED y t\u1EBF, \u0110i\u1EC7n ngu\u1ED3n & M\xE1ng c\xE1p"
+    viName: "D\xE2y ngu\u1ED3n \xB7 B"
+    enName: Lead B
+    era: 2005
+    sourceFbx: CTCC_REAL_DressingCable
+    subPart: Lead_B
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_DressingCable.blend
+    generatorScript: tools/blender_assets/build_dressing.py
+    prefabPath: Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04A_Medical_Gas_And_Power/LIB-MEP-053_Lead_B.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-MEP-053.png
+    prefab: {fileID: 6698288107121851176, guid: 91b2d8cab9fc84a48967ea613e83bbad, type: 3}
+    mountType: 1
+    defaultLayer: 1
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.46859854, y: 1.0508221, z: 0.08767621}
+    triangleCount: 2456
+    roomTypes:
+    - Reception
+    - Ward
+    - Corridor
+    researchRefs:
+    - R105
+    - R108
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "DEC-WORLD-15 \xB7 Cycles atlas 2K"
+  - libId: LIB-MEP-054
+    categoryCode: LIB-MEP
+    categoryFolder: 04_MEP_Signage_Safety
+    subFamilyCode: 04A
+    subFamilyFolder: 04A_Medical_Gas_And_Power
+    subFamilyViName: "Kh\xED y t\u1EBF, \u0110i\u1EC7n ngu\u1ED3n & M\xE1ng c\xE1p"
+    viName: "D\xE2y ngu\u1ED3n \xB7 R"
+    enName: Lead R
+    era: 2012
+    sourceFbx: CTCC_REAL_DressingCable
+    subPart: Lead_R
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_DressingCable.blend
+    generatorScript: tools/blender_assets/build_dressing.py
+    prefabPath: Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04A_Medical_Gas_And_Power/LIB-MEP-054_Lead_R.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-MEP-054.png
+    prefab: {fileID: 8788856972812850016, guid: 38a0cb1e82ffdd24dafca2b089c12373, type: 3}
+    mountType: 1
+    defaultLayer: 2
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.46883604, y: 1.1073899, z: 0.08766205}
+    triangleCount: 2456
+    roomTypes:
+    - Reception
+    - Ward
+    - Corridor
+    researchRefs:
+    - R105
+    - R108
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "DEC-WORLD-15 \xB7 Cycles atlas 2K"
+  - libId: LIB-MEP-055
+    categoryCode: LIB-MEP
+    categoryFolder: 04_MEP_Signage_Safety
+    subFamilyCode: 04A
+    subFamilyFolder: 04A_Medical_Gas_And_Power
+    subFamilyViName: "Kh\xED y t\u1EBF, \u0110i\u1EC7n ngu\u1ED3n & M\xE1ng c\xE1p"
+    viName: "\u1ED4 chia \u0111i\u1EC7n \xB7 B"
+    enName: Strip B
+    era: 2005
+    sourceFbx: CTCC_REAL_DressingCable
+    subPart: Strip_B
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_DressingCable.blend
+    generatorScript: tools/blender_assets/build_dressing.py
+    prefabPath: Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04A_Medical_Gas_And_Power/LIB-MEP-055_Strip_B.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-MEP-055.png
+    prefab: {fileID: 6376361206233745323, guid: 32b3d97da6064e74b84d7fb2b57417ea, type: 3}
+    mountType: 0
+    defaultLayer: 1
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.3582269, y: 0.049400955, z: 0.09602583}
+    triangleCount: 2722
+    roomTypes:
+    - Reception
+    - Ward
+    - Corridor
+    researchRefs:
+    - R105
+    - R108
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "DEC-WORLD-15 \xB7 Cycles atlas 2K"
+  - libId: LIB-MEP-056
+    categoryCode: LIB-MEP
+    categoryFolder: 04_MEP_Signage_Safety
+    subFamilyCode: 04A
+    subFamilyFolder: 04A_Medical_Gas_And_Power
+    subFamilyViName: "Kh\xED y t\u1EBF, \u0110i\u1EC7n ngu\u1ED3n & M\xE1ng c\xE1p"
+    viName: "\u1ED4 chia \u0111i\u1EC7n \xB7 R"
+    enName: Strip R
+    era: 2012
+    sourceFbx: CTCC_REAL_DressingCable
+    subPart: Strip_R
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_DressingCable.blend
+    generatorScript: tools/blender_assets/build_dressing.py
+    prefabPath: Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04A_Medical_Gas_And_Power/LIB-MEP-056_Strip_R.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-MEP-056.png
+    prefab: {fileID: 7068602960304141110, guid: 0f2ebee6a94fc704489c503533a3afd2, type: 3}
+    mountType: 0
+    defaultLayer: 2
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.3582269, y: 0.049400955, z: 0.09602583}
+    triangleCount: 2722
+    roomTypes:
+    - Reception
+    - Ward
+    - Corridor
+    researchRefs:
+    - R105
+    - R108
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "DEC-WORLD-15 \xB7 Cycles atlas 2K"
+  - libId: LIB-MEP-057
+    categoryCode: LIB-MEP
+    categoryFolder: 04_MEP_Signage_Safety
+    subFamilyCode: 04A
+    subFamilyFolder: 04A_Medical_Gas_And_Power
+    subFamilyViName: "Kh\xED y t\u1EBF, \u0110i\u1EC7n ngu\u1ED3n & M\xE1ng c\xE1p"
+    viName: "M\xE1ng d\xE2y \u0111i\u1EC7n \xB7 B"
+    enName: Duct B
+    era: 2005
+    sourceFbx: CTCC_REAL_DressingCable
+    subPart: Duct_B
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_DressingCable.blend
+    generatorScript: tools/blender_assets/build_dressing.py
+    prefabPath: Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04A_Medical_Gas_And_Power/LIB-MEP-057_Duct_B.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-MEP-057.png
+    prefab: {fileID: 3676360791385951573, guid: d65e74624a7cbc246a971aa5553a6aa8, type: 3}
+    mountType: 1
+    defaultLayer: 1
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.066, y: 0.968, z: 0.04750011}
+    triangleCount: 3936
+    roomTypes:
+    - Reception
+    - Ward
+    - Corridor
+    researchRefs:
+    - R105
+    - R108
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "DEC-WORLD-15 \xB7 Cycles atlas 2K"
+  - libId: LIB-MEP-058
+    categoryCode: LIB-MEP
+    categoryFolder: 04_MEP_Signage_Safety
+    subFamilyCode: 04A
+    subFamilyFolder: 04A_Medical_Gas_And_Power
+    subFamilyViName: "Kh\xED y t\u1EBF, \u0110i\u1EC7n ngu\u1ED3n & M\xE1ng c\xE1p"
+    viName: "M\xE1ng d\xE2y \u0111i\u1EC7n \xB7 R"
+    enName: Duct R
+    era: 2012
+    sourceFbx: CTCC_REAL_DressingCable
+    subPart: Duct_R
+    sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_DressingCable.blend
+    generatorScript: tools/blender_assets/build_dressing.py
+    prefabPath: Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04A_Medical_Gas_And_Power/LIB-MEP-058_Duct_R.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-MEP-058.png
+    prefab: {fileID: 321138621740746998, guid: 2d07b7815ee01754ca47f58e1316a664, type: 3}
+    mountType: 1
+    defaultLayer: 2
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.2223191, y: 0.9647119, z: 0.08819975}
+    triangleCount: 3936
+    roomTypes:
+    - Reception
+    - Ward
+    - Corridor
+    researchRefs:
+    - R105
+    - R108
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "DEC-WORLD-15 \xB7 Cycles atlas 2K"
   - libId: LIB-ADMN-001
     categoryCode: LIB-ADMN
     categoryFolder: 05_Admin_Archive_Office
@@ -4290,8 +6163,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: SolidBox
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 1.49, y: 1.1295005, z: 4.686}
-    triangleCount: 22010
+    measuredSizeMeters: {x: 1.496, y: 1.1310241, z: 4.6779995}
+    triangleCount: 33536
     roomTypes:
     - Reception
     researchRefs:
@@ -4321,8 +6194,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: SolidBox
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.221, y: 2.4760227, z: 2.64}
-    triangleCount: 21492
+    measuredSizeMeters: {x: 0.223, y: 2.4760227, z: 2.64}
+    triangleCount: 23022
     roomTypes:
     - Reception
     researchRefs:
@@ -4351,8 +6224,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.084, y: 1.28, z: 1.18}
-    triangleCount: 678
+    measuredSizeMeters: {x: 0.102249995, y: 1.335, z: 1.257}
+    triangleCount: 3766
     roomTypes:
     - Reception
     researchRefs:
@@ -4659,8 +6532,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: SolidBox
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.66, y: 0.96000004, z: 0.66200006}
-    triangleCount: 448
+    measuredSizeMeters: {x: 0.6549, y: 0.96, z: 0.67}
+    triangleCount: 4404
     roomTypes:
     - DirectorOffice
     - AdminOffice
@@ -4719,8 +6592,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 1.32, y: 0.9709999, z: 0.1025001}
-    triangleCount: 218
+    measuredSizeMeters: {x: 1.3280001, y: 0.97499996, z: 0.104000114}
+    triangleCount: 3858
     roomTypes:
     - Reception
     - NurseStation
@@ -4752,8 +6625,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.74, y: 0.98249996, z: 0.1605001}
-    triangleCount: 1128
+    measuredSizeMeters: {x: 0.74, y: 0.98249996, z: 0.17367478}
+    triangleCount: 4172
     roomTypes:
     - Clinic
     - Lab
@@ -4785,8 +6658,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.36, y: 0.46, z: 0.16900004}
-    triangleCount: 542
+    measuredSizeMeters: {x: 0.402237, y: 0.476, z: 0.18109748}
+    triangleCount: 3114
     roomTypes:
     - Reception
     - Corridor
@@ -4937,8 +6810,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.476, y: 1.161042, z: 0.7033929}
-    triangleCount: 972
+    measuredSizeMeters: {x: 0.502, y: 1.160586, z: 0.70900005}
+    triangleCount: 4268
     roomTypes:
     - Archive
     - Storage
@@ -4967,8 +6840,8 @@ MonoBehaviour:
     defaultLayer: 2
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.9853538, y: 0.42584842, z: 0.83354986}
-    triangleCount: 972
+    measuredSizeMeters: {x: 0.9965395, y: 0.46998677, z: 0.86472225}
+    triangleCount: 3648
     roomTypes:
     - Archive
     - Ward
@@ -5000,8 +6873,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.78, y: 1.388, z: 0.5688503}
-    triangleCount: 860
+    measuredSizeMeters: {x: 0.8, y: 1.399, z: 0.60000014}
+    triangleCount: 5204
     roomTypes:
     - BriefingHall
     researchRefs:
@@ -5144,8 +7017,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.809051, y: 1.1422197, z: 0.80905104}
-    triangleCount: 2052
+    measuredSizeMeters: {x: 0.809051, y: 1.1422737, z: 0.80905104}
+    triangleCount: 4488
     roomTypes:
     - Reception
     - DirectorOffice
@@ -5177,8 +7050,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: SolidBox
     recommendedClearanceM: 0.8
-    measuredSizeMeters: {x: 0.94000006, y: 0.8800002, z: 1.966}
-    triangleCount: 792
+    measuredSizeMeters: {x: 0.93679655, y: 0.9320002, z: 1.9779999}
+    triangleCount: 7612
     roomTypes:
     - DoctorOffice
     - NurseStation
@@ -5210,8 +7083,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.9, y: 0.7189999, z: 0.07000008}
-    triangleCount: 274
+    measuredSizeMeters: {x: 0.936, y: 0.761, z: 0.094982885}
+    triangleCount: 1634
     roomTypes:
     - NurseStation
     - DoctorOffice
@@ -5309,8 +7182,8 @@ MonoBehaviour:
     defaultLayer: 1
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.90000004, y: 0.23800005, z: 0.46499997}
-    triangleCount: 800
+    measuredSizeMeters: {x: 0.91400003, y: 0.41550002, z: 0.47856602}
+    triangleCount: 4504
     roomTypes:
     - Clinic
     - NurseStation
@@ -5436,8 +7309,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: SolidBox
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 1.3, y: 2.25, z: 1.2672275}
-    triangleCount: 898
+    measuredSizeMeters: {x: 1.3, y: 2.25, z: 1.3616818}
+    triangleCount: 4742
     roomTypes:
     - Laundry
     researchRefs:
@@ -5527,7 +7400,7 @@ MonoBehaviour:
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
     measuredSizeMeters: {x: 1.5200001, y: 1.668, z: 0.5480001}
-    triangleCount: 1688
+    triangleCount: 3336
     roomTypes:
     - Laundry
     researchRefs:
@@ -5680,8 +7553,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 1.4029871, y: 0.88200015, z: 1.1314337}
-    triangleCount: 984
+    measuredSizeMeters: {x: 1.4300001, y: 1.3539658, z: 1.0979999}
+    triangleCount: 5572
     roomTypes:
     - B1_Tech
     - BoilerPlant
@@ -5711,8 +7584,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: SolidBox
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 2.6, y: 2.25, z: 2.264743}
-    triangleCount: 9056
+    measuredSizeMeters: {x: 2.6584976, y: 2.25, z: 2.2846742}
+    triangleCount: 28206
     roomTypes:
     - B1_Morgue
     researchRefs:
@@ -5773,7 +7646,7 @@ MonoBehaviour:
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
     measuredSizeMeters: {x: 0.8000001, y: 0.8757155, z: 1.98}
-    triangleCount: 2064
+    triangleCount: 3712
     roomTypes:
     - B1_Morgue
     researchRefs:
@@ -5892,8 +7765,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.67200005, y: 0.91976225, z: 1.043179}
-    triangleCount: 8159
+    measuredSizeMeters: {x: 0.67200005, y: 0.9204983, z: 1.0395963}
+    triangleCount: 13156
     roomTypes:
     - Reception
     - Corridor
@@ -6045,8 +7918,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 3.64, y: 4.1308055, z: 0.5600004}
-    triangleCount: 6158
+    measuredSizeMeters: {x: 3.64, y: 4.130159, z: 0.5600004}
+    triangleCount: 8864
     roomTypes:
     - Courtyard
     researchRefs:
@@ -6247,8 +8120,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 6.24, y: 2.7861726, z: 4.8309054}
-    triangleCount: 1262
+    measuredSizeMeters: {x: 6.26, y: 2.8054512, z: 4.925453}
+    triangleCount: 6124
     roomTypes:
     - Courtyard
     researchRefs:
@@ -6304,8 +8177,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: SolidBox
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 1.54, y: 0.85372555, z: 0.6032872}
-    triangleCount: 1950
+    measuredSizeMeters: {x: 1.56, y: 0.913, z: 0.6168792}
+    triangleCount: 6112
     roomTypes:
     - Courtyard
     researchRefs:
@@ -6332,8 +8205,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.40000004, y: 0.93, z: 0.3400001}
-    triangleCount: 308
+    measuredSizeMeters: {x: 0.488, y: 0.796, z: 0.35000005}
+    triangleCount: 2320
     roomTypes:
     - Courtyard
     researchRefs:
@@ -6360,8 +8233,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 1.8, y: 8.714999, z: 1.8000009}
-    triangleCount: 544
+    measuredSizeMeters: {x: 1.85, y: 8.720499, z: 1.850001}
+    triangleCount: 4856
     roomTypes:
     - Courtyard
     researchRefs:
@@ -6388,8 +8261,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 2.3599997, y: 2.4209743, z: 0.64281803}
-    triangleCount: 552
+    measuredSizeMeters: {x: 2.3599997, y: 2.4219997, z: 0.74000025}
+    triangleCount: 5788
     roomTypes:
     - Courtyard
     researchRefs:
@@ -6416,8 +8289,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 1.3, y: 0.96000004, z: 0.62000006}
-    triangleCount: 608
+    measuredSizeMeters: {x: 1.3360001, y: 1.031031, z: 0.6638933}
+    triangleCount: 3312
     roomTypes:
     - Courtyard
     researchRefs:
@@ -6444,8 +8317,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 2.9, y: 0.5239069, z: 0.60400015}
-    triangleCount: 512
+    measuredSizeMeters: {x: 2.928, y: 0.5122858, z: 0.6350001}
+    triangleCount: 3772
     roomTypes:
     - Courtyard
     researchRefs:
@@ -6472,8 +8345,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.14000002, y: 3.9374816, z: 0.2999858}
-    triangleCount: 396
+    measuredSizeMeters: {x: 0.3, y: 3.9999998, z: 0.3196939}
+    triangleCount: 3452
     roomTypes:
     - Courtyard
     researchRefs:
@@ -6528,8 +8401,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.26323053, y: 0.71500003, z: 0.27000007}
-    triangleCount: 352
+    measuredSizeMeters: {x: 0.284, y: 0.742, z: 0.28400007}
+    triangleCount: 2820
     roomTypes:
     - Courtyard
     researchRefs:
@@ -6557,8 +8430,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.48, y: 1.7399999, z: 0.24100468}
-    triangleCount: 488
+    measuredSizeMeters: {x: 0.52, y: 1.8054998, z: 0.26340508}
+    triangleCount: 3852
     roomTypes:
     - Courtyard
     researchRefs:
@@ -6672,8 +8545,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 7.6535225, y: 5.7963624, z: 7.734248}
-    triangleCount: 6513
+    measuredSizeMeters: {x: 7.845067, y: 5.706914, z: 8.279566}
+    triangleCount: 12835
     roomTypes:
     - Courtyard
     researchRefs:
@@ -6700,8 +8573,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 6.66762, y: 4.748644, z: 6.284921}
-    triangleCount: 4209
+    measuredSizeMeters: {x: 6.783639, y: 4.6367884, z: 7.507532}
+    triangleCount: 12835
     roomTypes:
     - Courtyard
     researchRefs:
@@ -6728,8 +8601,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 1.4493649, y: 1.5228016, z: 0.8936}
-    triangleCount: 280
+    measuredSizeMeters: {x: 1.4620097, y: 1.4865663, z: 0.9163721}
+    triangleCount: 3644
     roomTypes:
     - Courtyard
     researchRefs:
@@ -6785,8 +8658,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.26, y: 0.26, z: 0.895}
-    triangleCount: 560
+    measuredSizeMeters: {x: 0.288, y: 0.9089999, z: 0.28800008}
+    triangleCount: 6804
     roomTypes:
     - Courtyard
     researchRefs:
@@ -7076,8 +8949,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.97999996, y: 3.4099998, z: 0.24000038}
-    triangleCount: 414
+    measuredSizeMeters: {x: 0.98599994, y: 3.4099998, z: 0.2700004}
+    triangleCount: 4270
     roomTypes:
     - Neighborhood
     researchRefs:
@@ -7105,8 +8978,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.64, y: 2.9799998, z: 0.22000034}
-    triangleCount: 160
+    measuredSizeMeters: {x: 0.664, y: 2.9919999, z: 0.26400033}
+    triangleCount: 2948
     roomTypes:
     - Neighborhood
     researchRefs:
@@ -7193,8 +9066,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 1.72, y: 2.1079535, z: 1.1193001}
-    triangleCount: 862
+    measuredSizeMeters: {x: 1.7409766, y: 2.1232722, z: 1.1379362}
+    triangleCount: 5772
     roomTypes:
     - Neighborhood
     researchRefs:
@@ -7222,8 +9095,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 1.28, y: 1.625, z: 0.6800001}
-    triangleCount: 540
+    measuredSizeMeters: {x: 1.3, y: 1.6577775, z: 0.7000001}
+    triangleCount: 3756
     roomTypes:
     - Neighborhood
     researchRefs:
@@ -7252,8 +9125,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 1.4, y: 0.120000154, z: 1.3999997}
-    triangleCount: 540
+    measuredSizeMeters: {x: 1.405, y: 1.1399999, z: 1.405}
+    triangleCount: 3312
     roomTypes:
     - Neighborhood
     researchRefs:
@@ -7281,8 +9154,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 1.55, y: 1.6199998, z: 0.44000015}
-    triangleCount: 544
+    measuredSizeMeters: {x: 1.5749999, y: 1.6729999, z: 0.48000017}
+    triangleCount: 2024
     roomTypes:
     - Neighborhood
     researchRefs:
@@ -7371,8 +9244,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.56, y: 0.9540001, z: 1.72}
-    triangleCount: 716
+    measuredSizeMeters: {x: 0.57333976, y: 0.9649481, z: 1.7641256}
+    triangleCount: 4816
     roomTypes:
     - Neighborhood
     researchRefs:
@@ -7400,8 +9273,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 1.3, y: 1.2, z: 1.3}
-    triangleCount: 500
+    measuredSizeMeters: {x: 1.324, y: 1.181782, z: 1.324}
+    triangleCount: 4776
     roomTypes:
     - Courtyard
     researchRefs:
@@ -7442,6 +9315,131 @@ MonoBehaviour:
     notes: "B\xE0n g\u1ED7 ghi ph\u1EA5n v\xE9 g\u1EEDi xe, gh\u1EBF nh\u1EF1a b\u1EA3o
       v\u1EC7, bi\u1EC3n gi\xE1 2005 (500\u0111 xe \u0111\u1EA1p / 1.000\u0111 xe
       m\xE1y) v\xE0 2 xe \u0111\u1EA1p c\u1ED5 \u0111i\u1EC3n."
+  - libId: LIB-EXT-053
+    categoryCode: LIB-EXT
+    categoryFolder: 07_Courtyard_Exterior
+    subFamilyCode: 07C
+    subFamilyFolder: 07C_Landscape_And_Street_Furniture
+    subFamilyViName: "C\u1EA3nh quan, Gh\u1EBF \u0111\xE1, C\xE2y & \u0110\xE8n s\xE2n"
+    viName: "Kh\xF3m cau c\u1EA3nh nhi\u1EC7t \u0111\u1EDBi 5 th\xE2n \u0111\u1ED1t
+      tre (Areca Palm)"
+    enName: Multi-Stem Tropical Areca Palm Cluster
+    era: 1987-2012
+    sourceFbx: CTCC_ENV_ArecaPalmCluster
+    subPart: 
+    sourceBlend: ArtSource/Blender/CTCC_ENV_ArecaPalmCluster.blend
+    generatorScript: tools/blender_assets/build_vegetation.py
+    prefabPath: Assets/CTCC/Art/Library/07_Courtyard_Exterior/07C_Landscape_And_Street_Furniture/LIB-EXT-053_ENV_ArecaPalmCluster.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-EXT-053.png
+    prefab: {fileID: 8332743518613051922, guid: 0383048e64a944c4a899a1979ac33263, type: 3}
+    mountType: 4
+    defaultLayer: 0
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 4.0148277, y: 3.0956333, z: 3.5621612}
+    triangleCount: 5296
+    roomTypes:
+    - Courtyard
+    researchRefs:
+    - R73
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "5 th\xE2n cau c\u1EA3nh c\xF3 \u0111\u1ED1t l\xE1 v\xE0 18 t\xE0u l\xE1
+      l\xF4ng chim u\u1ED1n v\xF2m 3D d\xF9ng atlas 2K TropicalPalm (DEC-WORLD-20
+      P1-5)."
+  - libId: LIB-EXT-054
+    categoryCode: LIB-EXT
+    categoryFolder: 07_Courtyard_Exterior
+    subFamilyCode: 07C
+    subFamilyFolder: 07C_Landscape_And_Street_Furniture
+    subFamilyViName: "C\u1EA3nh quan, Gh\u1EBF \u0111\xE1, C\xE2y & \u0110\xE8n s\xE2n"
+    viName: "M\xE0n d\xE2y leo tr\u1EA7u b\xE0 / th\u1EB1n l\u1EB1n r\u1EE7 m\u1EB7t
+      ti\u1EC1n & lam ch\u1EAFn n\u1EAFng"
+    enName: Cascading Architectural Facade Vine Drape
+    era: 2005-2012
+    sourceFbx: CTCC_ENV_FacadeVineDrape
+    subPart: 
+    sourceBlend: ArtSource/Blender/CTCC_ENV_FacadeVineDrape.blend
+    generatorScript: tools/blender_assets/build_vegetation.py
+    prefabPath: Assets/CTCC/Art/Library/07_Courtyard_Exterior/07C_Landscape_And_Street_Furniture/LIB-EXT-054_ENV_FacadeVineDrape.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-EXT-054.png
+    prefab: {fileID: 252381970732264013, guid: ad1cf06e9b66a0240a65e67c5d22fdd0, type: 3}
+    mountType: 0
+    defaultLayer: 0
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 0.2605309, y: 2.4250913, z: 2.4441776}
+    triangleCount: 1839
+    roomTypes:
+    - Courtyard
+    - Facade
+    researchRefs:
+    - R73
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "Th\xE2n d\xE2y leo g\u1ED7 b\xE1m t\u01B0\u1EDDng + 8 l\u1EDBp m\xE0n
+      l\xE1 tr\u1EA7u b\xE0/th\u1EB1n l\u1EB1n 3D r\u1EE7 s\xE2u 2,5 m d\xF9ng atlas
+      2K TropicalVine."
+  - libId: LIB-EXT-055
+    categoryCode: LIB-EXT
+    categoryFolder: 07_Courtyard_Exterior
+    subFamilyCode: 07C
+    subFamilyFolder: 07C_Landscape_And_Street_Furniture
+    subFamilyViName: "C\u1EA3nh quan, Gh\u1EBF \u0111\xE1, C\xE2y & \u0110\xE8n s\xE2n"
+    viName: "\u0110\u1EC7m r\xEAu nhung nhi\u1EC7t \u0111\u1EDBi 3D b\xE1m g\u1EDD
+      t\u01B0\u1EDDng r\xE0o & b\u1ED3n c\xE2y"
+    enName: 3D Velvet Tropical Bryophyte Moss Clump
+    era: 2005-2012
+    sourceFbx: CTCC_ENV_WallMossClump
+    subPart: 
+    sourceBlend: ArtSource/Blender/CTCC_ENV_WallMossClump.blend
+    generatorScript: tools/blender_assets/build_vegetation.py
+    prefabPath: Assets/CTCC/Art/Library/07_Courtyard_Exterior/07C_Landscape_And_Street_Furniture/LIB-EXT-055_ENV_WallMossClump.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-EXT-055.png
+    prefab: {fileID: 576009419665971811, guid: 4857e46c63b4bcf4180af06f10fd0bc8, type: 3}
+    mountType: 4
+    defaultLayer: 0
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 1.5169777, y: 0.60190237, z: 0.09566719}
+    triangleCount: 1424
+    roomTypes:
+    - Courtyard
+    - Facade
+    researchRefs:
+    - R73
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "7 m\xFAi r\xEAu nhung 3D k\xE8m vi\u1EC1n r\xEAu l\xF4ng chim b\xE1n
+      trong su\u1ED1t b\xE1m \u0111\u1EC9nh b\u1ED3n c\xE2y, m\xE1i \u0111\xF3n v\xE0
+      g\u1EDD t\u01B0\u1EDDng r\xE0o."
+  - libId: LIB-EXT-056
+    categoryCode: LIB-EXT
+    categoryFolder: 07_Courtyard_Exterior
+    subFamilyCode: 07C
+    subFamilyFolder: 07C_Landscape_And_Street_Furniture
+    subFamilyViName: "C\u1EA3nh quan, Gh\u1EBF \u0111\xE1, C\xE2y & \u0110\xE8n s\xE2n"
+    viName: "B\u1EE5i d\u01B0\u01A1ng x\u1EC9 nhi\u1EC7t \u0111\u1EDBi 16 t\xE0u
+      l\xE1 u\u1ED1n v\xF2m"
+    enName: Radial Tropical Monsoon Sword-Fern Clump
+    era: 1987-2012
+    sourceFbx: CTCC_ENV_TropicalFernClump
+    subPart: 
+    sourceBlend: ArtSource/Blender/CTCC_ENV_TropicalFernClump.blend
+    generatorScript: tools/blender_assets/build_vegetation.py
+    prefabPath: Assets/CTCC/Art/Library/07_Courtyard_Exterior/07C_Landscape_And_Street_Furniture/LIB-EXT-056_ENV_TropicalFernClump.prefab
+    thumbnailPath: docs/campus/hospital-library/thumbnails/LIB-EXT-056.png
+    prefab: {fileID: 7431627992444588291, guid: a5909dbcb937467488bbed68da7ed7a7, type: 3}
+    mountType: 4
+    defaultLayer: 0
+    colliderPolicy: NonSolid
+    recommendedClearanceM: 0
+    measuredSizeMeters: {x: 1.745101, y: 0.39471632, z: 1.7199786}
+    triangleCount: 2039
+    roomTypes:
+    - Courtyard
+    researchRefs:
+    - R73
+    license: AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)
+    notes: "16 t\xE0u l\xE1 d\u01B0\u01A1ng x\u1EC9 2 t\u1EA7ng v\u1EDBi g\xE2n l\xE1
+      3D v\xE0 normal map gi\u1ECDt n\u01B0\u1EDBc d\xF9ng atlas 2K TropicalPalm."
   - libId: LIB-ARCH-001
     categoryCode: LIB-ARCH
     categoryFolder: 08_Modular_Architecture
@@ -7493,8 +9491,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 4.12, y: 3.9999998, z: 0.87215066}
-    triangleCount: 1624
+    measuredSizeMeters: {x: 4.12, y: 3.9999998, z: 0.9571506}
+    triangleCount: 21514
     roomTypes:
     - Architecture
     researchRefs:
@@ -7554,7 +9552,7 @@ MonoBehaviour:
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
     measuredSizeMeters: {x: 5.0600004, y: 3.89, z: 3.14}
-    triangleCount: 11069
+    triangleCount: 17970
     roomTypes:
     - Architecture
     researchRefs:
@@ -7583,8 +9581,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 1.51, y: 0.8488375, z: 0.84999996}
-    triangleCount: 1328
+    measuredSizeMeters: {x: 1.5120001, y: 0.874606, z: 0.8539999}
+    triangleCount: 5220
     roomTypes:
     - Architecture
     researchRefs:
@@ -7643,8 +9641,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 4.1, y: 3.9999998, z: 0.780313}
-    triangleCount: 1086
+    measuredSizeMeters: {x: 4.165, y: 4.0089993, z: 0.7940004}
+    triangleCount: 17066
     roomTypes:
     - Architecture
     researchRefs:
@@ -7703,8 +9701,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 4.036875, y: 4, z: 1.5968753}
-    triangleCount: 1338
+    measuredSizeMeters: {x: 4.035, y: 4, z: 1.7031507}
+    triangleCount: 23471
     roomTypes:
     - Architecture
     researchRefs:
@@ -7733,8 +9731,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 13.380001, y: 6.2600007, z: 6.7900004}
-    triangleCount: 8226
+    measuredSizeMeters: {x: 13.38, y: 6.2800007, z: 6.7900004}
+    triangleCount: 19970
     roomTypes:
     - Architecture
     researchRefs:
@@ -7914,8 +9912,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 4.0699997, y: 2.3074996, z: 0.46000025}
-    triangleCount: 11768
+    measuredSizeMeters: {x: 4.2799997, y: 2.5399997, z: 0.48000026}
+    triangleCount: 14442
     roomTypes:
     - Architecture
     researchRefs:
@@ -7944,8 +9942,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 8.06, y: 1.8700011, z: 8.74}
-    triangleCount: 2792
+    measuredSizeMeters: {x: 8.06, y: 1.8850012, z: 8.7699995}
+    triangleCount: 12232
     roomTypes:
     - Architecture
     researchRefs:
@@ -7974,8 +9972,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 5.396746, y: 17.499998, z: 5.57843}
-    triangleCount: 1724
+    measuredSizeMeters: {x: 5.5960445, y: 17.499998, z: 5.5757685}
+    triangleCount: 6262
     roomTypes:
     - Architecture
     researchRefs:
@@ -8004,8 +10002,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 7.8050003, y: 5.4000006, z: 4.45}
-    triangleCount: 2242
+    measuredSizeMeters: {x: 7.83, y: 5.420001, z: 4.665}
+    triangleCount: 7452
     roomTypes:
     - Architecture
     researchRefs:
@@ -8034,7 +10032,7 @@ MonoBehaviour:
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
     measuredSizeMeters: {x: 3.02, y: 16.07, z: 3.6000001}
-    triangleCount: 8160
+    triangleCount: 8504
     roomTypes:
     - Architecture
     researchRefs:
@@ -8092,7 +10090,7 @@ MonoBehaviour:
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
     measuredSizeMeters: {x: 2.121, y: 16.04, z: 3.6000001}
-    triangleCount: 12528
+    triangleCount: 13560
     roomTypes:
     - Architecture
     researchRefs:
@@ -8237,8 +10235,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.09911505, y: 0.27500045, z: 3.8052075}
-    triangleCount: 3580
+    measuredSizeMeters: {x: 0.09611475, y: 0.23983341, z: 3.8119998}
+    triangleCount: 4302
     roomTypes:
     - Architecture
     researchRefs:
@@ -8385,8 +10383,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 1.294, y: 2.337, z: 1.255}
-    triangleCount: 4996
+    measuredSizeMeters: {x: 1.4979999, y: 2.3439999, z: 1.2640003}
+    triangleCount: 8036
     roomTypes:
     - Architecture
     researchRefs:
@@ -8415,8 +10413,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.95500004, y: 2.2157345, z: 0.26582968}
-    triangleCount: 4826
+    measuredSizeMeters: {x: 0.96000004, y: 2.2157345, z: 0.26582968}
+    triangleCount: 7050
     roomTypes:
     - Architecture
     researchRefs:
@@ -8445,8 +10443,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 1.64, y: 0.32200003, z: 2.315}
-    triangleCount: 2268
+    measuredSizeMeters: {x: 1.64, y: 2.3149998, z: 0.32200027}
+    triangleCount: 6900
     roomTypes:
     - Architecture
     researchRefs:
@@ -8476,8 +10474,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.71152365, y: 2.1799998, z: 0.18662767}
-    triangleCount: 2596
+    measuredSizeMeters: {x: 0.71284145, y: 2.1799998, z: 0.18662766}
+    triangleCount: 9748
     roomTypes:
     - Architecture
     researchRefs:
@@ -8567,8 +10565,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 2.6, y: 2.6399996, z: 0.5100002}
-    triangleCount: 11498
+    measuredSizeMeters: {x: 2.6, y: 2.6399996, z: 0.5500002}
+    triangleCount: 23554
     roomTypes:
     - Architecture
     researchRefs:
@@ -8657,8 +10655,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 2.7599998, y: 2.4819996, z: 0.22207078}
-    triangleCount: 7022
+    measuredSizeMeters: {x: 2.77, y: 2.4829996, z: 0.2405003}
+    triangleCount: 48728
     roomTypes:
     - Architecture
     researchRefs:
@@ -8806,8 +10804,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 1.18, y: 0.232, z: 0.019499999}
-    triangleCount: 1064
+    measuredSizeMeters: {x: 1.18, y: 0.234, z: 0.019494839}
+    triangleCount: 2240
     roomTypes:
     - Architecture
     researchRefs:
@@ -8865,8 +10863,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.35704115, y: 2.6806107, z: 0.29396307}
-    triangleCount: 1155
+    measuredSizeMeters: {x: 0.436329, y: 2.7002172, z: 0.36382127}
+    triangleCount: 6793
     roomTypes:
     - Architecture
     researchRefs:
@@ -8894,8 +10892,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 2.14, y: 1.4099998, z: 0.49689695}
-    triangleCount: 1787
+    measuredSizeMeters: {x: 1.9789999, y: 1.1616232, z: 0.69847727}
+    triangleCount: 7158
     roomTypes:
     - Architecture
     researchRefs:
@@ -9048,7 +11046,7 @@ MonoBehaviour:
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
     measuredSizeMeters: {x: 1.54, y: 2.685, z: 1.0950003}
-    triangleCount: 2636
+    triangleCount: 4368
     roomTypes:
     - Architecture
     - Ward
@@ -9080,8 +11078,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 3.44, y: 5.85, z: 3.8600004}
-    triangleCount: 2872
+    measuredSizeMeters: {x: 3.5, y: 5.85, z: 3.8900003}
+    triangleCount: 4824
     roomTypes:
     - Architecture
     researchRefs:
@@ -9111,8 +11109,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.3, y: 3.9868517, z: 0.26000044}
-    triangleCount: 704
+    measuredSizeMeters: {x: 0.405, y: 4.145708, z: 0.35000047}
+    triangleCount: 5508
     roomTypes:
     - Architecture
     researchRefs:
@@ -9140,8 +11138,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 3.2056508, y: 0.1630001, z: 0.123000085}
-    triangleCount: 608
+    measuredSizeMeters: {x: 3.2480001, y: 0.17699999, z: 0.1255}
+    triangleCount: 3424
     roomTypes:
     - Architecture
     - Corridor
@@ -9199,8 +11197,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.4, y: 0.9539497, z: 1.85}
-    triangleCount: 324
+    measuredSizeMeters: {x: 0.46, y: 0.9575002, z: 1.91}
+    triangleCount: 2536
     roomTypes:
     - Architecture
     researchRefs:
@@ -9229,8 +11227,8 @@ MonoBehaviour:
     defaultLayer: 0
     colliderPolicy: NonSolid
     recommendedClearanceM: 0
-    measuredSizeMeters: {x: 0.58, y: 0.44, z: 0.35272548}
-    triangleCount: 432
+    measuredSizeMeters: {x: 0.58, y: 0.44000003, z: 0.39000002}
+    triangleCount: 2420
     roomTypes:
     - Architecture
     researchRefs:

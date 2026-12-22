@@ -53,8 +53,8 @@ MonoBehaviour:
   subFamilyFolder: 08B_Roofs_Chimney_And_Site_Walls
   mountType: 1
   defaultLayer: 0
-  measuredSizeMeters: {x: 0.58, y: 0.44, z: 0.35272548}
-  triangleCount: 432
+  measuredSizeMeters: {x: 0.58, y: 0.44000003, z: 0.39000002}
+  triangleCount: 2420
   sourceFbx: CTCC_REAL_HospitalArchKit
   subPart: RoofParapetScupper
   sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_HospitalArchKit.blend

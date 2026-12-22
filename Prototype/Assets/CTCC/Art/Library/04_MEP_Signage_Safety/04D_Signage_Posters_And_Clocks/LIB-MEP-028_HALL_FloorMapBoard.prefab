@@ -53,8 +53,8 @@ MonoBehaviour:
   subFamilyFolder: 04D_Signage_Posters_And_Clocks
   mountType: 1
   defaultLayer: 0
-  measuredSizeMeters: {x: 0.056, y: 1.08, z: 0.78}
-  triangleCount: 686
+  measuredSizeMeters: {x: 0.09235, y: 1.12795, z: 0.894}
+  triangleCount: 2790
   sourceFbx: CTCC_HALL_FloorMapBoard
   subPart: 
   sourceBlend: ArtSource/Blender/HALL_STAFF/CTCC_HALL_FloorMapBoard.blend

@@ -69,6 +69,7 @@ MeshRenderer:
   - {fileID: 2100000, guid: 104e59794f2e80f47a1e7655956381aa, type: 2}
   - {fileID: 2100000, guid: c57e50fef860f7a4cbfdb2acc56940c8, type: 2}
   - {fileID: 2100000, guid: dac2a5e4fd97dee4597ece6712fcea57, type: 2}
+  - {fileID: 2100000, guid: 97af9ca4795a1af4e82963f43677dd39, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -161,6 +162,7 @@ MeshRenderer:
   - {fileID: 2100000, guid: 104e59794f2e80f47a1e7655956381aa, type: 2}
   - {fileID: 2100000, guid: c57e50fef860f7a4cbfdb2acc56940c8, type: 2}
   - {fileID: 2100000, guid: dac2a5e4fd97dee4597ece6712fcea57, type: 2}
+  - {fileID: 2100000, guid: 97af9ca4795a1af4e82963f43677dd39, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -227,8 +229,8 @@ LODGroup:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4088234465661182531}
   serializedVersion: 2
-  m_LocalReferencePoint: {x: 0, y: 0.89499974, z: 0}
-  m_Size: 8.739998
+  m_LocalReferencePoint: {x: 0, y: 0.9024998, z: 0}
+  m_Size: 8.769999
   m_FadeMode: 0
   m_AnimateCrossFading: 0
   m_LastLODIsBillboard: 0
@@ -315,6 +317,7 @@ MeshRenderer:
   - {fileID: 2100000, guid: 104e59794f2e80f47a1e7655956381aa, type: 2}
   - {fileID: 2100000, guid: c57e50fef860f7a4cbfdb2acc56940c8, type: 2}
   - {fileID: 2100000, guid: dac2a5e4fd97dee4597ece6712fcea57, type: 2}
+  - {fileID: 2100000, guid: 97af9ca4795a1af4e82963f43677dd39, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -390,8 +393,8 @@ MonoBehaviour:
   subFamilyFolder: 08B_Roofs_Chimney_And_Site_Walls
   mountType: 5
   defaultLayer: 0
-  measuredSizeMeters: {x: 8.06, y: 1.8700011, z: 8.74}
-  triangleCount: 2792
+  measuredSizeMeters: {x: 8.06, y: 1.8850012, z: 8.7699995}
+  triangleCount: 12232
   sourceFbx: CTCC_ENV_CorrugatedRoofModule
   subPart: 
   sourceBlend: ArtSource/Blender/CTCC_ENV_CorrugatedRoofModule.blend

@@ -142,8 +142,8 @@ MonoBehaviour:
   subFamilyFolder: 01C_IV_Curtains_And_Charts
   mountType: 2
   defaultLayer: 0
-  measuredSizeMeters: {x: 2.4960003, y: 2.7864993, z: 0.13302281}
-  triangleCount: 4824
+  measuredSizeMeters: {x: 2.5019999, y: 2.796425, z: 0.14884175}
+  triangleCount: 24364
   sourceFbx: CTCC_ENV_CurtainAssembly
   subPart: 
   sourceBlend: ArtSource/Blender/LOC03/CTCC_ENV_CurtainAssembly.blend

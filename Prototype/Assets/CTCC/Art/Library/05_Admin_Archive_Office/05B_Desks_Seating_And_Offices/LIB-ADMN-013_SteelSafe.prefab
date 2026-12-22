@@ -84,8 +84,8 @@ MonoBehaviour:
   subFamilyFolder: 05B_Desks_Seating_And_Offices
   mountType: 0
   defaultLayer: 0
-  measuredSizeMeters: {x: 0.66, y: 0.96000004, z: 0.66200006}
-  triangleCount: 448
+  measuredSizeMeters: {x: 0.6549, y: 0.96, z: 0.67}
+  triangleCount: 4404
   sourceFbx: CTCC_PROP_AdminOfficeSet
   subPart: SteelSafe
   sourceBlend: ArtSource/Blender/CampusV2/CTCC_PROP_AdminOfficeSet.blend

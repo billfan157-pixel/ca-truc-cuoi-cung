@@ -175,7 +175,7 @@ MonoBehaviour:
   mountType: 0
   defaultLayer: 0
   measuredSizeMeters: {x: 0.54, y: 1.072, z: 0.52800006}
-  triangleCount: 1416
+  triangleCount: 3064
   sourceFbx: CTCC_REAL_ClinicalProps
   subPart: MayoInstrumentStand
   sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_ClinicalProps.blend

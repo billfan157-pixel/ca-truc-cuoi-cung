@@ -53,12 +53,12 @@ MonoBehaviour:
   subFamilyFolder: 04D_Signage_Posters_And_Clocks
   mountType: 1
   defaultLayer: 0
-  measuredSizeMeters: {x: 0.08800001, y: 0.99, z: 0.74}
-  triangleCount: 830
+  measuredSizeMeters: {x: 0.093, y: 1.04, z: 0.811}
+  triangleCount: 4486
   sourceFbx: CTCC_STAFF_BedStatusBoard
   subPart: 
   sourceBlend: ArtSource/Blender/HALL_STAFF/CTCC_STAFF_BedStatusBoard.blend
-  generatorScript: tools/blender_assets/hall_staff/build_all.py
+  generatorScript: tools/blender_assets/hall_staff/build_staff_kit.py
 --- !u!1 &8978687770220821894
 GameObject:
   m_ObjectHideFlags: 0

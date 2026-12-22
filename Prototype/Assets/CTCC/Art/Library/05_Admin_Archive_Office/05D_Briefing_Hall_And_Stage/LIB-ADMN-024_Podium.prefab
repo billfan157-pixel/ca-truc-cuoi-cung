@@ -175,8 +175,8 @@ MonoBehaviour:
   subFamilyFolder: 05D_Briefing_Hall_And_Stage
   mountType: 0
   defaultLayer: 0
-  measuredSizeMeters: {x: 0.78, y: 1.388, z: 0.5688503}
-  triangleCount: 860
+  measuredSizeMeters: {x: 0.8, y: 1.399, z: 0.60000014}
+  triangleCount: 5204
   sourceFbx: CTCC_PROP_BriefingPodium
   subPart: Podium
   sourceBlend: ArtSource/Blender/CampusV2/CTCC_PROP_BriefingPodium.blend

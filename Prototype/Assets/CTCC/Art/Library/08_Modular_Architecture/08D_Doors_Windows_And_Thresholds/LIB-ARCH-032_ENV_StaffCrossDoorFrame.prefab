@@ -313,8 +313,8 @@ LODGroup:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4251174879632387907}
   serializedVersion: 2
-  m_LocalReferencePoint: {x: 0, y: 1.1684997, z: -0.00000011920929}
-  m_Size: 2.3369994
+  m_LocalReferencePoint: {x: 0, y: 1.1719997, z: -0.00000011920929}
+  m_Size: 2.3439994
   m_FadeMode: 0
   m_AnimateCrossFading: 0
   m_LastLODIsBillboard: 0
@@ -384,8 +384,8 @@ MonoBehaviour:
   subFamilyFolder: 08D_Doors_Windows_And_Thresholds
   mountType: 5
   defaultLayer: 0
-  measuredSizeMeters: {x: 1.294, y: 2.337, z: 1.255}
-  triangleCount: 4996
+  measuredSizeMeters: {x: 1.4979999, y: 2.3439999, z: 1.2640003}
+  triangleCount: 8036
   sourceFbx: CTCC_ENV_StaffCrossDoorFrame
   subPart: 
   sourceBlend: ArtSource/Blender/HALL_STAFF/CTCC_ENV_StaffCrossDoorFrame.blend

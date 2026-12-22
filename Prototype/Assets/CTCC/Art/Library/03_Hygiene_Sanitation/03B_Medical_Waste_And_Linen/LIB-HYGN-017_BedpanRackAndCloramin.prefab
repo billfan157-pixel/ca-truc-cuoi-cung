@@ -53,8 +53,8 @@ MonoBehaviour:
   subFamilyFolder: 03B_Medical_Waste_And_Linen
   mountType: 0
   defaultLayer: 0
-  measuredSizeMeters: {x: 1.078253, y: 1.2399999, z: 0.41000015}
-  triangleCount: 1154
+  measuredSizeMeters: {x: 1.089, y: 1.2399999, z: 0.41000015}
+  triangleCount: 2786
   sourceFbx: CTCC_REAL_MainBlockClinical
   subPart: BedpanRackAndCloramin
   sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockClinical.blend

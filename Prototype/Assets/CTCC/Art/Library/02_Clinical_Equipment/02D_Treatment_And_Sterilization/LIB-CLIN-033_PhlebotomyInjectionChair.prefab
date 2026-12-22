@@ -143,8 +143,8 @@ MonoBehaviour:
   subFamilyFolder: 02D_Treatment_And_Sterilization
   mountType: 0
   defaultLayer: 0
-  measuredSizeMeters: {x: 0.7699999, y: 0.93104756, z: 0.6751995}
-  triangleCount: 1044
+  measuredSizeMeters: {x: 0.7699999, y: 0.93499994, z: 0.6751995}
+  triangleCount: 2512
   sourceFbx: CTCC_REAL_MainBlockClinical
   subPart: PhlebotomyInjectionChair
   sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockClinical.blend

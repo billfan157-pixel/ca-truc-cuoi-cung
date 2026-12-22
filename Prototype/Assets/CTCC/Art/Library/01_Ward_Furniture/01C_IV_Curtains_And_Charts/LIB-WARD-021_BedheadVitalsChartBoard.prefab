@@ -175,8 +175,8 @@ MonoBehaviour:
   subFamilyFolder: 01C_IV_Curtains_And_Charts
   mountType: 1
   defaultLayer: 1
-  measuredSizeMeters: {x: 0.28, y: 0.3845767, z: 0.08800004}
-  triangleCount: 402
+  measuredSizeMeters: {x: 0.33, y: 0.391, z: 0.09265744}
+  triangleCount: 1050
   sourceFbx: CTCC_REAL_MainBlockInfra
   subPart: BedheadVitalsChartBoard
   sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockInfra.blend

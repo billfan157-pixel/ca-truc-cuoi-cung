@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: TropicalPalm
+  m_Shader: {fileID: 4800000, guid: 7cf28e8d29324614aa6d437ca49f70aa, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BaseMap:
+        m_Texture: {fileID: 2800000, guid: ab768caaa4f7e914cadb4b6187d996af, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _BumpMap:
+        m_Texture: {fileID: 2800000, guid: a0d493dad2d54f64e8a4292a005bfb23, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MaskMap:
+        m_Texture: {fileID: 2800000, guid: 61d8b5c2b7393934a9cc3fe943176a31, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _BumpScale: 0.92
+    - _CanopyAO: 0.44
+    - _Cutoff: 0.35
+    - _SSSStrength: 0.66
+    - _Wetness: 0.66
+    - _WindAmp: 0.072
+    - _WindSpeed: 1.55
+    m_Colors:
+    - _BaseColor: {r: 0.85, g: 0.95, b: 0.8, a: 1}
+    - _SSSColor: {r: 0.52, g: 0.86, b: 0.46, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

@@ -53,8 +53,8 @@ MonoBehaviour:
   subFamilyFolder: 03C_Ward_WC_Water_And_Cleaning
   mountType: 0
   defaultLayer: 0
-  measuredSizeMeters: {x: 0.76, y: 1.9999999, z: 0.43700022}
-  triangleCount: 1226
+  measuredSizeMeters: {x: 0.76, y: 2.0199997, z: 0.46331063}
+  triangleCount: 7674
   sourceFbx: CTCC_REAL_MainBlockInfra
   subPart: MopColorCodeRack
   sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockInfra.blend

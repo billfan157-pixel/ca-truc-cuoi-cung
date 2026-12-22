@@ -143,8 +143,8 @@ MonoBehaviour:
   subFamilyFolder: 04D_Signage_Posters_And_Clocks
   mountType: 1
   defaultLayer: 0
-  measuredSizeMeters: {x: 0.508, y: 0.6679999, z: 0.02800008}
-  triangleCount: 218
+  measuredSizeMeters: {x: 0.53999996, y: 0.7, z: 0.052982874}
+  triangleCount: 2106
   sourceFbx: CTCC_REAL_MainBlockInfra
   subPart: PosterAnaphylaxis
   sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockInfra.blend

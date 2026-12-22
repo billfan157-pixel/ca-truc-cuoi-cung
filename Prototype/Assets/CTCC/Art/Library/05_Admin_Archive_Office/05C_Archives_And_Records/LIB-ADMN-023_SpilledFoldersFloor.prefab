@@ -53,8 +53,8 @@ MonoBehaviour:
   subFamilyFolder: 05C_Archives_And_Records
   mountType: 0
   defaultLayer: 2
-  measuredSizeMeters: {x: 0.9853538, y: 0.42584842, z: 0.83354986}
-  triangleCount: 972
+  measuredSizeMeters: {x: 0.9965395, y: 0.46998677, z: 0.86472225}
+  triangleCount: 3648
   sourceFbx: CTCC_REAL_AdminArchive
   subPart: SpilledFoldersFloor
   sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_AdminArchive.blend

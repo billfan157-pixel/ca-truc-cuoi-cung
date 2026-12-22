@@ -143,8 +143,8 @@ MonoBehaviour:
   subFamilyFolder: 03A_Handwash_And_Scrub
   mountType: 1
   defaultLayer: 0
-  measuredSizeMeters: {x: 0.5, y: 0.38, z: 0.15500003}
-  triangleCount: 654
+  measuredSizeMeters: {x: 0.512, y: 0.392, z: 0.16700003}
+  triangleCount: 1986
   sourceFbx: CTCC_REAL_MainBlockInfra
   subPart: WallSanitizerAndGloves
   sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockInfra.blend

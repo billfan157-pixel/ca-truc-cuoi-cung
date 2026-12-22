@@ -174,8 +174,8 @@ MonoBehaviour:
   subFamilyFolder: 01C_IV_Curtains_And_Charts
   mountType: 2
   defaultLayer: 1
-  measuredSizeMeters: {x: 0.08985317, y: 1.0811023, z: 0.07940763}
-  triangleCount: 466
+  measuredSizeMeters: {x: 0.0946321, y: 1.1116443, z: 0.09160013}
+  triangleCount: 3142
   sourceFbx: CTCC_REAL_ClinicalProps
   subPart: IVSalineDrip
   sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_ClinicalProps.blend

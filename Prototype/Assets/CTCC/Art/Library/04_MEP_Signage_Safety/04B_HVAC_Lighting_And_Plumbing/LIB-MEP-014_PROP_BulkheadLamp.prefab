@@ -53,8 +53,8 @@ MonoBehaviour:
   subFamilyFolder: 04B_HVAC_Lighting_And_Plumbing
   mountType: 1
   defaultLayer: 0
-  measuredSizeMeters: {x: 0.23, y: 0.14200002, z: 0.235}
-  triangleCount: 1328
+  measuredSizeMeters: {x: 0.244, y: 0.1482, z: 0.499}
+  triangleCount: 5068
   sourceFbx: CTCC_PROP_BulkheadLamp
   subPart: 
   sourceBlend: ArtSource/Blender/CTCC_PROP_BulkheadLamp.blend
@@ -125,7 +125,11 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
+  - {fileID: 2100000, guid: 677a32887ff95524c9d7349da980f9b1, type: 2}
   - {fileID: 2100000, guid: c57e50fef860f7a4cbfdb2acc56940c8, type: 2}
+  - {fileID: 2100000, guid: 97af9ca4795a1af4e82963f43677dd39, type: 2}
+  - {fileID: 2100000, guid: 5e82010949fbc8248869b7570a108e8c, type: 2}
+  - {fileID: 2100000, guid: 30637ebead929464289c9ae3287d1f5b, type: 2}
   - {fileID: 2100000, guid: 74f04f657196db741af3853d975b7105, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0

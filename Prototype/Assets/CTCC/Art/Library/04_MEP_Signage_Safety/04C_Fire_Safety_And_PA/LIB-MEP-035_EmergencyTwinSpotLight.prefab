@@ -53,8 +53,8 @@ MonoBehaviour:
   subFamilyFolder: 04C_Fire_Safety_And_PA
   mountType: 1
   defaultLayer: 0
-  measuredSizeMeters: {x: 0.31317872, y: 0.30723843, z: 0.11890561}
-  triangleCount: 584
+  measuredSizeMeters: {x: 0.31994778, y: 0.32439795, z: 0.13700978}
+  triangleCount: 1812
   sourceFbx: CTCC_REAL_MainBlockInfra
   subPart: EmergencyTwinSpotLight
   sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockInfra.blend

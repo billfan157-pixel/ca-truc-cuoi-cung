@@ -142,8 +142,8 @@ MonoBehaviour:
   subFamilyFolder: 08D_Doors_Windows_And_Thresholds
   mountType: 5
   defaultLayer: 0
-  measuredSizeMeters: {x: 1.18, y: 0.232, z: 0.019499999}
-  triangleCount: 1064
+  measuredSizeMeters: {x: 1.18, y: 0.234, z: 0.019494839}
+  triangleCount: 2240
   sourceFbx: CTCC_ENV_CH01DoorSill
   subPart: 
   sourceBlend: ArtSource/Blender/LOC01/CTCC_ENV_CH01DoorSill.blend

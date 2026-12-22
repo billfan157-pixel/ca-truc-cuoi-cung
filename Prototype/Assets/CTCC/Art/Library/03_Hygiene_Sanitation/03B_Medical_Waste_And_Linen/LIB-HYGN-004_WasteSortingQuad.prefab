@@ -143,8 +143,8 @@ MonoBehaviour:
   subFamilyFolder: 03B_Medical_Waste_And_Linen
   mountType: 0
   defaultLayer: 0
-  measuredSizeMeters: {x: 1.24, y: 0.472, z: 0.34300002}
-  triangleCount: 1844
+  measuredSizeMeters: {x: 1.24, y: 0.476, z: 0.35300002}
+  triangleCount: 6516
   sourceFbx: CTCC_REAL_MedicalStandardKit
   subPart: WasteSortingQuad
   sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_MedicalStandardKit.blend

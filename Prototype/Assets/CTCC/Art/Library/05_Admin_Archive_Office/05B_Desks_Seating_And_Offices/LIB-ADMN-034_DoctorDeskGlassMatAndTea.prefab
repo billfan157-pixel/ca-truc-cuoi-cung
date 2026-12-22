@@ -53,8 +53,8 @@ MonoBehaviour:
   subFamilyFolder: 05B_Desks_Seating_And_Offices
   mountType: 3
   defaultLayer: 1
-  measuredSizeMeters: {x: 0.90000004, y: 0.23800005, z: 0.46499997}
-  triangleCount: 800
+  measuredSizeMeters: {x: 0.91400003, y: 0.41550002, z: 0.47856602}
+  triangleCount: 4504
   sourceFbx: CTCC_REAL_VN2005ClinicalOffice
   subPart: DoctorDeskGlassMatAndTea
   sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_VN2005ClinicalOffice.blend

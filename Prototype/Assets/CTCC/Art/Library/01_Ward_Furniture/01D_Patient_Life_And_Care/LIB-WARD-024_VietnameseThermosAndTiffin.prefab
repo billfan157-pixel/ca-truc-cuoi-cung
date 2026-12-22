@@ -143,8 +143,8 @@ MonoBehaviour:
   subFamilyFolder: 01D_Patient_Life_And_Care
   mountType: 3
   defaultLayer: 1
-  measuredSizeMeters: {x: 0.4895, y: 0.374, z: 0.297}
-  triangleCount: 2122
+  measuredSizeMeters: {x: 0.499, y: 0.376, z: 0.30500004}
+  triangleCount: 6832
   sourceFbx: CTCC_REAL_VN2005WardLife
   subPart: VietnameseThermosAndTiffin
   sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_VN2005WardLife.blend

@@ -175,8 +175,8 @@ MonoBehaviour:
   subFamilyFolder: 08C_Structural_Beams_Arches_And_Rails
   mountType: 1
   defaultLayer: 0
-  measuredSizeMeters: {x: 0.4, y: 0.9539497, z: 1.85}
-  triangleCount: 324
+  measuredSizeMeters: {x: 0.46, y: 0.9575002, z: 1.91}
+  triangleCount: 2536
   sourceFbx: CTCC_REAL_HospitalArchKit
   subPart: ExteriorCorbelBracket
   sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_HospitalArchKit.blend

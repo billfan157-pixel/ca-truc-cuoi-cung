@@ -64,6 +64,10 @@ Material:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _ReliefTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _SpecGlossMap:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
@@ -91,13 +95,17 @@ Material:
     - _CeilingGrime: 0
     - _ClearCoatMask: 0
     - _ClearCoatSmoothness: 0
+    - _ContactAO: 0.28
+    - _CrackStrength: 0.1
     - _Cull: 2
     - _Cutoff: 0.5
     - _DetailAlbedoMapScale: 1
     - _DetailNormalMapScale: 1
     - _DstBlend: 0
     - _DstBlendAlpha: 0
+    - _DustStrength: 0.14
     - _EnvironmentReflections: 1
+    - _ExpansionJoint: 0
     - _FloorWear: 0.04
     - _GlossMapScale: 0
     - _Glossiness: 0
@@ -116,6 +124,7 @@ Material:
     - _SpecularHighlights: 1
     - _SrcBlend: 1
     - _SrcBlendAlpha: 1
+    - _StreakStrength: 0.1
     - _Surface: 0
     - _TileCells: 0
     - _WorkflowMode: 1
@@ -126,6 +135,7 @@ Material:
     - _Color: {r: 0.09499996, g: 0.14499995, b: 0.089999996, a: 1}
     - _DampTint: {r: 0.32, g: 0.36, b: 0.31, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
+    - _ReliefParams: {r: 1, g: 0, b: 0, a: 0}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

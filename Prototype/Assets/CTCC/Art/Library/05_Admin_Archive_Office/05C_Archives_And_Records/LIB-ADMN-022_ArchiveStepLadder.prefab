@@ -174,8 +174,8 @@ MonoBehaviour:
   subFamilyFolder: 05C_Archives_And_Records
   mountType: 0
   defaultLayer: 0
-  measuredSizeMeters: {x: 0.476, y: 1.161042, z: 0.7033929}
-  triangleCount: 972
+  measuredSizeMeters: {x: 0.502, y: 1.160586, z: 0.70900005}
+  triangleCount: 4268
   sourceFbx: CTCC_REAL_AdminArchive
   subPart: ArchiveStepLadder
   sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_AdminArchive.blend

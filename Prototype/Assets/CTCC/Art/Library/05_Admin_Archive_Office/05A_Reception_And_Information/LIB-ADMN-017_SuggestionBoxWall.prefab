@@ -175,8 +175,8 @@ MonoBehaviour:
   subFamilyFolder: 05A_Reception_And_Information
   mountType: 1
   defaultLayer: 0
-  measuredSizeMeters: {x: 0.36, y: 0.46, z: 0.16900004}
-  triangleCount: 542
+  measuredSizeMeters: {x: 0.402237, y: 0.476, z: 0.18109748}
+  triangleCount: 3114
   sourceFbx: CTCC_REAL_MedicalStandardKit
   subPart: SuggestionBoxWall
   sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_MedicalStandardKit.blend

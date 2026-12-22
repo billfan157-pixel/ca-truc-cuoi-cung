@@ -52,8 +52,8 @@ MonoBehaviour:
   subFamilyFolder: 05B_Desks_Seating_And_Offices
   mountType: 0
   defaultLayer: 0
-  measuredSizeMeters: {x: 0.74, y: 0.98249996, z: 0.1605001}
-  triangleCount: 1128
+  measuredSizeMeters: {x: 0.74, y: 0.98249996, z: 0.17367478}
+  triangleCount: 4172
   sourceFbx: CTCC_REAL_WardLife
   subPart: LabCoatRack
   sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_WardLife.blend

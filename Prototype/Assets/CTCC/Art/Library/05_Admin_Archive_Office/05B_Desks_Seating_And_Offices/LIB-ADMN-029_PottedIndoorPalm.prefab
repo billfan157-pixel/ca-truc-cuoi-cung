@@ -84,8 +84,8 @@ MonoBehaviour:
   subFamilyFolder: 05B_Desks_Seating_And_Offices
   mountType: 0
   defaultLayer: 0
-  measuredSizeMeters: {x: 0.809051, y: 1.1422197, z: 0.80905104}
-  triangleCount: 2052
+  measuredSizeMeters: {x: 0.809051, y: 1.1422737, z: 0.80905104}
+  triangleCount: 4488
   sourceFbx: CTCC_REAL_WardLife
   subPart: PottedIndoorPalm
   sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_WardLife.blend

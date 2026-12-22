@@ -53,8 +53,8 @@ MonoBehaviour:
   subFamilyFolder: 01D_Patient_Life_And_Care
   mountType: 0
   defaultLayer: 0
-  measuredSizeMeters: {x: 0.7600001, y: 1.2223809, z: 0.30200016}
-  triangleCount: 1000
+  measuredSizeMeters: {x: 0.77459884, y: 1.2233199, z: 0.31700012}
+  triangleCount: 3496
   sourceFbx: CTCC_REAL_WardLife
   subPart: CrutchesAndStools
   sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_WardLife.blend

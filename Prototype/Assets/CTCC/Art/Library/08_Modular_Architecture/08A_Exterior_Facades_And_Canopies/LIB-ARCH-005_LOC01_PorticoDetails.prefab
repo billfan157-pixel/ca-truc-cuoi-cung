@@ -52,8 +52,8 @@ MonoBehaviour:
   subFamilyFolder: 08A_Exterior_Facades_And_Canopies
   mountType: 5
   defaultLayer: 0
-  measuredSizeMeters: {x: 1.51, y: 0.8488375, z: 0.84999996}
-  triangleCount: 1328
+  measuredSizeMeters: {x: 1.5120001, y: 0.874606, z: 0.8539999}
+  triangleCount: 5220
   sourceFbx: CTCC_LOC01_PorticoDetails
   subPart: 
   sourceBlend: ArtSource/Blender/WorldRealism/CTCC_LOC01_PorticoDetails.blend

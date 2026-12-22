@@ -53,8 +53,8 @@ MonoBehaviour:
   subFamilyFolder: 04B_HVAC_Lighting_And_Plumbing
   mountType: 1
   defaultLayer: 0
-  measuredSizeMeters: {x: 0.3625, y: 1.1324998, z: 0.102000125}
-  triangleCount: 1062
+  measuredSizeMeters: {x: 0.367, y: 1.1369998, z: 0.10500012}
+  triangleCount: 4170
   sourceFbx: CTCC_REAL_VN2005WardLife
   subPart: CeilingFanRegulatorBox
   sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_VN2005WardLife.blend

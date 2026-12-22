@@ -43,8 +43,8 @@ LODGroup:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2496334603262701323}
   serializedVersion: 2
-  m_LocalReferencePoint: {x: -0.00041616708, y: 0.2400059, z: -0.000035464764}
-  m_Size: 0.48398808
+  m_LocalReferencePoint: {x: -0.000027626753, y: 0.2420053, z: -0.000042051077}
+  m_Size: 0.48402533
   m_FadeMode: 0
   m_AnimateCrossFading: 0
   m_LastLODIsBillboard: 0
@@ -205,8 +205,8 @@ MonoBehaviour:
   subFamilyFolder: 01D_Patient_Life_And_Care
   mountType: 0
   defaultLayer: 0
-  measuredSizeMeters: {x: 0.30983233, y: 0.4839881, z: 0.31039357}
-  triangleCount: 2148
+  measuredSizeMeters: {x: 0.31043586, y: 0.48402536, z: 0.31029657}
+  triangleCount: 7608
   sourceFbx: CTCC_LOC03_WardStool
   subPart: 
   sourceBlend: ArtSource/Blender/LOC03/CTCC_LOC03_WardStool.blend

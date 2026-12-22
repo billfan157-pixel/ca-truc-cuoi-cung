@@ -53,8 +53,8 @@ MonoBehaviour:
   subFamilyFolder: 04D_Signage_Posters_And_Clocks
   mountType: 1
   defaultLayer: 0
-  measuredSizeMeters: {x: 0.81, y: 0.60999995, z: 0.028000072}
-  triangleCount: 218
+  measuredSizeMeters: {x: 0.838, y: 0.63799995, z: 0.04831907}
+  triangleCount: 2054
   sourceFbx: CTCC_REAL_ArchMEP
   subPart: WallPosterER
   sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_ArchMEP.blend

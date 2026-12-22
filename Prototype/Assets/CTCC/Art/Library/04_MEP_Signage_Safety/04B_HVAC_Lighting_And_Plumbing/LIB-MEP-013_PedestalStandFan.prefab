@@ -174,8 +174,8 @@ MonoBehaviour:
   subFamilyFolder: 04B_HVAC_Lighting_And_Plumbing
   mountType: 0
   defaultLayer: 0
-  measuredSizeMeters: {x: 0.48000002, y: 1.5199999, z: 0.44000015}
-  triangleCount: 844
+  measuredSizeMeters: {x: 0.49198887, y: 1.5259943, z: 0.45600015}
+  triangleCount: 5560
   sourceFbx: CTCC_REAL_AdminArchive
   subPart: PedestalStandFan
   sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_AdminArchive.blend

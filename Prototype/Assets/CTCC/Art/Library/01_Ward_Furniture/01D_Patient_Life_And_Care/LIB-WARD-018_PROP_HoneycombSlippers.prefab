@@ -52,8 +52,8 @@ MonoBehaviour:
   subFamilyFolder: 01D_Patient_Life_And_Care
   mountType: 0
   defaultLayer: 0
-  measuredSizeMeters: {x: 0.2759062, y: 0.30592018, z: 0.059}
-  triangleCount: 1400
+  measuredSizeMeters: {x: 0.27931133, y: 0.2871248, z: 0.059}
+  triangleCount: 4376
   sourceFbx: CTCC_PROP_HoneycombSlippers
   subPart: 
   sourceBlend: ArtSource/Blender/LOC03/CTCC_PROP_HoneycombSlippers.blend
@@ -124,7 +124,9 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 021ab1c4f2e24864d92b11703b89d517, type: 2}
+  - {fileID: 2100000, guid: 7f916818ddeb62641b24e4436695842a, type: 2}
+  - {fileID: 2100000, guid: 677a32887ff95524c9d7349da980f9b1, type: 2}
+  - {fileID: 2100000, guid: e394b7e883f222a49a528499b8c007cc, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

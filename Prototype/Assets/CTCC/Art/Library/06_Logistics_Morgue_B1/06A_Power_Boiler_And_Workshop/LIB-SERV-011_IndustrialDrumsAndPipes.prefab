@@ -53,8 +53,8 @@ MonoBehaviour:
   subFamilyFolder: 06A_Power_Boiler_And_Workshop
   mountType: 0
   defaultLayer: 0
-  measuredSizeMeters: {x: 1.4029871, y: 0.88200015, z: 1.1314337}
-  triangleCount: 984
+  measuredSizeMeters: {x: 1.4300001, y: 1.3539658, z: 1.0979999}
+  triangleCount: 5572
   sourceFbx: CTCC_REAL_BasementService
   subPart: IndustrialDrumsAndPipes
   sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_BasementService.blend

@@ -52,8 +52,8 @@ MonoBehaviour:
   subFamilyFolder: 04D_Signage_Posters_And_Clocks
   mountType: 1
   defaultLayer: 0
-  measuredSizeMeters: {x: 1, y: 0.018000003, z: 0.38}
-  triangleCount: 252
+  measuredSizeMeters: {x: 1, y: 0.0265828, z: 0.38}
+  triangleCount: 3020
   sourceFbx: CTCC_ENV_EnamelSignPlate
   subPart: 
   sourceBlend: ArtSource/Blender/CTCC_ENV_EnamelSignPlate.blend

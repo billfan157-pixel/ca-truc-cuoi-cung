@@ -53,12 +53,12 @@ MonoBehaviour:
   subFamilyFolder: 01D_Patient_Life_And_Care
   mountType: 3
   defaultLayer: 1
-  measuredSizeMeters: {x: 0.34180003, y: 0.222, z: 0.134}
-  triangleCount: 1076
+  measuredSizeMeters: {x: 0.34210002, y: 0.222, z: 0.1345}
+  triangleCount: 5084
   sourceFbx: CTCC_PROP_CH01CareSupplies
   subPart: 
   sourceBlend: ArtSource/Blender/LOC03/CTCC_PROP_CH01CareSupplies.blend
-  generatorScript: tools/blender_assets/build_ch01_art.py
+  generatorScript: tools/blender_assets/loc03/build_ward_props_store.py
 --- !u!1 &6832182443943804749
 GameObject:
   m_ObjectHideFlags: 0

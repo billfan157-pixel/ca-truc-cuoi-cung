@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: TropicalMoss
+  m_Shader: {fileID: 4800000, guid: 7cf28e8d29324614aa6d437ca49f70aa, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BaseMap:
+        m_Texture: {fileID: 2800000, guid: 3cbbc9d7d95d41e42be3a32f4f376005, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _BumpMap:
+        m_Texture: {fileID: 2800000, guid: 0e653cc019cd8e34f8f509054956653e, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MaskMap:
+        m_Texture: {fileID: 2800000, guid: aa0e06ed7d527244995802223dbd4483, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _BumpScale: 1.15
+    - _CanopyAO: 0.38
+    - _Cutoff: 0.28
+    - _SSSStrength: 0.24
+    - _Wetness: 0.3
+    - _WindAmp: 0.006
+    - _WindSpeed: 0.45
+    m_Colors:
+    - _BaseColor: {r: 0.82, g: 0.92, b: 0.74, a: 1}
+    - _SSSColor: {r: 0.36, g: 0.62, b: 0.3, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

@@ -67,8 +67,13 @@ MeshRenderer:
   m_RendererPriority: 0
   m_Materials:
   - {fileID: 2100000, guid: a6d680d26355b5144b44f3d8ab1842f4, type: 2}
+  - {fileID: 2100000, guid: 72a61f9056358294a8e6e85b9833e653, type: 2}
+  - {fileID: 2100000, guid: 97af9ca4795a1af4e82963f43677dd39, type: 2}
   - {fileID: 2100000, guid: c57e50fef860f7a4cbfdb2acc56940c8, type: 2}
   - {fileID: 2100000, guid: 104e59794f2e80f47a1e7655956381aa, type: 2}
+  - {fileID: 2100000, guid: dac2a5e4fd97dee4597ece6712fcea57, type: 2}
+  - {fileID: 2100000, guid: d4257269ec0176c4f968a055082d898c, type: 2}
+  - {fileID: 2100000, guid: 72be9becb0692d946af4bcbc9346ca52, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -159,8 +164,13 @@ MeshRenderer:
   m_RendererPriority: 0
   m_Materials:
   - {fileID: 2100000, guid: a6d680d26355b5144b44f3d8ab1842f4, type: 2}
+  - {fileID: 2100000, guid: 72a61f9056358294a8e6e85b9833e653, type: 2}
+  - {fileID: 2100000, guid: 97af9ca4795a1af4e82963f43677dd39, type: 2}
   - {fileID: 2100000, guid: c57e50fef860f7a4cbfdb2acc56940c8, type: 2}
   - {fileID: 2100000, guid: 104e59794f2e80f47a1e7655956381aa, type: 2}
+  - {fileID: 2100000, guid: dac2a5e4fd97dee4597ece6712fcea57, type: 2}
+  - {fileID: 2100000, guid: d4257269ec0176c4f968a055082d898c, type: 2}
+  - {fileID: 2100000, guid: 72be9becb0692d946af4bcbc9346ca52, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -251,8 +261,13 @@ MeshRenderer:
   m_RendererPriority: 0
   m_Materials:
   - {fileID: 2100000, guid: a6d680d26355b5144b44f3d8ab1842f4, type: 2}
+  - {fileID: 2100000, guid: 72a61f9056358294a8e6e85b9833e653, type: 2}
+  - {fileID: 2100000, guid: 97af9ca4795a1af4e82963f43677dd39, type: 2}
   - {fileID: 2100000, guid: c57e50fef860f7a4cbfdb2acc56940c8, type: 2}
   - {fileID: 2100000, guid: 104e59794f2e80f47a1e7655956381aa, type: 2}
+  - {fileID: 2100000, guid: dac2a5e4fd97dee4597ece6712fcea57, type: 2}
+  - {fileID: 2100000, guid: d4257269ec0176c4f968a055082d898c, type: 2}
+  - {fileID: 2100000, guid: 72be9becb0692d946af4bcbc9346ca52, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -319,8 +334,8 @@ LODGroup:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4378811939285962080}
   serializedVersion: 2
-  m_LocalReferencePoint: {x: 0, y: 1.393086, z: 0}
-  m_Size: 6.24
+  m_LocalReferencePoint: {x: 0, y: 1.4027252, z: -0.047273636}
+  m_Size: 6.26
   m_FadeMode: 0
   m_AnimateCrossFading: 0
   m_LastLODIsBillboard: 0
@@ -391,8 +406,8 @@ MonoBehaviour:
   subFamilyFolder: 07B_Site_Utilities_And_Kiosks
   mountType: 4
   defaultLayer: 0
-  measuredSizeMeters: {x: 6.24, y: 2.7861726, z: 4.8309054}
-  triangleCount: 1262
+  measuredSizeMeters: {x: 6.26, y: 2.8054512, z: 4.925453}
+  triangleCount: 6124
   sourceFbx: CTCC_ENV_ParkingShedBay
   subPart: 
   sourceBlend: ArtSource/Blender/CTCC_ENV_ParkingShedBay.blend

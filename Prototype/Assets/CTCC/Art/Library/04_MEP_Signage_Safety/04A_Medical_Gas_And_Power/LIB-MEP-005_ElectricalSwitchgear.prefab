@@ -175,8 +175,8 @@ MonoBehaviour:
   subFamilyFolder: 04A_Medical_Gas_And_Power
   mountType: 0
   defaultLayer: 0
-  measuredSizeMeters: {x: 0.94, y: 2.3799999, z: 0.61650026}
-  triangleCount: 1232
+  measuredSizeMeters: {x: 0.94159997, y: 2.3799999, z: 0.61650026}
+  triangleCount: 4876
   sourceFbx: CTCC_REAL_ArchMEP
   subPart: ElectricalSwitchgear
   sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_ArchMEP.blend

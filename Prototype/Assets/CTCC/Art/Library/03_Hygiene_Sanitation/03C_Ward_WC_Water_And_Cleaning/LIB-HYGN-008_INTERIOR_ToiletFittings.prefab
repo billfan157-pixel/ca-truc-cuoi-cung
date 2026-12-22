@@ -142,8 +142,8 @@ MonoBehaviour:
   subFamilyFolder: 03C_Ward_WC_Water_And_Cleaning
   mountType: 1
   defaultLayer: 0
-  measuredSizeMeters: {x: 0.186, y: 0.13492766, z: 0.145}
-  triangleCount: 748
+  measuredSizeMeters: {x: 0.19698282, y: 0.13399999, z: 0.14899999}
+  triangleCount: 2332
   sourceFbx: CTCC_INTERIOR_ToiletFittings
   subPart: 
   sourceBlend: ArtSource/Blender/CampusV2/CTCC_INTERIOR_ToiletFittings.blend

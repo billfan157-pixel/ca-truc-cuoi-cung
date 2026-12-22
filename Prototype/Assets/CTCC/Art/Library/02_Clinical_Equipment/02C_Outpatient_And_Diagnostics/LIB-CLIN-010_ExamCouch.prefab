@@ -52,8 +52,8 @@ MonoBehaviour:
   subFamilyFolder: 02C_Outpatient_And_Diagnostics
   mountType: 0
   defaultLayer: 0
-  measuredSizeMeters: {x: 1.9238718, y: 1.008, z: 0.66000015}
-  triangleCount: 1048
+  measuredSizeMeters: {x: 1.9243164, y: 1.008, z: 0.66000015}
+  triangleCount: 3528
   sourceFbx: CTCC_PROP_OutpatientExamSet
   subPart: ExamCouch
   sourceBlend: ArtSource/Blender/CampusV2/CTCC_PROP_OutpatientExamSet.blend

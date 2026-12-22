@@ -35,20 +35,30 @@ Material:
         m_Texture: {fileID: 2800000, guid: 9aa97667a8cafab4d9789a5ba653f952, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _ReliefTex:
+        m_Texture: {fileID: 2800000, guid: 14cd2d62a37d5d4469cdc34bdfd155ee, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _BumpScale: 0.3
-    - _CeilingGrime: 0.02
-    - _FloorWear: 0.08
-    - _MacroScale: 0.28
-    - _MacroStrength: 0.08
-    - _MicroGrain: 0.02
-    - _OcclusionStrength: 0.7
-    - _RisingDamp: 0.04
+    - _BumpScale: 0.4
+    - _CeilingGrime: 0.04
+    - _ContactAO: 0.22
+    - _CrackStrength: 0.04
+    - _DustStrength: 0.08
+    - _ExpansionJoint: 3.6
+    - _FloorWear: 0.12
+    - _MacroScale: 0.26
+    - _MacroStrength: 0.14
+    - _MicroGrain: 0.04
+    - _OcclusionStrength: 0.76
+    - _RisingDamp: 0.06
     - _Smoothness: 1
-    - _TileCells: 0
+    - _StreakStrength: 0.06
+    - _TileCells: 8
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
     - _DampTint: {r: 0.32, g: 0.36, b: 0.31, a: 1}
+    - _ReliefParams: {r: 5.61, g: 0.2666, b: 0, a: 0.14}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

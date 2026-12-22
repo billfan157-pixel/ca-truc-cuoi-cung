@@ -67,9 +67,6 @@ MeshRenderer:
   m_RendererPriority: 0
   m_Materials:
   - {fileID: 2100000, guid: 88bfac1d01a2aa94aa3bf3079d0431e1, type: 2}
-  - {fileID: 2100000, guid: 97af9ca4795a1af4e82963f43677dd39, type: 2}
-  - {fileID: 2100000, guid: dac2a5e4fd97dee4597ece6712fcea57, type: 2}
-  - {fileID: 2100000, guid: ae6c797e697db7146850d4e38f66f53a, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -136,8 +133,8 @@ LODGroup:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1092281373198260635}
   serializedVersion: 2
-  m_LocalReferencePoint: {x: -0.08002059, y: 1.4525241, z: 0.1254812}
-  m_Size: 2.6806104
+  m_LocalReferencePoint: {x: -0.11966452, y: 1.4608976, z: 0.16041028}
+  m_Size: 2.700217
   m_FadeMode: 0
   m_AnimateCrossFading: 0
   m_LastLODIsBillboard: 0
@@ -222,9 +219,6 @@ MeshRenderer:
   m_RendererPriority: 0
   m_Materials:
   - {fileID: 2100000, guid: 88bfac1d01a2aa94aa3bf3079d0431e1, type: 2}
-  - {fileID: 2100000, guid: 97af9ca4795a1af4e82963f43677dd39, type: 2}
-  - {fileID: 2100000, guid: dac2a5e4fd97dee4597ece6712fcea57, type: 2}
-  - {fileID: 2100000, guid: ae6c797e697db7146850d4e38f66f53a, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -300,8 +294,8 @@ MonoBehaviour:
   subFamilyFolder: 08C_Structural_Beams_Arches_And_Rails
   mountType: 5
   defaultLayer: 0
-  measuredSizeMeters: {x: 0.35704115, y: 2.6806107, z: 0.29396307}
-  triangleCount: 1155
+  measuredSizeMeters: {x: 0.436329, y: 2.7002172, z: 0.36382127}
+  triangleCount: 6793
   sourceFbx: CTCC_ENV_CH01CanopyDrain
   subPart: 
   sourceBlend: ArtSource/Blender/CTCC_ENV_CH01CanopyDrain.blend
@@ -373,9 +367,6 @@ MeshRenderer:
   m_RendererPriority: 0
   m_Materials:
   - {fileID: 2100000, guid: 88bfac1d01a2aa94aa3bf3079d0431e1, type: 2}
-  - {fileID: 2100000, guid: 97af9ca4795a1af4e82963f43677dd39, type: 2}
-  - {fileID: 2100000, guid: dac2a5e4fd97dee4597ece6712fcea57, type: 2}
-  - {fileID: 2100000, guid: ae6c797e697db7146850d4e38f66f53a, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

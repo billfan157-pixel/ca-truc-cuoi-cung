@@ -66,11 +66,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 88bfac1d01a2aa94aa3bf3079d0431e1, type: 2}
-  - {fileID: 2100000, guid: 97af9ca4795a1af4e82963f43677dd39, type: 2}
-  - {fileID: 2100000, guid: 677a32887ff95524c9d7349da980f9b1, type: 2}
-  - {fileID: 2100000, guid: 6e5f65f58022b6942961a0d506b946d0, type: 2}
-  - {fileID: 2100000, guid: dac2a5e4fd97dee4597ece6712fcea57, type: 2}
+  - {fileID: 2100000, guid: 5cec0b0850b67874c937e3cadc4622eb, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -147,11 +143,11 @@ MonoBehaviour:
   subFamilyFolder: 01A_Beds_And_Frames
   mountType: 0
   defaultLayer: 0
-  measuredSizeMeters: {x: 0.9759796, y: 1.1409671, z: 2.087}
-  triangleCount: 19584
+  measuredSizeMeters: {x: 0.906, y: 1.1414663, z: 2.106}
+  triangleCount: 66052
   sourceFbx: CTCC_PROP_Ward102Bed
   subPart: 
-  sourceBlend: ArtSource/Blender/CTCC_PROP_Ward102Bed.blend
+  sourceBlend: ArtSource/Blender/LOC03/CTCC_PROP_Ward102Bed.blend
   generatorScript: tools/blender_assets/build_ward102_bed.py
 --- !u!1 &3775944429841194065
 GameObject:
@@ -219,8 +215,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 273b44bfc71d2074c83f27340f3312ba, type: 2}
-  - {fileID: 2100000, guid: ab4cf5ce43bc4f845848218403f2630c, type: 2}
+  - {fileID: 2100000, guid: 5cec0b0850b67874c937e3cadc4622eb, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -310,7 +305,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 68792d4c15e225a4db5141e6d7a5c55e, type: 2}
+  - {fileID: 2100000, guid: 5cec0b0850b67874c937e3cadc4622eb, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

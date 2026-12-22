@@ -143,8 +143,8 @@ MonoBehaviour:
   subFamilyFolder: 02D_Treatment_And_Sterilization
   mountType: 0
   defaultLayer: 0
-  measuredSizeMeters: {x: 0.92100006, y: 1.005, z: 0.5201948}
-  triangleCount: 2654
+  measuredSizeMeters: {x: 0.92700005, y: 1.005, z: 0.5220001}
+  triangleCount: 6030
   sourceFbx: CTCC_REAL_MedicalStandardKit
   subPart: InjectionCart
   sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_MedicalStandardKit.blend

@@ -176,7 +176,7 @@ MonoBehaviour:
   mountType: 0
   defaultLayer: 0
   measuredSizeMeters: {x: 1.54, y: 2.685, z: 1.0950003}
-  triangleCount: 2636
+  triangleCount: 4368
   sourceFbx: CTCC_REAL_HospitalArchKit
   subPart: HospitalInteriorDoorSet
   sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_HospitalArchKit.blend

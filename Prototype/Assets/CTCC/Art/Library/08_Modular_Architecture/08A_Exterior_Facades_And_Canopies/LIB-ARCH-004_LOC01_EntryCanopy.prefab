@@ -388,7 +388,7 @@ MonoBehaviour:
   mountType: 5
   defaultLayer: 0
   measuredSizeMeters: {x: 5.0600004, y: 3.89, z: 3.14}
-  triangleCount: 11069
+  triangleCount: 17970
   sourceFbx: CTCC_LOC01_EntryCanopy
   subPart: 
   sourceBlend: ArtSource/Blender/LOC01/CTCC_LOC01_EntryCanopy.blend

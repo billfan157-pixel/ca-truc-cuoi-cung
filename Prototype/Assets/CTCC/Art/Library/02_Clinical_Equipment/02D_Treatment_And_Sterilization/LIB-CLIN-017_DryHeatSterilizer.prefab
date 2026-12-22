@@ -53,8 +53,8 @@ MonoBehaviour:
   subFamilyFolder: 02D_Treatment_And_Sterilization
   mountType: 3
   defaultLayer: 0
-  measuredSizeMeters: {x: 0.54, y: 0.672, z: 0.4930001}
-  triangleCount: 836
+  measuredSizeMeters: {x: 0.554, y: 0.7279999, z: 0.504}
+  triangleCount: 6332
   sourceFbx: CTCC_REAL_MedicalStandardKit
   subPart: DryHeatSterilizer
   sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_MedicalStandardKit.blend

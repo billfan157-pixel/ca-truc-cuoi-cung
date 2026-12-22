@@ -66,7 +66,10 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 05ee1dd87cc16a543b490c2014ebc186, type: 2}
+  - {fileID: 2100000, guid: ae6c797e697db7146850d4e38f66f53a, type: 2}
+  - {fileID: 2100000, guid: 1e77fec43c53e3b4b89f7a9088490543, type: 2}
+  - {fileID: 2100000, guid: 61a2ec6c8b63b5f43b27cab971be6cfc, type: 2}
+  - {fileID: 2100000, guid: dac2a5e4fd97dee4597ece6712fcea57, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -142,8 +145,8 @@ MonoBehaviour:
   subFamilyFolder: 08B_Roofs_Chimney_And_Site_Walls
   mountType: 5
   defaultLayer: 0
-  measuredSizeMeters: {x: 4.0699997, y: 2.3074996, z: 0.46000025}
-  triangleCount: 11768
+  measuredSizeMeters: {x: 4.2799997, y: 2.5399997, z: 0.48000026}
+  triangleCount: 14442
   sourceFbx: CTCC_ENV_CourtyardFenceBay
   subPart: 
   sourceBlend: ArtSource/Blender/LOC01/CTCC_ENV_CourtyardFenceBay.blend
@@ -191,8 +194,8 @@ LODGroup:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4575258106588788463}
   serializedVersion: 2
-  m_LocalReferencePoint: {x: 0.0149998665, y: 1.1537497, z: -0.00000013411045}
-  m_Size: 4.0699997
+  m_LocalReferencePoint: {x: 0.099999905, y: 1.2699997, z: -0.00000014901161}
+  m_Size: 4.2799997
   m_FadeMode: 0
   m_AnimateCrossFading: 0
   m_LastLODIsBillboard: 0
@@ -276,7 +279,10 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 05ee1dd87cc16a543b490c2014ebc186, type: 2}
+  - {fileID: 2100000, guid: ae6c797e697db7146850d4e38f66f53a, type: 2}
+  - {fileID: 2100000, guid: 1e77fec43c53e3b4b89f7a9088490543, type: 2}
+  - {fileID: 2100000, guid: 61a2ec6c8b63b5f43b27cab971be6cfc, type: 2}
+  - {fileID: 2100000, guid: dac2a5e4fd97dee4597ece6712fcea57, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -366,7 +372,10 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 05ee1dd87cc16a543b490c2014ebc186, type: 2}
+  - {fileID: 2100000, guid: ae6c797e697db7146850d4e38f66f53a, type: 2}
+  - {fileID: 2100000, guid: 1e77fec43c53e3b4b89f7a9088490543, type: 2}
+  - {fileID: 2100000, guid: 61a2ec6c8b63b5f43b27cab971be6cfc, type: 2}
+  - {fileID: 2100000, guid: dac2a5e4fd97dee4597ece6712fcea57, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

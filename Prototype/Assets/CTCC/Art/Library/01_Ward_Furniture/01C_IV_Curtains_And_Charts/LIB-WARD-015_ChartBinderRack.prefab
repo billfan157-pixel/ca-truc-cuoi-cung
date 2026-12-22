@@ -53,8 +53,8 @@ MonoBehaviour:
   subFamilyFolder: 01C_IV_Curtains_And_Charts
   mountType: 0
   defaultLayer: 0
-  measuredSizeMeters: {x: 0.658, y: 1.1939999, z: 0.36459607}
-  triangleCount: 3872
+  measuredSizeMeters: {x: 0.66999996, y: 1.1939999, z: 0.36600012}
+  triangleCount: 7248
   sourceFbx: CTCC_REAL_MedicalStandardKit
   subPart: ChartBinderRack
   sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_MedicalStandardKit.blend

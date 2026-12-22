@@ -175,8 +175,8 @@ MonoBehaviour:
   subFamilyFolder: 05A_Reception_And_Information
   mountType: 1
   defaultLayer: 0
-  measuredSizeMeters: {x: 1.32, y: 0.9709999, z: 0.1025001}
-  triangleCount: 218
+  measuredSizeMeters: {x: 1.3280001, y: 0.97499996, z: 0.104000114}
+  triangleCount: 3858
   sourceFbx: CTCC_REAL_WardLife
   subPart: CorkNoticeBoard
   sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_WardLife.blend

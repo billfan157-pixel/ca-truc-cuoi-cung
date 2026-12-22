@@ -53,8 +53,8 @@ MonoBehaviour:
   subFamilyFolder: 04A_Medical_Gas_And_Power
   mountType: 2
   defaultLayer: 0
-  measuredSizeMeters: {x: 3.6, y: 0.24000002, z: 0.28}
-  triangleCount: 1022
+  measuredSizeMeters: {x: 3.624, y: 0.25800002, z: 0.294}
+  triangleCount: 3998
   sourceFbx: CTCC_REAL_MainBlockInfra
   subPart: OverheadMedGasPipeRun
   sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockInfra.blend

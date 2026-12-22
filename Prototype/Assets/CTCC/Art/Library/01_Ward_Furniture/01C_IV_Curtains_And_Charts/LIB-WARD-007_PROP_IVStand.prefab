@@ -325,8 +325,8 @@ MonoBehaviour:
   subFamilyFolder: 01C_IV_Curtains_And_Charts
   mountType: 0
   defaultLayer: 0
-  measuredSizeMeters: {x: 0.5289257, y: 1.9194555, z: 0.5525577}
-  triangleCount: 4424
+  measuredSizeMeters: {x: 0.51028407, y: 1.9180751, z: 0.53534806}
+  triangleCount: 28932
   sourceFbx: CTCC_PROP_IVStand
   subPart: 
   sourceBlend: ArtSource/Blender/LOC03/CTCC_PROP_IVStand.blend
@@ -374,8 +374,8 @@ LODGroup:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7217870778866404860}
   serializedVersion: 2
-  m_LocalReferencePoint: {x: -0.023830593, y: 0.9582721, z: 0.00018882751}
-  m_Size: 1.919455
+  m_LocalReferencePoint: {x: -0.023866877, y: 0.9589623, z: 0.000011399388}
+  m_Size: 1.9180746
   m_FadeMode: 0
   m_AnimateCrossFading: 0
   m_LastLODIsBillboard: 0

@@ -145,8 +145,8 @@ MonoBehaviour:
   subFamilyFolder: 04A_Medical_Gas_And_Power
   mountType: 1
   defaultLayer: 0
-  measuredSizeMeters: {x: 1.44, y: 0.18699999, z: 0.501}
-  triangleCount: 1212
+  measuredSizeMeters: {x: 1.456, y: 0.19100001, z: 0.75}
+  triangleCount: 6232
   sourceFbx: CTCC_PROP_WallGasManifold
   subPart: 
   sourceBlend: ArtSource/Blender/WorldRealism/CTCC_PROP_WallGasManifold.blend

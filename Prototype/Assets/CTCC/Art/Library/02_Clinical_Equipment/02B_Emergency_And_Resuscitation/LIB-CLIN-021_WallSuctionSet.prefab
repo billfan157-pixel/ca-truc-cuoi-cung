@@ -53,7 +53,7 @@ MonoBehaviour:
   mountType: 0
   defaultLayer: 0
   measuredSizeMeters: {x: 0.44, y: 0.947971, z: 0.3706709}
-  triangleCount: 1250
+  triangleCount: 2898
   sourceFbx: CTCC_REAL_ClinicalProps
   subPart: WallSuctionSet
   sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_ClinicalProps.blend

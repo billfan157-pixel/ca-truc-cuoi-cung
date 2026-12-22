@@ -54,7 +54,7 @@ MonoBehaviour:
   mountType: 1
   defaultLayer: 0
   measuredSizeMeters: {x: 1.167, y: 1.7400001, z: 0.4570002}
-  triangleCount: 21923
+  triangleCount: 14959
   sourceFbx: CTCC_LOC03_WardSink
   subPart: 
   sourceBlend: ArtSource/Blender/LOC03/CTCC_LOC03_WardSink.blend

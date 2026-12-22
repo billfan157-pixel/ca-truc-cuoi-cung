@@ -27,13 +27,25 @@ Material:
         m_Texture: {fileID: 2800000, guid: 9888a6a687e713d4fa170cfb14de4de6, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _BumpMap:
+        m_Texture: {fileID: 2800000, guid: f81d97a4d57c9c045bbb613fa9b03a6a, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MaskMap:
+        m_Texture: {fileID: 2800000, guid: 36c10e8a0f1b70149aefc12c767b638a, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _Cutoff: 0.35
-    - _Wetness: 0.7
-    - _WindAmp: 0.042
+    - _BumpScale: 0.96
+    - _CanopyAO: 0.46
+    - _Cutoff: 0.34
+    - _SSSStrength: 0.62
+    - _Wetness: 0.72
+    - _WindAmp: 0.044
     - _WindSpeed: 1.45
     m_Colors:
-    - _BaseColor: {r: 0.84, g: 0.94, b: 0.8, a: 1}
+    - _BaseColor: {r: 0.86, g: 0.96, b: 0.82, a: 1}
+    - _SSSColor: {r: 0.48, g: 0.84, b: 0.42, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

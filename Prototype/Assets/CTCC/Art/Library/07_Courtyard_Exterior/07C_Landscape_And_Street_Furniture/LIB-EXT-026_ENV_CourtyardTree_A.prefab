@@ -43,8 +43,8 @@ LODGroup:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 936404447284526605}
   serializedVersion: 2
-  m_LocalReferencePoint: {x: 0.15135574, y: 2.708376, z: -0.18444586}
-  m_Size: 7.734247
+  m_LocalReferencePoint: {x: -0.31541157, y: 2.7614615, z: 0.18470001}
+  m_Size: 8.279565
   m_FadeMode: 0
   m_AnimateCrossFading: 0
   m_LastLODIsBillboard: 0
@@ -128,8 +128,9 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 7ba0395b6f37d1347bab2b61acf74024, type: 2}
+  - {fileID: 2100000, guid: 596602c1286934e4da663c6593edf027, type: 2}
   - {fileID: 2100000, guid: 183ecc5a7e334c248836158276f5c621, type: 2}
+  - {fileID: 2100000, guid: 7916bc9450ae10e449bfc71fa45c8411, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -205,8 +206,8 @@ MonoBehaviour:
   subFamilyFolder: 07C_Landscape_And_Street_Furniture
   mountType: 4
   defaultLayer: 0
-  measuredSizeMeters: {x: 7.6535225, y: 5.7963624, z: 7.734248}
-  triangleCount: 6513
+  measuredSizeMeters: {x: 7.845067, y: 5.706914, z: 8.279566}
+  triangleCount: 12835
   sourceFbx: CTCC_ENV_CourtyardTree_A
   subPart: 
   sourceBlend: ArtSource/Blender/LOC01/CTCC_ENV_CourtyardTree_A.blend
@@ -277,8 +278,9 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 7ba0395b6f37d1347bab2b61acf74024, type: 2}
+  - {fileID: 2100000, guid: 596602c1286934e4da663c6593edf027, type: 2}
   - {fileID: 2100000, guid: 183ecc5a7e334c248836158276f5c621, type: 2}
+  - {fileID: 2100000, guid: 7916bc9450ae10e449bfc71fa45c8411, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -368,8 +370,9 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 7ba0395b6f37d1347bab2b61acf74024, type: 2}
+  - {fileID: 2100000, guid: 596602c1286934e4da663c6593edf027, type: 2}
   - {fileID: 2100000, guid: 183ecc5a7e334c248836158276f5c621, type: 2}
+  - {fileID: 2100000, guid: 7916bc9450ae10e449bfc71fa45c8411, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

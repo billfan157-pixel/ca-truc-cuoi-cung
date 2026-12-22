@@ -85,8 +85,8 @@ MonoBehaviour:
   subFamilyFolder: 04A_Medical_Gas_And_Power
   mountType: 1
   defaultLayer: 0
-  measuredSizeMeters: {x: 0.14, y: 0.14, z: 0.09000001}
-  triangleCount: 792
+  measuredSizeMeters: {x: 0.152, y: 0.31599995, z: 0.10100002}
+  triangleCount: 2784
   sourceFbx: CTCC_REAL_MainBlockClinical
   subPart: CorridorCallDomeLight
   sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockClinical.blend

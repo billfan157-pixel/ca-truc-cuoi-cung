@@ -144,8 +144,8 @@ MonoBehaviour:
   subFamilyFolder: 05A_Reception_And_Information
   mountType: 1
   defaultLayer: 0
-  measuredSizeMeters: {x: 0.084, y: 1.28, z: 1.18}
-  triangleCount: 678
+  measuredSizeMeters: {x: 0.102249995, y: 1.335, z: 1.257}
+  triangleCount: 3766
   sourceFbx: CTCC_LOC02_InfoCabinet
   subPart: 
   sourceBlend: ArtSource/Blender/WorldRealism/CTCC_LOC02_InfoCabinet.blend

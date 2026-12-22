@@ -233,8 +233,8 @@ MonoBehaviour:
   subFamilyFolder: 08D_Doors_Windows_And_Thresholds
   mountType: 5
   defaultLayer: 0
-  measuredSizeMeters: {x: 2.6, y: 2.6399996, z: 0.5100002}
-  triangleCount: 11498
+  measuredSizeMeters: {x: 2.6, y: 2.6399996, z: 0.5500002}
+  triangleCount: 23554
   sourceFbx: CTCC_ENV_B1SealedDoorE05b
   subPart: 
   sourceBlend: ArtSource/Blender/CTCC_ENV_B1SealedDoorE05b.blend
@@ -282,7 +282,7 @@ LODGroup:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4748795242046932986}
   serializedVersion: 2
-  m_LocalReferencePoint: {x: 0, y: 1.3199997, z: -0.08500016}
+  m_LocalReferencePoint: {x: 0, y: 1.3199997, z: -0.06500015}
   m_Size: 2.6399994
   m_FadeMode: 0
   m_AnimateCrossFading: 0

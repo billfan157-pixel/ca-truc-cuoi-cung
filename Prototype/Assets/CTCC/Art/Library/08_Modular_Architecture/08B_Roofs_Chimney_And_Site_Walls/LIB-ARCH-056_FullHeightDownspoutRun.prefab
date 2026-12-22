@@ -53,8 +53,8 @@ MonoBehaviour:
   subFamilyFolder: 08B_Roofs_Chimney_And_Site_Walls
   mountType: 1
   defaultLayer: 0
-  measuredSizeMeters: {x: 0.3, y: 3.9868517, z: 0.26000044}
-  triangleCount: 704
+  measuredSizeMeters: {x: 0.405, y: 4.145708, z: 0.35000047}
+  triangleCount: 5508
   sourceFbx: CTCC_REAL_HospitalArchKit
   subPart: FullHeightDownspoutRun
   sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_HospitalArchKit.blend

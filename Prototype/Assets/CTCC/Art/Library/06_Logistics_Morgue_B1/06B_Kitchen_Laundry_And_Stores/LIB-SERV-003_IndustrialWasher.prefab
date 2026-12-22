@@ -85,8 +85,8 @@ MonoBehaviour:
   subFamilyFolder: 06B_Kitchen_Laundry_And_Stores
   mountType: 0
   defaultLayer: 0
-  measuredSizeMeters: {x: 1.3, y: 2.25, z: 1.2672275}
-  triangleCount: 898
+  measuredSizeMeters: {x: 1.3, y: 2.25, z: 1.3616818}
+  triangleCount: 4742
   sourceFbx: CTCC_PROP_LogisticsMachinery
   subPart: IndustrialWasher
   sourceBlend: ArtSource/Blender/CampusV2/CTCC_PROP_LogisticsMachinery.blend

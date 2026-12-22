@@ -175,8 +175,8 @@ MonoBehaviour:
   subFamilyFolder: 04D_Signage_Posters_And_Clocks
   mountType: 1
   defaultLayer: 0
-  measuredSizeMeters: {x: 0.31, y: 0.49999997, z: 0.044000056}
-  triangleCount: 218
+  measuredSizeMeters: {x: 0.322, y: 0.5523871, z: 0.059000064}
+  triangleCount: 2402
   sourceFbx: CTCC_REAL_VN2005ClinicalOffice
   subPart: WallRedBlocCalendar2005
   sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_VN2005ClinicalOffice.blend

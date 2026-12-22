@@ -175,8 +175,8 @@ MonoBehaviour:
   subFamilyFolder: 07E_Surrounding_Neighborhood
   mountType: 4
   defaultLayer: 0
-  measuredSizeMeters: {x: 1.4, y: 0.120000154, z: 1.3999997}
-  triangleCount: 540
+  measuredSizeMeters: {x: 1.405, y: 1.1399999, z: 1.405}
+  triangleCount: 3312
   sourceFbx: CTCC_URBAN_StreetPropsKit
   subPart: TreeGrateCurb
   sourceBlend: ArtSource/Blender/Neighborhood/CTCC_URBAN_StreetPropsKit.blend

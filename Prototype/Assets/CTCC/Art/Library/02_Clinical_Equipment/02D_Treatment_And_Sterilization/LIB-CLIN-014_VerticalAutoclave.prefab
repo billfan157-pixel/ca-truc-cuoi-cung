@@ -85,8 +85,8 @@ MonoBehaviour:
   subFamilyFolder: 02D_Treatment_And_Sterilization
   mountType: 0
   defaultLayer: 0
-  measuredSizeMeters: {x: 0.51942563, y: 1.003, z: 0.5220001}
-  triangleCount: 1512
+  measuredSizeMeters: {x: 0.5627279, y: 1.003, z: 0.5785001}
+  triangleCount: 5720
   sourceFbx: CTCC_REAL_MedicalStandardKit
   subPart: VerticalAutoclave
   sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_MedicalStandardKit.blend

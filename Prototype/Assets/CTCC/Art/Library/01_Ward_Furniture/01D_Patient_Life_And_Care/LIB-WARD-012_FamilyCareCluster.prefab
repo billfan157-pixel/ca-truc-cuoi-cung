@@ -53,8 +53,8 @@ MonoBehaviour:
   subFamilyFolder: 01D_Patient_Life_And_Care
   mountType: 0
   defaultLayer: 1
-  measuredSizeMeters: {x: 0.76, y: 0.3968054, z: 0.8002925}
-  triangleCount: 1200
+  measuredSizeMeters: {x: 0.75899994, y: 0.39680547, z: 0.8002925}
+  triangleCount: 7048
   sourceFbx: CTCC_REAL_WardLife
   subPart: FamilyCareCluster
   sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_WardLife.blend

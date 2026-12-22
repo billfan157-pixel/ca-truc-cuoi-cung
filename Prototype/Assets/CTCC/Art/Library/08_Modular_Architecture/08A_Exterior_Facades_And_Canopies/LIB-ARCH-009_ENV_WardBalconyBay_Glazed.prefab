@@ -69,9 +69,14 @@ MeshRenderer:
   - {fileID: 2100000, guid: ae6c797e697db7146850d4e38f66f53a, type: 2}
   - {fileID: 2100000, guid: 5a23b74a1c1371b4c89f8fc5fa6db6bd, type: 2}
   - {fileID: 2100000, guid: dac2a5e4fd97dee4597ece6712fcea57, type: 2}
+  - {fileID: 2100000, guid: 5e82010949fbc8248869b7570a108e8c, type: 2}
   - {fileID: 2100000, guid: c57e50fef860f7a4cbfdb2acc56940c8, type: 2}
-  - {fileID: 2100000, guid: efb02b51c9943784db72533750ac4ea6, type: 2}
   - {fileID: 2100000, guid: 5f38643dc7b517348a84cbd20aeac5fe, type: 2}
+  - {fileID: 2100000, guid: efb02b51c9943784db72533750ac4ea6, type: 2}
+  - {fileID: 2100000, guid: 30637ebead929464289c9ae3287d1f5b, type: 2}
+  - {fileID: 2100000, guid: 97af9ca4795a1af4e82963f43677dd39, type: 2}
+  - {fileID: 2100000, guid: 677a32887ff95524c9d7349da980f9b1, type: 2}
+  - {fileID: 2100000, guid: 2c0c952272afd3843ad5770683c93487, type: 2}
   - {fileID: 2100000, guid: 72be9becb0692d946af4bcbc9346ca52, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
@@ -165,9 +170,14 @@ MeshRenderer:
   - {fileID: 2100000, guid: ae6c797e697db7146850d4e38f66f53a, type: 2}
   - {fileID: 2100000, guid: 5a23b74a1c1371b4c89f8fc5fa6db6bd, type: 2}
   - {fileID: 2100000, guid: dac2a5e4fd97dee4597ece6712fcea57, type: 2}
+  - {fileID: 2100000, guid: 5e82010949fbc8248869b7570a108e8c, type: 2}
   - {fileID: 2100000, guid: c57e50fef860f7a4cbfdb2acc56940c8, type: 2}
-  - {fileID: 2100000, guid: efb02b51c9943784db72533750ac4ea6, type: 2}
   - {fileID: 2100000, guid: 5f38643dc7b517348a84cbd20aeac5fe, type: 2}
+  - {fileID: 2100000, guid: efb02b51c9943784db72533750ac4ea6, type: 2}
+  - {fileID: 2100000, guid: 30637ebead929464289c9ae3287d1f5b, type: 2}
+  - {fileID: 2100000, guid: 97af9ca4795a1af4e82963f43677dd39, type: 2}
+  - {fileID: 2100000, guid: 677a32887ff95524c9d7349da980f9b1, type: 2}
+  - {fileID: 2100000, guid: 2c0c952272afd3843ad5770683c93487, type: 2}
   - {fileID: 2100000, guid: 72be9becb0692d946af4bcbc9346ca52, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
@@ -261,9 +271,14 @@ MeshRenderer:
   - {fileID: 2100000, guid: ae6c797e697db7146850d4e38f66f53a, type: 2}
   - {fileID: 2100000, guid: 5a23b74a1c1371b4c89f8fc5fa6db6bd, type: 2}
   - {fileID: 2100000, guid: dac2a5e4fd97dee4597ece6712fcea57, type: 2}
+  - {fileID: 2100000, guid: 5e82010949fbc8248869b7570a108e8c, type: 2}
   - {fileID: 2100000, guid: c57e50fef860f7a4cbfdb2acc56940c8, type: 2}
-  - {fileID: 2100000, guid: efb02b51c9943784db72533750ac4ea6, type: 2}
   - {fileID: 2100000, guid: 5f38643dc7b517348a84cbd20aeac5fe, type: 2}
+  - {fileID: 2100000, guid: efb02b51c9943784db72533750ac4ea6, type: 2}
+  - {fileID: 2100000, guid: 30637ebead929464289c9ae3287d1f5b, type: 2}
+  - {fileID: 2100000, guid: 97af9ca4795a1af4e82963f43677dd39, type: 2}
+  - {fileID: 2100000, guid: 677a32887ff95524c9d7349da980f9b1, type: 2}
+  - {fileID: 2100000, guid: 2c0c952272afd3843ad5770683c93487, type: 2}
   - {fileID: 2100000, guid: 72be9becb0692d946af4bcbc9346ca52, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
@@ -331,8 +346,8 @@ LODGroup:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8834920911795181688}
   serializedVersion: 2
-  m_LocalReferencePoint: {x: 0.0015624762, y: 1.9999998, z: 0.5384371}
-  m_Size: 4.036875
+  m_LocalReferencePoint: {x: 0.0025000572, y: 1.9999998, z: 0.5915749}
+  m_Size: 4.035
   m_FadeMode: 0
   m_AnimateCrossFading: 0
   m_LastLODIsBillboard: 0
@@ -402,8 +417,8 @@ MonoBehaviour:
   subFamilyFolder: 08A_Exterior_Facades_And_Canopies
   mountType: 5
   defaultLayer: 0
-  measuredSizeMeters: {x: 4.036875, y: 4, z: 1.5968753}
-  triangleCount: 1338
+  measuredSizeMeters: {x: 4.035, y: 4, z: 1.7031507}
+  triangleCount: 23471
   sourceFbx: CTCC_ENV_WardBalconyBay_Glazed
   subPart: 
   sourceBlend: ArtSource/Blender/CampusV2/CTCC_ENV_WardBalconyBay_Glazed.blend

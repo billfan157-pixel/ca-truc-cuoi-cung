@@ -144,7 +144,7 @@ MonoBehaviour:
   mountType: 2
   defaultLayer: 0
   measuredSizeMeters: {x: 1.147725, y: 0.531, z: 1.324027}
-  triangleCount: 2484
+  triangleCount: 6076
   sourceFbx: CTCC_LOC02_CeilingFan
   subPart: 
   sourceBlend: ArtSource/Blender/LOC02/CTCC_LOC02_CeilingFan.blend

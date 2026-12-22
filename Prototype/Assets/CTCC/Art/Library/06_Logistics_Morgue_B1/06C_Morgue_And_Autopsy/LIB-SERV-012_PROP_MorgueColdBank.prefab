@@ -223,8 +223,8 @@ LODGroup:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4430304606229455745}
   serializedVersion: 2
-  m_LocalReferencePoint: {x: 0, y: 1.1249998, z: 0.07237148}
-  m_Size: 2.6
+  m_LocalReferencePoint: {x: -0.029248834, y: 1.1249998, z: 0.0823369}
+  m_Size: 2.6584976
   m_FadeMode: 0
   m_AnimateCrossFading: 0
   m_LastLODIsBillboard: 0
@@ -385,8 +385,8 @@ MonoBehaviour:
   subFamilyFolder: 06C_Morgue_And_Autopsy
   mountType: 0
   defaultLayer: 0
-  measuredSizeMeters: {x: 2.6, y: 2.25, z: 2.264743}
-  triangleCount: 9056
+  measuredSizeMeters: {x: 2.6584976, y: 2.25, z: 2.2846742}
+  triangleCount: 28206
   sourceFbx: CTCC_PROP_MorgueColdBank
   subPart: 
   sourceBlend: ArtSource/Blender/CampusV2/CTCC_PROP_MorgueColdBank.blend

@@ -43,8 +43,8 @@ LODGroup:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 343313242202602702}
   serializedVersion: 2
-  m_LocalReferencePoint: {x: 0.016812474, y: 0.5704834, z: 0.051999956}
-  m_Size: 2.0879996
+  m_LocalReferencePoint: {x: 0.0075197816, y: 0.57073295, z: 0.0469774}
+  m_Size: 2.1060445
   m_FadeMode: 0
   m_AnimateCrossFading: 0
   m_LastLODIsBillboard: 0
@@ -115,8 +115,8 @@ MonoBehaviour:
   subFamilyFolder: 01A_Beds_And_Frames
   mountType: 0
   defaultLayer: 0
-  measuredSizeMeters: {x: 0.9589471, y: 1.1409671, z: 2.0879998}
-  triangleCount: 30483
+  measuredSizeMeters: {x: 0.9295622, y: 1.1414663, z: 2.1060448}
+  triangleCount: 118088
   sourceFbx: CTCC_LOC03_WardBedLived
   subPart: 
   sourceBlend: ArtSource/Blender/LOC03/CTCC_LOC03_WardBedLived.blend

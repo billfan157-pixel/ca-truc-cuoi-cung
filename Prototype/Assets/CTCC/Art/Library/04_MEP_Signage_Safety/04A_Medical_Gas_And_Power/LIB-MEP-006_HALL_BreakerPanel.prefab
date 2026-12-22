@@ -142,8 +142,8 @@ MonoBehaviour:
   subFamilyFolder: 04A_Medical_Gas_And_Power
   mountType: 1
   defaultLayer: 0
-  measuredSizeMeters: {x: 0.145, y: 0.48, z: 1.9200001}
-  triangleCount: 844
+  measuredSizeMeters: {x: 0.16600001, y: 0.526375, z: 1.95}
+  triangleCount: 6594
   sourceFbx: CTCC_HALL_BreakerPanel
   subPart: 
   sourceBlend: ArtSource/Blender/HALL_STAFF/CTCC_HALL_BreakerPanel.blend

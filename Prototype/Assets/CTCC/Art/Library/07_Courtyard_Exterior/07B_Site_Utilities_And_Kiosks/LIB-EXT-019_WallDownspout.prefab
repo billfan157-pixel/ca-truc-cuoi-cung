@@ -142,8 +142,8 @@ MonoBehaviour:
   subFamilyFolder: 07B_Site_Utilities_And_Kiosks
   mountType: 1
   defaultLayer: 0
-  measuredSizeMeters: {x: 0.14000002, y: 3.9374816, z: 0.2999858}
-  triangleCount: 396
+  measuredSizeMeters: {x: 0.3, y: 3.9999998, z: 0.3196939}
+  triangleCount: 3452
   sourceFbx: CTCC_ENV_CampusSiteDetails
   subPart: WallDownspout
   sourceBlend: ArtSource/Blender/CampusV2/CTCC_ENV_CampusSiteDetails.blend

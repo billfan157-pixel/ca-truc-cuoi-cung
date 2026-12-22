@@ -175,8 +175,8 @@ MonoBehaviour:
   subFamilyFolder: 02D_Treatment_And_Sterilization
   mountType: 1
   defaultLayer: 0
-  measuredSizeMeters: {x: 0.54229796, y: 0.7849009, z: 0.0850001}
-  triangleCount: 602
+  measuredSizeMeters: {x: 0.554, y: 0.8352557, z: 0.093266755}
+  triangleCount: 4358
   sourceFbx: CTCC_REAL_MainBlockClinical
   subPart: NurseCallMasterPanel
   sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockClinical.blend

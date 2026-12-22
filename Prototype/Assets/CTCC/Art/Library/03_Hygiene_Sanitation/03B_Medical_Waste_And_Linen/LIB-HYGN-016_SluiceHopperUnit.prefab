@@ -53,8 +53,8 @@ MonoBehaviour:
   subFamilyFolder: 03B_Medical_Waste_And_Linen
   mountType: 0
   defaultLayer: 0
-  measuredSizeMeters: {x: 0.64, y: 1.7199999, z: 0.5600001}
-  triangleCount: 1186
+  measuredSizeMeters: {x: 0.66, y: 1.737, z: 0.58000016}
+  triangleCount: 2902
   sourceFbx: CTCC_REAL_MainBlockClinical
   subPart: SluiceHopperUnit
   sourceBlend: ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockClinical.blend
