@@ -1,0 +1,2261 @@
+{
+  "date": "2026-12-18",
+  "decision": "DEC-WORLD-14",
+  "task": "TASK030-R",
+  "scope": "Nang cap hinh hoc AAA cho 3 mo-dun mat dung kinh 4 m va 22 FBX dao cu/cau kien can canh (25 FBX / 41 muc danh muc).",
+  "tools": {
+    "geometryAndExport": "Blender 4.5.10 LTS headless",
+    "detailLibrary": "tools/blender_assets/aaa_detail_lib.py",
+    "catalogueCli": "python tools/hospital_library_tool.py build / validate"
+  },
+  "catalogue": {
+    "items": 300,
+    "measuredItems": 300,
+    "presets": 14,
+    "totalTrianglesBefore": 1162731,
+    "totalTrianglesAfter": 1307345,
+    "averageTrianglesBefore": 3875.8,
+    "averageTrianglesAfter": 4357.8,
+    "governedNonLibraryFbx": 44,
+    "governedBreakdown": {
+      "StoryExclusive": 31,
+      "LegacySuperseded": 7,
+      "CharacterRig": 5,
+      "StoryVFX": 1
+    },
+    "changedCatalogueEntries": 41,
+    "changedSourceFbx": 25,
+    "validateResult": "LIBRARY VALIDATE PASS: 300 items (300/300 3-tier Prefabs, 300/300 measured) | 14/14 room presets | 314/314 3D thumbnails | 229/229 FBX+.blend+.py 100% traced (0 orphans)."
+  },
+  "fbxMeasurements": {
+    "CTCC_ENV_MainFacadeBay_Glazed": {
+      "objects": [
+        {
+          "name": "CTCC_ENV_MainFacadeBay_Glazed_LOD0",
+          "tris": 11684,
+          "unitySize": [
+            4.12,
+            4.0,
+            0.872
+          ],
+          "boundsLo": [
+            -2.06,
+            -0.582,
+            -0.0
+          ],
+          "boundsHi": [
+            2.06,
+            0.29,
+            4.0
+          ],
+          "materialSlots": [
+            "ExteriorFacade",
+            "BaseTrim",
+            "Frame",
+            "Glass",
+            "FrostedGlass",
+            "DadoR",
+            "Black",
+            "MetalOld",
+            "Steel",
+            "Brass"
+          ]
+        },
+        {
+          "name": "CTCC_ENV_MainFacadeBay_Glazed_LOD1",
+          "tris": 5550,
+          "unitySize": [
+            4.12,
+            4.0,
+            0.872
+          ],
+          "boundsLo": [
+            -2.06,
+            -0.582,
+            -0.0
+          ],
+          "boundsHi": [
+            2.06,
+            0.29,
+            4.0
+          ],
+          "materialSlots": [
+            "ExteriorFacade",
+            "BaseTrim",
+            "Frame",
+            "Glass",
+            "FrostedGlass",
+            "DadoR",
+            "Black",
+            "MetalOld",
+            "Steel",
+            "Brass"
+          ]
+        },
+        {
+          "name": "CTCC_ENV_MainFacadeBay_Glazed_LOD2",
+          "tris": 2432,
+          "unitySize": [
+            4.112,
+            3.996,
+            0.869
+          ],
+          "boundsLo": [
+            -2.056,
+            -0.579,
+            -0.0
+          ],
+          "boundsHi": [
+            2.056,
+            0.29,
+            3.996
+          ],
+          "materialSlots": [
+            "ExteriorFacade",
+            "BaseTrim",
+            "Frame",
+            "Glass",
+            "FrostedGlass",
+            "DadoR",
+            "Black",
+            "MetalOld",
+            "Steel",
+            "Brass"
+          ]
+        }
+      ],
+      "totalTrisAllLods": 19666,
+      "lod0Tris": 11684
+    },
+    "CTCC_ENV_ClinicFacadeBay_Glazed": {
+      "objects": [
+        {
+          "name": "CTCC_ENV_ClinicFacadeBay_Glazed_LOD0",
+          "tris": 10040,
+          "unitySize": [
+            4.165,
+            4.009,
+            0.794
+          ],
+          "boundsLo": [
+            -2.082,
+            -0.504,
+            -0.0
+          ],
+          "boundsHi": [
+            2.082,
+            0.29,
+            4.009
+          ],
+          "materialSlots": [
+            "CampusStuccoR",
+            "DadoR",
+            "BaseTrim",
+            "MetalOld",
+            "Glass",
+            "FrostedGlass",
+            "Black",
+            "Frame",
+            "Steel",
+            "PlasticIvory",
+            "Rubber",
+            "Brass",
+            "RedPaint"
+          ]
+        },
+        {
+          "name": "CTCC_ENV_ClinicFacadeBay_Glazed_LOD1",
+          "tris": 4785,
+          "unitySize": [
+            4.165,
+            4.009,
+            0.794
+          ],
+          "boundsLo": [
+            -2.082,
+            -0.504,
+            -0.0
+          ],
+          "boundsHi": [
+            2.082,
+            0.29,
+            4.009
+          ],
+          "materialSlots": [
+            "CampusStuccoR",
+            "DadoR",
+            "BaseTrim",
+            "MetalOld",
+            "Glass",
+            "FrostedGlass",
+            "Black",
+            "Frame",
+            "Steel",
+            "PlasticIvory",
+            "Rubber",
+            "Brass",
+            "RedPaint"
+          ]
+        },
+        {
+          "name": "CTCC_ENV_ClinicFacadeBay_Glazed_LOD2",
+          "tris": 2099,
+          "unitySize": [
+            4.159,
+            4.006,
+            0.791
+          ],
+          "boundsLo": [
+            -2.079,
+            -0.501,
+            -0.0
+          ],
+          "boundsHi": [
+            2.079,
+            0.29,
+            4.006
+          ],
+          "materialSlots": [
+            "CampusStuccoR",
+            "DadoR",
+            "BaseTrim",
+            "MetalOld",
+            "Glass",
+            "FrostedGlass",
+            "Black",
+            "Frame",
+            "Steel",
+            "PlasticIvory",
+            "Rubber",
+            "Brass",
+            "RedPaint"
+          ]
+        }
+      ],
+      "totalTrisAllLods": 16924,
+      "lod0Tris": 10040
+    },
+    "CTCC_ENV_WardBalconyBay_Glazed": {
+      "objects": [
+        {
+          "name": "CTCC_ENV_WardBalconyBay_Glazed_LOD0",
+          "tris": 13808,
+          "unitySize": [
+            4.035,
+            4.0,
+            1.7
+          ],
+          "boundsLo": [
+            -2.02,
+            -1.44,
+            -0.0
+          ],
+          "boundsHi": [
+            2.015,
+            0.26,
+            4.0
+          ],
+          "materialSlots": [
+            "BaseTrim",
+            "CampusStuccoR",
+            "MetalOld",
+            "Frame",
+            "Glass",
+            "WoodDoor",
+            "DeadTube",
+            "Black",
+            "Brass",
+            "Steel",
+            "Rubber",
+            "FrostedGlass"
+          ]
+        },
+        {
+          "name": "CTCC_ENV_WardBalconyBay_Glazed_LOD1",
+          "tris": 6601,
+          "unitySize": [
+            4.033,
+            4.0,
+            1.699
+          ],
+          "boundsLo": [
+            -2.02,
+            -1.44,
+            -0.0
+          ],
+          "boundsHi": [
+            2.013,
+            0.258,
+            4.0
+          ],
+          "materialSlots": [
+            "BaseTrim",
+            "CampusStuccoR",
+            "MetalOld",
+            "Frame",
+            "Glass",
+            "WoodDoor",
+            "DeadTube",
+            "Black",
+            "Brass",
+            "Steel",
+            "Rubber",
+            "FrostedGlass"
+          ]
+        },
+        {
+          "name": "CTCC_ENV_WardBalconyBay_Glazed_LOD2",
+          "tris": 2950,
+          "unitySize": [
+            4.03,
+            3.993,
+            1.701
+          ],
+          "boundsLo": [
+            -2.017,
+            -1.443,
+            0.002
+          ],
+          "boundsHi": [
+            2.013,
+            0.258,
+            3.996
+          ],
+          "materialSlots": [
+            "BaseTrim",
+            "CampusStuccoR",
+            "MetalOld",
+            "Frame",
+            "Glass",
+            "WoodDoor",
+            "DeadTube",
+            "Black",
+            "Brass",
+            "Steel",
+            "Rubber",
+            "FrostedGlass"
+          ]
+        }
+      ],
+      "totalTrisAllLods": 23359,
+      "lod0Tris": 13808
+    },
+    "CTCC_HALL_FloorMapBoard": {
+      "objects": [
+        {
+          "name": "CTCC_HALL_FloorMapBoard",
+          "tris": 2118,
+          "unitySize": [
+            0.092,
+            0.854,
+            1.128
+          ],
+          "boundsLo": [
+            -0.0,
+            -0.568,
+            -0.428
+          ],
+          "boundsHi": [
+            0.092,
+            0.56,
+            0.426
+          ],
+          "materialSlots": [
+            "HALL_FloorMapB"
+          ]
+        }
+      ],
+      "totalTrisAllLods": 2118,
+      "lod0Tris": 2118
+    },
+    "CTCC_HALL_BladeSign": {
+      "objects": [
+        {
+          "name": "CTCC_HALL_BladeSign",
+          "tris": 2096,
+          "unitySize": [
+            1.006,
+            0.82,
+            0.15
+          ],
+          "boundsLo": [
+            -0.503,
+            -0.075,
+            -0.82
+          ],
+          "boundsHi": [
+            0.503,
+            0.075,
+            0.0
+          ],
+          "materialSlots": [
+            "HALL_BladeSignB"
+          ]
+        }
+      ],
+      "totalTrisAllLods": 2096,
+      "lod0Tris": 2096
+    },
+    "CTCC_HALL_HandSanitizer": {
+      "objects": [
+        {
+          "name": "CTCC_HALL_HandSanitizer",
+          "tris": 2716,
+          "unitySize": [
+            0.127,
+            0.295,
+            0.148
+          ],
+          "boundsLo": [
+            -0.0,
+            -0.074,
+            -0.14
+          ],
+          "boundsHi": [
+            0.127,
+            0.074,
+            0.155
+          ],
+          "materialSlots": [
+            "HALL_SanitizerB"
+          ]
+        }
+      ],
+      "totalTrisAllLods": 2716,
+      "lod0Tris": 2716
+    },
+    "CTCC_HALL_BreakerPanel": {
+      "objects": [
+        {
+          "name": "CTCC_HALL_BreakerPanel",
+          "tris": 3386,
+          "unitySize": [
+            0.166,
+            1.95,
+            0.526
+          ],
+          "boundsLo": [
+            -0.006,
+            -0.266,
+            -0.37
+          ],
+          "boundsHi": [
+            0.16,
+            0.26,
+            1.58
+          ],
+          "materialSlots": [
+            "HALL_BreakerPanelB"
+          ]
+        }
+      ],
+      "totalTrisAllLods": 3386,
+      "lod0Tris": 3386
+    },
+    "CTCC_HALL_WallVentGrille": {
+      "objects": [
+        {
+          "name": "CTCC_HALL_WallVentGrille",
+          "tris": 1804,
+          "unitySize": [
+            0.071,
+            0.28,
+            0.523
+          ],
+          "boundsLo": [
+            -0.009,
+            -0.262,
+            -0.14
+          ],
+          "boundsHi": [
+            0.062,
+            0.262,
+            0.14
+          ],
+          "materialSlots": [
+            "HALL_VentGrilleB"
+          ]
+        }
+      ],
+      "totalTrisAllLods": 1804,
+      "lod0Tris": 1804
+    },
+    "CTCC_INTERIOR_GrabRail": {
+      "objects": [
+        {
+          "name": "CTCC_INTERIOR_GrabRail",
+          "tris": 1420,
+          "unitySize": [
+            0.584,
+            0.094,
+            0.148
+          ],
+          "boundsLo": [
+            -0.292,
+            -0.148,
+            -0.047
+          ],
+          "boundsHi": [
+            0.292,
+            0.0,
+            0.047
+          ],
+          "materialSlots": [
+            "CAMPUS2_IntGrabRailB"
+          ]
+        }
+      ],
+      "totalTrisAllLods": 1420,
+      "lod0Tris": 1420
+    },
+    "CTCC_INTERIOR_ToiletFittings": {
+      "objects": [
+        {
+          "name": "CTCC_INTERIOR_ToiletFittings",
+          "tris": 2332,
+          "unitySize": [
+            0.197,
+            0.149,
+            0.134
+          ],
+          "boundsLo": [
+            -0.098,
+            -0.134,
+            -0.064
+          ],
+          "boundsHi": [
+            0.098,
+            0.0,
+            0.085
+          ],
+          "materialSlots": [
+            "CAMPUS2_IntToiletFittingsB"
+          ]
+        }
+      ],
+      "totalTrisAllLods": 2332,
+      "lod0Tris": 2332
+    },
+    "CTCC_INTERIOR_ToiletPaper": {
+      "objects": [
+        {
+          "name": "CTCC_INTERIOR_ToiletPaper",
+          "tris": 1412,
+          "unitySize": [
+            0.124,
+            0.168,
+            0.094
+          ],
+          "boundsLo": [
+            -0.062,
+            -0.131,
+            -0.153
+          ],
+          "boundsHi": [
+            0.062,
+            -0.037,
+            0.015
+          ],
+          "materialSlots": [
+            "CAMPUS2_IntToiletPaperB"
+          ]
+        }
+      ],
+      "totalTrisAllLods": 1412,
+      "lod0Tris": 1412
+    },
+    "CTCC_ENV_WallOutlet": {
+      "objects": [
+        {
+          "name": "CTCC_ENV_WallOutlet",
+          "tris": 1376,
+          "unitySize": [
+            0.156,
+            0.13,
+            0.069
+          ],
+          "boundsLo": [
+            -0.078,
+            -0.068,
+            -0.052
+          ],
+          "boundsHi": [
+            0.078,
+            0.0,
+            0.078
+          ],
+          "materialSlots": [
+            "LOC03_WallOutletB"
+          ]
+        }
+      ],
+      "totalTrisAllLods": 1376,
+      "lod0Tris": 1376
+    },
+    "CTCC_LOC02_InfoCabinet": {
+      "objects": [
+        {
+          "name": "CTCC_LOC02_InfoCabinet",
+          "tris": 3766,
+          "unitySize": [
+            0.102,
+            1.257,
+            1.335
+          ],
+          "boundsLo": [
+            -0.096,
+            -0.667,
+            -0.637
+          ],
+          "boundsHi": [
+            0.006,
+            0.668,
+            0.62
+          ],
+          "materialSlots": [
+            "LOC02_InfoCabinetB",
+            "Glass"
+          ]
+        }
+      ],
+      "totalTrisAllLods": 3766,
+      "lod0Tris": 3766
+    },
+    "CTCC_PROP_WallGasManifold": {
+      "objects": [
+        {
+          "name": "CTCC_PROP_WallGasManifold",
+          "tris": 6232,
+          "unitySize": [
+            1.456,
+            0.75,
+            0.191
+          ],
+          "boundsLo": [
+            -0.728,
+            -0.187,
+            -0.39
+          ],
+          "boundsHi": [
+            0.728,
+            0.004,
+            0.36
+          ],
+          "materialSlots": [
+            "LOC04_GasManifoldB",
+            "Glass",
+            "SalineFluid"
+          ]
+        }
+      ],
+      "totalTrisAllLods": 6232,
+      "lod0Tris": 6232
+    },
+    "CTCC_STAFF_BedStatusBoard": {
+      "objects": [
+        {
+          "name": "CTCC_STAFF_BedStatusBoard",
+          "tris": 1542,
+          "unitySize": [
+            0.093,
+            0.802,
+            1.04
+          ],
+          "boundsLo": [
+            -0.0,
+            -0.52,
+            -0.399
+          ],
+          "boundsHi": [
+            0.093,
+            0.52,
+            0.403
+          ],
+          "materialSlots": [
+            "STAFF_BedBoardB"
+          ]
+        }
+      ],
+      "totalTrisAllLods": 1542,
+      "lod0Tris": 1542
+    },
+    "CTCC_STAFF_LinenBin": {
+      "objects": [
+        {
+          "name": "CTCC_STAFF_LinenBin",
+          "tris": 4004,
+          "unitySize": [
+            0.416,
+            0.74,
+            0.323
+          ],
+          "boundsLo": [
+            -0.208,
+            -0.154,
+            -0.0
+          ],
+          "boundsHi": [
+            0.208,
+            0.169,
+            0.74
+          ],
+          "materialSlots": [
+            "STAFF_LinenBinB"
+          ]
+        }
+      ],
+      "totalTrisAllLods": 4004,
+      "lod0Tris": 4004
+    },
+    "CTCC_ENV_EnamelSignPlate": {
+      "objects": [
+        {
+          "name": "CTCC_ENV_EnamelSignPlate",
+          "tris": 1508,
+          "unitySize": [
+            1.0,
+            0.38,
+            0.025
+          ],
+          "boundsLo": [
+            -0.5,
+            -0.006,
+            -0.19
+          ],
+          "boundsHi": [
+            0.5,
+            0.02,
+            0.19
+          ],
+          "materialSlots": [
+            "MetalOld",
+            "Brass"
+          ]
+        }
+      ],
+      "totalTrisAllLods": 1508,
+      "lod0Tris": 1508
+    },
+    "CTCC_PROP_WardEnamelCup": {
+      "objects": [
+        {
+          "name": "CTCC_PROP_WardEnamelCup",
+          "tris": 3108,
+          "unitySize": [
+            0.134,
+            0.095,
+            0.101
+          ],
+          "boundsLo": [
+            -0.05,
+            -0.05,
+            0.002
+          ],
+          "boundsHi": [
+            0.084,
+            0.05,
+            0.097
+          ],
+          "materialSlots": [
+            "Ceramic",
+            "EnamelBlue"
+          ]
+        }
+      ],
+      "totalTrisAllLods": 3108,
+      "lod0Tris": 3108
+    },
+    "CTCC_ENV_TropicalShrub": {
+      "objects": [
+        {
+          "name": "CTCC_ENV_TropicalShrub",
+          "tris": 3644,
+          "unitySize": [
+            1.462,
+            0.916,
+            1.487
+          ],
+          "boundsLo": [
+            -0.803,
+            -0.71,
+            -0.017
+          ],
+          "boundsHi": [
+            0.659,
+            0.777,
+            0.899
+          ],
+          "materialSlots": [
+            "TropicalShrub",
+            "Bark"
+          ]
+        }
+      ],
+      "totalTrisAllLods": 3644,
+      "lod0Tris": 3644
+    },
+    "CTCC_ENV_CH01CanopyDrain": {
+      "objects": [
+        {
+          "name": "CTCC_ENV_CH01CanopyDrain_LOD0",
+          "tris": 3996,
+          "unitySize": [
+            0.436,
+            2.7,
+            0.364
+          ],
+          "boundsLo": [
+            -0.098,
+            -0.342,
+            0.111
+          ],
+          "boundsHi": [
+            0.338,
+            0.022,
+            2.811
+          ],
+          "materialSlots": [
+            "MetalPaint",
+            "Steel",
+            "MetalOld",
+            "BaseTrim",
+            "Black",
+            "Rubber"
+          ]
+        },
+        {
+          "name": "CTCC_ENV_CH01CanopyDrain_LOD1",
+          "tris": 1894,
+          "unitySize": [
+            0.436,
+            2.7,
+            0.364
+          ],
+          "boundsLo": [
+            -0.098,
+            -0.342,
+            0.111
+          ],
+          "boundsHi": [
+            0.338,
+            0.022,
+            2.811
+          ],
+          "materialSlots": [
+            "MetalPaint",
+            "Steel",
+            "MetalOld",
+            "BaseTrim",
+            "Black",
+            "Rubber"
+          ]
+        },
+        {
+          "name": "CTCC_ENV_CH01CanopyDrain_LOD2",
+          "tris": 826,
+          "unitySize": [
+            0.433,
+            2.696,
+            0.36
+          ],
+          "boundsLo": [
+            -0.097,
+            -0.341,
+            0.111
+          ],
+          "boundsHi": [
+            0.336,
+            0.019,
+            2.806
+          ],
+          "materialSlots": [
+            "MetalPaint",
+            "Steel",
+            "MetalOld",
+            "BaseTrim",
+            "Black",
+            "Rubber"
+          ]
+        }
+      ],
+      "totalTrisAllLods": 6716,
+      "lod0Tris": 3996
+    },
+    "CTCC_ENV_CH01DoorSill": {
+      "objects": [
+        {
+          "name": "CTCC_ENV_CH01DoorSill",
+          "tris": 2240,
+          "unitySize": [
+            1.18,
+            0.019,
+            0.234
+          ],
+          "boundsLo": [
+            -0.59,
+            -0.117,
+            -0.015
+          ],
+          "boundsHi": [
+            0.59,
+            0.117,
+            0.004
+          ],
+          "materialSlots": [
+            "LOC01_ChapterDoorSillB"
+          ]
+        }
+      ],
+      "totalTrisAllLods": 2240,
+      "lod0Tris": 2240
+    },
+    "CTCC_PROP_CH01CareSupplies": {
+      "objects": [
+        {
+          "name": "CTCC_PROP_CH01CareSupplies",
+          "tris": 5084,
+          "unitySize": [
+            0.342,
+            0.135,
+            0.222
+          ],
+          "boundsLo": [
+            -0.182,
+            -0.111,
+            -0.0
+          ],
+          "boundsHi": [
+            0.16,
+            0.111,
+            0.134
+          ],
+          "materialSlots": [
+            "LOC03_CareProps"
+          ]
+        }
+      ],
+      "totalTrisAllLods": 5084,
+      "lod0Tris": 5084
+    },
+    "CTCC_ENV_GardenBollard": {
+      "objects": [
+        {
+          "name": "CTCC_ENV_GardenBollard_LOD0",
+          "tris": 4004,
+          "unitySize": [
+            0.288,
+            0.909,
+            0.288
+          ],
+          "boundsLo": [
+            -0.144,
+            -0.144,
+            -0.0
+          ],
+          "boundsHi": [
+            0.144,
+            0.144,
+            0.909
+          ],
+          "materialSlots": [
+            "CAMPUS_BollardB",
+            "WarmGlow"
+          ]
+        },
+        {
+          "name": "CTCC_ENV_GardenBollard_LOD1",
+          "tris": 1913,
+          "unitySize": [
+            0.288,
+            0.906,
+            0.288
+          ],
+          "boundsLo": [
+            -0.144,
+            -0.144,
+            0.003
+          ],
+          "boundsHi": [
+            0.144,
+            0.144,
+            0.909
+          ],
+          "materialSlots": [
+            "CAMPUS_BollardB",
+            "WarmGlow"
+          ]
+        },
+        {
+          "name": "CTCC_ENV_GardenBollard_LOD2",
+          "tris": 857,
+          "unitySize": [
+            0.287,
+            0.905,
+            0.287
+          ],
+          "boundsLo": [
+            -0.144,
+            -0.144,
+            0.004
+          ],
+          "boundsHi": [
+            0.144,
+            0.144,
+            0.909
+          ],
+          "materialSlots": [
+            "CAMPUS_BollardB",
+            "WarmGlow"
+          ]
+        }
+      ],
+      "totalTrisAllLods": 6774,
+      "lod0Tris": 4004
+    },
+    "CTCC_ENV_CampusSiteDetails": {
+      "objects": [
+        {
+          "name": "BikeRack",
+          "tris": 3772,
+          "unitySize": [
+            2.928,
+            0.512,
+            0.635
+          ],
+          "boundsLo": [
+            -1.464,
+            -0.318,
+            0.001
+          ],
+          "boundsHi": [
+            1.464,
+            0.318,
+            0.513
+          ],
+          "materialSlots": [
+            "CAMPUS2_SiteDetailsB"
+          ]
+        },
+        {
+          "name": "BulletinVitrine",
+          "tris": 5788,
+          "unitySize": [
+            2.36,
+            2.422,
+            0.74
+          ],
+          "boundsLo": [
+            -1.18,
+            -0.37,
+            -0.0
+          ],
+          "boundsHi": [
+            1.18,
+            0.37,
+            2.422
+          ],
+          "materialSlots": [
+            "CAMPUS2_SiteDetailsB",
+            "Glass"
+          ]
+        },
+        {
+          "name": "FireHydrant",
+          "tris": 2320,
+          "unitySize": [
+            0.488,
+            0.796,
+            0.35
+          ],
+          "boundsLo": [
+            -0.244,
+            -0.175,
+            -0.0
+          ],
+          "boundsHi": [
+            0.244,
+            0.175,
+            0.796
+          ],
+          "materialSlots": [
+            "CAMPUS2_SiteDetailsB"
+          ]
+        },
+        {
+          "name": "FlagpolePlinth",
+          "tris": 4856,
+          "unitySize": [
+            1.85,
+            8.721,
+            1.85
+          ],
+          "boundsLo": [
+            -0.925,
+            -0.925,
+            -0.0
+          ],
+          "boundsHi": [
+            0.925,
+            0.925,
+            8.72
+          ],
+          "materialSlots": [
+            "CAMPUS2_SiteDetailsB"
+          ]
+        },
+        {
+          "name": "MedicalWasteBinSet",
+          "tris": 3312,
+          "unitySize": [
+            1.336,
+            1.031,
+            0.664
+          ],
+          "boundsLo": [
+            -0.668,
+            -0.32,
+            -0.0
+          ],
+          "boundsHi": [
+            0.668,
+            0.344,
+            1.031
+          ],
+          "materialSlots": [
+            "CAMPUS2_SiteDetailsB"
+          ]
+        },
+        {
+          "name": "WallDownspout",
+          "tris": 3452,
+          "unitySize": [
+            0.3,
+            4.0,
+            0.32
+          ],
+          "boundsLo": [
+            -0.15,
+            -0.295,
+            0.0
+          ],
+          "boundsHi": [
+            0.15,
+            0.025,
+            4.0
+          ],
+          "materialSlots": [
+            "CAMPUS2_SiteDetailsB"
+          ]
+        }
+      ],
+      "totalTrisAllLods": 23500,
+      "lod0Tris": 3772
+    },
+    "CTCC_REAL_MainBlockInfra": {
+      "objects": [
+        {
+          "name": "BedheadVitalsChartBoard",
+          "tris": 1050,
+          "unitySize": [
+            0.33,
+            0.391,
+            0.093
+          ],
+          "boundsLo": [
+            -0.165,
+            -0.033,
+            -0.18
+          ],
+          "boundsHi": [
+            0.165,
+            0.06,
+            0.211
+          ],
+          "materialSlots": [
+            "CAMPUS2_RealMainInfraB"
+          ]
+        },
+        {
+          "name": "CorridorConvexMirror",
+          "tris": 1896,
+          "unitySize": [
+            0.476,
+            0.442,
+            0.381
+          ],
+          "boundsLo": [
+            -0.238,
+            -0.381,
+            -0.285
+          ],
+          "boundsHi": [
+            0.238,
+            0.0,
+            0.158
+          ],
+          "materialSlots": [
+            "CAMPUS2_RealMainInfraB"
+          ]
+        },
+        {
+          "name": "EmergencyTwinSpotLight",
+          "tris": 1812,
+          "unitySize": [
+            0.32,
+            0.324,
+            0.137
+          ],
+          "boundsLo": [
+            -0.16,
+            -0.137,
+            -0.124
+          ],
+          "boundsHi": [
+            0.16,
+            0.0,
+            0.2
+          ],
+          "materialSlots": [
+            "CAMPUS2_RealMainInfraB"
+          ]
+        },
+        {
+          "name": "FloorDistPanelBox",
+          "tris": 3518,
+          "unitySize": [
+            0.6,
+            1.448,
+            0.233
+          ],
+          "boundsLo": [
+            -0.3,
+            -0.228,
+            -0.398
+          ],
+          "boundsHi": [
+            0.3,
+            0.005,
+            1.05
+          ],
+          "materialSlots": [
+            "CAMPUS2_RealMainInfraB"
+          ]
+        },
+        {
+          "name": "MopColorCodeRack",
+          "tris": 7674,
+          "unitySize": [
+            0.76,
+            2.02,
+            0.463
+          ],
+          "boundsLo": [
+            -0.38,
+            -0.25,
+            -0.0
+          ],
+          "boundsHi": [
+            0.38,
+            0.213,
+            2.02
+          ],
+          "materialSlots": [
+            "CAMPUS2_RealMainInfraB"
+          ]
+        },
+        {
+          "name": "OverheadMedGasPipeRun",
+          "tris": 3998,
+          "unitySize": [
+            3.624,
+            0.258,
+            0.294
+          ],
+          "boundsLo": [
+            -1.812,
+            -0.147,
+            -0.258
+          ],
+          "boundsHi": [
+            1.812,
+            0.147,
+            0.0
+          ],
+          "materialSlots": [
+            "CAMPUS2_RealMainInfraB"
+          ]
+        },
+        {
+          "name": "PosterAnaphylaxis",
+          "tris": 898,
+          "unitySize": [
+            0.532,
+            0.692,
+            0.05
+          ],
+          "boundsLo": [
+            -0.266,
+            -0.042,
+            -0.346
+          ],
+          "boundsHi": [
+            0.266,
+            0.008,
+            0.346
+          ],
+          "materialSlots": [
+            "CAMPUS2_RealMainInfraB"
+          ]
+        },
+        {
+          "name": "PosterFloorEscape",
+          "tris": 898,
+          "unitySize": [
+            0.712,
+            0.552,
+            0.05
+          ],
+          "boundsLo": [
+            -0.356,
+            -0.042,
+            -0.276
+          ],
+          "boundsHi": [
+            0.356,
+            0.008,
+            0.276
+          ],
+          "materialSlots": [
+            "CAMPUS2_RealMainInfraB"
+          ]
+        },
+        {
+          "name": "PosterLiftRules",
+          "tris": 898,
+          "unitySize": [
+            0.532,
+            0.692,
+            0.05
+          ],
+          "boundsLo": [
+            -0.266,
+            -0.042,
+            -0.346
+          ],
+          "boundsHi": [
+            0.266,
+            0.008,
+            0.346
+          ],
+          "materialSlots": [
+            "CAMPUS2_RealMainInfraB"
+          ]
+        },
+        {
+          "name": "WallExhaustFanBox",
+          "tris": 1500,
+          "unitySize": [
+            0.392,
+            0.49,
+            0.127
+          ],
+          "boundsLo": [
+            -0.196,
+            -0.127,
+            -0.294
+          ],
+          "boundsHi": [
+            0.196,
+            0.0,
+            0.196
+          ],
+          "materialSlots": [
+            "CAMPUS2_RealMainInfraB"
+          ]
+        },
+        {
+          "name": "WallSanitizerAndGloves",
+          "tris": 1986,
+          "unitySize": [
+            0.512,
+            0.392,
+            0.167
+          ],
+          "boundsLo": [
+            -0.256,
+            -0.167,
+            -0.196
+          ],
+          "boundsHi": [
+            0.256,
+            0.0,
+            0.196
+          ],
+          "materialSlots": [
+            "CAMPUS2_RealMainInfraB"
+          ]
+        },
+        {
+          "name": "WardDutyRosterBoard",
+          "tris": 1634,
+          "unitySize": [
+            0.936,
+            0.761,
+            0.095
+          ],
+          "boundsLo": [
+            -0.468,
+            -0.078,
+            -0.369
+          ],
+          "boundsHi": [
+            0.468,
+            0.017,
+            0.392
+          ],
+          "materialSlots": [
+            "CAMPUS2_RealMainInfraB"
+          ]
+        }
+      ],
+      "totalTrisAllLods": 27762,
+      "lod0Tris": 1050
+    }
+  },
+  "changedEntries": [
+    {
+      "libId": "LIB-WARD-019",
+      "sourceFbx": "CTCC_PROP_WardEnamelCup",
+      "subPart": "",
+      "trianglesBefore": 1244,
+      "trianglesAfter": 3108,
+      "sizeBefore": [
+        0.134,
+        0.101,
+        0.095
+      ],
+      "sizeAfter": [
+        0.134,
+        0.095,
+        0.101
+      ],
+      "generatorScriptBefore": "tools/blender_assets/build_hospital_infrastructure.py",
+      "generatorScriptAfter": "tools/blender_assets/build_hospital_infrastructure.py"
+    },
+    {
+      "libId": "LIB-WARD-020",
+      "sourceFbx": "CTCC_PROP_CH01CareSupplies",
+      "subPart": "",
+      "trianglesBefore": 1076,
+      "trianglesAfter": 5084,
+      "sizeBefore": [
+        0.342,
+        0.222,
+        0.134
+      ],
+      "sizeAfter": [
+        0.342,
+        0.135,
+        0.222
+      ],
+      "generatorScriptBefore": "tools/blender_assets/build_ch01_art.py",
+      "generatorScriptAfter": "tools/blender_assets/loc03/build_ward_props_store.py"
+    },
+    {
+      "libId": "LIB-WARD-021",
+      "sourceFbx": "CTCC_REAL_MainBlockInfra",
+      "subPart": "BedheadVitalsChartBoard",
+      "trianglesBefore": 402,
+      "trianglesAfter": 1050,
+      "sizeBefore": [
+        0.28,
+        0.385,
+        0.088
+      ],
+      "sizeAfter": [
+        0.33,
+        0.391,
+        0.093
+      ],
+      "generatorScriptBefore": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py",
+      "generatorScriptAfter": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
+    },
+    {
+      "libId": "LIB-HYGN-006",
+      "sourceFbx": "CTCC_HALL_HandSanitizer",
+      "subPart": "",
+      "trianglesBefore": 732,
+      "trianglesAfter": 2716,
+      "sizeBefore": [
+        0.121,
+        0.14,
+        0.28
+      ],
+      "sizeAfter": [
+        0.127,
+        0.295,
+        0.148
+      ],
+      "generatorScriptBefore": "tools/blender_assets/hall_staff/build_hall_doors_mep.py",
+      "generatorScriptAfter": "tools/blender_assets/hall_staff/build_hall_doors_mep.py"
+    },
+    {
+      "libId": "LIB-HYGN-008",
+      "sourceFbx": "CTCC_INTERIOR_ToiletFittings",
+      "subPart": "",
+      "trianglesBefore": 748,
+      "trianglesAfter": 2332,
+      "sizeBefore": [
+        0.186,
+        0.135,
+        0.145
+      ],
+      "sizeAfter": [
+        0.197,
+        0.149,
+        0.134
+      ],
+      "generatorScriptBefore": "tools/blender_assets/build_hospital_interior_details.py",
+      "generatorScriptAfter": "tools/blender_assets/build_hospital_interior_details.py"
+    },
+    {
+      "libId": "LIB-HYGN-009",
+      "sourceFbx": "CTCC_INTERIOR_ToiletPaper",
+      "subPart": "",
+      "trianglesBefore": 252,
+      "trianglesAfter": 1412,
+      "sizeBefore": [
+        0.12,
+        0.095,
+        0.14
+      ],
+      "sizeAfter": [
+        0.124,
+        0.168,
+        0.094
+      ],
+      "generatorScriptBefore": "tools/blender_assets/build_hospital_interior_details.py",
+      "generatorScriptAfter": "tools/blender_assets/build_hospital_interior_details.py"
+    },
+    {
+      "libId": "LIB-HYGN-010",
+      "sourceFbx": "CTCC_INTERIOR_GrabRail",
+      "subPart": "",
+      "trianglesBefore": 916,
+      "trianglesAfter": 1420,
+      "sizeBefore": [
+        0.574,
+        0.148,
+        0.084
+      ],
+      "sizeAfter": [
+        0.584,
+        0.094,
+        0.148
+      ],
+      "generatorScriptBefore": "tools/blender_assets/build_hospital_interior_details.py",
+      "generatorScriptAfter": "tools/blender_assets/build_hospital_interior_details.py"
+    },
+    {
+      "libId": "LIB-HYGN-014",
+      "sourceFbx": "CTCC_STAFF_LinenBin",
+      "subPart": "",
+      "trianglesBefore": 956,
+      "trianglesAfter": 4004,
+      "sizeBefore": [
+        0.41,
+        0.29,
+        0.74
+      ],
+      "sizeAfter": [
+        0.416,
+        0.74,
+        0.323
+      ],
+      "generatorScriptBefore": "tools/blender_assets/hall_staff/build_staff_kit.py",
+      "generatorScriptAfter": "tools/blender_assets/hall_staff/build_staff_kit.py"
+    },
+    {
+      "libId": "LIB-HYGN-018",
+      "sourceFbx": "CTCC_REAL_MainBlockInfra",
+      "subPart": "WallSanitizerAndGloves",
+      "trianglesBefore": 654,
+      "trianglesAfter": 1986,
+      "sizeBefore": [
+        0.5,
+        0.38,
+        0.155
+      ],
+      "sizeAfter": [
+        0.512,
+        0.392,
+        0.167
+      ],
+      "generatorScriptBefore": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py",
+      "generatorScriptAfter": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
+    },
+    {
+      "libId": "LIB-HYGN-019",
+      "sourceFbx": "CTCC_REAL_MainBlockInfra",
+      "subPart": "MopColorCodeRack",
+      "trianglesBefore": 1226,
+      "trianglesAfter": 7674,
+      "sizeBefore": [
+        0.76,
+        2.0,
+        0.437
+      ],
+      "sizeAfter": [
+        0.76,
+        2.02,
+        0.463
+      ],
+      "generatorScriptBefore": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py",
+      "generatorScriptAfter": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
+    },
+    {
+      "libId": "LIB-MEP-002",
+      "sourceFbx": "CTCC_PROP_WallGasManifold",
+      "subPart": "",
+      "trianglesBefore": 1212,
+      "trianglesAfter": 6232,
+      "sizeBefore": [
+        1.44,
+        0.187,
+        0.501
+      ],
+      "sizeAfter": [
+        1.456,
+        0.75,
+        0.191
+      ],
+      "generatorScriptBefore": "tools/blender_assets/build_m2_props.py",
+      "generatorScriptAfter": "tools/blender_assets/build_m2_props.py"
+    },
+    {
+      "libId": "LIB-MEP-006",
+      "sourceFbx": "CTCC_HALL_BreakerPanel",
+      "subPart": "",
+      "trianglesBefore": 844,
+      "trianglesAfter": 3386,
+      "sizeBefore": [
+        0.145,
+        0.48,
+        1.92
+      ],
+      "sizeAfter": [
+        0.166,
+        1.95,
+        0.526
+      ],
+      "generatorScriptBefore": "tools/blender_assets/hall_staff/build_hall_doors_mep.py",
+      "generatorScriptAfter": "tools/blender_assets/hall_staff/build_hall_doors_mep.py"
+    },
+    {
+      "libId": "LIB-MEP-017",
+      "sourceFbx": "CTCC_ENV_WallOutlet",
+      "subPart": "",
+      "trianglesBefore": 820,
+      "trianglesAfter": 1376,
+      "sizeBefore": [
+        0.154,
+        0.06,
+        0.124
+      ],
+      "sizeAfter": [
+        0.156,
+        0.13,
+        0.069
+      ],
+      "generatorScriptBefore": "tools/blender_assets/build_architecture.py",
+      "generatorScriptAfter": "tools/blender_assets/loc03/build_ward_furniture_arch.py"
+    },
+    {
+      "libId": "LIB-MEP-018",
+      "sourceFbx": "CTCC_HALL_WallVentGrille",
+      "subPart": "",
+      "trianglesBefore": 1200,
+      "trianglesAfter": 1804,
+      "sizeBefore": [
+        0.024,
+        0.44,
+        0.24
+      ],
+      "sizeAfter": [
+        0.071,
+        0.28,
+        0.523
+      ],
+      "generatorScriptBefore": "tools/blender_assets/hall_staff/build_hall_doors_mep.py",
+      "generatorScriptAfter": "tools/blender_assets/hall_staff/build_hall_doors_mep.py"
+    },
+    {
+      "libId": "LIB-MEP-028",
+      "sourceFbx": "CTCC_HALL_FloorMapBoard",
+      "subPart": "",
+      "trianglesBefore": 686,
+      "trianglesAfter": 2118,
+      "sizeBefore": [
+        0.056,
+        1.08,
+        0.78
+      ],
+      "sizeAfter": [
+        0.092,
+        0.854,
+        1.128
+      ],
+      "generatorScriptBefore": "tools/blender_assets/hall_staff/build_hall_doors_mep.py",
+      "generatorScriptAfter": "tools/blender_assets/hall_staff/build_hall_doors_mep.py"
+    },
+    {
+      "libId": "LIB-MEP-029",
+      "sourceFbx": "CTCC_HALL_BladeSign",
+      "subPart": "",
+      "trianglesBefore": 304,
+      "trianglesAfter": 2096,
+      "sizeBefore": [
+        0.98,
+        0.056,
+        0.804
+      ],
+      "sizeAfter": [
+        1.006,
+        0.82,
+        0.15
+      ],
+      "generatorScriptBefore": "tools/blender_assets/hall_staff/build_all.py",
+      "generatorScriptAfter": "tools/blender_assets/hall_staff/build_hall_doors_mep.py"
+    },
+    {
+      "libId": "LIB-MEP-030",
+      "sourceFbx": "CTCC_ENV_EnamelSignPlate",
+      "subPart": "",
+      "trianglesBefore": 252,
+      "trianglesAfter": 1508,
+      "sizeBefore": [
+        1.0,
+        0.018,
+        0.38
+      ],
+      "sizeAfter": [
+        1.0,
+        0.38,
+        0.025
+      ],
+      "generatorScriptBefore": "tools/blender_assets/build_architecture.py",
+      "generatorScriptAfter": "tools/blender_assets/build_architecture.py"
+    },
+    {
+      "libId": "LIB-MEP-032",
+      "sourceFbx": "CTCC_STAFF_BedStatusBoard",
+      "subPart": "",
+      "trianglesBefore": 830,
+      "trianglesAfter": 1542,
+      "sizeBefore": [
+        0.088,
+        0.99,
+        0.74
+      ],
+      "sizeAfter": [
+        0.093,
+        0.802,
+        1.04
+      ],
+      "generatorScriptBefore": "tools/blender_assets/hall_staff/build_all.py",
+      "generatorScriptAfter": "tools/blender_assets/hall_staff/build_staff_kit.py"
+    },
+    {
+      "libId": "LIB-MEP-035",
+      "sourceFbx": "CTCC_REAL_MainBlockInfra",
+      "subPart": "EmergencyTwinSpotLight",
+      "trianglesBefore": 584,
+      "trianglesAfter": 1812,
+      "sizeBefore": [
+        0.313,
+        0.307,
+        0.119
+      ],
+      "sizeAfter": [
+        0.32,
+        0.324,
+        0.137
+      ],
+      "generatorScriptBefore": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py",
+      "generatorScriptAfter": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
+    },
+    {
+      "libId": "LIB-MEP-036",
+      "sourceFbx": "CTCC_REAL_MainBlockInfra",
+      "subPart": "CorridorConvexMirror",
+      "trianglesBefore": 788,
+      "trianglesAfter": 1896,
+      "sizeBefore": [
+        0.47,
+        0.434,
+        0.378
+      ],
+      "sizeAfter": [
+        0.476,
+        0.442,
+        0.381
+      ],
+      "generatorScriptBefore": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py",
+      "generatorScriptAfter": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
+    },
+    {
+      "libId": "LIB-MEP-037",
+      "sourceFbx": "CTCC_REAL_MainBlockInfra",
+      "subPart": "FloorDistPanelBox",
+      "trianglesBefore": 578,
+      "trianglesAfter": 3518,
+      "sizeBefore": [
+        0.56,
+        1.41,
+        0.21
+      ],
+      "sizeAfter": [
+        0.6,
+        1.448,
+        0.233
+      ],
+      "generatorScriptBefore": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py",
+      "generatorScriptAfter": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
+    },
+    {
+      "libId": "LIB-MEP-038",
+      "sourceFbx": "CTCC_REAL_MainBlockInfra",
+      "subPart": "OverheadMedGasPipeRun",
+      "trianglesBefore": 1022,
+      "trianglesAfter": 3998,
+      "sizeBefore": [
+        3.6,
+        0.24,
+        0.28
+      ],
+      "sizeAfter": [
+        3.624,
+        0.258,
+        0.294
+      ],
+      "generatorScriptBefore": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py",
+      "generatorScriptAfter": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
+    },
+    {
+      "libId": "LIB-MEP-039",
+      "sourceFbx": "CTCC_REAL_MainBlockInfra",
+      "subPart": "WallExhaustFanBox",
+      "trianglesBefore": 916,
+      "trianglesAfter": 1500,
+      "sizeBefore": [
+        0.36,
+        0.36,
+        0.105
+      ],
+      "sizeAfter": [
+        0.392,
+        0.49,
+        0.127
+      ],
+      "generatorScriptBefore": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py",
+      "generatorScriptAfter": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
+    },
+    {
+      "libId": "LIB-MEP-040",
+      "sourceFbx": "CTCC_REAL_MainBlockInfra",
+      "subPart": "PosterAnaphylaxis",
+      "trianglesBefore": 218,
+      "trianglesAfter": 898,
+      "sizeBefore": [
+        0.508,
+        0.668,
+        0.028
+      ],
+      "sizeAfter": [
+        0.532,
+        0.692,
+        0.05
+      ],
+      "generatorScriptBefore": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py",
+      "generatorScriptAfter": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
+    },
+    {
+      "libId": "LIB-MEP-041",
+      "sourceFbx": "CTCC_REAL_MainBlockInfra",
+      "subPart": "PosterFloorEscape",
+      "trianglesBefore": 218,
+      "trianglesAfter": 898,
+      "sizeBefore": [
+        0.688,
+        0.528,
+        0.028
+      ],
+      "sizeAfter": [
+        0.712,
+        0.552,
+        0.05
+      ],
+      "generatorScriptBefore": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py",
+      "generatorScriptAfter": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
+    },
+    {
+      "libId": "LIB-MEP-042",
+      "sourceFbx": "CTCC_REAL_MainBlockInfra",
+      "subPart": "PosterLiftRules",
+      "trianglesBefore": 218,
+      "trianglesAfter": 898,
+      "sizeBefore": [
+        0.508,
+        0.668,
+        0.028
+      ],
+      "sizeAfter": [
+        0.532,
+        0.692,
+        0.05
+      ],
+      "generatorScriptBefore": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py",
+      "generatorScriptAfter": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
+    },
+    {
+      "libId": "LIB-ADMN-003",
+      "sourceFbx": "CTCC_LOC02_InfoCabinet",
+      "subPart": "",
+      "trianglesBefore": 678,
+      "trianglesAfter": 3766,
+      "sizeBefore": [
+        0.084,
+        1.28,
+        1.18
+      ],
+      "sizeAfter": [
+        0.102,
+        1.257,
+        1.335
+      ],
+      "generatorScriptBefore": "tools/blender_assets/world_realism/build_interior_realism_kit.py",
+      "generatorScriptAfter": "tools/blender_assets/world_realism/build_interior_realism_kit.py"
+    },
+    {
+      "libId": "LIB-ADMN-031",
+      "sourceFbx": "CTCC_REAL_MainBlockInfra",
+      "subPart": "WardDutyRosterBoard",
+      "trianglesBefore": 274,
+      "trianglesAfter": 1634,
+      "sizeBefore": [
+        0.9,
+        0.719,
+        0.07
+      ],
+      "sizeAfter": [
+        0.936,
+        0.761,
+        0.095
+      ],
+      "generatorScriptBefore": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py",
+      "generatorScriptAfter": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
+    },
+    {
+      "libId": "LIB-EXT-014",
+      "sourceFbx": "CTCC_ENV_CampusSiteDetails",
+      "subPart": "FireHydrant",
+      "trianglesBefore": 308,
+      "trianglesAfter": 2320,
+      "sizeBefore": [
+        0.4,
+        0.93,
+        0.34
+      ],
+      "sizeAfter": [
+        0.488,
+        0.796,
+        0.35
+      ],
+      "generatorScriptBefore": "tools/blender_assets/campus_v2/build_campus_v2_mep_site.py",
+      "generatorScriptAfter": "tools/blender_assets/campus_v2/build_campus_v2_mep_site.py"
+    },
+    {
+      "libId": "LIB-EXT-015",
+      "sourceFbx": "CTCC_ENV_CampusSiteDetails",
+      "subPart": "FlagpolePlinth",
+      "trianglesBefore": 544,
+      "trianglesAfter": 4856,
+      "sizeBefore": [
+        1.8,
+        8.715,
+        1.8
+      ],
+      "sizeAfter": [
+        1.85,
+        8.721,
+        1.85
+      ],
+      "generatorScriptBefore": "tools/blender_assets/campus_v2/build_campus_v2_mep_site.py",
+      "generatorScriptAfter": "tools/blender_assets/campus_v2/build_campus_v2_mep_site.py"
+    },
+    {
+      "libId": "LIB-EXT-016",
+      "sourceFbx": "CTCC_ENV_CampusSiteDetails",
+      "subPart": "BulletinVitrine",
+      "trianglesBefore": 552,
+      "trianglesAfter": 5788,
+      "sizeBefore": [
+        2.36,
+        2.421,
+        0.643
+      ],
+      "sizeAfter": [
+        2.36,
+        2.422,
+        0.74
+      ],
+      "generatorScriptBefore": "tools/blender_assets/campus_v2/build_campus_v2_mep_site.py",
+      "generatorScriptAfter": "tools/blender_assets/campus_v2/build_campus_v2_mep_site.py"
+    },
+    {
+      "libId": "LIB-EXT-017",
+      "sourceFbx": "CTCC_ENV_CampusSiteDetails",
+      "subPart": "MedicalWasteBinSet",
+      "trianglesBefore": 608,
+      "trianglesAfter": 3312,
+      "sizeBefore": [
+        1.3,
+        0.96,
+        0.62
+      ],
+      "sizeAfter": [
+        1.336,
+        1.031,
+        0.664
+      ],
+      "generatorScriptBefore": "tools/blender_assets/campus_v2/build_campus_v2_mep_site.py",
+      "generatorScriptAfter": "tools/blender_assets/campus_v2/build_campus_v2_mep_site.py"
+    },
+    {
+      "libId": "LIB-EXT-018",
+      "sourceFbx": "CTCC_ENV_CampusSiteDetails",
+      "subPart": "BikeRack",
+      "trianglesBefore": 512,
+      "trianglesAfter": 3772,
+      "sizeBefore": [
+        2.9,
+        0.524,
+        0.604
+      ],
+      "sizeAfter": [
+        2.928,
+        0.512,
+        0.635
+      ],
+      "generatorScriptBefore": "tools/blender_assets/campus_v2/build_campus_v2_mep_site.py",
+      "generatorScriptAfter": "tools/blender_assets/campus_v2/build_campus_v2_mep_site.py"
+    },
+    {
+      "libId": "LIB-EXT-019",
+      "sourceFbx": "CTCC_ENV_CampusSiteDetails",
+      "subPart": "WallDownspout",
+      "trianglesBefore": 396,
+      "trianglesAfter": 3452,
+      "sizeBefore": [
+        0.14,
+        3.937,
+        0.3
+      ],
+      "sizeAfter": [
+        0.3,
+        4.0,
+        0.32
+      ],
+      "generatorScriptBefore": "tools/blender_assets/campus_v2/build_campus_v2_mep_site.py",
+      "generatorScriptAfter": "tools/blender_assets/campus_v2/build_campus_v2_mep_site.py"
+    },
+    {
+      "libId": "LIB-EXT-028",
+      "sourceFbx": "CTCC_ENV_TropicalShrub",
+      "subPart": "",
+      "trianglesBefore": 280,
+      "trianglesAfter": 3644,
+      "sizeBefore": [
+        1.449,
+        1.523,
+        0.894
+      ],
+      "sizeAfter": [
+        1.462,
+        0.916,
+        1.487
+      ],
+      "generatorScriptBefore": "tools/blender_assets/build_m2_props.py",
+      "generatorScriptAfter": "tools/blender_assets/build_m2_props.py"
+    },
+    {
+      "libId": "LIB-EXT-030",
+      "sourceFbx": "CTCC_ENV_GardenBollard",
+      "subPart": "",
+      "trianglesBefore": 560,
+      "trianglesAfter": 6774,
+      "sizeBefore": [
+        0.26,
+        0.26,
+        0.895
+      ],
+      "sizeAfter": [
+        0.288,
+        0.909,
+        0.288
+      ],
+      "generatorScriptBefore": "tools/blender_assets/world_realism/build_exterior_realism_kit.py",
+      "generatorScriptAfter": "tools/blender_assets/world_realism/build_exterior_realism_kit.py"
+    },
+    {
+      "libId": "LIB-ARCH-002",
+      "sourceFbx": "CTCC_ENV_MainFacadeBay_Glazed",
+      "subPart": "",
+      "trianglesBefore": 1624,
+      "trianglesAfter": 19666,
+      "sizeBefore": [
+        4.12,
+        4.0,
+        0.872
+      ],
+      "sizeAfter": [
+        4.12,
+        4.0,
+        0.872
+      ],
+      "generatorScriptBefore": "tools/blender_assets/campus_v2/build_campus_v2_arch.py",
+      "generatorScriptAfter": "tools/blender_assets/campus_v2/build_campus_v2_arch.py"
+    },
+    {
+      "libId": "LIB-ARCH-007",
+      "sourceFbx": "CTCC_ENV_ClinicFacadeBay_Glazed",
+      "subPart": "",
+      "trianglesBefore": 1086,
+      "trianglesAfter": 16924,
+      "sizeBefore": [
+        4.1,
+        4.0,
+        0.78
+      ],
+      "sizeAfter": [
+        4.165,
+        4.009,
+        0.794
+      ],
+      "generatorScriptBefore": "tools/blender_assets/campus_v2/build_campus_v2_arch.py",
+      "generatorScriptAfter": "tools/blender_assets/campus_v2/build_campus_v2_arch.py"
+    },
+    {
+      "libId": "LIB-ARCH-009",
+      "sourceFbx": "CTCC_ENV_WardBalconyBay_Glazed",
+      "subPart": "",
+      "trianglesBefore": 1338,
+      "trianglesAfter": 23359,
+      "sizeBefore": [
+        4.037,
+        4.0,
+        1.597
+      ],
+      "sizeAfter": [
+        4.035,
+        4.0,
+        1.7
+      ],
+      "generatorScriptBefore": "tools/blender_assets/campus_v2/build_campus_v2_arch.py",
+      "generatorScriptAfter": "tools/blender_assets/campus_v2/build_campus_v2_arch.py"
+    },
+    {
+      "libId": "LIB-ARCH-046",
+      "sourceFbx": "CTCC_ENV_CH01DoorSill",
+      "subPart": "",
+      "trianglesBefore": 1064,
+      "trianglesAfter": 2240,
+      "sizeBefore": [
+        1.18,
+        0.232,
+        0.02
+      ],
+      "sizeAfter": [
+        1.18,
+        0.019,
+        0.234
+      ],
+      "generatorScriptBefore": "tools/blender_assets/build_ch01_threshold.py",
+      "generatorScriptAfter": "tools/blender_assets/build_ch01_threshold.py"
+    },
+    {
+      "libId": "LIB-ARCH-048",
+      "sourceFbx": "CTCC_ENV_CH01CanopyDrain",
+      "subPart": "",
+      "trianglesBefore": 1155,
+      "trianglesAfter": 6716,
+      "sizeBefore": [
+        0.357,
+        2.681,
+        0.294
+      ],
+      "sizeAfter": [
+        0.436,
+        2.7,
+        0.364
+      ],
+      "generatorScriptBefore": "tools/blender_assets/build_ch01_art.py",
+      "generatorScriptAfter": "tools/blender_assets/build_ch01_art.py"
+    }
+  ],
+  "materialSlotPrefixContract": {
+    "CTCC_ENV_MainFacadeBay_Glazed": [
+      "ExteriorFacade",
+      "BaseTrim",
+      "Frame",
+      "Glass",
+      "FrostedGlass",
+      "DadoR"
+    ],
+    "CTCC_ENV_ClinicFacadeBay_Glazed": [
+      "CampusStuccoR",
+      "DadoR",
+      "BaseTrim",
+      "MetalOld",
+      "Glass",
+      "FrostedGlass",
+      "Black",
+      "Frame"
+    ],
+    "CTCC_ENV_WardBalconyBay_Glazed": [
+      "BaseTrim",
+      "CampusStuccoR",
+      "MetalOld",
+      "Frame",
+      "Glass",
+      "WoodDoor",
+      "DeadTube"
+    ],
+    "CTCC_ENV_EnamelSignPlate": [
+      "MetalOld",
+      "Brass"
+    ],
+    "CTCC_PROP_WardEnamelCup": [
+      "Ceramic",
+      "EnamelBlue"
+    ],
+    "CTCC_ENV_TropicalShrub": [
+      "TropicalShrub",
+      "Bark"
+    ],
+    "CTCC_ENV_CH01CanopyDrain": [
+      "MetalPaint",
+      "Steel",
+      "MetalOld",
+      "BaseTrim",
+      "Black",
+      "Rubber"
+    ],
+    "note": "Unity scene m_Modifications override material slots by index; leading slots pinned before LOD copies/export to preserve overrides (CH01CanopyDrain has prefix MetalPaint/Steel/MetalOld/BaseTrim, extras Black/Rubber)."
+  },
+  "limitations": [
+    "Chua rebuild Standardized Prefab Library / Render 3D Preview Thumbnails trong Unity Editor.",
+    "Chua build player, chua chup anh close-up URP 1080p va chua chay verify_windows.ps1 tren FBX moi.",
+    "Metadata tam giac/kich thuoc trong HospitalPropLibrary.asset va thumbnail Unity se cap nhat sau khi Rebuild; danh muc CLI docs/campus da cap nhat."
+  ]
+}

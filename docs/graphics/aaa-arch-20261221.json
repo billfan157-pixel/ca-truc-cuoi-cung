@@ -1,0 +1,121 @@
+{
+  "decisionId": "DEC-WORLD-17",
+  "taskId": "TASK030-V",
+  "assetId": "WORLD-ARCH-AAA-A01",
+  "date": "2026-12-21",
+  "unityVersion": "6000.3.28f1",
+  "buildIdentity": {
+    "gitRevision": "bd074f7f91b42587da01d36ee361d4c47040d836",
+    "assemblySha256": "1db341025953",
+    "compress": true,
+    "development": false,
+    "shipping": false
+  },
+  "architecturalUpgrades": {
+    "shaders": [
+      "HospitalSurface.shader / HospitalSurfacePass.hlsl (4.0m multi-storey pitch, domain-warped hand-troweled lime plaster, 2-tap analytic warped hairline cracks <10m, directional gravity water-run + mineral salt efflorescence, floor tile micro-tilt/chipping, world-space expansion joints, upward gravity dust Ngeom.y>0.45, floor/dado/ceiling contact AO)",
+      "LayeredWear.shader (height-driven parallax offset _ParallaxDepth, per-instance edge breakup, dado-seam notch masking at storeyY=1.152m, curled-lip highlight & deep recess AO)",
+      "HospitalInteriorWindow.shader (URP 3D ray-box interior parallax room depth behind glass: tiled floor, dado/plaster walls, doorway/cabinet silhouette, acoustic T-bar ceiling + T8 fixture, dusty Fresnel glass reflection)",
+      "HospitalPropPBRPass.hlsl / CloseUpHeroPBRPass.hlsl (4.0m storeyY pitch, Profile 0 dielectric wood smoothness clamp 0.40 B / 0.26 R, upward gravity dust)",
+      "AtmosphericHeightFog.shader (complete K-A 1F multi-wing ExteriorMask preventing indoor fog bleed + subtle room-gated fluorescent/emergency volumetric halos)"
+    ],
+    "texturesAndDecals": {
+      "trimSheet": "ArchTrimSheetB/R (_Color/_Normal/_Mask 2048x2048, 8 architectural bands: terrazzo baseboard, molded dado rail, ribbed rubber + aluminum crash rail, stepped ceiling cove, riveted stainless corner guard, recessed expansion joint, formwork concrete chamfer, satin-matte hardwood casing)",
+      "wearDecals": "11 DBuffer wear decal families upgraded 1024 -> 2048x2048; PaintLoss & PlasterPeel rebuilt as 5-layer irregular brick-exposing delamination; WaterRun & RustRun sharpened with gravity rivulets & mineral salt crusts",
+      "tileAndPlaster": "LabCeramicTileB/R upgraded 1024 -> 2048x2048 (per-tile lippage, chipped corners, mildewed grout, calibrated clinical smoothness); PlasterB/R, DadoB/R, WoodDoorB/R upgraded to 2048x2048",
+      "roughnessCalibration": "14 architectural atlases recalibrated (dielectric smoothness clamped 0.19..0.42 while preserving metallic channels and bit-exact height B)"
+    },
+    "blender3DKit": {
+      "blend": "ArtSource/Blender/AAA_ARCH/CTCC_ARCH_AAADetails.blend",
+      "fbx": "Prototype/Assets/CTCC/Art/Meshes/CTCC_ARCH_AAADetails.fbx",
+      "atlas": "AAA_ArchDetailsB/R_Color/Mask.png + AAA_ArchDetails_Normal.png (2048x2048 Cycles baked)",
+      "totalTriangles": 36506,
+      "modularParts": [
+        "DroppedCeilingBay_2x2",
+        "DroppedCeilingBay_Damaged",
+        "PlasterSpallBrick3D_A",
+        "PlasterSpallBrick3D_B",
+        "WallCrack3D_Vertical",
+        "SaggingCableRun_3m",
+        "SaggingCableDrop",
+        "ExposedCeilingMEPCluster",
+        "ExpansionJointStrip_4m",
+        "WallDrainRunoffAssembly"
+      ]
+    },
+    "unityAuthoringAndOptimization": {
+      "beveledTrimAsset": "Assets/CTCC/Generated/BeveledTrimMeshes.asset (45-deg chamfered profiles mapped to ArchTrimSheetB/R bands 0-7)",
+      "staticBatchedTrims": 272,
+      "lodGroupsAdded": 140,
+      "totalSceneLodGroups": 1265,
+      "multiSceneOcclusionBaked": true,
+      "clinicalFilmSetRooms": [
+        "KA-102W (Injection/Dressing)",
+        "KA-101W (Lift Lobby)",
+        "KA-103W (Sluice + airtight east partition)",
+        "KA-KD-LINK (Emergency Transfer Corridor)",
+        "KA-107N (Doctor Duty & Briefing)",
+        "KA-108E1 (CSSD Sterilization — central packing island)",
+        "KA-108E2",
+        "KA-108-HALL",
+        "LOC02 / LOC03 HALL & STAFF / LOC04 / LOC09 B1 / 2F-3F"
+      ]
+    }
+  },
+  "qaVerification": {
+    "verifyMaterialReliefPython": "PASS (1393 PNGs, 288 normal maps, invalid=0, 4K reliefs intact, bit-exact B/R height)",
+    "verifyBuildingArchitecture": "PASS (12/12)",
+    "verifyVN2005Authenticity": "PASS (8/8, Bed 4 intrusions=0)",
+    "verifyDressingUnity": "PASS (631 meshes: B=267 R=364, 17 projectors, all rooms <=24, 42/42 wards >=12)",
+    "dualSurfaceGIBake": "PASS (8 additive scenes, Dual R/B lightmaps + room probes via -force-d3d11)",
+    "editorMaterialReliefQA": "PASS (34 frames, 0 magenta, chartMaxDelta=0)",
+    "playerReliefHigh1080p": "PASS (24 frames, verify_material_views.py exit=0, 0 magenta, torch/ambient contrast verified)",
+    "playerMainBlockAAAHigh1080p": "PASS (20 frames, gameplay.txt RESULT=PASS; note: ka103w-sluice QA camera at (-7.15,1.64,5.65) clips west exterior occluder boundary in static QA probe only)"
+  },
+  "benchmarkMedium1080pIntelArc": {
+    "hardware": "Intel Core Ultra 7 155H / Intel Arc Graphics (iGPU) / D3D12 / 1920x1080 Medium render_scale=1 lod_bias=1.15",
+    "baselineDecWorld16": {
+      "assemblySha256": "0bf6249ce0bd",
+      "frames": 2399,
+      "gpuP50Ms": 25.46,
+      "gpuP95Ms": 35.93,
+      "wallP50Ms": 25.34,
+      "drawsP50": 1674,
+      "drawsP95": 5118,
+      "trisP50M": 2.37,
+      "trisP95M": 6.22
+    },
+    "afterDecWorld17": {
+      "assemblySha256": "1db341025953",
+      "passed": true,
+      "frames": 2182,
+      "gpuP50MsAll": 26.96,
+      "gpuP50MsNonZero": 27.33,
+      "gpuP95MsAll": 37.48,
+      "gpuP95MsNonZero": 37.90,
+      "wallP50Ms": 27.92,
+      "mainP50Ms": 5.62,
+      "renderP50Ms": 2.41,
+      "drawsP50All": 1537,
+      "drawsP50NonZero": 1602,
+      "drawsP95": 5105,
+      "setPassP50": 209,
+      "trisP50MAll": 2.22,
+      "trisP50MNonZero": 2.43,
+      "trisP95M": 6.31,
+      "unityBytesP95GB": 0.57,
+      "lodGroups": 1265
+    },
+    "deltaVsDecWorld16": {
+      "gpuP50MsNonZero": "+1.87 ms (+7.3%, within +2.0 ms visual budget)",
+      "drawsP50All": "-137 (-8.2%)",
+      "drawsP95": "-13 (-0.3%)",
+      "trisP50MAll": "-0.15M (-6.3%)"
+    },
+    "limitations": "Measured on integrated Intel Arc 155H laptop GPU (D3D12 UMA shutdown throws 0xc0000005 after cleanly flushing all 2,182 frames and result.txt passed=True). Dedicated desktop 60 FPS validation and human art/playtest approval remain open under WORLD-ARCH-AAA-Q04 / WORLD-GI-Q03 / TASK010."
+  },
+  "evidenceImages": {
+    "beforeAfterComparison": "docs/graphics/aaa-arch-upgrade-20261221.jpg",
+    "mainBlockKA1FGrid": "docs/campus/evidence/mainblock-ka-1f-aaa-20261221.jpg"
+  }
+}

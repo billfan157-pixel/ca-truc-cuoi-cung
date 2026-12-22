@@ -1,5 +1,23 @@
 # Nguồn tài nguyên của bản dựng M2 Vertical Slice (kế thừa M0-R / M1-P)
 
+## An Sinh · Nâng cấp AAA Horror P1–P2 · DEC-WORLD-20 · TASK030-Y · AR03 (22/12/2026)
+
+- **15 bản đồ PBR thực vật nhiệt đới (`TropicalLeaf`, `TropicalShrub`, `TropicalVine`, `TropicalMoss`, `TropicalPalm` × `_Color/_Normal/_Mask`, 1024²–2048²)** và **15 bản đồ PBR vật liệu cận cảnh scan-grade 2048² (`Steel`, `Cotton`, `CottonOld`, `MattressB`, `MattressR` × `_Color/_Normal/_Mask`)** tại `Prototype/Assets/CTCC/Art/Textures/` được tổng hợp 100% thủ tục cục bộ bằng Python/NumPy/Pillow (`tools/bake_foliage_atlas.py`, `tools/bake_scan_hero_materials.py`).
+- **4 mô hình thực vật mới (`CTCC_ENV_ArecaPalmCluster`, `CTCC_ENV_FacadeVineDrape`, `CTCC_ENV_WallMossClump`, `CTCC_ENV_TropicalFernClump` — `LIB-EXT-053..056`)**, **4 cấu kiện mở rộng trong `CTCC_ARCH_AAADetails`** (`WallTechBoxAssembly`, `PipeValveManifold`, `WallHandrailEndKit`, `FacadeShutterAndEaveDetail`) và các bản nâng cấp hình học/Cycles PBR điêu khắc (`MorgueColdBank`, `HospitalWheelchair`, `ExamCouch`, `PrivacyScreen`, `CourtyardTree_A/B`) do dự án tự dựng 100% nguyên bản trong Blender 4.5.10 LTS (`tools/run_world20_blender_batch.py`).
+- Bộ Visual Target (`VT-01`–`VT-05`) tại `docs/graphics/aaa-visual-target-and-room-rubric.md` chỉ mô tả chỉ số kỹ thuật/thẩm mỹ và tuyệt đối không nhúng ảnh chụp bản quyền bên thứ ba vào repository hay bản dựng (tuân thủ 100% `AR03`). Không phát sinh nghĩa vụ ghi nhận bản quyền bên thứ ba mới.
+
+## An Sinh · DEC-WORLD-19 · TASK030-X · AR03
+
+AnSinhFinish and AnSinhFloorContacts are original linear data textures generated for this project on 21 December 2026. The sources are tools/bake_hospital_finish.py (periodic numerical fields, seed 71205) and HospitalAuthoring.FloorContacts.cs (projections of the project's own meshes). They can be distributed with the game, including commercial builds. No external photographs, game assets or additional attribution requirements were introduced.
+
+## An Sinh surface finishes · DEC-WORLD-PBR-01 · TASK030-T · AR03
+
+Seven 4K atlas normals, including the two beds from DEC-WORLD-16, derive from the project's original Cycles atlases and procedural finish fields. The 4K WardLinen set, four detail tiles and eleven wear sets are generated locally by the project tools bake_ward_linen.py, bake_material_relief.py and bake_layered_wear.py. Existing notices for the underlying models and materials remain in force. No external texture or game asset was added by the relief pass.
+
+## Lighting data · DEC-WORLD-GI-01 · TASK030-S
+
+An Sinh lightmaps, room cubemaps, SH probes and UV2 meshes are generated locally from the project's existing scenes and materials using Unity 6000.3.28f1. Existing asset notices still apply. No new external content was imported for this lighting pass.
+
 ## CH01–02 · Bàn ký F101 · 15/12/2026
 
 AR-F101-DESK dùng lại các mẫu tay và tay áo của Minh, bút bi, con dấu gỗ, ảnh giấy và âm thanh đã kê khai. Dự án tự dựng hai bút chì lục giác, hộp mực, nỉ, chốt và vòng nhận biết trên cán dấu bằng mã khi chạy. Thớ nỉ và viền mực do dự án tạo. Không thêm nguồn bên ngoài.

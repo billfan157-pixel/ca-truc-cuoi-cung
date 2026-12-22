@@ -1,0 +1,182 @@
+{
+  "decisionId": "DEC-WORLD-16",
+  "taskId": "TASK030-U",
+  "date": "2026-12-21",
+  "unityVersion": "6000.3.28f1",
+  "buildIdentity": {
+    "gitRevision": "bd074f7f91b42587da01d36ee361d4c47040d836",
+    "assemblySha256": "0bf6249ce0bd255a6a7556807f2617c4459ca410d775d6922f274412abda7dee",
+    "compress": true,
+    "development": false,
+    "shipping": false
+  },
+  "libraryDistribution": {
+    "before": {
+      "items": 360,
+      "presets": 14,
+      "thumbnails": 374,
+      "tracedFbx": 234,
+      "totalTriangles": 1362762,
+      "mean": 3785.4,
+      "median": 1850,
+      "p90": 9238,
+      "max": 32923,
+      "lt1000": 112,
+      "lt5000": 286,
+      "ge20000": 10
+    },
+    "after": {
+      "items": 361,
+      "presets": 14,
+      "thumbnails": 375,
+      "tracedFbx": 235,
+      "totalTriangles": 1948542,
+      "mean": 5397.6,
+      "median": 2072,
+      "p90": 10890,
+      "p95": 18494,
+      "max": 118088,
+      "lt1000": 66,
+      "lt5000": 276,
+      "ge10000": 38,
+      "ge20000": 16,
+      "wardFurnitureMean": 14871.2,
+      "wardFurnitureLt1000": 2
+    }
+  },
+  "heroAssetsLiveInGame": {
+    "LIB-WARD-001_WardBed": {
+      "lod0": 64316,
+      "allLods": 109335,
+      "atlas4K": "LOC03_WardBed"
+    },
+    "LIB-WARD-003_WardBedLived": {
+      "lod0": 69464,
+      "allLods": 118088,
+      "atlas4K": "LOC03_WardBedLived",
+      "clothSimV3": "40x46 quality=8 friction=44 self_collide=True subsurf_after=1 compressive S-folds, 0mm rail clip"
+    },
+    "LIB-WARD-040_WardBedCaregiver": {
+      "lod0": 63228,
+      "allLods": 107485,
+      "atlas4K": "LOC03_WardBedCaregiver"
+    },
+    "LIB-WARD-002_Ward102Bed": {
+      "lod0": 66052,
+      "allLods": 66052,
+      "atlas4K": "LOC03_Ward102Bed"
+    },
+    "LIB-WARD-005_BedsideCabinet": {
+      "lod0": 14888,
+      "allLods": 14888,
+      "atlas2K": "LOC03_BedsideCab"
+    },
+    "LIB-CLIN-028_MedicalCabinet": {
+      "lod0": 27356,
+      "allLods": 46504,
+      "atlas2K": "LOC03_MedCab"
+    },
+    "LIB-WARD-007_IVStand": {
+      "lod0": 17020,
+      "allLods": 28932,
+      "atlas2K": "LOC03_IVStand"
+    },
+    "LIB-WARD-009_CurtainAssembly": {
+      "lod0": 24364,
+      "allLods": 24364,
+      "atlas2K": "LOC03_Curtain"
+    },
+    "LIB-WARD-022_MosquitoNetBedCanopy": {
+      "lod0": 16392,
+      "shader": "CTCC/HospitalTulle"
+    },
+    "LIB-WARD-025_PlasticStoolStackVN": {
+      "lod0": 17616,
+      "features": "molded oval finger-lift hole, ribbed L-legs, bevels"
+    },
+    "LIB-ADMN-001_ReceptionCounter": {
+      "lod0": 19728,
+      "allLods": 33536,
+      "atlas4K": "LOC02_Counter"
+    },
+    "CTCC_LOC04_ServiceDoor": {
+      "lod0": 28664,
+      "atlas2K": "LOC04_ServiceDoor"
+    },
+    "CTCC_LOC01_GateArchAndPillars": {
+      "lod0": 5216
+    },
+    "CTCC_LOC01_EntryCanopy": {
+      "lod0": 10572
+    },
+    "CTCC_HALL_CorridorBeams": {
+      "lod0": 8504
+    },
+    "CTCC_STAFF_CorridorArch": {
+      "lod0": 13560
+    },
+    "CTCC_HALL_BreakerPanel": {
+      "lod0": 6594
+    },
+    "LIB-ARCH-002_MainFacadeBay_Glazed": {
+      "allLods": 21514,
+      "features": "interior windowsill, recessed reveals, casements, brass cremones, WindowGlassB"
+    },
+    "dressingKit60Props": {
+      "count": 60,
+      "beforeTotal": 14686,
+      "afterTotal": 82312,
+      "minTris": 336,
+      "maxTris": 3440,
+      "normalMap": "DressingRelief_Normal.png (2048x2048)"
+    }
+  },
+  "qaVerification": {
+    "validateRuntimeCanonM2": "PASS (0 errors)",
+    "hospitalLibraryValidate": "PASS (361/361 prefabs, 14/14 presets, 375/375 thumbnails, 235/235 FBX traced, 0 orphans)",
+    "verifyDressingPython": "PASS (5 kits / 30 pairs / 336..3440 tris / total 82312)",
+    "verifyHospitalDimensions": "PASS (72/72)",
+    "verifyDressingUnity": "PASS (631 meshes: B=267 R=364, 17 projectors, 2 atlases, 42/42 wards >= 12)",
+    "verifySurfaceGI": "PASS (9 scenes, 1732 surfaces, 39 room probes incl. Ward 102, 16 R + 16 B lightmaps)",
+    "reliefImport": "PASS (47 textures, 7 LargeRelief 4096x4096 BC5 mips=13)",
+    "livePlayerDressingHigh1080p": "PASS (qa-dressing-v3, 30 PNGs; Curtain_R spotless + Bed 1/2/3 organic cloth folds)",
+    "livePlayerReliefHigh1080p": "PASS (qa-relief-v3, 24 PNGs; 4K BC5 mips=13 on refreshed Bed 1/2/3 cloth normals + 11 wear decal families)",
+    "livePlayerGIHigh1080p": "PASS (19 PNGs; 8 zones, 39 pairedRooms, SH=649, SSR draws=1, 6 swap cycles)",
+    "livePlayerM2SliceMedium1080p": "PASS (CH01-CH02 full gameplay, CH01-PROP-Q01..Q04, Rebirth III P1/P2/P2.5, TASK007/008/009-C, CHAR-Q05/06/08)"
+  },
+  "benchmarkMedium1080pIntelArc": {
+    "hardware": "Intel Core Ultra 7 155H / Intel Arc Graphics (iGPU) / D3D12 / 1920x1080 Medium render_scale=1 lod_bias=1.15",
+    "baselineMeasure3Bench": {
+      "frames": 2429,
+      "gpuP50Ms": 23.72,
+      "gpuP95Ms": 34.27,
+      "drawsP50": 1672,
+      "drawsP95": 5131,
+      "trisP50M": 1.93,
+      "trisP95M": 4.51
+    },
+    "afterAaaProps": {
+      "passed": true,
+      "frames": 2399,
+      "gpuP50Ms": 25.46,
+      "gpuP95Ms": 35.93,
+      "wallP50Ms": 25.34,
+      "mainP50Ms": 5.11,
+      "renderP50Ms": 2.46,
+      "drawsP50": 1674,
+      "drawsP95": 5118,
+      "trisP50M": 2.37,
+      "trisP95M": 6.22,
+      "systemBytesP95GB": 4.39,
+      "unityBytesP95GB": 0.57
+    },
+    "delta": {
+      "gpuP50Ms": "+1.74 ms (+7.3%)",
+      "gpuP95Ms": "+1.66 ms (+4.8%)",
+      "drawsP50": "+2 (+0.1%)",
+      "drawsP95": "-13 (-0.3%)"
+    },
+    "limitations": "Measured on integrated Intel Arc laptop GPU; dedicated desktop 60 FPS target and human art/playtest sign-off remain open under WORLD-GI-Q03 / TASK010."
+  },
+  "comparisonImage": "docs/graphics/aaa-props-20261221-comparison.jpg"
+}

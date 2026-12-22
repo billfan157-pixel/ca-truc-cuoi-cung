@@ -6,7 +6,7 @@
     "enName": "Modular Hospital Architectural Kits",
     "itemCount": 61,
     "subFamilyCount": 4,
-    "totalTriangles": 288199,
+    "totalTriangles": 491198,
     "unityPrefabDir": "Assets/CTCC/Art/Library/08_Modular_Architecture",
     "subFamilies": [
       {
@@ -15,7 +15,7 @@
         "viName": "Mặt đứng 6 khối, Mái đón & Cầu nối",
         "enName": "Block Facades, Canopies & Walkways",
         "itemCount": 18,
-        "totalTriangles": 85881,
+        "totalTriangles": 166421,
         "unityPrefabDir": "Assets/CTCC/Art/Library/08_Modular_Architecture/08A_Exterior_Facades_And_Canopies"
       },
       {
@@ -24,7 +24,7 @@
         "viName": "Mái tôn, Đài nước, Ống khói & Tường",
         "enName": "Roofs, Water Tower & Site Fences",
         "itemCount": 9,
-        "totalTriangles": 28190,
+        "totalTriangles": 58796,
         "unityPrefabDir": "Assets/CTCC/Art/Library/08_Modular_Architecture/08B_Roofs_Chimney_And_Site_Walls"
       },
       {
@@ -33,7 +33,7 @@
         "viName": "Dầm trần, Vòm, Tay vịn & Lan can",
         "enName": "Beams, Arches, Handrails & Stairs",
         "itemCount": 17,
-        "totalTriangles": 62190,
+        "totalTriangles": 80325,
         "unityPrefabDir": "Assets/CTCC/Art/Library/08_Modular_Architecture/08C_Structural_Beams_Arches_And_Rails"
       },
       {
@@ -42,7 +42,7 @@
         "viName": "Cửa bệnh viện, Cửa sổ & Ngưỡng cửa",
         "enName": "Hospital Doors, Windows & Sills",
         "itemCount": 17,
-        "totalTriangles": 111938,
+        "totalTriangles": 185656,
         "unityPrefabDir": "Assets/CTCC/Art/Library/08_Modular_Architecture/08D_Doors_Windows_And_Thresholds"
       }
     ]
@@ -120,9 +120,9 @@
       "measuredSizeMeters": [
         4.12,
         4.0,
-        0.872
+        0.957
       ],
-      "triangleCount": 1624,
+      "triangleCount": 21514,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_ENV_MainFacadeBay_Glazed.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_campus_v2_arch.py"
     },
@@ -200,7 +200,7 @@
         3.89,
         3.14
       ],
-      "triangleCount": 11069,
+      "triangleCount": 17970,
       "sourceBlend": "ArtSource/Blender/LOC01/CTCC_LOC01_EntryCanopy.blend",
       "generatorScript": "tools/blender_assets/loc01/build_loc01_arch_kit.py"
     },
@@ -235,11 +235,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        1.51,
-        0.849,
-        0.85
+        1.512,
+        0.875,
+        0.854
       ],
-      "triangleCount": 1328,
+      "triangleCount": 5220,
       "sourceBlend": "ArtSource/Blender/WorldRealism/CTCC_LOC01_PorticoDetails.blend",
       "generatorScript": "tools/blender_assets/world_realism/build_exterior_realism_kit.py"
     },
@@ -313,11 +313,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        4.1,
-        4.0,
-        0.78
+        4.165,
+        4.009,
+        0.794
       ],
-      "triangleCount": 1086,
+      "triangleCount": 17066,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_ENV_ClinicFacadeBay_Glazed.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_campus_v2_arch.py"
     },
@@ -391,11 +391,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        4.037,
+        4.035,
         4.0,
-        1.597
+        1.703
       ],
-      "triangleCount": 1338,
+      "triangleCount": 23471,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_ENV_WardBalconyBay_Glazed.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_campus_v2_arch.py"
     },
@@ -431,10 +431,10 @@
       "notes": "",
       "measuredSizeMeters": [
         13.38,
-        6.26,
+        6.28,
         6.79
       ],
-      "triangleCount": 8226,
+      "triangleCount": 19970,
       "sourceBlend": "ArtSource/Blender/CTCC_ENV_AmbulanceCanopy.blend",
       "generatorScript": "tools/blender_assets/build_campus_kit.py"
     },
@@ -664,11 +664,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        4.07,
-        2.308,
-        0.46
+        4.28,
+        2.54,
+        0.48
       ],
-      "triangleCount": 11768,
+      "triangleCount": 14442,
       "sourceBlend": "ArtSource/Blender/LOC01/CTCC_ENV_CourtyardFenceBay.blend",
       "generatorScript": "tools/blender_assets/build_m2_architecture.py"
     },
@@ -704,10 +704,10 @@
       "notes": "",
       "measuredSizeMeters": [
         8.06,
-        1.87,
-        8.74
+        1.885,
+        8.77
       ],
-      "triangleCount": 2792,
+      "triangleCount": 12232,
       "sourceBlend": "ArtSource/Blender/CTCC_ENV_CorrugatedRoofModule.blend",
       "generatorScript": "tools/blender_assets/build_campus_kit.py"
     },
@@ -742,11 +742,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        5.397,
+        5.596,
         17.5,
-        5.578
+        5.576
       ],
-      "triangleCount": 1724,
+      "triangleCount": 6262,
       "sourceBlend": "ArtSource/Blender/CTCC_ENV_WaterTowerAndRoofKit.blend",
       "generatorScript": "tools/blender_assets/build_campus_kit.py"
     },
@@ -781,11 +781,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        7.805,
-        5.4,
-        4.45
+        7.83,
+        5.42,
+        4.665
       ],
-      "triangleCount": 2242,
+      "triangleCount": 7452,
       "sourceBlend": "ArtSource/Blender/CTCC_ENV_RooftopTankCluster.blend",
       "generatorScript": "tools/blender_assets/build_campus_kit.py"
     },
@@ -824,7 +824,7 @@
         16.07,
         3.6
       ],
-      "triangleCount": 8160,
+      "triangleCount": 8504,
       "sourceBlend": "ArtSource/Blender/HALL_STAFF/CTCC_HALL_CorridorBeams.blend",
       "generatorScript": "tools/blender_assets/hall_staff/build_all.py"
     },
@@ -902,7 +902,7 @@
         16.04,
         3.6
       ],
-      "triangleCount": 12528,
+      "triangleCount": 13560,
       "sourceBlend": "ArtSource/Blender/HALL_STAFF/CTCC_STAFF_CorridorArch.blend",
       "generatorScript": "tools/blender_assets/hall_staff/build_all.py"
     },
@@ -1093,11 +1093,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.099,
-        0.275,
-        3.805
+        0.096,
+        0.24,
+        3.812
       ],
-      "triangleCount": 3580,
+      "triangleCount": 4302,
       "sourceBlend": "ArtSource/Blender/HALL_STAFF/CTCC_ENV_HandrailBay.blend",
       "generatorScript": "tools/blender_assets/build_architecture.py"
     },
@@ -1288,11 +1288,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        1.294,
-        2.337,
-        1.255
+        1.498,
+        2.344,
+        1.264
       ],
-      "triangleCount": 4996,
+      "triangleCount": 8036,
       "sourceBlend": "ArtSource/Blender/HALL_STAFF/CTCC_ENV_StaffCrossDoorFrame.blend",
       "generatorScript": "tools/blender_assets/hall_staff/build_hall_doors_mep.py"
     },
@@ -1327,11 +1327,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.955,
+        0.96,
         2.216,
         0.266
       ],
-      "triangleCount": 4826,
+      "triangleCount": 7050,
       "sourceBlend": "ArtSource/Blender/HALL_STAFF/CTCC_ENV_StaffCrossDoor.blend",
       "generatorScript": "tools/blender_assets/build_ch01r_props.py"
     },
@@ -1367,10 +1367,10 @@
       "notes": "",
       "measuredSizeMeters": [
         1.64,
-        0.322,
-        2.315
+        2.315,
+        0.322
       ],
-      "triangleCount": 2268,
+      "triangleCount": 6900,
       "sourceBlend": "ArtSource/Blender/HALL_STAFF/CTCC_ENV_EmergencyDoorFrame.blend",
       "generatorScript": "tools/blender_assets/hall_staff/build_all.py"
     },
@@ -1405,11 +1405,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.712,
+        0.713,
         2.18,
         0.187
       ],
-      "triangleCount": 2596,
+      "triangleCount": 9748,
       "sourceBlend": "ArtSource/Blender/HALL_STAFF/CTCC_ENV_EmergencySwingDoorLeaf.blend",
       "generatorScript": "tools/blender_assets/hall_staff/build_all.py"
     },
@@ -1524,9 +1524,9 @@
       "measuredSizeMeters": [
         2.6,
         2.64,
-        0.51
+        0.55
       ],
-      "triangleCount": 11498,
+      "triangleCount": 23554,
       "sourceBlend": "ArtSource/Blender/CTCC_ENV_B1SealedDoorE05b.blend",
       "generatorScript": "tools/blender_assets/build_campus_kit.py"
     },
@@ -1639,11 +1639,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        2.76,
-        2.482,
-        0.222
+        2.77,
+        2.483,
+        0.241
       ],
-      "triangleCount": 7022,
+      "triangleCount": 48728,
       "sourceBlend": "ArtSource/Blender/WorldRealism/CTCC_LOC04_ServiceDoor.blend",
       "generatorScript": "tools/blender_assets/world_realism/build_interior_realism_kit.py"
     },
@@ -1835,10 +1835,10 @@
       "notes": "",
       "measuredSizeMeters": [
         1.18,
-        0.232,
-        0.02
+        0.234,
+        0.019
       ],
-      "triangleCount": 1064,
+      "triangleCount": 2240,
       "sourceBlend": "ArtSource/Blender/LOC01/CTCC_ENV_CH01DoorSill.blend",
       "generatorScript": "tools/blender_assets/build_ch01_threshold.py"
     },
@@ -1912,11 +1912,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.357,
-        2.681,
-        0.294
+        0.436,
+        2.7,
+        0.364
       ],
-      "triangleCount": 1155,
+      "triangleCount": 6793,
       "sourceBlend": "ArtSource/Blender/CTCC_ENV_CH01CanopyDrain.blend",
       "generatorScript": "tools/blender_assets/build_ch01_art.py"
     },
@@ -1951,11 +1951,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        2.14,
-        1.41,
-        0.497
+        1.979,
+        1.162,
+        0.698
       ],
-      "triangleCount": 1787,
+      "triangleCount": 7158,
       "sourceBlend": "ArtSource/Blender/WorldRealism/CTCC_ENV_StairwellBarrier.blend",
       "generatorScript": "tools/blender_assets/build_m2_architecture.py"
     },
@@ -2152,7 +2152,7 @@
         2.685,
         1.095
       ],
-      "triangleCount": 2636,
+      "triangleCount": 4368,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_HospitalArchKit.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_arch_upgrade_kit.py"
     },
@@ -2187,11 +2187,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        3.44,
+        3.5,
         5.85,
-        3.86
+        3.89
       ],
-      "triangleCount": 2872,
+      "triangleCount": 4824,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_HospitalArchKit.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_arch_upgrade_kit.py"
     },
@@ -2225,11 +2225,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.3,
-        3.987,
-        0.26
+        0.405,
+        4.146,
+        0.35
       ],
-      "triangleCount": 704,
+      "triangleCount": 5508,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_HospitalArchKit.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_arch_upgrade_kit.py"
     },
@@ -2264,11 +2264,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        3.206,
-        0.163,
-        0.123
+        3.248,
+        0.177,
+        0.126
       ],
-      "triangleCount": 608,
+      "triangleCount": 3424,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_HospitalArchKit.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_arch_upgrade_kit.py"
     },
@@ -2340,11 +2340,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.4,
-        0.954,
-        1.85
+        0.46,
+        0.958,
+        1.91
       ],
-      "triangleCount": 324,
+      "triangleCount": 2536,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_HospitalArchKit.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_arch_upgrade_kit.py"
     },
@@ -2381,9 +2381,9 @@
       "measuredSizeMeters": [
         0.58,
         0.44,
-        0.353
+        0.39
       ],
-      "triangleCount": 432,
+      "triangleCount": 2420,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_HospitalArchKit.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_arch_upgrade_kit.py"
     },

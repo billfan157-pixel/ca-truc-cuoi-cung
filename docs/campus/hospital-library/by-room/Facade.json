@@ -1,0 +1,86 @@
+{
+  "roomType": "Facade",
+  "itemCount": 2,
+  "presetCount": 0,
+  "recommendedPresets": [],
+  "items": [
+    {
+      "libId": "LIB-EXT-054",
+      "categoryCode": "LIB-EXT",
+      "categoryFolder": "07_Courtyard_Exterior",
+      "subFamilyCode": "07C",
+      "subFamilyFolder": "07C_Landscape_And_Street_Furniture",
+      "subFamilyViName": "Cảnh quan, Ghế đá, Cây & Đèn sân",
+      "subFamilyEnName": "Landscaping, Benches & Site Lighting",
+      "viName": "Màn dây leo trầu bà / thằn lằn rủ mặt tiền & lam chắn nắng",
+      "enName": "Cascading Architectural Facade Vine Drape",
+      "era": "2005-2012",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_ENV_FacadeVineDrape",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_ENV_FacadeVineDrape.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07C_Landscape_And_Street_Furniture/LIB-EXT-054_ENV_FacadeVineDrape.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-EXT-054.png",
+      "mountType": "WallMount",
+      "defaultLayer": "RealR",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Courtyard",
+        "Facade"
+      ],
+      "researchRefs": [
+        "R73"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Thân dây leo gỗ bám tường + 8 lớp màn lá trầu bà/thằn lằn 3D rủ sâu 2,5 m dùng atlas 2K TropicalVine.",
+      "measuredSizeMeters": [
+        0.261,
+        2.425,
+        2.444
+      ],
+      "triangleCount": 1839,
+      "sourceBlend": "ArtSource/Blender/CTCC_ENV_FacadeVineDrape.blend",
+      "generatorScript": "tools/blender_assets/build_vegetation.py"
+    },
+    {
+      "libId": "LIB-EXT-055",
+      "categoryCode": "LIB-EXT",
+      "categoryFolder": "07_Courtyard_Exterior",
+      "subFamilyCode": "07C",
+      "subFamilyFolder": "07C_Landscape_And_Street_Furniture",
+      "subFamilyViName": "Cảnh quan, Ghế đá, Cây & Đèn sân",
+      "subFamilyEnName": "Landscaping, Benches & Site Lighting",
+      "viName": "Đệm rêu nhung nhiệt đới 3D bám gờ tường rào & bồn cây",
+      "enName": "3D Velvet Tropical Bryophyte Moss Clump",
+      "era": "2005-2012",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_ENV_WallMossClump",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_ENV_WallMossClump.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07C_Landscape_And_Street_Furniture/LIB-EXT-055_ENV_WallMossClump.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-EXT-055.png",
+      "mountType": "ExteriorGround",
+      "defaultLayer": "RealR",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Courtyard",
+        "Facade"
+      ],
+      "researchRefs": [
+        "R73"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "7 múi rêu nhung 3D kèm viền rêu lông chim bán trong suốt bám đỉnh bồn cây, mái đón và gờ tường rào.",
+      "measuredSizeMeters": [
+        1.517,
+        0.602,
+        0.096
+      ],
+      "triangleCount": 1424,
+      "sourceBlend": "ArtSource/Blender/CTCC_ENV_WallMossClump.blend",
+      "generatorScript": "tools/blender_assets/build_vegetation.py"
+    }
+  ]
+}

@@ -33,12 +33,28 @@
       "generatorScript": "tools/blender_assets/build_fp_hand_signing.py"
     },
     {
+      "sourceFbx": "CTCC_CHR_MinhHand_Left_FP",
+      "classification": "CharacterRig",
+      "note": "Bàn tay trái góc nhìn thứ nhất của Minh (tương tác vật thể · DEC-HANDS-01)",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_CHR_MinhHand_Left_FP.fbx",
+      "sourceBlend": "ArtSource/Blender/CTCC_CHR_MinhHand_Left_FP.blend",
+      "generatorScript": "tools/blender_assets/build_fp_hand_signing.py"
+    },
+    {
       "sourceFbx": "CTCC_VFX_B08Echo",
       "classification": "StoryVFX",
       "note": "Ấn tích nhận thức B08 độc quyền cuối CH01",
       "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_VFX_B08Echo.fbx",
       "sourceBlend": "ArtSource/Blender/CTCC_VFX_B08Echo.blend",
       "generatorScript": "tools/blender_assets/build_ch01_p3_echo.py"
+    },
+    {
+      "sourceFbx": "CTCC_ARCH_AAADetails",
+      "classification": "ArchitecturalTrim",
+      "note": "Bộ chi tiết kiến trúc AAA (phào chỉ, gờ bảo vệ góc, nắp hộp kỹ thuật — HospitalAuthoring.AAAArchitecture.cs)",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_ARCH_AAADetails.fbx",
+      "sourceBlend": "ArtSource/Blender/AAA_ARCH/CTCC_ARCH_AAADetails.blend",
+      "generatorScript": "tools/blender_assets/build_vegetation.py"
     },
     {
       "sourceFbx": "CTCC_PROP_ClipboardF101",
@@ -239,6 +255,14 @@
       "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_LOC02_DeskDrawer.fbx",
       "sourceBlend": "ArtSource/Blender/LOC02/CTCC_LOC02_DeskDrawer.blend",
       "generatorScript": "tools/blender_assets/loc02/build_workstation.py"
+    },
+    {
+      "sourceFbx": "CTCC_LOC02_S1DoorWorking",
+      "classification": "StoryExclusive",
+      "note": "Cửa S1 vận hành LOC02 có cánh bắc khép sau Lan (cutscene AN01 · DEC-V48-AN01-AAA-01)",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_LOC02_S1DoorWorking.fbx",
+      "sourceBlend": "ArtSource/Blender/CTCC_LOC02_S1DoorWorking.blend",
+      "generatorScript": "tools/blender_assets/build_an01_s1door_working.py"
     },
     {
       "sourceFbx": "CTCC_LOC02_SpareBattery",

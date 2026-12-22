@@ -1,6 +1,6 @@
 {
   "schemaVersion": "2.4.0",
-  "decisionRef": "DEC-WORLD-08 / DEC-WORLD-09 / DEC-WORLD-11 / DEC-WORLD-12 / DEC-WORLD-13",
+  "decisionRef": "DEC-WORLD-08 / DEC-WORLD-09 / DEC-WORLD-11 / DEC-WORLD-12 / DEC-WORLD-13 / DEC-WORLD-14 / DEC-WORLD-15",
   "project": "Ca trực cuối cùng — Bệnh viện Đa khoa An Sinh (1987–2012)",
   "managementDirectories": {
     "unityPrefabLibrary": "Prototype/Assets/CTCC/Art/Library/",
@@ -21,17 +21,17 @@
     "layerContract": "PermanentRB swaps paired B (2005) <-> R (2012) Cycles PBR; ReportBOnly active in B; RealROnly active in R."
   },
   "summary": {
-    "reusableLibraryItems": 300,
-    "measuredItems": 300,
+    "reusableLibraryItems": 365,
+    "measuredItems": 365,
     "roomDressingPresets": 14,
     "categories": 8,
     "itemSubFamilies": 33,
     "presetSubGroups": 3,
     "totalSubFolders": 36,
-    "roomArchetypes": 29,
-    "governedNonLibraryFbx": 42,
-    "totalCatalogTriangles": 1162731,
-    "averageTrianglesPerItem": 3875.8
+    "roomArchetypes": 30,
+    "governedNonLibraryFbx": 45,
+    "totalCatalogTriangles": 2390043,
+    "averageTrianglesPerItem": 6548.1
   },
   "categories": [
     {
@@ -39,9 +39,9 @@
       "folder": "01_Ward_Furniture",
       "viName": "Nội trú & Buồng bệnh",
       "enName": "Inpatient Ward Furniture & Patient Life",
-      "itemCount": 27,
+      "itemCount": 40,
       "subFamilyCount": 4,
-      "totalTriangles": 138641,
+      "totalTriangles": 640667,
       "unityPrefabDir": "Assets/CTCC/Art/Library/01_Ward_Furniture",
       "subFamilies": [
         {
@@ -49,8 +49,8 @@
           "folder": "01A_Beds_And_Frames",
           "viName": "Giường bệnh & Khung giường",
           "enName": "Hospital Beds & Frames",
-          "itemCount": 4,
-          "totalTriangles": 89700,
+          "itemCount": 5,
+          "totalTriangles": 409927,
           "unityPrefabDir": "Assets/CTCC/Art/Library/01_Ward_Furniture/01A_Beds_And_Frames"
         },
         {
@@ -59,7 +59,7 @@
           "viName": "Tủ đầu giường & Bàn ăn",
           "enName": "Bedside Cabinets & Overbed Tables",
           "itemCount": 2,
-          "totalTriangles": 9302,
+          "totalTriangles": 17120,
           "unityPrefabDir": "Assets/CTCC/Art/Library/01_Ward_Furniture/01B_Bedside_And_Tables"
         },
         {
@@ -68,7 +68,7 @@
           "viName": "Truyền dịch, Rèm & Giá bệnh án",
           "enName": "IV Stands, Curtains & Chart Racks",
           "itemCount": 6,
-          "totalTriangles": 16016,
+          "totalTriangles": 81128,
           "unityPrefabDir": "Assets/CTCC/Art/Library/01_Ward_Furniture/01C_IV_Curtains_And_Charts"
         },
         {
@@ -76,8 +76,8 @@
           "folder": "01D_Patient_Life_And_Care",
           "viName": "Đời sống bệnh nhân & Thăm nuôi",
           "enName": "Patient Life, Care & Seating",
-          "itemCount": 15,
-          "totalTriangles": 23623,
+          "itemCount": 27,
+          "totalTriangles": 132492,
           "unityPrefabDir": "Assets/CTCC/Art/Library/01_Ward_Furniture/01D_Patient_Life_And_Care"
         }
       ]
@@ -87,9 +87,9 @@
       "folder": "02_Clinical_Equipment",
       "viName": "Lâm sàng, Cấp cứu, X-Quang & Xét nghiệm",
       "enName": "Clinical, ER, Imaging & Lab Equipment",
-      "itemCount": 36,
+      "itemCount": 56,
       "subFamilyCount": 5,
-      "totalTriangles": 132542,
+      "totalTriangles": 285406,
       "unityPrefabDir": "Assets/CTCC/Art/Library/02_Clinical_Equipment",
       "subFamilies": [
         {
@@ -98,7 +98,7 @@
           "viName": "Chẩn đoán hình ảnh & Buồng tối",
           "enName": "Radiology, X-Ray & Darkroom",
           "itemCount": 5,
-          "totalTriangles": 11329,
+          "totalTriangles": 19173,
           "unityPrefabDir": "Assets/CTCC/Art/Library/02_Clinical_Equipment/02A_Radiology_And_Darkroom"
         },
         {
@@ -107,7 +107,7 @@
           "viName": "Cấp cứu, Cáng & Hồi sức",
           "enName": "Emergency Stretchers & Resuscitation",
           "itemCount": 6,
-          "totalTriangles": 21704,
+          "totalTriangles": 23352,
           "unityPrefabDir": "Assets/CTCC/Art/Library/02_Clinical_Equipment/02B_Emergency_And_Resuscitation"
         },
         {
@@ -116,7 +116,7 @@
           "viName": "Phòng khám ngoại trú & Chẩn đoán",
           "enName": "Outpatient Exam & Diagnostics",
           "itemCount": 8,
-          "totalTriangles": 8452,
+          "totalTriangles": 32524,
           "unityPrefabDir": "Assets/CTCC/Art/Library/02_Clinical_Equipment/02C_Outpatient_And_Diagnostics"
         },
         {
@@ -124,8 +124,8 @@
           "folder": "02D_Treatment_And_Sterilization",
           "viName": "Tiêm truyền, Thủ thuật & Tiệt khuẩn",
           "enName": "Injection, Procedures & Sterilization",
-          "itemCount": 10,
-          "totalTriangles": 21051,
+          "itemCount": 30,
+          "totalTriangles": 106511,
           "unityPrefabDir": "Assets/CTCC/Art/Library/02_Clinical_Equipment/02D_Treatment_And_Sterilization"
         },
         {
@@ -134,7 +134,7 @@
           "viName": "Xét nghiệm & Dược phẩm",
           "enName": "Clinical Laboratory & Pharmacy",
           "itemCount": 7,
-          "totalTriangles": 70006,
+          "totalTriangles": 103846,
           "unityPrefabDir": "Assets/CTCC/Art/Library/02_Clinical_Equipment/02E_Laboratory_And_Pharmacy"
         }
       ]
@@ -144,9 +144,9 @@
       "folder": "03_Hygiene_Sanitation",
       "viName": "Vệ sinh, Khử khuẩn & Kiểm soát Nhiễm khuẩn",
       "enName": "Hygiene, Sanitation & Infection Control",
-      "itemCount": 20,
+      "itemCount": 40,
       "subFamilyCount": 3,
-      "totalTriangles": 56555,
+      "totalTriangles": 120119,
       "unityPrefabDir": "Assets/CTCC/Art/Library/03_Hygiene_Sanitation",
       "subFamilies": [
         {
@@ -155,7 +155,7 @@
           "viName": "Bồn rửa tay & Sát khuẩn tay",
           "enName": "Clinical Sinks & Hand Hygiene",
           "itemCount": 5,
-          "totalTriangles": 31885,
+          "totalTriangles": 28557,
           "unityPrefabDir": "Assets/CTCC/Art/Library/03_Hygiene_Sanitation/03A_Handwash_And_Scrub"
         },
         {
@@ -163,8 +163,8 @@
           "folder": "03B_Medical_Waste_And_Linen",
           "viName": "Phân loại rác y tế & Đồ vải bẩn",
           "enName": "Medical Waste Sorting & Soiled Linen",
-          "itemCount": 7,
-          "totalTriangles": 10792,
+          "itemCount": 19,
+          "totalTriangles": 54196,
           "unityPrefabDir": "Assets/CTCC/Art/Library/03_Hygiene_Sanitation/03B_Medical_Waste_And_Linen"
         },
         {
@@ -172,8 +172,8 @@
           "folder": "03C_Ward_WC_Water_And_Cleaning",
           "viName": "WC bệnh nhân, Nước uống & Vệ sinh",
           "enName": "Ward WC, Drinking Water & Cleaning",
-          "itemCount": 8,
-          "totalTriangles": 13878,
+          "itemCount": 16,
+          "totalTriangles": 37366,
           "unityPrefabDir": "Assets/CTCC/Art/Library/03_Hygiene_Sanitation/03C_Ward_WC_Water_And_Cleaning"
         }
       ]
@@ -183,9 +183,9 @@
       "folder": "04_MEP_Signage_Safety",
       "viName": "Cơ điện (MEP), Khí y tế, PCCC & Biển báo",
       "enName": "MEP, Medical Gas, Fire Safety & Signage",
-      "itemCount": 50,
+      "itemCount": 58,
       "subFamilyCount": 4,
-      "totalTriangles": 66526,
+      "totalTriangles": 181824,
       "unityPrefabDir": "Assets/CTCC/Art/Library/04_MEP_Signage_Safety",
       "subFamilies": [
         {
@@ -193,8 +193,8 @@
           "folder": "04A_Medical_Gas_And_Power",
           "viName": "Khí y tế, Điện nguồn & Máng cáp",
           "enName": "Medical Gas Headwalls & Electrical",
-          "itemCount": 12,
-          "totalTriangles": 19594,
+          "itemCount": 20,
+          "totalTriangles": 70792,
           "unityPrefabDir": "Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04A_Medical_Gas_And_Power"
         },
         {
@@ -203,7 +203,7 @@
           "viName": "Điều hòa, Chiếu sáng, Quạt & Bơm",
           "enName": "HVAC, Lighting, Fans & Pumps",
           "itemCount": 12,
-          "totalTriangles": 21954,
+          "totalTriangles": 43002,
           "unityPrefabDir": "Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04B_HVAC_Lighting_And_Plumbing"
         },
         {
@@ -212,7 +212,7 @@
           "viName": "PCCC, Thoát hiểm & Loa phát thanh",
           "enName": "Fire Safety, Exit & PA Audio",
           "itemCount": 6,
-          "totalTriangles": 14212,
+          "totalTriangles": 19216,
           "unityPrefabDir": "Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04C_Fire_Safety_And_PA"
         },
         {
@@ -221,7 +221,7 @@
           "viName": "Áp phích BYT, Biển hiệu & Đồng hồ",
           "enName": "MOH Posters, Wayfinding & Clocks",
           "itemCount": 20,
-          "totalTriangles": 10766,
+          "totalTriangles": 48814,
           "unityPrefabDir": "Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04D_Signage_Posters_And_Clocks"
         }
       ]
@@ -233,7 +233,7 @@
       "enName": "Administration, Reception, Archive & Hall",
       "itemCount": 35,
       "subFamilyCount": 4,
-      "totalTriangles": 146274,
+      "totalTriangles": 200266,
       "unityPrefabDir": "Assets/CTCC/Art/Library/05_Admin_Archive_Office",
       "subFamilies": [
         {
@@ -242,7 +242,7 @@
           "viName": "Quầy tiếp đón, Ghế chờ & Thông tin",
           "enName": "Reception Counters, Waiting & Info",
           "itemCount": 9,
-          "totalTriangles": 71000,
+          "totalTriangles": 94716,
           "unityPrefabDir": "Assets/CTCC/Art/Library/05_Admin_Archive_Office/05A_Reception_And_Information"
         },
         {
@@ -251,7 +251,7 @@
           "viName": "Bàn ghế làm việc & Văn phòng",
           "enName": "Office Desks, Seating & Cabinets",
           "itemCount": 16,
-          "totalTriangles": 44218,
+          "totalTriangles": 64178,
           "unityPrefabDir": "Assets/CTCC/Art/Library/05_Admin_Archive_Office/05B_Desks_Seating_And_Offices"
         },
         {
@@ -260,7 +260,7 @@
           "viName": "Kho lưu trữ & Hồ sơ bệnh án",
           "enName": "Medical Records & Archive Racks",
           "itemCount": 6,
-          "totalTriangles": 25940,
+          "totalTriangles": 31912,
           "unityPrefabDir": "Assets/CTCC/Art/Library/05_Admin_Archive_Office/05C_Archives_And_Records"
         },
         {
@@ -269,7 +269,7 @@
           "viName": "Hội trường giao ban & Sân khấu",
           "enName": "Briefing Hall & Conference Stage",
           "itemCount": 4,
-          "totalTriangles": 5116,
+          "totalTriangles": 9460,
           "unityPrefabDir": "Assets/CTCC/Art/Library/05_Admin_Archive_Office/05D_Briefing_Hall_And_Stage"
         }
       ]
@@ -281,7 +281,7 @@
       "enName": "Logistics Plant, Kitchen, Laundry & Morgue",
       "itemCount": 19,
       "subFamilyCount": 4,
-      "totalTriangles": 75425,
+      "totalTriangles": 111300,
       "unityPrefabDir": "Assets/CTCC/Art/Library/06_Logistics_Morgue_B1",
       "subFamilies": [
         {
@@ -290,7 +290,7 @@
           "viName": "Lò hơi, Máy phát & Xưởng kỹ thuật",
           "enName": "Boiler, 150kVA Generator & Workshop",
           "itemCount": 4,
-          "totalTriangles": 10284,
+          "totalTriangles": 14872,
           "unityPrefabDir": "Assets/CTCC/Art/Library/06_Logistics_Morgue_B1/06A_Power_Boiler_And_Workshop"
         },
         {
@@ -299,7 +299,7 @@
           "viName": "Bếp ăn, Nhà giặt & Kho vật tư",
           "enName": "Central Kitchen, Laundry & Stores",
           "itemCount": 8,
-          "totalTriangles": 25704,
+          "totalTriangles": 31196,
           "unityPrefabDir": "Assets/CTCC/Art/Library/06_Logistics_Morgue_B1/06B_Kitchen_Laundry_And_Stores"
         },
         {
@@ -308,7 +308,7 @@
           "viName": "Nhà đại thể & Khám nghiệm B1",
           "enName": "Basement Morgue & Autopsy Station",
           "itemCount": 5,
-          "totalTriangles": 20766,
+          "totalTriangles": 41564,
           "unityPrefabDir": "Assets/CTCC/Art/Library/06_Logistics_Morgue_B1/06C_Morgue_And_Autopsy"
         },
         {
@@ -317,7 +317,7 @@
           "viName": "Xe lăn & Xe vận chuyển nội bộ",
           "enName": "Wheelchairs & Internal Trolleys",
           "itemCount": 2,
-          "totalTriangles": 18671,
+          "totalTriangles": 23668,
           "unityPrefabDir": "Assets/CTCC/Art/Library/06_Logistics_Morgue_B1/06D_Internal_Transport"
         }
       ]
@@ -327,9 +327,9 @@
       "folder": "07_Courtyard_Exterior",
       "viName": "Ngoại thất, Sân vườn & Hạ tầng Quần thể",
       "enName": "Courtyard, Landscaping & Site Utilities",
-      "itemCount": 52,
+      "itemCount": 56,
       "subFamilyCount": 5,
-      "totalTriangles": 258569,
+      "totalTriangles": 359263,
       "unityPrefabDir": "Assets/CTCC/Art/Library/07_Courtyard_Exterior",
       "subFamilies": [
         {
@@ -338,7 +338,7 @@
           "viName": "Cổng bệnh viện, Bảo vệ & Hàng rào",
           "enName": "Campus Gates, Guardhouse & Seals",
           "itemCount": 7,
-          "totalTriangles": 56612,
+          "totalTriangles": 59318,
           "unityPrefabDir": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07A_Gates_Guardhouse_And_Fences"
         },
         {
@@ -347,7 +347,7 @@
           "viName": "Trạm Oxy, TBA, Căng-tin & Hạ tầng",
           "enName": "O2 Shed, Transformer & Site Utilities",
           "itemCount": 11,
-          "totalTriangles": 31238,
+          "totalTriangles": 50496,
           "unityPrefabDir": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07B_Site_Utilities_And_Kiosks"
         },
         {
@@ -355,8 +355,8 @@
           "folder": "07C_Landscape_And_Street_Furniture",
           "viName": "Cảnh quan, Ghế đá, Cây & Đèn sân",
           "enName": "Landscaping, Benches & Site Lighting",
-          "itemCount": 16,
-          "totalTriangles": 41093,
+          "itemCount": 20,
+          "totalTriangles": 96701,
           "unityPrefabDir": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07C_Landscape_And_Street_Furniture"
         },
         {
@@ -365,7 +365,7 @@
           "viName": "Xe cứu thương & Phương tiện sân viện",
           "enName": "Ambulance & Commuter Vehicles",
           "itemCount": 5,
-          "totalTriangles": 61000,
+          "totalTriangles": 65100,
           "unityPrefabDir": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07D_Campus_Vehicles"
         },
         {
@@ -374,7 +374,7 @@
           "viName": "Khu phố, Nhà dân & Hạ tầng Ngoài viện",
           "enName": "Surrounding District, Housing & Street Life",
           "itemCount": 13,
-          "totalTriangles": 68626,
+          "totalTriangles": 87648,
           "unityPrefabDir": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07E_Surrounding_Neighborhood"
         }
       ]
@@ -386,7 +386,7 @@
       "enName": "Modular Hospital Architectural Kits",
       "itemCount": 61,
       "subFamilyCount": 4,
-      "totalTriangles": 288199,
+      "totalTriangles": 491198,
       "unityPrefabDir": "Assets/CTCC/Art/Library/08_Modular_Architecture",
       "subFamilies": [
         {
@@ -395,7 +395,7 @@
           "viName": "Mặt đứng 6 khối, Mái đón & Cầu nối",
           "enName": "Block Facades, Canopies & Walkways",
           "itemCount": 18,
-          "totalTriangles": 85881,
+          "totalTriangles": 166421,
           "unityPrefabDir": "Assets/CTCC/Art/Library/08_Modular_Architecture/08A_Exterior_Facades_And_Canopies"
         },
         {
@@ -404,7 +404,7 @@
           "viName": "Mái tôn, Đài nước, Ống khói & Tường",
           "enName": "Roofs, Water Tower & Site Fences",
           "itemCount": 9,
-          "totalTriangles": 28190,
+          "totalTriangles": 58796,
           "unityPrefabDir": "Assets/CTCC/Art/Library/08_Modular_Architecture/08B_Roofs_Chimney_And_Site_Walls"
         },
         {
@@ -413,7 +413,7 @@
           "viName": "Dầm trần, Vòm, Tay vịn & Lan can",
           "enName": "Beams, Arches, Handrails & Stairs",
           "itemCount": 17,
-          "totalTriangles": 62190,
+          "totalTriangles": 80325,
           "unityPrefabDir": "Assets/CTCC/Art/Library/08_Modular_Architecture/08C_Structural_Beams_Arches_And_Rails"
         },
         {
@@ -422,7 +422,7 @@
           "viName": "Cửa bệnh viện, Cửa sổ & Ngưỡng cửa",
           "enName": "Hospital Doors, Windows & Sills",
           "itemCount": 17,
-          "totalTriangles": 111938,
+          "totalTriangles": 185656,
           "unityPrefabDir": "Assets/CTCC/Art/Library/08_Modular_Architecture/08D_Doors_Windows_And_Thresholds"
         }
       ]
@@ -488,11 +488,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Chuẩn 1900x900x540mm theo TCVN 6913:2001.",
       "measuredSizeMeters": [
-        0.952,
+        0.906,
         1.141,
-        2.088
+        2.106
       ],
-      "triangleCount": 30666,
+      "triangleCount": 109335,
       "sourceBlend": "ArtSource/Blender/LOC03/CTCC_PROP_WardBed.blend",
       "generatorScript": "tools/blender_assets/build_furniture.py"
     },
@@ -528,12 +528,12 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Biến thể 6 vị trí Phòng 102 có thẻ giường & thanh chắn.",
       "measuredSizeMeters": [
-        0.976,
+        0.906,
         1.141,
-        2.087
+        2.106
       ],
-      "triangleCount": 19584,
-      "sourceBlend": "ArtSource/Blender/CTCC_PROP_Ward102Bed.blend",
+      "triangleCount": 66052,
+      "sourceBlend": "ArtSource/Blender/LOC03/CTCC_PROP_Ward102Bed.blend",
       "generatorScript": "tools/blender_assets/build_ward102_bed.py"
     },
     {
@@ -567,11 +567,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Nệm có nếp nhăn, chăn gấp & dấu vết sinh hoạt thực tế.",
       "measuredSizeMeters": [
-        0.959,
+        0.93,
         1.141,
-        2.088
+        2.106
       ],
-      "triangleCount": 30483,
+      "triangleCount": 118088,
       "sourceBlend": "ArtSource/Blender/LOC03/CTCC_LOC03_WardBedLived.blend",
       "generatorScript": "tools/blender_assets/loc03/build_all.py"
     },
@@ -647,13 +647,13 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Chuẩn 400x350x800mm có lan can chống rơi & ngăn kéo.",
       "measuredSizeMeters": [
-        0.607,
-        0.803,
-        0.493
+        0.595,
+        0.827,
+        0.496
       ],
-      "triangleCount": 7070,
+      "triangleCount": 14888,
       "sourceBlend": "ArtSource/Blender/LOC03/CTCC_PROP_BedsideCabinet.blend",
-      "generatorScript": "tools/blender_assets/build_furniture.py"
+      "generatorScript": "tools/blender_assets/loc03/build_ward_furniture_arch.py"
     },
     {
       "libId": "LIB-WARD-006",
@@ -728,11 +728,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Cao 1,50–1,80 m, đế chân sao 4 bánh, 2 móc treo dịch.",
       "measuredSizeMeters": [
-        0.529,
-        1.919,
-        0.553
+        0.51,
+        1.918,
+        0.535
       ],
-      "triangleCount": 4424,
+      "triangleCount": 28932,
       "sourceBlend": "ArtSource/Blender/LOC03/CTCC_PROP_IVStand.blend",
       "generatorScript": "tools/blender_assets/build_furniture.py"
     },
@@ -769,11 +769,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Treo lên móc cọc truyền dịch hoặc giá cao độ ~1,95–2,00 m ở Lớp B.",
       "measuredSizeMeters": [
-        0.09,
-        1.081,
-        0.079
+        0.095,
+        1.112,
+        0.092
       ],
-      "triangleCount": 466,
+      "triangleCount": 3142,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_ClinicalProps.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
     },
@@ -809,11 +809,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Vải xanh bạc hà bệnh viện công lập, hỗ trợ shader HospitalCurtain.",
       "measuredSizeMeters": [
-        2.496,
-        2.786,
-        0.133
+        2.502,
+        2.796,
+        0.149
       ],
-      "triangleCount": 4824,
+      "triangleCount": 24364,
       "sourceBlend": "ArtSource/Blender/LOC03/CTCC_ENV_CurtainAssembly.blend",
       "generatorScript": "tools/blender_assets/build_architecture.py"
     },
@@ -887,11 +887,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Tạo mật độ sinh hoạt tự nhiên trên mặt tủ đầu giường nội trú.",
       "measuredSizeMeters": [
-        0.335,
-        0.178,
+        0.351,
+        0.183,
         0.3
       ],
-      "triangleCount": 672,
+      "triangleCount": 5284,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_WardLife.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
     },
@@ -926,11 +926,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Chi tiết đặc trưng văn hóa chăm sóc nội trú bệnh viện Việt Nam.",
       "measuredSizeMeters": [
-        0.76,
+        0.759,
         0.397,
         0.8
       ],
-      "triangleCount": 1200,
+      "triangleCount": 7048,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_WardLife.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
     },
@@ -967,11 +967,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Đặt gọn góc buồng bệnh hoặc khu chờ chụp X-quang.",
       "measuredSizeMeters": [
-        0.76,
-        1.222,
-        0.302
+        0.775,
+        1.223,
+        0.317
       ],
-      "triangleCount": 1000,
+      "triangleCount": 3496,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_WardLife.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
     },
@@ -1009,7 +1009,7 @@
         0.484,
         0.31
       ],
-      "triangleCount": 2148,
+      "triangleCount": 7608,
       "sourceBlend": "ArtSource/Blender/LOC03/CTCC_LOC03_WardStool.blend",
       "generatorScript": "tools/blender_assets/loc03/build_ward_furniture_arch.py"
     },
@@ -1046,11 +1046,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Chuẩn QĐ 1895/1997/QĐ-BYT, chứa 12 bìa bệnh án nội trú có kẹp nhôm.",
       "measuredSizeMeters": [
-        0.658,
+        0.67,
         1.194,
-        0.365
+        0.366
       ],
-      "triangleCount": 3872,
+      "triangleCount": 7248,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MedicalStandardKit.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_medical_standard_kit.py"
     },
@@ -1086,11 +1086,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.37,
-        0.404,
-        0.224
+        0.369,
+        0.223,
+        0.404
       ],
-      "triangleCount": 2783,
+      "triangleCount": 4648,
       "sourceBlend": "ArtSource/Blender/LOC03/CTCC_PROP_ThermosAndMug.blend",
       "generatorScript": "tools/blender_assets/build_props.py"
     },
@@ -1124,11 +1124,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.95,
-        0.128,
-        0.615
+        0.956,
+        0.615,
+        0.141
       ],
-      "triangleCount": 2210,
+      "triangleCount": 3196,
       "sourceBlend": "ArtSource/Blender/LOC03/CTCC_PROP_WashbasinAndMat.blend",
       "generatorScript": "tools/blender_assets/build_props.py"
     },
@@ -1163,11 +1163,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.276,
-        0.306,
+        0.279,
+        0.287,
         0.059
       ],
-      "triangleCount": 1400,
+      "triangleCount": 4376,
       "sourceBlend": "ArtSource/Blender/LOC03/CTCC_PROP_HoneycombSlippers.blend",
       "generatorScript": "tools/blender_assets/build_props.py"
     },
@@ -1206,7 +1206,7 @@
         0.101,
         0.095
       ],
-      "triangleCount": 1244,
+      "triangleCount": 3108,
       "sourceBlend": "ArtSource/Blender/CTCC_PROP_WardEnamelCup.blend",
       "generatorScript": "tools/blender_assets/build_hospital_infrastructure.py"
     },
@@ -1242,11 +1242,11 @@
       "measuredSizeMeters": [
         0.342,
         0.222,
-        0.134
+        0.135
       ],
-      "triangleCount": 1076,
+      "triangleCount": 5084,
       "sourceBlend": "ArtSource/Blender/LOC03/CTCC_PROP_CH01CareSupplies.blend",
-      "generatorScript": "tools/blender_assets/build_ch01_art.py"
+      "generatorScript": "tools/blender_assets/loc03/build_ward_props_store.py"
     },
     {
       "libId": "LIB-WARD-021",
@@ -1279,11 +1279,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Phiếu mạch–nhiệt–huyết áp mẫu BYT QĐ 1895/1997 (ẩn danh, 0 spoiler), treo ở đầu/chân giường lớp B.",
       "measuredSizeMeters": [
-        0.28,
-        0.385,
-        0.088
+        0.33,
+        0.391,
+        0.093
       ],
-      "triangleCount": 402,
+      "triangleCount": 1050,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockInfra.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
     },
@@ -1317,11 +1317,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Đặc trưng bắt buộc của giường bệnh nội trú công lập Việt Nam 2005 phòng chống sốt xuất huyết/sốt rét.",
       "measuredSizeMeters": [
-        1.004,
-        1.564,
-        2.066
+        1.034,
+        1.577,
+        2.088
       ],
-      "triangleCount": 2028,
+      "triangleCount": 16392,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005WardLife.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
     },
@@ -1355,11 +1355,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Trải trên mặt đệm cao độ +0,65 m của giường bệnh nội trú Lớp B.",
       "measuredSizeMeters": [
-        0.83,
-        0.134,
-        1.84
+        0.835,
+        0.128,
+        1.862
       ],
-      "triangleCount": 514,
+      "triangleCount": 7786,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005WardLife.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
     },
@@ -1395,11 +1395,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Bộ vật dụng thăm nuôi đặc trưng bệnh viện Việt Nam 2005 (AR03 100% phi thương hiệu thật).",
       "measuredSizeMeters": [
-        0.49,
-        0.374,
-        0.297
+        0.499,
+        0.376,
+        0.305
       ],
-      "triangleCount": 2122,
+      "triangleCount": 6832,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005WardLife.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
     },
@@ -1436,11 +1436,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Dùng cho người nhà ngồi chăm bệnh tại buồng bệnh và quầy nước sôi căng-tin sân viện.",
       "measuredSizeMeters": [
-        0.702,
-        0.573,
-        0.372
+        0.786,
+        0.553,
+        0.446
       ],
-      "triangleCount": 2280,
+      "triangleCount": 17616,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005WardLife.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
     },
@@ -1474,11 +1474,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Gấp dựng gọn sát gầm giường hoặc góc tường buồng bệnh ở Lớp B.",
       "measuredSizeMeters": [
-        1.119,
-        1.042,
-        0.437
+        1.13,
+        1.044,
+        0.458
       ],
-      "triangleCount": 816,
+      "triangleCount": 5692,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005WardLife.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
     },
@@ -1514,13 +1514,532 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Hình ảnh đặc trưng lô-gia ban công dãy nội trú Khối K-C 2005.",
       "measuredSizeMeters": [
-        2.727,
-        1.56,
-        0.386
+        2.789,
+        1.58,
+        0.404
       ],
-      "triangleCount": 2084,
+      "triangleCount": 4700,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005WardLife.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
+    },
+    {
+      "libId": "LIB-WARD-028",
+      "categoryCode": "LIB-WARD",
+      "categoryFolder": "01_Ward_Furniture",
+      "subFamilyCode": "01D",
+      "subFamilyFolder": "01D_Patient_Life_And_Care",
+      "subFamilyViName": "Đời sống bệnh nhân & Thăm nuôi",
+      "subFamilyEnName": "Patient Life, Care & Seating",
+      "viName": "Chăn gấp · B",
+      "enName": "Fold B",
+      "era": "2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingTextile",
+      "subPart": "Fold_B",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingTextile.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/01_Ward_Furniture/01D_Patient_Life_And_Care/LIB-WARD-028_Fold_B.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-WARD-028.png",
+      "mountType": "Tabletop",
+      "defaultLayer": "ReportBOnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward",
+        "Reception"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.71,
+        0.11,
+        0.37
+      ],
+      "triangleCount": 3156,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingTextile.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-WARD-029",
+      "categoryCode": "LIB-WARD",
+      "categoryFolder": "01_Ward_Furniture",
+      "subFamilyCode": "01D",
+      "subFamilyFolder": "01D_Patient_Life_And_Care",
+      "subFamilyViName": "Đời sống bệnh nhân & Thăm nuôi",
+      "subFamilyEnName": "Patient Life, Care & Seating",
+      "viName": "Chăn gấp · R",
+      "enName": "Fold R",
+      "era": "2012",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingTextile",
+      "subPart": "Fold_R",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingTextile.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/01_Ward_Furniture/01D_Patient_Life_And_Care/LIB-WARD-029_Fold_R.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-WARD-029.png",
+      "mountType": "Tabletop",
+      "defaultLayer": "RealROnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward",
+        "Reception"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.71,
+        0.077,
+        0.37
+      ],
+      "triangleCount": 3156,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingTextile.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-WARD-030",
+      "categoryCode": "LIB-WARD",
+      "categoryFolder": "01_Ward_Furniture",
+      "subFamilyCode": "01D",
+      "subFamilyFolder": "01D_Patient_Life_And_Care",
+      "subFamilyViName": "Đời sống bệnh nhân & Thăm nuôi",
+      "subFamilyEnName": "Patient Life, Care & Seating",
+      "viName": "Chăn hất lệch · B",
+      "enName": "Thrown B",
+      "era": "2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingTextile",
+      "subPart": "Thrown_B",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingTextile.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/01_Ward_Furniture/01D_Patient_Life_And_Care/LIB-WARD-030_Thrown_B.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-WARD-030.png",
+      "mountType": "Tabletop",
+      "defaultLayer": "ReportBOnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward",
+        "Reception"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.932,
+        0.133,
+        1.026
+      ],
+      "triangleCount": 3156,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingTextile.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-WARD-031",
+      "categoryCode": "LIB-WARD",
+      "categoryFolder": "01_Ward_Furniture",
+      "subFamilyCode": "01D",
+      "subFamilyFolder": "01D_Patient_Life_And_Care",
+      "subFamilyViName": "Đời sống bệnh nhân & Thăm nuôi",
+      "subFamilyEnName": "Patient Life, Care & Seating",
+      "viName": "Chăn hất lệch · R",
+      "enName": "Thrown R",
+      "era": "2012",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingTextile",
+      "subPart": "Thrown_R",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingTextile.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/01_Ward_Furniture/01D_Patient_Life_And_Care/LIB-WARD-031_Thrown_R.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-WARD-031.png",
+      "mountType": "Tabletop",
+      "defaultLayer": "RealROnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward",
+        "Reception"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.932,
+        0.093,
+        1.026
+      ],
+      "triangleCount": 3156,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingTextile.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-WARD-032",
+      "categoryCode": "LIB-WARD",
+      "categoryFolder": "01_Ward_Furniture",
+      "subFamilyCode": "01D",
+      "subFamilyFolder": "01D_Patient_Life_And_Care",
+      "subFamilyViName": "Đời sống bệnh nhân & Thăm nuôi",
+      "subFamilyEnName": "Patient Life, Care & Seating",
+      "viName": "Chăn nhàu và gối xẹp · B",
+      "enName": "Crushed B",
+      "era": "2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingTextile",
+      "subPart": "Crushed_B",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingTextile.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/01_Ward_Furniture/01D_Patient_Life_And_Care/LIB-WARD-032_Crushed_B.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-WARD-032.png",
+      "mountType": "Tabletop",
+      "defaultLayer": "ReportBOnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward",
+        "Reception"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.924,
+        0.157,
+        1.086
+      ],
+      "triangleCount": 4416,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingTextile.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-WARD-033",
+      "categoryCode": "LIB-WARD",
+      "categoryFolder": "01_Ward_Furniture",
+      "subFamilyCode": "01D",
+      "subFamilyFolder": "01D_Patient_Life_And_Care",
+      "subFamilyViName": "Đời sống bệnh nhân & Thăm nuôi",
+      "subFamilyEnName": "Patient Life, Care & Seating",
+      "viName": "Chăn nhàu và gối xẹp · R",
+      "enName": "Crushed R",
+      "era": "2012",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingTextile",
+      "subPart": "Crushed_R",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingTextile.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/01_Ward_Furniture/01D_Patient_Life_And_Care/LIB-WARD-033_Crushed_R.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-WARD-033.png",
+      "mountType": "Tabletop",
+      "defaultLayer": "RealROnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward",
+        "Reception"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.924,
+        0.11,
+        1.086
+      ],
+      "triangleCount": 4416,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingTextile.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-WARD-034",
+      "categoryCode": "LIB-WARD",
+      "categoryFolder": "01_Ward_Furniture",
+      "subFamilyCode": "01D",
+      "subFamilyFolder": "01D_Patient_Life_And_Care",
+      "subFamilyViName": "Đời sống bệnh nhân & Thăm nuôi",
+      "subFamilyEnName": "Patient Life, Care & Seating",
+      "viName": "Khăn vắt · B",
+      "enName": "Towel B",
+      "era": "2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingTextile",
+      "subPart": "Towel_B",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingTextile.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/01_Ward_Furniture/01D_Patient_Life_And_Care/LIB-WARD-034_Towel_B.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-WARD-034.png",
+      "mountType": "Wall",
+      "defaultLayer": "ReportBOnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward",
+        "Reception"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.278,
+        0.395,
+        0.093
+      ],
+      "triangleCount": 2816,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingTextile.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-WARD-035",
+      "categoryCode": "LIB-WARD",
+      "categoryFolder": "01_Ward_Furniture",
+      "subFamilyCode": "01D",
+      "subFamilyFolder": "01D_Patient_Life_And_Care",
+      "subFamilyViName": "Đời sống bệnh nhân & Thăm nuôi",
+      "subFamilyEnName": "Patient Life, Care & Seating",
+      "viName": "Khăn vắt · R",
+      "enName": "Towel R",
+      "era": "2012",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingTextile",
+      "subPart": "Towel_R",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingTextile.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/01_Ward_Furniture/01D_Patient_Life_And_Care/LIB-WARD-035_Towel_R.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-WARD-035.png",
+      "mountType": "Wall",
+      "defaultLayer": "RealROnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward",
+        "Reception"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.296,
+        0.42,
+        0.093
+      ],
+      "triangleCount": 2816,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingTextile.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-WARD-036",
+      "categoryCode": "LIB-WARD",
+      "categoryFolder": "01_Ward_Furniture",
+      "subFamilyCode": "01D",
+      "subFamilyFolder": "01D_Patient_Life_And_Care",
+      "subFamilyViName": "Đời sống bệnh nhân & Thăm nuôi",
+      "subFamilyEnName": "Patient Life, Care & Seating",
+      "viName": "Rèm lửng · B",
+      "enName": "Curtain B",
+      "era": "2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingTextile",
+      "subPart": "Curtain_B",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingTextile.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/01_Ward_Furniture/01D_Patient_Life_And_Care/LIB-WARD-036_Curtain_B.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-WARD-036.png",
+      "mountType": "Ceiling",
+      "defaultLayer": "ReportBOnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward",
+        "Reception"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        1.452,
+        1.988,
+        0.155
+      ],
+      "triangleCount": 4928,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingTextile.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-WARD-037",
+      "categoryCode": "LIB-WARD",
+      "categoryFolder": "01_Ward_Furniture",
+      "subFamilyCode": "01D",
+      "subFamilyFolder": "01D_Patient_Life_And_Care",
+      "subFamilyViName": "Đời sống bệnh nhân & Thăm nuôi",
+      "subFamilyEnName": "Patient Life, Care & Seating",
+      "viName": "Rèm lửng · R",
+      "enName": "Curtain R",
+      "era": "2012",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingTextile",
+      "subPart": "Curtain_R",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingTextile.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/01_Ward_Furniture/01D_Patient_Life_And_Care/LIB-WARD-037_Curtain_R.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-WARD-037.png",
+      "mountType": "Ceiling",
+      "defaultLayer": "RealROnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward",
+        "Reception"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        1.012,
+        2.248,
+        0.226
+      ],
+      "triangleCount": 5160,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingTextile.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-WARD-038",
+      "categoryCode": "LIB-WARD",
+      "categoryFolder": "01_Ward_Furniture",
+      "subFamilyCode": "01D",
+      "subFamilyFolder": "01D_Patient_Life_And_Care",
+      "subFamilyViName": "Đời sống bệnh nhân & Thăm nuôi",
+      "subFamilyEnName": "Patient Life, Care & Seating",
+      "viName": "Túi vải người nhà · B",
+      "enName": "Tote B",
+      "era": "2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingTextile",
+      "subPart": "Tote_B",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingTextile.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/01_Ward_Furniture/01D_Patient_Life_And_Care/LIB-WARD-038_Tote_B.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-WARD-038.png",
+      "mountType": "Floor",
+      "defaultLayer": "ReportBOnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward",
+        "Reception"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.403,
+        0.348,
+        0.235
+      ],
+      "triangleCount": 3384,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingTextile.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-WARD-039",
+      "categoryCode": "LIB-WARD",
+      "categoryFolder": "01_Ward_Furniture",
+      "subFamilyCode": "01D",
+      "subFamilyFolder": "01D_Patient_Life_And_Care",
+      "subFamilyViName": "Đời sống bệnh nhân & Thăm nuôi",
+      "subFamilyEnName": "Patient Life, Care & Seating",
+      "viName": "Túi vải người nhà · R",
+      "enName": "Tote R",
+      "era": "2012",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingTextile",
+      "subPart": "Tote_R",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingTextile.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/01_Ward_Furniture/01D_Patient_Life_And_Care/LIB-WARD-039_Tote_R.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-WARD-039.png",
+      "mountType": "Floor",
+      "defaultLayer": "RealROnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward",
+        "Reception"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.403,
+        0.172,
+        0.235
+      ],
+      "triangleCount": 3384,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingTextile.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-WARD-040",
+      "categoryCode": "LIB-WARD",
+      "categoryFolder": "01_Ward_Furniture",
+      "subFamilyCode": "01A",
+      "subFamilyFolder": "01A_Beds_And_Frames",
+      "subFamilyViName": "Giường bệnh & Khung giường",
+      "subFamilyEnName": "Hospital Beds & Frames",
+      "viName": "Giường bệnh nhân số 03 có chăn gấp lệch & khăn người nhà",
+      "enName": "Caregiver-Attended Ward Bed (Bed 03)",
+      "era": "1987-2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_LOC03_WardBedCaregiver",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_LOC03_WardBedCaregiver.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/01_Ward_Furniture/01A_Beds_And_Frames/LIB-WARD-040_LOC03_WardBedCaregiver.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-WARD-040.png",
+      "mountType": "Floor",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "SolidBox",
+      "recommendedClearanceM": 0.9,
+      "roomTypes": [
+        "Ward"
+      ],
+      "researchRefs": [
+        "R74",
+        "R80"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Biến thể Giường 03 Phòng 101 riêng biệt (bảng số GIƯỜNG 03, phiếu bệnh án 03, chăn olive gấp mở & khăn vắt thành đầu giường).",
+      "measuredSizeMeters": [
+        0.906,
+        1.165,
+        2.136
+      ],
+      "triangleCount": 107485,
+      "sourceBlend": "ArtSource/Blender/LOC03/CTCC_LOC03_WardBedCaregiver.blend",
+      "generatorScript": "tools/blender_assets/loc03/build_ward_beds_curtain.py"
     },
     {
       "libId": "LIB-CLIN-001",
@@ -1673,11 +2192,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.876,
-        0.15,
-        1.101
+        0.932,
+        0.154,
+        1.111
       ],
-      "triangleCount": 902,
+      "triangleCount": 5950,
       "sourceBlend": "ArtSource/Blender/WorldRealism/CTCC_LOC04_XRayViewer.blend",
       "generatorScript": "tools/blender_assets/world_realism/build_interior_realism_kit.py"
     },
@@ -1921,7 +2440,7 @@
         1.008,
         0.66
       ],
-      "triangleCount": 1048,
+      "triangleCount": 3528,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_PROP_OutpatientExamSet.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_campus_v2_equipment.py"
     },
@@ -1958,11 +2477,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.42,
-        0.382,
-        0.45
+        0.43,
+        0.385,
+        0.448
       ],
-      "triangleCount": 328,
+      "triangleCount": 3880,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_PROP_OutpatientExamSet.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_campus_v2_equipment.py"
     },
@@ -1999,11 +2518,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        1.968,
-        1.72,
-        0.237
+        1.952,
+        1.744,
+        0.236
       ],
-      "triangleCount": 1308,
+      "triangleCount": 6476,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_PROP_OutpatientExamSet.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_campus_v2_equipment.py"
     },
@@ -2044,11 +2563,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Chuẩn 800x500x850mm BYT: 2 tầng có lan can chắn, ngăn kéo, hộp chống sốc, hộp bông, khay quả đậu, hộp hủy kim.",
       "measuredSizeMeters": [
-        0.921,
+        0.927,
         1.005,
-        0.52
+        0.522
       ],
-      "triangleCount": 2654,
+      "triangleCount": 6030,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MedicalStandardKit.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_medical_standard_kit.py"
     },
@@ -2085,11 +2604,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "6 tay vặn sao nắp áp suất, van xả đồng thau, đồng hồ MPa 121/134°C.",
       "measuredSizeMeters": [
-        0.519,
+        0.563,
         1.003,
-        0.522
+        0.579
       ],
-      "triangleCount": 1512,
+      "triangleCount": 5720,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MedicalStandardKit.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_medical_standard_kit.py"
     },
@@ -2126,11 +2645,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.426,
+        0.438,
         1.54,
-        0.696
+        0.697
       ],
-      "triangleCount": 1524,
+      "triangleCount": 5744,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MedicalStandardKit.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_medical_standard_kit.py"
     },
@@ -2167,11 +2686,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Kèm cuộn giấy nhiệt kẻ ô đỏ chảy ra, dây điện cực & gel dẫn điện.",
       "measuredSizeMeters": [
-        0.514,
-        0.932,
-        0.43
+        0.515,
+        0.933,
+        0.432
       ],
-      "triangleCount": 1388,
+      "triangleCount": 4764,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MedicalStandardKit.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_medical_standard_kit.py"
     },
@@ -2208,11 +2727,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "540x440x620mm đặt trên bàn soạn hoặc bàn xét nghiệm.",
       "measuredSizeMeters": [
-        0.54,
-        0.672,
-        0.493
+        0.554,
+        0.728,
+        0.504
       ],
-      "triangleCount": 836,
+      "triangleCount": 6332,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MedicalStandardKit.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_medical_standard_kit.py"
     },
@@ -2338,7 +2857,7 @@
         1.072,
         0.528
       ],
-      "triangleCount": 1416,
+      "triangleCount": 3064,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_ClinicalProps.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
     },
@@ -2378,7 +2897,7 @@
         0.948,
         0.371
       ],
-      "triangleCount": 1250,
+      "triangleCount": 2898,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_ClinicalProps.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
     },
@@ -2415,11 +2934,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.48,
+        0.525,
         2.0,
-        0.483
+        0.508
       ],
-      "triangleCount": 756,
+      "triangleCount": 3204,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_ClinicalProps.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
     },
@@ -2496,11 +3015,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        1.226,
-        1.56,
-        0.693
+        1.25,
+        1.727,
+        0.713
       ],
-      "triangleCount": 686,
+      "triangleCount": 7434,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_ClinicalProps.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
     },
@@ -2663,9 +3182,9 @@
       "measuredSizeMeters": [
         0.549,
         2.06,
-        1.376
+        1.388
       ],
-      "triangleCount": 19412,
+      "triangleCount": 46504,
       "sourceBlend": "ArtSource/Blender/LOC03/CTCC_PROP_MedicalCabinet.blend",
       "generatorScript": "tools/blender_assets/build_furniture.py"
     },
@@ -2782,11 +3301,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Đủ 16 đèn báo P.101–P.207, nút tắt chuông, đèn cấp cứu đỏ và loa intercom chuẩn TCVN 9213.",
       "measuredSizeMeters": [
-        0.542,
-        0.785,
-        0.085
+        0.554,
+        0.835,
+        0.093
       ],
-      "triangleCount": 602,
+      "triangleCount": 4358,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockClinical.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
     },
@@ -2866,10 +3385,10 @@
       "notes": "Trang bị tiêu chuẩn phòng tiêm – truyền – thay băng nội trú (TCVN 4470:2012).",
       "measuredSizeMeters": [
         0.77,
-        0.931,
+        0.935,
         0.675
       ],
-      "triangleCount": 1044,
+      "triangleCount": 2512,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockClinical.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
     },
@@ -2905,11 +3424,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Kẹp 4 phim X-Quang phổi & chấn thương chiếu sáng nền phục vụ giao ban chuyên môn sáng.",
       "measuredSizeMeters": [
-        1.54,
-        0.56,
-        0.138
+        1.556,
+        0.6,
+        0.14
       ],
-      "triangleCount": 1300,
+      "triangleCount": 4096,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockClinical.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
     },
@@ -2946,11 +3465,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Ghế đôn mặt inox tròn 4 chân có vòng kê chân đặc trưng phòng khám và phòng tiêm Việt Nam.",
       "measuredSizeMeters": [
-        0.334,
-        0.512,
-        0.336
+        0.344,
+        0.522,
+        0.344
       ],
-      "triangleCount": 788,
+      "triangleCount": 3616,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005ClinicalOffice.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
     },
@@ -2995,6 +3514,806 @@
       "triangleCount": 3196,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005ClinicalOffice.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
+    },
+    {
+      "libId": "LIB-CLIN-037",
+      "categoryCode": "LIB-CLIN",
+      "categoryFolder": "02_Clinical_Equipment",
+      "subFamilyCode": "02D",
+      "subFamilyFolder": "02D_Treatment_And_Sterilization",
+      "subFamilyViName": "Tiêm truyền, Thủ thuật & Tiệt khuẩn",
+      "subFamilyEnName": "Injection, Procedures & Sterilization",
+      "viName": "Khay thuốc · B",
+      "enName": "Tray B",
+      "era": "2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingClinical",
+      "subPart": "Tray_B",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingClinical.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/02_Clinical_Equipment/02D_Treatment_And_Sterilization/LIB-CLIN-037_Tray_B.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-CLIN-037.png",
+      "mountType": "Tabletop",
+      "defaultLayer": "ReportBOnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward",
+        "InjectionRoom"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.335,
+        0.06,
+        0.206
+      ],
+      "triangleCount": 3684,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingClinical.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-CLIN-038",
+      "categoryCode": "LIB-CLIN",
+      "categoryFolder": "02_Clinical_Equipment",
+      "subFamilyCode": "02D",
+      "subFamilyFolder": "02D_Treatment_And_Sterilization",
+      "subFamilyViName": "Tiêm truyền, Thủ thuật & Tiệt khuẩn",
+      "subFamilyEnName": "Injection, Procedures & Sterilization",
+      "viName": "Khay thuốc · R",
+      "enName": "Tray R",
+      "era": "2012",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingClinical",
+      "subPart": "Tray_R",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingClinical.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/02_Clinical_Equipment/02D_Treatment_And_Sterilization/LIB-CLIN-038_Tray_R.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-CLIN-038.png",
+      "mountType": "Tabletop",
+      "defaultLayer": "RealROnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward",
+        "InjectionRoom"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.335,
+        0.038,
+        0.206
+      ],
+      "triangleCount": 4068,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingClinical.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-CLIN-039",
+      "categoryCode": "LIB-CLIN",
+      "categoryFolder": "02_Clinical_Equipment",
+      "subFamilyCode": "02D",
+      "subFamilyFolder": "02D_Treatment_And_Sterilization",
+      "subFamilyViName": "Tiêm truyền, Thủ thuật & Tiệt khuẩn",
+      "subFamilyEnName": "Injection, Procedures & Sterilization",
+      "viName": "Vỉ thuốc · B",
+      "enName": "Blister B",
+      "era": "2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingClinical",
+      "subPart": "Blister_B",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingClinical.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/02_Clinical_Equipment/02D_Treatment_And_Sterilization/LIB-CLIN-039_Blister_B.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-CLIN-039.png",
+      "mountType": "Tabletop",
+      "defaultLayer": "ReportBOnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward",
+        "InjectionRoom"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.148,
+        0.013,
+        0.117
+      ],
+      "triangleCount": 4216,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingClinical.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-CLIN-040",
+      "categoryCode": "LIB-CLIN",
+      "categoryFolder": "02_Clinical_Equipment",
+      "subFamilyCode": "02D",
+      "subFamilyFolder": "02D_Treatment_And_Sterilization",
+      "subFamilyViName": "Tiêm truyền, Thủ thuật & Tiệt khuẩn",
+      "subFamilyEnName": "Injection, Procedures & Sterilization",
+      "viName": "Vỉ thuốc · R",
+      "enName": "Blister R",
+      "era": "2012",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingClinical",
+      "subPart": "Blister_R",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingClinical.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/02_Clinical_Equipment/02D_Treatment_And_Sterilization/LIB-CLIN-040_Blister_R.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-CLIN-040.png",
+      "mountType": "Tabletop",
+      "defaultLayer": "RealROnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward",
+        "InjectionRoom"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.148,
+        0.011,
+        0.117
+      ],
+      "triangleCount": 3488,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingClinical.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-CLIN-041",
+      "categoryCode": "LIB-CLIN",
+      "categoryFolder": "02_Clinical_Equipment",
+      "subFamilyCode": "02D",
+      "subFamilyFolder": "02D_Treatment_And_Sterilization",
+      "subFamilyViName": "Tiêm truyền, Thủ thuật & Tiệt khuẩn",
+      "subFamilyEnName": "Injection, Procedures & Sterilization",
+      "viName": "Khay quả đậu · B",
+      "enName": "Kidney B",
+      "era": "2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingClinical",
+      "subPart": "Kidney_B",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingClinical.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/02_Clinical_Equipment/02D_Treatment_And_Sterilization/LIB-CLIN-041_Kidney_B.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-CLIN-041.png",
+      "mountType": "Tabletop",
+      "defaultLayer": "ReportBOnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward",
+        "InjectionRoom"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.239,
+        0.056,
+        0.183
+      ],
+      "triangleCount": 2876,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingClinical.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-CLIN-042",
+      "categoryCode": "LIB-CLIN",
+      "categoryFolder": "02_Clinical_Equipment",
+      "subFamilyCode": "02D",
+      "subFamilyFolder": "02D_Treatment_And_Sterilization",
+      "subFamilyViName": "Tiêm truyền, Thủ thuật & Tiệt khuẩn",
+      "subFamilyEnName": "Injection, Procedures & Sterilization",
+      "viName": "Khay quả đậu · R",
+      "enName": "Kidney R",
+      "era": "2012",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingClinical",
+      "subPart": "Kidney_R",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingClinical.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/02_Clinical_Equipment/02D_Treatment_And_Sterilization/LIB-CLIN-042_Kidney_R.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-CLIN-042.png",
+      "mountType": "Tabletop",
+      "defaultLayer": "RealROnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward",
+        "InjectionRoom"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.239,
+        0.038,
+        0.183
+      ],
+      "triangleCount": 3260,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingClinical.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-CLIN-043",
+      "categoryCode": "LIB-CLIN",
+      "categoryFolder": "02_Clinical_Equipment",
+      "subFamilyCode": "02D",
+      "subFamilyFolder": "02D_Treatment_And_Sterilization",
+      "subFamilyViName": "Tiêm truyền, Thủ thuật & Tiệt khuẩn",
+      "subFamilyEnName": "Injection, Procedures & Sterilization",
+      "viName": "Chai dịch · B",
+      "enName": "Bottle B",
+      "era": "2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingClinical",
+      "subPart": "Bottle_B",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingClinical.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/02_Clinical_Equipment/02D_Treatment_And_Sterilization/LIB-CLIN-043_Bottle_B.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-CLIN-043.png",
+      "mountType": "Tabletop",
+      "defaultLayer": "ReportBOnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward",
+        "InjectionRoom"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.107,
+        0.236,
+        0.097
+      ],
+      "triangleCount": 3612,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingClinical.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-CLIN-044",
+      "categoryCode": "LIB-CLIN",
+      "categoryFolder": "02_Clinical_Equipment",
+      "subFamilyCode": "02D",
+      "subFamilyFolder": "02D_Treatment_And_Sterilization",
+      "subFamilyViName": "Tiêm truyền, Thủ thuật & Tiệt khuẩn",
+      "subFamilyEnName": "Injection, Procedures & Sterilization",
+      "viName": "Chai dịch · R",
+      "enName": "Bottle R",
+      "era": "2012",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingClinical",
+      "subPart": "Bottle_R",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingClinical.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/02_Clinical_Equipment/02D_Treatment_And_Sterilization/LIB-CLIN-044_Bottle_R.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-CLIN-044.png",
+      "mountType": "Tabletop",
+      "defaultLayer": "RealROnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward",
+        "InjectionRoom"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.107,
+        0.247,
+        0.095
+      ],
+      "triangleCount": 4072,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingClinical.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-CLIN-045",
+      "categoryCode": "LIB-CLIN",
+      "categoryFolder": "02_Clinical_Equipment",
+      "subFamilyCode": "02D",
+      "subFamilyFolder": "02D_Treatment_And_Sterilization",
+      "subFamilyViName": "Tiêm truyền, Thủ thuật & Tiệt khuẩn",
+      "subFamilyEnName": "Injection, Procedures & Sterilization",
+      "viName": "Dây truyền thả · B",
+      "enName": "Line1 B",
+      "era": "2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingClinical",
+      "subPart": "Line1_B",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingClinical.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/02_Clinical_Equipment/02D_Treatment_And_Sterilization/LIB-CLIN-045_Line1_B.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-CLIN-045.png",
+      "mountType": "Wall",
+      "defaultLayer": "ReportBOnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward",
+        "InjectionRoom"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.233,
+        1.049,
+        0.114
+      ],
+      "triangleCount": 3280,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingClinical.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-CLIN-046",
+      "categoryCode": "LIB-CLIN",
+      "categoryFolder": "02_Clinical_Equipment",
+      "subFamilyCode": "02D",
+      "subFamilyFolder": "02D_Treatment_And_Sterilization",
+      "subFamilyViName": "Tiêm truyền, Thủ thuật & Tiệt khuẩn",
+      "subFamilyEnName": "Injection, Procedures & Sterilization",
+      "viName": "Dây truyền thả · R",
+      "enName": "Line1 R",
+      "era": "2012",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingClinical",
+      "subPart": "Line1_R",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingClinical.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/02_Clinical_Equipment/02D_Treatment_And_Sterilization/LIB-CLIN-046_Line1_R.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-CLIN-046.png",
+      "mountType": "Wall",
+      "defaultLayer": "RealROnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward",
+        "InjectionRoom"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.24,
+        1.049,
+        0.114
+      ],
+      "triangleCount": 3280,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingClinical.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-CLIN-047",
+      "categoryCode": "LIB-CLIN",
+      "categoryFolder": "02_Clinical_Equipment",
+      "subFamilyCode": "02D",
+      "subFamilyFolder": "02D_Treatment_And_Sterilization",
+      "subFamilyViName": "Tiêm truyền, Thủ thuật & Tiệt khuẩn",
+      "subFamilyEnName": "Injection, Procedures & Sterilization",
+      "viName": "Dây truyền vòng · B",
+      "enName": "Line2 B",
+      "era": "2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingClinical",
+      "subPart": "Line2_B",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingClinical.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/02_Clinical_Equipment/02D_Treatment_And_Sterilization/LIB-CLIN-047_Line2_B.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-CLIN-047.png",
+      "mountType": "Wall",
+      "defaultLayer": "ReportBOnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward",
+        "InjectionRoom"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.233,
+        1.05,
+        0.127
+      ],
+      "triangleCount": 3280,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingClinical.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-CLIN-048",
+      "categoryCode": "LIB-CLIN",
+      "categoryFolder": "02_Clinical_Equipment",
+      "subFamilyCode": "02D",
+      "subFamilyFolder": "02D_Treatment_And_Sterilization",
+      "subFamilyViName": "Tiêm truyền, Thủ thuật & Tiệt khuẩn",
+      "subFamilyEnName": "Injection, Procedures & Sterilization",
+      "viName": "Dây truyền vòng · R",
+      "enName": "Line2 R",
+      "era": "2012",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingClinical",
+      "subPart": "Line2_R",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingClinical.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/02_Clinical_Equipment/02D_Treatment_And_Sterilization/LIB-CLIN-048_Line2_R.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-CLIN-048.png",
+      "mountType": "Wall",
+      "defaultLayer": "RealROnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward",
+        "InjectionRoom"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.244,
+        1.05,
+        0.127
+      ],
+      "triangleCount": 3280,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingClinical.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-CLIN-049",
+      "categoryCode": "LIB-CLIN",
+      "categoryFolder": "02_Clinical_Equipment",
+      "subFamilyCode": "02D",
+      "subFamilyFolder": "02D_Treatment_And_Sterilization",
+      "subFamilyViName": "Tiêm truyền, Thủ thuật & Tiệt khuẩn",
+      "subFamilyEnName": "Injection, Procedures & Sterilization",
+      "viName": "Dây truyền rối · B",
+      "enName": "Line3 B",
+      "era": "2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingClinical",
+      "subPart": "Line3_B",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingClinical.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/02_Clinical_Equipment/02D_Treatment_And_Sterilization/LIB-CLIN-049_Line3_B.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-CLIN-049.png",
+      "mountType": "Wall",
+      "defaultLayer": "ReportBOnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward",
+        "InjectionRoom"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.233,
+        1.05,
+        0.139
+      ],
+      "triangleCount": 3280,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingClinical.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-CLIN-050",
+      "categoryCode": "LIB-CLIN",
+      "categoryFolder": "02_Clinical_Equipment",
+      "subFamilyCode": "02D",
+      "subFamilyFolder": "02D_Treatment_And_Sterilization",
+      "subFamilyViName": "Tiêm truyền, Thủ thuật & Tiệt khuẩn",
+      "subFamilyEnName": "Injection, Procedures & Sterilization",
+      "viName": "Dây truyền rối · R",
+      "enName": "Line3 R",
+      "era": "2012",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingClinical",
+      "subPart": "Line3_R",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingClinical.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/02_Clinical_Equipment/02D_Treatment_And_Sterilization/LIB-CLIN-050_Line3_R.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-CLIN-050.png",
+      "mountType": "Wall",
+      "defaultLayer": "RealROnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward",
+        "InjectionRoom"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.249,
+        1.05,
+        0.139
+      ],
+      "triangleCount": 3280,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingClinical.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-CLIN-051",
+      "categoryCode": "LIB-CLIN",
+      "categoryFolder": "02_Clinical_Equipment",
+      "subFamilyCode": "02D",
+      "subFamilyFolder": "02D_Treatment_And_Sterilization",
+      "subFamilyViName": "Tiêm truyền, Thủ thuật & Tiệt khuẩn",
+      "subFamilyEnName": "Injection, Procedures & Sterilization",
+      "viName": "Băng gạc · B",
+      "enName": "Gauze B",
+      "era": "2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingClinical",
+      "subPart": "Gauze_B",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingClinical.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/02_Clinical_Equipment/02D_Treatment_And_Sterilization/LIB-CLIN-051_Gauze_B.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-CLIN-051.png",
+      "mountType": "Tabletop",
+      "defaultLayer": "ReportBOnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward",
+        "InjectionRoom"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.214,
+        0.062,
+        0.111
+      ],
+      "triangleCount": 2568,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingClinical.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-CLIN-052",
+      "categoryCode": "LIB-CLIN",
+      "categoryFolder": "02_Clinical_Equipment",
+      "subFamilyCode": "02D",
+      "subFamilyFolder": "02D_Treatment_And_Sterilization",
+      "subFamilyViName": "Tiêm truyền, Thủ thuật & Tiệt khuẩn",
+      "subFamilyEnName": "Injection, Procedures & Sterilization",
+      "viName": "Băng gạc · R",
+      "enName": "Gauze R",
+      "era": "2012",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingClinical",
+      "subPart": "Gauze_R",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingClinical.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/02_Clinical_Equipment/02D_Treatment_And_Sterilization/LIB-CLIN-052_Gauze_R.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-CLIN-052.png",
+      "mountType": "Tabletop",
+      "defaultLayer": "RealROnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward",
+        "InjectionRoom"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.214,
+        0.062,
+        0.111
+      ],
+      "triangleCount": 2568,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingClinical.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-CLIN-053",
+      "categoryCode": "LIB-CLIN",
+      "categoryFolder": "02_Clinical_Equipment",
+      "subFamilyCode": "02D",
+      "subFamilyFolder": "02D_Treatment_And_Sterilization",
+      "subFamilyViName": "Tiêm truyền, Thủ thuật & Tiệt khuẩn",
+      "subFamilyEnName": "Injection, Procedures & Sterilization",
+      "viName": "Bô dẹt inox · B",
+      "enName": "Bedpan B",
+      "era": "2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingClinical",
+      "subPart": "Bedpan_B",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingClinical.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/02_Clinical_Equipment/02D_Treatment_And_Sterilization/LIB-CLIN-053_Bedpan_B.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-CLIN-053.png",
+      "mountType": "Floor",
+      "defaultLayer": "ReportBOnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward",
+        "InjectionRoom"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.365,
+        0.091,
+        0.259
+      ],
+      "triangleCount": 2936,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingClinical.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-CLIN-054",
+      "categoryCode": "LIB-CLIN",
+      "categoryFolder": "02_Clinical_Equipment",
+      "subFamilyCode": "02D",
+      "subFamilyFolder": "02D_Treatment_And_Sterilization",
+      "subFamilyViName": "Tiêm truyền, Thủ thuật & Tiệt khuẩn",
+      "subFamilyEnName": "Injection, Procedures & Sterilization",
+      "viName": "Bô dẹt inox · R",
+      "enName": "Bedpan R",
+      "era": "2012",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingClinical",
+      "subPart": "Bedpan_R",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingClinical.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/02_Clinical_Equipment/02D_Treatment_And_Sterilization/LIB-CLIN-054_Bedpan_R.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-CLIN-054.png",
+      "mountType": "Floor",
+      "defaultLayer": "RealROnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward",
+        "InjectionRoom"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.365,
+        0.091,
+        0.259
+      ],
+      "triangleCount": 3320,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingClinical.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-CLIN-055",
+      "categoryCode": "LIB-CLIN",
+      "categoryFolder": "02_Clinical_Equipment",
+      "subFamilyCode": "02D",
+      "subFamilyFolder": "02D_Treatment_And_Sterilization",
+      "subFamilyViName": "Tiêm truyền, Thủ thuật & Tiệt khuẩn",
+      "subFamilyEnName": "Injection, Procedures & Sterilization",
+      "viName": "Bô vịt · B",
+      "enName": "Urinal B",
+      "era": "2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingClinical",
+      "subPart": "Urinal_B",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingClinical.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/02_Clinical_Equipment/02D_Treatment_And_Sterilization/LIB-CLIN-055_Urinal_B.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-CLIN-055.png",
+      "mountType": "Floor",
+      "defaultLayer": "ReportBOnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward",
+        "InjectionRoom"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.292,
+        0.179,
+        0.134
+      ],
+      "triangleCount": 2580,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingClinical.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-CLIN-056",
+      "categoryCode": "LIB-CLIN",
+      "categoryFolder": "02_Clinical_Equipment",
+      "subFamilyCode": "02D",
+      "subFamilyFolder": "02D_Treatment_And_Sterilization",
+      "subFamilyViName": "Tiêm truyền, Thủ thuật & Tiệt khuẩn",
+      "subFamilyEnName": "Injection, Procedures & Sterilization",
+      "viName": "Bô vịt · R",
+      "enName": "Urinal R",
+      "era": "2012",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingClinical",
+      "subPart": "Urinal_R",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingClinical.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/02_Clinical_Equipment/02D_Treatment_And_Sterilization/LIB-CLIN-056_Urinal_R.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-CLIN-056.png",
+      "mountType": "Floor",
+      "defaultLayer": "RealROnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward",
+        "InjectionRoom"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.292,
+        0.179,
+        0.134
+      ],
+      "triangleCount": 2580,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingClinical.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
     },
     {
       "libId": "LIB-HYGN-001",
@@ -3160,10 +4479,10 @@
       "notes": "Đủ 4 nhóm màu theo QĐ 43/2007/QĐ-BYT & TTLT 58/2015 kèm vạch giới hạn 3/4.",
       "measuredSizeMeters": [
         1.24,
-        0.472,
-        0.343
+        0.476,
+        0.353
       ],
-      "triangleCount": 1844,
+      "triangleCount": 6516,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MedicalStandardKit.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_medical_standard_kit.py"
     },
@@ -3201,7 +4520,7 @@
         1.74,
         0.457
       ],
-      "triangleCount": 21923,
+      "triangleCount": 14959,
       "sourceBlend": "ArtSource/Blender/LOC03/CTCC_LOC03_WardSink.blend",
       "generatorScript": "tools/blender_assets/loc03/build_all.py"
     },
@@ -3239,11 +4558,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.121,
-        0.14,
-        0.28
+        0.127,
+        0.148,
+        0.319
       ],
-      "triangleCount": 732,
+      "triangleCount": 3036,
       "sourceBlend": "ArtSource/Blender/HALL_STAFF/CTCC_HALL_HandSanitizer.blend",
       "generatorScript": "tools/blender_assets/hall_staff/build_hall_doors_mep.py"
     },
@@ -3315,11 +4634,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.186,
-        0.135,
-        0.145
+        0.197,
+        0.134,
+        0.149
       ],
-      "triangleCount": 748,
+      "triangleCount": 2332,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_INTERIOR_ToiletFittings.blend",
       "generatorScript": "tools/blender_assets/build_hospital_interior_details.py"
     },
@@ -3353,11 +4672,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.12,
-        0.095,
-        0.14
+        0.124,
+        0.094,
+        0.168
       ],
-      "triangleCount": 252,
+      "triangleCount": 1412,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_INTERIOR_ToiletPaper.blend",
       "generatorScript": "tools/blender_assets/build_hospital_interior_details.py"
     },
@@ -3391,11 +4710,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Tuân thủ trợ năng bệnh nhân/xe lăn theo TCVN 4470:2012.",
       "measuredSizeMeters": [
-        0.574,
+        0.584,
         0.148,
-        0.084
+        0.094
       ],
-      "triangleCount": 916,
+      "triangleCount": 1420,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_INTERIOR_GrabRail.blend",
       "generatorScript": "tools/blender_assets/build_hospital_interior_details.py"
     },
@@ -3553,11 +4872,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.41,
-        0.29,
+        0.416,
+        0.323,
         0.74
       ],
-      "triangleCount": 956,
+      "triangleCount": 4004,
       "sourceBlend": "ArtSource/Blender/HALL_STAFF/CTCC_STAFF_LinenBin.blend",
       "generatorScript": "tools/blender_assets/hall_staff/build_staff_kit.py"
     },
@@ -3597,9 +4916,9 @@
       "measuredSizeMeters": [
         0.864,
         1.389,
-        0.45
+        0.452
       ],
-      "triangleCount": 1246,
+      "triangleCount": 4286,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_WardLife.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
     },
@@ -3634,11 +4953,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Thiết bị cốt lõi Phòng Đồ bẩn (Sluice Room) chuẩn TCVN 4470:2012 & TT 18/2009/TT-BYT.",
       "measuredSizeMeters": [
-        0.64,
-        1.72,
-        0.56
+        0.66,
+        1.737,
+        0.58
       ],
-      "triangleCount": 1186,
+      "triangleCount": 2902,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockClinical.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
     },
@@ -3672,11 +4991,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Gồm 6 bô dẹt/vịt inox phơi ráo kèm thùng ngâm Cloramin B 0,5% có nắp đậy kín.",
       "measuredSizeMeters": [
-        1.078,
+        1.089,
         1.24,
         0.41
       ],
-      "triangleCount": 1154,
+      "triangleCount": 2786,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockClinical.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
     },
@@ -3715,11 +5034,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Gắn trước cửa buồng bệnh và trong phòng thủ thuật theo chuẩn kiểm soát nhiễm khuẩn BYT.",
       "measuredSizeMeters": [
-        0.5,
-        0.38,
-        0.155
+        0.512,
+        0.392,
+        0.167
       ],
-      "triangleCount": 654,
+      "triangleCount": 1986,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockInfra.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
     },
@@ -3755,10 +5074,10 @@
       "notes": "Phân màu chống lây nhiễm chéo theo QĐ 3671/2012/QĐ-BYT.",
       "measuredSizeMeters": [
         0.76,
-        2.0,
-        0.437
+        2.02,
+        0.463
       ],
-      "triangleCount": 1226,
+      "triangleCount": 7674,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockInfra.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
     },
@@ -3806,6 +5125,826 @@
       "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
     },
     {
+      "libId": "LIB-HYGN-021",
+      "categoryCode": "LIB-HYGN",
+      "categoryFolder": "03_Hygiene_Sanitation",
+      "subFamilyCode": "03B",
+      "subFamilyFolder": "03B_Medical_Waste_And_Linen",
+      "subFamilyViName": "Phân loại rác y tế & Đồ vải bẩn",
+      "subFamilyEnName": "Medical Waste Sorting & Soiled Linen",
+      "viName": "Túi y tế vàng · B",
+      "enName": "Yellow B",
+      "era": "2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingWaste",
+      "subPart": "Yellow_B",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingWaste.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/03_Hygiene_Sanitation/03B_Medical_Waste_And_Linen/LIB-HYGN-021_Yellow_B.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-HYGN-021.png",
+      "mountType": "Floor",
+      "defaultLayer": "ReportBOnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Reception",
+        "Corridor",
+        "Ward"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.385,
+        0.421,
+        0.319
+      ],
+      "triangleCount": 1808,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingWaste.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-HYGN-022",
+      "categoryCode": "LIB-HYGN",
+      "categoryFolder": "03_Hygiene_Sanitation",
+      "subFamilyCode": "03B",
+      "subFamilyFolder": "03B_Medical_Waste_And_Linen",
+      "subFamilyViName": "Phân loại rác y tế & Đồ vải bẩn",
+      "subFamilyEnName": "Medical Waste Sorting & Soiled Linen",
+      "viName": "Túi y tế vàng · R",
+      "enName": "Yellow R",
+      "era": "2012",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingWaste",
+      "subPart": "Yellow_R",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingWaste.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/03_Hygiene_Sanitation/03B_Medical_Waste_And_Linen/LIB-HYGN-022_Yellow_R.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-HYGN-022.png",
+      "mountType": "Floor",
+      "defaultLayer": "RealROnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Reception",
+        "Corridor",
+        "Ward"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.416,
+        0.446,
+        0.319
+      ],
+      "triangleCount": 2732,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingWaste.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-HYGN-023",
+      "categoryCode": "LIB-HYGN",
+      "categoryFolder": "03_Hygiene_Sanitation",
+      "subFamilyCode": "03B",
+      "subFamilyFolder": "03B_Medical_Waste_And_Linen",
+      "subFamilyViName": "Phân loại rác y tế & Đồ vải bẩn",
+      "subFamilyEnName": "Medical Waste Sorting & Soiled Linen",
+      "viName": "Túi rác đen · B",
+      "enName": "Black B",
+      "era": "2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingWaste",
+      "subPart": "Black_B",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingWaste.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/03_Hygiene_Sanitation/03B_Medical_Waste_And_Linen/LIB-HYGN-023_Black_B.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-HYGN-023.png",
+      "mountType": "Floor",
+      "defaultLayer": "ReportBOnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Reception",
+        "Corridor",
+        "Ward"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.385,
+        0.421,
+        0.319
+      ],
+      "triangleCount": 1808,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingWaste.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-HYGN-024",
+      "categoryCode": "LIB-HYGN",
+      "categoryFolder": "03_Hygiene_Sanitation",
+      "subFamilyCode": "03B",
+      "subFamilyFolder": "03B_Medical_Waste_And_Linen",
+      "subFamilyViName": "Phân loại rác y tế & Đồ vải bẩn",
+      "subFamilyEnName": "Medical Waste Sorting & Soiled Linen",
+      "viName": "Túi rác đen · R",
+      "enName": "Black R",
+      "era": "2012",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingWaste",
+      "subPart": "Black_R",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingWaste.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/03_Hygiene_Sanitation/03B_Medical_Waste_And_Linen/LIB-HYGN-024_Black_R.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-HYGN-024.png",
+      "mountType": "Floor",
+      "defaultLayer": "RealROnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Reception",
+        "Corridor",
+        "Ward"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.416,
+        0.446,
+        0.319
+      ],
+      "triangleCount": 2732,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingWaste.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-HYGN-025",
+      "categoryCode": "LIB-HYGN",
+      "categoryFolder": "03_Hygiene_Sanitation",
+      "subFamilyCode": "03B",
+      "subFamilyFolder": "03B_Medical_Waste_And_Linen",
+      "subFamilyViName": "Phân loại rác y tế & Đồ vải bẩn",
+      "subFamilyEnName": "Medical Waste Sorting & Soiled Linen",
+      "viName": "Thùng hồ sơ · B",
+      "enName": "Carton B",
+      "era": "2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingWaste",
+      "subPart": "Carton_B",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingWaste.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/03_Hygiene_Sanitation/03B_Medical_Waste_And_Linen/LIB-HYGN-025_Carton_B.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-HYGN-025.png",
+      "mountType": "Floor",
+      "defaultLayer": "ReportBOnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Reception",
+        "Corridor",
+        "Ward"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.443,
+        0.308,
+        0.326
+      ],
+      "triangleCount": 1336,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingWaste.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-HYGN-026",
+      "categoryCode": "LIB-HYGN",
+      "categoryFolder": "03_Hygiene_Sanitation",
+      "subFamilyCode": "03B",
+      "subFamilyFolder": "03B_Medical_Waste_And_Linen",
+      "subFamilyViName": "Phân loại rác y tế & Đồ vải bẩn",
+      "subFamilyEnName": "Medical Waste Sorting & Soiled Linen",
+      "viName": "Thùng hồ sơ · R",
+      "enName": "Carton R",
+      "era": "2012",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingWaste",
+      "subPart": "Carton_R",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingWaste.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/03_Hygiene_Sanitation/03B_Medical_Waste_And_Linen/LIB-HYGN-026_Carton_R.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-HYGN-026.png",
+      "mountType": "Floor",
+      "defaultLayer": "RealROnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Reception",
+        "Corridor",
+        "Ward"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.437,
+        0.439,
+        0.509
+      ],
+      "triangleCount": 2088,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingWaste.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-HYGN-027",
+      "categoryCode": "LIB-HYGN",
+      "categoryFolder": "03_Hygiene_Sanitation",
+      "subFamilyCode": "03B",
+      "subFamilyFolder": "03B_Medical_Waste_And_Linen",
+      "subFamilyViName": "Phân loại rác y tế & Đồ vải bẩn",
+      "subFamilyEnName": "Medical Waste Sorting & Soiled Linen",
+      "viName": "Xe inox · B",
+      "enName": "Cart B",
+      "era": "2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingWaste",
+      "subPart": "Cart_B",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingWaste.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/03_Hygiene_Sanitation/03B_Medical_Waste_And_Linen/LIB-HYGN-027_Cart_B.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-HYGN-027.png",
+      "mountType": "Floor",
+      "defaultLayer": "ReportBOnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Reception",
+        "Corridor",
+        "Ward"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.69,
+        0.958,
+        0.295
+      ],
+      "triangleCount": 4528,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingWaste.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-HYGN-028",
+      "categoryCode": "LIB-HYGN",
+      "categoryFolder": "03_Hygiene_Sanitation",
+      "subFamilyCode": "03B",
+      "subFamilyFolder": "03B_Medical_Waste_And_Linen",
+      "subFamilyViName": "Phân loại rác y tế & Đồ vải bẩn",
+      "subFamilyEnName": "Medical Waste Sorting & Soiled Linen",
+      "viName": "Xe inox · R",
+      "enName": "Cart R",
+      "era": "2012",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingWaste",
+      "subPart": "Cart_R",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingWaste.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/03_Hygiene_Sanitation/03B_Medical_Waste_And_Linen/LIB-HYGN-028_Cart_R.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-HYGN-028.png",
+      "mountType": "Floor",
+      "defaultLayer": "RealROnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Reception",
+        "Corridor",
+        "Ward"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.73,
+        0.958,
+        0.335
+      ],
+      "triangleCount": 4744,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingWaste.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-HYGN-029",
+      "categoryCode": "LIB-HYGN",
+      "categoryFolder": "03_Hygiene_Sanitation",
+      "subFamilyCode": "03B",
+      "subFamilyFolder": "03B_Medical_Waste_And_Linen",
+      "subFamilyViName": "Phân loại rác y tế & Đồ vải bẩn",
+      "subFamilyEnName": "Medical Waste Sorting & Soiled Linen",
+      "viName": "Giấy vụn và vữa · B",
+      "enName": "Debris B",
+      "era": "2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingWaste",
+      "subPart": "Debris_B",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingWaste.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/03_Hygiene_Sanitation/03B_Medical_Waste_And_Linen/LIB-HYGN-029_Debris_B.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-HYGN-029.png",
+      "mountType": "Floor",
+      "defaultLayer": "ReportBOnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Reception",
+        "Corridor",
+        "Ward"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.626,
+        0.038,
+        0.26
+      ],
+      "triangleCount": 3060,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingWaste.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-HYGN-030",
+      "categoryCode": "LIB-HYGN",
+      "categoryFolder": "03_Hygiene_Sanitation",
+      "subFamilyCode": "03B",
+      "subFamilyFolder": "03B_Medical_Waste_And_Linen",
+      "subFamilyViName": "Phân loại rác y tế & Đồ vải bẩn",
+      "subFamilyEnName": "Medical Waste Sorting & Soiled Linen",
+      "viName": "Giấy vụn và vữa · R",
+      "enName": "Debris R",
+      "era": "2012",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingWaste",
+      "subPart": "Debris_R",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingWaste.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/03_Hygiene_Sanitation/03B_Medical_Waste_And_Linen/LIB-HYGN-030_Debris_R.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-HYGN-030.png",
+      "mountType": "Floor",
+      "defaultLayer": "RealROnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Reception",
+        "Corridor",
+        "Ward"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.626,
+        0.038,
+        0.26
+      ],
+      "triangleCount": 3060,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingWaste.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-HYGN-031",
+      "categoryCode": "LIB-HYGN",
+      "categoryFolder": "03_Hygiene_Sanitation",
+      "subFamilyCode": "03B",
+      "subFamilyFolder": "03B_Medical_Waste_And_Linen",
+      "subFamilyViName": "Phân loại rác y tế & Đồ vải bẩn",
+      "subFamilyEnName": "Medical Waste Sorting & Soiled Linen",
+      "viName": "Cốc giấy · B",
+      "enName": "Cups B",
+      "era": "2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingWaste",
+      "subPart": "Cups_B",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingWaste.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/03_Hygiene_Sanitation/03B_Medical_Waste_And_Linen/LIB-HYGN-031_Cups_B.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-HYGN-031.png",
+      "mountType": "Tabletop",
+      "defaultLayer": "ReportBOnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Reception",
+        "Corridor",
+        "Ward"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.085,
+        0.149,
+        0.077
+      ],
+      "triangleCount": 2220,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingWaste.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-HYGN-032",
+      "categoryCode": "LIB-HYGN",
+      "categoryFolder": "03_Hygiene_Sanitation",
+      "subFamilyCode": "03B",
+      "subFamilyFolder": "03B_Medical_Waste_And_Linen",
+      "subFamilyViName": "Phân loại rác y tế & Đồ vải bẩn",
+      "subFamilyEnName": "Medical Waste Sorting & Soiled Linen",
+      "viName": "Cốc giấy · R",
+      "enName": "Cups R",
+      "era": "2012",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingWaste",
+      "subPart": "Cups_R",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingWaste.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/03_Hygiene_Sanitation/03B_Medical_Waste_And_Linen/LIB-HYGN-032_Cups_R.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-HYGN-032.png",
+      "mountType": "Tabletop",
+      "defaultLayer": "RealROnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Reception",
+        "Corridor",
+        "Ward"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.171,
+        0.121,
+        0.137
+      ],
+      "triangleCount": 2220,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingWaste.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-HYGN-033",
+      "categoryCode": "LIB-HYGN",
+      "categoryFolder": "03_Hygiene_Sanitation",
+      "subFamilyCode": "03C",
+      "subFamilyFolder": "03C_Ward_WC_Water_And_Cleaning",
+      "subFamilyViName": "WC bệnh nhân, Nước uống & Vệ sinh",
+      "subFamilyEnName": "Ward WC, Drinking Water & Cleaning",
+      "viName": "Trầy sơn · B",
+      "enName": "Scratch B",
+      "era": "2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingWet",
+      "subPart": "Scratch_B",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingWet.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/03_Hygiene_Sanitation/03C_Ward_WC_Water_And_Cleaning/LIB-HYGN-033_Scratch_B.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-HYGN-033.png",
+      "mountType": "Wall",
+      "defaultLayer": "ReportBOnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Reception",
+        "Corridor",
+        "Ward"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · URP DecalProjector / preview",
+      "measuredSizeMeters": [
+        0.78,
+        0.009,
+        0.78
+      ],
+      "triangleCount": 1344,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingWet.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-HYGN-034",
+      "categoryCode": "LIB-HYGN",
+      "categoryFolder": "03_Hygiene_Sanitation",
+      "subFamilyCode": "03C",
+      "subFamilyFolder": "03C_Ward_WC_Water_And_Cleaning",
+      "subFamilyViName": "WC bệnh nhân, Nước uống & Vệ sinh",
+      "subFamilyEnName": "Ward WC, Drinking Water & Cleaning",
+      "viName": "Trầy sơn · R",
+      "enName": "Scratch R",
+      "era": "2012",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingWet",
+      "subPart": "Scratch_R",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingWet.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/03_Hygiene_Sanitation/03C_Ward_WC_Water_And_Cleaning/LIB-HYGN-034_Scratch_R.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-HYGN-034.png",
+      "mountType": "Wall",
+      "defaultLayer": "RealROnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Reception",
+        "Corridor",
+        "Ward"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · URP DecalProjector / preview",
+      "measuredSizeMeters": [
+        0.78,
+        0.009,
+        0.78
+      ],
+      "triangleCount": 1344,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingWet.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-HYGN-035",
+      "categoryCode": "LIB-HYGN",
+      "categoryFolder": "03_Hygiene_Sanitation",
+      "subFamilyCode": "03C",
+      "subFamilyFolder": "03C_Ward_WC_Water_And_Cleaning",
+      "subFamilyViName": "WC bệnh nhân, Nước uống & Vệ sinh",
+      "subFamilyEnName": "Ward WC, Drinking Water & Cleaning",
+      "viName": "Vệt dịch · B",
+      "enName": "Stain B",
+      "era": "2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingWet",
+      "subPart": "Stain_B",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingWet.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/03_Hygiene_Sanitation/03C_Ward_WC_Water_And_Cleaning/LIB-HYGN-035_Stain_B.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-HYGN-035.png",
+      "mountType": "Floor",
+      "defaultLayer": "ReportBOnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Reception",
+        "Corridor",
+        "Ward"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · URP DecalProjector / preview",
+      "measuredSizeMeters": [
+        0.78,
+        0.009,
+        0.78
+      ],
+      "triangleCount": 1344,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingWet.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-HYGN-036",
+      "categoryCode": "LIB-HYGN",
+      "categoryFolder": "03_Hygiene_Sanitation",
+      "subFamilyCode": "03C",
+      "subFamilyFolder": "03C_Ward_WC_Water_And_Cleaning",
+      "subFamilyViName": "WC bệnh nhân, Nước uống & Vệ sinh",
+      "subFamilyEnName": "Ward WC, Drinking Water & Cleaning",
+      "viName": "Vệt dịch · R",
+      "enName": "Stain R",
+      "era": "2012",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingWet",
+      "subPart": "Stain_R",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingWet.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/03_Hygiene_Sanitation/03C_Ward_WC_Water_And_Cleaning/LIB-HYGN-036_Stain_R.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-HYGN-036.png",
+      "mountType": "Floor",
+      "defaultLayer": "RealROnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Reception",
+        "Corridor",
+        "Ward"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · URP DecalProjector / preview",
+      "measuredSizeMeters": [
+        0.78,
+        0.009,
+        0.78
+      ],
+      "triangleCount": 1344,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingWet.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-HYGN-037",
+      "categoryCode": "LIB-HYGN",
+      "categoryFolder": "03_Hygiene_Sanitation",
+      "subFamilyCode": "03C",
+      "subFamilyFolder": "03C_Ward_WC_Water_And_Cleaning",
+      "subFamilyViName": "WC bệnh nhân, Nước uống & Vệ sinh",
+      "subFamilyEnName": "Ward WC, Drinking Water & Cleaning",
+      "viName": "Dấu chân ẩm · B",
+      "enName": "Step B",
+      "era": "2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingWet",
+      "subPart": "Step_B",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingWet.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/03_Hygiene_Sanitation/03C_Ward_WC_Water_And_Cleaning/LIB-HYGN-037_Step_B.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-HYGN-037.png",
+      "mountType": "Floor",
+      "defaultLayer": "ReportBOnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Reception",
+        "Corridor",
+        "Ward"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · URP DecalProjector / preview",
+      "measuredSizeMeters": [
+        0.78,
+        0.009,
+        0.78
+      ],
+      "triangleCount": 1344,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingWet.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-HYGN-038",
+      "categoryCode": "LIB-HYGN",
+      "categoryFolder": "03_Hygiene_Sanitation",
+      "subFamilyCode": "03C",
+      "subFamilyFolder": "03C_Ward_WC_Water_And_Cleaning",
+      "subFamilyViName": "WC bệnh nhân, Nước uống & Vệ sinh",
+      "subFamilyEnName": "Ward WC, Drinking Water & Cleaning",
+      "viName": "Dấu chân ẩm · R",
+      "enName": "Step R",
+      "era": "2012",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingWet",
+      "subPart": "Step_R",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingWet.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/03_Hygiene_Sanitation/03C_Ward_WC_Water_And_Cleaning/LIB-HYGN-038_Step_R.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-HYGN-038.png",
+      "mountType": "Floor",
+      "defaultLayer": "RealROnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Reception",
+        "Corridor",
+        "Ward"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · URP DecalProjector / preview",
+      "measuredSizeMeters": [
+        0.78,
+        0.009,
+        0.78
+      ],
+      "triangleCount": 1344,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingWet.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-HYGN-039",
+      "categoryCode": "LIB-HYGN",
+      "categoryFolder": "03_Hygiene_Sanitation",
+      "subFamilyCode": "03C",
+      "subFamilyFolder": "03C_Ward_WC_Water_And_Cleaning",
+      "subFamilyViName": "WC bệnh nhân, Nước uống & Vệ sinh",
+      "subFamilyEnName": "Ward WC, Drinking Water & Cleaning",
+      "viName": "Nước đọng · B",
+      "enName": "Puddle B",
+      "era": "2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingWet",
+      "subPart": "Puddle_B",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingWet.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/03_Hygiene_Sanitation/03C_Ward_WC_Water_And_Cleaning/LIB-HYGN-039_Puddle_B.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-HYGN-039.png",
+      "mountType": "Floor",
+      "defaultLayer": "ReportBOnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Reception",
+        "Corridor",
+        "Ward"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · URP DecalProjector / preview",
+      "measuredSizeMeters": [
+        0.78,
+        0.009,
+        0.78
+      ],
+      "triangleCount": 1344,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingWet.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-HYGN-040",
+      "categoryCode": "LIB-HYGN",
+      "categoryFolder": "03_Hygiene_Sanitation",
+      "subFamilyCode": "03C",
+      "subFamilyFolder": "03C_Ward_WC_Water_And_Cleaning",
+      "subFamilyViName": "WC bệnh nhân, Nước uống & Vệ sinh",
+      "subFamilyEnName": "Ward WC, Drinking Water & Cleaning",
+      "viName": "Nước đọng · R",
+      "enName": "Puddle R",
+      "era": "2012",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingWet",
+      "subPart": "Puddle_R",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingWet.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/03_Hygiene_Sanitation/03C_Ward_WC_Water_And_Cleaning/LIB-HYGN-040_Puddle_R.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-HYGN-040.png",
+      "mountType": "Floor",
+      "defaultLayer": "RealROnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Reception",
+        "Corridor",
+        "Ward"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · URP DecalProjector / preview",
+      "measuredSizeMeters": [
+        0.78,
+        0.009,
+        0.78
+      ],
+      "triangleCount": 1344,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingWet.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
       "libId": "LIB-MEP-001",
       "categoryCode": "LIB-MEP",
       "categoryFolder": "04_MEP_Signage_Safety",
@@ -3838,11 +5977,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Gắn tường đặc sau đầu giường ở cao độ ~1,38–1,54 m; tuyệt đối không gắn trên ô kính.",
       "measuredSizeMeters": [
-        0.94,
+        0.955,
         0.698,
-        0.206
+        0.209
       ],
-      "triangleCount": 1096,
+      "triangleCount": 2536,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_ArchMEP.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
     },
@@ -3878,11 +6017,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        1.44,
-        0.187,
-        0.501
+        1.456,
+        0.191,
+        0.75
       ],
-      "triangleCount": 1212,
+      "triangleCount": 6232,
       "sourceBlend": "ArtSource/Blender/WorldRealism/CTCC_PROP_WallGasManifold.blend",
       "generatorScript": "tools/blender_assets/build_m2_props.py"
     },
@@ -3922,11 +6061,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "TCVN 2622:1995; gắn tâm cao 1,24 m, mặt kính hướng ra lối đi.",
       "measuredSizeMeters": [
-        0.763,
-        0.785,
-        0.255
+        0.792,
+        1.331,
+        0.265
       ],
-      "triangleCount": 1306,
+      "triangleCount": 3974,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_ArchMEP.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
     },
@@ -4002,11 +6141,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.94,
+        0.942,
         2.38,
         0.617
       ],
-      "triangleCount": 1232,
+      "triangleCount": 4876,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_ArchMEP.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
     },
@@ -4041,11 +6180,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.145,
-        0.48,
-        1.92
+        0.166,
+        0.526,
+        1.95
       ],
-      "triangleCount": 844,
+      "triangleCount": 6594,
       "sourceBlend": "ArtSource/Blender/HALL_STAFF/CTCC_HALL_BreakerPanel.blend",
       "generatorScript": "tools/blender_assets/hall_staff/build_hall_doors_mep.py"
     },
@@ -4124,11 +6263,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Gắn cao 2,94–3,22 m trên tường đặc.",
       "measuredSizeMeters": [
-        1.032,
-        0.442,
+        1.048,
+        0.481,
         0.243
       ],
-      "triangleCount": 1064,
+      "triangleCount": 3156,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_ArchMEP.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
     },
@@ -4162,11 +6301,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.897,
+        0.898,
         0.907,
         0.41
       ],
-      "triangleCount": 1556,
+      "triangleCount": 3392,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_ArchMEP.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
     },
@@ -4252,7 +6391,7 @@
         0.531,
         1.324
       ],
-      "triangleCount": 2484,
+      "triangleCount": 6076,
       "sourceBlend": "ArtSource/Blender/LOC02/CTCC_LOC02_CeilingFan.blend",
       "generatorScript": "tools/blender_assets/loc02/build_hall_arch.py"
     },
@@ -4329,11 +6468,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.48,
-        1.52,
-        0.44
+        0.492,
+        1.526,
+        0.456
       ],
-      "triangleCount": 844,
+      "triangleCount": 5560,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_AdminArchive.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
     },
@@ -4369,11 +6508,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.23,
-        0.142,
-        0.235
+        0.244,
+        0.148,
+        0.499
       ],
-      "triangleCount": 1328,
+      "triangleCount": 5068,
       "sourceBlend": "ArtSource/Blender/CTCC_PROP_BulkheadLamp.blend",
       "generatorScript": "tools/blender_assets/build_props.py"
     },
@@ -4492,13 +6631,13 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.154,
-        0.06,
-        0.124
+        0.156,
+        0.069,
+        0.135
       ],
-      "triangleCount": 820,
+      "triangleCount": 3756,
       "sourceBlend": "ArtSource/Blender/LOC03/CTCC_ENV_WallOutlet.blend",
-      "generatorScript": "tools/blender_assets/build_architecture.py"
+      "generatorScript": "tools/blender_assets/loc03/build_ward_furniture_arch.py"
     },
     {
       "libId": "LIB-MEP-018",
@@ -4533,11 +6672,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.024,
-        0.44,
-        0.24
+        0.071,
+        0.523,
+        0.28
       ],
-      "triangleCount": 1200,
+      "triangleCount": 2580,
       "sourceBlend": "ArtSource/Blender/HALL_STAFF/CTCC_HALL_WallVentGrille.blend",
       "generatorScript": "tools/blender_assets/hall_staff/build_hall_doors_mep.py"
     },
@@ -4696,11 +6835,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.49,
-        0.63,
-        0.028
+        0.518,
+        0.658,
+        0.048
       ],
-      "triangleCount": 218,
+      "triangleCount": 2054,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_ArchMEP.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
     },
@@ -4734,11 +6873,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.51,
-        0.67,
-        0.028
+        0.538,
+        0.698,
+        0.048
       ],
-      "triangleCount": 218,
+      "triangleCount": 2054,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_ArchMEP.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
     },
@@ -4777,11 +6916,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.81,
-        0.61,
-        0.028
+        0.838,
+        0.638,
+        0.048
       ],
-      "triangleCount": 218,
+      "triangleCount": 2054,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_ArchMEP.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
     },
@@ -4818,11 +6957,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.57,
-        0.73,
-        0.028
+        0.598,
+        0.758,
+        0.048
       ],
-      "triangleCount": 218,
+      "triangleCount": 2054,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_ArchMEP.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
     },
@@ -4858,11 +6997,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.53,
-        0.53,
-        0.028
+        0.558,
+        0.558,
+        0.048
       ],
-      "triangleCount": 218,
+      "triangleCount": 2054,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_ArchMEP.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
     },
@@ -4898,11 +7037,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.69,
-        0.53,
-        0.028
+        0.718,
+        0.558,
+        0.048
       ],
-      "triangleCount": 218,
+      "triangleCount": 2054,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_ArchMEP.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
     },
@@ -4937,11 +7076,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.056,
-        1.08,
-        0.78
+        0.092,
+        1.128,
+        0.894
       ],
-      "triangleCount": 686,
+      "triangleCount": 2790,
       "sourceBlend": "ArtSource/Blender/HALL_STAFF/CTCC_HALL_FloorMapBoard.blend",
       "generatorScript": "tools/blender_assets/hall_staff/build_hall_doors_mep.py"
     },
@@ -4976,13 +7115,13 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.98,
-        0.056,
-        0.804
+        1.006,
+        0.15,
+        0.82
       ],
-      "triangleCount": 304,
+      "triangleCount": 2552,
       "sourceBlend": "ArtSource/Blender/HALL_STAFF/CTCC_HALL_BladeSign.blend",
-      "generatorScript": "tools/blender_assets/hall_staff/build_all.py"
+      "generatorScript": "tools/blender_assets/hall_staff/build_hall_doors_mep.py"
     },
     {
       "libId": "LIB-MEP-030",
@@ -5018,10 +7157,10 @@
       "notes": "",
       "measuredSizeMeters": [
         1.0,
-        0.018,
+        0.027,
         0.38
       ],
-      "triangleCount": 252,
+      "triangleCount": 3020,
       "sourceBlend": "ArtSource/Blender/CTCC_ENV_EnamelSignPlate.blend",
       "generatorScript": "tools/blender_assets/build_architecture.py"
     },
@@ -5098,13 +7237,13 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.088,
-        0.99,
-        0.74
+        0.093,
+        1.04,
+        0.811
       ],
-      "triangleCount": 830,
+      "triangleCount": 4486,
       "sourceBlend": "ArtSource/Blender/HALL_STAFF/CTCC_STAFF_BedStatusBoard.blend",
-      "generatorScript": "tools/blender_assets/hall_staff/build_all.py"
+      "generatorScript": "tools/blender_assets/hall_staff/build_staff_kit.py"
     },
     {
       "libId": "LIB-MEP-033",
@@ -5137,11 +7276,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Đèn 2 màu đỏ/vàng gắn phía trên khung cửa từng buồng nội trú, liên kết bảng NurseCallMasterPanel.",
       "measuredSizeMeters": [
-        0.14,
-        0.14,
-        0.09
+        0.152,
+        0.316,
+        0.101
       ],
-      "triangleCount": 792,
+      "triangleCount": 2784,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockClinical.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
     },
@@ -5220,11 +7359,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Đèn tích điện 2 bóng chiếu sáng cầu thang, nút giao hành lang và cửa thoát hiểm khi mất điện lưới.",
       "measuredSizeMeters": [
-        0.313,
-        0.307,
-        0.119
+        0.32,
+        0.324,
+        0.137
       ],
-      "triangleCount": 584,
+      "triangleCount": 1812,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockInfra.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
     },
@@ -5258,11 +7397,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Gương lồi viền cam gắn cao 2,35 m tại góc cua hành lang đẩy cáng & sảnh thang máy.",
       "measuredSizeMeters": [
-        0.47,
-        0.434,
-        0.378
+        0.476,
+        0.442,
+        0.381
       ],
-      "triangleCount": 788,
+      "triangleCount": 1896,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockInfra.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
     },
@@ -5298,11 +7437,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Gồm đèn báo 3 pha, đồng hồ Volt/Ampe, khóa tay gạt và tem cảnh báo điện giật.",
       "measuredSizeMeters": [
-        0.56,
-        1.41,
-        0.21
+        0.6,
+        1.448,
+        0.233
       ],
-      "triangleCount": 578,
+      "triangleCount": 3518,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockInfra.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
     },
@@ -5338,11 +7477,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Mô-đun dài 3,0 m sơn mã màu TCVN 8022-1: Trắng-O2, Vàng-Hút, Đen/Trắng-Khí nén.",
       "measuredSizeMeters": [
-        3.6,
-        0.24,
-        0.28
+        3.624,
+        0.258,
+        0.294
       ],
-      "triangleCount": 1022,
+      "triangleCount": 3998,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockInfra.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
     },
@@ -5381,11 +7520,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Kiểm soát mùi & thông gió áp lực âm bắt buộc ở khu bẩn/WC theo TCVN 4470:2012.",
       "measuredSizeMeters": [
-        0.36,
-        0.36,
-        0.105
+        0.392,
+        0.49,
+        0.127
       ],
-      "triangleCount": 916,
+      "triangleCount": 1500,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockInfra.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
     },
@@ -5422,11 +7561,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Đúng giai đoạn lịch sử 2005–2012 (TT 08/1999/TT-BYT), bắt buộc treo trong phòng tiêm/thủ thuật.",
       "measuredSizeMeters": [
-        0.508,
-        0.668,
-        0.028
+        0.54,
+        0.7,
+        0.053
       ],
-      "triangleCount": 218,
+      "triangleCount": 2106,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockInfra.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
     },
@@ -5461,11 +7600,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Bản vẽ mặt bằng K-A chỉ rõ thang S1/S2/S3, thang cáng, vị trí van O2 và tủ chữa cháy.",
       "measuredSizeMeters": [
-        0.688,
-        0.528,
-        0.028
+        0.72,
+        0.56,
+        0.053
       ],
-      "triangleCount": 218,
+      "triangleCount": 2106,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockInfra.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
     },
@@ -5500,11 +7639,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Gắn cạnh cửa thang máy cáng K-A (ưu tiên cáng cấp cứu, trọng tải 1600 kg).",
       "measuredSizeMeters": [
-        0.508,
-        0.668,
-        0.028
+        0.54,
+        0.7,
+        0.053
       ],
-      "triangleCount": 218,
+      "triangleCount": 2106,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockInfra.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
     },
@@ -5587,11 +7726,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Hộp số quạt trần cơ 5 số mặt chia vạch gắn ngang tầm công tắc tường (+1,38 m).",
       "measuredSizeMeters": [
-        0.363,
-        1.133,
-        0.102
+        0.367,
+        1.137,
+        0.105
       ],
-      "triangleCount": 1062,
+      "triangleCount": 4170,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005WardLife.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
     },
@@ -5631,11 +7770,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Chuẩn lịch dương–âm xác thực: Thứ Sáu 18/11/2005 = 17/10 năm Ất Dậu (khớp canon ca trực B).",
       "measuredSizeMeters": [
-        0.31,
-        0.5,
-        0.044
+        0.322,
+        0.552,
+        0.059
       ],
-      "triangleCount": 218,
+      "triangleCount": 2402,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005ClinicalOffice.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
     },
@@ -5672,11 +7811,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Khẩu hiệu trung tâm truyền thống ngành Y tế Việt Nam, khung viền vàng đặt tại sảnh khám, trạm trực và hội trường.",
       "measuredSizeMeters": [
-        2.75,
-        0.66,
-        0.059
+        2.766,
+        0.72,
+        0.07
       ],
-      "triangleCount": 542,
+      "triangleCount": 2362,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005ArchSignage.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
     },
@@ -5712,11 +7851,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Khẩu hiệu thi đua ngành Y đặt tại sảnh chờ Khối K-B và trạm điều dưỡng nội trú Khối K-C.",
       "measuredSizeMeters": [
-        2.6,
-        0.62,
-        0.059
+        2.616,
+        0.68,
+        0.07
       ],
-      "triangleCount": 542,
+      "triangleCount": 2218,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005ArchSignage.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
     },
@@ -5753,11 +7892,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Đầy đủ 12 Điều Y Đức ban hành kèm QĐ 2088/BYT-QĐ (06/11/1996), in sắc nét 2048px.",
       "measuredSizeMeters": [
-        1.02,
-        1.34,
-        0.056
+        1.036,
+        1.4,
+        0.067
       ],
-      "triangleCount": 542,
+      "triangleCount": 1930,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005ArchSignage.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
     },
@@ -5792,11 +7931,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Công khai mức phí 2005 (Khám 3.000đ, Giường nội trú 15.000đ/ngày, X-quang 25.000đ) và quy trình khám BHYT 5 bước.",
       "measuredSizeMeters": [
-        1.68,
-        1.12,
-        0.056
+        1.696,
+        1.18,
+        0.067
       ],
-      "triangleCount": 542,
+      "triangleCount": 2074,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005ArchSignage.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
     },
@@ -5833,13 +7972,341 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "3 khung áp phích xanh dương đặc trưng: Phòng Sốt xuất huyết, Tiêm chủng mở rộng 7 bệnh, Giờ thăm & Cấm hút thuốc.",
       "measuredSizeMeters": [
-        1.9,
-        0.78,
-        0.034
+        1.96,
+        0.792,
+        0.047
       ],
-      "triangleCount": 330,
+      "triangleCount": 2322,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005ArchSignage.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
+    },
+    {
+      "libId": "LIB-MEP-051",
+      "categoryCode": "LIB-MEP",
+      "categoryFolder": "04_MEP_Signage_Safety",
+      "subFamilyCode": "04A",
+      "subFamilyFolder": "04A_Medical_Gas_And_Power",
+      "subFamilyViName": "Khí y tế, Điện nguồn & Máng cáp",
+      "subFamilyEnName": "Medical Gas Headwalls & Electrical",
+      "viName": "Dây điện thoại xoắn · B",
+      "enName": "Coil B",
+      "era": "2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingCable",
+      "subPart": "Coil_B",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingCable.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04A_Medical_Gas_And_Power/LIB-MEP-051_Coil_B.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-MEP-051.png",
+      "mountType": "Tabletop",
+      "defaultLayer": "ReportBOnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Reception",
+        "Ward",
+        "Corridor"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.29,
+        0.038,
+        0.033
+      ],
+      "triangleCount": 3136,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingCable.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-MEP-052",
+      "categoryCode": "LIB-MEP",
+      "categoryFolder": "04_MEP_Signage_Safety",
+      "subFamilyCode": "04A",
+      "subFamilyFolder": "04A_Medical_Gas_And_Power",
+      "subFamilyViName": "Khí y tế, Điện nguồn & Máng cáp",
+      "subFamilyEnName": "Medical Gas Headwalls & Electrical",
+      "viName": "Dây điện thoại xoắn · R",
+      "enName": "Coil R",
+      "era": "2012",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingCable",
+      "subPart": "Coil_R",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingCable.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04A_Medical_Gas_And_Power/LIB-MEP-052_Coil_R.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-MEP-052.png",
+      "mountType": "Tabletop",
+      "defaultLayer": "RealROnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Reception",
+        "Ward",
+        "Corridor"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.29,
+        0.076,
+        0.033
+      ],
+      "triangleCount": 3136,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingCable.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-MEP-053",
+      "categoryCode": "LIB-MEP",
+      "categoryFolder": "04_MEP_Signage_Safety",
+      "subFamilyCode": "04A",
+      "subFamilyFolder": "04A_Medical_Gas_And_Power",
+      "subFamilyViName": "Khí y tế, Điện nguồn & Máng cáp",
+      "subFamilyEnName": "Medical Gas Headwalls & Electrical",
+      "viName": "Dây nguồn · B",
+      "enName": "Lead B",
+      "era": "2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingCable",
+      "subPart": "Lead_B",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingCable.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04A_Medical_Gas_And_Power/LIB-MEP-053_Lead_B.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-MEP-053.png",
+      "mountType": "Wall",
+      "defaultLayer": "ReportBOnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Reception",
+        "Ward",
+        "Corridor"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.469,
+        1.051,
+        0.088
+      ],
+      "triangleCount": 2456,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingCable.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-MEP-054",
+      "categoryCode": "LIB-MEP",
+      "categoryFolder": "04_MEP_Signage_Safety",
+      "subFamilyCode": "04A",
+      "subFamilyFolder": "04A_Medical_Gas_And_Power",
+      "subFamilyViName": "Khí y tế, Điện nguồn & Máng cáp",
+      "subFamilyEnName": "Medical Gas Headwalls & Electrical",
+      "viName": "Dây nguồn · R",
+      "enName": "Lead R",
+      "era": "2012",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingCable",
+      "subPart": "Lead_R",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingCable.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04A_Medical_Gas_And_Power/LIB-MEP-054_Lead_R.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-MEP-054.png",
+      "mountType": "Wall",
+      "defaultLayer": "RealROnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Reception",
+        "Ward",
+        "Corridor"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.469,
+        1.107,
+        0.088
+      ],
+      "triangleCount": 2456,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingCable.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-MEP-055",
+      "categoryCode": "LIB-MEP",
+      "categoryFolder": "04_MEP_Signage_Safety",
+      "subFamilyCode": "04A",
+      "subFamilyFolder": "04A_Medical_Gas_And_Power",
+      "subFamilyViName": "Khí y tế, Điện nguồn & Máng cáp",
+      "subFamilyEnName": "Medical Gas Headwalls & Electrical",
+      "viName": "Ổ chia điện · B",
+      "enName": "Strip B",
+      "era": "2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingCable",
+      "subPart": "Strip_B",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingCable.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04A_Medical_Gas_And_Power/LIB-MEP-055_Strip_B.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-MEP-055.png",
+      "mountType": "Floor",
+      "defaultLayer": "ReportBOnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Reception",
+        "Ward",
+        "Corridor"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.358,
+        0.049,
+        0.096
+      ],
+      "triangleCount": 2722,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingCable.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-MEP-056",
+      "categoryCode": "LIB-MEP",
+      "categoryFolder": "04_MEP_Signage_Safety",
+      "subFamilyCode": "04A",
+      "subFamilyFolder": "04A_Medical_Gas_And_Power",
+      "subFamilyViName": "Khí y tế, Điện nguồn & Máng cáp",
+      "subFamilyEnName": "Medical Gas Headwalls & Electrical",
+      "viName": "Ổ chia điện · R",
+      "enName": "Strip R",
+      "era": "2012",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingCable",
+      "subPart": "Strip_R",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingCable.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04A_Medical_Gas_And_Power/LIB-MEP-056_Strip_R.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-MEP-056.png",
+      "mountType": "Floor",
+      "defaultLayer": "RealROnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Reception",
+        "Ward",
+        "Corridor"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.358,
+        0.049,
+        0.096
+      ],
+      "triangleCount": 2722,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingCable.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-MEP-057",
+      "categoryCode": "LIB-MEP",
+      "categoryFolder": "04_MEP_Signage_Safety",
+      "subFamilyCode": "04A",
+      "subFamilyFolder": "04A_Medical_Gas_And_Power",
+      "subFamilyViName": "Khí y tế, Điện nguồn & Máng cáp",
+      "subFamilyEnName": "Medical Gas Headwalls & Electrical",
+      "viName": "Máng dây điện · B",
+      "enName": "Duct B",
+      "era": "2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingCable",
+      "subPart": "Duct_B",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingCable.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04A_Medical_Gas_And_Power/LIB-MEP-057_Duct_B.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-MEP-057.png",
+      "mountType": "Wall",
+      "defaultLayer": "ReportBOnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Reception",
+        "Ward",
+        "Corridor"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.066,
+        0.968,
+        0.048
+      ],
+      "triangleCount": 3936,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingCable.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-MEP-058",
+      "categoryCode": "LIB-MEP",
+      "categoryFolder": "04_MEP_Signage_Safety",
+      "subFamilyCode": "04A",
+      "subFamilyFolder": "04A_Medical_Gas_And_Power",
+      "subFamilyViName": "Khí y tế, Điện nguồn & Máng cáp",
+      "subFamilyEnName": "Medical Gas Headwalls & Electrical",
+      "viName": "Máng dây điện · R",
+      "enName": "Duct R",
+      "era": "2012",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingCable",
+      "subPart": "Duct_R",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingCable.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04A_Medical_Gas_And_Power/LIB-MEP-058_Duct_R.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-MEP-058.png",
+      "mountType": "Wall",
+      "defaultLayer": "RealROnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Reception",
+        "Ward",
+        "Corridor"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.222,
+        0.965,
+        0.088
+      ],
+      "triangleCount": 3936,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingCable.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
     },
     {
       "libId": "LIB-ADMN-001",
@@ -5872,11 +8339,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        1.49,
-        1.13,
-        4.686
+        1.496,
+        1.131,
+        4.678
       ],
-      "triangleCount": 22010,
+      "triangleCount": 33536,
       "sourceBlend": "ArtSource/Blender/LOC02/CTCC_LOC02_ReceptionCounter.blend",
       "generatorScript": "tools/blender_assets/loc02/build_counter.py"
     },
@@ -5910,11 +8377,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.221,
+        0.223,
         2.476,
         2.64
       ],
-      "triangleCount": 21492,
+      "triangleCount": 23022,
       "sourceBlend": "ArtSource/Blender/LOC02/CTCC_ENV_ReceptionPartition.blend",
       "generatorScript": "tools/blender_assets/build_m2_architecture.py"
     },
@@ -5948,11 +8415,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.084,
-        1.28,
-        1.18
+        0.102,
+        1.335,
+        1.257
       ],
-      "triangleCount": 678,
+      "triangleCount": 3766,
       "sourceBlend": "ArtSource/Blender/WorldRealism/CTCC_LOC02_InfoCabinet.blend",
       "generatorScript": "tools/blender_assets/world_realism/build_interior_realism_kit.py"
     },
@@ -6347,11 +8814,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.66,
+        0.655,
         0.96,
-        0.662
+        0.67
       ],
-      "triangleCount": 448,
+      "triangleCount": 4404,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_PROP_AdminOfficeSet.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_campus_v2_equipment.py"
     },
@@ -6429,11 +8896,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Nội dung lịch trực & bảo trì 100% không spoiler.",
       "measuredSizeMeters": [
-        1.32,
-        0.971,
-        0.103
+        1.328,
+        0.975,
+        0.104
       ],
-      "triangleCount": 218,
+      "triangleCount": 3858,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_WardLife.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
     },
@@ -6472,9 +8939,9 @@
       "measuredSizeMeters": [
         0.74,
         0.983,
-        0.161
+        0.174
       ],
-      "triangleCount": 1128,
+      "triangleCount": 4172,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_WardLife.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
     },
@@ -6512,11 +8979,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Theo QĐ 1895/1997/QĐ-BYT, gắn cao 1,45 m ở sảnh chờ và khu khám.",
       "measuredSizeMeters": [
-        0.36,
-        0.46,
-        0.169
+        0.402,
+        0.476,
+        0.181
       ],
-      "triangleCount": 542,
+      "triangleCount": 3114,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MedicalStandardKit.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_medical_standard_kit.py"
     },
@@ -6708,11 +9175,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.476,
+        0.502,
         1.161,
-        0.703
+        0.709
       ],
-      "triangleCount": 972,
+      "triangleCount": 4268,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_AdminArchive.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
     },
@@ -6750,11 +9217,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.985,
-        0.426,
-        0.834
+        0.997,
+        0.47,
+        0.865
       ],
-      "triangleCount": 972,
+      "triangleCount": 3648,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_AdminArchive.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
     },
@@ -6788,11 +9255,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.78,
-        1.388,
-        0.569
+        0.8,
+        1.399,
+        0.6
       ],
-      "triangleCount": 860,
+      "triangleCount": 5204,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_PROP_BriefingPodium.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_campus_v2_equipment.py"
     },
@@ -6988,7 +9455,7 @@
         1.142,
         0.809
       ],
-      "triangleCount": 2052,
+      "triangleCount": 4488,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_WardLife.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
     },
@@ -7024,11 +9491,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Trang bị tiêu chuẩn phòng trực 24/24 bác sĩ & điều dưỡng nội trú theo QĐ 1895/1997.",
       "measuredSizeMeters": [
-        0.94,
-        0.88,
-        1.966
+        0.937,
+        0.932,
+        1.978
       ],
-      "triangleCount": 792,
+      "triangleCount": 7612,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockClinical.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
     },
@@ -7064,11 +9531,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Phân công bác sĩ trực 1/2, điều dưỡng trực, danh mục giường nặng — 100% phi spoiler.",
       "measuredSizeMeters": [
-        0.9,
-        0.719,
-        0.07
+        0.936,
+        0.761,
+        0.095
       ],
-      "triangleCount": 274,
+      "triangleCount": 1634,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockInfra.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
     },
@@ -7185,11 +9652,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Chi tiết mặt bàn bác sĩ/trạm trực không thể thiếu của bệnh viện Việt Nam 2005 (đặt trên mặt bàn +0,882 m).",
       "measuredSizeMeters": [
-        0.9,
-        0.238,
-        0.465
+        0.914,
+        0.416,
+        0.479
       ],
-      "triangleCount": 800,
+      "triangleCount": 4504,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005ClinicalOffice.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
     },
@@ -7344,9 +9811,9 @@
       "measuredSizeMeters": [
         1.3,
         2.25,
-        1.267
+        1.362
       ],
-      "triangleCount": 898,
+      "triangleCount": 4742,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_PROP_LogisticsMachinery.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_campus_v2_equipment.py"
     },
@@ -7463,7 +9930,7 @@
         1.668,
         0.548
       ],
-      "triangleCount": 1688,
+      "triangleCount": 3336,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_BasementService.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
     },
@@ -7659,11 +10126,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        1.403,
-        0.882,
-        1.131
+        1.43,
+        1.354,
+        1.098
       ],
-      "triangleCount": 984,
+      "triangleCount": 5572,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_BasementService.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
     },
@@ -7698,11 +10165,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Bắt buộc theo QĐ 1895/1997/QĐ-BYT cho thi thể lưu quá 24 giờ.",
       "measuredSizeMeters": [
-        2.6,
+        2.658,
         2.25,
-        2.265
+        2.285
       ],
-      "triangleCount": 9056,
+      "triangleCount": 28206,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_PROP_MorgueColdBank.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_campus_v2_equipment.py"
     },
@@ -7780,7 +10247,7 @@
         0.876,
         1.98
       ],
-      "triangleCount": 2064,
+      "triangleCount": 3712,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_BasementService.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
     },
@@ -7938,9 +10405,9 @@
       "measuredSizeMeters": [
         0.672,
         0.92,
-        1.043
+        1.04
       ],
-      "triangleCount": 8159,
+      "triangleCount": 13156,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_PROP_HospitalWheelchair.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_campus_v2_equipment.py"
     },
@@ -8130,10 +10597,10 @@
       "notes": "",
       "measuredSizeMeters": [
         3.64,
-        4.131,
+        4.13,
         0.56
       ],
-      "triangleCount": 6158,
+      "triangleCount": 8864,
       "sourceBlend": "ArtSource/Blender/LOC01/CTCC_LOC01_GateArchAndPillars.blend",
       "generatorScript": "tools/blender_assets/loc01/build_loc01_arch_kit.py"
     },
@@ -8396,11 +10863,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        6.24,
-        2.786,
-        4.831
+        6.26,
+        2.805,
+        4.925
       ],
-      "triangleCount": 1262,
+      "triangleCount": 6124,
       "sourceBlend": "ArtSource/Blender/CTCC_ENV_ParkingShedBay.blend",
       "generatorScript": "tools/blender_assets/build_campus_kit.py"
     },
@@ -8472,11 +10939,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        1.54,
-        0.854,
-        0.603
+        1.56,
+        0.913,
+        0.617
       ],
-      "triangleCount": 1950,
+      "triangleCount": 6112,
       "sourceBlend": "ArtSource/Blender/LOC01/CTCC_PROP_TerrazzoBench.blend",
       "generatorScript": "tools/blender_assets/build_m2_props.py"
     },
@@ -8510,11 +10977,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.4,
-        0.93,
-        0.34
+        0.488,
+        0.796,
+        0.35
       ],
-      "triangleCount": 308,
+      "triangleCount": 2320,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_ENV_CampusSiteDetails.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_campus_v2_mep_site.py"
     },
@@ -8548,11 +11015,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        1.8,
-        8.715,
-        1.8
+        1.85,
+        8.72,
+        1.85
       ],
-      "triangleCount": 544,
+      "triangleCount": 4856,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_ENV_CampusSiteDetails.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_campus_v2_mep_site.py"
     },
@@ -8587,10 +11054,10 @@
       "notes": "",
       "measuredSizeMeters": [
         2.36,
-        2.421,
-        0.643
+        2.422,
+        0.74
       ],
-      "triangleCount": 552,
+      "triangleCount": 5788,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_ENV_CampusSiteDetails.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_campus_v2_mep_site.py"
     },
@@ -8624,11 +11091,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        1.3,
-        0.96,
-        0.62
+        1.336,
+        1.031,
+        0.664
       ],
-      "triangleCount": 608,
+      "triangleCount": 3312,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_ENV_CampusSiteDetails.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_campus_v2_mep_site.py"
     },
@@ -8662,11 +11129,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        2.9,
-        0.524,
-        0.604
+        2.928,
+        0.512,
+        0.635
       ],
-      "triangleCount": 512,
+      "triangleCount": 3772,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_ENV_CampusSiteDetails.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_campus_v2_mep_site.py"
     },
@@ -8700,11 +11167,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.14,
-        3.937,
-        0.3
+        0.3,
+        4.0,
+        0.32
       ],
-      "triangleCount": 396,
+      "triangleCount": 3452,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_ENV_CampusSiteDetails.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_campus_v2_mep_site.py"
     },
@@ -8776,11 +11243,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.263,
-        0.715,
-        0.27
+        0.284,
+        0.742,
+        0.284
       ],
-      "triangleCount": 352,
+      "triangleCount": 2820,
       "sourceBlend": "ArtSource/Blender/LOC01/CTCC_LOC01_CourtyardProps.blend",
       "generatorScript": "tools/blender_assets/loc01/build_loc01_landscape_props.py"
     },
@@ -8814,11 +11281,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.48,
-        1.74,
-        0.241
+        0.52,
+        1.806,
+        0.263
       ],
-      "triangleCount": 488,
+      "triangleCount": 3852,
       "sourceBlend": "ArtSource/Blender/LOC01/CTCC_LOC01_CourtyardProps.blend",
       "generatorScript": "tools/blender_assets/loc01/build_loc01_landscape_props.py"
     },
@@ -8967,11 +11434,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        7.654,
-        5.796,
-        7.734
+        7.845,
+        5.707,
+        8.28
       ],
-      "triangleCount": 6513,
+      "triangleCount": 12835,
       "sourceBlend": "ArtSource/Blender/LOC01/CTCC_ENV_CourtyardTree_A.blend",
       "generatorScript": "tools/blender_assets/build_vegetation.py"
     },
@@ -9005,11 +11472,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        6.668,
-        4.749,
-        6.285
+        6.784,
+        4.637,
+        7.508
       ],
-      "triangleCount": 4209,
+      "triangleCount": 12835,
       "sourceBlend": "ArtSource/Blender/CTCC_ENV_CourtyardTree_B.blend",
       "generatorScript": "tools/blender_assets/build_vegetation.py"
     },
@@ -9043,11 +11510,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        1.449,
-        1.523,
-        0.894
+        1.462,
+        1.487,
+        0.916
       ],
-      "triangleCount": 280,
+      "triangleCount": 3644,
       "sourceBlend": "ArtSource/Blender/CTCC_ENV_TropicalShrub.blend",
       "generatorScript": "tools/blender_assets/build_m2_props.py"
     },
@@ -9119,11 +11586,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.26,
-        0.26,
-        0.895
+        0.288,
+        0.909,
+        0.288
       ],
-      "triangleCount": 560,
+      "triangleCount": 6804,
       "sourceBlend": "ArtSource/Blender/WorldRealism/CTCC_ENV_GardenBollard.blend",
       "generatorScript": "tools/blender_assets/world_realism/build_exterior_realism_kit.py"
     },
@@ -9502,11 +11969,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.98,
+        0.986,
         3.41,
-        0.24
+        0.27
       ],
-      "triangleCount": 414,
+      "triangleCount": 4270,
       "sourceBlend": "ArtSource/Blender/Neighborhood/CTCC_URBAN_StreetPropsKit.blend",
       "generatorScript": "tools/blender_assets/neighborhood/build_neighborhood_kits.py"
     },
@@ -9540,11 +12007,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.64,
-        2.98,
-        0.22
+        0.664,
+        2.992,
+        0.264
       ],
-      "triangleCount": 160,
+      "triangleCount": 2948,
       "sourceBlend": "ArtSource/Blender/Neighborhood/CTCC_URBAN_StreetPropsKit.blend",
       "generatorScript": "tools/blender_assets/neighborhood/build_neighborhood_kits.py"
     },
@@ -9655,11 +12122,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        1.72,
-        2.108,
-        1.119
+        1.741,
+        2.123,
+        1.138
       ],
-      "triangleCount": 862,
+      "triangleCount": 5772,
       "sourceBlend": "ArtSource/Blender/Neighborhood/CTCC_URBAN_StreetPropsKit.blend",
       "generatorScript": "tools/blender_assets/neighborhood/build_neighborhood_kits.py"
     },
@@ -9694,11 +12161,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        1.28,
-        1.625,
-        0.68
+        1.3,
+        1.658,
+        0.7
       ],
-      "triangleCount": 540,
+      "triangleCount": 3756,
       "sourceBlend": "ArtSource/Blender/Neighborhood/CTCC_URBAN_StreetPropsKit.blend",
       "generatorScript": "tools/blender_assets/neighborhood/build_neighborhood_kits.py"
     },
@@ -9732,11 +12199,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        1.4,
-        0.12,
-        1.4
+        1.405,
+        1.14,
+        1.405
       ],
-      "triangleCount": 540,
+      "triangleCount": 3312,
       "sourceBlend": "ArtSource/Blender/Neighborhood/CTCC_URBAN_StreetPropsKit.blend",
       "generatorScript": "tools/blender_assets/neighborhood/build_neighborhood_kits.py"
     },
@@ -9770,11 +12237,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        1.55,
-        1.62,
-        0.44
+        1.575,
+        1.673,
+        0.48
       ],
-      "triangleCount": 544,
+      "triangleCount": 2024,
       "sourceBlend": "ArtSource/Blender/Neighborhood/CTCC_URBAN_StreetPropsKit.blend",
       "generatorScript": "tools/blender_assets/neighborhood/build_neighborhood_kits.py"
     },
@@ -9884,11 +12351,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.56,
-        0.954,
-        1.72
+        0.573,
+        0.965,
+        1.764
       ],
-      "triangleCount": 716,
+      "triangleCount": 4816,
       "sourceBlend": "ArtSource/Blender/Neighborhood/CTCC_URBAN_StreetVehicles.blend",
       "generatorScript": "tools/blender_assets/neighborhood/build_neighborhood_kits.py"
     },
@@ -9923,11 +12390,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Đặc trưng nhận diện sân bệnh viện/công sở Việt Nam: thân cây quét vôi trắng cao 1,2 m chống sâu đục thân.",
       "measuredSizeMeters": [
-        1.3,
-        1.2,
-        1.3
+        1.324,
+        1.182,
+        1.324
       ],
-      "triangleCount": 500,
+      "triangleCount": 4776,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005ArchSignage.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
     },
@@ -9968,6 +12435,160 @@
       "triangleCount": 3614,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005ArchSignage.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
+    },
+    {
+      "libId": "LIB-EXT-053",
+      "categoryCode": "LIB-EXT",
+      "categoryFolder": "07_Courtyard_Exterior",
+      "subFamilyCode": "07C",
+      "subFamilyFolder": "07C_Landscape_And_Street_Furniture",
+      "subFamilyViName": "Cảnh quan, Ghế đá, Cây & Đèn sân",
+      "subFamilyEnName": "Landscaping, Benches & Site Lighting",
+      "viName": "Khóm cau cảnh nhiệt đới 5 thân đốt tre (Areca Palm)",
+      "enName": "Multi-Stem Tropical Areca Palm Cluster",
+      "era": "1987-2012",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_ENV_ArecaPalmCluster",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_ENV_ArecaPalmCluster.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07C_Landscape_And_Street_Furniture/LIB-EXT-053_ENV_ArecaPalmCluster.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-EXT-053.png",
+      "mountType": "ExteriorGround",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Courtyard"
+      ],
+      "researchRefs": [
+        "R73"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "5 thân cau cảnh có đốt lá và 18 tàu lá lông chim uốn vòm 3D dùng atlas 2K TropicalPalm (DEC-WORLD-20 P1-5).",
+      "measuredSizeMeters": [
+        4.015,
+        3.096,
+        3.562
+      ],
+      "triangleCount": 5296,
+      "sourceBlend": "ArtSource/Blender/CTCC_ENV_ArecaPalmCluster.blend",
+      "generatorScript": "tools/blender_assets/build_vegetation.py"
+    },
+    {
+      "libId": "LIB-EXT-054",
+      "categoryCode": "LIB-EXT",
+      "categoryFolder": "07_Courtyard_Exterior",
+      "subFamilyCode": "07C",
+      "subFamilyFolder": "07C_Landscape_And_Street_Furniture",
+      "subFamilyViName": "Cảnh quan, Ghế đá, Cây & Đèn sân",
+      "subFamilyEnName": "Landscaping, Benches & Site Lighting",
+      "viName": "Màn dây leo trầu bà / thằn lằn rủ mặt tiền & lam chắn nắng",
+      "enName": "Cascading Architectural Facade Vine Drape",
+      "era": "2005-2012",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_ENV_FacadeVineDrape",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_ENV_FacadeVineDrape.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07C_Landscape_And_Street_Furniture/LIB-EXT-054_ENV_FacadeVineDrape.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-EXT-054.png",
+      "mountType": "WallMount",
+      "defaultLayer": "RealR",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Courtyard",
+        "Facade"
+      ],
+      "researchRefs": [
+        "R73"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Thân dây leo gỗ bám tường + 8 lớp màn lá trầu bà/thằn lằn 3D rủ sâu 2,5 m dùng atlas 2K TropicalVine.",
+      "measuredSizeMeters": [
+        0.261,
+        2.425,
+        2.444
+      ],
+      "triangleCount": 1839,
+      "sourceBlend": "ArtSource/Blender/CTCC_ENV_FacadeVineDrape.blend",
+      "generatorScript": "tools/blender_assets/build_vegetation.py"
+    },
+    {
+      "libId": "LIB-EXT-055",
+      "categoryCode": "LIB-EXT",
+      "categoryFolder": "07_Courtyard_Exterior",
+      "subFamilyCode": "07C",
+      "subFamilyFolder": "07C_Landscape_And_Street_Furniture",
+      "subFamilyViName": "Cảnh quan, Ghế đá, Cây & Đèn sân",
+      "subFamilyEnName": "Landscaping, Benches & Site Lighting",
+      "viName": "Đệm rêu nhung nhiệt đới 3D bám gờ tường rào & bồn cây",
+      "enName": "3D Velvet Tropical Bryophyte Moss Clump",
+      "era": "2005-2012",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_ENV_WallMossClump",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_ENV_WallMossClump.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07C_Landscape_And_Street_Furniture/LIB-EXT-055_ENV_WallMossClump.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-EXT-055.png",
+      "mountType": "ExteriorGround",
+      "defaultLayer": "RealR",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Courtyard",
+        "Facade"
+      ],
+      "researchRefs": [
+        "R73"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "7 múi rêu nhung 3D kèm viền rêu lông chim bán trong suốt bám đỉnh bồn cây, mái đón và gờ tường rào.",
+      "measuredSizeMeters": [
+        1.517,
+        0.602,
+        0.096
+      ],
+      "triangleCount": 1424,
+      "sourceBlend": "ArtSource/Blender/CTCC_ENV_WallMossClump.blend",
+      "generatorScript": "tools/blender_assets/build_vegetation.py"
+    },
+    {
+      "libId": "LIB-EXT-056",
+      "categoryCode": "LIB-EXT",
+      "categoryFolder": "07_Courtyard_Exterior",
+      "subFamilyCode": "07C",
+      "subFamilyFolder": "07C_Landscape_And_Street_Furniture",
+      "subFamilyViName": "Cảnh quan, Ghế đá, Cây & Đèn sân",
+      "subFamilyEnName": "Landscaping, Benches & Site Lighting",
+      "viName": "Bụi dương xỉ nhiệt đới 16 tàu lá uốn vòm",
+      "enName": "Radial Tropical Monsoon Sword-Fern Clump",
+      "era": "1987-2012",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_ENV_TropicalFernClump",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_ENV_TropicalFernClump.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07C_Landscape_And_Street_Furniture/LIB-EXT-056_ENV_TropicalFernClump.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-EXT-056.png",
+      "mountType": "ExteriorGround",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Courtyard"
+      ],
+      "researchRefs": [
+        "R73"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "16 tàu lá dương xỉ 2 tầng với gân lá 3D và normal map giọt nước dùng atlas 2K TropicalPalm.",
+      "measuredSizeMeters": [
+        1.745,
+        0.395,
+        1.72
+      ],
+      "triangleCount": 2039,
+      "sourceBlend": "ArtSource/Blender/CTCC_ENV_TropicalFernClump.blend",
+      "generatorScript": "tools/blender_assets/build_vegetation.py"
     },
     {
       "libId": "LIB-ARCH-001",
@@ -10041,9 +12662,9 @@
       "measuredSizeMeters": [
         4.12,
         4.0,
-        0.872
+        0.957
       ],
-      "triangleCount": 1624,
+      "triangleCount": 21514,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_ENV_MainFacadeBay_Glazed.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_campus_v2_arch.py"
     },
@@ -10121,7 +12742,7 @@
         3.89,
         3.14
       ],
-      "triangleCount": 11069,
+      "triangleCount": 17970,
       "sourceBlend": "ArtSource/Blender/LOC01/CTCC_LOC01_EntryCanopy.blend",
       "generatorScript": "tools/blender_assets/loc01/build_loc01_arch_kit.py"
     },
@@ -10156,11 +12777,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        1.51,
-        0.849,
-        0.85
+        1.512,
+        0.875,
+        0.854
       ],
-      "triangleCount": 1328,
+      "triangleCount": 5220,
       "sourceBlend": "ArtSource/Blender/WorldRealism/CTCC_LOC01_PorticoDetails.blend",
       "generatorScript": "tools/blender_assets/world_realism/build_exterior_realism_kit.py"
     },
@@ -10234,11 +12855,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        4.1,
-        4.0,
-        0.78
+        4.165,
+        4.009,
+        0.794
       ],
-      "triangleCount": 1086,
+      "triangleCount": 17066,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_ENV_ClinicFacadeBay_Glazed.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_campus_v2_arch.py"
     },
@@ -10312,11 +12933,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        4.037,
+        4.035,
         4.0,
-        1.597
+        1.703
       ],
-      "triangleCount": 1338,
+      "triangleCount": 23471,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_ENV_WardBalconyBay_Glazed.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_campus_v2_arch.py"
     },
@@ -10352,10 +12973,10 @@
       "notes": "",
       "measuredSizeMeters": [
         13.38,
-        6.26,
+        6.28,
         6.79
       ],
-      "triangleCount": 8226,
+      "triangleCount": 19970,
       "sourceBlend": "ArtSource/Blender/CTCC_ENV_AmbulanceCanopy.blend",
       "generatorScript": "tools/blender_assets/build_campus_kit.py"
     },
@@ -10585,11 +13206,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        4.07,
-        2.308,
-        0.46
+        4.28,
+        2.54,
+        0.48
       ],
-      "triangleCount": 11768,
+      "triangleCount": 14442,
       "sourceBlend": "ArtSource/Blender/LOC01/CTCC_ENV_CourtyardFenceBay.blend",
       "generatorScript": "tools/blender_assets/build_m2_architecture.py"
     },
@@ -10625,10 +13246,10 @@
       "notes": "",
       "measuredSizeMeters": [
         8.06,
-        1.87,
-        8.74
+        1.885,
+        8.77
       ],
-      "triangleCount": 2792,
+      "triangleCount": 12232,
       "sourceBlend": "ArtSource/Blender/CTCC_ENV_CorrugatedRoofModule.blend",
       "generatorScript": "tools/blender_assets/build_campus_kit.py"
     },
@@ -10663,11 +13284,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        5.397,
+        5.596,
         17.5,
-        5.578
+        5.576
       ],
-      "triangleCount": 1724,
+      "triangleCount": 6262,
       "sourceBlend": "ArtSource/Blender/CTCC_ENV_WaterTowerAndRoofKit.blend",
       "generatorScript": "tools/blender_assets/build_campus_kit.py"
     },
@@ -10702,11 +13323,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        7.805,
-        5.4,
-        4.45
+        7.83,
+        5.42,
+        4.665
       ],
-      "triangleCount": 2242,
+      "triangleCount": 7452,
       "sourceBlend": "ArtSource/Blender/CTCC_ENV_RooftopTankCluster.blend",
       "generatorScript": "tools/blender_assets/build_campus_kit.py"
     },
@@ -10745,7 +13366,7 @@
         16.07,
         3.6
       ],
-      "triangleCount": 8160,
+      "triangleCount": 8504,
       "sourceBlend": "ArtSource/Blender/HALL_STAFF/CTCC_HALL_CorridorBeams.blend",
       "generatorScript": "tools/blender_assets/hall_staff/build_all.py"
     },
@@ -10823,7 +13444,7 @@
         16.04,
         3.6
       ],
-      "triangleCount": 12528,
+      "triangleCount": 13560,
       "sourceBlend": "ArtSource/Blender/HALL_STAFF/CTCC_STAFF_CorridorArch.blend",
       "generatorScript": "tools/blender_assets/hall_staff/build_all.py"
     },
@@ -11014,11 +13635,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.099,
-        0.275,
-        3.805
+        0.096,
+        0.24,
+        3.812
       ],
-      "triangleCount": 3580,
+      "triangleCount": 4302,
       "sourceBlend": "ArtSource/Blender/HALL_STAFF/CTCC_ENV_HandrailBay.blend",
       "generatorScript": "tools/blender_assets/build_architecture.py"
     },
@@ -11209,11 +13830,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        1.294,
-        2.337,
-        1.255
+        1.498,
+        2.344,
+        1.264
       ],
-      "triangleCount": 4996,
+      "triangleCount": 8036,
       "sourceBlend": "ArtSource/Blender/HALL_STAFF/CTCC_ENV_StaffCrossDoorFrame.blend",
       "generatorScript": "tools/blender_assets/hall_staff/build_hall_doors_mep.py"
     },
@@ -11248,11 +13869,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.955,
+        0.96,
         2.216,
         0.266
       ],
-      "triangleCount": 4826,
+      "triangleCount": 7050,
       "sourceBlend": "ArtSource/Blender/HALL_STAFF/CTCC_ENV_StaffCrossDoor.blend",
       "generatorScript": "tools/blender_assets/build_ch01r_props.py"
     },
@@ -11288,10 +13909,10 @@
       "notes": "",
       "measuredSizeMeters": [
         1.64,
-        0.322,
-        2.315
+        2.315,
+        0.322
       ],
-      "triangleCount": 2268,
+      "triangleCount": 6900,
       "sourceBlend": "ArtSource/Blender/HALL_STAFF/CTCC_ENV_EmergencyDoorFrame.blend",
       "generatorScript": "tools/blender_assets/hall_staff/build_all.py"
     },
@@ -11326,11 +13947,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.712,
+        0.713,
         2.18,
         0.187
       ],
-      "triangleCount": 2596,
+      "triangleCount": 9748,
       "sourceBlend": "ArtSource/Blender/HALL_STAFF/CTCC_ENV_EmergencySwingDoorLeaf.blend",
       "generatorScript": "tools/blender_assets/hall_staff/build_all.py"
     },
@@ -11445,9 +14066,9 @@
       "measuredSizeMeters": [
         2.6,
         2.64,
-        0.51
+        0.55
       ],
-      "triangleCount": 11498,
+      "triangleCount": 23554,
       "sourceBlend": "ArtSource/Blender/CTCC_ENV_B1SealedDoorE05b.blend",
       "generatorScript": "tools/blender_assets/build_campus_kit.py"
     },
@@ -11560,11 +14181,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        2.76,
-        2.482,
-        0.222
+        2.77,
+        2.483,
+        0.241
       ],
-      "triangleCount": 7022,
+      "triangleCount": 48728,
       "sourceBlend": "ArtSource/Blender/WorldRealism/CTCC_LOC04_ServiceDoor.blend",
       "generatorScript": "tools/blender_assets/world_realism/build_interior_realism_kit.py"
     },
@@ -11756,10 +14377,10 @@
       "notes": "",
       "measuredSizeMeters": [
         1.18,
-        0.232,
-        0.02
+        0.234,
+        0.019
       ],
-      "triangleCount": 1064,
+      "triangleCount": 2240,
       "sourceBlend": "ArtSource/Blender/LOC01/CTCC_ENV_CH01DoorSill.blend",
       "generatorScript": "tools/blender_assets/build_ch01_threshold.py"
     },
@@ -11833,11 +14454,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.357,
-        2.681,
-        0.294
+        0.436,
+        2.7,
+        0.364
       ],
-      "triangleCount": 1155,
+      "triangleCount": 6793,
       "sourceBlend": "ArtSource/Blender/CTCC_ENV_CH01CanopyDrain.blend",
       "generatorScript": "tools/blender_assets/build_ch01_art.py"
     },
@@ -11872,11 +14493,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        2.14,
-        1.41,
-        0.497
+        1.979,
+        1.162,
+        0.698
       ],
-      "triangleCount": 1787,
+      "triangleCount": 7158,
       "sourceBlend": "ArtSource/Blender/WorldRealism/CTCC_ENV_StairwellBarrier.blend",
       "generatorScript": "tools/blender_assets/build_m2_architecture.py"
     },
@@ -12073,7 +14694,7 @@
         2.685,
         1.095
       ],
-      "triangleCount": 2636,
+      "triangleCount": 4368,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_HospitalArchKit.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_arch_upgrade_kit.py"
     },
@@ -12108,11 +14729,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        3.44,
+        3.5,
         5.85,
-        3.86
+        3.89
       ],
-      "triangleCount": 2872,
+      "triangleCount": 4824,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_HospitalArchKit.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_arch_upgrade_kit.py"
     },
@@ -12146,11 +14767,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.3,
-        3.987,
-        0.26
+        0.405,
+        4.146,
+        0.35
       ],
-      "triangleCount": 704,
+      "triangleCount": 5508,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_HospitalArchKit.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_arch_upgrade_kit.py"
     },
@@ -12185,11 +14806,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        3.206,
-        0.163,
-        0.123
+        3.248,
+        0.177,
+        0.126
       ],
-      "triangleCount": 608,
+      "triangleCount": 3424,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_HospitalArchKit.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_arch_upgrade_kit.py"
     },
@@ -12261,11 +14882,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.4,
-        0.954,
-        1.85
+        0.46,
+        0.958,
+        1.91
       ],
-      "triangleCount": 324,
+      "triangleCount": 2536,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_HospitalArchKit.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_arch_upgrade_kit.py"
     },
@@ -12302,9 +14923,9 @@
       "measuredSizeMeters": [
         0.58,
         0.44,
-        0.353
+        0.39
       ],
-      "triangleCount": 432,
+      "triangleCount": 2420,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_HospitalArchKit.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_arch_upgrade_kit.py"
     },
@@ -13365,12 +15986,28 @@
       "generatorScript": "tools/blender_assets/build_fp_hand_signing.py"
     },
     {
+      "sourceFbx": "CTCC_CHR_MinhHand_Left_FP",
+      "classification": "CharacterRig",
+      "note": "Bàn tay trái góc nhìn thứ nhất của Minh (tương tác vật thể · DEC-HANDS-01)",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_CHR_MinhHand_Left_FP.fbx",
+      "sourceBlend": "ArtSource/Blender/CTCC_CHR_MinhHand_Left_FP.blend",
+      "generatorScript": "tools/blender_assets/build_fp_hand_signing.py"
+    },
+    {
       "sourceFbx": "CTCC_VFX_B08Echo",
       "classification": "StoryVFX",
       "note": "Ấn tích nhận thức B08 độc quyền cuối CH01",
       "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_VFX_B08Echo.fbx",
       "sourceBlend": "ArtSource/Blender/CTCC_VFX_B08Echo.blend",
       "generatorScript": "tools/blender_assets/build_ch01_p3_echo.py"
+    },
+    {
+      "sourceFbx": "CTCC_ARCH_AAADetails",
+      "classification": "ArchitecturalTrim",
+      "note": "Bộ chi tiết kiến trúc AAA (phào chỉ, gờ bảo vệ góc, nắp hộp kỹ thuật — HospitalAuthoring.AAAArchitecture.cs)",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_ARCH_AAADetails.fbx",
+      "sourceBlend": "ArtSource/Blender/AAA_ARCH/CTCC_ARCH_AAADetails.blend",
+      "generatorScript": "tools/blender_assets/build_vegetation.py"
     },
     {
       "sourceFbx": "CTCC_PROP_ClipboardF101",
@@ -13571,6 +16208,14 @@
       "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_LOC02_DeskDrawer.fbx",
       "sourceBlend": "ArtSource/Blender/LOC02/CTCC_LOC02_DeskDrawer.blend",
       "generatorScript": "tools/blender_assets/loc02/build_workstation.py"
+    },
+    {
+      "sourceFbx": "CTCC_LOC02_S1DoorWorking",
+      "classification": "StoryExclusive",
+      "note": "Cửa S1 vận hành LOC02 có cánh bắc khép sau Lan (cutscene AN01 · DEC-V48-AN01-AAA-01)",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_LOC02_S1DoorWorking.fbx",
+      "sourceBlend": "ArtSource/Blender/CTCC_LOC02_S1DoorWorking.blend",
+      "generatorScript": "tools/blender_assets/build_an01_s1door_working.py"
     },
     {
       "sourceFbx": "CTCC_LOC02_SpareBattery",

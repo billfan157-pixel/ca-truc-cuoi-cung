@@ -37,11 +37,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        1.226,
-        1.56,
-        0.693
+        1.25,
+        1.727,
+        0.713
       ],
-      "triangleCount": 686,
+      "triangleCount": 7434,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_ClinicalProps.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
     },

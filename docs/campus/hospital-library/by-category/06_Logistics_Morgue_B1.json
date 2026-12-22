@@ -6,7 +6,7 @@
     "enName": "Logistics Plant, Kitchen, Laundry & Morgue",
     "itemCount": 19,
     "subFamilyCount": 4,
-    "totalTriangles": 75425,
+    "totalTriangles": 111300,
     "unityPrefabDir": "Assets/CTCC/Art/Library/06_Logistics_Morgue_B1",
     "subFamilies": [
       {
@@ -15,7 +15,7 @@
         "viName": "Lò hơi, Máy phát & Xưởng kỹ thuật",
         "enName": "Boiler, 150kVA Generator & Workshop",
         "itemCount": 4,
-        "totalTriangles": 10284,
+        "totalTriangles": 14872,
         "unityPrefabDir": "Assets/CTCC/Art/Library/06_Logistics_Morgue_B1/06A_Power_Boiler_And_Workshop"
       },
       {
@@ -24,7 +24,7 @@
         "viName": "Bếp ăn, Nhà giặt & Kho vật tư",
         "enName": "Central Kitchen, Laundry & Stores",
         "itemCount": 8,
-        "totalTriangles": 25704,
+        "totalTriangles": 31196,
         "unityPrefabDir": "Assets/CTCC/Art/Library/06_Logistics_Morgue_B1/06B_Kitchen_Laundry_And_Stores"
       },
       {
@@ -33,7 +33,7 @@
         "viName": "Nhà đại thể & Khám nghiệm B1",
         "enName": "Basement Morgue & Autopsy Station",
         "itemCount": 5,
-        "totalTriangles": 20766,
+        "totalTriangles": 41564,
         "unityPrefabDir": "Assets/CTCC/Art/Library/06_Logistics_Morgue_B1/06C_Morgue_And_Autopsy"
       },
       {
@@ -42,7 +42,7 @@
         "viName": "Xe lăn & Xe vận chuyển nội bộ",
         "enName": "Wheelchairs & Internal Trolleys",
         "itemCount": 2,
-        "totalTriangles": 18671,
+        "totalTriangles": 23668,
         "unityPrefabDir": "Assets/CTCC/Art/Library/06_Logistics_Morgue_B1/06D_Internal_Transport"
       }
     ]
@@ -159,9 +159,9 @@
       "measuredSizeMeters": [
         1.3,
         2.25,
-        1.267
+        1.362
       ],
-      "triangleCount": 898,
+      "triangleCount": 4742,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_PROP_LogisticsMachinery.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_campus_v2_equipment.py"
     },
@@ -278,7 +278,7 @@
         1.668,
         0.548
       ],
-      "triangleCount": 1688,
+      "triangleCount": 3336,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_BasementService.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
     },
@@ -474,11 +474,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        1.403,
-        0.882,
-        1.131
+        1.43,
+        1.354,
+        1.098
       ],
-      "triangleCount": 984,
+      "triangleCount": 5572,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_BasementService.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
     },
@@ -513,11 +513,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Bắt buộc theo QĐ 1895/1997/QĐ-BYT cho thi thể lưu quá 24 giờ.",
       "measuredSizeMeters": [
-        2.6,
+        2.658,
         2.25,
-        2.265
+        2.285
       ],
-      "triangleCount": 9056,
+      "triangleCount": 28206,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_PROP_MorgueColdBank.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_campus_v2_equipment.py"
     },
@@ -595,7 +595,7 @@
         0.876,
         1.98
       ],
-      "triangleCount": 2064,
+      "triangleCount": 3712,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_BasementService.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
     },
@@ -753,9 +753,9 @@
       "measuredSizeMeters": [
         0.672,
         0.92,
-        1.043
+        1.04
       ],
-      "triangleCount": 8159,
+      "triangleCount": 13156,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_PROP_HospitalWheelchair.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_campus_v2_equipment.py"
     },

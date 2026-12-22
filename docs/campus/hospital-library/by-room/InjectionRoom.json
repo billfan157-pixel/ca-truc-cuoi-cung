@@ -1,6 +1,6 @@
 {
   "roomType": "InjectionRoom",
-  "itemCount": 8,
+  "itemCount": 28,
   "presetCount": 1,
   "recommendedPresets": [
     {
@@ -171,10 +171,10 @@
       "notes": "Trang bị tiêu chuẩn phòng tiêm – truyền – thay băng nội trú (TCVN 4470:2012).",
       "measuredSizeMeters": [
         0.77,
-        0.931,
+        0.935,
         0.675
       ],
-      "triangleCount": 1044,
+      "triangleCount": 2512,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockClinical.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
     },
@@ -211,11 +211,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Ghế đôn mặt inox tròn 4 chân có vòng kê chân đặc trưng phòng khám và phòng tiêm Việt Nam.",
       "measuredSizeMeters": [
-        0.334,
-        0.512,
-        0.336
+        0.344,
+        0.522,
+        0.344
       ],
-      "triangleCount": 788,
+      "triangleCount": 3616,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005ClinicalOffice.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
     },
@@ -262,6 +262,806 @@
       "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
     },
     {
+      "libId": "LIB-CLIN-037",
+      "categoryCode": "LIB-CLIN",
+      "categoryFolder": "02_Clinical_Equipment",
+      "subFamilyCode": "02D",
+      "subFamilyFolder": "02D_Treatment_And_Sterilization",
+      "subFamilyViName": "Tiêm truyền, Thủ thuật & Tiệt khuẩn",
+      "subFamilyEnName": "Injection, Procedures & Sterilization",
+      "viName": "Khay thuốc · B",
+      "enName": "Tray B",
+      "era": "2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingClinical",
+      "subPart": "Tray_B",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingClinical.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/02_Clinical_Equipment/02D_Treatment_And_Sterilization/LIB-CLIN-037_Tray_B.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-CLIN-037.png",
+      "mountType": "Tabletop",
+      "defaultLayer": "ReportBOnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward",
+        "InjectionRoom"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.335,
+        0.06,
+        0.206
+      ],
+      "triangleCount": 3684,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingClinical.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-CLIN-038",
+      "categoryCode": "LIB-CLIN",
+      "categoryFolder": "02_Clinical_Equipment",
+      "subFamilyCode": "02D",
+      "subFamilyFolder": "02D_Treatment_And_Sterilization",
+      "subFamilyViName": "Tiêm truyền, Thủ thuật & Tiệt khuẩn",
+      "subFamilyEnName": "Injection, Procedures & Sterilization",
+      "viName": "Khay thuốc · R",
+      "enName": "Tray R",
+      "era": "2012",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingClinical",
+      "subPart": "Tray_R",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingClinical.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/02_Clinical_Equipment/02D_Treatment_And_Sterilization/LIB-CLIN-038_Tray_R.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-CLIN-038.png",
+      "mountType": "Tabletop",
+      "defaultLayer": "RealROnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward",
+        "InjectionRoom"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.335,
+        0.038,
+        0.206
+      ],
+      "triangleCount": 4068,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingClinical.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-CLIN-039",
+      "categoryCode": "LIB-CLIN",
+      "categoryFolder": "02_Clinical_Equipment",
+      "subFamilyCode": "02D",
+      "subFamilyFolder": "02D_Treatment_And_Sterilization",
+      "subFamilyViName": "Tiêm truyền, Thủ thuật & Tiệt khuẩn",
+      "subFamilyEnName": "Injection, Procedures & Sterilization",
+      "viName": "Vỉ thuốc · B",
+      "enName": "Blister B",
+      "era": "2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingClinical",
+      "subPart": "Blister_B",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingClinical.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/02_Clinical_Equipment/02D_Treatment_And_Sterilization/LIB-CLIN-039_Blister_B.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-CLIN-039.png",
+      "mountType": "Tabletop",
+      "defaultLayer": "ReportBOnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward",
+        "InjectionRoom"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.148,
+        0.013,
+        0.117
+      ],
+      "triangleCount": 4216,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingClinical.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-CLIN-040",
+      "categoryCode": "LIB-CLIN",
+      "categoryFolder": "02_Clinical_Equipment",
+      "subFamilyCode": "02D",
+      "subFamilyFolder": "02D_Treatment_And_Sterilization",
+      "subFamilyViName": "Tiêm truyền, Thủ thuật & Tiệt khuẩn",
+      "subFamilyEnName": "Injection, Procedures & Sterilization",
+      "viName": "Vỉ thuốc · R",
+      "enName": "Blister R",
+      "era": "2012",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingClinical",
+      "subPart": "Blister_R",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingClinical.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/02_Clinical_Equipment/02D_Treatment_And_Sterilization/LIB-CLIN-040_Blister_R.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-CLIN-040.png",
+      "mountType": "Tabletop",
+      "defaultLayer": "RealROnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward",
+        "InjectionRoom"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.148,
+        0.011,
+        0.117
+      ],
+      "triangleCount": 3488,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingClinical.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-CLIN-041",
+      "categoryCode": "LIB-CLIN",
+      "categoryFolder": "02_Clinical_Equipment",
+      "subFamilyCode": "02D",
+      "subFamilyFolder": "02D_Treatment_And_Sterilization",
+      "subFamilyViName": "Tiêm truyền, Thủ thuật & Tiệt khuẩn",
+      "subFamilyEnName": "Injection, Procedures & Sterilization",
+      "viName": "Khay quả đậu · B",
+      "enName": "Kidney B",
+      "era": "2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingClinical",
+      "subPart": "Kidney_B",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingClinical.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/02_Clinical_Equipment/02D_Treatment_And_Sterilization/LIB-CLIN-041_Kidney_B.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-CLIN-041.png",
+      "mountType": "Tabletop",
+      "defaultLayer": "ReportBOnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward",
+        "InjectionRoom"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.239,
+        0.056,
+        0.183
+      ],
+      "triangleCount": 2876,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingClinical.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-CLIN-042",
+      "categoryCode": "LIB-CLIN",
+      "categoryFolder": "02_Clinical_Equipment",
+      "subFamilyCode": "02D",
+      "subFamilyFolder": "02D_Treatment_And_Sterilization",
+      "subFamilyViName": "Tiêm truyền, Thủ thuật & Tiệt khuẩn",
+      "subFamilyEnName": "Injection, Procedures & Sterilization",
+      "viName": "Khay quả đậu · R",
+      "enName": "Kidney R",
+      "era": "2012",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingClinical",
+      "subPart": "Kidney_R",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingClinical.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/02_Clinical_Equipment/02D_Treatment_And_Sterilization/LIB-CLIN-042_Kidney_R.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-CLIN-042.png",
+      "mountType": "Tabletop",
+      "defaultLayer": "RealROnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward",
+        "InjectionRoom"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.239,
+        0.038,
+        0.183
+      ],
+      "triangleCount": 3260,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingClinical.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-CLIN-043",
+      "categoryCode": "LIB-CLIN",
+      "categoryFolder": "02_Clinical_Equipment",
+      "subFamilyCode": "02D",
+      "subFamilyFolder": "02D_Treatment_And_Sterilization",
+      "subFamilyViName": "Tiêm truyền, Thủ thuật & Tiệt khuẩn",
+      "subFamilyEnName": "Injection, Procedures & Sterilization",
+      "viName": "Chai dịch · B",
+      "enName": "Bottle B",
+      "era": "2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingClinical",
+      "subPart": "Bottle_B",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingClinical.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/02_Clinical_Equipment/02D_Treatment_And_Sterilization/LIB-CLIN-043_Bottle_B.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-CLIN-043.png",
+      "mountType": "Tabletop",
+      "defaultLayer": "ReportBOnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward",
+        "InjectionRoom"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.107,
+        0.236,
+        0.097
+      ],
+      "triangleCount": 3612,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingClinical.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-CLIN-044",
+      "categoryCode": "LIB-CLIN",
+      "categoryFolder": "02_Clinical_Equipment",
+      "subFamilyCode": "02D",
+      "subFamilyFolder": "02D_Treatment_And_Sterilization",
+      "subFamilyViName": "Tiêm truyền, Thủ thuật & Tiệt khuẩn",
+      "subFamilyEnName": "Injection, Procedures & Sterilization",
+      "viName": "Chai dịch · R",
+      "enName": "Bottle R",
+      "era": "2012",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingClinical",
+      "subPart": "Bottle_R",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingClinical.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/02_Clinical_Equipment/02D_Treatment_And_Sterilization/LIB-CLIN-044_Bottle_R.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-CLIN-044.png",
+      "mountType": "Tabletop",
+      "defaultLayer": "RealROnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward",
+        "InjectionRoom"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.107,
+        0.247,
+        0.095
+      ],
+      "triangleCount": 4072,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingClinical.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-CLIN-045",
+      "categoryCode": "LIB-CLIN",
+      "categoryFolder": "02_Clinical_Equipment",
+      "subFamilyCode": "02D",
+      "subFamilyFolder": "02D_Treatment_And_Sterilization",
+      "subFamilyViName": "Tiêm truyền, Thủ thuật & Tiệt khuẩn",
+      "subFamilyEnName": "Injection, Procedures & Sterilization",
+      "viName": "Dây truyền thả · B",
+      "enName": "Line1 B",
+      "era": "2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingClinical",
+      "subPart": "Line1_B",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingClinical.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/02_Clinical_Equipment/02D_Treatment_And_Sterilization/LIB-CLIN-045_Line1_B.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-CLIN-045.png",
+      "mountType": "Wall",
+      "defaultLayer": "ReportBOnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward",
+        "InjectionRoom"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.233,
+        1.049,
+        0.114
+      ],
+      "triangleCount": 3280,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingClinical.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-CLIN-046",
+      "categoryCode": "LIB-CLIN",
+      "categoryFolder": "02_Clinical_Equipment",
+      "subFamilyCode": "02D",
+      "subFamilyFolder": "02D_Treatment_And_Sterilization",
+      "subFamilyViName": "Tiêm truyền, Thủ thuật & Tiệt khuẩn",
+      "subFamilyEnName": "Injection, Procedures & Sterilization",
+      "viName": "Dây truyền thả · R",
+      "enName": "Line1 R",
+      "era": "2012",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingClinical",
+      "subPart": "Line1_R",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingClinical.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/02_Clinical_Equipment/02D_Treatment_And_Sterilization/LIB-CLIN-046_Line1_R.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-CLIN-046.png",
+      "mountType": "Wall",
+      "defaultLayer": "RealROnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward",
+        "InjectionRoom"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.24,
+        1.049,
+        0.114
+      ],
+      "triangleCount": 3280,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingClinical.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-CLIN-047",
+      "categoryCode": "LIB-CLIN",
+      "categoryFolder": "02_Clinical_Equipment",
+      "subFamilyCode": "02D",
+      "subFamilyFolder": "02D_Treatment_And_Sterilization",
+      "subFamilyViName": "Tiêm truyền, Thủ thuật & Tiệt khuẩn",
+      "subFamilyEnName": "Injection, Procedures & Sterilization",
+      "viName": "Dây truyền vòng · B",
+      "enName": "Line2 B",
+      "era": "2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingClinical",
+      "subPart": "Line2_B",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingClinical.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/02_Clinical_Equipment/02D_Treatment_And_Sterilization/LIB-CLIN-047_Line2_B.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-CLIN-047.png",
+      "mountType": "Wall",
+      "defaultLayer": "ReportBOnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward",
+        "InjectionRoom"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.233,
+        1.05,
+        0.127
+      ],
+      "triangleCount": 3280,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingClinical.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-CLIN-048",
+      "categoryCode": "LIB-CLIN",
+      "categoryFolder": "02_Clinical_Equipment",
+      "subFamilyCode": "02D",
+      "subFamilyFolder": "02D_Treatment_And_Sterilization",
+      "subFamilyViName": "Tiêm truyền, Thủ thuật & Tiệt khuẩn",
+      "subFamilyEnName": "Injection, Procedures & Sterilization",
+      "viName": "Dây truyền vòng · R",
+      "enName": "Line2 R",
+      "era": "2012",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingClinical",
+      "subPart": "Line2_R",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingClinical.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/02_Clinical_Equipment/02D_Treatment_And_Sterilization/LIB-CLIN-048_Line2_R.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-CLIN-048.png",
+      "mountType": "Wall",
+      "defaultLayer": "RealROnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward",
+        "InjectionRoom"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.244,
+        1.05,
+        0.127
+      ],
+      "triangleCount": 3280,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingClinical.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-CLIN-049",
+      "categoryCode": "LIB-CLIN",
+      "categoryFolder": "02_Clinical_Equipment",
+      "subFamilyCode": "02D",
+      "subFamilyFolder": "02D_Treatment_And_Sterilization",
+      "subFamilyViName": "Tiêm truyền, Thủ thuật & Tiệt khuẩn",
+      "subFamilyEnName": "Injection, Procedures & Sterilization",
+      "viName": "Dây truyền rối · B",
+      "enName": "Line3 B",
+      "era": "2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingClinical",
+      "subPart": "Line3_B",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingClinical.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/02_Clinical_Equipment/02D_Treatment_And_Sterilization/LIB-CLIN-049_Line3_B.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-CLIN-049.png",
+      "mountType": "Wall",
+      "defaultLayer": "ReportBOnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward",
+        "InjectionRoom"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.233,
+        1.05,
+        0.139
+      ],
+      "triangleCount": 3280,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingClinical.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-CLIN-050",
+      "categoryCode": "LIB-CLIN",
+      "categoryFolder": "02_Clinical_Equipment",
+      "subFamilyCode": "02D",
+      "subFamilyFolder": "02D_Treatment_And_Sterilization",
+      "subFamilyViName": "Tiêm truyền, Thủ thuật & Tiệt khuẩn",
+      "subFamilyEnName": "Injection, Procedures & Sterilization",
+      "viName": "Dây truyền rối · R",
+      "enName": "Line3 R",
+      "era": "2012",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingClinical",
+      "subPart": "Line3_R",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingClinical.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/02_Clinical_Equipment/02D_Treatment_And_Sterilization/LIB-CLIN-050_Line3_R.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-CLIN-050.png",
+      "mountType": "Wall",
+      "defaultLayer": "RealROnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward",
+        "InjectionRoom"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.249,
+        1.05,
+        0.139
+      ],
+      "triangleCount": 3280,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingClinical.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-CLIN-051",
+      "categoryCode": "LIB-CLIN",
+      "categoryFolder": "02_Clinical_Equipment",
+      "subFamilyCode": "02D",
+      "subFamilyFolder": "02D_Treatment_And_Sterilization",
+      "subFamilyViName": "Tiêm truyền, Thủ thuật & Tiệt khuẩn",
+      "subFamilyEnName": "Injection, Procedures & Sterilization",
+      "viName": "Băng gạc · B",
+      "enName": "Gauze B",
+      "era": "2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingClinical",
+      "subPart": "Gauze_B",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingClinical.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/02_Clinical_Equipment/02D_Treatment_And_Sterilization/LIB-CLIN-051_Gauze_B.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-CLIN-051.png",
+      "mountType": "Tabletop",
+      "defaultLayer": "ReportBOnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward",
+        "InjectionRoom"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.214,
+        0.062,
+        0.111
+      ],
+      "triangleCount": 2568,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingClinical.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-CLIN-052",
+      "categoryCode": "LIB-CLIN",
+      "categoryFolder": "02_Clinical_Equipment",
+      "subFamilyCode": "02D",
+      "subFamilyFolder": "02D_Treatment_And_Sterilization",
+      "subFamilyViName": "Tiêm truyền, Thủ thuật & Tiệt khuẩn",
+      "subFamilyEnName": "Injection, Procedures & Sterilization",
+      "viName": "Băng gạc · R",
+      "enName": "Gauze R",
+      "era": "2012",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingClinical",
+      "subPart": "Gauze_R",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingClinical.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/02_Clinical_Equipment/02D_Treatment_And_Sterilization/LIB-CLIN-052_Gauze_R.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-CLIN-052.png",
+      "mountType": "Tabletop",
+      "defaultLayer": "RealROnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward",
+        "InjectionRoom"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.214,
+        0.062,
+        0.111
+      ],
+      "triangleCount": 2568,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingClinical.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-CLIN-053",
+      "categoryCode": "LIB-CLIN",
+      "categoryFolder": "02_Clinical_Equipment",
+      "subFamilyCode": "02D",
+      "subFamilyFolder": "02D_Treatment_And_Sterilization",
+      "subFamilyViName": "Tiêm truyền, Thủ thuật & Tiệt khuẩn",
+      "subFamilyEnName": "Injection, Procedures & Sterilization",
+      "viName": "Bô dẹt inox · B",
+      "enName": "Bedpan B",
+      "era": "2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingClinical",
+      "subPart": "Bedpan_B",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingClinical.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/02_Clinical_Equipment/02D_Treatment_And_Sterilization/LIB-CLIN-053_Bedpan_B.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-CLIN-053.png",
+      "mountType": "Floor",
+      "defaultLayer": "ReportBOnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward",
+        "InjectionRoom"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.365,
+        0.091,
+        0.259
+      ],
+      "triangleCount": 2936,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingClinical.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-CLIN-054",
+      "categoryCode": "LIB-CLIN",
+      "categoryFolder": "02_Clinical_Equipment",
+      "subFamilyCode": "02D",
+      "subFamilyFolder": "02D_Treatment_And_Sterilization",
+      "subFamilyViName": "Tiêm truyền, Thủ thuật & Tiệt khuẩn",
+      "subFamilyEnName": "Injection, Procedures & Sterilization",
+      "viName": "Bô dẹt inox · R",
+      "enName": "Bedpan R",
+      "era": "2012",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingClinical",
+      "subPart": "Bedpan_R",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingClinical.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/02_Clinical_Equipment/02D_Treatment_And_Sterilization/LIB-CLIN-054_Bedpan_R.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-CLIN-054.png",
+      "mountType": "Floor",
+      "defaultLayer": "RealROnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward",
+        "InjectionRoom"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.365,
+        0.091,
+        0.259
+      ],
+      "triangleCount": 3320,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingClinical.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-CLIN-055",
+      "categoryCode": "LIB-CLIN",
+      "categoryFolder": "02_Clinical_Equipment",
+      "subFamilyCode": "02D",
+      "subFamilyFolder": "02D_Treatment_And_Sterilization",
+      "subFamilyViName": "Tiêm truyền, Thủ thuật & Tiệt khuẩn",
+      "subFamilyEnName": "Injection, Procedures & Sterilization",
+      "viName": "Bô vịt · B",
+      "enName": "Urinal B",
+      "era": "2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingClinical",
+      "subPart": "Urinal_B",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingClinical.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/02_Clinical_Equipment/02D_Treatment_And_Sterilization/LIB-CLIN-055_Urinal_B.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-CLIN-055.png",
+      "mountType": "Floor",
+      "defaultLayer": "ReportBOnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward",
+        "InjectionRoom"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.292,
+        0.179,
+        0.134
+      ],
+      "triangleCount": 2580,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingClinical.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-CLIN-056",
+      "categoryCode": "LIB-CLIN",
+      "categoryFolder": "02_Clinical_Equipment",
+      "subFamilyCode": "02D",
+      "subFamilyFolder": "02D_Treatment_And_Sterilization",
+      "subFamilyViName": "Tiêm truyền, Thủ thuật & Tiệt khuẩn",
+      "subFamilyEnName": "Injection, Procedures & Sterilization",
+      "viName": "Bô vịt · R",
+      "enName": "Urinal R",
+      "era": "2012",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingClinical",
+      "subPart": "Urinal_R",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingClinical.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/02_Clinical_Equipment/02D_Treatment_And_Sterilization/LIB-CLIN-056_Urinal_R.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-CLIN-056.png",
+      "mountType": "Floor",
+      "defaultLayer": "RealROnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Ward",
+        "InjectionRoom"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.292,
+        0.179,
+        0.134
+      ],
+      "triangleCount": 2580,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingClinical.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
       "libId": "LIB-HYGN-018",
       "categoryCode": "LIB-HYGN",
       "categoryFolder": "03_Hygiene_Sanitation",
@@ -296,11 +1096,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Gắn trước cửa buồng bệnh và trong phòng thủ thuật theo chuẩn kiểm soát nhiễm khuẩn BYT.",
       "measuredSizeMeters": [
-        0.5,
-        0.38,
-        0.155
+        0.512,
+        0.392,
+        0.167
       ],
-      "triangleCount": 654,
+      "triangleCount": 1986,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockInfra.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
     },
@@ -339,11 +1139,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Kiểm soát mùi & thông gió áp lực âm bắt buộc ở khu bẩn/WC theo TCVN 4470:2012.",
       "measuredSizeMeters": [
-        0.36,
-        0.36,
-        0.105
+        0.392,
+        0.49,
+        0.127
       ],
-      "triangleCount": 916,
+      "triangleCount": 1500,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockInfra.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
     },
@@ -380,11 +1180,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Đúng giai đoạn lịch sử 2005–2012 (TT 08/1999/TT-BYT), bắt buộc treo trong phòng tiêm/thủ thuật.",
       "measuredSizeMeters": [
-        0.508,
-        0.668,
-        0.028
+        0.54,
+        0.7,
+        0.053
       ],
-      "triangleCount": 218,
+      "triangleCount": 2106,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockInfra.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
     },
@@ -421,11 +1221,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "3 khung áp phích xanh dương đặc trưng: Phòng Sốt xuất huyết, Tiêm chủng mở rộng 7 bệnh, Giờ thăm & Cấm hút thuốc.",
       "measuredSizeMeters": [
-        1.9,
-        0.78,
-        0.034
+        1.96,
+        0.792,
+        0.047
       ],
-      "triangleCount": 330,
+      "triangleCount": 2322,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005ArchSignage.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
     }

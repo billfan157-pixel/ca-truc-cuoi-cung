@@ -123,11 +123,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Gắn cao 2,94–3,22 m trên tường đặc.",
       "measuredSizeMeters": [
-        1.032,
-        0.442,
+        1.048,
+        0.481,
         0.243
       ],
-      "triangleCount": 1064,
+      "triangleCount": 3156,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_ArchMEP.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
     },
@@ -163,11 +163,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.69,
-        0.53,
-        0.028
+        0.718,
+        0.558,
+        0.048
       ],
-      "triangleCount": 218,
+      "triangleCount": 2054,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_ArchMEP.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
     },
@@ -249,11 +249,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Chuẩn lịch dương–âm xác thực: Thứ Sáu 18/11/2005 = 17/10 năm Ất Dậu (khớp canon ca trực B).",
       "measuredSizeMeters": [
-        0.31,
-        0.5,
-        0.044
+        0.322,
+        0.552,
+        0.059
       ],
-      "triangleCount": 218,
+      "triangleCount": 2402,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005ClinicalOffice.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
     },
@@ -449,11 +449,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.66,
+        0.655,
         0.96,
-        0.662
+        0.67
       ],
-      "triangleCount": 448,
+      "triangleCount": 4404,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_PROP_AdminOfficeSet.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_campus_v2_equipment.py"
     },
@@ -534,7 +534,7 @@
         1.142,
         0.809
       ],
-      "triangleCount": 2052,
+      "triangleCount": 4488,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_WardLife.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
     },

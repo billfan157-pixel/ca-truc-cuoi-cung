@@ -1,31 +1,31 @@
 {
   "schemaVersion": "2.0",
   "ssotLabel": "Core v3.6.2 · Campus V2.0 Sync (DEC-WORLD-02)",
-  "coreSha256SumsDigest": "2b00553b62158c31d112576bc0e985c554ff58ec7c3290e555d568b0d21a37ec",
+  "coreSha256SumsDigest": "fc6cc8e0db0484c93262eda614c9a179b18cbec5620dba3e0e9b850dddc39f50",
   "coreFiles": {
     "01_Game_Design_Document.docx": "4c6fe5cabff481cb16e877706dd244311a367af399eed46eb0cc604f8805db42",
-    "02_Narrative_Bible.docx": "8e79ca7bcf3735d5bd222a6e0c10bb0eef07e0f2516b6940b145bf9e214c979d",
-    "03_World_Architecture_Bible.docx": "058e3c746b1b62f0060e9faa8ff8cd95a5f76e03a0121eda8b9209d3192168ba",
-    "04_Level_Chapter_Design.docx": "62d53aaa42cfb18da7e9319efedb56968909e74bfa6a9ca74720ba36ff93b2ee",
-    "05_Art_Audio_Bible.docx": "a809ab2374143aee05dda606d0893a385bb5f7cea338e0596ae1a6f6d8140612",
-    "06_Technical_Design_Document.docx": "b3bd3186f1796cf1b3c8acf0ffddf35f1e09652b823a27d20dbc9655474468df",
-    "07_Production_Database.xlsx": "a9cb9c4109682946abd969316a354093e752a55386ce3277b364c59a58d82ac0",
+    "02_Narrative_Bible.docx": "dfb34086bcf9864843fa5027e57df040b1ee5b3a63f0ba2221cd112470d0fd06",
+    "03_World_Architecture_Bible.docx": "3cdf353fec82a5366c7a3491d480db5b8aa6c7ac44b00a589967a5023fb8b780",
+    "04_Level_Chapter_Design.docx": "03b03f41875450b3be0ed41121c7c53e9c9c9994a0acf32033bb65fccf5b1658",
+    "05_Art_Audio_Bible.docx": "9e4bf6117f67eb9733df95c4932e7fb91705f59aa4002ce20c92a05dcf755ef2",
+    "06_Technical_Design_Document.docx": "898f74d32a9159d61133d30abb0489f797e7e2005204f90f93fee2e50db67c7f",
+    "07_Production_Database.xlsx": "6a5941918f1b6ffc09089c114be42a6aa21ca6478d01fbe5804bdd978743739e",
     "CANON-AUDIT.md": "08729ac82e4d5884117085841825af9b2f8a9e1cd33bf5060600855e2b5671a5",
-    "CHANGELOG.md": "0eababeb546b6c25d89f8bdbb686ce1e352f0bfa7b957d790c1857c0d6c696ff",
-    "RELEASE-NOTES.md": "a8987859f8fb754ccf3fe3ae7019c2373b7528b76ff32ff220793f1e6919c7b9",
-    "dialogue_silent_exploration_runtime.json": "2c901aad1b64b86ae9f60212d27fd9ad1d5ac2147ada08a794af262f5f801b25"
+    "CHANGELOG.md": "ce38af8bc9040374e50f193dc32f59ab021485d41a61e89dd98fd73b7e43d090",
+    "RELEASE-NOTES.md": "a5a00aaab588f798af0632605bf9f2d6de84df42af3fede5fa2ed52ea0b54638",
+    "dialogue_silent_exploration_runtime.json": "afeee92988a7ade92d56ebc059a33a1829f33583e015ef74ac6163878765ed9f"
   },
   "generatedFiles": {
-    "docs/reference/core-mirrors/01_Game_Design_Document.md": "9252df35e9aae952889497528ec1268fac6a21bc3515043a6edb07dfe7acc5c6",
-    "docs/reference/core-mirrors/02_Narrative_Bible.md": "427c623fdfd52738556df7d791071b53c7d49a2c29f262f5cebd5bd09a9d5720",
-    "docs/reference/core-mirrors/03_World_Architecture_Bible.md": "37f48b7c792c3b4969ab6b66483fa8d52d4bfb05901280b324c9323ffe8bd2a1",
-    "docs/reference/core-mirrors/04_Level_Chapter_Design.md": "d155cd59e9c70e275467847a0cc7df4c2ce5a24b194fb86b6ab3f57a68f95b4e",
-    "docs/reference/core-mirrors/05_Art_Audio_Bible.md": "31bb67b4b8995bb103f2f1d3d41ebf98fd207e827d15cec21c3caddafe3be1f0",
-    "docs/reference/core-mirrors/06_Technical_Design_Document.md": "8ea8a4157548a2a53e953e6b5a52899dc6b2e32ddfd79935d1ceb94af8981db8",
-    "docs/reference/core-mirrors/07_Production_Database_Summary.md": "a9f64763f90d6c0aa92c92bb6b3d0fd480a157cf05f9a7794b9bb918790a1856",
-    "docs/reference/DESIGN-REFERENCE.md": "51c42fbbb318163229ed9be7561e01319d0087519f1652a30523e3ecab2eebd2",
-    "docs/reference/portal.html": "92c7d22d5eec5205e8557cfabd70311e6582d9a810457377bbab3bd1c68950c1",
-    "docs/reference/PROJECT-HANDBOOK.md": "8dd494963457bb6d4a14e20e4837387d55540690b9f12ccbc5d13f9446a48dd5",
-    "docs/reference/search-index.json": "620440a90a3474388d431b24ee733f60fc3cabc4211f0e65a318b11651488f99"
+    "docs/reference/core-mirrors/01_Game_Design_Document.md": "0ccee2852df1c76f1c34ec76ac42d3d09e082ef6acb8f3ae0019c0fd2dd46416",
+    "docs/reference/core-mirrors/02_Narrative_Bible.md": "13957f89e3df1ff68a844d20e7a7e57bc5361325070b464222357adc8902ce01",
+    "docs/reference/core-mirrors/03_World_Architecture_Bible.md": "6ca33c8af7be150bd1274a71454a79bd29d1e54879670b578a16f7f83f8dcbdb",
+    "docs/reference/core-mirrors/04_Level_Chapter_Design.md": "db73979d2678471bdc88fa4d063cd67cff7a2948b9674814387d5ec2f26cda45",
+    "docs/reference/core-mirrors/05_Art_Audio_Bible.md": "4bc83953bb254b8b32dee8bf0cb85a8e342be2f2021a512922659011b2e88cf8",
+    "docs/reference/core-mirrors/06_Technical_Design_Document.md": "b39432beadfc0a5dc2e8394d32a83bcf91838082eda0f33ebbd9d2362befae9b",
+    "docs/reference/core-mirrors/07_Production_Database_Summary.md": "be01eded5d3e72c7f031b13c8ee70c0937afeb2005849b4e7ee847004b2a719b",
+    "docs/reference/DESIGN-REFERENCE.md": "9d089b03c16e6486b43fa6ee56db1e4e9e4f92fcc70e35277bfe105d5756198e",
+    "docs/reference/portal.html": "6be4a7d1f4da0e6010eb3f13cbaeb765edcd5f91979bc63019f2ce248f582bbb",
+    "docs/reference/PROJECT-HANDBOOK.md": "f9e5d160a4c9a86f241ea2985f4f8731dcabee4f8830574db488f322685eece6",
+    "docs/reference/search-index.json": "3eaeb011bb5f33548d6f8e69f53ce59ffd60a9baed9c2f8543c444b497b98bb8"
   }
 }

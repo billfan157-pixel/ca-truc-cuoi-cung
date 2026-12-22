@@ -163,11 +163,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.48,
-        1.52,
-        0.44
+        0.492,
+        1.526,
+        0.456
       ],
-      "triangleCount": 844,
+      "triangleCount": 5560,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_AdminArchive.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
     },
@@ -247,11 +247,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Nội dung lịch trực & bảo trì 100% không spoiler.",
       "measuredSizeMeters": [
-        1.32,
-        0.971,
-        0.103
+        1.328,
+        0.975,
+        0.104
       ],
-      "triangleCount": 218,
+      "triangleCount": 3858,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_WardLife.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
     },
@@ -443,11 +443,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.476,
+        0.502,
         1.161,
-        0.703
+        0.709
       ],
-      "triangleCount": 972,
+      "triangleCount": 4268,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_AdminArchive.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
     },
@@ -485,11 +485,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.985,
-        0.426,
-        0.834
+        0.997,
+        0.47,
+        0.865
       ],
-      "triangleCount": 972,
+      "triangleCount": 3648,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_AdminArchive.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
     }

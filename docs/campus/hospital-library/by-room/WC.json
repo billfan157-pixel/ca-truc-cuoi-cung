@@ -35,11 +35,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.276,
-        0.306,
+        0.279,
+        0.287,
         0.059
       ],
-      "triangleCount": 1400,
+      "triangleCount": 4376,
       "sourceBlend": "ArtSource/Blender/LOC03/CTCC_PROP_HoneycombSlippers.blend",
       "generatorScript": "tools/blender_assets/build_props.py"
     },
@@ -240,11 +240,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.186,
-        0.135,
-        0.145
+        0.197,
+        0.134,
+        0.149
       ],
-      "triangleCount": 748,
+      "triangleCount": 2332,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_INTERIOR_ToiletFittings.blend",
       "generatorScript": "tools/blender_assets/build_hospital_interior_details.py"
     },
@@ -278,11 +278,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.12,
-        0.095,
-        0.14
+        0.124,
+        0.094,
+        0.168
       ],
-      "triangleCount": 252,
+      "triangleCount": 1412,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_INTERIOR_ToiletPaper.blend",
       "generatorScript": "tools/blender_assets/build_hospital_interior_details.py"
     },
@@ -316,11 +316,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Tuân thủ trợ năng bệnh nhân/xe lăn theo TCVN 4470:2012.",
       "measuredSizeMeters": [
-        0.574,
+        0.584,
         0.148,
-        0.084
+        0.094
       ],
-      "triangleCount": 916,
+      "triangleCount": 1420,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_INTERIOR_GrabRail.blend",
       "generatorScript": "tools/blender_assets/build_hospital_interior_details.py"
     },
@@ -356,10 +356,10 @@
       "notes": "Phân màu chống lây nhiễm chéo theo QĐ 3671/2012/QĐ-BYT.",
       "measuredSizeMeters": [
         0.76,
-        2.0,
-        0.437
+        2.02,
+        0.463
       ],
-      "triangleCount": 1226,
+      "triangleCount": 7674,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockInfra.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
     },
@@ -396,11 +396,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.024,
-        0.44,
-        0.24
+        0.071,
+        0.523,
+        0.28
       ],
-      "triangleCount": 1200,
+      "triangleCount": 2580,
       "sourceBlend": "ArtSource/Blender/HALL_STAFF/CTCC_HALL_WallVentGrille.blend",
       "generatorScript": "tools/blender_assets/hall_staff/build_hall_doors_mep.py"
     },
@@ -441,11 +441,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.49,
-        0.63,
-        0.028
+        0.518,
+        0.658,
+        0.048
       ],
-      "triangleCount": 218,
+      "triangleCount": 2054,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_ArchMEP.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
     },
@@ -484,11 +484,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Kiểm soát mùi & thông gió áp lực âm bắt buộc ở khu bẩn/WC theo TCVN 4470:2012.",
       "measuredSizeMeters": [
-        0.36,
-        0.36,
-        0.105
+        0.392,
+        0.49,
+        0.127
       ],
-      "triangleCount": 916,
+      "triangleCount": 1500,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockInfra.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
     }

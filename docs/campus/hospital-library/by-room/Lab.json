@@ -92,11 +92,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "6 tay vặn sao nắp áp suất, van xả đồng thau, đồng hồ MPa 121/134°C.",
       "measuredSizeMeters": [
-        0.519,
+        0.563,
         1.003,
-        0.522
+        0.579
       ],
-      "triangleCount": 1512,
+      "triangleCount": 5720,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MedicalStandardKit.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_medical_standard_kit.py"
     },
@@ -133,11 +133,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "540x440x620mm đặt trên bàn soạn hoặc bàn xét nghiệm.",
       "measuredSizeMeters": [
-        0.54,
-        0.672,
-        0.493
+        0.554,
+        0.728,
+        0.504
       ],
-      "triangleCount": 836,
+      "triangleCount": 6332,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MedicalStandardKit.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_medical_standard_kit.py"
     },
@@ -179,7 +179,7 @@
         1.072,
         0.528
       ],
-      "triangleCount": 1416,
+      "triangleCount": 3064,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_ClinicalProps.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
     },
@@ -256,11 +256,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        1.226,
-        1.56,
-        0.693
+        1.25,
+        1.727,
+        0.713
       ],
-      "triangleCount": 686,
+      "triangleCount": 7434,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_ClinicalProps.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
     },
@@ -298,10 +298,10 @@
       "notes": "Trang bị tiêu chuẩn phòng tiêm – truyền – thay băng nội trú (TCVN 4470:2012).",
       "measuredSizeMeters": [
         0.77,
-        0.931,
+        0.935,
         0.675
       ],
-      "triangleCount": 1044,
+      "triangleCount": 2512,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockClinical.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
     },
@@ -338,11 +338,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Ghế đôn mặt inox tròn 4 chân có vòng kê chân đặc trưng phòng khám và phòng tiêm Việt Nam.",
       "measuredSizeMeters": [
-        0.334,
-        0.512,
-        0.336
+        0.344,
+        0.522,
+        0.344
       ],
-      "triangleCount": 788,
+      "triangleCount": 3616,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005ClinicalOffice.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
     },
@@ -467,10 +467,10 @@
       "notes": "Đủ 4 nhóm màu theo QĐ 43/2007/QĐ-BYT & TTLT 58/2015 kèm vạch giới hạn 3/4.",
       "measuredSizeMeters": [
         1.24,
-        0.472,
-        0.343
+        0.476,
+        0.353
       ],
-      "triangleCount": 1844,
+      "triangleCount": 6516,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MedicalStandardKit.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_medical_standard_kit.py"
     },
@@ -511,11 +511,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Gắn cao 2,94–3,22 m trên tường đặc.",
       "measuredSizeMeters": [
-        1.032,
-        0.442,
+        1.048,
+        0.481,
         0.243
       ],
-      "triangleCount": 1064,
+      "triangleCount": 3156,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_ArchMEP.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
     },
@@ -601,11 +601,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.49,
-        0.63,
-        0.028
+        0.518,
+        0.658,
+        0.048
       ],
-      "triangleCount": 218,
+      "triangleCount": 2054,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_ArchMEP.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
     },
@@ -644,11 +644,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.81,
-        0.61,
-        0.028
+        0.838,
+        0.638,
+        0.048
       ],
-      "triangleCount": 218,
+      "triangleCount": 2054,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_ArchMEP.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
     },
@@ -687,9 +687,9 @@
       "measuredSizeMeters": [
         0.74,
         0.983,
-        0.161
+        0.174
       ],
-      "triangleCount": 1128,
+      "triangleCount": 4172,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_WardLife.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
     },

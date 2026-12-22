@@ -4,9 +4,9 @@
     "folder": "03_Hygiene_Sanitation",
     "viName": "Vệ sinh, Khử khuẩn & Kiểm soát Nhiễm khuẩn",
     "enName": "Hygiene, Sanitation & Infection Control",
-    "itemCount": 20,
+    "itemCount": 40,
     "subFamilyCount": 3,
-    "totalTriangles": 56555,
+    "totalTriangles": 120119,
     "unityPrefabDir": "Assets/CTCC/Art/Library/03_Hygiene_Sanitation",
     "subFamilies": [
       {
@@ -15,7 +15,7 @@
         "viName": "Bồn rửa tay & Sát khuẩn tay",
         "enName": "Clinical Sinks & Hand Hygiene",
         "itemCount": 5,
-        "totalTriangles": 31885,
+        "totalTriangles": 28557,
         "unityPrefabDir": "Assets/CTCC/Art/Library/03_Hygiene_Sanitation/03A_Handwash_And_Scrub"
       },
       {
@@ -23,8 +23,8 @@
         "folder": "03B_Medical_Waste_And_Linen",
         "viName": "Phân loại rác y tế & Đồ vải bẩn",
         "enName": "Medical Waste Sorting & Soiled Linen",
-        "itemCount": 7,
-        "totalTriangles": 10792,
+        "itemCount": 19,
+        "totalTriangles": 54196,
         "unityPrefabDir": "Assets/CTCC/Art/Library/03_Hygiene_Sanitation/03B_Medical_Waste_And_Linen"
       },
       {
@@ -32,8 +32,8 @@
         "folder": "03C_Ward_WC_Water_And_Cleaning",
         "viName": "WC bệnh nhân, Nước uống & Vệ sinh",
         "enName": "Ward WC, Drinking Water & Cleaning",
-        "itemCount": 8,
-        "totalTriangles": 13878,
+        "itemCount": 16,
+        "totalTriangles": 37366,
         "unityPrefabDir": "Assets/CTCC/Art/Library/03_Hygiene_Sanitation/03C_Ward_WC_Water_And_Cleaning"
       }
     ]
@@ -203,10 +203,10 @@
       "notes": "Đủ 4 nhóm màu theo QĐ 43/2007/QĐ-BYT & TTLT 58/2015 kèm vạch giới hạn 3/4.",
       "measuredSizeMeters": [
         1.24,
-        0.472,
-        0.343
+        0.476,
+        0.353
       ],
-      "triangleCount": 1844,
+      "triangleCount": 6516,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MedicalStandardKit.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_medical_standard_kit.py"
     },
@@ -244,7 +244,7 @@
         1.74,
         0.457
       ],
-      "triangleCount": 21923,
+      "triangleCount": 14959,
       "sourceBlend": "ArtSource/Blender/LOC03/CTCC_LOC03_WardSink.blend",
       "generatorScript": "tools/blender_assets/loc03/build_all.py"
     },
@@ -282,11 +282,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.121,
-        0.14,
-        0.28
+        0.127,
+        0.148,
+        0.319
       ],
-      "triangleCount": 732,
+      "triangleCount": 3036,
       "sourceBlend": "ArtSource/Blender/HALL_STAFF/CTCC_HALL_HandSanitizer.blend",
       "generatorScript": "tools/blender_assets/hall_staff/build_hall_doors_mep.py"
     },
@@ -358,11 +358,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.186,
-        0.135,
-        0.145
+        0.197,
+        0.134,
+        0.149
       ],
-      "triangleCount": 748,
+      "triangleCount": 2332,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_INTERIOR_ToiletFittings.blend",
       "generatorScript": "tools/blender_assets/build_hospital_interior_details.py"
     },
@@ -396,11 +396,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.12,
-        0.095,
-        0.14
+        0.124,
+        0.094,
+        0.168
       ],
-      "triangleCount": 252,
+      "triangleCount": 1412,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_INTERIOR_ToiletPaper.blend",
       "generatorScript": "tools/blender_assets/build_hospital_interior_details.py"
     },
@@ -434,11 +434,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Tuân thủ trợ năng bệnh nhân/xe lăn theo TCVN 4470:2012.",
       "measuredSizeMeters": [
-        0.574,
+        0.584,
         0.148,
-        0.084
+        0.094
       ],
-      "triangleCount": 916,
+      "triangleCount": 1420,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_INTERIOR_GrabRail.blend",
       "generatorScript": "tools/blender_assets/build_hospital_interior_details.py"
     },
@@ -596,11 +596,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.41,
-        0.29,
+        0.416,
+        0.323,
         0.74
       ],
-      "triangleCount": 956,
+      "triangleCount": 4004,
       "sourceBlend": "ArtSource/Blender/HALL_STAFF/CTCC_STAFF_LinenBin.blend",
       "generatorScript": "tools/blender_assets/hall_staff/build_staff_kit.py"
     },
@@ -640,9 +640,9 @@
       "measuredSizeMeters": [
         0.864,
         1.389,
-        0.45
+        0.452
       ],
-      "triangleCount": 1246,
+      "triangleCount": 4286,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_WardLife.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
     },
@@ -677,11 +677,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Thiết bị cốt lõi Phòng Đồ bẩn (Sluice Room) chuẩn TCVN 4470:2012 & TT 18/2009/TT-BYT.",
       "measuredSizeMeters": [
-        0.64,
-        1.72,
-        0.56
+        0.66,
+        1.737,
+        0.58
       ],
-      "triangleCount": 1186,
+      "triangleCount": 2902,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockClinical.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
     },
@@ -715,11 +715,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Gồm 6 bô dẹt/vịt inox phơi ráo kèm thùng ngâm Cloramin B 0,5% có nắp đậy kín.",
       "measuredSizeMeters": [
-        1.078,
+        1.089,
         1.24,
         0.41
       ],
-      "triangleCount": 1154,
+      "triangleCount": 2786,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockClinical.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
     },
@@ -758,11 +758,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Gắn trước cửa buồng bệnh và trong phòng thủ thuật theo chuẩn kiểm soát nhiễm khuẩn BYT.",
       "measuredSizeMeters": [
-        0.5,
-        0.38,
-        0.155
+        0.512,
+        0.392,
+        0.167
       ],
-      "triangleCount": 654,
+      "triangleCount": 1986,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockInfra.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
     },
@@ -798,10 +798,10 @@
       "notes": "Phân màu chống lây nhiễm chéo theo QĐ 3671/2012/QĐ-BYT.",
       "measuredSizeMeters": [
         0.76,
-        2.0,
-        0.437
+        2.02,
+        0.463
       ],
-      "triangleCount": 1226,
+      "triangleCount": 7674,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockInfra.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
     },
@@ -847,6 +847,826 @@
       "triangleCount": 1284,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005ClinicalOffice.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
+    },
+    {
+      "libId": "LIB-HYGN-021",
+      "categoryCode": "LIB-HYGN",
+      "categoryFolder": "03_Hygiene_Sanitation",
+      "subFamilyCode": "03B",
+      "subFamilyFolder": "03B_Medical_Waste_And_Linen",
+      "subFamilyViName": "Phân loại rác y tế & Đồ vải bẩn",
+      "subFamilyEnName": "Medical Waste Sorting & Soiled Linen",
+      "viName": "Túi y tế vàng · B",
+      "enName": "Yellow B",
+      "era": "2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingWaste",
+      "subPart": "Yellow_B",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingWaste.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/03_Hygiene_Sanitation/03B_Medical_Waste_And_Linen/LIB-HYGN-021_Yellow_B.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-HYGN-021.png",
+      "mountType": "Floor",
+      "defaultLayer": "ReportBOnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Reception",
+        "Corridor",
+        "Ward"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.385,
+        0.421,
+        0.319
+      ],
+      "triangleCount": 1808,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingWaste.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-HYGN-022",
+      "categoryCode": "LIB-HYGN",
+      "categoryFolder": "03_Hygiene_Sanitation",
+      "subFamilyCode": "03B",
+      "subFamilyFolder": "03B_Medical_Waste_And_Linen",
+      "subFamilyViName": "Phân loại rác y tế & Đồ vải bẩn",
+      "subFamilyEnName": "Medical Waste Sorting & Soiled Linen",
+      "viName": "Túi y tế vàng · R",
+      "enName": "Yellow R",
+      "era": "2012",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingWaste",
+      "subPart": "Yellow_R",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingWaste.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/03_Hygiene_Sanitation/03B_Medical_Waste_And_Linen/LIB-HYGN-022_Yellow_R.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-HYGN-022.png",
+      "mountType": "Floor",
+      "defaultLayer": "RealROnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Reception",
+        "Corridor",
+        "Ward"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.416,
+        0.446,
+        0.319
+      ],
+      "triangleCount": 2732,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingWaste.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-HYGN-023",
+      "categoryCode": "LIB-HYGN",
+      "categoryFolder": "03_Hygiene_Sanitation",
+      "subFamilyCode": "03B",
+      "subFamilyFolder": "03B_Medical_Waste_And_Linen",
+      "subFamilyViName": "Phân loại rác y tế & Đồ vải bẩn",
+      "subFamilyEnName": "Medical Waste Sorting & Soiled Linen",
+      "viName": "Túi rác đen · B",
+      "enName": "Black B",
+      "era": "2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingWaste",
+      "subPart": "Black_B",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingWaste.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/03_Hygiene_Sanitation/03B_Medical_Waste_And_Linen/LIB-HYGN-023_Black_B.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-HYGN-023.png",
+      "mountType": "Floor",
+      "defaultLayer": "ReportBOnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Reception",
+        "Corridor",
+        "Ward"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.385,
+        0.421,
+        0.319
+      ],
+      "triangleCount": 1808,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingWaste.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-HYGN-024",
+      "categoryCode": "LIB-HYGN",
+      "categoryFolder": "03_Hygiene_Sanitation",
+      "subFamilyCode": "03B",
+      "subFamilyFolder": "03B_Medical_Waste_And_Linen",
+      "subFamilyViName": "Phân loại rác y tế & Đồ vải bẩn",
+      "subFamilyEnName": "Medical Waste Sorting & Soiled Linen",
+      "viName": "Túi rác đen · R",
+      "enName": "Black R",
+      "era": "2012",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingWaste",
+      "subPart": "Black_R",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingWaste.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/03_Hygiene_Sanitation/03B_Medical_Waste_And_Linen/LIB-HYGN-024_Black_R.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-HYGN-024.png",
+      "mountType": "Floor",
+      "defaultLayer": "RealROnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Reception",
+        "Corridor",
+        "Ward"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.416,
+        0.446,
+        0.319
+      ],
+      "triangleCount": 2732,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingWaste.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-HYGN-025",
+      "categoryCode": "LIB-HYGN",
+      "categoryFolder": "03_Hygiene_Sanitation",
+      "subFamilyCode": "03B",
+      "subFamilyFolder": "03B_Medical_Waste_And_Linen",
+      "subFamilyViName": "Phân loại rác y tế & Đồ vải bẩn",
+      "subFamilyEnName": "Medical Waste Sorting & Soiled Linen",
+      "viName": "Thùng hồ sơ · B",
+      "enName": "Carton B",
+      "era": "2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingWaste",
+      "subPart": "Carton_B",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingWaste.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/03_Hygiene_Sanitation/03B_Medical_Waste_And_Linen/LIB-HYGN-025_Carton_B.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-HYGN-025.png",
+      "mountType": "Floor",
+      "defaultLayer": "ReportBOnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Reception",
+        "Corridor",
+        "Ward"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.443,
+        0.308,
+        0.326
+      ],
+      "triangleCount": 1336,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingWaste.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-HYGN-026",
+      "categoryCode": "LIB-HYGN",
+      "categoryFolder": "03_Hygiene_Sanitation",
+      "subFamilyCode": "03B",
+      "subFamilyFolder": "03B_Medical_Waste_And_Linen",
+      "subFamilyViName": "Phân loại rác y tế & Đồ vải bẩn",
+      "subFamilyEnName": "Medical Waste Sorting & Soiled Linen",
+      "viName": "Thùng hồ sơ · R",
+      "enName": "Carton R",
+      "era": "2012",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingWaste",
+      "subPart": "Carton_R",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingWaste.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/03_Hygiene_Sanitation/03B_Medical_Waste_And_Linen/LIB-HYGN-026_Carton_R.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-HYGN-026.png",
+      "mountType": "Floor",
+      "defaultLayer": "RealROnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Reception",
+        "Corridor",
+        "Ward"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.437,
+        0.439,
+        0.509
+      ],
+      "triangleCount": 2088,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingWaste.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-HYGN-027",
+      "categoryCode": "LIB-HYGN",
+      "categoryFolder": "03_Hygiene_Sanitation",
+      "subFamilyCode": "03B",
+      "subFamilyFolder": "03B_Medical_Waste_And_Linen",
+      "subFamilyViName": "Phân loại rác y tế & Đồ vải bẩn",
+      "subFamilyEnName": "Medical Waste Sorting & Soiled Linen",
+      "viName": "Xe inox · B",
+      "enName": "Cart B",
+      "era": "2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingWaste",
+      "subPart": "Cart_B",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingWaste.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/03_Hygiene_Sanitation/03B_Medical_Waste_And_Linen/LIB-HYGN-027_Cart_B.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-HYGN-027.png",
+      "mountType": "Floor",
+      "defaultLayer": "ReportBOnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Reception",
+        "Corridor",
+        "Ward"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.69,
+        0.958,
+        0.295
+      ],
+      "triangleCount": 4528,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingWaste.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-HYGN-028",
+      "categoryCode": "LIB-HYGN",
+      "categoryFolder": "03_Hygiene_Sanitation",
+      "subFamilyCode": "03B",
+      "subFamilyFolder": "03B_Medical_Waste_And_Linen",
+      "subFamilyViName": "Phân loại rác y tế & Đồ vải bẩn",
+      "subFamilyEnName": "Medical Waste Sorting & Soiled Linen",
+      "viName": "Xe inox · R",
+      "enName": "Cart R",
+      "era": "2012",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingWaste",
+      "subPart": "Cart_R",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingWaste.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/03_Hygiene_Sanitation/03B_Medical_Waste_And_Linen/LIB-HYGN-028_Cart_R.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-HYGN-028.png",
+      "mountType": "Floor",
+      "defaultLayer": "RealROnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Reception",
+        "Corridor",
+        "Ward"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.73,
+        0.958,
+        0.335
+      ],
+      "triangleCount": 4744,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingWaste.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-HYGN-029",
+      "categoryCode": "LIB-HYGN",
+      "categoryFolder": "03_Hygiene_Sanitation",
+      "subFamilyCode": "03B",
+      "subFamilyFolder": "03B_Medical_Waste_And_Linen",
+      "subFamilyViName": "Phân loại rác y tế & Đồ vải bẩn",
+      "subFamilyEnName": "Medical Waste Sorting & Soiled Linen",
+      "viName": "Giấy vụn và vữa · B",
+      "enName": "Debris B",
+      "era": "2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingWaste",
+      "subPart": "Debris_B",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingWaste.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/03_Hygiene_Sanitation/03B_Medical_Waste_And_Linen/LIB-HYGN-029_Debris_B.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-HYGN-029.png",
+      "mountType": "Floor",
+      "defaultLayer": "ReportBOnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Reception",
+        "Corridor",
+        "Ward"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.626,
+        0.038,
+        0.26
+      ],
+      "triangleCount": 3060,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingWaste.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-HYGN-030",
+      "categoryCode": "LIB-HYGN",
+      "categoryFolder": "03_Hygiene_Sanitation",
+      "subFamilyCode": "03B",
+      "subFamilyFolder": "03B_Medical_Waste_And_Linen",
+      "subFamilyViName": "Phân loại rác y tế & Đồ vải bẩn",
+      "subFamilyEnName": "Medical Waste Sorting & Soiled Linen",
+      "viName": "Giấy vụn và vữa · R",
+      "enName": "Debris R",
+      "era": "2012",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingWaste",
+      "subPart": "Debris_R",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingWaste.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/03_Hygiene_Sanitation/03B_Medical_Waste_And_Linen/LIB-HYGN-030_Debris_R.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-HYGN-030.png",
+      "mountType": "Floor",
+      "defaultLayer": "RealROnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Reception",
+        "Corridor",
+        "Ward"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.626,
+        0.038,
+        0.26
+      ],
+      "triangleCount": 3060,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingWaste.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-HYGN-031",
+      "categoryCode": "LIB-HYGN",
+      "categoryFolder": "03_Hygiene_Sanitation",
+      "subFamilyCode": "03B",
+      "subFamilyFolder": "03B_Medical_Waste_And_Linen",
+      "subFamilyViName": "Phân loại rác y tế & Đồ vải bẩn",
+      "subFamilyEnName": "Medical Waste Sorting & Soiled Linen",
+      "viName": "Cốc giấy · B",
+      "enName": "Cups B",
+      "era": "2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingWaste",
+      "subPart": "Cups_B",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingWaste.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/03_Hygiene_Sanitation/03B_Medical_Waste_And_Linen/LIB-HYGN-031_Cups_B.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-HYGN-031.png",
+      "mountType": "Tabletop",
+      "defaultLayer": "ReportBOnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Reception",
+        "Corridor",
+        "Ward"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.085,
+        0.149,
+        0.077
+      ],
+      "triangleCount": 2220,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingWaste.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-HYGN-032",
+      "categoryCode": "LIB-HYGN",
+      "categoryFolder": "03_Hygiene_Sanitation",
+      "subFamilyCode": "03B",
+      "subFamilyFolder": "03B_Medical_Waste_And_Linen",
+      "subFamilyViName": "Phân loại rác y tế & Đồ vải bẩn",
+      "subFamilyEnName": "Medical Waste Sorting & Soiled Linen",
+      "viName": "Cốc giấy · R",
+      "enName": "Cups R",
+      "era": "2012",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingWaste",
+      "subPart": "Cups_R",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingWaste.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/03_Hygiene_Sanitation/03B_Medical_Waste_And_Linen/LIB-HYGN-032_Cups_R.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-HYGN-032.png",
+      "mountType": "Tabletop",
+      "defaultLayer": "RealROnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Reception",
+        "Corridor",
+        "Ward"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.171,
+        0.121,
+        0.137
+      ],
+      "triangleCount": 2220,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingWaste.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-HYGN-033",
+      "categoryCode": "LIB-HYGN",
+      "categoryFolder": "03_Hygiene_Sanitation",
+      "subFamilyCode": "03C",
+      "subFamilyFolder": "03C_Ward_WC_Water_And_Cleaning",
+      "subFamilyViName": "WC bệnh nhân, Nước uống & Vệ sinh",
+      "subFamilyEnName": "Ward WC, Drinking Water & Cleaning",
+      "viName": "Trầy sơn · B",
+      "enName": "Scratch B",
+      "era": "2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingWet",
+      "subPart": "Scratch_B",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingWet.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/03_Hygiene_Sanitation/03C_Ward_WC_Water_And_Cleaning/LIB-HYGN-033_Scratch_B.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-HYGN-033.png",
+      "mountType": "Wall",
+      "defaultLayer": "ReportBOnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Reception",
+        "Corridor",
+        "Ward"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · URP DecalProjector / preview",
+      "measuredSizeMeters": [
+        0.78,
+        0.009,
+        0.78
+      ],
+      "triangleCount": 1344,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingWet.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-HYGN-034",
+      "categoryCode": "LIB-HYGN",
+      "categoryFolder": "03_Hygiene_Sanitation",
+      "subFamilyCode": "03C",
+      "subFamilyFolder": "03C_Ward_WC_Water_And_Cleaning",
+      "subFamilyViName": "WC bệnh nhân, Nước uống & Vệ sinh",
+      "subFamilyEnName": "Ward WC, Drinking Water & Cleaning",
+      "viName": "Trầy sơn · R",
+      "enName": "Scratch R",
+      "era": "2012",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingWet",
+      "subPart": "Scratch_R",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingWet.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/03_Hygiene_Sanitation/03C_Ward_WC_Water_And_Cleaning/LIB-HYGN-034_Scratch_R.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-HYGN-034.png",
+      "mountType": "Wall",
+      "defaultLayer": "RealROnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Reception",
+        "Corridor",
+        "Ward"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · URP DecalProjector / preview",
+      "measuredSizeMeters": [
+        0.78,
+        0.009,
+        0.78
+      ],
+      "triangleCount": 1344,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingWet.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-HYGN-035",
+      "categoryCode": "LIB-HYGN",
+      "categoryFolder": "03_Hygiene_Sanitation",
+      "subFamilyCode": "03C",
+      "subFamilyFolder": "03C_Ward_WC_Water_And_Cleaning",
+      "subFamilyViName": "WC bệnh nhân, Nước uống & Vệ sinh",
+      "subFamilyEnName": "Ward WC, Drinking Water & Cleaning",
+      "viName": "Vệt dịch · B",
+      "enName": "Stain B",
+      "era": "2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingWet",
+      "subPart": "Stain_B",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingWet.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/03_Hygiene_Sanitation/03C_Ward_WC_Water_And_Cleaning/LIB-HYGN-035_Stain_B.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-HYGN-035.png",
+      "mountType": "Floor",
+      "defaultLayer": "ReportBOnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Reception",
+        "Corridor",
+        "Ward"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · URP DecalProjector / preview",
+      "measuredSizeMeters": [
+        0.78,
+        0.009,
+        0.78
+      ],
+      "triangleCount": 1344,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingWet.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-HYGN-036",
+      "categoryCode": "LIB-HYGN",
+      "categoryFolder": "03_Hygiene_Sanitation",
+      "subFamilyCode": "03C",
+      "subFamilyFolder": "03C_Ward_WC_Water_And_Cleaning",
+      "subFamilyViName": "WC bệnh nhân, Nước uống & Vệ sinh",
+      "subFamilyEnName": "Ward WC, Drinking Water & Cleaning",
+      "viName": "Vệt dịch · R",
+      "enName": "Stain R",
+      "era": "2012",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingWet",
+      "subPart": "Stain_R",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingWet.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/03_Hygiene_Sanitation/03C_Ward_WC_Water_And_Cleaning/LIB-HYGN-036_Stain_R.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-HYGN-036.png",
+      "mountType": "Floor",
+      "defaultLayer": "RealROnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Reception",
+        "Corridor",
+        "Ward"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · URP DecalProjector / preview",
+      "measuredSizeMeters": [
+        0.78,
+        0.009,
+        0.78
+      ],
+      "triangleCount": 1344,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingWet.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-HYGN-037",
+      "categoryCode": "LIB-HYGN",
+      "categoryFolder": "03_Hygiene_Sanitation",
+      "subFamilyCode": "03C",
+      "subFamilyFolder": "03C_Ward_WC_Water_And_Cleaning",
+      "subFamilyViName": "WC bệnh nhân, Nước uống & Vệ sinh",
+      "subFamilyEnName": "Ward WC, Drinking Water & Cleaning",
+      "viName": "Dấu chân ẩm · B",
+      "enName": "Step B",
+      "era": "2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingWet",
+      "subPart": "Step_B",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingWet.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/03_Hygiene_Sanitation/03C_Ward_WC_Water_And_Cleaning/LIB-HYGN-037_Step_B.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-HYGN-037.png",
+      "mountType": "Floor",
+      "defaultLayer": "ReportBOnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Reception",
+        "Corridor",
+        "Ward"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · URP DecalProjector / preview",
+      "measuredSizeMeters": [
+        0.78,
+        0.009,
+        0.78
+      ],
+      "triangleCount": 1344,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingWet.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-HYGN-038",
+      "categoryCode": "LIB-HYGN",
+      "categoryFolder": "03_Hygiene_Sanitation",
+      "subFamilyCode": "03C",
+      "subFamilyFolder": "03C_Ward_WC_Water_And_Cleaning",
+      "subFamilyViName": "WC bệnh nhân, Nước uống & Vệ sinh",
+      "subFamilyEnName": "Ward WC, Drinking Water & Cleaning",
+      "viName": "Dấu chân ẩm · R",
+      "enName": "Step R",
+      "era": "2012",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingWet",
+      "subPart": "Step_R",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingWet.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/03_Hygiene_Sanitation/03C_Ward_WC_Water_And_Cleaning/LIB-HYGN-038_Step_R.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-HYGN-038.png",
+      "mountType": "Floor",
+      "defaultLayer": "RealROnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Reception",
+        "Corridor",
+        "Ward"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · URP DecalProjector / preview",
+      "measuredSizeMeters": [
+        0.78,
+        0.009,
+        0.78
+      ],
+      "triangleCount": 1344,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingWet.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-HYGN-039",
+      "categoryCode": "LIB-HYGN",
+      "categoryFolder": "03_Hygiene_Sanitation",
+      "subFamilyCode": "03C",
+      "subFamilyFolder": "03C_Ward_WC_Water_And_Cleaning",
+      "subFamilyViName": "WC bệnh nhân, Nước uống & Vệ sinh",
+      "subFamilyEnName": "Ward WC, Drinking Water & Cleaning",
+      "viName": "Nước đọng · B",
+      "enName": "Puddle B",
+      "era": "2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingWet",
+      "subPart": "Puddle_B",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingWet.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/03_Hygiene_Sanitation/03C_Ward_WC_Water_And_Cleaning/LIB-HYGN-039_Puddle_B.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-HYGN-039.png",
+      "mountType": "Floor",
+      "defaultLayer": "ReportBOnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Reception",
+        "Corridor",
+        "Ward"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · URP DecalProjector / preview",
+      "measuredSizeMeters": [
+        0.78,
+        0.009,
+        0.78
+      ],
+      "triangleCount": 1344,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingWet.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-HYGN-040",
+      "categoryCode": "LIB-HYGN",
+      "categoryFolder": "03_Hygiene_Sanitation",
+      "subFamilyCode": "03C",
+      "subFamilyFolder": "03C_Ward_WC_Water_And_Cleaning",
+      "subFamilyViName": "WC bệnh nhân, Nước uống & Vệ sinh",
+      "subFamilyEnName": "Ward WC, Drinking Water & Cleaning",
+      "viName": "Nước đọng · R",
+      "enName": "Puddle R",
+      "era": "2012",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingWet",
+      "subPart": "Puddle_R",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingWet.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/03_Hygiene_Sanitation/03C_Ward_WC_Water_And_Cleaning/LIB-HYGN-040_Puddle_R.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-HYGN-040.png",
+      "mountType": "Floor",
+      "defaultLayer": "RealROnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Reception",
+        "Corridor",
+        "Ward"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · URP DecalProjector / preview",
+      "measuredSizeMeters": [
+        0.78,
+        0.009,
+        0.78
+      ],
+      "triangleCount": 1344,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingWet.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
     }
   ]
 }

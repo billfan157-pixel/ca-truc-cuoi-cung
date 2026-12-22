@@ -37,11 +37,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Đặt gọn góc buồng bệnh hoặc khu chờ chụp X-quang.",
       "measuredSizeMeters": [
-        0.76,
-        1.222,
-        0.302
+        0.775,
+        1.223,
+        0.317
       ],
-      "triangleCount": 1000,
+      "triangleCount": 3496,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_WardLife.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
     },
@@ -157,11 +157,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.876,
-        0.15,
-        1.101
+        0.932,
+        0.154,
+        1.111
       ],
-      "triangleCount": 902,
+      "triangleCount": 5950,
       "sourceBlend": "ArtSource/Blender/WorldRealism/CTCC_LOC04_XRayViewer.blend",
       "generatorScript": "tools/blender_assets/world_realism/build_interior_realism_kit.py"
     },
@@ -198,11 +198,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.42,
-        0.382,
-        0.45
+        0.43,
+        0.385,
+        0.448
       ],
-      "triangleCount": 328,
+      "triangleCount": 3880,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_PROP_OutpatientExamSet.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_campus_v2_equipment.py"
     },
@@ -238,11 +238,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Kẹp 4 phim X-Quang phổi & chấn thương chiếu sáng nền phục vụ giao ban chuyên môn sáng.",
       "measuredSizeMeters": [
-        1.54,
-        0.56,
-        0.138
+        1.556,
+        0.6,
+        0.14
       ],
-      "triangleCount": 1300,
+      "triangleCount": 4096,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockClinical.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
     },
@@ -283,11 +283,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Gắn cao 2,94–3,22 m trên tường đặc.",
       "measuredSizeMeters": [
-        1.032,
-        0.442,
+        1.048,
+        0.481,
         0.243
       ],
-      "triangleCount": 1064,
+      "triangleCount": 3156,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_ArchMEP.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
     },
@@ -323,11 +323,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.53,
-        0.53,
-        0.028
+        0.558,
+        0.558,
+        0.048
       ],
-      "triangleCount": 218,
+      "triangleCount": 2054,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_ArchMEP.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
     }

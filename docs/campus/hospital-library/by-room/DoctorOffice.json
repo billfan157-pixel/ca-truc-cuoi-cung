@@ -36,11 +36,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Bộ vật dụng thăm nuôi đặc trưng bệnh viện Việt Nam 2005 (AR03 100% phi thương hiệu thật).",
       "measuredSizeMeters": [
-        0.49,
-        0.374,
-        0.297
+        0.499,
+        0.376,
+        0.305
       ],
-      "triangleCount": 2122,
+      "triangleCount": 6832,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005WardLife.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
     },
@@ -76,11 +76,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Kẹp 4 phim X-Quang phổi & chấn thương chiếu sáng nền phục vụ giao ban chuyên môn sáng.",
       "measuredSizeMeters": [
-        1.54,
-        0.56,
-        0.138
+        1.556,
+        0.6,
+        0.14
       ],
-      "triangleCount": 1300,
+      "triangleCount": 4096,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockClinical.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
     },
@@ -164,11 +164,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Chuẩn lịch dương–âm xác thực: Thứ Sáu 18/11/2005 = 17/10 năm Ất Dậu (khớp canon ca trực B).",
       "measuredSizeMeters": [
-        0.31,
-        0.5,
-        0.044
+        0.322,
+        0.552,
+        0.059
       ],
-      "triangleCount": 218,
+      "triangleCount": 2402,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005ClinicalOffice.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
     },
@@ -204,11 +204,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Trang bị tiêu chuẩn phòng trực 24/24 bác sĩ & điều dưỡng nội trú theo QĐ 1895/1997.",
       "measuredSizeMeters": [
-        0.94,
-        0.88,
-        1.966
+        0.937,
+        0.932,
+        1.978
       ],
-      "triangleCount": 792,
+      "triangleCount": 7612,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockClinical.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
     },
@@ -244,11 +244,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Phân công bác sĩ trực 1/2, điều dưỡng trực, danh mục giường nặng — 100% phi spoiler.",
       "measuredSizeMeters": [
-        0.9,
-        0.719,
-        0.07
+        0.936,
+        0.761,
+        0.095
       ],
-      "triangleCount": 274,
+      "triangleCount": 1634,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockInfra.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
     },
@@ -325,11 +325,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Chi tiết mặt bàn bác sĩ/trạm trực không thể thiếu của bệnh viện Việt Nam 2005 (đặt trên mặt bàn +0,882 m).",
       "measuredSizeMeters": [
-        0.9,
-        0.238,
-        0.465
+        0.914,
+        0.416,
+        0.479
       ],
-      "triangleCount": 800,
+      "triangleCount": 4504,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005ClinicalOffice.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
     }

@@ -1,12 +1,12 @@
-# Nghiên cứu Chuyên sâu & Hệ thống Thư mục Quản lý Khoa học Vật dụng, Nội thất, Kiến trúc & Cảnh quan Bệnh viện An Sinh (`DEC-WORLD-07` · `DEC-WORLD-08` · `DEC-WORLD-09` · `DEC-WORLD-11` · `DEC-WORLD-12` · `DEC-WORLD-13`)
+# Nghiên cứu Chuyên sâu & Hệ thống Thư mục Quản lý Khoa học Vật dụng, Nội thất, Kiến trúc & Cảnh quan Bệnh viện An Sinh (`DEC-WORLD-07..09` · `DEC-WORLD-11..18`)
 
-> **Phạm vi & Chống trùng lặp (`AGENTS.md`):** Tài liệu này thuộc Tầng 3 (`docs/campus/`) — là hồ sơ nghiên cứu quy chuẩn trang thiết bị bệnh viện đa khoa tuyến huyện, lâm sàng Khối chính K-A, kiến trúc xây dựng toàn vẹn, bản sắc bệnh viện Việt Nam năm 2005 & không gian phố phường Việt Nam (1987–2012, `R78–R90`, `R95–R110`) và cẩm nang vận hành **Hệ thống Thư mục Quản lý Khoa học Vật dụng – Nội thất – Kiến trúc – Cảnh quan Tái sử dụng** (`300` Prefab chuẩn hóa trong **8 danh mục → 33 tiểu mục** + `14` cụm bài trí phòng `PRESET-*` trong **3 tiểu mục** = **36 thư mục con khoa học**, `314` ảnh thumbnail 3D URP, `100%` truy vết `227/227` FBX ↔ `.blend` ↔ script dựng). Không sao chép canon cốt truyện, kịch bản thoại hay walkthrough; mọi nguồn chân lý kiến trúc/art/kỹ thuật/dữ liệu trỏ về [Core 03](../Core/03_World_Architecture_Bible.docx), [Core 05](../Core/05_Art_Audio_Bible.docx), [Core 06](../Core/06_Technical_Design_Document.docx) và [Core 07](../Core/07_Production_Database.xlsx).
+> **Phạm vi & Chống trùng lặp (`AGENTS.md`):** Tài liệu này thuộc Tầng 3 (`docs/campus/`) — là hồ sơ nghiên cứu quy chuẩn trang thiết bị bệnh viện đa khoa tuyến huyện, lâm sàng Khối chính K-A, kiến trúc xây dựng toàn vẹn, bản sắc bệnh viện Việt Nam năm 2005 & không gian phố phường Việt Nam (1987–2012, `R78–R90`, `R95–R110`) và cẩm nang vận hành **Hệ thống Thư mục Quản lý Khoa học Vật dụng – Nội thất – Kiến trúc – Cảnh quan Tái sử dụng** (`361` Prefab chuẩn hóa trong **8 danh mục → 33 tiểu mục** + `14` cụm bài trí phòng `PRESET-*` trong **3 tiểu mục** = **36 thư mục con khoa học**, `375` ảnh thumbnail 3D URP, tổng **`2.225.592` tam giác**, `0` mục `<1.000` tris, `0` texture `512px`, `305/361` texture `2048²+`, `100%` truy vết `236/236` FBX ↔ `.blend` ↔ script dựng). Không sao chép canon cốt truyện, kịch bản thoại hay walkthrough; mọi nguồn chân lý kiến trúc/art/kỹ thuật/dữ liệu trỏ về [Core 03](../Core/03_World_Architecture_Bible.docx), [Core 05](../Core/05_Art_Audio_Bible.docx), [Core 06](../Core/06_Technical_Design_Document.docx) và [Core 07](../Core/07_Production_Database.xlsx).
 >
 > **Thư mục Quản lý Khoa học & Cổng Tra cứu Trực quan (`docs/campus/hospital-library/`):**
-> - **Cổng Quản lý Trực quan Offline (Visual Asset Manager HTML, 314 thumbnail 3D, lọc 3 tầng & chép `PlaceLib` 1-click):** [hospital-library/catalog.html](hospital-library/catalog.html)
-> - **Bảng kê Excel Bill of Materials (`300` đạo cụ/cấu kiện/công trình + `14` cụm phòng, UTF-8 BOM):** [hospital-library/inventory.csv](hospital-library/inventory.csv) · **Sổ quản trị 42 FBX phi thư viện:** [hospital-library/governed-non-library.csv](hospital-library/governed-non-library.csv)
+> - **Cổng Quản lý Trực quan Offline (Visual Asset Manager HTML, 375 thumbnail 3D, lọc 3 tầng & chép `PlaceLib` 1-click):** [hospital-library/catalog.html](hospital-library/catalog.html)
+> - **Bảng kê Excel Bill of Materials (`361` đạo cụ/cấu kiện/công trình + `14` cụm phòng, UTF-8 BOM):** [hospital-library/inventory.csv](hospital-library/inventory.csv) · **Sổ quản trị 45 FBX phi thư viện:** [hospital-library/governed-non-library.csv](hospital-library/governed-non-library.csv)
 > - **Danh mục phân cấp JSON Schema v2.4:** [hospital-library/manifest.json](hospital-library/manifest.json) *(đồng bộ 1:1 với [hospital-prop-library.json](hospital-prop-library.json), kèm tách sẵn `by-category/` 10 tệp & `by-room/` 29 loại phòng/không gian)*
-> - **Bảng đối chiếu trực quan 3D & 1080p:** [Ngoại thất, Mái chống nóng & Sân viện 2005 (`DEC-WORLD-13`)](evidence/vn2005-exterior-courtyard-campus.jpg) · [Buồng bệnh Nội trú & Đời sống Chăm nuôi 2005 (`DEC-WORLD-13`)](evidence/vn2005-wards-patient-life.jpg) · [Phòng khám, Khẩu hiệu, CRT & Văn hóa Hành chính 2005 (`DEC-WORLD-13`)](evidence/vn2005-clinics-signage-culture.jpg) · [Tổng quan 3D tiểu mục](evidence/hospital-library-thumbnails-overview.jpg) · [8 đạo cụ chuẩn Bộ Y tế](evidence/hospital-prop-library-catalog.jpg) · [Khối chính K-A Tầng 1](evidence/mainblock-ka-1f-clinical-rbn.jpg) · [Khối chính K-A Tầng 2](evidence/mainblock-ka-2f-wards-ns-rbn.jpg) · [Khối chính K-A Tầng 3 & B1](evidence/mainblock-ka-3f-b1-infra-rbn.jpg) · [Kiến trúc Trước/Sau (`DEC-WORLD-12`)](evidence/arch-integrity-before-after.jpg) · [Mái, Cửa & Thang Nâng cấp (`DEC-WORLD-12`)](evidence/arch-integrity-roof-portals-stairs.jpg) · [Khu phố 4 Mặt & Đời sống Vỉa hè](evidence/neighborhood-streetlife-4sides.jpg)
+> - **Bảng đối chiếu trực quan 3D & 1080p:** [Hồ sơ Đồng đều Đạo cụ, Decal & B↔R (`DEC-WORLD-18`)](../graphics/world18-aaa-prop-parity-decals-audit.md) · [Đối chiếu Trước/Sau (`DEC-WORLD-18`)](../graphics/world18-aaa-props-parity-before-after.jpg) · [Biến đổi B↔R & Đèn pin (`DEC-WORLD-18`)](../graphics/world18-br-decals-geometry-before-after.jpg) · [Đối chiếu Nội thất & Đạo cụ AAA Horror Trước/Sau (`DEC-WORLD-16`)](../graphics/aaa-props-20261221-comparison.jpg) · [Hồ sơ định lượng & QA (`DEC-WORLD-16`)](../graphics/aaa-props-20261221.json) · [Ảnh cận cảnh 9 đạo cụ nâng cấp AAA (`DEC-WORLD-14`)](evidence/env-aaa-20261218-closeups.jpg) · [Ngoại thất, Mái chống nóng & Sân viện 2005 (`DEC-WORLD-13`)](evidence/vn2005-exterior-courtyard-campus.jpg) · [Buồng bệnh Nội trú & Đời sống Chăm nuôi 2005 (`DEC-WORLD-13`)](evidence/vn2005-wards-patient-life.jpg) · [Phòng khám, Khẩu hiệu, CRT & Văn hóa Hành chính 2005 (`DEC-WORLD-13`)](evidence/vn2005-clinics-signage-culture.jpg) · [Tổng quan 3D tiểu mục](evidence/hospital-library-thumbnails-overview.jpg) · [8 đạo cụ chuẩn Bộ Y tế](evidence/hospital-prop-library-catalog.jpg) · [Khối chính K-A Tầng 1](evidence/mainblock-ka-1f-clinical-rbn.jpg) · [Khối chính K-A Tầng 2](evidence/mainblock-ka-2f-wards-ns-rbn.jpg) · [Khối chính K-A Tầng 3 & B1](evidence/mainblock-ka-3f-b1-infra-rbn.jpg) · [Kiến trúc Trước/Sau (`DEC-WORLD-12`)](evidence/arch-integrity-before-after.jpg) · [Mái, Cửa & Thang Nâng cấp (`DEC-WORLD-12`)](evidence/arch-integrity-roof-portals-stairs.jpg) · [Khu phố 4 Mặt & Đời sống Vỉa hè](evidence/neighborhood-streetlife-4sides.jpg)
 
 ---
 
@@ -48,7 +48,7 @@ So sánh trực tiếp giữa quy chuẩn thực tế Việt Nam (`R79–R82`) v
 
 ### 1.3. Mở rộng Lâm sàng & Cơ sở Hạ tầng Khối chính K-A (`DEC-WORLD-11` · `R95–R100`, +22 Prefab & +2 Room Presets)
 
-Nhằm hoàn thiện toàn bộ 4 tầng Khối chính K-A (`B1`, `1F`, `2F`, `3F`) theo `TCVN 4470/9213`, `QĐ 1895/2032`, `TT 08/1999`, `TCVN 8022-1 / ISO 7396-1`, `TT 18/2009 / QĐ 3671` và `TCVN 2622:1995`, thư viện bổ sung **2 bộ kit Cycles PBR mới** (`CTCC_REAL_MainBlockClinical.fbx` 16.618 tris + `CTCC_REAL_MainBlockInfra.fbx` 7.098 tris, 10 bản đồ 2048² cặp B↔R), **22 Prefab chuẩn hóa** và **2 Cụm Bài trí Phòng lắp ghép sẵn** (`PRESET-INJECTION-ROOM`, `PRESET-SLUICE-UTILITY`):
+Nhằm hoàn thiện toàn bộ 4 tầng Khối chính K-A (`B1`, `1F`, `2F`, `3F`) theo `TCVN 4470/9213`, `QĐ 1895/2032`, `TT 08/1999`, `TCVN 8022-1 / ISO 7396-1`, `TT 18/2009 / QĐ 3671` và `TCVN 2622:1995`, thư viện bổ sung **2 bộ kit Cycles PBR mới** (`CTCC_REAL_MainBlockClinical.fbx` 16.618 tris + `CTCC_REAL_MainBlockInfra.fbx` 7.098 tris *(DEC-WORLD-14: 27.762 tris / 12 sub-asset)*, 10 bản đồ 2048² cặp B↔R), **22 Prefab chuẩn hóa** và **2 Cụm Bài trí Phòng lắp ghép sẵn** (`PRESET-INJECTION-ROOM`, `PRESET-SLUICE-UTILITY`):
 
 | Nhóm bổ sung (`DEC-WORLD-11`) | Mã Thư viện mới | Số lượng | Căn cứ chuẩn |
 | --- | --- | ---: | --- |
@@ -71,7 +71,7 @@ Bổ sung **3 FBX Cycles PBR mới** (`CTCC_ENV_MainEntrancePortal_1987.fbx`, `C
 
 ### 1.5. Mở rộng Bản sắc Bệnh viện Đa khoa Việt Nam năm 2005 (`DEC-WORLD-13` · `R105–R110`, +24 Prefab & +2 Room Presets)
 
-Bổ sung **3 bộ kit Blender 4.5 Cycles PBR mới** (`CTCC_REAL_VN2005WardLife.fbx`, `CTCC_REAL_VN2005ClinicalOffice.fbx`, `CTCC_REAL_VN2005ArchSignage.fbx` — 24 sub-asset tách rời + 15 bản đồ PBR 2048² cặp B↔R `CAMPUS2_RealVN2005*` + 9 bảng in 2005 & 36 biển men xanh nâng cấp, 100% sạch `AR03`), **24 Prefab chuẩn hóa** và **2 Cụm Bài trí Phòng lắp ghép sẵn** (`PRESET-VN2005-WARD-BED`, `PRESET-VN2005-CLINIC-DESK`), nâng tổng thư viện lên **`300` Prefab (`1.162.731` tam giác đo thực tế Unity) + `14` Room Presets / `314` thumbnail 3D / `227/227` FBX (`0` orphan)**:
+Bổ sung **3 bộ kit Blender 4.5 Cycles PBR mới** (`CTCC_REAL_VN2005WardLife.fbx`, `CTCC_REAL_VN2005ClinicalOffice.fbx`, `CTCC_REAL_VN2005ArchSignage.fbx` — 24 sub-asset tách rời + 15 bản đồ PBR 2048² cặp B↔R `CAMPUS2_RealVN2005*` + 9 bảng in 2005 & 36 biển men xanh nâng cấp, 100% sạch `AR03`), **24 Prefab chuẩn hóa** và **2 Cụm Bài trí Phòng lắp ghép sẵn** (`PRESET-VN2005-WARD-BED`, `PRESET-VN2005-CLINIC-DESK`), nâng tổng thư viện lên **`300` Prefab + `14` Room Presets / `314` thumbnail 3D / `300/300` measured** *(sau `DEC-WORLD-14`: **`1.307.345` tam giác**; `229/229` FBX `0` orphan)*:
 
 | Nhóm bổ sung (`DEC-WORLD-13`) | Mã Thư viện mới | Số lượng | Căn cứ chuẩn |
 | --- | --- | ---: | --- |
@@ -81,26 +81,54 @@ Bổ sung **3 bộ kit Blender 4.5 Cycles PBR mới** (`CTCC_REAL_VN2005WardLife
 | **Công nghệ CRT & Văn hóa Hành chính 2005** | `LIB-ADMN-032` (Máy tính bàn CRT 15" kem Win98/2000 BHYT), `LIB-ADMN-033` (TV CRT 21" treo giá góc cao), `LIB-ADMN-034` (Mặt bàn bác sĩ lót kính + danh bạ + ấm chè + sổ BHYT hồng), `LIB-ADMN-035` (Bộ ấm chén tiếp khách men sứ) | `4` | `R109` |
 | **Cảnh quan Sân viện & Mái chống nóng 2005** | `LIB-EXT-051` (Cổ gốc cây quét vôi trắng chống sâu), `LIB-EXT-052` (Chốt vé gửi xe 500đ/1.000đ & dãy xe đạp sân viện), `LIB-ARCH-061` (Hệ mái tôn chống nóng khung kèo thép mạ kẽm) | `3` | `R105`, `R107` |
 
+### 1.6. Nâng cấp Hình học AAA Mặt đứng Kiến trúc & Đạo cụ Cận cảnh (`DEC-WORLD-14` · `TASK030-R`, +0 Prefab, nâng cấp in-place 25 FBX / 41 mục danh mục)
+
+Gia cố chiều sâu hình học kiến trúc và cận cảnh (không thêm tài nguyên ngoài, giữ nguyên `LIB-*`, GUID, pivot, atlas và canon) bằng thư viện dùng chung `tools/blender_assets/aaa_detail_lib.py`:
+- **3 mô-đun mặt đứng kính lặp nhịp 4,0 m:** `CTCC_ENV_MainFacadeBay_Glazed` (`19.666` tris toàn LOD; LOD0 `11.684`), `CTCC_ENV_ClinicFacadeBay_Glazed` (`16.924`; LOD0 `10.040`), `CTCC_ENV_WardBalconyBay_Glazed` (`23.359`; LOD0 `13.808`) — bổ sung đường diềm mái, hốc tường, khung bao cửa, hộp kỹ thuật, ống đứng, máng cáp, dây dẫn, bản lề, tay vịn, chân tường, khe ron và vết nứt.
+- **22 FBX / 38 mục đạo cụ & cấu kiện cận cảnh:** `EnamelSignPlate` `1.508`, `TropicalShrub` `3.644`, `GardenBollard` `6.774`, `CampusSiteDetails` (6 sub-asset `2.320–5.788` tris/sub), `MainBlockInfra` (12 sub-asset `898–7.674`, tổng kit `27.762` tris), `WallOutlet` `1.376`, `CH01CanopyDrain` `6.716`, `CH01DoorSill` `2.240`, `BladeSign` `2.096`, `FloorMapBoard` `2.118`, `HandSanitizer` `2.716`, `BreakerPanel` `3.386`, `WallVentGrille` `1.804`, `InfoCabinet` `3.766`, `WallGasManifold` `6.232`, `WardEnamelCup` `3.108`, `CH01CareSupplies` `5.084`, `ToiletPaper` `1.412`, `ToiletFittings` `2.332`, `GrabRail` `1.420`, `BedStatusBoard` `1.542`, `LinenBin` `4.004` — cạnh vát mềm, mép mỏng, gioăng, vít, bản lề, tay nắm, nếp gấp, khay trượt, nhãn; khóa tiền tố slot vật liệu khớp override scene.
+- **Danh mục & bằng chứng:** Tổng thư viện **`1.307.345` tam giác** (trung bình `4.357,8`), `44` FBX quản trị phi thư viện, `229/229` truy vết `0` orphan; `WORLD-ENV-AAA-Q01` Đạt (Blender 4.5.10 LTS headless + CLI), `WORLD-ENV-AAA-Q02` chờ Rebuild Unity & URP 1080p. [Hồ sơ đo & 41 mục thay đổi](evidence/env-aaa-geometry-20261218.json) · [Ảnh cận cảnh](evidence/env-aaa-20261218-closeups.jpg)
+
+### 1.7. Đạo cụ theo lớp thời gian (DEC-WORLD-15 · TASK030-T)
+
+Danh mục hiện có **360 prefab đo trong Unity, 14 cụm mẫu và 374 ảnh**. Tổng 1.362.762 tam giác là số cộng toàn danh mục, bao gồm các biến thể. Năm FBX mới dùng chung hai atlas RGBA 2048 × 2048, gồm 60 mẫu với 13.822 tam giác. Trong từng cặp liên tiếp, mã đầu dành cho B và mã kế tiếp dành cho R.
+
+| Nhóm | Dải mã | Nội dung |
+| --- | --- | --- |
+| Lâm sàng | LIB-CLIN-037…056 | Khay, vỉ thuốc, chai, ba kiểu dây, gạc và dụng cụ inox |
+| Đồ vải | LIB-WARD-028…039 | Chăn gối, khăn, rèm và túi |
+| Điện | LIB-MEP-051…058 | Dây xoắn, dây nguồn, ổ chia và máng |
+| Vệ sinh và lưu kho | LIB-HYGN-021…032 | Túi, thùng, xe đẩy, vụn vữa và cốc |
+| Dấu bề mặt | LIB-HYGN-033…040 | Mẫu xem trước vết xước, dịch, chân và nước. Scene dùng DecalProjector với hàng mặt nạ trong atlas. |
+
+Tủ LIB-WARD-005 có thân, cánh và ngăn kéo tách riêng. Dựng kit bằng Blender 4.5.10 với `tools/blender_assets/build_dressing.py`, cập nhật danh mục, chạy `HospitalPropLibraryBuilder.RebuildAndVerifyLibrary` rồi kiểm bằng `python tools/verify_dressing.py`. Quy trình dựng đầy đủ dùng `HospitalAuthoring.ReferenceScene`. Đo trực tiếp trên scene đã lưu bằng `HospitalAuthoring.VerifyDressing`. Đối chiếu WORLD-DRESS-Q01…05 trong [Core 07](../Core/07_Production_Database.xlsx).
+
+### 1.8. Đại tu Nội thất & Đạo cụ Chuẩn AAA Horror & Tích hợp 10/10 Hero-Closeup (`DEC-WORLD-16` · `TASK030-U`)
+
+Nâng cấp định lượng & thị giác toàn bộ thư viện lên **`361` Prefab đo trong Unity, `14` cụm mẫu, `375` ảnh thumbnail 3D, `235/235` FBX↔`.blend`↔`.py` (`0` orphan)**:
+- **Bước nhảy định lượng:** tổng tam giác `1.362.762` → **`1.948.542`** (`+43,0%`), trung bình `3.785,4` → **`5.397,6`**, trung vị `1.850` → **`2.072`**, p90 `9.238` → **`10.890`**, max `32.923` → **`118.088`** (LOD0 hero `63k–69,5k`), nhóm `<1.000` giảm `112/360` (`31,1%`) → **`66/361` (`18,3%`)**, nhóm `≥20.000` tăng `10` → **`16/361`** (`+60%`). Riêng `01_Ward_Furniture` đạt trung bình **`14.871,2` tris** (`2/40 < 1k`).
+- **Phá lặp mô-đun & tích hợp 10/10 hero-closeup sống trong game:** bổ sung **`LIB-WARD-040`** (`CTCC_LOC03_WardBedCaregiver`, `63.228` LOD0 / `107.485` toàn LOD) để 3 giường Phòng 101 dùng 3 mesh riêng biệt (`WardBed` `118.088`, `WardBedLived` `118.088`, `WardBedCaregiver` `107.485`), nâng `Ward102Bed` lên `66.052`, `MedicalCabinet` `46.504`, `IVStand` `28.932` (dây Catmull-Rom mượt), `CurtainAssembly` `24.364`, `BedsideCabinet` `14.888`, `ReceptionCounter` `33.536`, `ServiceDoor S2` `48.728`, `MainFacadeBay_Glazed` `21.514` (bậu & khuôn nội thất), cùng `GateArch`, `EntryCanopy`, `CorridorBeams`, `StaffCorridorArch`, `BreakerPanel`.
+- **Đồ họa & tiểu cảnh:** shader bán trong suốt `CTCC/HospitalTulle` cho màn tuyn điêu khắc (`LIB-WARD-022`, `16.392` tris), chồng ghế nhựa VN có lỗ ngón tay (`LIB-WARD-025`, `17.616` tris), 60 đạo cụ dressing nâng từ `14.686` → **`82.312` tris** kèm `DressingRelief_Normal.png` (`2048²`) và 7 bộ 4K BC5 `LargeRelief`. Kiểm chứng sống trên Windows x64 `0bf6249ce0bd`: [Hồ sơ định lượng & QA](../graphics/aaa-props-20261221.json) · [Bảng đối chiếu Trước/Sau](../graphics/aaa-props-20261221-comparison.jpg).
+
 ---
 
-## 2. Kiến trúc Thư mục Quản lý Khoa học 3 Tầng (`DEC-WORLD-08..13` · Zero-Breakage, 0 Orphan)
+## 2. Kiến trúc Thư mục Quản lý Khoa học 3 Tầng (`DEC-WORLD-08..16` · Zero-Breakage, 0 Orphan)
 
-Thay vì di chuyển trực tiếp tệp `.fbx`/`.blend` nguồn (gây gãy GUID hoặc đường dẫn xuất script Blender), hệ thống tổ chức song song **2 thư mục quản lý khoa học đồng bộ 1:1** trên nền kho nguồn bất biến (`Prototype/Assets/CTCC/Art/Meshes/` `227/227` FBX & `ArtSource/Blender/` `227/227` `.blend` truy vết 100%):
+Thay vì di chuyển trực tiếp tệp `.fbx`/`.blend` nguồn (gây gãy GUID hoặc đường dẫn xuất script Blender), hệ thống tổ chức song song **2 thư mục quản lý khoa học đồng bộ 1:1** trên nền kho nguồn bất biến (`Prototype/Assets/CTCC/Art/Meshes/` `235/235` FBX & `ArtSource/Blender/` `235/235` `.blend` truy vết 100%):
 
 ### 2.1. Thư mục Sản xuất Unity (`Prototype/Assets/CTCC/Art/Library/` — 36 Thư mục Con Khoa học)
 
 ```text
 Prototype/Assets/CTCC/Art/Library/
 ├── 00_Catalog_Index/
-│   └── HospitalPropLibrary.asset                # ScriptableObject tổng mục lục (300 Prefabs + 14 Room Presets)
-├── 01_Ward_Furniture/                           # [27 mục · 138.641 tris] Nội trú & Buồng bệnh (+Màn tuyn, Chiếu cói, Phích/Cà mèn, Ghế nhựa, Giường gấp, Dây phơi)
-├── 02_Clinical_Equipment/                       # [36 mục · 132.542 tris] Lâm sàng, Cấp cứu, X-Quang & Xét nghiệm (+Ghế đẩu inox BS, Tủ thuốc gỗ kính xanh)
-├── 03_Hygiene_Sanitation/                       # [20 mục ·  56.555 tris] Vệ sinh, Khử khuẩn & KSNK (+Bình lọc nước 20L kệ inox)
-├── 04_MEP_Signage_Safety/                       # [50 mục ·  66.526 tris] Cơ điện, Khí y tế, PCCC & Biển (+Quạt tường 2 dây, Hộp số quạt, Khẩu hiệu, 12 Điều Y Đức, Biểu giá 2005, Áp phích, Lịch bloc 18/11/2005)
-├── 05_Admin_Archive_Office/                     # [35 mục · 146.274 tris] Hành chính, Tiếp đón, Lưu trữ & Trực (+Máy tính CRT 15", TV CRT 21", Mặt bàn kính+trà+BHYT, Bộ ấm chén)
-├── 06_Logistics_Morgue_B1/                      # [19 mục ·  75.425 tris] Hậu cần, Bếp, Giặt là, Kho & Nhà đại thể
-├── 07_Courtyard_Exterior/                       # [52 mục · 258.569 tris] Ngoại thất, Sân vườn, Khu phố & Đời sống sân viện (+Gốc cây quét vôi, Chốt gửi xe đạp/xe máy)
-├── 08_Modular_Architecture/                     # [61 mục · 288.199 tris] Cấu kiện Kiến trúc Mô-đun, Cửa, Tum mái, Ram dốc & Mái tôn chống nóng (`DEC-WORLD-12..13`)
+│   └── HospitalPropLibrary.asset                # ScriptableObject tổng mục lục (361 Prefabs + 14 Room Presets)
+├── 01_Ward_Furniture/                           # [40 mục · 594.848 tris · TB 14.871] Nội trú & Buồng bệnh (3 giường P.101 độc lập + Ward102Bed 66k + Màn tuyn Tulle + Ghế nhựa VN)
+├── 02_Clinical_Equipment/                       # [56 mục · 199.010 tris · TB  3.554] Lâm sàng, Cấp cứu, X-Quang, Tủ thuốc 46,5k & 20 tiểu cảnh lâm sàng
+├── 03_Hygiene_Sanitation/                       # [40 mục ·  84.799 tris · TB  2.120] Vệ sinh, Khử khuẩn, KSNK & tiểu cảnh lưu kho/bề mặt
+├── 04_MEP_Signage_Safety/                       # [58 mục · 107.156 tris · TB  1.848] Cơ điện, Khí y tế, PCCC, Biển 2005 & dây/máng điện
+├── 05_Admin_Archive_Office/                     # [35 mục · 163.778 tris · TB  4.679] Hành chính, Quầy trực 33,5k, Lưu trữ, CRT & Trực
+├── 06_Logistics_Morgue_B1/                      # [19 mục ·  75.425 tris · TB  3.970] Hậu cần, Bếp, Giặt là, Kho & Nhà đại thể
+├── 07_Courtyard_Exterior/                       # [52 mục · 291.463 tris · TB  5.605] Ngoại thất, Cổng chính, Sân vườn, Khu phố & Đời sống sân viện
+├── 08_Modular_Architecture/                     # [61 mục · 432.063 tris · TB  7.083] Cấu kiện Kiến trúc Mô-đun, Mặt đứng kính nội thất, Cửa S2 48,7k & Mái chống nóng
 └── 09_Room_Presets/                             # [14 Nested Prefab] Cụm Bài trí Phòng Kéo-Thả (+PRESET-VN2005-WARD-BED, +PRESET-VN2005-CLINIC-DESK)
 ```
 
@@ -108,21 +136,21 @@ Prototype/Assets/CTCC/Art/Library/
 
 ```text
 docs/campus/hospital-library/
-├── catalog.html                  # Cổng Visual Asset Manager offline (lọc 3 tầng, 238 thumbnail 3D, BOM theo phòng, chép C#)
-├── inventory.csv                 # Bảng tính BOM mở trực tiếp bằng Excel (228 đạo cụ + 10 cụm phòng, đủ kích thước & nguồn)
-├── governed-non-library.csv      # Sổ kiểm soát 42 FBX phi thư viện (StoryExclusive / LegacySuperseded / CharacterRig / StoryVFX)
-├── manifest.json                 # Dữ liệu phân cấp JSON Schema v2.0.0 (đồng bộ 1:1 với hospital-prop-library.json)
+├── catalog.html                  # Cổng Visual Asset Manager offline (lọc 3 tầng, 375 thumbnail 3D, BOM theo phòng, chép C#)
+├── inventory.csv                 # Bảng tính BOM mở trực tiếp bằng Excel (361 đạo cụ + 14 cụm phòng, đủ kích thước & nguồn)
+├── governed-non-library.csv      # Sổ kiểm soát 44 FBX phi thư viện (StoryExclusive / LegacySuperseded / CharacterRig / StoryVFX)
+├── manifest.json                 # Dữ liệu phân cấp JSON Schema v2.4.0 (đồng bộ 1:1 với hospital-prop-library.json)
 ├── by-category/                  # 10 tệp JSON tách sẵn theo từng danh mục (01_Ward_Furniture.json .. 10_Governed_NonLibrary.json)
-├── by-room/                      # 25 tệp JSON BOM tách riêng cho từng loại phòng (Ward.json, ER_Trauma.json, Surgery.json...)
-└── thumbnails/                   # 238 ảnh PNG 256×256 render trực tiếp bằng camera URP 3D cho 228 Prefabs + 10 Room Presets
+├── by-room/                      # 29 tệp JSON BOM tách riêng cho từng loại phòng (Ward.json, ER_Trauma.json, Surgery.json...)
+└── thumbnails/                   # 375 ảnh PNG 256×256 render trực tiếp bằng camera URP 3D cho 361 Prefabs + 14 Room Presets
 ```
 
-### 2.3. Quản trị 42 FBX Phi Thư viện (0 Tệp Mồ côi & 100% Truy vết `.blend`/`.py` trên 212/212 FBX)
+### 2.3. Quản trị 44 FBX Phi Thư viện (0 Tệp Mồ côi & 100% Truy vết `.blend`/`.py` trên 235/235 FBX)
 
-Để đảm bảo kỷ luật tuyệt đối (`212/212` FBX trong `Prototype/Assets/CTCC/Art/Meshes/` đều có phân loại rõ ràng, truy vết đủ `212/212` tệp `.blend` trong `ArtSource/Blender/` và `212/212` script dựng trong `tools/`, **0 orphan**), 42 FBX không đưa vào kho tái sử dụng chung được lưu tại [governed-non-library.csv](hospital-library/governed-non-library.csv) và `by-category/10_Governed_NonLibrary.json`:
-- **`StoryExclusive` (30 tệp):** Các đạo cụ cốt truyện/vật chứng/câu đố độc bản của chương CH01–CH08 (như hòm thư ngoài cổng `T01`, sổ trực, hộp cầu chì, vật chứng `E01–E12`, nhật ký/tài liệu khóa tuyến cốt truyện). Không được đặt trùng ngoài beat canon.
+Để đảm bảo kỷ luật tuyệt đối (`235/235` FBX trong `Prototype/Assets/CTCC/Art/Meshes/` đều có phân loại rõ ràng, truy vết đủ `235/235` tệp `.blend` trong `ArtSource/Blender/` và `235/235` script dựng trong `tools/`, **0 orphan**), 44 FBX không đưa vào kho tái sử dụng chung được lưu tại [governed-non-library.csv](hospital-library/governed-non-library.csv) và `by-category/10_Governed_NonLibrary.json`:
+- **`StoryExclusive` (31 tệp):** Các đạo cụ cốt truyện/vật chứng/câu đố độc bản của chương CH01–CH08 (như hòm thư ngoài cổng `T01`, sổ trực, hộp cầu chì, vật chứng `E01–E12`, nhật ký/tài liệu khóa tuyến cốt truyện; bổ sung `CTCC_LOC02_S1DoorWorking`). Không được đặt trùng ngoài beat canon.
 - **`LegacySuperseded` (7 tệp):** Các mesh thử nghiệm thời kỳ đầu đã được thay bằng phiên bản hero/Cycles chi tiết hơn; giữ nguyên tệp nguồn để bảo toàn an toàn tham chiếu cũ, đánh dấu cấm dùng cho phòng mới.
-- **`CharacterRig` (4 tệp):** Hệ khung xương/mô hình nhân vật (Minh, Lan, Bảy, Orderly).
+- **`CharacterRig` (5 tệp):** Hệ khung xương/mô hình nhân vật (Minh, Lan, Bảy, Orderly; bổ sung `CTCC_CHR_MinhHand_Left_FP`).
 - **`StoryVFX` (1 tệp):** Hiệu ứng lưới chuyên biệt theo phân cảnh câu chuyện.
 
 ---
@@ -132,7 +160,7 @@ docs/campus/hospital-library/
 ### 3.1. Hợp đồng Hệ trục, Tâm đặt (`Pivot`) & Lớp R/B
 
 Mọi Prefab trong `Assets/CTCC/Art/Library/01..08/` và `09_Room_Presets/` đều tuân thủ 5 quy tắc cứng được kiểm chứng tự động bởi `HospitalPropLibraryBuilder.VerifyLibraryIntegrity`:
-1. **Hướng mặt trước chuẩn Unity (`+Z` Forward):** Unity FBX Importer ánh xạ mặt trước Blender `-Y` thẳng sang trục **`+Z`** (`localRotation = Quaternion.identity`) và trục đứng **`+Y`**, giúp cả Prefab đơn lẫn 10 cụm `Nested Prefab` quay đúng mũi tên xanh `+Z` của Unity.
+1. **Hướng mặt trước chuẩn Unity (`+Z` Forward):** Unity FBX Importer ánh xạ mặt trước Blender `-Y` thẳng sang trục **`+Z`** (`localRotation = Quaternion.identity`) và trục đứng **`+Y`**, giúp cả Prefab đơn lẫn 14 cụm `Nested Prefab` quay đúng mũi tên xanh `+Z` của Unity.
 2. **Tâm đặt (`Pivot`) theo loại gắn (`mountType`):**
    - `Floor` / `ExteriorGround`: tâm đáy chạm sàn `Y = 0` — đặt trực tiếp lên cao độ sàn (`0.00f`, `0.20f`, `0.30f`, `4.04f`...) không cần cộng bù.
    - `Wall`: mặt lưng sát tường tại `Z = 0`, nhô vào phòng theo hướng `+Z`.
@@ -145,17 +173,17 @@ Mọi Prefab trong `Assets/CTCC/Art/Library/01..08/` và `09_Room_Presets/` đ�
 ### 3.2. Ba Cách Tái sử dụng Thư viện (Cho Level Designer, Artist & Developer)
 
 #### Cách 1: Trình duyệt Trực quan trong Unity Editor & Kéo-thả 3 tầng (Level Design)
-- **Mở cửa sổ quản lý trực quan ngay trong Unity:** Menu `CTCC -> Library -> Hospital Asset Manager (Visual Browser)` (`HospitalPropLibraryWindow.cs`) để lọc theo 8 danh mục / 32 tiểu mục / 25 loại phòng / kiểu gắn / lớp R-B, xem ảnh thumbnail 3D, bấm **`Spawn in Scene`** đặt thẳng tại điểm nhìn Scene View (hỗ trợ `Undo`), **`Ping Prefab`**, hoặc **`Copy PlaceLib(...) C#`**.
+- **Mở cửa sổ quản lý trực quan ngay trong Unity:** Menu `CTCC -> Library -> Hospital Asset Manager (Visual Browser)` (`HospitalPropLibraryWindow.cs`) để lọc theo 8 danh mục / 33 tiểu mục / 29 loại phòng / kiểu gắn / lớp R-B, xem ảnh thumbnail 3D, bấm **`Spawn in Scene`** đặt thẳng tại điểm nhìn Scene View (hỗ trợ `Undo`), **`Ping Prefab`**, hoặc **`Copy PlaceLib(...) C#`**.
 - **Hoặc kéo-thả trực tiếp trong Project View (`Prototype/Assets/CTCC/Art/Library/`):**
   - Đồ đơn lẻ: mở đúng tiểu mục `01_Ward_Furniture/01A_Beds_And_Frames/` .. `08_Modular_Architecture/08D_Doors_Windows_And_Thresholds/` → kéo Prefab vào Scene.
-  - Dựng nhanh cả phòng: kéo trực tiếp một trong 10 cụm từ `09_Room_Presets/09A..09C/` (`PRESET-WARD-BAY.prefab`, `PRESET-CLINIC-EXAM.prefab`, `PRESET-NURSE-STATION.prefab`, `PRESET-MINOR-SURGERY.prefab`...).
-- Cập nhật lại toàn bộ thư viện & render 238 thumbnail 3D sau khi thêm tài sản mới:
+  - Dựng nhanh cả phòng: kéo trực tiếp một trong 14 cụm từ `09_Room_Presets/09A..09C/` (`PRESET-WARD-BAY.prefab`, `PRESET-CLINIC-EXAM.prefab`, `PRESET-NURSE-STATION.prefab`, `PRESET-MINOR-SURGERY.prefab`...).
+- Cập nhật lại toàn bộ thư viện & render 374 thumbnail 3D sau khi thêm tài sản mới:
   - `CTCC -> Library -> Rebuild Standardized Prefab Library`
-  - `CTCC -> Library -> Render 3D Preview Thumbnails (238 PNGs)`
+  - `CTCC -> Library -> Render 3D Preview Thumbnails`
   - `CTCC -> Library -> Verify Library Integrity`
 
 #### Cách 2: Mở Cổng Quản lý Trực quan Offline & Bảng tính Excel ngoài Unity
-- Mở thẳng [docs/campus/hospital-library/catalog.html](hospital-library/catalog.html) trên bất kỳ trình duyệt nào (100% offline, không cần server) để duyệt toàn bộ `228` đạo cụ + `10` cụm phòng có ảnh 3D, lọc BOM theo phòng và sao chép mã C# chỉ với 1 lần bấm.
+- Mở thẳng [docs/campus/hospital-library/catalog.html](hospital-library/catalog.html) trên bất kỳ trình duyệt nào (100% offline, không cần server) để duyệt toàn bộ `360` đạo cụ + `14` cụm phòng có ảnh 3D, lọc BOM theo phòng và sao chép mã C# chỉ với 1 lần bấm.
 - Mở [docs/campus/hospital-library/inventory.csv](hospital-library/inventory.csv) bằng Microsoft Excel để lập kế hoạch sản xuất, theo dõi ngân sách tam giác và phân công artist.
 
 #### Cách 3: Gọi bằng mã C# không dùng chuỗi FBX cứng (`HospitalAuthoring` / Procedural Dressing)
@@ -175,7 +203,7 @@ var sterilizers = lib.FindBySubFamily("02D"); // Toàn bộ nhóm Tiêm truyền
 
 #### Cách 4: Tra cứu cây thư mục, tiểu mục, BOM theo phòng & kiểm định bằng CLI (`tools/hospital_library_tool.py`)
 ```powershell
-# In toàn bộ cây thư mục 3 tầng (35 tiểu mục) kèm số lượng và ngân sách tam giác
+# In toàn bộ cây thư mục 3 tầng (33 tiểu mục + 3 nhóm Preset = 36 thư mục con) kèm số lượng và ngân sách tam giác
 python tools/hospital_library_tool.py tree
 
 # Xem danh sách vật dụng theo tiểu mục khoa học (VD: 02D, 06C, 01A)

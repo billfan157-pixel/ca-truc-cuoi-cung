@@ -37,11 +37,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "6 tay vặn sao nắp áp suất, van xả đồng thau, đồng hồ MPa 121/134°C.",
       "measuredSizeMeters": [
-        0.519,
+        0.563,
         1.003,
-        0.522
+        0.579
       ],
-      "triangleCount": 1512,
+      "triangleCount": 5720,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MedicalStandardKit.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_medical_standard_kit.py"
     },
@@ -158,11 +158,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.41,
-        0.29,
+        0.416,
+        0.323,
         0.74
       ],
-      "triangleCount": 956,
+      "triangleCount": 4004,
       "sourceBlend": "ArtSource/Blender/HALL_STAFF/CTCC_STAFF_LinenBin.blend",
       "generatorScript": "tools/blender_assets/hall_staff/build_staff_kit.py"
     },
@@ -202,9 +202,9 @@
       "measuredSizeMeters": [
         0.864,
         1.389,
-        0.45
+        0.452
       ],
-      "triangleCount": 1246,
+      "triangleCount": 4286,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_WardLife.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
     },
@@ -244,11 +244,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "TCVN 2622:1995; gắn tâm cao 1,24 m, mặt kính hướng ra lối đi.",
       "measuredSizeMeters": [
-        0.763,
-        0.785,
-        0.255
+        0.792,
+        1.331,
+        0.265
       ],
-      "triangleCount": 1306,
+      "triangleCount": 3974,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_ArchMEP.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
     },
@@ -285,11 +285,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.57,
-        0.73,
-        0.028
+        0.598,
+        0.758,
+        0.048
       ],
-      "triangleCount": 218,
+      "triangleCount": 2054,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_ArchMEP.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
     },
@@ -326,9 +326,9 @@
       "measuredSizeMeters": [
         1.3,
         2.25,
-        1.267
+        1.362
       ],
-      "triangleCount": 898,
+      "triangleCount": 4742,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_PROP_LogisticsMachinery.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_campus_v2_equipment.py"
     },
@@ -367,7 +367,7 @@
         1.668,
         0.548
       ],
-      "triangleCount": 1688,
+      "triangleCount": 3336,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_BasementService.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
     },

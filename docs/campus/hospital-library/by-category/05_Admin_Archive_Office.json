@@ -6,7 +6,7 @@
     "enName": "Administration, Reception, Archive & Hall",
     "itemCount": 35,
     "subFamilyCount": 4,
-    "totalTriangles": 146274,
+    "totalTriangles": 200266,
     "unityPrefabDir": "Assets/CTCC/Art/Library/05_Admin_Archive_Office",
     "subFamilies": [
       {
@@ -15,7 +15,7 @@
         "viName": "Quầy tiếp đón, Ghế chờ & Thông tin",
         "enName": "Reception Counters, Waiting & Info",
         "itemCount": 9,
-        "totalTriangles": 71000,
+        "totalTriangles": 94716,
         "unityPrefabDir": "Assets/CTCC/Art/Library/05_Admin_Archive_Office/05A_Reception_And_Information"
       },
       {
@@ -24,7 +24,7 @@
         "viName": "Bàn ghế làm việc & Văn phòng",
         "enName": "Office Desks, Seating & Cabinets",
         "itemCount": 16,
-        "totalTriangles": 44218,
+        "totalTriangles": 64178,
         "unityPrefabDir": "Assets/CTCC/Art/Library/05_Admin_Archive_Office/05B_Desks_Seating_And_Offices"
       },
       {
@@ -33,7 +33,7 @@
         "viName": "Kho lưu trữ & Hồ sơ bệnh án",
         "enName": "Medical Records & Archive Racks",
         "itemCount": 6,
-        "totalTriangles": 25940,
+        "totalTriangles": 31912,
         "unityPrefabDir": "Assets/CTCC/Art/Library/05_Admin_Archive_Office/05C_Archives_And_Records"
       },
       {
@@ -42,7 +42,7 @@
         "viName": "Hội trường giao ban & Sân khấu",
         "enName": "Briefing Hall & Conference Stage",
         "itemCount": 4,
-        "totalTriangles": 5116,
+        "totalTriangles": 9460,
         "unityPrefabDir": "Assets/CTCC/Art/Library/05_Admin_Archive_Office/05D_Briefing_Hall_And_Stage"
       }
     ]
@@ -79,11 +79,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        1.49,
-        1.13,
-        4.686
+        1.496,
+        1.131,
+        4.678
       ],
-      "triangleCount": 22010,
+      "triangleCount": 33536,
       "sourceBlend": "ArtSource/Blender/LOC02/CTCC_LOC02_ReceptionCounter.blend",
       "generatorScript": "tools/blender_assets/loc02/build_counter.py"
     },
@@ -117,11 +117,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.221,
+        0.223,
         2.476,
         2.64
       ],
-      "triangleCount": 21492,
+      "triangleCount": 23022,
       "sourceBlend": "ArtSource/Blender/LOC02/CTCC_ENV_ReceptionPartition.blend",
       "generatorScript": "tools/blender_assets/build_m2_architecture.py"
     },
@@ -155,11 +155,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.084,
-        1.28,
-        1.18
+        0.102,
+        1.335,
+        1.257
       ],
-      "triangleCount": 678,
+      "triangleCount": 3766,
       "sourceBlend": "ArtSource/Blender/WorldRealism/CTCC_LOC02_InfoCabinet.blend",
       "generatorScript": "tools/blender_assets/world_realism/build_interior_realism_kit.py"
     },
@@ -554,11 +554,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.66,
+        0.655,
         0.96,
-        0.662
+        0.67
       ],
-      "triangleCount": 448,
+      "triangleCount": 4404,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_PROP_AdminOfficeSet.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_campus_v2_equipment.py"
     },
@@ -636,11 +636,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Nội dung lịch trực & bảo trì 100% không spoiler.",
       "measuredSizeMeters": [
-        1.32,
-        0.971,
-        0.103
+        1.328,
+        0.975,
+        0.104
       ],
-      "triangleCount": 218,
+      "triangleCount": 3858,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_WardLife.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
     },
@@ -679,9 +679,9 @@
       "measuredSizeMeters": [
         0.74,
         0.983,
-        0.161
+        0.174
       ],
-      "triangleCount": 1128,
+      "triangleCount": 4172,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_WardLife.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
     },
@@ -719,11 +719,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Theo QĐ 1895/1997/QĐ-BYT, gắn cao 1,45 m ở sảnh chờ và khu khám.",
       "measuredSizeMeters": [
-        0.36,
-        0.46,
-        0.169
+        0.402,
+        0.476,
+        0.181
       ],
-      "triangleCount": 542,
+      "triangleCount": 3114,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MedicalStandardKit.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_medical_standard_kit.py"
     },
@@ -915,11 +915,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.476,
+        0.502,
         1.161,
-        0.703
+        0.709
       ],
-      "triangleCount": 972,
+      "triangleCount": 4268,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_AdminArchive.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
     },
@@ -957,11 +957,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.985,
-        0.426,
-        0.834
+        0.997,
+        0.47,
+        0.865
       ],
-      "triangleCount": 972,
+      "triangleCount": 3648,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_AdminArchive.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
     },
@@ -995,11 +995,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.78,
-        1.388,
-        0.569
+        0.8,
+        1.399,
+        0.6
       ],
-      "triangleCount": 860,
+      "triangleCount": 5204,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_PROP_BriefingPodium.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_campus_v2_equipment.py"
     },
@@ -1195,7 +1195,7 @@
         1.142,
         0.809
       ],
-      "triangleCount": 2052,
+      "triangleCount": 4488,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_WardLife.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
     },
@@ -1231,11 +1231,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Trang bị tiêu chuẩn phòng trực 24/24 bác sĩ & điều dưỡng nội trú theo QĐ 1895/1997.",
       "measuredSizeMeters": [
-        0.94,
-        0.88,
-        1.966
+        0.937,
+        0.932,
+        1.978
       ],
-      "triangleCount": 792,
+      "triangleCount": 7612,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockClinical.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
     },
@@ -1271,11 +1271,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Phân công bác sĩ trực 1/2, điều dưỡng trực, danh mục giường nặng — 100% phi spoiler.",
       "measuredSizeMeters": [
-        0.9,
-        0.719,
-        0.07
+        0.936,
+        0.761,
+        0.095
       ],
-      "triangleCount": 274,
+      "triangleCount": 1634,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockInfra.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
     },
@@ -1392,11 +1392,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Chi tiết mặt bàn bác sĩ/trạm trực không thể thiếu của bệnh viện Việt Nam 2005 (đặt trên mặt bàn +0,882 m).",
       "measuredSizeMeters": [
-        0.9,
-        0.238,
-        0.465
+        0.914,
+        0.416,
+        0.479
       ],
-      "triangleCount": 800,
+      "triangleCount": 4504,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005ClinicalOffice.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
     },

@@ -1,0 +1,245 @@
+{
+  "decision_id": "DEC-WORLD-18",
+  "task_id": "TASK030-W",
+  "asset_id": "WORLD-PARITY-AAA-A01",
+  "date": "2026-12-21",
+  "build_identity": {
+    "unity": "6000.3.28f1",
+    "revision": "bd074f7f91b42587da01d36ee361d4c47040d836",
+    "assembly_sha256": "f841d628977bcbdbd2474861c139c8614a89678f783ce3a87eebf8c45603d966",
+    "assembly_short": "f841d628977b",
+    "scenes_sha256": {
+      "scene_AnSinh_Bootstrap_sha256": "814f71f197d2234659b1d68733bfffac1242c895f5e071cab39ad88df0045ce0",
+      "scene_Campus_Grounds_sha256": "b47da8a7e41010672c48b2e6783a84f68a4e003c8600fcb2e2a8053d681158bd",
+      "scene_Campus_Interiors_sha256": "e7707c85e83d7c29e05515690d70ce3668e4264ac12fb2e3b432824b77b52a99",
+      "scene_LOC01_Exterior_sha256": "5f2f2453b516bcbff603f517cdd70ee01b92c0c73a6dc05afc8d885995d4e235",
+      "scene_LOC02_Reception_sha256": "ab7e01330ef75c789694e9803b2ad76e67248b3e27161443c7a390ec7394e1ab",
+      "scene_LOC03_Ward101_sha256": "f02709333d7db783fcbadc48ebd6df4c3a37cd95babe360a24240d0c309e0d83",
+      "scene_LOC04_Emergency_sha256": "a11e26085a9414198fa2677af7dc7f254b6f0900c5a906e37645a17a70c20260",
+      "scene_LOC05_ArchiveWing_sha256": "aec645a48eb61f017c7c62d6d05ee97ea4481c2da9ca00f96cc075f6926a39f9",
+      "scene_LOC09_ServiceWing_sha256": "15387a32a5e454a8d05b11d884e6e101ba6731420506ba7490b1f98da8175110"
+    }
+  },
+  "library_parity": {
+    "total_prefabs": 361,
+    "room_presets": 14,
+    "thumbnails_3d": 375,
+    "fbx_traced": "236/236 (0 orphans)",
+    "triangles_before_world16": 1948542,
+    "triangles_after_world18": 2225592,
+    "min_tris_before": 160,
+    "min_tris_after": 1044,
+    "median_tris_before": 2072,
+    "median_tris_after": 3280,
+    "mean_tris_before": 5397.6,
+    "mean_tris_after": 6165.1,
+    "p90_tris_after": 10890,
+    "max_tris_after": 118088,
+    "under_1000_tris_before": 66,
+    "under_1000_tris_after": 0,
+    "under_5000_tris_before": 276,
+    "under_5000_tris_after": 264,
+    "dressing_kit_60_tris_before": 82312,
+    "dressing_kit_60_tris_after": 177040,
+    "textures_512px_before": 12,
+    "textures_512px_after": 0,
+    "textures_1024px_before": 110,
+    "textures_1024px_after": 56,
+    "textures_2048px_plus_before": 239,
+    "textures_2048px_plus_after": 305,
+    "hospital_prop_pbr_before": 14,
+    "hospital_prop_pbr_after": 161,
+    "closeup_hero_pbr": 129,
+    "relief_audit_invalid": 0,
+    "relief_audit_total_pngs": 0
+  },
+  "decals_and_br_deltas": {
+    "layered_wear_families_before": 11,
+    "layered_wear_families_after": 19,
+    "new_families_added": [
+      "PuddleMirror",
+      "PovidineSpill",
+      "PlasterCrumbScatter",
+      "CornerWindDrift",
+      "StretcherWallGouge",
+      "BedDragScuff",
+      "DoorKickGrime",
+      "MattressTideStain"
+    ],
+    "live_layered_wear_projectors": 211,
+    "live_layered_wear_by_family": {
+      "StretcherWallGouge": 7,
+      "WallBaseGrime": 4,
+      "DrainStain": 5,
+      "PuddleMirror": 20,
+      "DampFloor": 15,
+      "PlasterPeel": 16,
+      "StretcherDragTrack": 15,
+      "PaintLoss": 8,
+      "Interior_HandPolish": 26,
+      "DoorKickGrime": 8,
+      "BedDragScuff": 13,
+      "PlasterCrumbScatter": 18,
+      "PovidineSpill": 11,
+      "CornerWindDrift": 11,
+      "MattressTideStain": 4,
+      "RustRun": 3,
+      "WaterRun": 11,
+      "MossDamp": 8,
+      "CH01_CeilingLeakStain": 8
+    },
+    "legacy_weathering_quads_before": 20,
+    "legacy_weathering_quads_after": 0,
+    "dressing_meshes_total": 643,
+    "dressing_meshes_B": 267,
+    "dressing_meshes_R": 376,
+    "dressing_decals_total": 15,
+    "verify_dressing_wear_projectors": 164,
+    "verify_dressing_total_projectors": 506,
+    "room_projector_counts": {
+      "LOC02": 54,
+      "P101": 61,
+      "HALL": 46,
+      "STAFF": 31,
+      "P102": 24,
+      "WC": 5,
+      "LOC05": 23
+    },
+    "max_room_projectors_cap": 84,
+    "stripped_projectors": 0,
+    "bed4_alcove_intrusions_B": 0
+  },
+  "verification": {
+    "verify_dressing_py": "PASS",
+    "verify_material_relief_py": "PASS (invalid=0)",
+    "validate_runtime_canon_m2": "PASS (0 errors)",
+    "hospital_library_validate": "PASS (361/361, 236/236, 0 orphans)",
+    "editor_verify_dressing": "PASS (meshes=643, totalProjectors=506, 42/42 wards >=12)",
+    "editor_verify_interior_details": "PASS (assets=15, fixed=47, B=32, solidColliders=17)",
+    "editor_dual_gi_bake": "PASS (16 B + 16 R maps, 1723/1723 paired surfaces, 39 room probes)",
+    "player_m2_slice": "PASS (CH01 Affirmed/Unverified/Refuted, TASK025-A/B, T02/T03/T08, Rebirth III Ph1-2)",
+    "player_dressing_1080p_high": "PASS (24 PNGs across 12 B+R views)",
+    "player_material_relief_1080p_high": "PASS (8x 4K BC5 mips=13, 19/19 families / 211 live projectors, 24 PNGs + verify_material_views.py PASS)",
+    "player_surface_gi_1080p_high": "PASS (all-B/all-R 8 zones, 1723 surfaces, 16 maps, 39 probes, 4 SSR draws, 6 reload cycles)"
+  },
+  "benchmark_1080p_medium_d3d12": {
+    "baseline_world16_0bf6249ce0bd": {
+      "passed": true,
+      "graphics_api": "Direct3D12",
+      "gpu": "Intel(R) Arc(TM) Graphics",
+      "cpu": "Intel(R) Core(TM) Ultra 7 155H",
+      "screen": "1920x1080",
+      "quality": "Medium",
+      "frames": 2399,
+      "lod_groups": 1228,
+      "streaming_textures": 713,
+      "active_mips_mib": 1419.8,
+      "wall_ms": {
+        "p50": 25.34,
+        "p95": 36.7,
+        "mean": 24.71
+      },
+      "main_ms": {
+        "p50": 5.11,
+        "p95": 9.42,
+        "mean": 5.63
+      },
+      "render_ms": {
+        "p50": 2.46,
+        "p95": 5.29,
+        "mean": 2.85
+      },
+      "gpu_ms_nz": {
+        "p50": 25.46,
+        "p95": 35.87,
+        "mean": 24.24
+      },
+      "draws": {
+        "p50": 1674.0,
+        "p95": 5117.0,
+        "mean": 1760.3
+      },
+      "setpass": {
+        "p50": 208.0,
+        "p95": 363.0,
+        "mean": 199.52
+      },
+      "triangles": {
+        "p50": 2365360.0,
+        "p95": 6222395.0,
+        "mean": 2548694.32
+      },
+      "unity_gb": {
+        "p50": 0.56,
+        "p95": 0.57,
+        "mean": 0.56
+      },
+      "system_gb": {
+        "p50": 4.35,
+        "p95": 4.39,
+        "mean": 4.35
+      }
+    },
+    "after_world18_f841d628977b": {
+      "passed": true,
+      "graphics_api": "Direct3D12",
+      "gpu": "Intel(R) Arc(TM) Graphics",
+      "cpu": "Intel(R) Core(TM) Ultra 7 155H",
+      "screen": "1920x1080",
+      "quality": "Medium",
+      "frames": 2363,
+      "lod_groups": 1285,
+      "streaming_textures": 722,
+      "active_mips_mib": 2162.8,
+      "wall_ms": {
+        "p50": 25.26,
+        "p95": 36.61,
+        "mean": 24.86
+      },
+      "main_ms": {
+        "p50": 5.67,
+        "p95": 10.21,
+        "mean": 6.19
+      },
+      "render_ms": {
+        "p50": 2.58,
+        "p95": 5.66,
+        "mean": 2.98
+      },
+      "gpu_ms_nz": {
+        "p50": 25.51,
+        "p95": 36.06,
+        "mean": 24.71
+      },
+      "draws": {
+        "p50": 1679.0,
+        "p95": 5261.0,
+        "mean": 1780.43
+      },
+      "setpass": {
+        "p50": 214.0,
+        "p95": 343.0,
+        "mean": 201.5
+      },
+      "triangles": {
+        "p50": 2326777.0,
+        "p95": 6585614.0,
+        "mean": 2661455.81
+      },
+      "unity_gb": {
+        "p50": 0.54,
+        "p95": 0.55,
+        "mean": 0.54
+      },
+      "system_gb": {
+        "p50": 5.23,
+        "p95": 5.28,
+        "mean": 5.23
+      }
+    }
+  },
+  "open_human_gates": [
+    "WORLD-PARITY-AAA-Q04 (desktop target GPU 60 FPS + human visual/art sign-off)",
+    "WORLD-GI-Q03 / WORLD-ARCH-AAA-Q04 / TASK010 / TASK026-028"
+  ]
+}

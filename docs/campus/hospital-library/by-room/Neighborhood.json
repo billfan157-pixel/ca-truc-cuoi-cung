@@ -227,11 +227,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.98,
+        0.986,
         3.41,
-        0.24
+        0.27
       ],
-      "triangleCount": 414,
+      "triangleCount": 4270,
       "sourceBlend": "ArtSource/Blender/Neighborhood/CTCC_URBAN_StreetPropsKit.blend",
       "generatorScript": "tools/blender_assets/neighborhood/build_neighborhood_kits.py"
     },
@@ -265,11 +265,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.64,
-        2.98,
-        0.22
+        0.664,
+        2.992,
+        0.264
       ],
-      "triangleCount": 160,
+      "triangleCount": 2948,
       "sourceBlend": "ArtSource/Blender/Neighborhood/CTCC_URBAN_StreetPropsKit.blend",
       "generatorScript": "tools/blender_assets/neighborhood/build_neighborhood_kits.py"
     },
@@ -380,11 +380,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        1.72,
-        2.108,
-        1.119
+        1.741,
+        2.123,
+        1.138
       ],
-      "triangleCount": 862,
+      "triangleCount": 5772,
       "sourceBlend": "ArtSource/Blender/Neighborhood/CTCC_URBAN_StreetPropsKit.blend",
       "generatorScript": "tools/blender_assets/neighborhood/build_neighborhood_kits.py"
     },
@@ -419,11 +419,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        1.28,
-        1.625,
-        0.68
+        1.3,
+        1.658,
+        0.7
       ],
-      "triangleCount": 540,
+      "triangleCount": 3756,
       "sourceBlend": "ArtSource/Blender/Neighborhood/CTCC_URBAN_StreetPropsKit.blend",
       "generatorScript": "tools/blender_assets/neighborhood/build_neighborhood_kits.py"
     },
@@ -457,11 +457,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        1.4,
-        0.12,
-        1.4
+        1.405,
+        1.14,
+        1.405
       ],
-      "triangleCount": 540,
+      "triangleCount": 3312,
       "sourceBlend": "ArtSource/Blender/Neighborhood/CTCC_URBAN_StreetPropsKit.blend",
       "generatorScript": "tools/blender_assets/neighborhood/build_neighborhood_kits.py"
     },
@@ -495,11 +495,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        1.55,
-        1.62,
-        0.44
+        1.575,
+        1.673,
+        0.48
       ],
-      "triangleCount": 544,
+      "triangleCount": 2024,
       "sourceBlend": "ArtSource/Blender/Neighborhood/CTCC_URBAN_StreetPropsKit.blend",
       "generatorScript": "tools/blender_assets/neighborhood/build_neighborhood_kits.py"
     },
@@ -609,11 +609,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.56,
-        0.954,
-        1.72
+        0.573,
+        0.965,
+        1.764
       ],
-      "triangleCount": 716,
+      "triangleCount": 4816,
       "sourceBlend": "ArtSource/Blender/Neighborhood/CTCC_URBAN_StreetVehicles.blend",
       "generatorScript": "tools/blender_assets/neighborhood/build_neighborhood_kits.py"
     }

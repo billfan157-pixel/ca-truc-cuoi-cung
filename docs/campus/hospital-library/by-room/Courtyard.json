@@ -1,6 +1,6 @@
 {
   "roomType": "Courtyard",
-  "itemCount": 41,
+  "itemCount": 45,
   "presetCount": 0,
   "recommendedPresets": [],
   "items": [
@@ -37,11 +37,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Dùng cho người nhà ngồi chăm bệnh tại buồng bệnh và quầy nước sôi căng-tin sân viện.",
       "measuredSizeMeters": [
-        0.702,
-        0.573,
-        0.372
+        0.786,
+        0.553,
+        0.446
       ],
-      "triangleCount": 2280,
+      "triangleCount": 17616,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005WardLife.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
     },
@@ -77,11 +77,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Hình ảnh đặc trưng lô-gia ban công dãy nội trú Khối K-C 2005.",
       "measuredSizeMeters": [
-        2.727,
-        1.56,
-        0.386
+        2.789,
+        1.58,
+        0.404
       ],
-      "triangleCount": 2084,
+      "triangleCount": 4700,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005WardLife.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
     },
@@ -158,11 +158,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.897,
+        0.898,
         0.907,
         0.41
       ],
-      "triangleCount": 1556,
+      "triangleCount": 3392,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_ArchMEP.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
     },
@@ -311,10 +311,10 @@
       "notes": "",
       "measuredSizeMeters": [
         3.64,
-        4.131,
+        4.13,
         0.56
       ],
-      "triangleCount": 6158,
+      "triangleCount": 8864,
       "sourceBlend": "ArtSource/Blender/LOC01/CTCC_LOC01_GateArchAndPillars.blend",
       "generatorScript": "tools/blender_assets/loc01/build_loc01_arch_kit.py"
     },
@@ -577,11 +577,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        6.24,
-        2.786,
-        4.831
+        6.26,
+        2.805,
+        4.925
       ],
-      "triangleCount": 1262,
+      "triangleCount": 6124,
       "sourceBlend": "ArtSource/Blender/CTCC_ENV_ParkingShedBay.blend",
       "generatorScript": "tools/blender_assets/build_campus_kit.py"
     },
@@ -653,11 +653,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        1.54,
-        0.854,
-        0.603
+        1.56,
+        0.913,
+        0.617
       ],
-      "triangleCount": 1950,
+      "triangleCount": 6112,
       "sourceBlend": "ArtSource/Blender/LOC01/CTCC_PROP_TerrazzoBench.blend",
       "generatorScript": "tools/blender_assets/build_m2_props.py"
     },
@@ -691,11 +691,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.4,
-        0.93,
-        0.34
+        0.488,
+        0.796,
+        0.35
       ],
-      "triangleCount": 308,
+      "triangleCount": 2320,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_ENV_CampusSiteDetails.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_campus_v2_mep_site.py"
     },
@@ -729,11 +729,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        1.8,
-        8.715,
-        1.8
+        1.85,
+        8.72,
+        1.85
       ],
-      "triangleCount": 544,
+      "triangleCount": 4856,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_ENV_CampusSiteDetails.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_campus_v2_mep_site.py"
     },
@@ -768,10 +768,10 @@
       "notes": "",
       "measuredSizeMeters": [
         2.36,
-        2.421,
-        0.643
+        2.422,
+        0.74
       ],
-      "triangleCount": 552,
+      "triangleCount": 5788,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_ENV_CampusSiteDetails.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_campus_v2_mep_site.py"
     },
@@ -805,11 +805,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        1.3,
-        0.96,
-        0.62
+        1.336,
+        1.031,
+        0.664
       ],
-      "triangleCount": 608,
+      "triangleCount": 3312,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_ENV_CampusSiteDetails.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_campus_v2_mep_site.py"
     },
@@ -843,11 +843,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        2.9,
-        0.524,
-        0.604
+        2.928,
+        0.512,
+        0.635
       ],
-      "triangleCount": 512,
+      "triangleCount": 3772,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_ENV_CampusSiteDetails.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_campus_v2_mep_site.py"
     },
@@ -881,11 +881,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.14,
-        3.937,
-        0.3
+        0.3,
+        4.0,
+        0.32
       ],
-      "triangleCount": 396,
+      "triangleCount": 3452,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_ENV_CampusSiteDetails.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_campus_v2_mep_site.py"
     },
@@ -957,11 +957,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.263,
-        0.715,
-        0.27
+        0.284,
+        0.742,
+        0.284
       ],
-      "triangleCount": 352,
+      "triangleCount": 2820,
       "sourceBlend": "ArtSource/Blender/LOC01/CTCC_LOC01_CourtyardProps.blend",
       "generatorScript": "tools/blender_assets/loc01/build_loc01_landscape_props.py"
     },
@@ -995,11 +995,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.48,
-        1.74,
-        0.241
+        0.52,
+        1.806,
+        0.263
       ],
-      "triangleCount": 488,
+      "triangleCount": 3852,
       "sourceBlend": "ArtSource/Blender/LOC01/CTCC_LOC01_CourtyardProps.blend",
       "generatorScript": "tools/blender_assets/loc01/build_loc01_landscape_props.py"
     },
@@ -1148,11 +1148,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        7.654,
-        5.796,
-        7.734
+        7.845,
+        5.707,
+        8.28
       ],
-      "triangleCount": 6513,
+      "triangleCount": 12835,
       "sourceBlend": "ArtSource/Blender/LOC01/CTCC_ENV_CourtyardTree_A.blend",
       "generatorScript": "tools/blender_assets/build_vegetation.py"
     },
@@ -1186,11 +1186,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        6.668,
-        4.749,
-        6.285
+        6.784,
+        4.637,
+        7.508
       ],
-      "triangleCount": 4209,
+      "triangleCount": 12835,
       "sourceBlend": "ArtSource/Blender/CTCC_ENV_CourtyardTree_B.blend",
       "generatorScript": "tools/blender_assets/build_vegetation.py"
     },
@@ -1224,11 +1224,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        1.449,
-        1.523,
-        0.894
+        1.462,
+        1.487,
+        0.916
       ],
-      "triangleCount": 280,
+      "triangleCount": 3644,
       "sourceBlend": "ArtSource/Blender/CTCC_ENV_TropicalShrub.blend",
       "generatorScript": "tools/blender_assets/build_m2_props.py"
     },
@@ -1300,11 +1300,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.26,
-        0.26,
-        0.895
+        0.288,
+        0.909,
+        0.288
       ],
-      "triangleCount": 560,
+      "triangleCount": 6804,
       "sourceBlend": "ArtSource/Blender/WorldRealism/CTCC_ENV_GardenBollard.blend",
       "generatorScript": "tools/blender_assets/world_realism/build_exterior_realism_kit.py"
     },
@@ -1491,11 +1491,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Đặc trưng nhận diện sân bệnh viện/công sở Việt Nam: thân cây quét vôi trắng cao 1,2 m chống sâu đục thân.",
       "measuredSizeMeters": [
-        1.3,
-        1.2,
-        1.3
+        1.324,
+        1.182,
+        1.324
       ],
-      "triangleCount": 500,
+      "triangleCount": 4776,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005ArchSignage.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
     },
@@ -1536,6 +1536,160 @@
       "triangleCount": 3614,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005ArchSignage.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
+    },
+    {
+      "libId": "LIB-EXT-053",
+      "categoryCode": "LIB-EXT",
+      "categoryFolder": "07_Courtyard_Exterior",
+      "subFamilyCode": "07C",
+      "subFamilyFolder": "07C_Landscape_And_Street_Furniture",
+      "subFamilyViName": "Cảnh quan, Ghế đá, Cây & Đèn sân",
+      "subFamilyEnName": "Landscaping, Benches & Site Lighting",
+      "viName": "Khóm cau cảnh nhiệt đới 5 thân đốt tre (Areca Palm)",
+      "enName": "Multi-Stem Tropical Areca Palm Cluster",
+      "era": "1987-2012",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_ENV_ArecaPalmCluster",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_ENV_ArecaPalmCluster.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07C_Landscape_And_Street_Furniture/LIB-EXT-053_ENV_ArecaPalmCluster.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-EXT-053.png",
+      "mountType": "ExteriorGround",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Courtyard"
+      ],
+      "researchRefs": [
+        "R73"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "5 thân cau cảnh có đốt lá và 18 tàu lá lông chim uốn vòm 3D dùng atlas 2K TropicalPalm (DEC-WORLD-20 P1-5).",
+      "measuredSizeMeters": [
+        4.015,
+        3.096,
+        3.562
+      ],
+      "triangleCount": 5296,
+      "sourceBlend": "ArtSource/Blender/CTCC_ENV_ArecaPalmCluster.blend",
+      "generatorScript": "tools/blender_assets/build_vegetation.py"
+    },
+    {
+      "libId": "LIB-EXT-054",
+      "categoryCode": "LIB-EXT",
+      "categoryFolder": "07_Courtyard_Exterior",
+      "subFamilyCode": "07C",
+      "subFamilyFolder": "07C_Landscape_And_Street_Furniture",
+      "subFamilyViName": "Cảnh quan, Ghế đá, Cây & Đèn sân",
+      "subFamilyEnName": "Landscaping, Benches & Site Lighting",
+      "viName": "Màn dây leo trầu bà / thằn lằn rủ mặt tiền & lam chắn nắng",
+      "enName": "Cascading Architectural Facade Vine Drape",
+      "era": "2005-2012",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_ENV_FacadeVineDrape",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_ENV_FacadeVineDrape.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07C_Landscape_And_Street_Furniture/LIB-EXT-054_ENV_FacadeVineDrape.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-EXT-054.png",
+      "mountType": "WallMount",
+      "defaultLayer": "RealR",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Courtyard",
+        "Facade"
+      ],
+      "researchRefs": [
+        "R73"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "Thân dây leo gỗ bám tường + 8 lớp màn lá trầu bà/thằn lằn 3D rủ sâu 2,5 m dùng atlas 2K TropicalVine.",
+      "measuredSizeMeters": [
+        0.261,
+        2.425,
+        2.444
+      ],
+      "triangleCount": 1839,
+      "sourceBlend": "ArtSource/Blender/CTCC_ENV_FacadeVineDrape.blend",
+      "generatorScript": "tools/blender_assets/build_vegetation.py"
+    },
+    {
+      "libId": "LIB-EXT-055",
+      "categoryCode": "LIB-EXT",
+      "categoryFolder": "07_Courtyard_Exterior",
+      "subFamilyCode": "07C",
+      "subFamilyFolder": "07C_Landscape_And_Street_Furniture",
+      "subFamilyViName": "Cảnh quan, Ghế đá, Cây & Đèn sân",
+      "subFamilyEnName": "Landscaping, Benches & Site Lighting",
+      "viName": "Đệm rêu nhung nhiệt đới 3D bám gờ tường rào & bồn cây",
+      "enName": "3D Velvet Tropical Bryophyte Moss Clump",
+      "era": "2005-2012",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_ENV_WallMossClump",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_ENV_WallMossClump.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07C_Landscape_And_Street_Furniture/LIB-EXT-055_ENV_WallMossClump.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-EXT-055.png",
+      "mountType": "ExteriorGround",
+      "defaultLayer": "RealR",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Courtyard",
+        "Facade"
+      ],
+      "researchRefs": [
+        "R73"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "7 múi rêu nhung 3D kèm viền rêu lông chim bán trong suốt bám đỉnh bồn cây, mái đón và gờ tường rào.",
+      "measuredSizeMeters": [
+        1.517,
+        0.602,
+        0.096
+      ],
+      "triangleCount": 1424,
+      "sourceBlend": "ArtSource/Blender/CTCC_ENV_WallMossClump.blend",
+      "generatorScript": "tools/blender_assets/build_vegetation.py"
+    },
+    {
+      "libId": "LIB-EXT-056",
+      "categoryCode": "LIB-EXT",
+      "categoryFolder": "07_Courtyard_Exterior",
+      "subFamilyCode": "07C",
+      "subFamilyFolder": "07C_Landscape_And_Street_Furniture",
+      "subFamilyViName": "Cảnh quan, Ghế đá, Cây & Đèn sân",
+      "subFamilyEnName": "Landscaping, Benches & Site Lighting",
+      "viName": "Bụi dương xỉ nhiệt đới 16 tàu lá uốn vòm",
+      "enName": "Radial Tropical Monsoon Sword-Fern Clump",
+      "era": "1987-2012",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_ENV_TropicalFernClump",
+      "subPart": "",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_ENV_TropicalFernClump.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/07_Courtyard_Exterior/07C_Landscape_And_Street_Furniture/LIB-EXT-056_ENV_TropicalFernClump.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-EXT-056.png",
+      "mountType": "ExteriorGround",
+      "defaultLayer": "PermanentRB",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Courtyard"
+      ],
+      "researchRefs": [
+        "R73"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "16 tàu lá dương xỉ 2 tầng với gân lá 3D và normal map giọt nước dùng atlas 2K TropicalPalm.",
+      "measuredSizeMeters": [
+        1.745,
+        0.395,
+        1.72
+      ],
+      "triangleCount": 2039,
+      "sourceBlend": "ArtSource/Blender/CTCC_ENV_TropicalFernClump.blend",
+      "generatorScript": "tools/blender_assets/build_vegetation.py"
     },
     {
       "libId": "LIB-ARCH-061",

@@ -11,6 +11,7 @@ Hồ sơ vận hành hợp nhất toàn bộ các **cổng nghiệm thu con ngư
 | --- | --- | --- | --- |
 | Playtest người chơi mù (≥ 6 người mới) | `TASK010` | **MỞ (`0/6`)** | Phần 1 · Bộ Công cụ Playtest Mù (`TASK010`) |
 | Thẩm định 3 chuyên gia độc lập (Kiến trúc/Y tế, PCCC lịch sử, Provenance) | `TASK026`, `TASK027`, `TASK028` | **MỞ (`0/3`)** | Phần 2 · Hồ sơ Thẩm định Chuyên gia |
+| Thẩm định Đạo diễn Mỹ thuật AAA & Rubric 14 phòng (`VT-01`–`VT-05`, `DEC-WORLD-20`) | `TASK030-Y-AD` *(gắn `TASK026`)* | **MỞ (`0/1`)** | Phần 3B · Phiếu Chấm Điểm Đạo diễn Mỹ thuật AAA |
 | Phiếu kiểm duyệt trực tiếp cụm hiện vật CH01 trên build Windows | `TASK026–028` (CH01) | **MỞ (`0/3`)** | Phần 3 · Phiếu Kiểm duyệt Trực tiếp CH01 |
 | Errata đã chủ dự án duyệt (`EVT026` mốc `~03:25 → 04:15`, `E03/C02`) | `TASK027`, `CH03` | **ĐÃ DUYỆT** | Phần 4 · Errata Áp dụng |
 | Bảng truy vết đường dẫn lịch sử cũ (`docs/m2/`, `docs/m3/`, `docs/archive/`) | Tham chiếu Core 07 | **LƯU TRỮ GIT** | Phần 5 · Bảng Truy vết Lưu trữ Git (`345034c`) |
@@ -87,6 +88,8 @@ Ask these 5 open-ended questions immediately after the participant finishes (bef
 4. **Q4 (Emotional & Horror Tone):** *"Khoảnh khắc nào khiến bạn thấy ấn tượng hoặc bất an nhất (gặp Lan, hành lang tối, kho giường 4, hay Kẻ Giữ Cửa)? Có đoạn nào gây khó chịu thị giác hoặc quá tối không?"*
 5. **Q5 (Navigation & Clarity):** *"Có lúc nào bạn không biết phải đi đâu, hoặc bỏ sót manh mối vì quá tối hay khó nhìn không? Gợi ý nhẹ (nếu xuất hiện) có hữu ích không?"*
 6. **Q6 (Canon & Spoiler Check — `V22-Q03`):** *"Sau khi chơi xong, bạn nghĩ điều gì đã xảy ra với Lan và với bệnh viện?"* *(Confirm player did NOT see any premature CH04 reveal / spoiler.)*
+7. **Q7 (Visual Readability & Flashlight Comfort — `DEC-WORLD-20` P2-9):** *"Khi dùng đèn pin soi hành lang, giường bệnh hay bảng giấy tờ ở khoảng cách gần, ánh sáng có bị lóa trắng hoặc khó đọc chi tiết vật chứng không?"*
+8. **Q8 (Hospital Realism & Environmental Storytelling — `DEC-WORLD-20` P2-9):** *"Cảnh sân ngoài trời (cây cối, dây leo, mặt tiền) và nội thất các phòng (`LOC02`, `P.101`, `P.102`, `STAFF`, `LOC04`) có tạo cảm giác bệnh viện Việt Nam thật và có chi tiết khiến bạn tự tò mò dừng lại quan sát không?"*
 
 ---
 
@@ -241,6 +244,33 @@ Record the source and revision, specialist name and credentials, dated findings 
 | Cân bằng mix âm thanh không gian, độ tiết chế của `DeferredMicroShift` (rèm tự khép, đèn tuýp tắt 0,6s, ghế kéo `ChairScrape.wav`, tiếng gõ sau vách `PartitionKnock.wav` ở nhánh `Affirmed`) & mức an toàn trợ năng (`reduceMotion`, `monoAudio`, chú thích có hướng) | Chơi bằng tai nghe stereo + kiểm tra cài đặt `reduceMotion` & `monoAudio` | **MỞ** | |
 
 - **Người duyệt (`TASK028`):** *(Chờ chuyên gia y tế / đạo diễn âm thanh)* · **Kết quả:** **PENDING**
+
+---
+
+### Phần 3B · Phiếu Chấm Điểm Đạo diễn Mỹ thuật AAA & Rubric 14 Phòng (`TASK030-Y-AD` — `0/1 PENDING`)
+
+- **Phạm vi:** Nghiệm thu nâng cấp đồ họa P1/P2 (`DEC-WORLD-20` · `TASK030-Y`) đối chiếu bộ 5 Visual Target chuẩn AAA Horror (`VT-01`–`VT-05`) tại [aaa-visual-target-and-room-rubric.md](../graphics/aaa-visual-target-and-room-rubric.md).
+- **Trạng thái:** **MỞ — PENDING HUMAN SIGN-OFF (`0/1` Đạo diễn Mỹ thuật độc lập)** *(Điểm máy trong `aaa-world20-rubric-scores.json` chỉ là chỉ số kỹ thuật tự động, không thay thế quyết định thẩm mỹ của Đạo diễn Mỹ thuật).*
+- **Ngưỡng đạt:** Trung bình phòng `>= 4,0/5,0`, không có trục `< 3,5/5,0`, các phòng manh mối chính (`LOC01`, `LOC02`, `P.101`, `STAFF`, `LOC04`, `LOC09`) có `Readability >= 4,5/5,0`.
+
+| Phòng / Không gian | Target | Composition (1–5) | Lighting (1–5) | Material (1–5) | Density (1–5) | Readability (1–5) | Đạt? (Y/N) | Ghi chú chỉnh sửa |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `LOC01` Sân cổng & Ngoại thất | `VT-03/04` | — | — | — | — | — | Pending | |
+| `LOC02` Sảnh tiếp đón | `VT-01/03` | — | — | — | — | — | Pending | |
+| `P.102` Buồng Nội 102 | `VT-02/05` | — | — | — | — | — | Pending | |
+| `HALL` Hành lang chính 1F | `VT-01/02` | — | — | — | — | — | Pending | |
+| `STAFF` Phòng trực nhân viên | `VT-02/05` | — | — | — | — | — | Pending | |
+| `P.101` Buồng bệnh 101 | `VT-02/03` | — | — | — | — | — | Pending | |
+| `Kho giường` Hốc Giường 4 | `VT-02/03` | — | — | — | — | — | Pending | |
+| `LOC04` Khoa Cấp cứu | `VT-03/05` | — | — | — | — | — | Pending | |
+| `LOC09` Nhà đại thể B1 | `VT-05/01` | — | — | — | — | — | Pending | |
+| `KA-101W` Sảnh thang máy cáng | `VT-01/05` | — | — | — | — | — | Pending | |
+| `KA-102W` Phòng tiêm / Lấy máu | `VT-02/05` | — | — | — | — | — | Pending | |
+| `KA-103W` Phòng Sluice | `VT-05/02` | — | — | — | — | — | Pending | |
+| `KA-107N` Phòng trực Bác sĩ | `VT-02/03` | — | — | — | — | — | Pending | |
+| `KA-108E1` Tiệt khuẩn CSSD | `VT-05/01` | — | — | — | — | — | Pending | |
+
+- **Đạo diễn Mỹ thuật (`TASK030-Y-AD`):** `________________` · **Ngày:** `________` · **Kết luận:** `[ ] Pass AAA  [ ] Pass w/ Polish  [ ] Revise`
 
 ---
 

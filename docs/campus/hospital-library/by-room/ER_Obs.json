@@ -37,11 +37,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Chuẩn 1900x900x540mm theo TCVN 6913:2001.",
       "measuredSizeMeters": [
-        0.952,
+        0.906,
         1.141,
-        2.088
+        2.106
       ],
-      "triangleCount": 30666,
+      "triangleCount": 109335,
       "sourceBlend": "ArtSource/Blender/LOC03/CTCC_PROP_WardBed.blend",
       "generatorScript": "tools/blender_assets/build_furniture.py"
     },
@@ -77,13 +77,13 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Chuẩn 400x350x800mm có lan can chống rơi & ngăn kéo.",
       "measuredSizeMeters": [
-        0.607,
-        0.803,
-        0.493
+        0.595,
+        0.827,
+        0.496
       ],
-      "triangleCount": 7070,
+      "triangleCount": 14888,
       "sourceBlend": "ArtSource/Blender/LOC03/CTCC_PROP_BedsideCabinet.blend",
-      "generatorScript": "tools/blender_assets/build_furniture.py"
+      "generatorScript": "tools/blender_assets/loc03/build_ward_furniture_arch.py"
     },
     {
       "libId": "LIB-WARD-007",
@@ -119,11 +119,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Cao 1,50–1,80 m, đế chân sao 4 bánh, 2 móc treo dịch.",
       "measuredSizeMeters": [
-        0.529,
-        1.919,
-        0.553
+        0.51,
+        1.918,
+        0.535
       ],
-      "triangleCount": 4424,
+      "triangleCount": 28932,
       "sourceBlend": "ArtSource/Blender/LOC03/CTCC_PROP_IVStand.blend",
       "generatorScript": "tools/blender_assets/build_furniture.py"
     },
@@ -160,11 +160,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Treo lên móc cọc truyền dịch hoặc giá cao độ ~1,95–2,00 m ở Lớp B.",
       "measuredSizeMeters": [
-        0.09,
-        1.081,
-        0.079
+        0.095,
+        1.112,
+        0.092
       ],
-      "triangleCount": 466,
+      "triangleCount": 3142,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_ClinicalProps.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
     },
@@ -200,11 +200,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Vải xanh bạc hà bệnh viện công lập, hỗ trợ shader HospitalCurtain.",
       "measuredSizeMeters": [
-        2.496,
-        2.786,
-        0.133
+        2.502,
+        2.796,
+        0.149
       ],
-      "triangleCount": 4824,
+      "triangleCount": 24364,
       "sourceBlend": "ArtSource/Blender/LOC03/CTCC_ENV_CurtainAssembly.blend",
       "generatorScript": "tools/blender_assets/build_architecture.py"
     },
@@ -239,11 +239,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Phiếu mạch–nhiệt–huyết áp mẫu BYT QĐ 1895/1997 (ẩn danh, 0 spoiler), treo ở đầu/chân giường lớp B.",
       "measuredSizeMeters": [
-        0.28,
-        0.385,
-        0.088
+        0.33,
+        0.391,
+        0.093
       ],
-      "triangleCount": 402,
+      "triangleCount": 1050,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockInfra.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
     },
@@ -362,11 +362,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Gắn tường đặc sau đầu giường ở cao độ ~1,38–1,54 m; tuyệt đối không gắn trên ô kính.",
       "measuredSizeMeters": [
-        0.94,
+        0.955,
         0.698,
-        0.206
+        0.209
       ],
-      "triangleCount": 1096,
+      "triangleCount": 2536,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_ArchMEP.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
     }

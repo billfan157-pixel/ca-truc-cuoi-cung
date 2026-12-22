@@ -4,9 +4,9 @@
     "folder": "04_MEP_Signage_Safety",
     "viName": "Cơ điện (MEP), Khí y tế, PCCC & Biển báo",
     "enName": "MEP, Medical Gas, Fire Safety & Signage",
-    "itemCount": 50,
+    "itemCount": 58,
     "subFamilyCount": 4,
-    "totalTriangles": 66526,
+    "totalTriangles": 181824,
     "unityPrefabDir": "Assets/CTCC/Art/Library/04_MEP_Signage_Safety",
     "subFamilies": [
       {
@@ -14,8 +14,8 @@
         "folder": "04A_Medical_Gas_And_Power",
         "viName": "Khí y tế, Điện nguồn & Máng cáp",
         "enName": "Medical Gas Headwalls & Electrical",
-        "itemCount": 12,
-        "totalTriangles": 19594,
+        "itemCount": 20,
+        "totalTriangles": 70792,
         "unityPrefabDir": "Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04A_Medical_Gas_And_Power"
       },
       {
@@ -24,7 +24,7 @@
         "viName": "Điều hòa, Chiếu sáng, Quạt & Bơm",
         "enName": "HVAC, Lighting, Fans & Pumps",
         "itemCount": 12,
-        "totalTriangles": 21954,
+        "totalTriangles": 43002,
         "unityPrefabDir": "Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04B_HVAC_Lighting_And_Plumbing"
       },
       {
@@ -33,7 +33,7 @@
         "viName": "PCCC, Thoát hiểm & Loa phát thanh",
         "enName": "Fire Safety, Exit & PA Audio",
         "itemCount": 6,
-        "totalTriangles": 14212,
+        "totalTriangles": 19216,
         "unityPrefabDir": "Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04C_Fire_Safety_And_PA"
       },
       {
@@ -42,7 +42,7 @@
         "viName": "Áp phích BYT, Biển hiệu & Đồng hồ",
         "enName": "MOH Posters, Wayfinding & Clocks",
         "itemCount": 20,
-        "totalTriangles": 10766,
+        "totalTriangles": 48814,
         "unityPrefabDir": "Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04D_Signage_Posters_And_Clocks"
       }
     ]
@@ -81,11 +81,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Gắn tường đặc sau đầu giường ở cao độ ~1,38–1,54 m; tuyệt đối không gắn trên ô kính.",
       "measuredSizeMeters": [
-        0.94,
+        0.955,
         0.698,
-        0.206
+        0.209
       ],
-      "triangleCount": 1096,
+      "triangleCount": 2536,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_ArchMEP.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
     },
@@ -121,11 +121,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        1.44,
-        0.187,
-        0.501
+        1.456,
+        0.191,
+        0.75
       ],
-      "triangleCount": 1212,
+      "triangleCount": 6232,
       "sourceBlend": "ArtSource/Blender/WorldRealism/CTCC_PROP_WallGasManifold.blend",
       "generatorScript": "tools/blender_assets/build_m2_props.py"
     },
@@ -165,11 +165,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "TCVN 2622:1995; gắn tâm cao 1,24 m, mặt kính hướng ra lối đi.",
       "measuredSizeMeters": [
-        0.763,
-        0.785,
-        0.255
+        0.792,
+        1.331,
+        0.265
       ],
-      "triangleCount": 1306,
+      "triangleCount": 3974,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_ArchMEP.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
     },
@@ -245,11 +245,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.94,
+        0.942,
         2.38,
         0.617
       ],
-      "triangleCount": 1232,
+      "triangleCount": 4876,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_ArchMEP.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
     },
@@ -284,11 +284,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.145,
-        0.48,
-        1.92
+        0.166,
+        0.526,
+        1.95
       ],
-      "triangleCount": 844,
+      "triangleCount": 6594,
       "sourceBlend": "ArtSource/Blender/HALL_STAFF/CTCC_HALL_BreakerPanel.blend",
       "generatorScript": "tools/blender_assets/hall_staff/build_hall_doors_mep.py"
     },
@@ -367,11 +367,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Gắn cao 2,94–3,22 m trên tường đặc.",
       "measuredSizeMeters": [
-        1.032,
-        0.442,
+        1.048,
+        0.481,
         0.243
       ],
-      "triangleCount": 1064,
+      "triangleCount": 3156,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_ArchMEP.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
     },
@@ -405,11 +405,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.897,
+        0.898,
         0.907,
         0.41
       ],
-      "triangleCount": 1556,
+      "triangleCount": 3392,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_ArchMEP.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
     },
@@ -495,7 +495,7 @@
         0.531,
         1.324
       ],
-      "triangleCount": 2484,
+      "triangleCount": 6076,
       "sourceBlend": "ArtSource/Blender/LOC02/CTCC_LOC02_CeilingFan.blend",
       "generatorScript": "tools/blender_assets/loc02/build_hall_arch.py"
     },
@@ -572,11 +572,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.48,
-        1.52,
-        0.44
+        0.492,
+        1.526,
+        0.456
       ],
-      "triangleCount": 844,
+      "triangleCount": 5560,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_AdminArchive.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
     },
@@ -612,11 +612,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.23,
-        0.142,
-        0.235
+        0.244,
+        0.148,
+        0.499
       ],
-      "triangleCount": 1328,
+      "triangleCount": 5068,
       "sourceBlend": "ArtSource/Blender/CTCC_PROP_BulkheadLamp.blend",
       "generatorScript": "tools/blender_assets/build_props.py"
     },
@@ -735,13 +735,13 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.154,
-        0.06,
-        0.124
+        0.156,
+        0.069,
+        0.135
       ],
-      "triangleCount": 820,
+      "triangleCount": 3756,
       "sourceBlend": "ArtSource/Blender/LOC03/CTCC_ENV_WallOutlet.blend",
-      "generatorScript": "tools/blender_assets/build_architecture.py"
+      "generatorScript": "tools/blender_assets/loc03/build_ward_furniture_arch.py"
     },
     {
       "libId": "LIB-MEP-018",
@@ -776,11 +776,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.024,
-        0.44,
-        0.24
+        0.071,
+        0.523,
+        0.28
       ],
-      "triangleCount": 1200,
+      "triangleCount": 2580,
       "sourceBlend": "ArtSource/Blender/HALL_STAFF/CTCC_HALL_WallVentGrille.blend",
       "generatorScript": "tools/blender_assets/hall_staff/build_hall_doors_mep.py"
     },
@@ -939,11 +939,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.49,
-        0.63,
-        0.028
+        0.518,
+        0.658,
+        0.048
       ],
-      "triangleCount": 218,
+      "triangleCount": 2054,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_ArchMEP.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
     },
@@ -977,11 +977,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.51,
-        0.67,
-        0.028
+        0.538,
+        0.698,
+        0.048
       ],
-      "triangleCount": 218,
+      "triangleCount": 2054,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_ArchMEP.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
     },
@@ -1020,11 +1020,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.81,
-        0.61,
-        0.028
+        0.838,
+        0.638,
+        0.048
       ],
-      "triangleCount": 218,
+      "triangleCount": 2054,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_ArchMEP.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
     },
@@ -1061,11 +1061,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.57,
-        0.73,
-        0.028
+        0.598,
+        0.758,
+        0.048
       ],
-      "triangleCount": 218,
+      "triangleCount": 2054,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_ArchMEP.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
     },
@@ -1101,11 +1101,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.53,
-        0.53,
-        0.028
+        0.558,
+        0.558,
+        0.048
       ],
-      "triangleCount": 218,
+      "triangleCount": 2054,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_ArchMEP.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
     },
@@ -1141,11 +1141,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.69,
-        0.53,
-        0.028
+        0.718,
+        0.558,
+        0.048
       ],
-      "triangleCount": 218,
+      "triangleCount": 2054,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_ArchMEP.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_hospital_realism_kits.py"
     },
@@ -1180,11 +1180,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.056,
-        1.08,
-        0.78
+        0.092,
+        1.128,
+        0.894
       ],
-      "triangleCount": 686,
+      "triangleCount": 2790,
       "sourceBlend": "ArtSource/Blender/HALL_STAFF/CTCC_HALL_FloorMapBoard.blend",
       "generatorScript": "tools/blender_assets/hall_staff/build_hall_doors_mep.py"
     },
@@ -1219,13 +1219,13 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.98,
-        0.056,
-        0.804
+        1.006,
+        0.15,
+        0.82
       ],
-      "triangleCount": 304,
+      "triangleCount": 2552,
       "sourceBlend": "ArtSource/Blender/HALL_STAFF/CTCC_HALL_BladeSign.blend",
-      "generatorScript": "tools/blender_assets/hall_staff/build_all.py"
+      "generatorScript": "tools/blender_assets/hall_staff/build_hall_doors_mep.py"
     },
     {
       "libId": "LIB-MEP-030",
@@ -1261,10 +1261,10 @@
       "notes": "",
       "measuredSizeMeters": [
         1.0,
-        0.018,
+        0.027,
         0.38
       ],
-      "triangleCount": 252,
+      "triangleCount": 3020,
       "sourceBlend": "ArtSource/Blender/CTCC_ENV_EnamelSignPlate.blend",
       "generatorScript": "tools/blender_assets/build_architecture.py"
     },
@@ -1341,13 +1341,13 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "",
       "measuredSizeMeters": [
-        0.088,
-        0.99,
-        0.74
+        0.093,
+        1.04,
+        0.811
       ],
-      "triangleCount": 830,
+      "triangleCount": 4486,
       "sourceBlend": "ArtSource/Blender/HALL_STAFF/CTCC_STAFF_BedStatusBoard.blend",
-      "generatorScript": "tools/blender_assets/hall_staff/build_all.py"
+      "generatorScript": "tools/blender_assets/hall_staff/build_staff_kit.py"
     },
     {
       "libId": "LIB-MEP-033",
@@ -1380,11 +1380,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Đèn 2 màu đỏ/vàng gắn phía trên khung cửa từng buồng nội trú, liên kết bảng NurseCallMasterPanel.",
       "measuredSizeMeters": [
-        0.14,
-        0.14,
-        0.09
+        0.152,
+        0.316,
+        0.101
       ],
-      "triangleCount": 792,
+      "triangleCount": 2784,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockClinical.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
     },
@@ -1463,11 +1463,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Đèn tích điện 2 bóng chiếu sáng cầu thang, nút giao hành lang và cửa thoát hiểm khi mất điện lưới.",
       "measuredSizeMeters": [
-        0.313,
-        0.307,
-        0.119
+        0.32,
+        0.324,
+        0.137
       ],
-      "triangleCount": 584,
+      "triangleCount": 1812,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockInfra.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
     },
@@ -1501,11 +1501,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Gương lồi viền cam gắn cao 2,35 m tại góc cua hành lang đẩy cáng & sảnh thang máy.",
       "measuredSizeMeters": [
-        0.47,
-        0.434,
-        0.378
+        0.476,
+        0.442,
+        0.381
       ],
-      "triangleCount": 788,
+      "triangleCount": 1896,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockInfra.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
     },
@@ -1541,11 +1541,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Gồm đèn báo 3 pha, đồng hồ Volt/Ampe, khóa tay gạt và tem cảnh báo điện giật.",
       "measuredSizeMeters": [
-        0.56,
-        1.41,
-        0.21
+        0.6,
+        1.448,
+        0.233
       ],
-      "triangleCount": 578,
+      "triangleCount": 3518,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockInfra.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
     },
@@ -1581,11 +1581,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Mô-đun dài 3,0 m sơn mã màu TCVN 8022-1: Trắng-O2, Vàng-Hút, Đen/Trắng-Khí nén.",
       "measuredSizeMeters": [
-        3.6,
-        0.24,
-        0.28
+        3.624,
+        0.258,
+        0.294
       ],
-      "triangleCount": 1022,
+      "triangleCount": 3998,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockInfra.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
     },
@@ -1624,11 +1624,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Kiểm soát mùi & thông gió áp lực âm bắt buộc ở khu bẩn/WC theo TCVN 4470:2012.",
       "measuredSizeMeters": [
-        0.36,
-        0.36,
-        0.105
+        0.392,
+        0.49,
+        0.127
       ],
-      "triangleCount": 916,
+      "triangleCount": 1500,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockInfra.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
     },
@@ -1665,11 +1665,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Đúng giai đoạn lịch sử 2005–2012 (TT 08/1999/TT-BYT), bắt buộc treo trong phòng tiêm/thủ thuật.",
       "measuredSizeMeters": [
-        0.508,
-        0.668,
-        0.028
+        0.54,
+        0.7,
+        0.053
       ],
-      "triangleCount": 218,
+      "triangleCount": 2106,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockInfra.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
     },
@@ -1704,11 +1704,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Bản vẽ mặt bằng K-A chỉ rõ thang S1/S2/S3, thang cáng, vị trí van O2 và tủ chữa cháy.",
       "measuredSizeMeters": [
-        0.688,
-        0.528,
-        0.028
+        0.72,
+        0.56,
+        0.053
       ],
-      "triangleCount": 218,
+      "triangleCount": 2106,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockInfra.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
     },
@@ -1743,11 +1743,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Gắn cạnh cửa thang máy cáng K-A (ưu tiên cáng cấp cứu, trọng tải 1600 kg).",
       "measuredSizeMeters": [
-        0.508,
-        0.668,
-        0.028
+        0.54,
+        0.7,
+        0.053
       ],
-      "triangleCount": 218,
+      "triangleCount": 2106,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_MainBlockInfra.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_mainblock_clinical_kits.py"
     },
@@ -1830,11 +1830,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Hộp số quạt trần cơ 5 số mặt chia vạch gắn ngang tầm công tắc tường (+1,38 m).",
       "measuredSizeMeters": [
-        0.363,
-        1.133,
-        0.102
+        0.367,
+        1.137,
+        0.105
       ],
-      "triangleCount": 1062,
+      "triangleCount": 4170,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005WardLife.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
     },
@@ -1874,11 +1874,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Chuẩn lịch dương–âm xác thực: Thứ Sáu 18/11/2005 = 17/10 năm Ất Dậu (khớp canon ca trực B).",
       "measuredSizeMeters": [
-        0.31,
-        0.5,
-        0.044
+        0.322,
+        0.552,
+        0.059
       ],
-      "triangleCount": 218,
+      "triangleCount": 2402,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005ClinicalOffice.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
     },
@@ -1915,11 +1915,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Khẩu hiệu trung tâm truyền thống ngành Y tế Việt Nam, khung viền vàng đặt tại sảnh khám, trạm trực và hội trường.",
       "measuredSizeMeters": [
-        2.75,
-        0.66,
-        0.059
+        2.766,
+        0.72,
+        0.07
       ],
-      "triangleCount": 542,
+      "triangleCount": 2362,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005ArchSignage.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
     },
@@ -1955,11 +1955,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Khẩu hiệu thi đua ngành Y đặt tại sảnh chờ Khối K-B và trạm điều dưỡng nội trú Khối K-C.",
       "measuredSizeMeters": [
-        2.6,
-        0.62,
-        0.059
+        2.616,
+        0.68,
+        0.07
       ],
-      "triangleCount": 542,
+      "triangleCount": 2218,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005ArchSignage.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
     },
@@ -1996,11 +1996,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Đầy đủ 12 Điều Y Đức ban hành kèm QĐ 2088/BYT-QĐ (06/11/1996), in sắc nét 2048px.",
       "measuredSizeMeters": [
-        1.02,
-        1.34,
-        0.056
+        1.036,
+        1.4,
+        0.067
       ],
-      "triangleCount": 542,
+      "triangleCount": 1930,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005ArchSignage.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
     },
@@ -2035,11 +2035,11 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "Công khai mức phí 2005 (Khám 3.000đ, Giường nội trú 15.000đ/ngày, X-quang 25.000đ) và quy trình khám BHYT 5 bước.",
       "measuredSizeMeters": [
-        1.68,
-        1.12,
-        0.056
+        1.696,
+        1.18,
+        0.067
       ],
-      "triangleCount": 542,
+      "triangleCount": 2074,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005ArchSignage.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
     },
@@ -2076,13 +2076,341 @@
       "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
       "notes": "3 khung áp phích xanh dương đặc trưng: Phòng Sốt xuất huyết, Tiêm chủng mở rộng 7 bệnh, Giờ thăm & Cấm hút thuốc.",
       "measuredSizeMeters": [
-        1.9,
-        0.78,
-        0.034
+        1.96,
+        0.792,
+        0.047
       ],
-      "triangleCount": 330,
+      "triangleCount": 2322,
       "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_VN2005ArchSignage.blend",
       "generatorScript": "tools/blender_assets/campus_v2/build_vn2005_hospital_kits.py"
+    },
+    {
+      "libId": "LIB-MEP-051",
+      "categoryCode": "LIB-MEP",
+      "categoryFolder": "04_MEP_Signage_Safety",
+      "subFamilyCode": "04A",
+      "subFamilyFolder": "04A_Medical_Gas_And_Power",
+      "subFamilyViName": "Khí y tế, Điện nguồn & Máng cáp",
+      "subFamilyEnName": "Medical Gas Headwalls & Electrical",
+      "viName": "Dây điện thoại xoắn · B",
+      "enName": "Coil B",
+      "era": "2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingCable",
+      "subPart": "Coil_B",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingCable.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04A_Medical_Gas_And_Power/LIB-MEP-051_Coil_B.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-MEP-051.png",
+      "mountType": "Tabletop",
+      "defaultLayer": "ReportBOnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Reception",
+        "Ward",
+        "Corridor"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.29,
+        0.038,
+        0.033
+      ],
+      "triangleCount": 3136,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingCable.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-MEP-052",
+      "categoryCode": "LIB-MEP",
+      "categoryFolder": "04_MEP_Signage_Safety",
+      "subFamilyCode": "04A",
+      "subFamilyFolder": "04A_Medical_Gas_And_Power",
+      "subFamilyViName": "Khí y tế, Điện nguồn & Máng cáp",
+      "subFamilyEnName": "Medical Gas Headwalls & Electrical",
+      "viName": "Dây điện thoại xoắn · R",
+      "enName": "Coil R",
+      "era": "2012",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingCable",
+      "subPart": "Coil_R",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingCable.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04A_Medical_Gas_And_Power/LIB-MEP-052_Coil_R.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-MEP-052.png",
+      "mountType": "Tabletop",
+      "defaultLayer": "RealROnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Reception",
+        "Ward",
+        "Corridor"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.29,
+        0.076,
+        0.033
+      ],
+      "triangleCount": 3136,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingCable.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-MEP-053",
+      "categoryCode": "LIB-MEP",
+      "categoryFolder": "04_MEP_Signage_Safety",
+      "subFamilyCode": "04A",
+      "subFamilyFolder": "04A_Medical_Gas_And_Power",
+      "subFamilyViName": "Khí y tế, Điện nguồn & Máng cáp",
+      "subFamilyEnName": "Medical Gas Headwalls & Electrical",
+      "viName": "Dây nguồn · B",
+      "enName": "Lead B",
+      "era": "2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingCable",
+      "subPart": "Lead_B",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingCable.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04A_Medical_Gas_And_Power/LIB-MEP-053_Lead_B.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-MEP-053.png",
+      "mountType": "Wall",
+      "defaultLayer": "ReportBOnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Reception",
+        "Ward",
+        "Corridor"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.469,
+        1.051,
+        0.088
+      ],
+      "triangleCount": 2456,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingCable.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-MEP-054",
+      "categoryCode": "LIB-MEP",
+      "categoryFolder": "04_MEP_Signage_Safety",
+      "subFamilyCode": "04A",
+      "subFamilyFolder": "04A_Medical_Gas_And_Power",
+      "subFamilyViName": "Khí y tế, Điện nguồn & Máng cáp",
+      "subFamilyEnName": "Medical Gas Headwalls & Electrical",
+      "viName": "Dây nguồn · R",
+      "enName": "Lead R",
+      "era": "2012",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingCable",
+      "subPart": "Lead_R",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingCable.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04A_Medical_Gas_And_Power/LIB-MEP-054_Lead_R.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-MEP-054.png",
+      "mountType": "Wall",
+      "defaultLayer": "RealROnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Reception",
+        "Ward",
+        "Corridor"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.469,
+        1.107,
+        0.088
+      ],
+      "triangleCount": 2456,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingCable.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-MEP-055",
+      "categoryCode": "LIB-MEP",
+      "categoryFolder": "04_MEP_Signage_Safety",
+      "subFamilyCode": "04A",
+      "subFamilyFolder": "04A_Medical_Gas_And_Power",
+      "subFamilyViName": "Khí y tế, Điện nguồn & Máng cáp",
+      "subFamilyEnName": "Medical Gas Headwalls & Electrical",
+      "viName": "Ổ chia điện · B",
+      "enName": "Strip B",
+      "era": "2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingCable",
+      "subPart": "Strip_B",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingCable.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04A_Medical_Gas_And_Power/LIB-MEP-055_Strip_B.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-MEP-055.png",
+      "mountType": "Floor",
+      "defaultLayer": "ReportBOnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Reception",
+        "Ward",
+        "Corridor"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.358,
+        0.049,
+        0.096
+      ],
+      "triangleCount": 2722,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingCable.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-MEP-056",
+      "categoryCode": "LIB-MEP",
+      "categoryFolder": "04_MEP_Signage_Safety",
+      "subFamilyCode": "04A",
+      "subFamilyFolder": "04A_Medical_Gas_And_Power",
+      "subFamilyViName": "Khí y tế, Điện nguồn & Máng cáp",
+      "subFamilyEnName": "Medical Gas Headwalls & Electrical",
+      "viName": "Ổ chia điện · R",
+      "enName": "Strip R",
+      "era": "2012",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingCable",
+      "subPart": "Strip_R",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingCable.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04A_Medical_Gas_And_Power/LIB-MEP-056_Strip_R.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-MEP-056.png",
+      "mountType": "Floor",
+      "defaultLayer": "RealROnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Reception",
+        "Ward",
+        "Corridor"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.358,
+        0.049,
+        0.096
+      ],
+      "triangleCount": 2722,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingCable.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-MEP-057",
+      "categoryCode": "LIB-MEP",
+      "categoryFolder": "04_MEP_Signage_Safety",
+      "subFamilyCode": "04A",
+      "subFamilyFolder": "04A_Medical_Gas_And_Power",
+      "subFamilyViName": "Khí y tế, Điện nguồn & Máng cáp",
+      "subFamilyEnName": "Medical Gas Headwalls & Electrical",
+      "viName": "Máng dây điện · B",
+      "enName": "Duct B",
+      "era": "2005",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingCable",
+      "subPart": "Duct_B",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingCable.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04A_Medical_Gas_And_Power/LIB-MEP-057_Duct_B.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-MEP-057.png",
+      "mountType": "Wall",
+      "defaultLayer": "ReportBOnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Reception",
+        "Ward",
+        "Corridor"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.066,
+        0.968,
+        0.048
+      ],
+      "triangleCount": 3936,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingCable.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
+    },
+    {
+      "libId": "LIB-MEP-058",
+      "categoryCode": "LIB-MEP",
+      "categoryFolder": "04_MEP_Signage_Safety",
+      "subFamilyCode": "04A",
+      "subFamilyFolder": "04A_Medical_Gas_And_Power",
+      "subFamilyViName": "Khí y tế, Điện nguồn & Máng cáp",
+      "subFamilyEnName": "Medical Gas Headwalls & Electrical",
+      "viName": "Máng dây điện · R",
+      "enName": "Duct R",
+      "era": "2012",
+      "status": "ReusableCanonical",
+      "sourceFbx": "CTCC_REAL_DressingCable",
+      "subPart": "Duct_R",
+      "meshAssetPath": "Assets/CTCC/Art/Meshes/CTCC_REAL_DressingCable.fbx",
+      "prefabPath": "Assets/CTCC/Art/Library/04_MEP_Signage_Safety/04A_Medical_Gas_And_Power/LIB-MEP-058_Duct_R.prefab",
+      "thumbnailPath": "docs/campus/hospital-library/thumbnails/LIB-MEP-058.png",
+      "mountType": "Wall",
+      "defaultLayer": "RealROnly",
+      "colliderPolicy": "NonSolid",
+      "recommendedClearanceM": 0.0,
+      "roomTypes": [
+        "Reception",
+        "Ward",
+        "Corridor"
+      ],
+      "researchRefs": [
+        "R105",
+        "R108"
+      ],
+      "license": "AR03-Original (Blender 4.5 Cycles PBR + SIL OFL 1.1)",
+      "notes": "DEC-WORLD-15 · Cycles atlas 2K",
+      "measuredSizeMeters": [
+        0.222,
+        0.965,
+        0.088
+      ],
+      "triangleCount": 3936,
+      "sourceBlend": "ArtSource/Blender/CampusV2/CTCC_REAL_DressingCable.blend",
+      "generatorScript": "tools/blender_assets/build_dressing.py"
     }
   ]
 }
